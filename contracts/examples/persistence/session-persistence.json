@@ -34,7 +34,7 @@
       }
     ]
   },
-  "content_hash": "a77cf4d40bf46feba78f82d3b3613ff83703af8f94504e2e49b59cf2f7055e59",
+  "content_hash": "4d7cf47da19e116b397e52ad5719337cebc92a3aa1cf55a75c76d3d261a501e9",
   "cursor_codec": {
     "cursors": [
       {
@@ -106,7 +106,7 @@
   "sessions": [
     {
       "adapter_session": {
-        "content_hash": "4db64d35a28cabba1677e86e755368194f729ccceb0a52b8978befc6d9ddcf11",
+        "content_hash": "65ca92fd7c924a60f2b898a8882990f278611cfbcf6c7fbd429b9e130aedd73a",
         "decision_records_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "event_log_hash": "0d15f64d60e629fbb38e466e875b4859668f00c0a15e034b5574b19969d829fa",
         "initial_replay_lifecycle": {
@@ -5214,7 +5214,7 @@
             "battle_shock_hook_ids": [
               "catalog-ir:selected-target-test-roll-modifier"
             ],
-            "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
+            "bundle_summary_hash": "a79f4961ae7163cbfdddd6f10ec2be5517cb6455ac51f8aab12757f6588a1f85",
             "charge_declaration_hook_ids": [],
             "charge_roll_modifier_ids": [],
             "charge_target_restriction_hook_ids": [],
@@ -5241,13 +5241,7 @@
               "core:desperate-escape:hazard-mortals",
               "move-completed:mortal-wound-continuation"
             ],
-            "move_completion_rule_hook_ids": [
-              "core-move-ability:super-heavy-walker:completion",
-              "warhammer_40000_11th:aeldari:army_rule:sudden_strike",
-              "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:seductive-gambit:charge-completion",
-              "warhammer_40000_11th:genestealer_cults:army_rule:cult_ambush:marker-removal",
-              "primary:surveil:move-marker-removal"
-            ],
+            "move_completion_rule_hook_ids": [],
             "movement_budget_modifier_ids": [],
             "movement_end_surge_hook_ids": [],
             "objective_control_modifier_ids": [],
@@ -12764,7 +12758,7 @@
             "battle_shock_hook_ids": [
               "catalog-ir:selected-target-test-roll-modifier"
             ],
-            "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
+            "bundle_summary_hash": "a79f4961ae7163cbfdddd6f10ec2be5517cb6455ac51f8aab12757f6588a1f85",
             "charge_declaration_hook_ids": [],
             "charge_roll_modifier_ids": [],
             "charge_target_restriction_hook_ids": [],
@@ -12791,13 +12785,7 @@
               "core:desperate-escape:hazard-mortals",
               "move-completed:mortal-wound-continuation"
             ],
-            "move_completion_rule_hook_ids": [
-              "core-move-ability:super-heavy-walker:completion",
-              "warhammer_40000_11th:aeldari:army_rule:sudden_strike",
-              "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:seductive-gambit:charge-completion",
-              "warhammer_40000_11th:genestealer_cults:army_rule:cult_ambush:marker-removal",
-              "primary:surveil:move-marker-removal"
-            ],
+            "move_completion_rule_hook_ids": [],
             "movement_budget_modifier_ids": [],
             "movement_end_surge_hook_ids": [],
             "objective_control_modifier_ids": [],
@@ -15209,7 +15197,7 @@
             ]
           }
         },
-        "lifecycle_hash": "8be61a3ab84e39c54ee76dbd1253222fd18fb1fbcc99ed535654557f52811a99",
+        "lifecycle_hash": "b8d73bd04be2850ecf2e535a2d3ddd1a76aec7d404185134c4bf71f212a823fd",
         "replay_artifact": {
           "artifact_id": "session-persistence:phase18l-contract-persistence",
           "decision_records": [],
@@ -20319,7 +20307,7 @@
               "battle_shock_hook_ids": [
                 "catalog-ir:selected-target-test-roll-modifier"
               ],
-              "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
+              "bundle_summary_hash": "a79f4961ae7163cbfdddd6f10ec2be5517cb6455ac51f8aab12757f6588a1f85",
               "charge_declaration_hook_ids": [],
               "charge_roll_modifier_ids": [],
               "charge_target_restriction_hook_ids": [],
@@ -20346,13 +20334,7 @@
                 "core:desperate-escape:hazard-mortals",
                 "move-completed:mortal-wound-continuation"
               ],
-              "move_completion_rule_hook_ids": [
-                "core-move-ability:super-heavy-walker:completion",
-                "warhammer_40000_11th:aeldari:army_rule:sudden_strike",
-                "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:seductive-gambit:charge-completion",
-                "warhammer_40000_11th:genestealer_cults:army_rule:cult_ambush:marker-removal",
-                "primary:surveil:move-marker-removal"
-              ],
+              "move_completion_rule_hook_ids": [],
               "movement_budget_modifier_ids": [],
               "movement_end_surge_hook_ids": [],
               "objective_control_modifier_ids": [],
@@ -22932,7 +22914,7 @@
       "cursor_registry_finalized": false,
       "event_retention_limit": 4096,
       "game_id": "phase18l-contract-persistence",
-      "history_head": "394d8036934e909fbf0568fd104652b9d9ea25aa0d9f70c700a83641c9369e1b",
+      "history_head": "3a0c2b67551c0dd455471a99c098b21232957403293b23dd7fb3fd77997d0ca8",
       "last_activity_at": "2026-08-21T16:00:00Z",
       "lifecycle_status": {
         "decision_request": {
@@ -23034,8 +23016,8 @@
         },
         {
           "authoritative_session_hash": "8635775287d84aa963eb2c53bf0424b848dd9e8d1b5eb3e40fdc719f1dbb1ceb",
-          "authoritative_state_hash": "8be61a3ab84e39c54ee76dbd1253222fd18fb1fbcc99ed535654557f52811a99",
-          "checkpoint_hash": "7a6b8868d2cc1256043ffee50b89069a6bb70f442a9e2a5d418515e985612df1",
+          "authoritative_state_hash": "b8d73bd04be2850ecf2e535a2d3ddd1a76aec7d404185134c4bf71f212a823fd",
+          "checkpoint_hash": "fcac7557eb50be38f289f4cfdf8afac245bad4b9d45482ee67995ebc7b68ce0e",
           "closed": false,
           "decision_count": 0,
           "decision_records_hash": "bb1abcdc69a9d832cbef84467ab747b2f5f0fff5460be869066cfb1a6949990a",
@@ -23073,7 +23055,7 @@
           },
           "previous_revision_commitment": "07c217bb963d9cafb06f079e8092c286a33b5d97aa9dcab190ed52d943916b68",
           "response_hash": "5c91acbe94a4fbf448bf4280e4c3fe86a336341474d1bdefb6582777fdd0eadd",
-          "revision_commitment": "394d8036934e909fbf0568fd104652b9d9ea25aa0d9f70c700a83641c9369e1b",
+          "revision_commitment": "3a0c2b67551c0dd455471a99c098b21232957403293b23dd7fb3fd77997d0ca8",
           "rng_draw_count": 0,
           "rng_history_count": 10,
           "rng_history_hash": "1a9ee08fc21e8e69edf35eb06fa2eac2c747d6b450f272be600aa2fdebca3305",
@@ -28113,7 +28095,7 @@
         },
         {
           "adapter_session": {
-            "content_hash": "4db64d35a28cabba1677e86e755368194f729ccceb0a52b8978befc6d9ddcf11",
+            "content_hash": "65ca92fd7c924a60f2b898a8882990f278611cfbcf6c7fbd429b9e130aedd73a",
             "decision_records_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
             "event_log_hash": "0d15f64d60e629fbb38e466e875b4859668f00c0a15e034b5574b19969d829fa",
             "initial_replay_lifecycle": {
@@ -33221,7 +33203,7 @@
                 "battle_shock_hook_ids": [
                   "catalog-ir:selected-target-test-roll-modifier"
                 ],
-                "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
+                "bundle_summary_hash": "a79f4961ae7163cbfdddd6f10ec2be5517cb6455ac51f8aab12757f6588a1f85",
                 "charge_declaration_hook_ids": [],
                 "charge_roll_modifier_ids": [],
                 "charge_target_restriction_hook_ids": [],
@@ -33248,13 +33230,7 @@
                   "core:desperate-escape:hazard-mortals",
                   "move-completed:mortal-wound-continuation"
                 ],
-                "move_completion_rule_hook_ids": [
-                  "core-move-ability:super-heavy-walker:completion",
-                  "warhammer_40000_11th:aeldari:army_rule:sudden_strike",
-                  "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:seductive-gambit:charge-completion",
-                  "warhammer_40000_11th:genestealer_cults:army_rule:cult_ambush:marker-removal",
-                  "primary:surveil:move-marker-removal"
-                ],
+                "move_completion_rule_hook_ids": [],
                 "movement_budget_modifier_ids": [],
                 "movement_end_surge_hook_ids": [],
                 "objective_control_modifier_ids": [],
@@ -40771,7 +40747,7 @@
                 "battle_shock_hook_ids": [
                   "catalog-ir:selected-target-test-roll-modifier"
                 ],
-                "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
+                "bundle_summary_hash": "a79f4961ae7163cbfdddd6f10ec2be5517cb6455ac51f8aab12757f6588a1f85",
                 "charge_declaration_hook_ids": [],
                 "charge_roll_modifier_ids": [],
                 "charge_target_restriction_hook_ids": [],
@@ -40798,13 +40774,7 @@
                   "core:desperate-escape:hazard-mortals",
                   "move-completed:mortal-wound-continuation"
                 ],
-                "move_completion_rule_hook_ids": [
-                  "core-move-ability:super-heavy-walker:completion",
-                  "warhammer_40000_11th:aeldari:army_rule:sudden_strike",
-                  "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:seductive-gambit:charge-completion",
-                  "warhammer_40000_11th:genestealer_cults:army_rule:cult_ambush:marker-removal",
-                  "primary:surveil:move-marker-removal"
-                ],
+                "move_completion_rule_hook_ids": [],
                 "movement_budget_modifier_ids": [],
                 "movement_end_surge_hook_ids": [],
                 "objective_control_modifier_ids": [],
@@ -43216,7 +43186,7 @@
                 ]
               }
             },
-            "lifecycle_hash": "8be61a3ab84e39c54ee76dbd1253222fd18fb1fbcc99ed535654557f52811a99",
+            "lifecycle_hash": "b8d73bd04be2850ecf2e535a2d3ddd1a76aec7d404185134c4bf71f212a823fd",
             "replay_artifact": {
               "artifact_id": "session-persistence:phase18l-contract-persistence",
               "decision_records": [],
@@ -48326,7 +48296,7 @@
                   "battle_shock_hook_ids": [
                     "catalog-ir:selected-target-test-roll-modifier"
                   ],
-                  "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
+                  "bundle_summary_hash": "a79f4961ae7163cbfdddd6f10ec2be5517cb6455ac51f8aab12757f6588a1f85",
                   "charge_declaration_hook_ids": [],
                   "charge_roll_modifier_ids": [],
                   "charge_target_restriction_hook_ids": [],
@@ -48353,13 +48323,7 @@
                     "core:desperate-escape:hazard-mortals",
                     "move-completed:mortal-wound-continuation"
                   ],
-                  "move_completion_rule_hook_ids": [
-                    "core-move-ability:super-heavy-walker:completion",
-                    "warhammer_40000_11th:aeldari:army_rule:sudden_strike",
-                    "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:seductive-gambit:charge-completion",
-                    "warhammer_40000_11th:genestealer_cults:army_rule:cult_ambush:marker-removal",
-                    "primary:surveil:move-marker-removal"
-                  ],
+                  "move_completion_rule_hook_ids": [],
                   "movement_budget_modifier_ids": [],
                   "movement_end_surge_hook_ids": [],
                   "objective_control_modifier_ids": [],

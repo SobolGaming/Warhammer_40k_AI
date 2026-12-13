@@ -1,15 +1,18 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from collections.abc import Sequence
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from html import escape
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, cast
 from urllib.parse import urlparse
+
+import msgspec
 
 from warhammer40k_core.adapters.battlefield_projection import (
     BATTLEFIELD_VIEW_SCHEMA_VERSION,
@@ -28,6 +31,7 @@ from warhammer40k_core.engine.deployment import create_empty_deployment_battlefi
 from warhammer40k_core.engine.game_state import GameConfig, GameState
 from warhammer40k_core.engine.list_validation import DetachmentSelection, UnitMusterSelection
 from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.missions import current_tournament_mission_pack
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.rules.mission_pack_import import (
@@ -41,6 +45,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.event_companion_layouts_2026_06.event_companion_full_artifact_types import (  # noqa: E501
     BattlefieldLayoutArtifact,
+    TerrainAreaContactArtifact,
 )
 
 DEFAULT_HOST = "127.0.0.1"
@@ -75,7 +80,39 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 def build_data_payload() -> dict[str, object]:
-    return _build_data_payload()
+    return _build_data_payload(current_tournament_mission_pack(), _current_contacts())
+
+
+@dataclass(frozen=True)
+class _ContactSource:
+    terrain_area_contacts: tuple[TerrainAreaContactArtifact, ...]
+    unbound: frozenset[str]
+
+
+def _current_contacts() -> dict[str, _ContactSource]:
+    raw = (_ASSET_DIRECTORY / "december_contacts.json").read_bytes()
+    if (
+        hashlib.sha256(raw).hexdigest()
+        != "85f03d450868a357605cbec7ee6e1a1251397409795342a9b10401a10d8e713a"
+    ):
+        raise GameLifecycleError("December viewer contact evidence drifted.")
+    by_layout = msgspec.json.decode(raw, type=dict[str, tuple[TerrainAreaContactArtifact, ...]])
+    # Every December objective has a reviewed area association.
+    return {key: _ContactSource(value, frozenset()) for key, value in by_layout.items()}
+
+
+def build_october_data_payload() -> dict[str, object]:
+    """Reproduce the historical projection against its own source annotations."""
+    return _build_data_payload(
+        warhammer_event_companion_2026_07_mission_pack(),
+        {
+            layout.layout_id: _ContactSource(
+                layout.terrain_area_contacts,
+                frozenset(o.objective_id for o in layout.objectives if not o.terrain_area_ids),
+            )
+            for layout in event_layouts.battlefield_artifact().layouts
+        },
+    )
 
 
 def html_document(*, data: dict[str, object] | None = None) -> str:
@@ -94,8 +131,9 @@ def viewer_stylesheet() -> str:
     return _asset_text("viewer.css")
 
 
-def _build_data_payload() -> dict[str, object]:
-    mission_pack = warhammer_event_companion_2026_07_mission_pack()
+def _build_data_payload(
+    mission_pack: MissionPackDefinition, artifact_layouts: dict[str, _ContactSource]
+) -> dict[str, object]:
     matrix = {
         f"{cell.player_force_disposition_id}|{cell.opponent_force_disposition_id}": {
             "primary_mission_id": cell.primary_mission_id,
@@ -103,21 +141,16 @@ def _build_data_payload() -> dict[str, object]:
         }
         for cell in mission_pack.primary_mission_matrix_cells
     }
-    descriptors = {
-        descriptor.layout_id: descriptor for descriptor in event_source.layout_descriptor_rows()
-    }
-    artifact_layouts = {
-        layout.layout_id: layout for layout in event_layouts.battlefield_artifact().layouts
-    }
+    if set(artifact_layouts) != {
+        layout.battlefield_layout_id for layout in mission_pack.battlefield_layouts
+    }:
+        raise GameLifecycleError("Viewer evidence and mission package disagree.")
     mission_pool_entry_by_layout_id = _mission_pool_entry_by_layout_id(mission_pack)
     ruleset, catalog = _preview_projection_dependencies()
 
     layouts: dict[str, object] = {}
-    for row in event_source.battlefield_layout_rows():
+    for row in mission_pack.battlefield_layouts:
         layout_id = row.battlefield_layout_id
-        descriptor = descriptors.get(layout_id)
-        if descriptor is None:
-            raise GameLifecycleError("Viewer layout descriptor is missing.")
         artifact_layout = artifact_layouts.get(layout_id)
         if artifact_layout is None:
             raise GameLifecycleError("Viewer source artifact layout is missing.")
@@ -174,11 +207,7 @@ def _build_data_payload() -> dict[str, object]:
         bound_objective_ids = {
             binding["objective_marker_id"] for binding in mission_payload["objective_terrain_areas"]
         }
-        source_unbound_objective_ids = {
-            objective.objective_id
-            for objective in artifact_layout.objectives
-            if not objective.terrain_area_ids
-        }
+        source_unbound_objective_ids = artifact_layout.unbound
         if (
             bound_objective_ids & source_unbound_objective_ids
             or bound_objective_ids | source_unbound_objective_ids != objective_ids
@@ -189,8 +218,8 @@ def _build_data_payload() -> dict[str, object]:
         layouts[layout_id] = {
             "id": layout_id,
             "name": row.name,
-            "attacker_edge": descriptor.attacker_edge,
-            "defender_edge": descriptor.defender_edge,
+            "attacker_edge": row.attacker_edge,
+            "defender_edge": row.defender_edge,
             "geometry_status": "runtime_geometry_available",
             "logical_terrain_area_count": len(logical_terrain_area_ids),
             "objective_footprint_status": "source_linked_footprints_available",
@@ -214,6 +243,7 @@ def _build_data_payload() -> dict[str, object]:
             "battlefield_view": battlefield_view,
         }
     return {
+        "mission_pack_id": mission_pack.mission_pack_id,
         "viewer_schema": VIEWER_SCHEMA_VERSION,
         "battlefield_view_schema": BATTLEFIELD_VIEW_SCHEMA_VERSION,
         "force_dispositions": _force_disposition_payloads(),
@@ -224,7 +254,7 @@ def _build_data_payload() -> dict[str, object]:
 
 def _validate_terrain_area_contacts(
     *,
-    artifact_layout: BattlefieldLayoutArtifact,
+    artifact_layout: BattlefieldLayoutArtifact | _ContactSource,
     terrain_areas_by_id: dict[str, Any],
 ) -> None:
     for contact in artifact_layout.terrain_area_contacts:

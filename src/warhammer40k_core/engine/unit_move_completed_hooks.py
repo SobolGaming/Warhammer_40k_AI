@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Self, cast
 
-from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
+from warhammer40k_core.core.dice import DiceExpression
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.abilities import AbilityCatalogIndex
@@ -42,6 +42,8 @@ from warhammer40k_core.engine.mortal_wound_model_allocation import (
 from warhammer40k_core.engine.move_completed_mortal_wound_receipt import (
     UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT,
     matches_pending_move_mortal_wounds,
+    move_mortal_damage_spec,
+    move_mortal_trigger_spec,
 )
 from warhammer40k_core.engine.phase import (
     BattlePhase,
@@ -219,6 +221,7 @@ class UnitMoveCompletedMortalWoundEffect:
     replay_payload: JsonValue = None
     source_rules_unit_instance_id: str | None = None
     source_model_instance_id: str | None = None
+    exact_trigger: bool = False
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -248,11 +251,17 @@ class UnitMoveCompletedMortalWoundEffect:
             "trigger_event_id",
             _validate_identifier("trigger_event_id", self.trigger_event_id),
         )
-        object.__setattr__(
-            self,
-            "roll_threshold",
-            _validate_d6_threshold("roll_threshold", self.roll_threshold),
-        )
+        if type(self.exact_trigger) is not bool:
+            raise GameLifecycleError("Move-completed trigger comparison must be explicit.")
+        if self.exact_trigger:
+            if (
+                type(self.roll_threshold) is not int
+                or not 1 <= self.roll_threshold <= 6
+                or isinstance(self.mortal_wounds_expression, MoveCompletedDamageTiers)
+            ):
+                raise GameLifecycleError("Exact trigger requires a D6 face and untiered damage.")
+        else:
+            _validate_d6_threshold("roll_threshold", self.roll_threshold)
         if type(self.mortal_wounds_expression) not in {
             DiceExpression,
             int,
@@ -794,17 +803,7 @@ def resolve_mortal_wound_effect(
     movement_action: str,
 ) -> LifecycleStatus | None:
     manager = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log)
-    roll_state = manager.roll(
-        DiceRollSpec(
-            expression=DiceExpression(quantity=1, sides=6),
-            reason=(
-                "Unit move completed mortal wound trigger "
-                f"{effect.source_rule_id} for {effect.target_unit_instance_id}"
-            ),
-            roll_type="unit_move_completed_mortal_wounds.trigger",
-            actor_id=effect.rolling_player_id,
-        )
-    )
+    roll_state = manager.roll(move_mortal_trigger_spec(effect))
     roll_payload = validate_json_value(roll_state.to_payload())
     base_payload: dict[str, JsonValue] = {
         "game_id": state.game_id,
@@ -829,7 +828,11 @@ def resolve_mortal_wound_effect(
         UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_ROLLED_EVENT,
         base_payload,
     )
-    if roll_state.current_total < effect.roll_threshold:
+    if (
+        roll_state.current_total != effect.roll_threshold
+        if effect.exact_trigger
+        else roll_state.current_total < effect.roll_threshold
+    ):
         decisions.event_log.append(
             UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_IGNORED_EVENT,
             {
@@ -860,17 +863,7 @@ def resolve_mortal_wound_effect(
     if isinstance(mortal_wounds_expression, int):
         mortal_wounds = mortal_wounds_expression
     else:
-        damage_roll = manager.roll(
-            DiceRollSpec(
-                expression=mortal_wounds_expression,
-                reason=(
-                    "Unit move completed mortal wounds "
-                    f"{effect.source_rule_id} for {effect.target_unit_instance_id}"
-                ),
-                roll_type="unit_move_completed_mortal_wounds.damage",
-                actor_id=effect.rolling_player_id,
-            )
-        )
+        damage_roll = manager.roll(move_mortal_damage_spec(effect, mortal_wounds_expression))
         mortal_wounds = damage_roll.current_total
         damage_roll_payload = validate_json_value(damage_roll.to_payload())
     if effect.maximum_total_mortal_wounds is not None:

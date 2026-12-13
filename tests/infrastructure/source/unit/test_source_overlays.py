@@ -743,15 +743,22 @@ def test_current_aeldari_f00_pin_and_registry_authenticate_complete_pages() -> N
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         aeldari_current_2026_11 as current,
     )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
     from warhammer40k_core.rules.text_normalization import SourceTextNormalizationMode
 
     audit = current.source_audit()
     package = current.source_package()
+    live = mfm_2026_12.source_audit()
+    assert live.app_version == "1008"
+    assert set(package.evidence_required_source_ids) == set(live.selected_source_ids)
     assert audit.app_version == "995"
-    assert len(audit.observations) == len(package.evidence_required_source_ids) == 2
+    assert len(audit.observations) == 2
     for row in audit.observations:
         source = package.source_catalog.source_text_by_id(row.source_id)
-        assert source.raw_text == row.operative_text
+        (registered,) = [o for o in live.observations if o.source_id == row.source_id]
+        assert registered.source_url == row.source_url.replace("/factions/", "/1008/factions/", 1)
+        assert registered.completeness == "complete_page"
+        assert source.raw_text == registered.operative_text
         assert source.normalization_mode is SourceTextNormalizationMode.STRUCTURED_LINES
         assert len(row.captured_text) in {3007, 3546}
         assert hashlib.sha256(row.captured_text.encode()).hexdigest() == row.capture_sha256

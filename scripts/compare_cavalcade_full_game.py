@@ -58,10 +58,12 @@ def _sha256(value: object) -> str:
     return value
 
 
-def _native_hook_ids() -> tuple[str, ...]:
-    return registered_hook_ids(
-        [binding.hook_id for binding in move_completion_rule_registry().bindings]
-    )
+def _native_hook_ids(session: LocalGameSession) -> tuple[str, ...]:
+    state = session.lifecycle.state
+    if state is None:
+        raise ValueError("Cavalcade hook evidence requires game state.")
+    registry = move_completion_rule_registry(tuple(state.army_definitions))
+    return registered_hook_ids([binding.hook_id for binding in registry.bindings])
 
 
 def _payload_hash(value: object) -> str:
@@ -277,7 +279,7 @@ def _capture(output: Path, revision: str, expected_audit: str) -> None:
     _write(output / "terminal.json", terminal)
     _require(_revision(ROOT) == revision, "Cavalcade revision changed during capture.")
     # Retain raw evidence even if a later provenance, equality or replay check rejects it.
-    hook_ids = _native_hook_ids()
+    hook_ids = _native_hook_ids(session)
     gameplay = gameplay_evidence(
         checkpoint, terminal, expected_audit=expected_audit, hook_ids=hook_ids
     )
@@ -315,12 +317,12 @@ def verify_checkpoint(
     side: str,
 ) -> dict[str, object]:
     """Verify saved evidence with the exact revision's native session and registry."""
-    hook_ids = _native_hook_ids()
+    restored = LocalGameSession.from_persistence_payload(validate_json_value(checkpoint))
+    hook_ids = _native_hook_ids(restored)
     gameplay = gameplay_evidence(
         checkpoint, terminal, expected_audit=expected_audit, hook_ids=hook_ids
     )
     _require_registered_terminal(workload, checkpoint, terminal, side=side)
-    restored = LocalGameSession.from_persistence_payload(validate_json_value(checkpoint))
     _require(
         canonical_digest(restored.to_persistence_payload()) == canonical_digest(checkpoint)
         and canonical_digest(_terminal(restored)) == canonical_digest(terminal),

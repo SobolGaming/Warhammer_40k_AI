@@ -58,7 +58,13 @@ from warhammer40k_core.engine.roster_points import (
     RosterUnitPointValuePayload,
 )
 from warhammer40k_core.engine.roster_unit_limits import datasheet_unit_limit
-from warhammer40k_core.engine.transport_keyword_eligibility import transport_keywords_allow
+from warhammer40k_core.engine.transport_keyword_eligibility import (
+    ModelCapacity,
+    ModelCapacityPayload,
+    allows_model,
+    slots_for_model,
+    transport_keywords_allow,
+)
 from warhammer40k_core.engine.unit_factory import (
     UnitFactory,
     UnitFactoryError,
@@ -268,6 +274,7 @@ class DedicatedTransportCapacityProfilePayload(TypedDict):
     excluded_keywords: list[str]
     source_id: str
     required_keywords: NotRequired[list[str]]
+    model_capacity: NotRequired[ModelCapacityPayload]
 
 
 class RosterLegalityViolationPayload(TypedDict):
@@ -412,8 +419,11 @@ class DedicatedTransportCapacityProfile:
     source_id: str = "phase16d:dedicated-transport-capacity"
 
     required_keywords: tuple[str, ...] = ()
+    model_capacity: ModelCapacity | None = None
 
     def __post_init__(self) -> None:
+        if self.model_capacity is not None and type(self.model_capacity) is not ModelCapacity:
+            raise ArmyMusteringError("Expected a typed per-model capacity policy.")
         object.__setattr__(
             self,
             "transport_datasheet_id",
@@ -474,6 +484,8 @@ class DedicatedTransportCapacityProfile:
         }
         if self.required_keywords:
             payload["required_keywords"] = list(self.required_keywords)
+        if self.model_capacity is not None:
+            payload["model_capacity"] = self.model_capacity.to_payload()
         return payload
 
     @classmethod
@@ -485,6 +497,9 @@ class DedicatedTransportCapacityProfile:
             excluded_keywords=tuple(payload["excluded_keywords"]),
             source_id=payload["source_id"],
             required_keywords=tuple(payload.get("required_keywords", ())),
+            model_capacity=ModelCapacity.from_payload(payload["model_capacity"])
+            if "model_capacity" in payload
+            else None,
         )
 
 
@@ -1428,6 +1443,7 @@ def validate_roster_legality(
         violations=violations,
     )
     _append_dedicated_transport_manifest_violations(
+        catalog=catalog,
         request=request,
         selection_by_id=selection_by_id,
         datasheets_by_selection_id=datasheets_by_selection_id,
@@ -2386,6 +2402,7 @@ def _datasheet_is_shadow_legion_forbidden_unit(datasheet: DatasheetDefinition) -
 
 def _append_dedicated_transport_manifest_violations(
     *,
+    catalog: ArmyCatalog,
     request: ArmyMusterRequest,
     selection_by_id: dict[str, UnitMusterSelection],
     datasheets_by_selection_id: dict[str, DatasheetDefinition],
@@ -2474,10 +2491,31 @@ def _append_dedicated_transport_manifest_violations(
                     )
                 )
             cargo_claims.add(cargo_selection_id)
-            if not _transport_capacity_allows_datasheet(
-                manifest.capacity_profile,
-                cargo_datasheet,
-            ):
+            profile = manifest.capacity_profile
+            if profile.model_capacity is None:
+                eligible = _transport_capacity_allows_datasheet(profile, cargo_datasheet)
+                embarked_model_count += _unit_selection_model_count(cargo_selection)
+            else:
+                from warhammer40k_core.core.model_keywords import model_keyword_assignment
+
+                eligible = True
+                for part in cargo_selection.model_profile_selections:
+                    assignment = model_keyword_assignment(
+                        datasheet=cargo_datasheet,
+                        model_profile_id=part.model_profile_id,
+                        assignments=catalog.model_keyword_assignments,
+                    )
+                    eligible = eligible and allows_model(
+                        profile.model_capacity,
+                        assignment,
+                        required=profile.required_keywords,
+                        allowed=profile.allowed_keywords,
+                        excluded=profile.excluded_keywords,
+                    )
+                    embarked_model_count += part.model_count * slots_for_model(
+                        profile.model_capacity, assignment
+                    )
+            if not eligible:
                 violations.append(
                     RosterLegalityViolation(
                         violation_code="transport_manifest_cargo_ineligible",
@@ -2486,7 +2524,6 @@ def _append_dedicated_transport_manifest_violations(
                         source_id=manifest.capacity_profile.source_id,
                     )
                 )
-            embarked_model_count += _unit_selection_model_count(cargo_selection)
         _append_attached_group_manifest_violations(
             manifest=manifest,
             attached_group_by_selection_id=attached_group_by_selection_id,

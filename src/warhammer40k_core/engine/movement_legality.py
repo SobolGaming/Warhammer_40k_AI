@@ -264,7 +264,7 @@ class MovementCapabilitySet:
         ability_index: AbilityCatalogIndex | None = None,
         ability_registry: AbilityHandlerRegistry | None = None,
         movement_mode: object | None = None,
-        movement_is_surge: bool = False,
+        displacement_kind: ModelDisplacementKind | None = None,
         unit: UnitInstance | None = None,
         model_instance_id: str | None = None,
         current_model_instance_ids: tuple[str, ...] = (),
@@ -280,11 +280,18 @@ class MovementCapabilitySet:
         )
         from warhammer40k_core.engine.move_ability_choices import descriptors_for_move
 
-        _validate_bool("movement_is_surge", movement_is_surge)
-        move_abilities = descriptors_for_move(
-            normalized_keywords,
-            "" if movement_mode is None else movement_mode_from_token(movement_mode).value,
-            is_surge=movement_is_surge,
+        if displacement_kind is not None:
+            displacement_kind = model_displacement_kind_from_token(displacement_kind)
+        # Core 24.32 and 24.35. Scout and Surge reuse Normal path geometry
+        # without gaining the abilities of a Normal move.
+        move_abilities = (
+            ()
+            if displacement_kind
+            in (ModelDisplacementKind.SCOUT_MOVE, ModelDisplacementKind.SURGE_MOVE)
+            else descriptors_for_move(
+                normalized_keywords,
+                "" if movement_mode is None else movement_mode_from_token(movement_mode).value,
+            )
         )
         intrinsic_blockers = tuple(
             sorted(
@@ -459,7 +466,12 @@ class MovementCapabilitySet:
                 and (is_vehicle or is_monster)
             ),
             can_move_over_friendly_vehicle_monster_models=(
-                bool(move_abilities)
+                # Core 17.01 permits friendly transit for physical MONSTER/VEHICLE models.
+                (
+                    (is_monster or is_vehicle)
+                    and movement_mode in _VEHICLE_MONSTER_ENEMY_TRANSIT_MOVEMENT_MODES
+                )
+                or bool(move_abilities)
                 or _catalog_move_over_friendly_vehicle_monster_allowed(catalog_permissions)
             ),
             terrain_as_if_absent_height_inches=_max_terrain_height(catalog_permissions),
@@ -472,7 +484,8 @@ class MovementCapabilitySet:
                     catalog_friendly_model_permissions,
                     friendly_model_effect_permissions,
                 ),
-                intrinsic=intrinsic_blockers,
+                # Core 24.35 only excludes enemy models with the listed keywords.
+                intrinsic=(),
                 existing_permission=bool(
                     catalog_friendly_model_permissions or friendly_model_effect_permissions
                 ),
@@ -798,10 +811,7 @@ class MovementLegalityContext:
                 ability_index=ability_index,
                 ability_registry=ability_registry,
                 movement_mode=mode,
-                movement_is_surge=(
-                    model_displacement_kind_from_token(displacement_kind)
-                    is ModelDisplacementKind.SURGE_MOVE
-                ),
+                displacement_kind=model_displacement_kind_from_token(displacement_kind),
                 unit=unit,
                 model_instance_id=model_instance_id,
                 current_model_instance_ids=current_model_instance_ids,
@@ -905,8 +915,11 @@ class MovementLegalityContext:
         ):
             friendly_vehicle_monster_blockers = ()
         enemy_vehicle_monster_blockers: tuple[str, ...] = ()
-        if vehicle_monster_enemy_transit_applies and not (
-            fly_transit_applies and self.capabilities.can_move_through_enemy_models
+        # An independent grant has its own physical-model exclusions. Applying the
+        # default Monster/Vehicle list too would revoke permission under 24.35.
+        if (
+            vehicle_monster_enemy_transit_applies
+            and not self.capabilities.can_move_through_enemy_models
         ):
             enemy_vehicle_monster_blockers = enemy_vehicle_monster_model_ids
         return PathValidationContext(

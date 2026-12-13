@@ -1,5 +1,6 @@
 """FAQ movement clarifications through the actual accepted-distance consumer."""
 
+from dataclasses import replace
 from math import isclose
 
 import pytest
@@ -156,14 +157,19 @@ def test_friendly_vehicle_transit_preserves_faq_other_move_types(
         ruleset_descriptor=state.runtime_ruleset_descriptor(),
         movement_mode=mode,
         movement_phase_action=None,
-        displacement_kind=ModelDisplacementKind.NORMAL_MOVE,
+        displacement_kind={
+            MovementMode.NORMAL: ModelDisplacementKind.NORMAL_MOVE,
+            MovementMode.ADVANCE: ModelDisplacementKind.ADVANCE,
+            MovementMode.FALL_BACK: ModelDisplacementKind.FALL_BACK,
+            MovementMode.CHARGE: ModelDisplacementKind.CHARGE_MOVE,
+        }[mode],
         take_to_the_skies=skies,
         unit=unit,
         model_instance_id=unit.own_model_ids()[0],
         current_model_instance_ids=unit.own_model_ids(),
     )
     path = PathWitness.for_paths(((source.model_id, (Pose.at(10, 10), Pose.at(22, 10))),))
-    result = context.to_path_validation_context(
+    validation = context.to_path_validation_context(
         moving_model=source,
         witness=path,
         battlefield_width_inches=60,
@@ -171,8 +177,14 @@ def test_friendly_vehicle_transit_preserves_faq_other_move_types(
         friendly_models=(friend,),
         friendly_vehicle_monster_model_ids=(friend.model_id,),
         movement_distance_budget_inches=12,
-    ).validate()
-    assert result.is_valid is (skies or mode in (MovementMode.FALL_BACK, MovementMode.CHARGE))
+    )
+    # Core 17.01 covers Normal and Advance. FAQ 39 preserves other friendly transit.
+    result = validation.validate()
+    assert result.is_valid, result.violations
+    overlap = replace(
+        validation, witness=PathWitness.for_paths(((source.model_id, (source.pose, friend.pose)),))
+    )
+    assert not overlap.validate().is_valid
 
 
 def test_transient_enemy_engagement_during_surge_is_not_endpoint_engagement(

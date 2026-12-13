@@ -7,7 +7,11 @@ from typing import cast
 import pytest
 from tests.destruction_occurrence_fixture_helpers import begin_rule_model_destruction_for_fixture
 from tests.factions.world_eaters.berzerkers_v995_fixtures import staged_mirror_fight
-from tests.factions.world_eaters.brazen_butchers_v995 import pair_session, roster_and_catalog
+from tests.factions.world_eaters.brazen_butchers_v995 import (
+    muster_request,
+    pair_session,
+    roster_and_catalog,
+)
 from tests.psychic_modifier_helpers import pending_request, submit_fixture_request
 from tests.support.section04_fixtures import (
     choose,
@@ -25,6 +29,7 @@ from warhammer40k_core.core.attributes import CharacteristicValue
 from warhammer40k_core.core.detachment import StratagemDefinition
 from warhammer40k_core.core.weapon_profiles import AbilityKind, RangeProfileKind
 from warhammer40k_core.engine.army_mustering import validate_roster_legality
+from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.battle_shock import (
     BattleShockTestRequest,
     BattleShockTestRequestPayload,
@@ -62,7 +67,8 @@ from warhammer40k_core.engine.runtime_modifiers import (
     WoundRollModifierContext,
 )
 from warhammer40k_core.engine.stratagems import DECLINE_STRATAGEM_WINDOW_OPTION_ID
-from warhammer40k_core.engine.unit_factory import ModelInstance
+from warhammer40k_core.engine.unit_factory import ModelInstance, UnitFactory
+from warhammer40k_core.engine.wargear_selections import WargearSelection
 from warhammer40k_core.engine.weapon_abilities import cleave_rule_id, weapon_ability_int_value
 from warhammer40k_core.rules.objective_terminology import ObjectiveRuleScope
 from warhammer40k_core.rules.rule_compiler import compile_rule_source_text
@@ -71,6 +77,7 @@ from warhammer40k_core.rules.source_data import RuleSourceText
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     datasheet_keyword_lexicon_2026_06_14 as datasheet_keyword_lexicon,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_10
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_brazen_butchers_v995 as source,
 )
@@ -159,6 +166,78 @@ def test_october_points_and_catalog_inventory(
             + sum(row.points for row in request.enhancement_point_values)
             == 2_000
         )
+
+
+@pytest.mark.parametrize(
+    ("unit_count", "triple_cannon", "expected_cannons", "expected_cost"),
+    [
+        pytest.param(1, True, 3, 155, id="one-triple-cannon"),
+        pytest.param(2, True, 3, 155, id="two-triple-cannon"),
+        pytest.param(1, False, 1, 145, id="mixed-hades"),
+    ],
+)
+def test_forgefiend_mfm_prices_each_ectoplasma_cannon(
+    unit_count: int,
+    triple_cannon: bool,
+    expected_cannons: int,
+    expected_cost: int,
+) -> None:
+    roster, package = roster_and_catalog()
+    catalog = package.army_catalog
+    request = muster_request(roster, suffix="pricing")
+    datasheet_id = "000002638"
+    cannon_id = f"{datasheet_id}:ectoplasma-cannon"
+    hades_id = f"{datasheet_id}:hades-autocannon"
+    forgefiends = tuple(
+        selection for selection in request.unit_selections if selection.datasheet_id == datasheet_id
+    )[:unit_count]
+    head_swap = WargearSelection(
+        option_id=f"{datasheet_id}:ectoplasma-cannon-forgefiend-claws:option-2",
+        model_profile_id=f"{datasheet_id}:forgefiend",
+        wargear_ids=(cannon_id, f"{datasheet_id}:forgefiend-claws"),
+    )
+    loadout: tuple[WargearSelection, ...] = (head_swap,)
+    if triple_cannon:
+        arm_swap = WargearSelection(
+            option_id=f"{datasheet_id}:ectoplasma-cannons:option-1",
+            model_profile_id=head_swap.model_profile_id,
+            wargear_ids=(cannon_id,),
+        )
+        loadout = (*loadout, arm_swap)
+    forgefiends = tuple(replace(selection, wargear_selections=loadout) for selection in forgefiends)
+
+    calculation = calculate_mfm_army_points(
+        catalog=catalog,
+        request=replace(
+            request,
+            unit_selections=forgefiends,
+            points_source_package_id=None,
+            unit_points=(),
+            enhancement_assignments=(),
+            enhancement_point_values=(),
+        ),
+        source_package=mfm_2026_10.source_package(),
+    )
+    assert len(calculation.unit_lines) == unit_count
+    assert [
+        (line.unit_number, line.wargear_points, line.total_points)
+        for line in calculation.unit_lines
+    ] == [
+        (unit_number, expected_cannons * 5, expected_cost)
+        for unit_number in range(1, unit_count + 1)
+    ]
+    assert calculation.total_points == unit_count * expected_cost
+
+    factory = UnitFactory(catalog=catalog, model_geometries=package.model_geometries)
+    for selection in forgefiends:
+        unit = factory.instantiate_unit(
+            army_id=request.army_id,
+            selection=selection,
+            datasheet=catalog.datasheet_by_id(datasheet_id),
+        )
+        (model,) = unit.own_models
+        assert model.wargear_ids.count(cannon_id) == expected_cannons
+        assert model.wargear_ids.count(hades_id) == (0 if triple_cannon else 2)
 
 
 @pytest.mark.parametrize("unreviewed", ["khorne-daemonkin", "cult-of-blood"])

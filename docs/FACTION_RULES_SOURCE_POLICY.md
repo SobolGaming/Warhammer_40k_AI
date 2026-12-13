@@ -25,6 +25,13 @@ indexes, update snippets, search results, redirects, version-query parameters
 and other providers cannot authorize operative faction text through this policy.
 An update-feed statement can identify the selected snapshot only.
 
+For selected App-data 1008, the exact canonical URLs start with
+`https://www.40k.app/1008/factions/`, including the release feed
+`https://www.40k.app/1008/factions/updates`. The captured URL version and the
+audit version must match. This URL form supplies provenance for a review
+candidate. Admission still requires complete reviewed page evidence, the
+immutable audit digest and the existing authority registry and catalog pin.
+
 40k.app is a non-affiliated maintained mirror, not a Games Workshop website.
 Its authority is `project_authoritative_app_mirror`, never `official_primary`.
 Game Datamissions retains its approved Core Rules scope; adding a faction

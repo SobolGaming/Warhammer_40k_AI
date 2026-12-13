@@ -14,6 +14,9 @@ from warhammer40k_core.rules.rule_frequency_parser import (
     OPTIONAL_ABILITY_ACTIVATION_RE,
     OPTIONAL_ABILITY_EFFECT_CONTINUATION_RE,
 )
+from warhammer40k_core.rules.setup_reactive_parser import (
+    is_complete_current_setup_reactive_shoot_charge,
+)
 
 _POST_SHOOT_HIT_TARGET_SELECTION_RE = re.compile(
     r"\b(?:(?:in|during)\s+your\s+Shooting\s+phase,\s*)?"
@@ -228,7 +231,7 @@ def _setup_reactive_shoot_charge_final_index(
     max_final_index = min(len(spans) - 1, start_index + 4)
     for final_index in range(start_index + 1, max_final_index + 1):
         combined = normalized_text[current.start : spans[final_index].end]
-        if (
+        if is_complete_current_setup_reactive_shoot_charge(combined) or (
             _SETUP_REACTIVE_EITHER_RE.search(combined) is not None
             and _SETUP_REACTIVE_SHOOT_RE.search(combined) is not None
             and _SETUP_REACTIVE_CHARGE_RE.search(combined) is not None

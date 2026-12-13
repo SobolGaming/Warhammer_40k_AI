@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
@@ -143,6 +143,7 @@ class _SetupReactiveCandidate:
     range_limit_inches: int
     can_shoot: bool
     can_charge: bool
+    alternatives: tuple[_SetupReactiveCandidate, ...] = ()
 
     @property
     def action_option_ids(self) -> tuple[str, ...]:
@@ -417,6 +418,10 @@ def _setup_reactive_payload_factory(
 ) -> Callable[[str, str, str], JsonValue]:
     def _factory(request_id: str, decision_type: str, actor_id: str) -> JsonValue:
         payload = candidate.base_payload()
+        if candidate.alternatives:
+            payload["eligible_targets"] = validate_json_value(
+                [target.base_payload() for target in (candidate, *candidate.alternatives)]
+            )
         payload["request_id"] = _validate_identifier("request_id", request_id)
         payload["decision_type"] = _validate_identifier("decision_type", decision_type)
         payload["actor_id"] = _validate_identifier("actor_id", actor_id)
@@ -435,6 +440,17 @@ def _setup_reactive_options(
             payload=candidate.option_payload(CATALOG_SETUP_REACTIVE_SHOOT_CHARGE_DECLINE_OPTION_ID),
         )
     ]
+    if candidate.alternatives:
+        for choice in (replace(candidate, alternatives=()), *candidate.alternatives):
+            for action in _setup_reactive_options(choice, ruleset)[1:]:
+                options.append(
+                    replace(
+                        action,
+                        option_id=f"{action.option_id}:{choice.target_rules_unit_id}",
+                        label=f"{action.label} · {choice.target_rules_unit_id}",
+                    )
+                )
+        return tuple(options)
     if candidate.can_shoot:
         options.append(
             DecisionOption(
@@ -490,6 +506,30 @@ def _apply_setup_reactive_shoot(
     return status
 
 
+def setup_charge_suppressed(
+    index: AbilityCatalogIndex | None, payload: dict[str, JsonValue]
+) -> bool:
+    from warhammer40k_core.engine.catalog_rule_consumption import (
+        setup_charge_suppression,
+    )
+
+    if index is None:
+        raise GameLifecycleError("Setup charge requires its source ability index.")
+    record = _record_by_id_or_none(
+        index=index, record_id=_payload_string(payload, key="catalog_record_id")
+    )
+    if record is None or record.definition.source_id != payload.get("source_rule_id"):
+        raise GameLifecycleError("Setup charge source drift.")
+    ir = _setup_reactive_rule_ir_or_none(record)
+    if ir is None or ir.ir_hash() != payload.get("rule_ir_hash"):
+        raise GameLifecycleError("Setup charge clause drift.")
+    clause = ir.clauses[0]
+    suppression = setup_charge_suppression(clause)
+    if clause.clause_id != payload.get("clause_id") or suppression is None:
+        raise GameLifecycleError("Unsupported setup charge clause.")
+    return suppression
+
+
 def _apply_setup_reactive_charge(
     *,
     state: GameState,
@@ -501,6 +541,7 @@ def _apply_setup_reactive_charge(
     runtime_modifier_registry: RuntimeModifierRegistry,
     charge_target_restriction_hooks: ChargeTargetRestrictionHookRegistry,
 ) -> LifecycleStatus | None:
+    suppress = setup_charge_suppressed(ability_index, payload)
     source_unit_id = _payload_string(payload, key="source_unit_instance_id")
     target_unit_id = _payload_string(payload, key="target_unit_instance_id")
     source_unit = _unit_by_id(state=state, unit_instance_id=source_unit_id)
@@ -618,9 +659,15 @@ def _apply_setup_reactive_charge(
             CHARGE_MOVE_REQUIRED_TARGET_UNIT_INSTANCE_IDS_KEY: [],
             "target_unit_instance_id": target_unit_id,
             "charge_roll": validate_json_value(roll_result.to_payload()),
-            "charge_bonus_suppressed": True,
-            "suppressed_charge_bonus": "fights_first",
-            "suppressed_charge_bonus_effect_kind": FIGHTS_FIRST_CHARGE_EFFECT_KIND,
+            "charge_bonus_suppressed": suppress,
+            **(
+                {
+                    "suppressed_charge_bonus": "fights_first",
+                    "suppressed_charge_bonus_effect_kind": FIGHTS_FIRST_CHARGE_EFFECT_KIND,
+                }
+                if suppress
+                else {}
+            ),
             "source_context": validate_json_value(payload),
         },
     )
@@ -646,7 +693,7 @@ def _apply_setup_reactive_charge(
                     roll_result.reachable_target_distances_inches
                 ),
                 CHARGE_MOVE_REQUIRED_TARGET_UNIT_INSTANCE_IDS_KEY: [],
-                "charge_bonus_suppressed": True,
+                "charge_bonus_suppressed": suppress,
             }
         ),
     )
@@ -975,7 +1022,10 @@ def _setup_reactive_payload_drift_reason(
         return "setup_reactive_target_rules_unit_drift"
     trigger_event_id = _payload_string(payload, key="trigger_event_id")
     if decisions is not None and not any(
-        record.event_id == trigger_event_id for record in decisions.event_log.records
+        record.event_id == trigger_event_id and trigger_event_unit_id(record) == target_component_id
+        for record in setup_trigger_events(
+            state=state, decisions=decisions, active_player_id=player_id
+        )
     ):
         return "setup_reactive_trigger_event_missing"
     distance = _distance_from_model_to_rules_unit(

@@ -2,6 +2,8 @@
 # pyright: reportUnusedImport=false
 from __future__ import annotations
 
+from warhammer40k_core.engine.stealth import ignores_cover_applies
+
 from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
 from warhammer40k_core.engine.battlefield_visibility_context import battlefield_visibility_context
 from warhammer40k_core.engine.catalog_contextual_status_consumption import (
@@ -680,7 +682,9 @@ def approved_pre_hit_cover_sources(
 
     if (
         pool.weapon_profile.range_profile.kind is not RangeProfileKind.DISTANCE
-        or has_weapon_keyword(pool.weapon_profile, WeaponKeyword.IGNORES_COVER)
+        or ignores_cover_applies(
+            state=state, pool=pool, runtime_modifier_registry=runtime_modifier_registry
+        )
         or has_weapon_keyword(pool.weapon_profile, WeaponKeyword.TORRENT)
         or state.battlefield_state is None
     ):

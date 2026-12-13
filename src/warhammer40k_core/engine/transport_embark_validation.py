@@ -184,10 +184,14 @@ def resolve_embark(
         )
     if (
         cargo_model_count(
+            capacity_profile=active_cargo.capacity_profile,
             scenario=scenario,
             embarked_unit_instance_ids=active_cargo.embarked_unit_instance_ids,
         )
-        + len(rules_unit.alive_models())
+        + sum(
+            active_cargo.capacity_profile.occupied_slots(c.unit)
+            for c in rules_unit.living_components
+        )
         > active_cargo.capacity_profile.max_model_count
     ):
         violations.append(

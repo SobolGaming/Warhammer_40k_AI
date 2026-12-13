@@ -5,13 +5,8 @@ from __future__ import annotations
 from functools import partial
 from typing import TYPE_CHECKING, cast
 
-from warhammer40k_core.core.dice import (
-    DiceExpression,
-    DiceRollSpec,
-    DiceRollState,
-    DiceRollStatePayload,
-)
-from warhammer40k_core.engine.battle_shock_state import apply_direct_battle_shock_state
+from warhammer40k_core.core.dice import DiceExpression
+from warhammer40k_core.engine import unit_move_completed_hooks as hooks
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue, validate_json_value
@@ -22,6 +17,12 @@ from warhammer40k_core.engine.move_ability_choices import (
     descriptors_for_move,
     movement_ability_keywords,
 )
+from warhammer40k_core.engine.move_completed_mortal_wound_receipt import (
+    UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT,
+    move_mortal_damage_spec,
+    move_mortal_trigger_spec,
+)
+from warhammer40k_core.engine.move_completion_candidates import resolve_mortal_wound_effects
 from warhammer40k_core.engine.move_completion_rule_hooks import MoveCompletionRuleBinding
 from warhammer40k_core.engine.movement_proposals import (
     MOVEMENT_PROPOSAL_DECISION_TYPE,
@@ -32,18 +33,23 @@ from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.unit_move_completed_hooks import UnitMoveCompletedContext
-from warhammer40k_core.rules.movement_ability import MovementAbilityDescriptor
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    core_super_heavy_walker_2026_09 as source,
+    core_december_errata_2026 as source,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.core_december_errata_2026 import (
+    MovementAbilityDescriptor,
 )
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.army_mustering import ArmyDefinition
     from warhammer40k_core.engine.game_state import GameState
 
-MOVE_KEYWORD_ROLL_EVENT = "move_keyword_roll_resolved"
+MOVE_KEYWORD_ROLL_EVENT = hooks.UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_ROLLED_EVENT
 
 
-def move_keyword_completion_bindings() -> tuple[MoveCompletionRuleBinding, ...]:
+def move_keyword_completion_bindings(
+    armies: tuple[ArmyDefinition, ...],
+) -> tuple[MoveCompletionRuleBinding, ...]:
     return tuple(
         MoveCompletionRuleBinding(
             hook_id=f"{descriptor.descriptor_id}:completion",
@@ -53,6 +59,14 @@ def move_keyword_completion_bindings() -> tuple[MoveCompletionRuleBinding, ...]:
             resume=partial(_resume, descriptor),
         )
         for descriptor in source.movement_abilities()
+        if any(
+            any(descriptor.activation_keyword in model.keywords for model in unit.own_models)
+            or any(
+                ability.ability_id in descriptor.ability_ids for ability in unit.datasheet_abilities
+            )
+            for army in armies
+            for unit in army.units
+        )
     )
 
 
@@ -184,174 +198,129 @@ def _resume(
     decisions = context.decisions
     if decisions is None or participant not in _participants(descriptor, context):
         raise GameLifecycleError("Movement keyword completion participant drift.")
-    resolved = tuple(
-        event
-        for event in decisions.event_log.records
-        if event.event_type == MOVE_KEYWORD_ROLL_EVENT
+    effect = _completion_effect(
+        descriptor,
+        context.trigger_event_id,
+        context.triggering_player_id,
+        context.triggering_unit_instance_id,
+        participant.payload,
+    )
+    if any(
+        event.event_type == MOVE_KEYWORD_ROLL_EVENT
         and isinstance(event.payload, dict)
         and event.payload.get("trigger_event_id") == context.trigger_event_id
-    )
-    if resolved:
-        if len(resolved) != 1:
-            raise GameLifecycleError("Movement keyword completion roll is duplicated.")
+        and event.payload.get("hook_id") == effect.hook_id
+        for event in decisions.event_log.records
+    ):
         return None
     return TimingRuleCandidate(
-        participant=participant, activate=partial(_resolve, descriptor, context, participant)
+        participant=participant, activate=partial(resolve_mortal_wound_effects, context, (effect,))
     )
 
 
-def completion_roll_spec(
-    descriptor: MovementAbilityDescriptor, *, source_event_id: str, player_id: str
-) -> DiceRollSpec:
-    return DiceRollSpec(
-        expression=DiceExpression(quantity=1, sides=6),
-        reason=f"{descriptor.descriptor_id} optional movement keyword completion",
-        roll_type=f"move_keyword_completion.{descriptor.descriptor_id}.{source_event_id}",
-        actor_id=player_id,
-    )
-
-
-def _resolve(
+def _completion_effect(
     descriptor: MovementAbilityDescriptor,
-    context: UnitMoveCompletedContext,
-    participant: SequencingParticipant,
-) -> None:
-    state, decisions = context.state, context.decisions
-    if decisions is None or not isinstance(participant.payload, dict):
-        raise GameLifecycleError("Movement keyword completion requires its participant payload.")
-    roll = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log).roll(
-        completion_roll_spec(
-            descriptor,
-            source_event_id=context.trigger_event_id,
-            player_id=context.triggering_player_id,
+    trigger_id: str,
+    owner: str,
+    unit_id: str,
+    participant_payload: JsonValue,
+) -> hooks.UnitMoveCompletedMortalWoundEffect:
+    return hooks.UnitMoveCompletedMortalWoundEffect(
+        hook_id=f"{descriptor.descriptor_id}:completion",
+        source_id=descriptor.descriptor_id,
+        source_rule_id=descriptor.source_rule_id,
+        target_unit_instance_id=unit_id,
+        target_player_id=owner,
+        rolling_player_id=owner,
+        trigger_event_id=trigger_id,
+        source_rules_unit_instance_id=unit_id,
+        roll_threshold=descriptor.mortal_wound_trigger,
+        exact_trigger=True,
+        mortal_wounds_expression=DiceExpression(
+            quantity=1, sides=descriptor.mortal_wound_die_sides
         ),
-    )
-    result_id = f"{participant.participant_id}:result"
-    view = rules_unit_view_by_id(state=state, unit_instance_id=context.triggering_unit_instance_id)
-    state_update = "not_required"
-    if roll.current_total in descriptor.battle_shocked_roll_values and view.alive_models():
-        state_update = apply_direct_battle_shock_state(
-            state=state,
-            player_id=context.triggering_player_id,
-            unit_instance_id=view.unit_instance_id,
-            source_result_id=result_id,
-            battle_round=state.battle_round,
-            decisions=decisions,
-        )
-    decisions.event_log.append(
-        MOVE_KEYWORD_ROLL_EVENT,
-        {
-            "game_id": state.game_id,
-            "battle_round": state.battle_round,
-            "active_player_id": state.active_player_id,
-            "phase": context.completed_phase.value,
-            "player_id": context.triggering_player_id,
-            "unit_instance_id": view.unit_instance_id,
-            "source_rule_id": descriptor.source_rule_id,
-            "trigger_event_id": context.trigger_event_id,
-            "participant_id": participant.participant_id,
-            "result_id": result_id,
-            CHOICE_KEY: participant.payload[CHOICE_KEY],
-            "roll_state": validate_json_value(roll.to_payload()),
-            "state_update": state_update,
-        },
+        replay_payload={"trigger_comparison": "exact", "selection": participant_payload},
     )
 
 
-def validate_completion_roll_event(
-    *,
+def _validate_completion(
     state: GameState,
-    event_records: tuple[EventRecord, ...],
-    decision_records: tuple[DecisionRecord, ...],
-    event_index: int,
-) -> tuple[dict[str, JsonValue], DiceRollState]:
-    event = event_records[event_index]
-    payload = event.payload
-    if (
-        event.event_type != MOVE_KEYWORD_ROLL_EVENT
-        or not isinstance(payload, dict)
-        or set(payload)
-        != {
-            "game_id",
-            "battle_round",
-            "active_player_id",
-            "phase",
-            "player_id",
-            "unit_instance_id",
-            "source_rule_id",
-            "trigger_event_id",
-            "participant_id",
-            "result_id",
-            CHOICE_KEY,
-            "roll_state",
-            "state_update",
+    records: tuple[EventRecord, ...],
+    index: int,
+    effect: hooks.UnitMoveCompletedMortalWoundEffect,
+    source_context: dict[str, JsonValue],
+) -> None:
+    row = records[index]
+    payload = row.payload
+    if index == 0 or not isinstance(payload, dict):
+        raise GameLifecycleError("Movement grant lost its dice evidence.")
+    prefix = EventLog.from_payload([r.to_payload() for r in records[: index - 1]])
+    manager = DiceRollManager(state.private_rng_seed, event_log=prefix)
+    roll = manager.roll(move_mortal_trigger_spec(effect))
+    if prefix.records[-1] != records[index - 1]:
+        raise GameLifecycleError("Movement grant D6 differs from deterministic history.")
+    expected: dict[str, JsonValue] = {
+        "game_id": state.game_id,
+        "battle_round": source_context["battle_round"],
+        "phase": source_context["phase"],
+        "active_player_id": source_context["turn_player_id"],
+        "trigger_event_id": effect.trigger_event_id,
+        "movement_action": source_context["movement_action"],
+        "hook_id": effect.hook_id,
+        "effect_key": hooks._effect_key(effect),  # pyright: ignore[reportPrivateUsage]
+        "source_rule_id": effect.source_rule_id,
+        "target_unit_instance_id": effect.target_unit_instance_id,
+        "target_player_id": effect.target_player_id,
+        "rolling_player_id": effect.rolling_player_id,
+        "roll_threshold": effect.roll_threshold,
+        "maximum_total_mortal_wounds": None,
+        "mortal_wound_cap_group_id": None,
+        "trigger_roll": validate_json_value(roll.to_payload()),
+        "replay_payload": effect.replay_payload,
+    }
+    if payload != expected:
+        raise GameLifecycleError("Movement keyword completion source or dice drift.")
+    outcomes = [
+        item
+        for item in records[index + 1 :]
+        if item.event_type
+        in {
+            UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT,
+            hooks.UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_RESOLVED_EVENT,
+            hooks.UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_IGNORED_EVENT,
         }
-    ):
-        raise GameLifecycleError("Movement keyword roll event is invalid.")
-    sources = tuple(
-        (i, item)
-        for i, item in enumerate(event_records[:event_index])
-        if item.event_id == payload.get("trigger_event_id")
-    )
-    if len(sources) != 1:
-        raise GameLifecycleError("Movement keyword roll lost its completed move.")
-    source_index, source = sources[0]
-    choice = completion_choice(state=state, event=source, decision_records=decision_records)
-    if choice is None or not choice["selected"] or payload.get(CHOICE_KEY) != choice:
-        raise GameLifecycleError("Movement keyword roll lacks a selected finite grant.")
-    descriptor = choice_descriptor(choice)
-    source_payload = source.payload
-    if not isinstance(source_payload, dict):
-        raise GameLifecycleError("Movement keyword source payload is invalid.")
-    player_id = payload.get("player_id")
-    if not isinstance(player_id, str) or player_id not in state.player_ids:
-        raise GameLifecycleError("Movement keyword completion player drift.")
-    participant_id = f"{descriptor.descriptor_id}:{source.event_id}:completion"
-    if (
-        payload.get("game_id") != state.game_id
-        or payload.get("unit_instance_id") != choice["unit_instance_id"]
-        or payload.get("source_rule_id") != descriptor.source_rule_id
-        or payload.get("participant_id") != participant_id
-        or payload.get("result_id") != f"{participant_id}:result"
-        or any(
-            payload.get(key) != source_payload.get(key)
-            for key in ("battle_round", "phase", "active_player_id")
-        )
-    ):
-        raise GameLifecycleError("Movement keyword completion occurrence drift.")
-    raw_roll = payload.get("roll_state")
-    if not isinstance(raw_roll, dict):
-        raise GameLifecycleError("Movement keyword completion requires its dice evidence.")
-    roll = DiceRollState.from_payload(cast(DiceRollStatePayload, raw_roll))
-    expected_spec = completion_roll_spec(
-        descriptor, source_event_id=source.event_id, player_id=player_id
-    )
-    if (
-        roll.original_result.spec != expected_spec
-        or roll.rerolls
-        or roll.result_override is not None
-    ):
-        raise GameLifecycleError("Movement keyword completion dice authority drift.")
-    if (
-        event_index == 0
-        or event_records[event_index - 1].event_type != "dice_rolled"
-        or event_records[event_index - 1].payload != roll.original_result.to_payload()
-    ):
-        raise GameLifecycleError("Movement keyword completion lost its exact dice event.")
-    prefix = EventLog.from_payload([row.to_payload() for row in event_records[: event_index - 1]])
-    expected_roll = DiceRollManager(state.private_rng_seed, event_log=prefix).roll(expected_spec)
-    if roll != expected_roll:
-        raise GameLifecycleError(
-            "Movement keyword completion dice differs from deterministic history."
-        )
-    if any(
-        item.event_type == MOVE_KEYWORD_ROLL_EVENT
         and isinstance(item.payload, dict)
-        and item.payload.get("trigger_event_id") == source.event_id
-        for item in event_records[source_index + 1 : event_index]
+        and item.payload.get("effect_key") == expected["effect_key"]
+    ]
+    if roll.current_total != effect.roll_threshold:
+        if (
+            len(outcomes) != 1
+            or records[index + 1] != outcomes[0]
+            or outcomes[0].event_type != hooks.UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_IGNORED_EVENT
+            or outcomes[0].payload != {**expected, "ignored_reason": "trigger_roll_failed"}
+        ):
+            raise GameLifecycleError("Movement grant failed trigger disposition drift.")
+        return
+    damage_die = effect.mortal_wounds_expression
+    if not isinstance(damage_die, DiceExpression):
+        raise GameLifecycleError("Movement grant requires damage dice.")
+    prefix.append(row.event_type, payload)
+    damage = manager.roll(move_mortal_damage_spec(effect, damage_die))
+    pending = UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT
+    applied = hooks.UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_RESOLVED_EVENT
+    if (
+        index + 1 >= len(records)
+        or prefix.records[-1] != records[index + 1]
+        or tuple(item.event_type for item in outcomes)
+        not in ((pending,), (applied,), (pending, applied))
     ):
-        raise GameLifecycleError("Movement keyword completion roll is duplicated.")
-    return payload, roll
+        raise GameLifecycleError("Movement grant damage occurrence drift.")
+    expected["damage_roll"] = validate_json_value(damage.to_payload())
+    expected["mortal_wounds"] = damage.current_total
+    for outcome in outcomes:
+        detail = outcome.payload
+        if not isinstance(detail, dict) or any(detail.get(k) != v for k, v in expected.items()):
+            raise GameLifecycleError("Movement grant mortal wounds drift.")
 
 
 def validate_move_keyword_history(*, state: GameState, decisions: object) -> None:
@@ -378,14 +347,41 @@ def validate_move_keyword_history(*, state: GameState, decisions: object) -> Non
         elif event.event_type == TIMING_BATCH_EVENT_TYPE:
             batch = timing_batch_from_event(event)
             completed.update(batch.completed_participant_ids)
-        if event.event_type == MOVE_KEYWORD_ROLL_EVENT:
-            payload, _ = validate_completion_roll_event(
-                state=state,
-                event_records=records,
-                decision_records=decisions.records,
-                event_index=index,
-            )
-            resolved.add(cast(str, payload["participant_id"]))
+        if event.event_type == "move_keyword_roll_resolved":
+            raise GameLifecycleError("Unsupported superseded movement keyword effect.")
+        if event.event_type != MOVE_KEYWORD_ROLL_EVENT or not isinstance(event.payload, dict):
+            continue
+        if not any(
+            event.payload.get("hook_id") == f"{d.descriptor_id}:completion"
+            or event.payload.get("source_rule_id") == d.source_rule_id
+            for d in source.movement_abilities()
+        ):
+            continue
+        from warhammer40k_core.engine.move_completion_triggers import move_trigger_source_context
+
+        occurrence = tuple(
+            r for r in records[:index] if r.event_id == event.payload.get("trigger_event_id")
+        )
+        if len(occurrence) != 1:
+            raise GameLifecycleError("Movement keyword trigger missing.")
+        trigger = occurrence[0]
+        context = move_trigger_source_context(state=state, decisions=decisions, event=trigger)
+        choice = completion_choice(state=state, event=trigger, decision_records=decisions.records)
+        if choice is None or not choice["selected"]:
+            raise GameLifecycleError("Movement keyword completion lacks a selected grant.")
+        descriptor = choice_descriptor(choice)
+        identifier = f"{descriptor.descriptor_id}:{trigger.event_id}:completion"
+        if identifier not in required or identifier in resolved:
+            raise GameLifecycleError("Movement keyword completion duplicated or unexpected.")
+        effect = _completion_effect(
+            descriptor,
+            trigger.event_id,
+            cast(str, context["triggering_player_id"]),
+            cast(str, context["triggering_unit_instance_id"]),
+            {"trigger_event_id": trigger.event_id, CHOICE_KEY: choice},
+        )
+        _validate_completion(state, records, index, effect, context)
+        resolved.add(identifier)
     if any(identifier in completed and identifier not in resolved for identifier in required):
         raise GameLifecycleError("Completed movement keyword participant lost its required roll.")
 

@@ -269,6 +269,7 @@ _EDITION_SOURCE_PACKAGE_CLASSIFICATION = {
     "mfm_2026_06": "official_points_source",
     "mfm_2026_07": "official_points_source",
     "mfm_2026_10": "official_points_source",
+    "december_2026": "reviewed_v1008_faction_observations_rosters_and_official_points",
 }
 
 

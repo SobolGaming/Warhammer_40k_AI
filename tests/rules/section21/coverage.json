@@ -1044,9 +1044,10 @@
             },
             {
               "node": "tests/rules/section21/test_clarifications.py::test_friendly_vehicle_transit_preserves_faq_other_move_types",
-              "function_ast_sha256": "ff4df72f5ec7d2c07c135b155d742865184e81f464a6526ae641af67f339c823",
+              "function_ast_sha256": "6afd36bbbd81788f4421afe048ae2670a87896f143644d310e6f54688d9800b9",
               "assertions": [
-                "assert result.is_valid is (skies or mode in (MovementMode.FALL_BACK, MovementMode.CHARGE))"
+                "assert result.is_valid, result.violations",
+                "assert not overlap.validate().is_valid"
               ],
               "expected_exceptions": []
             },
@@ -1706,9 +1707,10 @@
       "semantic_assertions": [
         {
           "node": "tests/rules/section21/test_clarifications.py::test_friendly_vehicle_transit_preserves_faq_other_move_types",
-          "function_ast_sha256": "ff4df72f5ec7d2c07c135b155d742865184e81f464a6526ae641af67f339c823",
+          "function_ast_sha256": "6afd36bbbd81788f4421afe048ae2670a87896f143644d310e6f54688d9800b9",
           "assertions": [
-            "assert result.is_valid is (skies or mode in (MovementMode.FALL_BACK, MovementMode.CHARGE))"
+            "assert result.is_valid, result.violations",
+            "assert not overlap.validate().is_valid"
           ],
           "expected_exceptions": []
         }
@@ -2184,9 +2186,10 @@
       "semantic_assertions": [
         {
           "node": "tests/rules/section21/test_clarifications.py::test_friendly_vehicle_transit_preserves_faq_other_move_types",
-          "function_ast_sha256": "ff4df72f5ec7d2c07c135b155d742865184e81f464a6526ae641af67f339c823",
+          "function_ast_sha256": "6afd36bbbd81788f4421afe048ae2670a87896f143644d310e6f54688d9800b9",
           "assertions": [
-            "assert result.is_valid is (skies or mode in (MovementMode.FALL_BACK, MovementMode.CHARGE))"
+            "assert result.is_valid, result.violations",
+            "assert not overlap.validate().is_valid"
           ],
           "expected_exceptions": []
         }

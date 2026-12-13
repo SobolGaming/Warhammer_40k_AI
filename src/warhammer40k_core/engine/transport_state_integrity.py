@@ -54,7 +54,7 @@ def validate_transport_cargo_state_consistency(*, state: GameState) -> None:
                 )
             if not cargo_state.capacity_profile.allows_unit(embarked_unit):
                 raise GameLifecycleError("transport_cargo_states capacity profile rejects cargo.")
-            cargo_model_count += sum(model.is_alive for model in embarked_unit.own_models)
+            cargo_model_count += cargo_state.capacity_profile.occupied_slots(embarked_unit)
             rules_unit = rules_unit_view_from_armies(
                 armies=tuple(state.army_definitions), unit_instance_id=embarked_unit_id
             )

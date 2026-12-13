@@ -11,7 +11,6 @@ from warhammer40k_core.rules.faction_source_governance import (
     FactionSourceError,
     validate_faction_source_audit_bytes,
 )
-from warhammer40k_core.rules.faction_source_package import faction_source_package_from_audit
 from warhammer40k_core.rules.source_evidence import RuleSourcePackage
 from warhammer40k_core.rules.source_overlay import (
     SourceOverlayError,
@@ -19,6 +18,8 @@ from warhammer40k_core.rules.source_overlay import (
     SourceOverlayPackPayload,
     SourceReleaseManifest,
 )
+
+from . import mfm_2026_12
 
 ARTIFACT_NAME = "aeldari_banshee_eldrad_2026_11.overlay-pack.json"
 
@@ -51,7 +52,7 @@ def source_release_manifest() -> SourceReleaseManifest:
 
 AUDIT_ARTIFACT_NAME = "aeldari_banshee_eldrad_2026_11.audit.json"
 AUDIT_SHA256 = "51e632f19ebf8a2d8537946f5267a9fe19c4eeba9c632129f172e940dd098108"
-SOURCE_PACKAGE_NAME = "reviewed-aeldari-banshee-eldrad-observations-2026-11"
+SOURCE_PACKAGE_NAME = mfm_2026_12.FACTION_PACKAGE_NAME
 
 
 def source_audit_from_json_bytes(raw: bytes) -> FactionSourceAudit:
@@ -69,4 +70,4 @@ def source_audit() -> FactionSourceAudit:
 
 @cache
 def source_package() -> RuleSourcePackage:
-    return faction_source_package_from_audit(source_audit(), package_name=SOURCE_PACKAGE_NAME)
+    return mfm_2026_12.registered_observations(source_audit())

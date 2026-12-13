@@ -1,6 +1,7 @@
 """Bind the offered charge-end trade of Fights First for attack rerolls."""
 
 from warhammer40k_core.core.dice import RerollComponentSelectionPolicy, RerollPermission
+from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.effects import EffectExpiration
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.fights_first import FIGHTS_FIRST_SUPPRESSION_EFFECT_KIND
@@ -40,11 +41,15 @@ def reroll_binding() -> AttackRerollPermissionBinding:
     )
 
 
+def registers_for(army: ArmyDefinition) -> bool:
+    return source.LEGION_OF_EXCESS in army.detachment_selection.detachment_ids
+
+
 def _owns_trigger(context: UnitMoveCompletedContext) -> bool:
     if context.movement_action != "charge_move":
         return False
     army = context.state.army_definition_for_player(context.triggering_player_id)
-    return army is not None and source.LEGION_OF_EXCESS in army.detachment_selection.detachment_ids
+    return army is not None and registers_for(army)
 
 
 def _grant(context: UnitMoveCompletedContext) -> MoveCompletionEffectGrant | None:

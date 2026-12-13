@@ -11,12 +11,13 @@ from warhammer40k_core.rules.faction_source_governance import (
     FactionSourceError,
     validate_faction_source_audit_bytes,
 )
-from warhammer40k_core.rules.faction_source_package import faction_source_package_from_audit
 from warhammer40k_core.rules.source_evidence import RuleSourcePackage
+
+from . import mfm_2026_12
 
 AUDIT_ARTIFACT_NAME = "daemons_next_three_2026_11.audit.json"
 AUDIT_SHA256 = "ef49da41af68b0e862ca9b88cc4f08259ec124638ac69cf64283ea186012a6bd"
-SOURCE_PACKAGE_NAME = "reviewed-daemons-next-three-observations-2026-11"
+SOURCE_PACKAGE_NAME = mfm_2026_12.FACTION_PACKAGE_NAME
 SOURCE_VERSION = "reviewed-2026-11-04"
 KEYWORD_SOURCE_IDS = (
     ("000001112", "faction-app:chaos-daemons:datasheet:flesh-hounds"),
@@ -57,4 +58,4 @@ def source_audit() -> FactionSourceAudit:
 
 @cache
 def source_package() -> RuleSourcePackage:
-    return faction_source_package_from_audit(source_audit(), package_name=SOURCE_PACKAGE_NAME)
+    return mfm_2026_12.registered_observations(source_audit())

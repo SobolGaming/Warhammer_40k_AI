@@ -43,6 +43,7 @@ from warhammer40k_core.rules.mission_pack_import import (
     chapter_approved_2026_27_mission_pack,
     stage4_pickup_mission_packs,
     warhammer_event_companion_2026_07_mission_pack,
+    warhammer_event_companion_2026_12_mission_pack,
 )
 
 _SUPPORTED_CONTROL_OBJECTIVE_PRIMARY_CONDITIONS = frozenset(
@@ -462,6 +463,11 @@ def _validate_custom_terrain_feature_provenance(
             )
 
 
+def current_tournament_mission_pack() -> MissionPackDefinition:
+    """Default for new Tournament Companion games. Replays resolve their recorded ID."""
+    return warhammer_event_companion_2026_12_mission_pack()
+
+
 def supported_mission_packs() -> tuple[MissionPackDefinition, ...]:
     """Return the explicit mission-pack inventory accepted by the engine.
 
@@ -471,6 +477,7 @@ def supported_mission_packs() -> tuple[MissionPackDefinition, ...]:
 
     return (
         chapter_approved_2026_27_mission_pack(),
+        current_tournament_mission_pack(),
         warhammer_event_companion_2026_07_mission_pack(),
         *stage4_pickup_mission_packs(),
     )

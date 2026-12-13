@@ -65,6 +65,7 @@ from warhammer40k_core.engine.charge_declaration_hooks import (
     ChargeDeclarationHookBinding,
     ChargeDeclarationHookRegistry,
 )
+from warhammer40k_core.engine.command_leadership import CommandLeadership
 from warhammer40k_core.engine.command_phase_start_hooks import (
     CommandPhaseStartHookBinding,
     CommandPhaseStartHookRegistry,
@@ -236,7 +237,16 @@ from warhammer40k_core.engine.unit_move_completed_hooks import (
     UnitMoveCompletedMortalWoundHookBinding,
     UnitMoveCompletedMortalWoundHookRegistry,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    december_command_grants_2026 as command_grants,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import faction_execution_2026_27
+
+COMMAND_POLICY = CommandLeadership(
+    strategic_commander=command_grants.STRATEGIC_COMMANDER,
+    tactical_leader=command_grants.TACTICAL_LEADER,
+    tactical_source_rule_id=command_grants.TACTICAL_SOURCE_RULE_ID,
+)
 
 DEFAULT_RUNTIME_CONTENT_CONTRIBUTION_ID = "runtime-content:module-default"
 EMPTY_NAMED_HANDLERS: Mapping[str, FactionRuleNamedHandler] = MappingProxyType({})
@@ -1307,6 +1317,7 @@ class RuntimeContentBundle:
                 *generic_detachment_rule_effects.battle_formation_hook_bindings(
                     activation,
                     records,
+                    rule_ir_resolver=rule_ir_resolver,
                 ),
                 *generic_rule_lifecycle_hooks.battle_formation_hook_bindings(
                     activation=activation,
@@ -1334,6 +1345,7 @@ class RuntimeContentBundle:
         )
         battle_round_start_hook_registry = BattleRoundStartHookRegistry.from_bindings(
             (
+                *COMMAND_POLICY.round_bindings(validated_armies),
                 *catalog_runtime_hooks.battle_round_start_hook_bindings(
                     ability_indexes_by_player_id=ability_indexes_by_player_id,
                     armies=validated_armies,
@@ -1417,6 +1429,7 @@ class RuntimeContentBundle:
                 *generic_rule_lifecycle_hooks.advance_eligibility_hook_bindings(
                     activation=activation,
                     execution_records=records,
+                    rule_ir_resolver=rule_ir_resolver,
                 ),
                 *_contribution_values(vc, lambda c: c.advance_eligibility_hook_bindings),
             )
@@ -1424,7 +1437,11 @@ class RuntimeContentBundle:
         advance_move_hook_registry = AdvanceMoveHookRegistry.from_bindings(
             catalog_rules.advance_move_hook_bindings()
             + catalog_generic_hooks.advance(ability_indexes_by_player_id, validated_armies)
-            + amh.advance_move_hook_bindings(activation=activation, execution_records=records)
+            + amh.advance_move_hook_bindings(
+                activation=activation,
+                execution_records=records,
+                rule_ir_resolver=rule_ir_resolver,
+            )
             + _contribution_values(vc, lambda c: c.advance_move_hook_bindings)
         )
         fall_back_hook_registry = FallBackEligibilityHookRegistry.from_bindings(
@@ -1436,6 +1453,7 @@ class RuntimeContentBundle:
                 *generic_rule_lifecycle_hooks.fall_back_eligibility_hook_bindings(
                     activation=activation,
                     execution_records=records,
+                    rule_ir_resolver=rule_ir_resolver,
                 ),
                 *_contribution_values(
                     validated_contributions,
@@ -1452,6 +1470,7 @@ class RuntimeContentBundle:
                 *generic_rule_lifecycle_hooks.movement_end_surge_hook_bindings(
                     activation=activation,
                     execution_records=records,
+                    rule_ir_resolver=rule_ir_resolver,
                 ),
                 *_contribution_values(
                     validated_contributions,
@@ -1464,6 +1483,7 @@ class RuntimeContentBundle:
                 *generic_rule_lifecycle_hooks.reserve_arrival_distance_hook_bindings(
                     activation=activation,
                     execution_records=records,
+                    rule_ir_resolver=rule_ir_resolver,
                 ),
                 *_contribution_values(
                     validated_contributions,
@@ -1497,6 +1517,7 @@ class RuntimeContentBundle:
                     *generic_rule_lifecycle_hooks.mortal_wound_feel_no_pain_hook_bindings(
                         activation=activation,
                         execution_records=records,
+                        rule_ir_resolver=rule_ir_resolver,
                     ),
                     *_contribution_values(
                         validated_contributions,
@@ -1522,6 +1543,7 @@ class RuntimeContentBundle:
                     *generic_rule_lifecycle_hooks.shooting_target_restriction_hook_bindings(
                         activation=activation,
                         execution_records=records,
+                        rule_ir_resolver=rule_ir_resolver,
                     ),
                     *_contribution_values(
                         validated_contributions,
@@ -1561,6 +1583,7 @@ class RuntimeContentBundle:
                     *generic_rule_lifecycle_hooks.shooting_unit_selected_grant_hook_bindings(
                         activation=activation,
                         execution_records=records,
+                        rule_ir_resolver=rule_ir_resolver,
                     ),
                     *_contribution_values(
                         validated_contributions,
@@ -1576,6 +1599,7 @@ class RuntimeContentBundle:
                 *generic_rule_lifecycle_hooks.attack_sequence_completed_hook_bindings(
                     activation=activation,
                     execution_records=records,
+                    rule_ir_resolver=rule_ir_resolver,
                 ),
                 *catalog_post_shoot_hit_target_status_hook_bindings(
                     ability_indexes_by_player_id=ability_indexes_by_player_id,
@@ -1635,6 +1659,7 @@ class RuntimeContentBundle:
                 *generic_rule_lifecycle_hooks.fight_unit_selected_grant_hook_bindings(
                     activation=activation,
                     execution_records=records,
+                    rule_ir_resolver=rule_ir_resolver,
                 ),
                 *catalog_rules.fight_unit_selected_grant_bindings(),
                 *catalog_selected_fight_risk.fight_unit_selected_grant_bindings(),
@@ -1654,6 +1679,7 @@ class RuntimeContentBundle:
                     *generic_rule_lifecycle_hooks.phase_end_objective_control_hook_bindings(
                         activation=activation,
                         execution_records=records,
+                        rule_ir_resolver=rule_ir_resolver,
                     ),
                     *_contribution_values(
                         validated_contributions,
@@ -1668,6 +1694,7 @@ class RuntimeContentBundle:
                 *generic_rule_lifecycle_hooks.stratagem_cost_choice_hook_bindings(
                     activation=activation,
                     execution_records=records,
+                    rule_ir_resolver=rule_ir_resolver,
                 ),
                 *_contribution_values(
                     validated_contributions,
@@ -1677,10 +1704,12 @@ class RuntimeContentBundle:
         )
         stratagem_cost_modifier_registry = StratagemCostModifierRegistry.from_bindings(
             (
+                *COMMAND_POLICY.cost_bindings(validated_armies),
                 *catalog_cp.stratagem_cost_modifier_bindings(),
                 *generic_rule_lifecycle_hooks.stratagem_cost_modifier_bindings(
                     activation=activation,
                     execution_records=records,
+                    rule_ir_resolver=rule_ir_resolver,
                 ),
                 *_contribution_values(
                     validated_contributions,
@@ -1781,6 +1810,7 @@ class RuntimeContentBundle:
             + generic_rule_lifecycle_hooks.weapon_profile_modifier_bindings(
                 activation=activation,
                 execution_records=records,
+                rule_ir_resolver=rule_ir_resolver,
             )
             + generic_enhancement_aura_weapon_profile_modifier_bindings(
                 activation=activation,
@@ -1893,7 +1923,9 @@ class RuntimeContentBundle:
             unit_move_completed_battle_shock_hook_registry=(
                 unit_move_completed_battle_shock_hook_registry
             ),
-            move_completion_rule_registry=_unit_move_completed.move_completion_rule_registry(),
+            move_completion_rule_registry=_unit_move_completed.move_completion_rule_registry(
+                validated_armies
+            ),
             mortal_wound_feel_no_pain_hook_registry=mortal_wound_feel_no_pain_hook_registry,
             charge_declaration_hook_registry=charge_declaration_hook_registry,
             shooting_target_restriction_hook_registry=shooting_target_restriction_hook_registry,

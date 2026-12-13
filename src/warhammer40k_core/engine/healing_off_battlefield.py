@@ -13,6 +13,7 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.reserves import ReserveStatus
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.transport_cargo_membership import reserve_state_with_updated_cargo
+from warhammer40k_core.engine.transport_keyword_eligibility import slots_for_model
 from warhammer40k_core.engine.transports import TransportCargoState
 
 if TYPE_CHECKING:
@@ -106,7 +107,10 @@ def apply_off_battlefield_revival(
     )
     if cargo is not None:
         count = _cargo_model_count(state, cargo)
-        if count >= cargo.capacity_profile.max_model_count:
+        if (
+            count + slots_for_model(cargo.capacity_profile.model_capacity, model.keyword_assignment)
+            > cargo.capacity_profile.max_model_count
+        ):
             return HealingStep(
                 step_index=effect.next_step_index(),
                 step_kind=HealingStepKind.REVIVE_MODEL_DESTROYED_NO_CAPACITY,
@@ -218,9 +222,10 @@ def validate_off_battlefield_step(
         count = location["occupied_model_count"]
         if type(count) is not int or count < 0:
             raise GameLifecycleError("Embarked revival capacity evidence is invalid.")
-        if (count >= cargo.capacity_profile.max_model_count) != (
-            step.step_kind is HealingStepKind.REVIVE_MODEL_DESTROYED_NO_CAPACITY
-        ):
+        if (
+            count + slots_for_model(cargo.capacity_profile.model_capacity, model.keyword_assignment)
+            > cargo.capacity_profile.max_model_count
+        ) != (step.step_kind is HealingStepKind.REVIVE_MODEL_DESTROYED_NO_CAPACITY):
             raise GameLifecycleError("Embarked revival capacity outcome drifted.")
 
     expected = (
@@ -236,7 +241,6 @@ def validate_off_battlefield_step(
 
 def _cargo_model_count(state: GameState, cargo: TransportCargoState) -> int:
     return sum(
-        model.is_alive
+        cargo.capacity_profile.occupied_slots(unit_by_id(state=state, unit_instance_id=unit_id))
         for unit_id in cargo.embarked_unit_instance_ids
-        for model in unit_by_id(state=state, unit_instance_id=unit_id).own_models
     )

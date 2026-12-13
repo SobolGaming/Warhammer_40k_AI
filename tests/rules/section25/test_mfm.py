@@ -214,6 +214,7 @@ def _current_mfm_catalog(
     )
 
 
+# July-to-October regression controls outside the reviewed December faction set.
 def test_current_mfm_default_prices_repeated_units_and_detachment_disposition(
     section25_catalog: ArmyCatalog,
 ) -> None:
@@ -228,11 +229,17 @@ def test_current_mfm_default_prices_repeated_units_and_detachment_disposition(
     old = calculate_mfm_army_points(
         catalog=catalog, request=roster, source_package=mfm_2026_07.source_package()
     )
-    current = calculate_mfm_army_points(catalog=catalog, request=roster)
+    current = calculate_mfm_army_points(
+        catalog=catalog, request=roster, source_package=mfm_2026_10.source_package()
+    )
     assert [line.total_points for line in old.unit_lines] == [165, 165, 175]
     assert [line.total_points for line in current.unit_lines] == [165, 165, 185]
     assert all("gw-11e-mfm-2026-10:" in line.source_ids[0] for line in current.unit_lines)
-    overlaid = catalog_with_mfm_points(catalog=catalog, faction_id=catalog.factions[0].faction_id)
+    overlaid = catalog_with_mfm_points(
+        catalog=catalog,
+        faction_id=catalog.factions[0].faction_id,
+        source_package=mfm_2026_10.source_package(),
+    )
     assert overlaid.detachments[0].detachment_point_cost == 3
     assert overlaid.detachments[0].force_disposition_ids == ("priority-assets", "take-and-hold")
     historical = catalog_with_mfm_points(
@@ -280,11 +287,17 @@ def test_current_mfm_default_enhancement_points_reach_roster_total(
     old = calculate_mfm_army_points(
         catalog=catalog, request=roster, source_package=mfm_2026_07.source_package()
     )
-    current = calculate_mfm_army_points(catalog=catalog, request=roster)
+    current = calculate_mfm_army_points(
+        catalog=catalog, request=roster, source_package=mfm_2026_10.source_package()
+    )
     assert old.enhancement_lines[0].points == 35
     assert current.enhancement_lines[0].points == 45
     assert current.total_points == current.unit_lines[0].total_points + 45
-    overlay = catalog_with_mfm_points(catalog=catalog, faction_id=catalog.factions[0].faction_id)
+    overlay = catalog_with_mfm_points(
+        catalog=catalog,
+        faction_id=catalog.factions[0].faction_id,
+        source_package=mfm_2026_10.source_package(),
+    )
     assert overlay.enhancements[0].points == 45
 
 
@@ -376,7 +389,9 @@ def test_current_mfm_new_wargear_surcharge_prices_selected_equipment(
     historical = calculate_mfm_army_points(
         catalog=catalog, request=roster, source_package=mfm_2026_07.source_package()
     )
-    current = calculate_mfm_army_points(catalog=catalog, request=roster)
+    current = calculate_mfm_army_points(
+        catalog=catalog, request=roster, source_package=mfm_2026_10.source_package()
+    )
     assert historical.unit_lines[0].wargear_points == 0
     assert current.unit_lines[0].wargear_points == 10
     assert current.total_points == current.unit_lines[0].base_points + 10
@@ -396,7 +411,11 @@ def test_current_mfm_detachment_cost_replaces_previous_charge(
         faction_id=catalog.factions[0].faction_id,
         source_package=mfm_2026_07.source_package(),
     )
-    current = catalog_with_mfm_points(catalog=catalog, faction_id=catalog.factions[0].faction_id)
+    current = catalog_with_mfm_points(
+        catalog=catalog,
+        faction_id=catalog.factions[0].faction_id,
+        source_package=mfm_2026_10.source_package(),
+    )
     assert historical.detachments[0].detachment_point_cost == 2
     assert current.detachments[0].detachment_point_cost == 1
     assert current.detachments[0].force_disposition_ids == ("take-and-hold",)
@@ -448,6 +467,7 @@ def test_current_mfm_new_attachment_permissions_reach_real_mustering(
     with pytest.raises(ArmyMusteringError):
         muster_army(catalog=historical, request=roster)
     current = catalog_with_mfm_attachment_allowances(
+        source_package=mfm_2026_10.source_package(),
         catalog=catalog,
         faction_id=catalog.factions[0].faction_id,
     )
@@ -511,7 +531,9 @@ def test_current_vyper_source_title_reaches_mfm_points(
             ),
         ),
     )
-    line = calculate_mfm_army_points(catalog=catalog, request=roster).unit_lines[0]
+    line = calculate_mfm_army_points(
+        catalog=catalog, request=roster, source_package=mfm_2026_10.source_package()
+    ).unit_lines[0]
     assert (line.datasheet_id, line.mfm_unit_record_id, line.mfm_unit_id) == (
         "000000605",
         "units-vyper",
@@ -525,9 +547,13 @@ def test_current_vyper_source_title_reaches_mfm_points(
     )
     assert all(source.startswith("gw-11e-mfm-2026-10:") for source in line.source_ids)
     assert line.roster_unit_point_value().points == points
-    overlaid = catalog_with_mfm_attachment_allowances(catalog=catalog, faction_id="AE")
+    overlaid = catalog_with_mfm_attachment_allowances(
+        catalog=catalog, faction_id="AE", source_package=mfm_2026_10.source_package()
+    )
     assert overlaid.datasheets == catalog.datasheets
-    assert calculate_mfm_army_points(catalog=overlaid, request=roster).unit_lines == (line,)
+    assert calculate_mfm_army_points(
+        catalog=overlaid, request=roster, source_package=mfm_2026_10.source_package()
+    ).unit_lines == (line,)
 
     # The source correction does not install plural guessing in the shared resolver.
     stale = replace(
@@ -538,7 +564,9 @@ def test_current_vyper_source_title_reaches_mfm_points(
         ),
     )
     with pytest.raises(ArmyPointsError, match="mapping did not resolve"):
-        calculate_mfm_army_points(catalog=stale, request=roster)
+        calculate_mfm_army_points(
+            catalog=stale, request=roster, source_package=mfm_2026_10.source_package()
+        )
 
 
 def test_current_vyper_title_preserves_model_and_rule_identity(vyper_catalog: ArmyCatalog) -> None:

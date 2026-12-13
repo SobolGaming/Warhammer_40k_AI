@@ -19,6 +19,10 @@ from warhammer40k_core.engine.effects import (
 )
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.activation import RuntimeContentActivation
+from warhammer40k_core.engine.faction_rule_execution import (
+    FactionRuleIrResolver,
+    default_faction_rule_ir_resolver,
+)
 from warhammer40k_core.engine.fight_order import FIGHTS_FIRST_EFFECT_KIND
 from warhammer40k_core.engine.generic_rule_ability_registry_defaults import (
     DEFAULT_GENERIC_RULE_ABILITY_REGISTRY,
@@ -52,7 +56,6 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_coverage_2026_27,
     faction_execution_2026_27,
-    faction_rule_ir_promotion_2026_07,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_more_dakka_ir_support_2026_27 as more_dakka_ir,
@@ -152,6 +155,7 @@ def generic_detachment_rule_battle_formation_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[BattleFormationHookBinding, ...]:
     if type(activation) is not RuntimeContentActivation:
         raise GameLifecycleError("Generic detachment bindings require activation.")
@@ -166,9 +170,7 @@ def generic_detachment_rule_battle_formation_hook_bindings(
             continue
         if record.detachment_id not in selected_detachment_ids:
             continue
-        rule_ir = faction_rule_ir_promotion_2026_07.current_rule_ir_by_coverage_descriptor_id(
-            record.coverage_descriptor_id
-        )
+        rule_ir = rule_ir_resolver(record.coverage_descriptor_id)
         if (
             record.coverage_descriptor_id not in _BATTLE_FORMATION_DETACHMENT_RULE_DESCRIPTOR_IDS
             and not _record_has_keyword_scoped_advance_reroll(record=record, rule_ir=rule_ir)
@@ -188,10 +190,13 @@ def generic_detachment_rule_battle_formation_hook_bindings(
 def battle_formation_hook_bindings(
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    *,
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[BattleFormationHookBinding, ...]:
     return generic_detachment_rule_battle_formation_hook_bindings(
         activation=activation,
         execution_records=execution_records,
+        rule_ir_resolver=rule_ir_resolver,
     )
 
 

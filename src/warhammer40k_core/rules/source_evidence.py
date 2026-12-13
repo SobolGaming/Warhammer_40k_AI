@@ -339,6 +339,7 @@ class RuleEvidenceRecord:
             source_url=self.source_url,
             authority=self.authority,
             project_authority_policy_id=self.project_authority_policy_id,
+            app_version=self.app_version,
         )
         if self.authority == "project_authoritative_app_mirror":
             _validate_project_authoritative_mirror_registry(self)
@@ -779,6 +780,7 @@ def _validate_mirror_provider(
     source_url: str,
     authority: RuleEvidenceAuthority,
     project_authority_policy_id: str | None,
+    app_version: str | None,
 ) -> None:
     if provider_name not in _MAINTAINED_APP_MIRROR_PROVIDERS:
         raise RuleEvidenceError("A maintained App-mirror provider is unsupported.")
@@ -786,7 +788,7 @@ def _validate_mirror_provider(
         if provider_name != "40k.app":
             raise RuleEvidenceError("Faction policy only authorizes reviewed 40k.app observations.")
         try:
-            faction_source_url_identity(source_url)
+            faction_source_url_identity(source_url, app_version=app_version)
         except FactionSourceError as exc:
             raise RuleEvidenceError(str(exc)) from exc
         return

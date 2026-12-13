@@ -2,6 +2,8 @@
 # pyright: reportUnusedImport=false
 from __future__ import annotations
 
+from warhammer40k_core.engine.stealth import ignores_cover_applies
+
 from warhammer40k_core.engine.retained_attack_permissions import RETAINED_ATTACK_REACTION_KINDS
 
 from typing import TYPE_CHECKING
@@ -148,9 +150,8 @@ def _save_options_for_allocation(
         if pool.weapon_profile.range_profile.kind is RangeProfileKind.DISTANCE
         else None
     )
-    if has_weapon_keyword(
-        pool.weapon_profile,
-        WeaponKeyword.IGNORES_COVER,
+    if ignores_cover_applies(
+        state=state, pool=pool, runtime_modifier_registry=runtime_modifier_registry
     ) or _target_has_effect_cover_denial(
         state=state,
         target_unit_instance_id=pool.target_unit_instance_id,

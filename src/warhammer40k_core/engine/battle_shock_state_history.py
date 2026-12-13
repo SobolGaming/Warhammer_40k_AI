@@ -76,7 +76,6 @@ def validate_battle_shock_state_history(
             event.event_type
             in {
                 _BATTLE_SHOCK_RESOLVED_EVENT,
-                "move_keyword_roll_resolved",
                 COMBAT_DISEMBARK_BATTLE_SHOCK_EVENT,
             }
             or is_emergency_disembark_completion(event)
@@ -174,21 +173,6 @@ def _replay_battle_shock_state_until(
             )
 
             replay_combat_disembark_battle_shock(
-                state=state,
-                event_records=event_records,
-                decision_records=decision_records,
-                event_index=event_index,
-                replayed_states=replayed_states,
-                owner_by_unit_id=owner_by_unit_id,
-                model_ids_by_unit_id=model_ids_by_unit_id,
-            )
-            continue
-        if event.event_type == "move_keyword_roll_resolved":
-            from warhammer40k_core.engine.direct_battle_shock_history import (
-                replay_direct_battle_shock,
-            )
-
-            replay_direct_battle_shock(
                 state=state,
                 event_records=event_records,
                 decision_records=decision_records,

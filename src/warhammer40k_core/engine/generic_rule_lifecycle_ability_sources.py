@@ -3,6 +3,10 @@ from __future__ import annotations
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.faction_content.activation import RuntimeContentActivation
+from warhammer40k_core.engine.faction_rule_execution import (
+    FactionRuleIrResolver,
+    default_faction_rule_ir_resolver,
+)
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.generic_rule_ability_effects import rule_ir_grants_any_ability
 from warhammer40k_core.engine.generic_rule_ability_registry import GenericRuleAbilitySource
@@ -11,7 +15,6 @@ from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRError
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_coverage_2026_27,
     faction_execution_2026_27,
-    faction_rule_ir_promotion_2026_07,
 )
 
 _Phase17FExecutionRecord = faction_execution_2026_27.Phase17FExecutionRecord
@@ -24,6 +27,7 @@ def generic_rule_ability_sources(
     execution_records: tuple[_Phase17FExecutionRecord, ...],
     coverage_descriptor_id: str,
     ability_ids: tuple[str, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[GenericRuleAbilitySource, ...]:
     if type(activation) is not RuntimeContentActivation:
         raise GameLifecycleError("Generic RuleIR ability bindings require activation.")
@@ -51,16 +55,18 @@ def generic_rule_ability_sources(
             continue
         if record.detachment_id not in selected_detachment_ids:
             continue
-        rule_ir = _rule_ir_for_record(record)
+        rule_ir = _rule_ir_for_record(record, rule_ir_resolver=rule_ir_resolver)
         if rule_ir_grants_any_ability(rule_ir, abilities=ability_ids):
             sources.append(GenericRuleAbilitySource(record=record, rule_ir=rule_ir))
     return tuple(sorted(sources, key=lambda source: source.record.execution_id))
 
 
-def _rule_ir_for_record(record: _Phase17FExecutionRecord) -> RuleIR:
-    rule_ir = faction_rule_ir_promotion_2026_07.current_rule_ir_by_coverage_descriptor_id(
-        record.coverage_descriptor_id
-    )
+def _rule_ir_for_record(
+    record: _Phase17FExecutionRecord,
+    *,
+    rule_ir_resolver: FactionRuleIrResolver,
+) -> RuleIR:
+    rule_ir = rule_ir_resolver(record.coverage_descriptor_id)
     _validate_record_rule_ir_hash(record=record, rule_ir=rule_ir)
     return rule_ir
 

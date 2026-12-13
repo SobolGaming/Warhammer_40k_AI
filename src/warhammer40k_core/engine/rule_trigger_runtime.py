@@ -176,7 +176,9 @@ def validate_rule_trigger_history(
                 runtime_modifiers=RuntimeModifierRegistry.empty(),
                 ability_indexes={},
             )
-            move_completion_rule_registry().candidates_for(move_context)
+            move_completion_rule_registry(tuple(state.army_definitions)).candidates_for(
+                move_context
+            )
         elif trigger.kind is RuleTriggerKind.ATTACK_COMPLETION:
             attack_context_for_trigger(
                 state=state,

@@ -52,11 +52,14 @@ def build_runtime_content_bundle_for_armies(
         activation=activation,
         manifest=manifest,
     )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.index import (
+        candidate_runtime_content,
+    )
+
     return RuntimeContentBundle.from_contributions(
         activation=activation,
         armies=armies,
         catalog=config.army_catalog,
-        contributions=contributions,
         base_ability_records=(
             *eleventh_edition_core_ability_catalog_records(),
             *catalog_ability_records_from_catalog(config.army_catalog),
@@ -64,6 +67,10 @@ def build_runtime_content_bundle_for_armies(
         base_stratagem_records=(
             *source_backed_detachment_stratagem_activation_records(),
             *retained_attack_stratagem_records(),
+        ),
+        **candidate_runtime_content(
+            rules_overlay_ids=config.ruleset_descriptor.rules_overlay_ids,
+            contributions=contributions,
         ),
     )
 

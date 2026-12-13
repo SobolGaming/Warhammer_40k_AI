@@ -129,6 +129,7 @@ from tests.shared.category_migration.generic_rule_ability_registry import (
     warptide_ir,
     with_unit_keywords,
 )
+from warhammer40k_core.engine import generic_rule_effect_payloads
 from warhammer40k_core.engine.generic_rule_ability_registry import GenericRuleBattleFormationAbility
 
 
@@ -174,9 +175,7 @@ def test_generic_lifecycle_effect_parameter_validation_fails_closed(
         raise AssertionError(f"Unhandled test case: {case}")
 
     with pytest.raises(GameLifecycleError, match=expected_error):
-        generic_rule_lifecycle_hooks._effect_parameters(  # pyright: ignore[reportPrivateUsage]
-            payload
-        )
+        generic_rule_effect_payloads.generic_rule_effect_parameters(payload)
 
 
 def test_generic_lifecycle_scalar_parameter_validation_is_typed_and_positive() -> None:
@@ -247,7 +246,7 @@ def test_generic_lifecycle_record_and_assignment_validation_fails_closed() -> No
             rule_ir_resolver=cast(Callable[[str], RuleIR], object()),
         )
     with pytest.raises(GameLifecycleError, match="must grant exactly one ability"):
-        generic_rule_lifecycle_hooks._single_grant_ability_payload(  # pyright: ignore[reportPrivateUsage]
+        generic_rule_effect_payloads.single_grant_ability_payload(
             (),
             ability="fight_activation_melee_targeting_distance",
         )

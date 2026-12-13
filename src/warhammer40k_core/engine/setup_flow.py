@@ -1365,6 +1365,7 @@ def _record_dedicated_transport_manifests(
                     allowed_keywords=manifest.capacity_profile.allowed_keywords,
                     excluded_keywords=manifest.capacity_profile.excluded_keywords,
                     required_keywords=manifest.capacity_profile.required_keywords,
+                    model_capacity=manifest.capacity_profile.model_capacity,
                     source_id=manifest.capacity_profile.source_id,
                 ),
             )

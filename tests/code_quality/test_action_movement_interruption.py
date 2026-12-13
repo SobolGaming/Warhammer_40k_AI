@@ -259,7 +259,8 @@ def _assert_versioned_fixture_inputs(base: dict[str, str], head: dict[str, str])
 def test_action_battle_shock_interruption_has_one_status_mutation_owner() -> None:
     for name, call in (
         ("battle_shock_resolution.py", "apply_battle_shock_result_state"),
-        ("move_keyword_completion.py", "apply_direct_battle_shock_state"),
+        ("combat_disembark_battle_shock.py", "apply_direct_battle_shock_state"),
+        ("emergency_disembark_battle_shock.py", "apply_direct_battle_shock_state"),
     ):
         tree = ast.parse((ENGINE / name).read_text())
         calls = [
@@ -271,6 +272,10 @@ def test_action_battle_shock_interruption_has_one_status_mutation_owner() -> Non
         ]
         assert calls
         assert all(any(kw.arg == "decisions" for kw in node.keywords) for node in calls)
+    # December Walker completion has a mortal wound consequence, never direct Battle-shock.
+    completion = (ENGINE / "move_keyword_completion.py").read_text()
+    assert "apply_direct_battle_shock_state" not in completion
+    assert "partial(resolve_mortal_wound_effects, context, (effect,))" in completion
     owner = (ENGINE / "battle_shock_state.py").read_text()
     assert "interrupt_mission_actions_for_battle_shock(" in owner
     for path in ENGINE.rglob("*.py"):

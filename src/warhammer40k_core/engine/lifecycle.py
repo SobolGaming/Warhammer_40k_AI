@@ -280,6 +280,7 @@ from warhammer40k_core.engine.reactive_transport_disembark import (
     apply_reactive_disembark_decision,
     continue_reactive_disembark,
     is_reactive_disembark_request,
+    validate_pending_reactive_disembark,
     validate_reactive_disembark_placement,
 )
 from warhammer40k_core.engine.reserve_declarations import (
@@ -1194,6 +1195,12 @@ class GameLifecycle:
         )
 
         for pending in lifecycle.decision_controller.queue.pending_requests:
+            if is_reactive_disembark_request(pending):
+                validate_pending_reactive_disembark(
+                    state=lifecycle._require_state(),
+                    decisions=lifecycle.decision_controller,
+                    request=pending,
+                )
             if pending.decision_type == SEQUENCING_DECISION_TYPE:
                 lifecycle._validate_sequencing_authority(pending)
             elif is_start_battle_boundary(lifecycle._require_state()):

@@ -60,8 +60,7 @@ class EmergencySetupQuery:
     oversized_distance: Fraction
     ordinary_size_fit: bool
     require_unengaged: bool
-    closer_than: Model | None
-    closest_tolerance: Fraction
+    preferred_distance: Fraction | None
     required_neighbors: int = 1
 
 
@@ -100,27 +99,6 @@ def _range_near(
     condition, horizontal = _horizontal_limit(context, distance, _vertical_gap(z, height, second))
     return both(
         condition, context.near(first, Footprint.fixed(second.base, second.pose), horizontal)
-    )
-
-
-def _range_clear(
-    context: PlacementPredicates,
-    first: Model,
-    second: Model,
-    distance: RealTerm,
-) -> Formula:
-    gap = _vertical_gap(rational(first.pose.position.z), rational(first.volume.height), second)
-    condition, horizontal = _horizontal_limit(context, distance, gap)
-    return either(
-        distance.lt(gap),
-        both(
-            condition,
-            context.clear(
-                Footprint.fixed(first.base, first.pose),
-                Footprint.fixed(second.base, second.pose),
-                horizontal,
-            ),
-        ),
     )
 
 
@@ -211,7 +189,6 @@ def _plane_formula(
     *,
     fixed_pose: Pose | None = None,
     enclose_passenger: bool = False,
-    closest_limit: Fraction | None = None,
 ) -> tuple[Formula, tuple[str, ...]]:
     context = PlacementPredicates()
     x, y = context.scalar(), context.scalar()
@@ -292,32 +269,14 @@ def _plane_formula(
                 _range_near(context, shape, transport, z, height, term(query.oversized_distance))
             )
     constraints.append(either(*distance_conditions))
-    if closest_limit is not None:
+    preferred = query.preferred_distance
+    if preferred is not None:
         constraints.append(
             either(
                 *(
-                    _range_near(context, shape, transport, z, height, term(closest_limit))
+                    _range_near(context, shape, transport, z, height, term(preferred))
                     for transport in query.transports
                 )
-            )
-        )
-    elif query.closer_than is not None:
-        distance = context.scalar()
-        constraints.extend(
-            (
-                distance.ge(0),
-                either(
-                    *(
-                        _range_near(context, shape, transport, z, height, distance)
-                        for transport in query.transports
-                    )
-                ),
-                *(
-                    _range_clear(
-                        context, query.closer_than, transport, distance + query.closest_tolerance
-                    )
-                    for transport in query.transports
-                ),
             )
         )
     return both(*constraints), tuple(context.names)
@@ -434,58 +393,7 @@ def emergency_setup_pose_exists(query: EmergencySetupQuery) -> bool:
             ),
         }
     )
-    # A supported positive witness settles existence without first solving a
-    # potentially harder impossible ground plane. It cannot settle omission.
-    if query.closer_than is None:
-        for terrain in query.terrain:
-            for floor in terrain.feature.floors:
-                z = rational(floor.bottom_z_inches)
-                pose = Pose.at(
-                    floor.center_x_inches,
-                    floor.center_y_inches,
-                    float(z),
-                    floor.rotation_degrees,
-                )
-                formula, names = _plane_formula(query, z, fixed_pose=pose, enclose_passenger=True)
-                if decide(formula, names):
-                    return True
     for z in elevations:
-        if query.closer_than is not None:
-            # Every candidate on this plane is at least this vertical distance
-            # from the Transport. Prove that even this lower bound cannot beat
-            # the proposal before asking the larger placement formula.
-            minimum = min(
-                _vertical_gap(z, rational(query.passenger.volume.height), transport)
-                for transport in query.transports
-            )
-            reference = query.closer_than
-            context = PlacementPredicates()
-            cannot_improve = either(
-                *(
-                    _range_near(
-                        context,
-                        Footprint.fixed(reference.base, reference.pose),
-                        transport,
-                        rational(reference.pose.position.z),
-                        rational(reference.volume.height),
-                        term(minimum + query.closest_tolerance),
-                    )
-                    for transport in query.transports
-                )
-            )
-            if decide(cannot_improve, tuple(context.names)):
-                continue
-        bounds = _reference_circle_bounds(query)
-        if bounds is not None:
-            lower, upper = bounds
-            formula, names = _plane_formula(query, z, closest_limit=upper - query.closest_tolerance)
-            if not decide(formula, names):
-                continue
-            lower -= query.closest_tolerance + Fraction(1, 10**12)
-            if lower >= 0:
-                formula, names = _plane_formula(query, z, closest_limit=lower)
-                if decide(formula, names):
-                    return True
         for pose in _witness_poses(query, z):
             formula, names = _plane_formula(query, z, fixed_pose=pose, enclose_passenger=True)
             if decide(formula, names):
@@ -494,36 +402,6 @@ def emergency_setup_pose_exists(query: EmergencySetupQuery) -> bool:
         if decide(formula, names):
             return True
     return False
-
-
-def _sqrt_bounds(value: Fraction) -> tuple[Fraction, Fraction]:
-    denominator = 10**12
-    root = isqrt(value.numerator * denominator**2 // value.denominator)
-    lower = Fraction(root, denominator)
-    return lower, lower if lower**2 == value else Fraction(root + 1, denominator)
-
-
-def _reference_circle_bounds(query: EmergencySetupQuery) -> tuple[Fraction, Fraction] | None:
-    reference = query.closer_than
-    if (
-        reference is None
-        or type(reference.base) is not CircularBase
-        or any(type(transport.base) is not CircularBase for transport in query.transports)
-    ):
-        return None
-    bounds: list[tuple[Fraction, Fraction]] = []
-    for transport in query.transports:
-        transport_shape = Footprint.fixed(transport.base, transport.pose)
-        dx = rational(reference.pose.position.x) - rational(transport.pose.position.x)
-        dy = rational(reference.pose.position.y) - rational(transport.pose.position.y)
-        lo, hi = _sqrt_bounds(dx * dx + dy * dy)
-        radii = rational(reference.base.radius) + transport_shape.a
-        lo, hi = max(Fraction(0), lo - radii), max(Fraction(0), hi - radii)
-        gap = _vertical_gap(
-            rational(reference.pose.position.z), rational(reference.volume.height), transport
-        )
-        bounds.append((_sqrt_bounds(lo * lo + gap * gap)[0], _sqrt_bounds(hi * hi + gap * gap)[1]))
-    return min(lo for lo, _ in bounds), min(hi for _, hi in bounds)
 
 
 def _witness_poses(query: EmergencySetupQuery, z: Fraction) -> tuple[Pose, ...]:

@@ -3552,7 +3552,7 @@ def test_cult_marker_deferred_capture_preserves_source_move_endpoint(
         triggering_player_id=ENEMY_PLAYER_ID,
         movement_action="normal_move",
     )
-    registry = move_completion_rule_registry()
+    registry = move_completion_rule_registry(tuple(state.army_definitions))
     candidates = registry.candidates_for(context)
     if aircraft or history in {"removed", "arrived"}:
         assert candidates == ()

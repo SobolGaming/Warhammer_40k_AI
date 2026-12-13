@@ -611,7 +611,7 @@ def corrupt_failed_setup_authority(payload: GameLifecyclePayload, *, tamper: str
             violation["violation_code"] = {
                 "failure_tactical_available": "combat_disembark_tactical_available",
                 "failure_firing_deck": "firing_deck_unit_already_shot",
-                "failure_emergency": "emergency_disembark_not_closest",
+                "failure_emergency": "emergency_disembark_preferred_distance_available",
                 "failure_arrived_reserve": "reserve_state_not_unarrived",
             }[tamper]
     elif tamper == "empty_coherency":

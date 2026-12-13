@@ -8,6 +8,10 @@ from warhammer40k_core.engine.advance_hooks import (
     AdvanceMoveHookBinding,
 )
 from warhammer40k_core.engine.faction_content.activation import RuntimeContentActivation
+from warhammer40k_core.engine.faction_rule_execution import (
+    FactionRuleIrResolver,
+    default_faction_rule_ir_resolver,
+)
 from warhammer40k_core.engine.generic_rule_ability_effects import (
     generic_rule_ability_effects_for_unit,
     rule_ir_grants_any_ability,
@@ -24,7 +28,6 @@ from warhammer40k_core.rules.rule_ir import RuleIR
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_coverage_2026_27,
     faction_execution_2026_27,
-    faction_rule_ir_promotion_2026_07,
 )
 
 Phase17FExecutionRecord = faction_execution_2026_27.Phase17FExecutionRecord
@@ -35,12 +38,14 @@ def advance_move_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[AdvanceMoveHookBinding, ...]:
     bindings: list[AdvanceMoveHookBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.advance_move_abilities:
         for source in _generic_rule_ability_sources(
             activation=activation,
             execution_records=execution_records,
+            rule_ir_resolver=rule_ir_resolver,
             coverage_descriptor_id=descriptor.coverage_descriptor_id,
             ability_ids=descriptor.ability_ids(),
         ):
@@ -82,6 +87,7 @@ def _generic_rule_ability_sources(
     execution_records: tuple[Phase17FExecutionRecord, ...],
     coverage_descriptor_id: str,
     ability_ids: tuple[str, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[GenericRuleAbilitySource, ...]:
     if type(activation) is not RuntimeContentActivation:
         raise GameLifecycleError("Generic RuleIR ability bindings require activation.")
@@ -102,7 +108,7 @@ def _generic_rule_ability_sources(
             continue
         if record.detachment_id not in selected_detachment_ids:
             continue
-        rule_ir = _rule_ir_for_record(record)
+        rule_ir = _rule_ir_for_record(record, rule_ir_resolver=rule_ir_resolver)
         if not rule_ir_grants_any_ability(rule_ir, abilities=ability_ids):
             continue
         sources.append(GenericRuleAbilitySource(record=record, rule_ir=rule_ir))
@@ -117,10 +123,12 @@ def _record_is_generic_detachment_rule(record: Phase17FExecutionRecord) -> bool:
     )
 
 
-def _rule_ir_for_record(record: Phase17FExecutionRecord) -> RuleIR:
-    rule_ir = faction_rule_ir_promotion_2026_07.current_rule_ir_by_coverage_descriptor_id(
-        record.coverage_descriptor_id
-    )
+def _rule_ir_for_record(
+    record: Phase17FExecutionRecord,
+    *,
+    rule_ir_resolver: FactionRuleIrResolver,
+) -> RuleIR:
+    rule_ir = rule_ir_resolver(record.coverage_descriptor_id)
     _validate_record_rule_ir_hash(record=record, rule_ir=rule_ir)
     return rule_ir
 

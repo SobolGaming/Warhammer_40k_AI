@@ -2647,7 +2647,7 @@ class GameState:
             raise GameLifecycleError(
                 "Battle formation embarkation unit is not eligible for this Transport."
             )
-        embarked_model_count = sum(len(unit.own_models) for unit in embarked_units)
+        embarked_model_count = sum(capacity_profile.occupied_slots(unit) for unit in embarked_units)
         if embarked_model_count > capacity_profile.max_model_count:
             raise GameLifecycleError("Battle formation embarkation exceeds Transport capacity.")
         cargo_state = TransportCargoState(

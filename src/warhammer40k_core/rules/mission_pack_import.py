@@ -43,6 +43,9 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     event_companion_2026_06 as event_source_data,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    event_companion_2026_12 as december,
+)
 from warhammer40k_core.rules.stage4_pickup_layouts import (
     load_pickup_releases,
     pickup_pack_from_release,
@@ -303,6 +306,120 @@ def warhammer_event_companion_2026_07_mission_pack() -> MissionPackDefinition:
                 scoring.reserve_destruction_only_declare_battle_formations
             ),
             source_id=f"{EVENT_COMPANION_2026_07_SOURCE_ID}:scoring",
+        ),
+    )
+
+
+@cache
+def warhammer_event_companion_2026_12_mission_pack() -> MissionPackDefinition:
+    """Tournament Companion v1.4 with its own registered source and map graph."""
+    templates = event_source_data.terrain_area_footprint_templates()
+    presets = event_source_data.terrain_feature_presets()
+    package = december.source_package_definition()
+    layouts, rail, pipes = december.catalog()
+    templates = (*templates, rail)
+    presets = (*presets, pipes)
+    deployment_maps = _deployment_maps_from_typed_battlefield_layouts(
+        typed_battlefield_layouts=layouts
+    )
+    terrain_layouts = _terrain_layouts_from_typed_battlefield_layouts(
+        typed_battlefield_layouts=layouts
+    )
+    primaries = december.primary_mission_rows()
+    source_id = package.source_package_id
+    primary_missions = _primary_missions(
+        rows=primaries,
+        source_id=source_id,
+    )
+    secondary_missions = _secondary_missions(
+        rows=event_source_data.secondary_mission_rows(),
+        source_id=source_id,
+    )
+    mission_actions = _mission_actions(
+        rows=event_source_data.mission_action_rows(),
+        source_id=source_id,
+    )
+    challenger_cards = _challenger_cards(source_id=source_id)
+    force_dispositions = _force_dispositions(
+        rows=event_source_data.force_disposition_rows(),
+        source_id=source_id,
+    )
+    scoring = event_source_data.mission_pack_scoring_row()
+    return MissionPackDefinition(
+        mission_pack_id=package.mission_pack_id,
+        name=f"Warhammer Event Companion v{package.source_version}",
+        source_version=package.source_version,
+        source_id=source_id,
+        requires_complete_battlefield_graph=True,
+        source_package=package,
+        sequence=ChapterApprovedMissionSequence(
+            sequence_id="warhammer-event-mission-sequence",
+            steps=tuple(
+                step.step_id for step in event_source_data.mission_sequence_descriptor().steps
+            ),
+            source_id=source_id,
+        ),
+        deployment_maps=deployment_maps,
+        terrain_layout_templates=terrain_layouts,
+        terrain_area_footprint_templates=templates,
+        terrain_feature_presets=presets,
+        battlefield_layouts=layouts,
+        mission_deck=MissionDeckDefinition(
+            mission_deck_id="warhammer-event-companion-v1-strike-force",
+            primary_mission_ids=tuple(mission.primary_mission_id for mission in primary_missions),
+            secondary_mission_ids=tuple(
+                mission.secondary_mission_id for mission in secondary_missions
+            ),
+            challenger_card_ids=tuple(card.challenger_card_id for card in challenger_cards),
+            deployment_map_ids=tuple(
+                deployment_map.deployment_map_id for deployment_map in deployment_maps
+            ),
+            source_id=source_id,
+        ),
+        primary_missions=primary_missions,
+        secondary_missions=secondary_missions,
+        mission_actions=mission_actions,
+        challenger_cards=challenger_cards,
+        force_dispositions=force_dispositions,
+        primary_mission_matrix_cells=_primary_mission_matrix_cells(
+            rows=event_source_data.primary_mission_matrix_rows(),
+            battlefield_layout_rows=event_source_data.primary_mission_matrix_rows(),
+            source_id=source_id,
+        ),
+        mission_pool_entries=_mission_pool_entries(
+            rows=event_source_data.battlefield_layout_rows(),
+            matrix_rows=event_source_data.primary_mission_matrix_rows(),
+            source_id=source_id,
+        ),
+        scoring_caps=TournamentScoringCaps(
+            primary_vp_cap=scoring.primary_vp_cap,
+            secondary_vp_cap=scoring.secondary_vp_cap,
+            battle_ready_vp=10,
+            total_vp_cap=scoring.total_vp_cap,
+            source_id=f"{source_id}:tournament-scoring",
+        ),
+        scoring=MissionPackScoringDefinition(
+            game_length_battle_rounds=scoring.game_length_battle_rounds,
+            primary_scoring_phase=scoring.primary_scoring_phase,
+            primary_scoring_timing=scoring.primary_scoring_timing,
+            secondary_vp_per_score=scoring.secondary_vp_per_score,
+            mission_action_vp=scoring.mission_action_vp,
+            primary_vp_cap=scoring.primary_vp_cap,
+            secondary_vp_cap=scoring.secondary_vp_cap,
+            total_vp_cap=scoring.total_vp_cap,
+            secondary_max_vp_per_turn=scoring.secondary_max_vp_per_turn,
+            secondary_vp_cap_scope=scoring.secondary_vp_cap_scope,
+            end_of_round_scoring_windows=scoring.end_of_round_scoring_windows,
+            end_of_game_scoring_windows=scoring.end_of_game_scoring_windows,
+            reserve_destruction_timing=scoring.reserve_destruction_timing,
+            reserve_destruction_battle_round=scoring.reserve_destruction_battle_round,
+            reserve_destruction_excludes_during_battle_strategic_reserves=(
+                scoring.reserve_destruction_excludes_during_battle_strategic_reserves
+            ),
+            reserve_destruction_only_declare_battle_formations=(
+                scoring.reserve_destruction_only_declare_battle_formations
+            ),
+            source_id=f"{source_id}:scoring",
         ),
     )
 

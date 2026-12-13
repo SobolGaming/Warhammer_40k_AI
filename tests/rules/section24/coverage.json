@@ -1835,8 +1835,8 @@
               "native_provider_or_legal_roster_admission": false
             },
             {
-              "node": "tests/rules/section18/test_emergency.py::test_emergency_requires_closest_legal_setup_within_six_before_carrier_removal",
-              "function_ast_sha256": "9747e885d9af096120ecf8097f5a1ffa5d803ed40b2449ea86269b61b5312d9e",
+              "node": "tests/rules/section18/test_emergency.py::test_emergency_prefers_within_three_and_requires_wholly_within_six",
+              "function_ast_sha256": "895f22abd2d887d1a41187bbe154cfbc761564da11a747b43719f1c2d324e061",
               "assertions": [
                 "assert result.placement.is_valid is valid, result.placement.violations",
                 "assert s.scenario.battlefield_state.unit_placement_or_none(s.transport.unit_instance_id) is not None",

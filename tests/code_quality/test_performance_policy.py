@@ -860,7 +860,26 @@ def test_operation_map_uses_real_driver_and_owner_paths() -> None:
     assert hashlib.sha256(archived_pact).hexdigest() == dark_pact.RETIRED_COMPLETION_SHA256
     assert retired_pact not in paths
     assert not (ROOT / retired_pact).exists()
+    # The December Walker erratum retires the direct status replay owner.
+    # Authenticate the deletion against its exact base, retaining reconstruction evidence.
+    retired_history = "src/warhammer40k_core/engine/direct_battle_shock_history.py"
+    history_base = "420d0e48a2732b4bec98a106f76d6eb9a409273f"
+    assert hashlib.sha256(git(ROOT, "show", f"{history_base}:{retired_history}")).hexdigest() == (
+        "4db7ca33b1ee8159f23889cdd2ff29b70f7d8fd60d5f21aff222084d4b08636c"
+    )
+    assert retired_history not in paths
+    assert not (ROOT / retired_history).exists()
+    history_operation = "december-battle-shock-history"
+    assert operations[history_operation] == {
+        "paths": [retired_history],
+        "owners": ["@module", "replay_direct_battle_shock"],
+        "families": ["reconstruction"],
+        "mandatory": True,
+        "sensitive": True,
+    }
     for name, raw in operations.items():
+        if name == history_operation:
+            continue
         if name == dark_pact.RETIRED_COMPLETION_OPERATION:
             operation = object_value(raw)
             assert operation["paths"] == [retired_pact]

@@ -6378,8 +6378,9 @@ footprints, source conditions and expiration. They do not add a Hit modifier.
 
 Stealth enters the existing one-per-attack Cover Ballistic Skill modifier,
 including ranged attacks outside the Shooting phase. Terrain, Indirect Fire and
-multiple ability grants do not stack Cover. Ignores Cover and an applicable
-Cover-denial effect suppress it. Melee attacks are unaffected.
+multiple ability grants do not stack Cover. Under December Core 24.18, Ignores
+Cover has no effect against a unit with Stealth. Independent Cover-denial
+effects still apply. Melee attacks are unaffected.
 
 The existing Psychic modifier contract already covers this skill modifier. Its
 opaque ID commits to the current native/granted source inventory and model
@@ -6839,12 +6840,12 @@ models; they do not modify permanent keyword assignments. Surge is a separate
 move kind despite its shared Normal geometry mode and cannot use this grant.
 
 The shared move-completion timing batch sequences exactly one mandatory D6 per
-selected grant, regardless of models moved or terrain crossed. The source-linked
-`move_keyword_roll_resolved` event contains the trigger, participant, result,
-choice, roll state and status update. A one uses direct Battle-shock state mutation,
-without a Leadership test or its outcome callbacks. Restore validates the original
-choice, historical living membership, exact dice and timing completion; replay
-reproduces the event stream. Existing Battle-shock cleanup remains authoritative.
+selected grant, regardless of models moved or terrain crossed. Under December
+Core 24.35 the existing `unit_move_completed_mortal_wounds_rolled` event
+records the selection and trigger roll. On a 1 the moving unit suffers D3
+mortal wounds through the existing allocation and prevention decisions.
+A 2–6 ends the effect. Restore verifies the committed models, dice and
+timing evidence. Replay reproduces the allocation decisions and events.
 These decisions, proposals and completed results are public gameplay information;
 all players receive them through the existing viewer-scoped projection/event APIs.
 
@@ -6972,29 +6973,21 @@ destruction event through the existing engine path. `GameLifecycle` restore
 authenticates those setup casualties from the public destruction event and still
 rejects unrelated wound changes.
 
-## Order 60: Emergency Disembark maximal closest placement
+## Order 60: Emergency Disembark placement
 
-Order 60 / P18B adds no player-facing decision, option family, proposal kind, or
-viewer-visibility change. The existing destroyed-Transport
-`submit_placement_proposal` request must set up every surviving model wholly
-within 6 inches of the destroyed Transport and as close as possible, remain
-unengaged when an unengaged set-up exists, allow an engaged endpoint only when
-no unengaged endpoint exists, and destroy only a model that still cannot be set
-up. Adapters must not omit a placeable survivor, treat sampling as proof that
-no legal pose exists, or treat a terrain-free existence result as proof of a
-closer or unengaged alternative. Engagement and existence keep the shared 3D
-Engagement Range authority. Restore and replay retain the same engine-owned
-placement and omitted-casualty authority. Hidden-information redaction is
-unchanged.
+Under December Core 18.05 the existing destroyed-Transport
+`submit_placement_proposal` keeps the six-inch whole-model containment
+requirement and the existing oversized-model exception. A model must remain
+unengaged whenever that is possible. Within that constraint, it must be
+within three inches when possible. Any such legal endpoint is acceptable.
+The engine reports `emergency_disembark_preferred_distance_available` when
+a legal endpoint exists in that band and the submission is outside it.
 
-The planar placement proof raises the existing unresolved `GameLifecycleError`
-when a floor can intersect its horizontal search region. It cannot certify
-floor collision, support, overhang, or alternative supported elevations. A
-ground-only negative result must never authorize an omitted survivor's
-destruction, and an unsupported SAT result must never establish a closer or
-unengaged alternative. This limitation also applies to complete elevated
-proposals until support-aware proof is implemented; no submission schema changes.
-
+The proof uses the shared three-dimensional Engagement Range authority and
+checks ground and supported elevations. Only a proven unplaceable survivor
+can be omitted and destroyed. An unresolved proof raises `GameLifecycleError`.
+Restore and replay use the same placement and omission checks. Proposal
+fields and viewer visibility are unchanged.
 
 
 ## Order 61 — setup-turn Embark eligibility

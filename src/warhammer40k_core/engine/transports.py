@@ -112,7 +112,13 @@ from warhammer40k_core.engine.transport_firing_deck import (
 from warhammer40k_core.engine.transport_firing_deck import (
     resolve_firing_deck_selection as resolve_firing_deck_selection,
 )
-from warhammer40k_core.engine.transport_keyword_eligibility import transport_keywords_allow
+from warhammer40k_core.engine.transport_keyword_eligibility import (
+    ModelCapacity,
+    ModelCapacityPayload,
+    allows_model,
+    slots_for_model,
+    transport_keywords_allow,
+)
 from warhammer40k_core.engine.unit_coherency import (
     UnitCoherencyResult,
     UnitCoherencyResultPayload,
@@ -180,7 +186,9 @@ class TransportOperationViolationCode(StrEnum):
     FIRING_DECK_DUPLICATE_MODEL_SELECTION = "firing_deck_duplicate_model_selection"
     FIRING_DECK_MELEE_WEAPON = "firing_deck_melee_weapon"
     FIRING_DECK_ONE_SHOT_WEAPON = "firing_deck_one_shot_weapon"
-    EMERGENCY_DISEMBARK_NOT_CLOSEST = "emergency_disembark_not_closest"
+    EMERGENCY_DISEMBARK_PREFERRED_DISTANCE_AVAILABLE = (
+        "emergency_disembark_preferred_distance_available"
+    )
     EMERGENCY_DISEMBARK_ENDPOINT_ILLEGAL = "emergency_disembark_endpoint_illegal"
     EMERGENCY_DISEMBARK_OMITTED_MODEL_PLACEABLE = "emergency_disembark_omitted_model_placeable"
 
@@ -192,6 +200,7 @@ class TransportCapacityProfilePayload(TypedDict):
     excluded_keywords: list[str]
     source_id: str
     required_keywords: NotRequired[list[str]]
+    model_capacity: NotRequired[ModelCapacityPayload]
 
 
 class TransportCargoStatePayload(TypedDict):
@@ -349,8 +358,11 @@ class TransportCapacityProfile:
     source_id: str = _CORE_TRANSPORT_RULE_ID
 
     required_keywords: tuple[str, ...] = ()
+    model_capacity: ModelCapacity | None = None
 
     def __post_init__(self) -> None:
+        if self.model_capacity is not None and type(self.model_capacity) is not ModelCapacity:
+            raise GameLifecycleError("Expected a typed per-model capacity policy.")
         object.__setattr__(
             self,
             "transport_datasheet_id",
@@ -396,9 +408,29 @@ class TransportCapacityProfile:
             _validate_identifier("TransportCapacityProfile source_id", self.source_id),
         )
 
+    def occupied_slots(self, unit: UnitInstance) -> int:
+        return sum(
+            slots_for_model(self.model_capacity, m.keyword_assignment)
+            for m in unit.own_models
+            if m.is_alive
+        )
+
     def allows_unit(self, unit: UnitInstance) -> bool:
         if type(unit) is not UnitInstance:
             raise GameLifecycleError("Transport capacity requires a UnitInstance.")
+        policy = self.model_capacity
+        if policy is not None:
+            return all(
+                allows_model(
+                    policy,
+                    m.keyword_assignment,
+                    required=self.required_keywords,
+                    allowed=self.allowed_keywords,
+                    excluded=self.excluded_keywords,
+                )
+                for m in unit.own_models
+                if m.is_alive
+            )
         return transport_keywords_allow(
             has_keyword=lambda keyword: unit_has_keyword(unit, keyword),
             has_faction_keyword=lambda keyword: unit_has_faction_keyword(unit, keyword),
@@ -417,6 +449,8 @@ class TransportCapacityProfile:
         }
         if self.required_keywords:
             payload["required_keywords"] = list(self.required_keywords)
+        if self.model_capacity is not None:
+            payload["model_capacity"] = self.model_capacity.to_payload()
         return payload
 
     @classmethod
@@ -428,6 +462,9 @@ class TransportCapacityProfile:
             excluded_keywords=tuple(payload["excluded_keywords"]),
             source_id=payload["source_id"],
             required_keywords=tuple(payload.get("required_keywords", ())),
+            model_capacity=ModelCapacity.from_payload(payload["model_capacity"])
+            if "model_capacity" in payload
+            else None,
         )
 
 
@@ -719,6 +756,7 @@ class DisembarkSelection:
         _validate_disembark_mode_status(
             disembark_mode=self.disembark_mode,
             transport_movement_status=self.transport_movement_status,
+            restriction_overrides=self.restriction_overrides,
         )
         object.__setattr__(
             self,

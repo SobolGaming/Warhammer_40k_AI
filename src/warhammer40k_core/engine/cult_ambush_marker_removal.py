@@ -44,7 +44,7 @@ _PROCESSED_MARKER_REMOVAL_MOVE_EVENTS = frozenset(
         "catalog_setup_reactive_charge_move_completed",
     }
 )
-_CULT_AMBUSH_MARKER_PLACED_EVENT_TYPE = "genestealer_cults_cult_ambush_marker_placed"
+CULT_AMBUSH_MARKER_PLACED_EVENT_TYPE = "genestealer_cults_cult_ambush_marker_placed"
 _CULT_AMBUSH_MARKER_PLACED_EVENT_KEYS = frozenset(
     {
         "game_id",
@@ -323,7 +323,7 @@ def _marker_placement_event_evidence(
 ) -> dict[str, tuple[int, CultAmbushMarker]]:
     evidence_by_marker_id: dict[str, tuple[int, CultAmbushMarker]] = {}
     for record_index, record in enumerate(decisions.event_log.records):
-        if record.event_type != _CULT_AMBUSH_MARKER_PLACED_EVENT_TYPE:
+        if record.event_type != CULT_AMBUSH_MARKER_PLACED_EVENT_TYPE:
             continue
         payload = record.payload
         if not isinstance(payload, dict):

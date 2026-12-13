@@ -25,6 +25,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th.core_stealth_2
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
+    from warhammer40k_core.engine.weapon_declaration import RangedAttackPool
 
 
 def native_stealth_model_sources(view: RulesUnitView) -> dict[str, tuple[str, ...]]:
@@ -146,3 +147,23 @@ def stealth_source_inventory(
                     }
                 )
     return native, covered, commitments
+
+
+def ignores_cover_applies(
+    *,
+    state: GameState,
+    pool: RangedAttackPool,
+    runtime_modifier_registry: RuntimeModifierRegistry | None,
+) -> bool:
+    """Core 24.18. The keyword has no effect against a unit with Stealth."""
+    from warhammer40k_core.core.weapon_profiles import WeaponKeyword
+    from warhammer40k_core.engine.weapon_abilities import has_weapon_keyword
+
+    return has_weapon_keyword(pool.weapon_profile, WeaponKeyword.IGNORES_COVER) and (
+        rules_unit_stealth_sources(
+            state=state,
+            target_unit_instance_id=pool.target_unit_instance_id,
+            runtime_modifier_registry=runtime_modifier_registry,
+        )
+        is None
+    )

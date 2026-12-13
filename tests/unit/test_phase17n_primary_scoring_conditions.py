@@ -3277,7 +3277,7 @@ def test_surveil_captured_move_rule_uses_trigger_geometry_and_mutates_live_state
         runtime_modifiers=RuntimeModifierRegistry.empty(),
         ability_indexes={},
     )
-    registry = move_completion_rule_registry()
+    registry = move_completion_rule_registry(tuple(state.army_definitions))
     original = registry.candidates_for(context)
     assert len(original) == 1
     payload = original[0].participant.payload
@@ -3360,7 +3360,7 @@ def test_captured_move_rule_rejects_source_authority_drift(tamper: str) -> None:
     )
     before = (state.to_payload(), restored.to_payload())
     with pytest.raises(GameLifecycleError):
-        move_completion_rule_registry().candidates_for(context)
+        move_completion_rule_registry(tuple(state.army_definitions)).candidates_for(context)
     from warhammer40k_core.engine.rule_trigger_runtime import validate_rule_trigger_history
 
     with pytest.raises(GameLifecycleError):
