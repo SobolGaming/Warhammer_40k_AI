@@ -121,6 +121,7 @@ def runtime_ruleset_descriptor_for_mission_setup(
         in {
             eleventh_ca_2026_27_source.MISSION_PACK_ID,
             event_companion_source.MISSION_PACK_ID,
+            "11e-warhammer-event-companion-2026-12",
         }
     ):
         descriptor = RulesetDescriptor.warhammer_40000_eleventh_chapter_approved_2026_27()

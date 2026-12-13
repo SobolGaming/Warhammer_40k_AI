@@ -4,10 +4,15 @@ from pathlib import Path
 
 import pytest
 
+from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine import missions
 from warhammer40k_core.engine.army_mustering import muster_army
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.mission_state_validation import (
+    runtime_ruleset_descriptor_for_mission_setup,
+    validate_game_config_mission_setup,
+)
 from warhammer40k_core.engine.player_army_list import (
     army_muster_request_from_player_army_list,
     load_player_army_list,
@@ -48,6 +53,9 @@ def test_standard_graph_resolves_all_reviewed_layouts() -> None:
             defender_force_disposition_id=pool.opponent_force_disposition_id,
         )
         missions.validate_mission_setup_source_layout(setup)
+        descriptor = runtime_ruleset_descriptor_for_mission_setup(setup, rules_overlay_ids=())
+        validate_game_config_mission_setup(setup, ruleset_descriptor=descriptor)
+        assert descriptor == RulesetDescriptor.warhammer_40000_eleventh_chapter_approved_2026_27()
         missions.mission_scoring_policies_from_setup(setup)
         assert MissionSetup.from_payload(setup.to_payload()) == setup
         assert set(setup.terrain_areas) == set(layout.terrain_areas)
