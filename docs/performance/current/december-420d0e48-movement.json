@@ -4,7 +4,7 @@
   "workload_id": "order80-normal-move-occurrence-v1",
   "base_revision": "420d0e48a2732b4bec98a106f76d6eb9a409273f",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:42ca4d40de01d04f6e5a05150a2614b2648747467f1b160a1ed831c34806ad90",
-  "head_input_digest": "fec4a3d8bc505f578efe292d74f612d7cde3f25f56907084495f69b223c4d9b5",
+  "head_input_digest": "58836002680a1556fa4c9bcdbd464172274738de481decc19827490162a7168b",
   "budget_profile": "current-change-relative-v1",
   "historical_failures": [],
   "base": {
@@ -22,14 +22,14 @@
     "fixture_sha256": "dc7a2beffdc02be729205568eab2d5046940b3ea1ec91d9376a8a31ab31fa169",
     "samples": {
       "finite": [
-        1.8722707999986596,
-        1.8107544999948004,
-        1.7974500999989687
+        1.8665888999967137,
+        1.8175419000035618,
+        1.800079699998605
       ],
       "parameterized": [
-        1.5643641999922693,
-        1.5764320000016596,
-        1.574290899996413
+        1.580327000003308,
+        1.5795998999965377,
+        1.5735735000052955
       ]
     },
     "completed": true,
@@ -51,14 +51,14 @@
     "fixture_sha256": "dc7a2beffdc02be729205568eab2d5046940b3ea1ec91d9376a8a31ab31fa169",
     "samples": {
       "finite": [
-        1.9411790999874938,
-        1.8450659000081941,
-        1.8670292000024347
+        1.8156980000057956,
+        1.759740999987116,
+        1.78955680000945
       ],
       "parameterized": [
-        1.621732699990389,
-        1.6086175999953412,
-        1.6156131000025198
+        1.5547278000012739,
+        1.5692502000019886,
+        1.554005199999665
       ]
     },
     "completed": true,

@@ -76,81 +76,81 @@
     },
     "docs/performance/current/december-420d0e48-dice.json": {
       "before_sha256": null,
-      "after_sha256": "7c01ffaebdac50ad488eec77931a4530f6d6ed58abcf99bedfadb34d78ade9c2",
+      "after_sha256": "b5eb02a6e0bfdc355e3a630b2b44742fdedeaee03a850ec9d062b4e8ad15ad6e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "7c01ffaebdac50ad488eec77931a4530f6d6ed58abcf99bedfadb34d78ade9c2"
+          "after": "b5eb02a6e0bfdc355e3a630b2b44742fdedeaee03a850ec9d062b4e8ad15ad6e"
         }
       }
     },
     "docs/performance/current/december-420d0e48-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "1cdbd5f50d591c5889cd76aeded3119dab081e444cd2031bfa05d6d572ddf6bf",
+      "after_sha256": "c20957d038eaa2bb1b1690b7258fb4beae2c100a68e3e9aee5cd67633e81aa66",
       "owners": {
         "@document": {
           "before": null,
-          "after": "1cdbd5f50d591c5889cd76aeded3119dab081e444cd2031bfa05d6d572ddf6bf"
+          "after": "c20957d038eaa2bb1b1690b7258fb4beae2c100a68e3e9aee5cd67633e81aa66"
         }
       }
     },
     "docs/performance/current/december-420d0e48-external_contract_source_reuse.json": {
       "before_sha256": null,
-      "after_sha256": "c6d6153f713cfdd40290ccd3dd9d799d5c342a06387386243119036aa34537c3",
+      "after_sha256": "7b0ccbbe5f7d3d14d664de75f5dd82c37e50a640b473608156cea2936b548d0c",
       "owners": {
         "@document": {
           "before": null,
-          "after": "c6d6153f713cfdd40290ccd3dd9d799d5c342a06387386243119036aa34537c3"
+          "after": "7b0ccbbe5f7d3d14d664de75f5dd82c37e50a640b473608156cea2936b548d0c"
         }
       }
     },
     "docs/performance/current/december-420d0e48-movement.json": {
       "before_sha256": null,
-      "after_sha256": "e6f881e66699283651f05c85cf6bda31bab10db0459ccf5c79804dccac5e39e9",
+      "after_sha256": "8cb000d062d5ee774281b9fefa230a6e087a95fe24ec3ae73d16d0c3cd139cbc",
       "owners": {
         "@document": {
           "before": null,
-          "after": "e6f881e66699283651f05c85cf6bda31bab10db0459ccf5c79804dccac5e39e9"
+          "after": "8cb000d062d5ee774281b9fefa230a6e087a95fe24ec3ae73d16d0c3cd139cbc"
         }
       }
     },
     "docs/performance/current/december-420d0e48-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "960bfd0f04c016bb7fc6c87633788cb4bfb3cc9ae319d2e4d8b995b243cbac10",
+      "after_sha256": "1b4aaaa93bb5eb34dfddd0d00e38cce848666c65eab0aba3ede6465a507de55e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "960bfd0f04c016bb7fc6c87633788cb4bfb3cc9ae319d2e4d8b995b243cbac10"
+          "after": "1b4aaaa93bb5eb34dfddd0d00e38cce848666c65eab0aba3ede6465a507de55e"
         }
       }
     },
     "docs/performance/current/december-420d0e48-roster.json": {
       "before_sha256": null,
-      "after_sha256": "b25559ec1003deb825e9222b54ccef2827633a881e460c6c8d45e4c691d82b26",
+      "after_sha256": "12680a4230878da729d5a46cdc9e3b6ed1981c7ef2c725fb76c04c7131669cbc",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b25559ec1003deb825e9222b54ccef2827633a881e460c6c8d45e4c691d82b26"
+          "after": "12680a4230878da729d5a46cdc9e3b6ed1981c7ef2c725fb76c04c7131669cbc"
         }
       }
     },
     "docs/performance/current/december-420d0e48-setup.json": {
       "before_sha256": null,
-      "after_sha256": "3d264f226ea3a736a565571413e1e0d06a11a57e50876c3f4e0c49fd42116871",
+      "after_sha256": "49b3349952a842231a9146b0f54d9a560aa5e5c5d87788c83fc5b5807caa333f",
       "owners": {
         "@document": {
           "before": null,
-          "after": "3d264f226ea3a736a565571413e1e0d06a11a57e50876c3f4e0c49fd42116871"
+          "after": "49b3349952a842231a9146b0f54d9a560aa5e5c5d87788c83fc5b5807caa333f"
         }
       }
     },
     "docs/performance/current/december-420d0e48-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "8ca24d615de8ef0251fbe24772f8534c245ca3f9fb7a3ce97da17031ba0885a4",
+      "after_sha256": "ff78b9bef7ba590043c77f32421a1cddd86b53f8e71d71229baa2ddb89fddcff",
       "owners": {
         "@document": {
           "before": null,
-          "after": "8ca24d615de8ef0251fbe24772f8534c245ca3f9fb7a3ce97da17031ba0885a4"
+          "after": "ff78b9bef7ba590043c77f32421a1cddd86b53f8e71d71229baa2ddb89fddcff"
         }
       }
     },
@@ -2108,20 +2108,6 @@
         }
       }
     },
-    "tests/code_quality/test_phase14a_source_identity.py": {
-      "before_sha256": "4f6077374fffba2c61f6897787bc21d055fa9f8fb66ce23f4fd66746919580c3",
-      "after_sha256": "2316a35be43bfab2f2539338b9eb3f9f9256959181257ae6f09bf3b231097cb0",
-      "owners": {
-        "@module": {
-          "before": "d5e4d6f604b40b919b72011c21e63000bb165024d3f872e00e15d059153f0320",
-          "after": "91d4307f0f2ba69b13daf977cd7994e50d9e1ea69037dd4a39bfb69b14c452d1"
-        },
-        "_vyper_provenance_text": {
-          "before": "3fda78049b4cc12f37569a2771ab4eed5cb4b84f1be4608e5c94dc2f26aea89c",
-          "after": "153c3a9e7551c62f1f403015eae78374d600388b1ccc482ee3316f8f653ed331"
-        }
-      }
-    },
     "tests/code_quality/test_ws12_generated_data_artifacts.py": {
       "before_sha256": "c33da11bedae848bdea99c6ee6e485c6e61e1bd2c0c6d19dd41c582e3d67d434",
       "after_sha256": "bdbe77437f113ea6a6ea5b90e9a578045df6e53fad961565faea39ea759b44ad",
@@ -3020,11 +3006,11 @@
     },
     "tools/source_scope_provenance.py": {
       "before_sha256": "59a30df19e7078f777827600b60d6e9a510ca5cc6e9cadb9a22a9ef10d171dcb",
-      "after_sha256": "03bfa755436ba713e0052f30f1a5fa9e8b614ce0e98a7d513ab72e7c590ddc73",
+      "after_sha256": "781b92a97fee39f09a7642c138f808013dcac2ed8d81f4f31d9d4bd91f41140e",
       "owners": {
         "registered_provenance_text": {
           "before": "eaa027080666465b2c2725b477b8ae0f413dae54efd31a70afe489b3fd9518a0",
-          "after": "a8caf898afe25c92b8f5fce6ee304978d092ecc10a06092406a932c48b6999d7"
+          "after": "ce012bd97555565101f4396a0c44b81f7c8387ac42002ab5f80a1f22f4b11b78"
         }
       }
     }
@@ -4393,18 +4379,6 @@
       "source_obligation": "Keep the source-specific admission or gameplay result under deterministic test control.",
       "unchanged_work": "The test change adds no production work and does not adjust the measurement drivers."
     },
-    "tests/code_quality/test_phase14a_source_identity.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "supported-vyper-exact-base-performance-admission"
-      ],
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "rationale": "Exercise phase14a source identity through the corresponding regression fixture or assertions.",
-      "source_obligation": "Keep the source-specific admission or gameplay result under deterministic test control.",
-      "unchanged_work": "The test change adds no production work and does not adjust the measurement drivers."
-    },
     "tests/code_quality/test_ws12_generated_data_artifacts.py": {
       "category": "rule_semantics",
       "operations": [
@@ -4873,8 +4847,8 @@
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "rationale": "Authenticate the exact December external comparison with the existing content-bound checker.",
-      "source_obligation": "Verify all five historical snapshot keys before projecting only those keys.",
+      "rationale": "Authenticate the December comparison and the explicit October pricing successor against the fixed Vyper test blob.",
+      "source_obligation": "Verify the five historical snapshot keys and the original Vyper proof. Project only those keys or the single proven membership literal.",
       "unchanged_work": "The current input and source identity checks remain mandatory."
     }
   },
