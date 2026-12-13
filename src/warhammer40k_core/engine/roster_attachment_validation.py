@@ -13,6 +13,7 @@ from warhammer40k_core.engine.army_mustering import (
     ArmyMusterRequest,
     RosterLegalityViolation,
 )
+from warhammer40k_core.engine.army_points import enhancement_leader_target
 from warhammer40k_core.engine.attached_unit_formation import AttachedUnitFormation
 from warhammer40k_core.engine.model_keyword_grants import unit_with_attached_role_evidence
 from warhammer40k_core.engine.roster_bearer_validation import RosterModelResolver
@@ -92,6 +93,12 @@ def resolve_attached_unit_formations(
             error_type=ArmyMusteringError,
         )
         target = eligibility.target_for_bodyguard_datasheet_id(bodyguard_datasheet.datasheet_id)
+        if target is None and eligibility.role is AttachmentRole.LEADER:
+            target = enhancement_leader_target(
+                request=request,
+                bearer_selection_id=declaration.source_unit_selection_id,
+                bodyguard=bodyguard_datasheet,
+            )
         if target is None:
             raise ArmyMusteringError(
                 "AttachmentDeclaration bodyguard datasheet is not allowed by source datasheet."

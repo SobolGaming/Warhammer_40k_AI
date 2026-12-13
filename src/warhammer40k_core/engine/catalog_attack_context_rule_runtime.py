@@ -52,6 +52,48 @@ class CatalogDatasheetClauseSource:
         return f"catalog-ir:datasheet:{self.unit.unit_instance_id}:{self.clause.clause_id}"
 
 
+def charge_end_weapon_ability_handler(
+    source: CatalogDatasheetClauseSource,
+    keyword_gate: Callable[[CatalogDatasheetClauseSource], bool],
+) -> Callable[[WeaponProfileModifierContext], WeaponProfile]:
+    def handler(context: WeaponProfileModifierContext) -> WeaponProfile:
+        unit_id = context.attacking_unit_instance_id
+        state = context.state
+        profile = context.weapon_profile
+        if not source_applies_to_rules_unit(
+            source=source, context_unit_id=unit_id, state=state
+        ) or not rules_unit_charged_this_turn(state=state, unit_instance_id=unit_id):
+            return profile
+        parameters = parameter_payload(source.clause.effects[0].parameters)
+        if (
+            source.clause.target is not None
+            and source.clause.target.kind is RuleTargetKind.THIS_MODEL
+        ):
+            ids = parameters["weapon_profile_ids"]
+            if not isinstance(ids, tuple) or profile.profile_id not in ids:
+                return profile
+            if context.attacker_model_instance_id not in current_effect_target_model_ids(
+                state=state, source=source
+            ):
+                return profile
+        elif (
+            not source_currently_leading_rules_unit(
+                source=source, context_unit_id=unit_id, state=state
+            )
+            or not keyword_gate(source)
+            or not rule_ir_weapon_selector_applies(parameters=parameters, profile=profile)
+        ):
+            return profile
+        return rule_ir_weapon_ability_granted_profile(
+            parameters=parameters,
+            profile=profile,
+            source_id=source.rule_ir.source_id,
+            source_instance_id=f"{source.unit.unit_instance_id}:{source.clause.clause_id}",
+        )
+
+    return handler
+
+
 def half_range_weapon_ability_handler(
     source: CatalogDatasheetClauseSource,
 ) -> Callable[[WeaponProfileModifierContext], WeaponProfile]:

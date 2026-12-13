@@ -748,6 +748,55 @@ def _mfm_unit_for_datasheet(
     return unit_matches[0]
 
 
+def enhancement_leader_target(
+    *, request: ArmyMusterRequest, bearer_selection_id: str, bodyguard: DatasheetDefinition
+) -> AttachmentTargetEligibility | None:
+    """Match the actual paid enhancement to its own edition's additional leader permission."""
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+    assigned = {
+        a.enhancement_id
+        for a in request.enhancement_assignments
+        if a.target_unit_selection_id == bearer_selection_id
+    }
+    if not assigned:
+        return None
+    package = mfm_2026_12.source_package()
+    if request.points_source_package_id != package.source_package_id:
+        return None
+    selection = request.detachment_selection
+    for faction in package.factions:
+        if faction.faction_id != selection.faction_id:
+            continue
+        for detachment in faction.detachments:
+            if detachment.detachment_id not in selection.detachment_ids:
+                continue
+            for row in detachment.enhancements:
+                allowance = row.leader_allowance
+                if (
+                    allowance is None
+                    or row.enhancement_id not in assigned
+                    or row.enhancement_id not in selection.enhancement_ids
+                    or not any(
+                        point.target_unit_selection_id == bearer_selection_id
+                        and point.enhancement_id == row.enhancement_id
+                        and point.source_id == row.source_id
+                        and point.points == row.points
+                        for point in request.enhancement_point_values
+                    )
+                ):
+                    continue
+                try:
+                    unit = _mfm_unit_for_datasheet(faction=faction, datasheet=bodyguard)
+                except ArmyPointsError:
+                    return None
+                if unit.unit_id in allowance.allowed_bodyguard_unit_ids:
+                    return AttachmentTargetEligibility(
+                        bodyguard.datasheet_id, (allowance.source_id,)
+                    )
+    return None
+
+
 def _attachment_eligibility_from_mfm(
     *,
     allowance: MfmLeaderAllowance,

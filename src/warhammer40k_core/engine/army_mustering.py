@@ -8,6 +8,7 @@ from warhammer40k_core.core.datasheet import (
     DatasheetDefinition,
     DatasheetMusteringOptionEffectKind,
 )
+from warhammer40k_core.core.detachment import DetachmentDefinition
 from warhammer40k_core.core.faction import FactionDefinition
 from warhammer40k_core.core.keyword_numbers import keyword_number_identity
 from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
@@ -51,6 +52,7 @@ from warhammer40k_core.engine.model_keyword_grants import (
 from warhammer40k_core.engine.roster_catalog_identity import (
     validate_request_matches_catalog as _validate_request_matches_catalog,
 )
+from warhammer40k_core.engine.roster_keyword_grants import apply_roster_keywords
 from warhammer40k_core.engine.roster_points import (
     RosterEnhancementPointValue,
     RosterEnhancementPointValuePayload,
@@ -1147,7 +1149,7 @@ def muster_army(
         raise ArmyMusteringError("request must be an ArmyMusterRequest.")
     _validate_request_matches_catalog(catalog=catalog, request=request)
     try:
-        faction, _detachments = validate_detachment_selection(
+        faction, selected_detachments = validate_detachment_selection(
             catalog=catalog,
             selection=request.detachment_selection,
             battle_size=request.battle_size,
@@ -1181,10 +1183,14 @@ def muster_army(
             )
             datasheets_by_selection_id[selection.unit_selection_id] = datasheet
             units.append(
-                factory.instantiate_unit(
-                    army_id=request.army_id,
-                    selection=selection,
-                    datasheet=datasheet,
+                apply_roster_keywords(
+                    factory.instantiate_unit(
+                        army_id=request.army_id,
+                        selection=selection,
+                        datasheet=datasheet,
+                    ),
+                    datasheet,
+                    selected_detachments,
                 )
             )
         except (ListValidationError, UnitFactoryError) as exc:
@@ -1348,6 +1354,7 @@ def validate_roster_legality(
         violations=violations,
     )
     _append_unit_limit_violations(
+        selected=detachments,
         request=request,
         datasheets_by_selection_id=datasheets_by_selection_id,
         policy=policy,
@@ -1525,6 +1532,7 @@ def _append_unit_point_violations(
 
 def _append_unit_limit_violations(
     *,
+    selected: tuple[DetachmentDefinition, ...],
     request: ArmyMusterRequest,
     datasheets_by_selection_id: dict[str, DatasheetDefinition],
     policy: BattleSizeMusteringPolicy,
@@ -1540,7 +1548,7 @@ def _append_unit_limit_violations(
         datasheet = datasheets_by_selection_id.get(first_selection_id)
         if datasheet is None:
             continue
-        limit = datasheet_unit_limit(datasheet, policy=policy)
+        limit = datasheet_unit_limit(datasheet, policy=policy, selected=selected)
         if len(selection_ids) > limit:
             violations.append(
                 RosterLegalityViolation(
