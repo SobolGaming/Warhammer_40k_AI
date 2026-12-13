@@ -341,6 +341,8 @@ def _validate_lifecycle_policy_evidence(
     completion_payload = terminal_payload.get(PRIMARY_MISSION_ACTION_COMPLETION_EVIDENCE_KEY)
     completion_failed = terminal_event.event_type == "mission_action_completion_failed"
     if terminal_event.event_type == "mission_action_interrupted" and not completion_failed:
+        if terminal_payload.get("source_id") != runtime_action.source_id:
+            raise GameLifecycleError("Primary Mission Action interruption source drifted.")
         if completion_payload is not None:
             raise GameLifecycleError("Interrupted Primary Mission Action has completion evidence.")
         return

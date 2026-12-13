@@ -204,6 +204,7 @@ def test_december_sabotage_through_turn_end() -> None:
                 decision_records=controller.records,
             )
     saved = session.to_persistence_payload()
+    assert isinstance(saved, dict)
     restored = LocalGameSession.from_persistence_payload(saved)
     assert restored.to_persistence_payload() == saved
     artifact = ReplayArtifact.from_payload(cast(ReplayArtifactPayload, saved["replay_artifact"]))
@@ -261,3 +262,50 @@ def test_reject_unregistered_or_crossed_pack() -> None:
         mission_action_policy_for_setup(setup, "unknown")
     with pytest.raises(GameLifecycleError, match="no registered"):
         mission_action_policy_for_pack(chapter_approved_2026_27_mission_pack(), "commit-sabotage")
+
+
+def test_interrupted_primary_action_requires_registered_runtime_source() -> None:
+    from tests.phase17n_primary_mission_helpers import phase17n_started_primary_action_fixture
+    from warhammer40k_core.engine.phase import BattlePhase
+    from warhammer40k_core.engine.primary_mission_action_integrity import (
+        validate_primary_mission_action_integrity,
+    )
+    from warhammer40k_core.engine.primary_mission_action_interruptions import (
+        interrupt_mission_actions_for_battle_shock,
+    )
+
+    state, decisions, action, _ = phase17n_started_primary_action_fixture(
+        layout_id="take-and-hold-vs-priority-assets-layout-1",
+        attacker_force_disposition_id="take-and-hold",
+        defender_force_disposition_id="priority-assets",
+        player_id="player-b",
+        mission_action_id="secure-asset",
+        current_phase=BattlePhase.FIGHT,
+    )
+    (cancelled,) = interrupt_mission_actions_for_battle_shock(
+        state=state,
+        decisions=decisions,
+        shocked_unit_ids=(action.unit_instance_id,),
+        source_result_id="secure-asset-interruption-test",
+    )
+    assert cancelled.status is MissionActionStatus.INTERRUPTED
+    events = decisions.event_log.records
+    validate_primary_mission_action_integrity(
+        state=state, event_records=events, decision_records=decisions.records
+    )
+    terminal = events[-1]
+    assert terminal.event_type == "mission_action_interrupted"
+    assert isinstance(terminal.payload, dict)
+    july = warhammer_event_companion_2026_07_mission_pack()
+    assert terminal.payload["source_id"] == july.mission_action("secure-asset").source_id
+    for invalid in (
+        current_tournament_mission_pack().mission_action("secure-asset").source_id,
+        mission_action_policy_for_pack(july, "secure-asset").source_id,
+    ):
+        crossed = replace(terminal, payload={**terminal.payload, "source_id": invalid})
+        with pytest.raises(GameLifecycleError, match="interruption source drifted"):
+            validate_primary_mission_action_integrity(
+                state=state,
+                event_records=(*events[:-1], crossed),
+                decision_records=decisions.records,
+            )

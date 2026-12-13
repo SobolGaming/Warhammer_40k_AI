@@ -48076,6 +48076,7 @@
         "_apply_sensor_sweep_choice",
         "_apply_start_mission_action",
         "_sensor_sweep_descriptor",
+        "_validate_lifecycle_policy_evidence",
         "_validate_mission_action_start_decisions",
         "active_decoy_objective_ids",
         "active_triangulated_objective_ids",
@@ -48104,6 +48105,7 @@
         "_pose",
         "_setup",
         "test_december_sabotage_through_turn_end",
+        "test_interrupted_primary_action_requires_registered_runtime_source",
         "test_registered_primary_action_sources",
         "test_reject_unregistered_or_crossed_pack"
       ],
