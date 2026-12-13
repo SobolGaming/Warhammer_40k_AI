@@ -1,45 +1,311 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "ee6759bb49e93ce4404839c92552416db2bc2266",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:359f96f464b5b772a7baec1df17cea38939ce095d9595f3ce5294ec3eb618271",
-  "operation_map_sha256": "fa6e8da388c7796d6c80b8a65dfb469fdd085c69a9031f11f2b93bbc757531d2",
+  "base": "3c99c03a6234ded90701a51259897a3897e5c8f1",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a4c5e50f841cd2896301d9ebe0a301a8c215038a50593efdf2535fa5dd8bb227",
+  "operation_map_sha256": "8a7ca8d48552b57c52240e510542bd8eb143b45772ce882d85b07716c8f3032e",
   "changes": {
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "before_sha256": "46ef273980e794f4fefa2df82945c26ffba4fd0194718950a05a43fd302ae285",
-      "after_sha256": "bbc80bc71efb669333f304a54a3f0312bf00406e2788caca1c5f0c68e07501be",
+    "docs/performance/current/december-primary-actions-3c99c03-objective-control.json": {
+      "before_sha256": null,
+      "after_sha256": "f513100657714e3d1316b47c7f049756e8be200fc1309738e559d27b0eaa06ca",
       "owners": {
         "@document": {
-          "before": "46ef273980e794f4fefa2df82945c26ffba4fd0194718950a05a43fd302ae285",
-          "after": "bbc80bc71efb669333f304a54a3f0312bf00406e2788caca1c5f0c68e07501be"
+          "before": null,
+          "after": "f513100657714e3d1316b47c7f049756e8be200fc1309738e559d27b0eaa06ca"
         }
       }
     },
-    "src/warhammer40k_core/engine/mission_state_validation.py": {
-      "before_sha256": "c40082469ba6655cb6fddc199da2eb642f12ba1a2fdd164c3aadd04e50af7d81",
-      "after_sha256": "3a4ccf3676d28ec5f58e8439888f81ed793acd3a49a8a675d6bd2cd1aef36520",
+    "docs/performance/current/december-primary-actions-3c99c03-reconstruction.json": {
+      "before_sha256": null,
+      "after_sha256": "733f37a3d6834185a5c883eeee6c9ca91fcbc1f10ed94b0c950f9957bb36c2a0",
       "owners": {
-        "runtime_ruleset_descriptor_for_mission_setup": {
-          "before": "1f2e89b59f72769ab0268f98178bb26ef2862e9cb177fa051b646fc1071071e2",
-          "after": "d0dec4e101c3b2c86ca33cbf6b479a5d156f42738ad14762d9d2cbd3823e4247"
+        "@document": {
+          "before": null,
+          "after": "733f37a3d6834185a5c883eeee6c9ca91fcbc1f10ed94b0c950f9957bb36c2a0"
         }
       }
     },
-    "tests/infrastructure/missions/unit/test_december_registered_catalog.py": {
-      "before_sha256": "a720dbd5dc90717b510ebe4f8498b1e98027e54cb09bd2437084c03c69c77008",
-      "after_sha256": "5ef8f033ae5312bc96d6979310e161616b00528029eef805a82531045e7b8b20",
+    "docs/performance/policy-v3/operation-map.json": {
+      "before_sha256": "c400177095c8c7a35bdd01ed13880134083a86049791acc6a080695cce575be6",
+      "after_sha256": "7a940a0c5f23545371c60da6a8f7d0d205b54f06a8004c4be0379fab0b5d045a",
+      "owners": {
+        "@document": {
+          "before": "c400177095c8c7a35bdd01ed13880134083a86049791acc6a080695cce575be6",
+          "after": "7a940a0c5f23545371c60da6a8f7d0d205b54f06a8004c4be0379fab0b5d045a"
+        }
+      }
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "before_sha256": "b4f6959dadc20198ab0d56bc049668101bb67ed4351c67984984de599a0ebbfa",
+      "after_sha256": "f049c101a5f609498119e756dad617aebfe9a3290072eeb22658515a78e55ac1",
+      "owners": {
+        "@document": {
+          "before": "b4f6959dadc20198ab0d56bc049668101bb67ed4351c67984984de599a0ebbfa",
+          "after": "f049c101a5f609498119e756dad617aebfe9a3290072eeb22658515a78e55ac1"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/mission_action_options.py": {
+      "before_sha256": "328426986bef01105c6c061ce7c98ad691681816e153ae252d1cf72804804a52",
+      "after_sha256": "b14f6a3a3ae8ec62db81de3217ad27afa0609bf665a64b6ae6c1867ab07e7e54",
       "owners": {
         "@module": {
-          "before": "5765511b23f66b0eb497730b0958bdcd89554d2ab28f22d97e04673d30c95d10",
-          "after": "df4613025e4194a5703da0157ab2d04279cf3dfd97f9a16d3caeda7e487e84c6"
+          "before": "e9f55590de6fb60a9554ab65c6cc033793c1bb622628082a0647c64c4bcbfb34",
+          "after": "36ea2ada6d1757f14717bc23a92534bb1bb4b32a1a76af08943fdfc5360e2e7d"
         },
-        "test_standard_graph_resolves_all_reviewed_layouts": {
-          "before": "497d0e192298816824bb46fd75d89ab83b52b872bda0a6debfcc0f7ae0a229d4",
-          "after": "fce132f94c327f224af74c90f5260ed6dc372846591e18d0cb8c28d70d06dd2d"
+        "primary_mission_action_start_evidence_for_selection": {
+          "before": "5586915c58e87ab25a8d9c7ec4b6b5ae19b71e9a56ab8e6797e12a9c2e33f4fb",
+          "after": "6f0ec887ef15fd40a93dd6478b7554bef480e54108862170c032083ffc04e2cb"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/mission_action_policies.py": {
+      "before_sha256": "675f4e164b46366cf415a2e95523851b15520972078096b845aae9676411beae",
+      "after_sha256": "4f775a5a83b77ee72aa3b3dcb94a2dbaf8966984eb67bd55e42259f33039abaf",
+      "owners": {
+        "@module": {
+          "before": "c10e861c9bbc4a2cc0625a2421cbd87fef735795932d7bd282f4d86a1617f44e",
+          "after": "7173fd1c37783d42d76f339ff046fdd250a16024876cec2ea2dc6a9c6d4eb6e4"
+        },
+        "mission_action_marker_identity": {
+          "before": null,
+          "after": "9baee29f2d6239a17affabf1dddedb40bac7cce472c721fd9ad400f618305bb6"
+        },
+        "mission_action_policy_for_pack": {
+          "before": null,
+          "after": "98cf75fba9fe03a38a24a47263420fe10fbd76d05566b08f39c3a953ed3effba"
+        },
+        "mission_action_policy_for_setup": {
+          "before": null,
+          "after": "87d9833468b570437cc066941f289f01676fc8fcaf3bd30c3cacff57e50f8ff9"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/mission_decisions.py": {
+      "before_sha256": "ac9dfc914b2655e4a86b83dcc2931e9d46dea731f020fe6a3a5799d5230b6056",
+      "after_sha256": "065696577095a2ff602bea731b3592f821586619b239e7d74501316ac0cc4933",
+      "owners": {
+        "@module": {
+          "before": "60290987976281ed2e8dd4d58b787901438696135a36b4f5764c4697cb8d8abf",
+          "after": "456c3be95191aa575cbcdf66833fda4522b1115d386c46ad1070b9aefd92ca33"
+        },
+        "_apply_start_mission_action": {
+          "before": "1fa37593abe35747dfd9579a92f94a8ac98c2044da72a308d335fa2f50ad0fd4",
+          "after": "f5b4742723d5a4e0c0c627d8cabbc0c54f33c346cccaf93221f5debaa54797af"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/mission_turn_end_sequencing.py": {
+      "before_sha256": "443620fa80026f3318d46a112179c8c0d45f6b60cadd2cc6ca999c7d6020bc4a",
+      "after_sha256": "c727a093edc5acf479ccfdc6adfcb36396cbf089ea0de408a7185dd9eb957465",
+      "owners": {
+        "@module": {
+          "before": "c8be67664f27382238413537e1137ce72346818f753253d29894604e4d39a57e",
+          "after": "bc6a570df5e4724413e1b125913419b0d22c9b802fb45b33832c808311bb7f20"
+        },
+        "mission_turn_end_candidates": {
+          "before": "00343b858c55426053060b86fc3ebd603346c2c9c31b9bb7b85beda39fae5275",
+          "after": "c2d0824832d3acd1deb2f6a71acad0cde1bae7c8c1d5c8e36adc42fb7fc62d3b"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_mission_action_integrity.py": {
+      "before_sha256": "35152860fd6ae424610db53839418f084ed82afef00513d6cfd695edd19eafbe",
+      "after_sha256": "bfb1f355b8caefb4486e1ed0cff46a99dc08c1a3f7f3ef5c9ecfb254dfe58e93",
+      "owners": {
+        "@module": {
+          "before": "e4452edf2e8eee2311e62dc41b6ab64805e58f8e9c813dc43e83028ae0b289d0",
+          "after": "50c0c23f6286f80f9805042ff5595ec15112e4d27bf31cf892c516ce2d6e6e52"
+        },
+        "_validate_lifecycle_policy_evidence": {
+          "before": "af800bdfe4d631ae0f0236e25bece242b850ce5dc4eb82e4fd5be191e2fc48bf",
+          "after": "493eff0ffea27c0d542a621e3d20a493d76eb4da9dd6330ba94c08d6e0c856bb"
+        },
+        "validate_primary_mission_action_integrity": {
+          "before": "d28be01c57c4a81ec1cc88ffc166288d519276c1c717b0db4b38f8c7b3b55f5e",
+          "after": "c036a4e10f25686a558533eb132afca1dc73727bb35fd9809d00d47080082eae"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_mission_action_options.py": {
+      "before_sha256": "cde0db7c8d7c0448118389c3244f6b26081136eaad9c22c6f9a84e44630f01cc",
+      "after_sha256": "40319d589adff18c18e1e4a81cda78b7b675b2024509b95cab662fb5dd56f306",
+      "owners": {
+        "@module": {
+          "before": "c7f7d016e96e3e39e30b26083e2f44758a38e98c79b6ce68359ffe3def519932",
+          "after": "43f6ffacb3a98443e2b4d7eeff09b00358cc22e796de7a5716259ac6f3ffba9b"
+        },
+        "primary_mission_action_start_targets": {
+          "before": "06aac7d8e28bc45df22a3f9f048277b024be6f83edcc093035de071a0ccf6244",
+          "after": "daa065ac62339d3e065ac2a9ed33c657d9cfcbcb620046bb18c3b73039233ef8"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_mission_action_resolution.py": {
+      "before_sha256": "e712f750c2dd6e6da28f6b6c8e888485d67a86b6eae1bcf5df40a6539d99acb3",
+      "after_sha256": "1cc83984fb75616c346675a783d7806d3139979facfd0847bfac7a47e11edfa2",
+      "owners": {
+        "@module": {
+          "before": "99b0e301ff3052a76fca50d9bea57f756f37a43b86587ac6ba9eaad1f0f8c217",
+          "after": "1e472609a471f3c7de65d169c2681a8dc2b0294b05aba5816bab8cbde71f3063"
+        },
+        "resolve_primary_mission_action_at_turn_end": {
+          "before": "9cf967cd1525841e68f99467ff36723be7a3beac46607da2b73126d1c49aebd8",
+          "after": "be25553d199eaf5b5c28f5642e94b6aed59f7c0398b889aa81218080d27d13e7"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_mission_choices.py": {
+      "before_sha256": "fb44dcceca51620db217b1f3aa297f59394449cd362931b54aa439e4fd7c68b4",
+      "after_sha256": "b44eddf0fc90cf5db9fff7dfcb55d216f03ef61af9e4252ca0e7d5a77c5a9149",
+      "owners": {
+        "@module": {
+          "before": "a01b6d18b432fb32c093e91c74ec6b57cfdef231496125edd66c3ba4046f7581",
+          "after": "836e04d78ebe708f07406f468e4281a728599c7f0c94bc1ad18158dc72835e45"
+        },
+        "_apply_sensor_sweep_choice": {
+          "before": "f4a6f5c314c22276f1c981a3d138dc9c2bf86f3c4112cd2d2bd43cb5adfb6517",
+          "after": "a40591cf0db2ca78fa7e911faad070096628095fd2eca99c3d28b05e95050fe5"
+        },
+        "_sensor_sweep_descriptor": {
+          "before": "a67eeaf14413675d02fccfaf0cccd3c2bc4657e3b9206adef9323614fd32ad7b",
+          "after": "f437043184f046231d2c0f4aef60071c6e1e3566423cf3ac00c92975474c630f"
+        },
+        "sensor_sweep_marker_removal_choice_request": {
+          "before": "c721ab41711db9523127d14d7594e54557e57f8a66dc13d589d76788d2f010a8",
+          "after": "9e8e2c663ed58b9b8bdb0eacf80c0a99c2895418f7458a7cdcd1d59a68f9dab3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_mission_decision_integrity.py": {
+      "before_sha256": "4f29fec281dbef5d7c25205bb4252e83b1a6142de2083302749aa6c7633e0def",
+      "after_sha256": "1827cc1e2f8837a2ac305c9b726cdf4aff2d35815106566a11a9ce6c8c55d2ec",
+      "owners": {
+        "@module": {
+          "before": "33170525a43d281bde87df9514868d46f8870f278f674fc1d32552b249e8d0fc",
+          "after": "2f2d51abc945d30975c724e85a978a60f5f4cbcffd08bbf685554a103923f390"
+        },
+        "_validate_mission_action_start_decisions": {
+          "before": "c9ea8b80dd8f3058f3f9c2a8ae0a43b527a0896bdfd7ca638ceea867265f5393",
+          "after": "fc445a388a1a63f8ae9ce35674acfa015dd1c2a8934333dc4d1bbe34a59a2abc"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_mission_state_validation.py": {
+      "before_sha256": "8fa9b926c57626f7c6dc1573bbc03a58b65739da0a6772f390c22f5fd0edb3ae",
+      "after_sha256": "14b8b541b2dcfe22768d5cfaa7c23c709b4734603f2f6d151de245fc31f0c9ce",
+      "owners": {
+        "@module": {
+          "before": "dc98215566acf0eb7387784a1972b2d4f6d30f2595af34493bc9c7e0daa23d3a",
+          "after": "4275de97c76869cf7e184c9d186661e28d84b5caf864ffa1c7be11f929a9eace"
+        },
+        "_action_descriptor": {
+          "before": "71d437e32101b1c4c01def6b8b2738bba05fa1ba9731c64efb94545e483ad60b",
+          "after": "ca25099a9357a19f443dfd3ccdd4fdcc0205eaba8682efa3eb597e46d2297645"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_scoring_marker_conditions.py": {
+      "before_sha256": "66d533e1603a32cfd89abedde251b36b206289648ac6624f1617f32a4a8ae0b2",
+      "after_sha256": "771d65ce05bed3d9e6cf3eaaff424b70c36574782085f79e9206ab2de1dc10e9",
+      "owners": {
+        "@module": {
+          "before": "26a4c5829a9d8327b49c5310877cbd7be2f1df2a172f6357bbd2932e11d930a5",
+          "after": "52bfc3c51a37c999aa14d21392f52d648d917e626dfbba15fc337c959d640c70"
+        },
+        "active_decoy_objective_ids": {
+          "before": "4c83f95712c7f9cb79774388800cbf434343d738f5d0cabcf8a138b29185c3fe",
+          "after": "d1e5411755551bac5579cd0c7b01806b8a2bae26ba3ffcaba93aab9cbbeafcde"
+        },
+        "active_triangulated_objective_ids": {
+          "before": "53dc198bd9950d57a864ba978c9c7ea77a2c54d3a24f0b0449cc908f08abf04f",
+          "after": "e69e2c694cc02bce876b27ef1241721fddf51db10dea4c4e2ecdeff1f19a906b"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_scoring_operation_marker_conditions.py": {
+      "before_sha256": "92cb56ae9368604fc85e94719afda281cbbb745aefbbd41b6e82a740c4eeaba2",
+      "after_sha256": "b0209d032fde78b24c06223137af7739d84ee544c907ccc02c16844ddd62be45",
+      "owners": {
+        "@module": {
+          "before": "6ab03e29fa2797dc2adf23e42c3e480a14d7d00898c82076ce25c06789cda266",
+          "after": "f3fd268497bebf11fc155df8640534af8d490834a17a25cfd6c2cc28ebc12eb9"
+        },
+        "evaluate_operation_marker_scoring_condition": {
+          "before": "407eb97df75a3b8f40f70e38c7108d365ea038f8813f6917798f11a2aa55ed77",
+          "after": "22d66b31f0934667fd8af7160cc79b8b52761e226567fd965cbea8e1dd9cdd48"
+        }
+      }
+    },
+    "tests/infrastructure/missions/unit/test_december_primary_actions.py": {
+      "before_sha256": null,
+      "after_sha256": "056c4887cfb48fcab6068095df8cc72b531d37637b7ae9f807c5366ea41c484b",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "869b2f9a22a457f9c211b795e490477e3e14d4cd6da96c760c9ce0dc1ff23d68"
+        },
+        "_config": {
+          "before": null,
+          "after": "e66ae5973eb3dc61b3e1c5c073821babe301bd9209c30376a70488f0226c8f4a"
+        },
+        "_pose": {
+          "before": null,
+          "after": "b563b7d10fa52517a89d0ddf6b3ab9af48db0da1f5bd455eb18706d64e04e36c"
+        },
+        "_setup": {
+          "before": null,
+          "after": "8edee898d8fd0b587e035f54be2d0d3c0a641ca94a1dae6b93563c0d1dc91a4c"
+        },
+        "test_december_sabotage_through_turn_end": {
+          "before": null,
+          "after": "3175e63f6492a9ef327633e14bb9d2b23e8c33804adef1bd4089ab8aadfe0156"
+        },
+        "test_interrupted_primary_action_requires_registered_runtime_source": {
+          "before": null,
+          "after": "7659d83b88d2f8ec550f71cec413970b8f92df76519ddda6c03c4256c5d4c2f2"
+        },
+        "test_registered_primary_action_sources": {
+          "before": null,
+          "after": "8c78131c7859960c47b24ad956689adf92da64a377b725e7a4ad3d6e97ced5d2"
+        },
+        "test_reject_unregistered_or_crossed_pack": {
+          "before": null,
+          "after": "9b13d7eaec061a8d20a293281f9cb08d88024c312f320cbefe7107e9d929bd65"
         }
       }
     }
   },
   "rows": {
+    "docs/performance/current/december-primary-actions-3c99c03-objective-control.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the affected mission owners and matched base and candidate samples with the existing performance gates.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/december-primary-actions-3c99c03-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the affected mission owners and matched base and candidate samples with the existing performance gates.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/policy-v3/operation-map.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-operation-map",
+        "favoured-native-and-exact-source-evidence",
+        "paid-fall-back-reaction-source",
+        "skulls-exact-source-and-native-qualification",
+        "world-eaters-fight-qualification"
+      ],
+      "selected_families": [],
+      "rationale": "Register affected mission consumers and the four focused regressions for operation coverage.",
+      "source_obligation": "Bind every changed mission consumer to the documented source obligation without removing any prior selector.",
+      "unchanged_work": "No workload driver, threshold, scope exemption or previous evidence has changed."
+    },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "serialization_or_replay_work",
       "operations": [
@@ -48,32 +314,153 @@
         "phase-end-healing-source-and-report"
       ],
       "selected_families": [],
-      "rationale": "Refresh the runtime identity for the mission profile selector. The persistence and replay formats are unchanged.",
+      "rationale": "Regenerate the runtime fingerprint for the changed mission source consumers. The checkpoint format is unchanged.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "src/warhammer40k_core/engine/mission_state_validation.py": {
+    "src/warhammer40k_core/engine/mission_action_options.py": {
       "category": "rule_semantics",
       "operations": [
+        "december-primary-action-provenance"
+      ],
+      "selected_families": [],
+      "rationale": "Match the full selected action and capture policy evidence from the authenticated boundary setup.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "src/warhammer40k_core/engine/mission_action_policies.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-primary-action-provenance"
+      ],
+      "selected_families": [],
+      "rationale": "Bind the ten reviewed action descriptors to registered July, December and pinned pickup definitions.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "src/warhammer40k_core/engine/mission_decisions.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-primary-action-provenance"
+      ],
+      "selected_families": [],
+      "rationale": "Use the current setup policy when accepting a primary action and resolving an immediate action.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "src/warhammer40k_core/engine/mission_turn_end_sequencing.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "cumulative-exact-026",
+        "december-primary-action-provenance",
+        "stage4-turn-end-primary-eligibility",
+        "stage4-turn-end-prior-rule-authority"
+      ],
+      "selected_families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "rationale": "Identify the queued turn-end participant with the acting mission pack policy source.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "src/warhammer40k_core/engine/primary_mission_action_integrity.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-primary-action-provenance"
+      ],
+      "selected_families": [],
+      "rationale": "Verify persisted actions, runtime interruption sources and completion evidence against the active pack and reject orphan marker removals.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "src/warhammer40k_core/engine/primary_mission_action_options.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-primary-action-provenance"
+      ],
+      "selected_families": [],
+      "rationale": "Select the active pack policy before validating runtime fields and applying eligibility rules.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "src/warhammer40k_core/engine/primary_mission_action_resolution.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-primary-action-provenance",
+        "stage4-turn-end-prior-rule-authority"
+      ],
+      "selected_families": [],
+      "rationale": "Record completion evidence and any resulting marker under the registered action source.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "src/warhammer40k_core/engine/primary_mission_choices.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-primary-action-provenance"
+      ],
+      "selected_families": [],
+      "rationale": "Bind Sensor Sweep removal requests and mutations to the active action namespace.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "src/warhammer40k_core/engine/primary_mission_decision_integrity.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-primary-action-provenance"
+      ],
+      "selected_families": [],
+      "rationale": "Authenticate stored start evidence against the current mission pack at decision validation.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "src/warhammer40k_core/engine/primary_mission_state_validation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-primary-action-provenance",
         "stage4-pickup-layout-registration"
       ],
       "selected_families": [],
-      "rationale": "Select the existing Chapter Approved linked terrain profile for the December Event Companion ID.",
-      "source_obligation": "Every registered December layout needs its source-linked terrain objectives supported by GameConfig and runtime policy.",
-      "unchanged_work": "One additional exact pack ID uses the existing descriptor. Pickup registration, geometry, scoring, search and validation are unchanged."
+      "rationale": "Verify action marker sources from the registered pack carried by the validated state graph.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
     },
-    "tests/infrastructure/missions/unit/test_december_registered_catalog.py": {
+    "src/warhammer40k_core/engine/primary_scoring_marker_conditions.py": {
       "category": "rule_semantics",
       "operations": [
-        "december-december-registered-catalog-regression"
+        "december-primary-action-provenance"
       ],
       "selected_families": [],
-      "rationale": "Exercise the runtime selector and configuration validation for all 45 registered December layouts.",
-      "source_obligation": "Every December setup must resolve the existing linked terrain profile and pass the GameConfig mission check.",
-      "unchanged_work": "The additional assertions run only in the existing catalog test. Benchmark workloads are unchanged."
+      "rationale": "Recognize only active pack Decoy and Triangulate marker identities when scoring objectives.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "src/warhammer40k_core/engine/primary_scoring_operation_marker_conditions.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-primary-action-provenance"
+      ],
+      "selected_families": [],
+      "rationale": "Use the assigned pack for Extract Intelligence and Maintain Control scoring markers.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
+    },
+    "tests/infrastructure/missions/unit/test_december_primary_actions.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-primary-action-regression"
+      ],
+      "selected_families": [],
+      "rationale": "Cover registered and crossed sources, interrupted events and native Sabotage through completion, restore and exact replay.",
+      "source_obligation": "The registered Event Companion definition owns the action and evidence namespaces. Pickup releases retain their pinned scoring source.",
+      "unchanged_work": "The action fields, use limits, scoring rules, target enumeration, geometry, cache policy and serialization schema are unchanged."
     }
   },
   "milestone": "ordinary",
-  "comparisons": {},
+  "comparisons": {
+    "objective_control": "docs/performance/current/december-primary-actions-3c99c03-objective-control.json",
+    "reconstruction": "docs/performance/current/december-primary-actions-3c99c03-reconstruction.json"
+  },
   "full_game": null
 }
