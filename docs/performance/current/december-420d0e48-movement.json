@@ -3,8 +3,8 @@
   "family": "movement",
   "workload_id": "order80-normal-move-occurrence-v1",
   "base_revision": "420d0e48a2732b4bec98a106f76d6eb9a409273f",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:134cafe31f97bd366e73ed01037f449bb5c7640f4eeec446ba510078a6afa745",
-  "head_input_digest": "c0520c838212cc018ba6990570af3248e7328d7e09280433a8d92be14bbbdfc0",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:42ca4d40de01d04f6e5a05150a2614b2648747467f1b160a1ed831c34806ad90",
+  "head_input_digest": "fec4a3d8bc505f578efe292d74f612d7cde3f25f56907084495f69b223c4d9b5",
   "budget_profile": "current-change-relative-v1",
   "historical_failures": [],
   "base": {
@@ -19,17 +19,17 @@
     },
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
     "workload_sha256": "1af0bb7fa3733e4e31b8fa73f35839956e2ef5d2e952e6e378c2639ea9dd0427",
-    "fixture_sha256": "a149b4847721542441a4823d7e6bdd431a76c6c565b8a9bb3119a96f02d393a0",
+    "fixture_sha256": "dc7a2beffdc02be729205568eab2d5046940b3ea1ec91d9376a8a31ab31fa169",
     "samples": {
       "finite": [
-        1.8248623000108637,
-        1.785824100006721,
-        1.9191011999937473
+        1.8722707999986596,
+        1.8107544999948004,
+        1.7974500999989687
       ],
       "parameterized": [
-        1.563692900002934,
-        1.8300193999893963,
-        1.5603587000077823
+        1.5643641999922693,
+        1.5764320000016596,
+        1.574290899996413
       ]
     },
     "completed": true,
@@ -37,7 +37,7 @@
     "coverage": false
   },
   "head": {
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:134cafe31f97bd366e73ed01037f449bb5c7640f4eeec446ba510078a6afa745",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:42ca4d40de01d04f6e5a05150a2614b2648747467f1b160a1ed831c34806ad90",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
       "memory_bytes": 137327259648,
@@ -48,17 +48,17 @@
     },
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
     "workload_sha256": "1af0bb7fa3733e4e31b8fa73f35839956e2ef5d2e952e6e378c2639ea9dd0427",
-    "fixture_sha256": "a149b4847721542441a4823d7e6bdd431a76c6c565b8a9bb3119a96f02d393a0",
+    "fixture_sha256": "dc7a2beffdc02be729205568eab2d5046940b3ea1ec91d9376a8a31ab31fa169",
     "samples": {
       "finite": [
-        1.853698599996278,
-        1.7481340000085765,
-        1.7635375000099884
+        1.9411790999874938,
+        1.8450659000081941,
+        1.8670292000024347
       ],
       "parameterized": [
-        1.5554087000055006,
-        1.5577333999972325,
-        1.5831643999990774
+        1.621732699990389,
+        1.6086175999953412,
+        1.6156131000025198
       ]
     },
     "completed": true,
