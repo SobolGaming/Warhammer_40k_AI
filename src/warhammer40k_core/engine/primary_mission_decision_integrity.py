@@ -10,6 +10,7 @@ from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.mission_action_policies import (
     MissionActionPolicyDescriptor,
     mission_action_policy_descriptors,
+    mission_action_policy_for_setup,
 )
 from warhammer40k_core.engine.mission_decisions import (
     DECLINE_MISSION_ACTION_START_OPTION_ID,
@@ -245,7 +246,7 @@ def _validate_mission_action_start_decisions(
 
     for action in actions:
         start_event = start_by_action_id[action.action_id]
-        policy = policies[action.mission_action_id]
+        policy = mission_action_policy_for_setup(state.mission_setup, action.mission_action_id)
         start_snapshot = replace(
             action,
             status=MissionActionStatus.STARTED,

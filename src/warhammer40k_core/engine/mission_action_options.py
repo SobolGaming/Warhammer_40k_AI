@@ -19,7 +19,7 @@ from warhammer40k_core.engine.mission_action_policies import (
     SUPPORTED_MISSION_ACTION_TARGET_POLICIES as PRIMARY_MISSION_ACTION_TARGET_POLICIES,
 )
 from warhammer40k_core.engine.mission_action_policies import (
-    mission_action_policy_for_id,
+    mission_action_policy_for_setup,
 )
 from warhammer40k_core.engine.mission_terrain import (
     logical_terrain_area_within_player_deployment_zone,
@@ -287,7 +287,7 @@ def primary_mission_action_start_evidence_for_selection(
     matching = tuple(
         option
         for option in options
-        if option.action.mission_action_id == action.mission_action_id
+        if option.action == action
         and option.unit_instance_id == unit_instance_id
         and option.target_id == target_id
         and option.condition_target_id == condition_target_id
@@ -391,7 +391,9 @@ def primary_mission_action_start_evidence_for_selection(
         state=boundary_state,
         player_id=player_id,
         action=action,
-        policy=mission_action_policy_for_id(action.mission_action_id),
+        policy=mission_action_policy_for_setup(
+            boundary_state.mission_setup, action.mission_action_id
+        ),
         unit_instance_id=unit_instance_id,
         target_id=target_id,
         condition_target_id=condition_target_id,

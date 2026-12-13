@@ -4,6 +4,7 @@ import math
 
 from warhammer40k_core.core.missions import ObjectiveMarkerRole
 from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.mission_action_policies import mission_action_marker_identity
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mission_terrain import mission_logical_terrain_areas
 from warhammer40k_core.engine.phase import GameLifecycleError
@@ -182,7 +183,9 @@ def evaluate_operation_marker_scoring_condition(
             progress,
             owner_player_id=player_id,
             mission_id=mission_setup.primary_mission_id_for_player(player_id),
-            source_identity=maintain_control_marker_source_identity(),
+            source_identity=mission_action_marker_identity(
+                mission_setup, MAINTAIN_CONTROL_ACTION_ID
+            ),
             mission_setup=mission_setup,
             require_unique_objective_anchors=False,
         )
@@ -195,7 +198,9 @@ def evaluate_operation_marker_scoring_condition(
         progress,
         owner_player_id=player_id,
         mission_id=mission_setup.primary_mission_id_for_player(player_id),
-        source_identity=extract_intelligence_marker_source_identity(),
+        source_identity=mission_action_marker_identity(
+            mission_setup, EXTRACT_INTELLIGENCE_ACTION_ID
+        ),
         mission_setup=mission_setup,
         require_unique_objective_anchors=True,
     )

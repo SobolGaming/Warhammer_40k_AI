@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import FrozenInstanceError, replace
+from hashlib import sha256
 from typing import cast
 
 import pytest
@@ -21,11 +22,20 @@ from warhammer40k_core.ai.artifact_provenance import (
     create_ai_artifact_manifest,
     require_ai_artifact_payload,
 )
-from warhammer40k_core.ai.finite_candidates import FiniteCandidate, FiniteCandidateSet
+from warhammer40k_core.ai.deployment_dataset_split import DeploymentDatasetPartition
+from warhammer40k_core.ai.finite_candidates import (
+    FINITE_CANDIDATE_SCHEMA_VERSION,
+    FiniteCandidate,
+    FiniteCandidateSet,
+)
 from warhammer40k_core.ai.player_policy import (
     CandidateExhaustedError,
     PlayerDecisionContext,
+    PolicyAction,
     PolicyError,
+    PolicyRegistration,
+    PolicyRoute,
+    PolicyRouter,
     payload_digest,
 )
 from warhammer40k_core.ai.policy_contracts import (
@@ -37,9 +47,17 @@ from warhammer40k_core.ai.policy_contracts import (
     TrainingFeatureSourceKind,
     TrainingRow,
 )
+from warhammer40k_core.ai.rollout_preflight import (
+    MusteredRoster,
+    RolloutPlanEntry,
+    TournamentLayout,
+    require_rollout_preflight,
+)
 from warhammer40k_core.ai.rollout_snapshot import RolloutSnapshot
+from warhammer40k_core.ai.runner import BoundedPolicyRunner, RunBoundary, RunLimits, RunnerError
 from warhammer40k_core.ai.semantic_features import (
     FINITE_FEATURE_REGISTRY,
+    OBSERVATION_SCHEMA_VERSION,
     FeatureInformationScope,
     FeatureUnit,
     FiniteTrainingObservation,
@@ -66,15 +84,30 @@ from warhammer40k_core.ai.training_transitions import (
     ParameterizedAcceptedTransition,
     TrainingTransitionError,
 )
+from warhammer40k_core.build_identity import verified_engine_build_identity
 from warhammer40k_core.core.ruleset_descriptor import (
     BattlePhaseKind,
     BattlePhaseSequenceDescriptor,
     RulesetDescriptor,
 )
+from warhammer40k_core.engine.army_mustering import muster_army
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
+from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.mission_state_validation import (
+    runtime_ruleset_descriptor_for_mission_setup,
+)
 from warhammer40k_core.engine.phase import LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
+from warhammer40k_core.engine.tournament import current_tournament_muster
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    core_december_errata_2026 as core,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    event_companion_2026_12 as december,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12 as prices
 
 
 # Finite candidates are linked by opaque option IDs; their complete payloads
@@ -1636,3 +1669,277 @@ def test_rollout_snapshot_matches_native_fork_restore_and_replay() -> None:
 def test_rollout_snapshot_rejects_unstarted_session() -> None:
     with pytest.raises(PolicyError, match="pending decision or completed game"):
         RolloutSnapshot.capture(LocalGameSession())
+
+
+def _synthetic_schedule() -> tuple[
+    dict[str, TournamentLayout],
+    dict[str, MusteredRoster],
+    RolloutPlanEntry,
+    RolloutPlanEntry,
+    RolloutPlanEntry,
+]:
+    # Synthetic inventory. Different variant geometry and reversed seats share a family.
+    layouts = {
+        "variant-A": TournamentLayout(("left", "right"), "a" * 64),
+        "variant-B": TournamentLayout(("right", "left"), "b" * 64),
+        "variant-C": TournamentLayout(("left", "right"), "c" * 64),
+        "mirror": TournamentLayout(("left", "left"), "d" * 64),
+    }
+    rosters = {
+        "first": MusteredRoster("left", sha256(b"one").hexdigest()),
+        "second": MusteredRoster("right", sha256(b"two").hexdigest()),
+    }
+
+    def pin(layout_id: str) -> AIArtifactIdentity:
+        return replace(
+            _SYNTHETIC_PIN,
+            layout_id=layout_id,
+            canonical_geometry_sha256=layouts[layout_id].canonical_geometry_sha256,
+        )
+
+    first = RolloutPlanEntry(
+        DeploymentDatasetPartition.TRAIN,
+        "variant-A",
+        pin("variant-A"),
+        ("first", "second"),
+        (b"one", b"two"),
+    )
+    reversed_seats = replace(
+        first,
+        layout_id="variant-B",
+        identity=pin("variant-B"),
+        roster_ids=("second", "first"),
+        roster_exports=(b"two", b"one"),
+    )
+    mirror = RolloutPlanEntry(
+        DeploymentDatasetPartition.VALIDATION,
+        "mirror",
+        pin("mirror"),
+        ("first", "first"),
+        (b"one", b"one"),
+    )
+    return layouts, rosters, first, reversed_seats, mirror
+
+
+def test_rollout_preflight_requires_active_pins_and_whole_families() -> None:
+    layouts, rosters, first, reversed_seats, mirror = _synthetic_schedule()
+    third = replace(first.identity, layout_id="variant-C", canonical_geometry_sha256="c" * 64)
+
+    def check(*entries: RolloutPlanEntry) -> None:
+        require_rollout_preflight(
+            entries, active=_SYNTHETIC_PIN, tournament_layouts=layouts, legal_rosters=rosters
+        )
+
+    check(first, reversed_seats, mirror)
+    for sibling in (
+        first,
+        reversed_seats,
+        replace(first, layout_id="variant-C", identity=third),
+    ):
+        with pytest.raises(PolicyProvenanceError, match="crosses partitions"):
+            check(first, replace(sibling, partition=DeploymentDatasetPartition.VALIDATION))
+    with pytest.raises(PolicyProvenanceError, match="crosses partitions"):
+        check(mirror, replace(mirror, partition=DeploymentDatasetPartition.TEST))
+    with pytest.raises(PolicyProvenanceError, match="nonempty"):
+        check()
+    with pytest.raises(PolicyProvenanceError, match="outside"):
+        check(replace(first, layout_id="unlisted"))
+    with pytest.raises(PolicyProvenanceError, match="layout_id"):
+        check(replace(first, identity=third))
+    for field in (
+        "ruleset_descriptor_sha256",
+        "app_data_sha256",
+        "mfm_sha256",
+        "companion_sha256",
+        "canonical_geometry_sha256",
+    ):
+        with pytest.raises(PolicyProvenanceError, match=field):
+            check(replace(first, identity=replace(first.identity, **{field: "0" * 64})))
+    with pytest.raises(PolicyProvenanceError, match="stale roster"):
+        check(replace(first, roster_exports=(b"one", b"changed")))
+    with pytest.raises(PolicyProvenanceError, match="stale roster"):
+        check(replace(first, roster_ids=("unknown", "second")))
+    with pytest.raises(PolicyProvenanceError, match="dispositions differ"):
+        check(replace(first, layout_id="mirror", identity=mirror.identity))
+    layouts.update({f"extra-{i}": TournamentLayout((str(i), str(i)), "e" * 64) for i in range(13)})
+    check(first)
+    layouts["sixteenth"] = TournamentLayout(("other", "other"), "f" * 64)
+    with pytest.raises(PolicyProvenanceError, match="15 disposition families"):
+        check(first)
+
+
+def test_rollout_preflight_gates_entire_schedule_before_bounded_runner() -> None:
+    layouts, rosters, first, sibling, _ = _synthetic_schedule()
+    starts: list[str] = []
+
+    class FirstCandidate:
+        def choose(self, context: PlayerDecisionContext) -> PolicyAction:
+            starts.append("choose")
+            candidates = FiniteCandidateSet.from_context(context)
+            return candidates.select(context, candidates.candidate_ids[0])
+
+    def probe(*entries: RolloutPlanEntry) -> None:
+        require_rollout_preflight(
+            entries, active=_SYNTHETIC_PIN, tournament_layouts=layouts, legal_rosters=rosters
+        )
+        # Only exercise the first decision of the synthetic setup fixture.
+        starts.append(entries[0].layout_id)
+        session, context = _finite_context()
+        before = session.decision_record_count()
+        registration = PolicyRegistration(context.route, "first-v1", "{}", FirstCandidate())
+        runner = BoundedPolicyRunner(
+            session=session, router=PolicyRouter((registration,)), limits=RunLimits(7, 1, 120)
+        )
+        with pytest.raises(RunnerError) as stopped:
+            runner.run()
+        report = stopped.value.report
+        assert report.failure_reason == "decision_limit"
+        assert len(report.decisions) == 1
+        assert report.decisions[0].accepted
+        assert session.decision_record_count() == before + 1
+        replay = session.replay_artifact(artifact_id="preflight-prefix")
+        assert ReplayRunner.from_payload(replay).run().reproduced_exactly
+
+    for field in ("app_data_sha256", "canonical_geometry_sha256"):
+        stale = replace(sibling.identity, **{field: "0" * 64})
+        with pytest.raises(PolicyProvenanceError, match=field):
+            probe(first, replace(sibling, identity=stale))
+    with pytest.raises(PolicyProvenanceError, match="stale roster"):
+        probe(first, replace(sibling, roster_exports=(b"changed", b"one")))
+    with pytest.raises(PolicyProvenanceError, match="crosses partitions"):
+        probe(first, replace(sibling, partition=DeploymentDatasetPartition.VALIDATION))
+    assert starts == []
+
+    probe(first, sibling)
+    assert starts == ["variant-A", "choose"]
+
+
+def test_december_berzerkers_preflight_branches_native_setup_and_replays() -> None:
+    name = "berzerkers"
+    players = ("player-a", "player-b")
+    left, right = (
+        current_tournament_muster(name, army_id="army-" + player, player_id=player)
+        for player in players
+    )
+    pack = left.mission_pack
+    assert pack is right.mission_pack
+    assert pack.source_version == "1.4"
+    assert pack.source_package.source_commit_or_import_hash == december.EXPECTED_SOURCE_IMPORT_HASH
+    assert prices.source_audit().app_version == "1008"
+    assert core.ERRATA.version == "1.7"
+    points = prices.source_package()
+    assert points.source_package_id == "gw-11e-mfm-2026-12"
+    disposition = left.request.force_disposition_id
+    assert disposition == right.request.force_disposition_id == "purge-the-foe"
+    for seat in (left, right):
+        assert seat.request.roster_legality_required
+        assert seat.request.points_source_package_id == points.source_package_id
+        assert muster_army(
+            catalog=seat.catalog, request=seat.request, model_geometries=seat.model_geometries
+        ).roster_legality_report.is_legal
+        profiles = {
+            model.model_profile_id
+            for unit in seat.request.unit_selections
+            for model in unit.model_profile_selections
+        }
+        assert profiles <= {g.model_profile_id for g in seat.model_geometries}
+
+    layout_id = "purge-the-foe-vs-purge-the-foe-layout-1"
+    (entry,) = (e for e in pack.mission_pool_entries if e.terrain_layout_ids == (layout_id,))
+    mission = MissionSetup.from_mission_pack(
+        mission_pack=pack,
+        mission_pool_entry_id=entry.mission_pool_entry_id,
+        terrain_layout_id=layout_id,
+        attacker_player_id=players[0],
+        defender_player_id=players[1],
+        attacker_force_disposition_id=entry.player_force_disposition_id,
+        defender_force_disposition_id=entry.opponent_force_disposition_id,
+    )
+    descriptor = runtime_ruleset_descriptor_for_mission_setup(mission, rules_overlay_ids=())
+    config = GameConfig(
+        game_id="a2-december",
+        private_rng_seed="d2" * 32,
+        ruleset_descriptor=descriptor,
+        army_catalog=left.catalog,
+        army_muster_requests=(left.request, right.request),
+        player_ids=players,
+        turn_order=players,
+        fixed_secondary_mission_ids=tuple(
+            s.secondary_mission_id for s in pack.secondary_missions if s.tournament_fixed_allowed
+        ),
+        model_geometries=left.model_geometries,
+        mission_setup=mission,
+    )
+    geometry = payload_digest(
+        [mission.to_payload(), [g.to_payload() for g in left.model_geometries]]
+    )
+    identity = AIArtifactIdentity(
+        ruleset_id=f"{descriptor.descriptor_version}/core-{core.ERRATA.version}/{core.EXPECTED_SHA256}",
+        ruleset_descriptor_sha256=descriptor.descriptor_hash,
+        app_data_id=prices.source_audit().audit_id,
+        app_data_sha256=prices.faction_package().source_catalog.catalog_sha256(),
+        mfm_id=points.source_package_id,
+        mfm_sha256=points.source_payload_checksum_sha256(),
+        companion_id=pack.mission_pack_id,
+        companion_sha256=pack.source_package.source_commit_or_import_hash,
+        layout_id=layout_id,
+        canonical_geometry_sha256=geometry,
+        engine_build_sha256=verified_engine_build_identity().fingerprint,
+        feature_schema=OBSERVATION_SCHEMA_VERSION,
+        action_schema=FINITE_CANDIDATE_SCHEMA_VERSION,
+        reward_schema="none-setup-prefix",
+    )
+    export = prices.roster_bytes(name)
+    # Independently pin the reviewed v1008 transcription for both seats.
+    roster_digest = "2f7050fc69700577474376cee416565783e2b6e7f9753d031adf10ed9fc9cc85"
+    assert json.loads(export)["provenance"]["data_version"] == "v1,008"
+    plan = RolloutPlanEntry(
+        DeploymentDatasetPartition.TRAIN, layout_id, identity, (name, name), (export, export)
+    )
+    require_rollout_preflight(
+        (plan,),
+        active=identity,
+        tournament_layouts={
+            layout_id: TournamentLayout(
+                (entry.player_force_disposition_id, entry.opponent_force_disposition_id), geometry
+            )
+        },
+        legal_rosters={name: MusteredRoster(disposition, roster_digest)},
+    )
+
+    class FirstChoice:
+        def choose(self, context: PlayerDecisionContext) -> PolicyAction:
+            candidates = FiniteCandidateSet.from_context(context)
+            return candidates.select(context, candidates.candidate_ids[0])
+
+    source = LocalGameSession()
+    source.start(config)
+    source.advance_until_decision_or_terminal()
+    route = PolicyRoute.from_view(source.view(viewer_player_id=players[0]))
+    assert route.decision_type == "select_secondary_missions"
+    before = source.decision_record_count()
+    branch = RolloutSnapshot.capture(source).branch()
+    router = PolicyRouter(
+        tuple(
+            PolicyRegistration(replace(route, actor_id=player), "first-v1", "{}", FirstChoice())
+            for player in players
+        )
+    )
+    report = BoundedPolicyRunner(session=branch, router=router, limits=RunLimits(7, 2, 120)).run(
+        stop_at=RunBoundary("setup", "declare_battle_formations")
+    )
+    assert report.failure_reason is None
+    assert len(report.decisions) == 2
+    assert all(attempt.accepted for attempt in report.decisions)
+    assert source.decision_record_count() == before
+    assert branch.decision_record_count() == before + 2
+    encoded = canonical_json(branch.replay_artifact(artifact_id="december-a2")).encode()
+    manifest = create_ai_artifact_manifest(
+        encoded, kind=AIArtifactKind.REPLAY, identity=plan.identity
+    )
+    verified = require_ai_artifact_payload(
+        manifest, encoded, expected_kind=AIArtifactKind.REPLAY, expected_identity=identity
+    )
+    result = ReplayRunner.from_payload(json.loads(verified)).run()
+    assert result.reproduced_exactly, result.to_payload()
+    assert result.reproduced_decision_count == before + 2

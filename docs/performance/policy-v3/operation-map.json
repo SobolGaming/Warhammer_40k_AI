@@ -281,195 +281,6 @@
     }
   },
   "operations": {
-    "queue7-cult-unit-muster": {
-      "paths": [
-        "src/warhammer40k_core/engine/army_mustering.py"
-      ],
-      "owners": [
-        "@module",
-        "_append_unit_limit_violations",
-        "muster_army",
-        "validate_roster_legality"
-      ],
-      "families": [
-        "roster"
-      ],
-      "mandatory": true,
-      "sensitive": true
-    },
-    "queue7-cult-leader-points": {
-      "paths": [
-        "src/warhammer40k_core/engine/army_points.py"
-      ],
-      "owners": [
-        "enhancement_leader_target"
-      ],
-      "families": [
-        "roster"
-      ],
-      "mandatory": true,
-      "sensitive": true
-    },
-    "queue7-cult-charge-grant": {
-      "paths": [
-        "src/warhammer40k_core/engine/catalog_attack_context_rule_runtime.py"
-      ],
-      "owners": [
-        "charge_end_weapon_ability_handler"
-      ],
-      "families": [
-        "fight"
-      ],
-      "mandatory": true,
-      "sensitive": true
-    },
-    "queue7-cult-charge-binding": {
-      "paths": [
-        "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py"
-      ],
-      "owners": [
-        "@module",
-        "CatalogDatasheetRuleRuntime._charge_end_weapon_ability_handler",
-        "CatalogDatasheetRuleRuntime.weapon_profile_modifier_bindings"
-      ],
-      "families": [
-        "fight"
-      ],
-      "mandatory": true,
-      "sensitive": true
-    },
-    "queue7-cult-charge-ir": {
-      "paths": [
-        "src/warhammer40k_core/engine/catalog_datasheet_rule_support.py"
-      ],
-      "owners": [
-        "clause_is_charge_end_weapon_ability_grant",
-        "consumer_ids_for_clause"
-      ],
-      "families": [
-        "fight"
-      ],
-      "mandatory": true,
-      "sensitive": true
-    },
-    "queue7-cult-butcher": {
-      "paths": [
-        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/enhancements.py"
-      ],
-      "owners": [
-        "@module",
-        "_brazen_form",
-        "_infiltrators",
-        "_redeploy",
-        "runtime_contribution"
-      ],
-      "families": [
-        "roster"
-      ],
-      "mandatory": true,
-      "sensitive": true
-    },
-    "queue7-cult-idol-options": {
-      "paths": [
-        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/rule.py"
-      ],
-      "owners": [
-        "@module",
-        "_attack",
-        "_movement",
-        "_roll",
-        "_save",
-        "active",
-        "apply_result",
-        "available_idols",
-        "candidates",
-        "request_for",
-        "runtime_contribution"
-      ],
-      "families": [
-        "fight"
-      ],
-      "mandatory": true,
-      "sensitive": true
-    },
-    "queue7-cult-leader-validation": {
-      "paths": [
-        "src/warhammer40k_core/engine/roster_attachment_validation.py"
-      ],
-      "owners": [
-        "@module",
-        "resolve_attached_unit_formations"
-      ],
-      "families": [
-        "roster"
-      ],
-      "mandatory": true,
-      "sensitive": true
-    },
-    "queue7-cult-model-keywords": {
-      "paths": [
-        "src/warhammer40k_core/engine/roster_keyword_grants.py"
-      ],
-      "owners": [
-        "@module",
-        "RosterKeywordGrant",
-        "RosterKeywordGrant.applies",
-        "apply_roster_keywords",
-        "keyword_grants"
-      ],
-      "families": [
-        "roster"
-      ],
-      "mandatory": true,
-      "sensitive": true
-    },
-    "queue7-cult-unit-limits": {
-      "paths": [
-        "src/warhammer40k_core/engine/roster_unit_limits.py"
-      ],
-      "owners": [
-        "@module",
-        "datasheet_unit_limit"
-      ],
-      "families": [
-        "roster"
-      ],
-      "mandatory": true,
-      "sensitive": true
-    },
-    "queue7-cult-cult-proof": {
-      "paths": [
-        "tests/factions/world_eaters/integration/test_cult_of_blood_two_rounds.py"
-      ],
-      "owners": [
-        "@module",
-        "_assert_exact_replay",
-        "_assert_idol_boundaries",
-        "_pose",
-        "config_for_cult",
-        "play_cult",
-        "test_butcher_lord_bearer_and_mfm_attachment",
-        "test_cult_command_and_exact_replay",
-        "test_cult_muster_is_local_to_the_selected_detachment",
-        "test_cult_two_rounds_and_exact_replay"
-      ],
-      "families": [],
-      "mandatory": true,
-      "sensitive": false
-    },
-    "queue7-cult-prince-proof": {
-      "paths": [
-        "tests/factions/world_eaters/unit/test_december_prince.py"
-      ],
-      "owners": [
-        "@module",
-        "test_charge_grant_rejects_wrong_duration_and_profile_selector",
-        "test_december_foot_prince_proximity_and_charge_grants"
-      ],
-      "families": [],
-      "mandatory": true,
-      "sensitive": false
-    },
     "queue8-starfang-predecessor-test": {
       "paths": [
         "tests/code_quality/test_starfang_source_policy.py"
@@ -48239,6 +48050,253 @@
       ],
       "owners": [
         "_december_operative_text"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-primary-action-provenance": {
+      "paths": [
+        "src/warhammer40k_core/engine/mission_action_options.py",
+        "src/warhammer40k_core/engine/mission_action_policies.py",
+        "src/warhammer40k_core/engine/mission_decisions.py",
+        "src/warhammer40k_core/engine/mission_turn_end_sequencing.py",
+        "src/warhammer40k_core/engine/primary_mission_action_integrity.py",
+        "src/warhammer40k_core/engine/primary_mission_action_options.py",
+        "src/warhammer40k_core/engine/primary_mission_action_resolution.py",
+        "src/warhammer40k_core/engine/primary_mission_choices.py",
+        "src/warhammer40k_core/engine/primary_mission_decision_integrity.py",
+        "src/warhammer40k_core/engine/primary_mission_state_validation.py",
+        "src/warhammer40k_core/engine/primary_scoring_marker_conditions.py",
+        "src/warhammer40k_core/engine/primary_scoring_operation_marker_conditions.py"
+      ],
+      "owners": [
+        "@module",
+        "_action_descriptor",
+        "_apply_sensor_sweep_choice",
+        "_apply_start_mission_action",
+        "_sensor_sweep_descriptor",
+        "_validate_lifecycle_policy_evidence",
+        "_validate_mission_action_start_decisions",
+        "active_decoy_objective_ids",
+        "active_triangulated_objective_ids",
+        "evaluate_operation_marker_scoring_condition",
+        "mission_action_marker_identity",
+        "mission_action_policy_for_pack",
+        "mission_action_policy_for_setup",
+        "mission_turn_end_candidates",
+        "primary_mission_action_start_evidence_for_selection",
+        "primary_mission_action_start_targets",
+        "resolve_primary_mission_action_at_turn_end",
+        "sensor_sweep_marker_removal_choice_request",
+        "validate_primary_mission_action_integrity"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-primary-action-regression": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_primary_actions.py"
+      ],
+      "owners": [
+        "@module",
+        "_config",
+        "_pose",
+        "_setup",
+        "test_december_sabotage_through_turn_end",
+        "test_interrupted_primary_action_requires_registered_runtime_source",
+        "test_registered_primary_action_sources",
+        "test_reject_unregistered_or_crossed_pack"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue7-cult-unit-muster": {
+      "paths": [
+        "src/warhammer40k_core/engine/army_mustering.py"
+      ],
+      "owners": [
+        "@module",
+        "_append_unit_limit_violations",
+        "muster_army",
+        "validate_roster_legality"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-leader-points": {
+      "paths": [
+        "src/warhammer40k_core/engine/army_points.py"
+      ],
+      "owners": [
+        "enhancement_leader_target"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-charge-grant": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_attack_context_rule_runtime.py"
+      ],
+      "owners": [
+        "charge_end_weapon_ability_handler"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-charge-binding": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py"
+      ],
+      "owners": [
+        "@module",
+        "CatalogDatasheetRuleRuntime._charge_end_weapon_ability_handler",
+        "CatalogDatasheetRuleRuntime.weapon_profile_modifier_bindings"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-charge-ir": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_support.py"
+      ],
+      "owners": [
+        "clause_is_charge_end_weapon_ability_grant",
+        "consumer_ids_for_clause"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-butcher": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/enhancements.py"
+      ],
+      "owners": [
+        "@module",
+        "_brazen_form",
+        "_infiltrators",
+        "_redeploy",
+        "runtime_contribution"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-idol-options": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/rule.py"
+      ],
+      "owners": [
+        "@module",
+        "_attack",
+        "_movement",
+        "_roll",
+        "_save",
+        "active",
+        "apply_result",
+        "available_idols",
+        "candidates",
+        "request_for",
+        "runtime_contribution"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-leader-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/roster_attachment_validation.py"
+      ],
+      "owners": [
+        "@module",
+        "resolve_attached_unit_formations"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-model-keywords": {
+      "paths": [
+        "src/warhammer40k_core/engine/roster_keyword_grants.py"
+      ],
+      "owners": [
+        "@module",
+        "RosterKeywordGrant",
+        "RosterKeywordGrant.applies",
+        "apply_roster_keywords",
+        "keyword_grants"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-unit-limits": {
+      "paths": [
+        "src/warhammer40k_core/engine/roster_unit_limits.py"
+      ],
+      "owners": [
+        "@module",
+        "datasheet_unit_limit"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-cult-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_cult_of_blood_two_rounds.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_exact_replay",
+        "_assert_idol_boundaries",
+        "_pose",
+        "config_for_cult",
+        "play_cult",
+        "test_butcher_lord_bearer_and_mfm_attachment",
+        "test_cult_command_and_exact_replay",
+        "test_cult_muster_is_local_to_the_selected_detachment",
+        "test_cult_two_rounds_and_exact_replay"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-cult-prince-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_prince.py"
+      ],
+      "owners": [
+        "@module",
+        "test_charge_grant_rejects_wrong_duration_and_profile_selector",
+        "test_december_foot_prince_proximity_and_charge_grants"
       ],
       "families": [],
       "mandatory": true,
