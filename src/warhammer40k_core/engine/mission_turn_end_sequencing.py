@@ -9,7 +9,7 @@ from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.mission_action_options import mission_action_for_state
-from warhammer40k_core.engine.mission_action_policies import mission_action_policy_for_id
+from warhammer40k_core.engine.mission_action_policies import mission_action_policy_for_setup
 from warhammer40k_core.engine.mission_decisions import request_tactical_secondary_score
 from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
 from warhammer40k_core.engine.objective_control import (
@@ -217,7 +217,7 @@ def mission_turn_end_candidates(
             is not None
         ):
             continue
-        policy = mission_action_policy_for_id(action.mission_action_id)
+        policy = mission_action_policy_for_setup(state.mission_setup, action.mission_action_id)
         candidates.append(
             TimingRuleCandidate(
                 participant=SequencingParticipant(

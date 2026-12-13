@@ -17,7 +17,7 @@ from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.mission_action_policies import (
     MissionActionPolicyDescriptor,
     PrimaryMissionChoiceRuleDescriptor,
-    mission_action_policy_for_id,
+    mission_action_policy_for_setup,
     primary_mission_choice_rule_for_id,
 )
 from warhammer40k_core.engine.mission_setup import MissionSetup
@@ -338,7 +338,7 @@ def sensor_sweep_marker_removal_choice_request(
 ) -> DecisionRequest | None:
     _require_state_and_decisions(state=state, decisions=decisions)
     action = _completed_sensor_sweep_action(state=state, action_id=action_id)
-    descriptor = _sensor_sweep_descriptor(action)
+    descriptor = _sensor_sweep_descriptor(state, action)
     if any(
         marker.removal_action_id == action.action_id
         for marker in state.primary_mission_progress_state.markers
@@ -802,7 +802,7 @@ def _apply_sensor_sweep_choice(
         state=state,
         action_id=choice.source_action_id,
     )
-    descriptor = _sensor_sweep_descriptor(action)
+    descriptor = _sensor_sweep_descriptor(state, action)
     _assert_action_choice_source(choice=choice, descriptor=descriptor)
     marker = _marker_by_id(
         state.primary_mission_progress_state,
@@ -1147,13 +1147,15 @@ def _completed_sensor_sweep_action(
     return action
 
 
-def _sensor_sweep_descriptor(action: MissionActionState) -> MissionActionPolicyDescriptor:
+def _sensor_sweep_descriptor(
+    state: GameState, action: MissionActionState
+) -> MissionActionPolicyDescriptor:
     if action.mission_action_id not in {
         SENSOR_SWEEP_LOCATE_ACTION_ID,
         SENSOR_SWEEP_EXTRACT_ACTION_ID,
     }:
         raise GameLifecycleError("Mission Action is not a supported Sensor Sweep.")
-    descriptor = mission_action_policy_for_id(action.mission_action_id)
+    descriptor = mission_action_policy_for_setup(state.mission_setup, action.mission_action_id)
     if (
         action.mission_id != descriptor.primary_mission_id
         or action.scoring_source_id != descriptor.primary_mission_id

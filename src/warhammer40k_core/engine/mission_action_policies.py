@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from types import MappingProxyType
 from typing import Final
 
+from warhammer40k_core.core.missions import MissionPackDefinition
 from warhammer40k_core.core.validation import IdentifierValidator
+from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.event_companion_2026_12 import (
+    SOURCE_PACKAGE_ID as DECEMBER_SOURCE_ID,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.event_companion_primary_scoring_2026_06 import (  # noqa: E501
     EventCompanionPrimaryScoringArtifact,
     event_companion_primary_scoring_artifact,
@@ -514,6 +519,64 @@ def mission_action_policy_for_id(mission_action_id: str) -> MissionActionPolicyD
     return descriptor
 
 
+# The v1.4 import pins the earlier scoring artifact and replaces only the
+# Determined Acquisition scoring rows. Its action and evidence namespaces
+# belong to v1.4 even though the ten action semantics are unchanged.
+_DECEMBER_ACTION_POLICIES: Final = MappingProxyType(
+    {
+        policy.mission_action_id: replace(
+            policy,
+            source_package_id=DECEMBER_SOURCE_ID,
+            source_id=f"{DECEMBER_SOURCE_ID}:primary-action:{policy.mission_action_id}",
+        )
+        for policy in _MISSION_ACTION_POLICIES
+    }
+)
+
+
+PRIMARY_ACTION_SOURCE_IDS: Final = frozenset(
+    policy.source_id for policy in (*_MISSION_ACTION_POLICIES, *_DECEMBER_ACTION_POLICIES.values())
+)
+
+
+def mission_action_policy_for_pack(
+    pack: MissionPackDefinition, mission_action_id: str
+) -> MissionActionPolicyDescriptor:
+    from warhammer40k_core.rules.mission_pack_import import (
+        stage4_pickup_mission_packs,
+        warhammer_event_companion_2026_07_mission_pack,
+        warhammer_event_companion_2026_12_mission_pack,
+    )
+
+    policy = mission_action_policy_for_id(mission_action_id)
+    if pack is warhammer_event_companion_2026_12_mission_pack():
+        return _DECEMBER_ACTION_POLICIES[policy.mission_action_id]
+    # Registered pickup releases pin and retain the July action definitions.
+    if pack is warhammer_event_companion_2026_07_mission_pack() or any(
+        pack is registered for registered in stage4_pickup_mission_packs()
+    ):
+        return policy
+    raise MissionActionPolicyError("Mission pack has no registered Primary Action policy.")
+
+
+def mission_action_policy_for_setup(
+    setup: MissionSetup | None, mission_action_id: str
+) -> MissionActionPolicyDescriptor:
+    from warhammer40k_core.engine.missions import mission_pack_for_id
+
+    if setup is None:
+        raise MissionActionPolicyError("Primary Action policy requires MissionSetup.")
+    pack = mission_pack_for_id(setup.mission_pack_id)
+    if (setup.source_id, setup.source_version) != (pack.source_id, pack.source_version):
+        raise MissionActionPolicyError("Primary Action mission pack source identity drifted.")
+    return mission_action_policy_for_pack(pack, mission_action_id)
+
+
+def mission_action_marker_identity(setup: MissionSetup, mission_action_id: str) -> tuple[str, str]:
+    policy = mission_action_policy_for_setup(setup, mission_action_id)
+    return policy.source_id, policy.mission_action_id
+
+
 def mission_action_policy_for_source_id(source_id: str) -> MissionActionPolicyDescriptor:
     requested_id = _validate_identifier("source_id", source_id)
     descriptor = _MISSION_ACTION_POLICIES_BY_SOURCE_ID.get(requested_id)
@@ -575,6 +638,7 @@ def primary_mission_choice_rules_for_mission(
 
 
 __all__ = (
+    "PRIMARY_ACTION_SOURCE_IDS",
     "SUPPORTED_MISSION_ACTION_COMPLETION_TIMINGS",
     "SUPPORTED_MISSION_ACTION_EFFECT_DESCRIPTORS",
     "SUPPORTED_MISSION_ACTION_ELIGIBLE_UNIT_POLICIES",
@@ -595,9 +659,12 @@ __all__ = (
     "MissionActionPolicyError",
     "PrimaryMissionChoiceRuleDescriptor",
     "PrimaryMissionStateRuleDescriptor",
+    "mission_action_marker_identity",
     "mission_action_policy_descriptors",
     "mission_action_policy_for_id",
     "mission_action_policy_for_identity",
+    "mission_action_policy_for_pack",
+    "mission_action_policy_for_setup",
     "mission_action_policy_for_source_id",
     "primary_mission_choice_rule_for_id",
     "primary_mission_choice_rules_for_mission",

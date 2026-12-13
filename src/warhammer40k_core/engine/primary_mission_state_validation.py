@@ -10,7 +10,7 @@ from warhammer40k_core.engine.mission_action_policies import (
     MissionActionPolicyDescriptor,
     PrimaryMissionChoiceRuleDescriptor,
     PrimaryMissionStateRuleDescriptor,
-    mission_action_policy_for_id,
+    mission_action_policy_for_pack,
     primary_mission_choice_rule_for_id,
     primary_mission_choice_rules_for_mission,
     primary_mission_state_rule_for_id,
@@ -527,7 +527,7 @@ def _action_descriptor(
     mission_id: str,
     graph: _StateGraph,
 ) -> MissionActionPolicyDescriptor:
-    descriptor = mission_action_policy_for_id(descriptor_id)
+    descriptor = mission_action_policy_for_pack(graph.mission_pack, descriptor_id)
     if (
         descriptor.source_id != source_rule_id
         or descriptor.primary_mission_id != mission_id

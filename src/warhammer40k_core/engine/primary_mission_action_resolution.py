@@ -7,7 +7,7 @@ from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.mission_action_policies import (
     MissionActionPolicyDescriptor,
     mission_action_policy_descriptors,
-    mission_action_policy_for_id,
+    mission_action_policy_for_setup,
 )
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlRecord,
@@ -131,7 +131,9 @@ def resolve_primary_mission_action_at_turn_end(
             runtime_modifier_registry=runtime_modifier_registry,
         )
         if any(
-            mission_action_policy_for_id(action.mission_action_id).effect_descriptor
+            mission_action_policy_for_setup(
+                state.mission_setup, action.mission_action_id
+            ).effect_descriptor
             == PRIMARY_MISSION_ACTION_VANGUARD_EFFECT
             for action in pending
         )
@@ -139,7 +141,7 @@ def resolve_primary_mission_action_at_turn_end(
     )
     resolved: list[MissionActionState] = []
     for action in pending:
-        policy = mission_action_policy_for_id(action.mission_action_id)
+        policy = mission_action_policy_for_setup(state.mission_setup, action.mission_action_id)
         completion_evidence = capture_primary_mission_action_completion_evidence(
             state=state,
             action=action,
