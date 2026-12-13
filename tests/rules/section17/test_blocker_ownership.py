@@ -134,7 +134,7 @@ def test_off_path_sibling_keyword_cannot_forbid_ordinary_model_transit(
 @pytest.mark.parametrize("friendly", [False, True])
 @pytest.mark.parametrize("action", ["normal_move", "advance"])
 @pytest.mark.parametrize("keyword", ["MONSTER", "VEHICLE"])
-def test_actual_crossed_monster_vehicle_rejects_and_allows_legal_retry(
+def test_crossed_friendly_vehicle_is_allowed_but_enemy_rejects_and_allows_retry(
     section17_definitions: Section02Definitions,
     friendly: bool,
     action: str,
@@ -150,8 +150,12 @@ def test_actual_crossed_monster_vehicle_rejects_and_allows_legal_retry(
     request = choose(session, select(session, mover), action)
     original = state.battlefield_state
     result = propose(session, request, mover, (Pose.at(18, 10),))
+    if friendly:
+        assert result.status_kind is not LifecycleStatusKind.INVALID, result
+        assert len(events(session, "movement_activation_completed")) == 1
+        return
     assert result.status_kind is LifecycleStatusKind.INVALID
-    assert "vehicle_monster_transit_forbidden" in str(result.to_payload())
+    assert "enemy_vehicle_monster_transit_forbidden" in str(result.to_payload())
     assert state.battlefield_state == original
     assert not events(session, "movement_activation_completed")
     retry = session.lifecycle.decision_controller.queue.pending_requests[0]

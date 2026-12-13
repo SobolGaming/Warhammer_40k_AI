@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from warhammer40k_core.engine.army_mustering import ArmyDefinition
+
 # The named army-rule owner retains its bespoke resource accounting.
 # pyright: reportPrivateUsage=false
 from warhammer40k_core.engine.effects import EffectExpiration
@@ -19,6 +21,8 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.unit_move_completed_hooks import UnitMoveCompletedContext
 
+_BATTLE_FOCUS_ID = "000009894"
+
 
 def binding() -> MoveCompletionRuleBinding:
     return optional_move_completion_effect_binding(
@@ -29,13 +33,21 @@ def binding() -> MoveCompletionRuleBinding:
     )
 
 
+def registers_for(army: ArmyDefinition) -> bool:
+    return army.detachment_selection.faction_id == army_rule.AELDARI_FACTION_ID and any(
+        ability.ability_id == _BATTLE_FOCUS_ID
+        for unit in army.units
+        for ability in unit.datasheet_abilities
+    )
+
+
 def _owns_trigger(context: UnitMoveCompletedContext) -> bool:
     # Capture the army source occurrence independently of mutable tokens/quotas.
     # Actual unit eligibility is checked when its optional choice is reached.
     if context.movement_action != "charge_move":
         return False
     army = context.state.army_definition_for_player(context.triggering_player_id)
-    return army is not None and army.detachment_selection.faction_id == army_rule.AELDARI_FACTION_ID
+    return army is not None and registers_for(army)
 
 
 def grant_for(context: UnitMoveCompletedContext) -> MoveCompletionEffectGrant | None:
@@ -49,7 +61,7 @@ def grant_for(context: UnitMoveCompletedContext) -> MoveCompletionEffectGrant | 
     if view.owner_player_id != context.triggering_player_id:
         raise GameLifecycleError("Sudden Strike moving unit owner drift.")
     if not view.alive_models() or not any(
-        ability.ability_id == "000009894"
+        ability.ability_id == _BATTLE_FOCUS_ID
         for component in view.rules_present_components
         for ability in component.unit.datasheet_abilities
     ):

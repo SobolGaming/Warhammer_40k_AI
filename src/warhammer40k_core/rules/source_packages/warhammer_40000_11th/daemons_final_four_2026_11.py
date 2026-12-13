@@ -11,12 +11,13 @@ from warhammer40k_core.rules.faction_source_governance import (
     FactionSourceError,
     validate_faction_source_audit_bytes,
 )
-from warhammer40k_core.rules.faction_source_package import faction_source_package_from_audit
 from warhammer40k_core.rules.source_evidence import RuleSourcePackage
+
+from . import mfm_2026_12
 
 AUDIT_ARTIFACT_NAME = "daemons_final_four_2026_11.audit.json"
 AUDIT_SHA256 = "3cd1615fe1ced5db286c9fd5dc25c9db1b5d8aec24394b44329cc01228257c12"
-SOURCE_PACKAGE_NAME = "reviewed-daemons-final-four-observations-2026-11"
+SOURCE_PACKAGE_NAME = mfm_2026_12.FACTION_PACKAGE_NAME
 SOURCE_VERSION = "reviewed-2026-11-04"
 KEYWORD_SOURCE_IDS = (
     ("000002582", "faction-app:chaos-daemons:datasheet:bloodthirster"),
@@ -63,4 +64,4 @@ def source_audit() -> FactionSourceAudit:
 
 @cache
 def source_package() -> RuleSourcePackage:
-    return faction_source_package_from_audit(source_audit(), package_name=SOURCE_PACKAGE_NAME)
+    return mfm_2026_12.registered_observations(source_audit())

@@ -1,4 +1,4 @@
-"""18.03/18.05: hazard-before-placement, closest setup and omission proofs."""
+"""18.03/18.05: hazard-before-placement, preferred setup and omission proofs."""
 
 from dataclasses import replace
 from math import cos, radians, sin
@@ -66,11 +66,13 @@ def test_emergency_rolls_for_every_native_passenger_before_any_setup_and_retains
     ("extra", "valid", "code"),
     [
         (0.02, True, None),
-        (0.5, False, "emergency_disembark_not_closest"),
+        (0.5, True, None),
+        (2.99, True, None),
+        (3.01, False, "emergency_disembark_preferred_distance_available"),
         (5, False, "disembark_distance"),
     ],
 )
-def test_emergency_requires_closest_legal_setup_within_six_before_carrier_removal(
+def test_emergency_prefers_within_three_and_requires_wholly_within_six(
     section18_definitions: Section02Definitions,
     extra: float,
     valid: bool,
@@ -183,7 +185,7 @@ def test_emergency_cannot_omit_a_placeable_model(
     assert result.placement.transition_batch is None
 
 
-def test_emergency_permits_engaged_closest_setup_when_no_unengaged_point_exists(
+def test_emergency_permits_engaged_setup_when_no_unengaged_point_exists(
     section18_definitions: Section02Definitions,
 ) -> None:
     s = transport_scene(section18_definitions, enemy_poses=(Pose.at(24.5, 20),))
@@ -259,3 +261,49 @@ def test_emergency_destroys_only_a_proved_unplaceable_model_and_sets_up_the_rest
     assert {p.model_instance_id for p in result.placement.transition_batch.placements} == set(
         s.passenger.own_model_ids()[1:]
     )
+
+
+def test_three_inch_preference_boundary_and_blocked_fallback() -> None:
+    from fractions import Fraction
+
+    from warhammer40k_core.geometry.base import CircularBase
+    from warhammer40k_core.geometry.emergency_setup_proof import (
+        EmergencySetupQuery,
+        emergency_setup_pose_exists,
+        emergency_setup_pose_is_legal,
+    )
+    from warhammer40k_core.geometry.volume import Model, ModelVolume
+
+    def model(identity: str, x: float, radius: float) -> Model:
+        return Model(identity, Pose.at(x, 10), CircularBase(radius), ModelVolume(1))
+
+    carrier = model("carrier", 10, 0.5)
+    query = EmergencySetupQuery(
+        passenger=model("passenger", 14, 0.5),
+        transports=(carrier,),
+        blockers=(carrier,),
+        enemies=(),
+        partners=(),
+        terrain=(),
+        objective_disks=(),
+        width=Fraction(20),
+        depth=Fraction(20),
+        neighbor_limit=Fraction(2),
+        vertical_limit=Fraction(5),
+        span_limit=None,
+        engagement=Fraction(1),
+        engagement_vertical=Fraction(5),
+        setup_distance=Fraction(6),
+        oversized_distance=Fraction(3),
+        ordinary_size_fit=True,
+        require_unengaged=True,
+        preferred_distance=Fraction(3),
+    )
+    assert emergency_setup_pose_is_legal(query)
+    # An exclusion disk covers all endpoints in the preferred band.
+    blocked = replace(
+        query, passenger=model("passenger", 15, 0.5), blockers=(model("disk", 10, 4),)
+    )
+    assert not emergency_setup_pose_is_legal(blocked)
+    assert not emergency_setup_pose_exists(blocked)
+    assert emergency_setup_pose_is_legal(replace(blocked, preferred_distance=None))

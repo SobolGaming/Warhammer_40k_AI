@@ -12,7 +12,7 @@ from warhammer40k_core.engine.core_catalog_ability_ids import (
     CORE_SCOUTS_CATALOG_ABILITY_ID,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    core_super_heavy_walker_2026_09 as movement_source,
+    core_december_errata_2026 as movement_source,
 )
 
 CORE_FIGHTS_FIRST_CONSUMER_ID = "descriptor:fight-order:fights-first"
@@ -28,7 +28,7 @@ def core_descriptor_consumption_records() -> tuple[CatalogDescriptorConsumptionR
             ability_id=ability_id,
             source_kind=CatalogAbilitySourceKind.CORE,
             semantic_categories=("core.movement_ability",),
-            runtime_consumer_ids=movement_source.source_rules()[0].runtime_consumer_ids,
+            runtime_consumer_ids=descriptor.runtime_consumer_ids,
         )
         for descriptor in movement_source.movement_abilities()
         for ability_id in descriptor.ability_ids

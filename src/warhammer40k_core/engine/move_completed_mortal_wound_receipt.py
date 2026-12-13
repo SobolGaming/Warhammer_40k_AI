@@ -1,9 +1,19 @@
 """Match a resumed move-completed mortal wound to its issued pending receipt."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
 from warhammer40k_core.engine.mortal_wound_destruction_routing import EVIDENCE_KEY
 from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
     MortalWoundApplicationCompletionContext,
 )
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.unit_move_completed_hooks import (
+        UnitMoveCompletedMortalWoundEffect,
+    )
 
 UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT = "unit_move_completed_mortal_wounds_pending"
 
@@ -31,3 +41,29 @@ def matches_pending_move_mortal_wounds(
         )
     ]
     return pending == [expected]
+
+
+def move_mortal_trigger_spec(effect: UnitMoveCompletedMortalWoundEffect) -> DiceRollSpec:
+    return DiceRollSpec(
+        expression=DiceExpression(quantity=1, sides=6),
+        reason=(
+            "Unit move completed mortal wound trigger "
+            f"{effect.source_rule_id} for {effect.target_unit_instance_id}"
+        ),
+        roll_type="unit_move_completed_mortal_wounds.trigger",
+        actor_id=effect.rolling_player_id,
+    )
+
+
+def move_mortal_damage_spec(
+    effect: UnitMoveCompletedMortalWoundEffect, mortal_wounds_expression: DiceExpression
+) -> DiceRollSpec:
+    return DiceRollSpec(
+        expression=mortal_wounds_expression,
+        reason=(
+            "Unit move completed mortal wounds "
+            f"{effect.source_rule_id} for {effect.target_unit_instance_id}"
+        ),
+        roll_type="unit_move_completed_mortal_wounds.damage",
+        actor_id=effect.rolling_player_id,
+    )

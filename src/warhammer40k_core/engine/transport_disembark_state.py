@@ -35,6 +35,7 @@ class TransportRestrictionOverrideKind(StrEnum):
     ALLOW_DISEMBARK_AFTER_ADVANCE_OR_FALL_BACK = "allow_disembark_after_advance_or_fall_back"
     ALLOW_ASSAULT_DISEMBARK = "allow_assault_disembark"
     ALLOW_SHOCK_DISEMBARK = "allow_shock_disembark"
+    ALLOW_REACTIVE_RAPID = "allow_reactive_rapid"
     ALLOW_ENGAGED_DISEMBARK_PLACEMENT = "allow_engaged_disembark_placement"
 
 
@@ -275,6 +276,7 @@ class DisembarkedUnitState:
         validate_disembark_mode_status(
             disembark_mode=mode,
             transport_movement_status=status,
+            restriction_overrides=restriction_overrides,
         )
         overrides = validate_transport_override_tuple(
             "DisembarkedUnitState restriction_overrides",
@@ -525,9 +527,28 @@ def validate_disembark_mode_status(
     *,
     disembark_mode: DisembarkModeKind,
     transport_movement_status: TransportMovementStatus,
+    restriction_overrides: tuple[TransportRestrictionOverride, ...] = (),
 ) -> None:
     mode = disembark_mode_kind_from_token(disembark_mode)
     status = transport_movement_status_from_token(transport_movement_status)
+    if restriction_overrides:
+        overrides = validate_transport_override_tuple(
+            "Disembark restrictions", restriction_overrides
+        )
+        if any(
+            o.override_kind is TransportRestrictionOverrideKind.ALLOW_REACTIVE_RAPID
+            for o in overrides
+        ):
+            from warhammer40k_core.engine.transport_reaction_policy import admits_reactive_rapid
+
+            if (
+                len(overrides) != 1
+                or mode is not DisembarkModeKind.RAPID_DISEMBARK
+                or status is not TransportMovementStatus.NOT_MOVED
+                or not admits_reactive_rapid(overrides[0].source_rule_id)
+            ):
+                raise GameLifecycleError("Invalid reactive Rapid Disembark permission.")
+            return
     if mode is DisembarkModeKind.TACTICAL_DISEMBARK:
         if status not in {
             TransportMovementStatus.NOT_MOVED,

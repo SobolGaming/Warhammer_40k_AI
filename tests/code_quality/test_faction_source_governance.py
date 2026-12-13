@@ -1,8 +1,12 @@
 from __future__ import annotations
 
 import ast
+import hashlib
+import json
 from pathlib import Path
+from typing import cast
 
+import pytest
 from tools.build_faction_source_governance import (
     AUDIT_PATH,
     REPORT_PATH,
@@ -13,10 +17,21 @@ from tools.build_faction_source_governance import (
 
 from warhammer40k_core.rules.faction_source_governance import (
     FACTION_AUDIT_PATH,
+    FactionSourceError,
     faction_source_audit,
+    load_faction_source_audit_bytes,
+    observation_fingerprint,
+    validate_faction_source_audit_bytes,
 )
-from warhammer40k_core.rules.faction_source_package import faction_source_package
-from warhammer40k_core.rules.source_authority_registry import source_authority_registry
+from warhammer40k_core.rules.faction_source_package import (
+    faction_source_package,
+    faction_source_package_from_audit,
+)
+from warhammer40k_core.rules.source_authority_registry import (
+    SourceAuthorityRegistryError,
+    source_authority_registry,
+)
+from warhammer40k_core.rules.source_evidence import RuleEvidenceError
 
 
 def test_f00_retained_generated_and_registered_evidence_agrees() -> None:
@@ -137,3 +152,86 @@ def test_aeldari_current_source_evidence_overlay_and_index_dependencies_agree() 
         record.semantic_execution_status == "not_certified"
         for record in package.source_evidence_catalog.records
     )
+
+
+def _observations(payload: dict[str, object]) -> list[dict[str, object]]:
+    rows = payload["observations"]
+    assert isinstance(rows, list)
+    return cast(list[dict[str, object]], rows)
+
+
+def _versioned_faction_candidate() -> dict[str, object]:
+    # Reuse a complete synthetic test preimage. No December source claim is made by this fixture.
+    payload: dict[str, object] = json.loads(FACTION_AUDIT_PATH.read_bytes())
+    payload["app_version"] = "1008"
+    version = payload["version_evidence"]
+    assert isinstance(version, dict)
+    version["source_url"] = "https://www.40k.app/1008/factions/updates"
+    version["statement"] = "Version 1008\nReleased 2026-12-10."
+    version["transcription_sha256"] = hashlib.sha256(version["statement"].encode()).hexdigest()
+    rows = _observations(payload)
+    for row in rows:
+        row["app_version"] = "1008"
+        url = row["source_url"]
+        assert isinstance(url, str)
+        row["source_url"] = url.replace("/factions/", "/1008/factions/", 1)
+        row["source_observation_sha256"] = observation_fingerprint(row)
+    return payload
+
+
+def test_f00_versioned_candidate_retains_existing_authority_gate() -> None:
+    payload = _versioned_faction_candidate()
+    raw = json.dumps(payload).encode()
+    audit = validate_faction_source_audit_bytes(raw)
+    assert audit.app_version == "1008"
+    assert all("/1008/factions/" in row.source_url for row in audit.observations)
+    with pytest.raises(FactionSourceError, match="reviewed pin"):
+        load_faction_source_audit_bytes(raw)
+
+    rows = _observations(payload)
+    text = rows[0]["captured_text"]
+    assert isinstance(text, str)
+    rows[0]["captured_text"] = text + "modified page"
+    rows[0]["source_observation_sha256"] = observation_fingerprint(rows[0])
+    with pytest.raises(FactionSourceError, match="retained text hash"):
+        validate_faction_source_audit_bytes(json.dumps(payload).encode())
+
+
+@pytest.mark.parametrize(
+    "source_url",
+    [
+        "https://www.40k.app.example/1008/factions/adepta-sororitas/army-rules",
+        "https://www.40k.app@attacker.example/1008/factions/adepta-sororitas/army-rules",
+        "http://www.40k.app/1008/factions/adepta-sororitas/army-rules",
+        "https://www.40k.app/1008/factions/orks/army-rules",
+        "https://www.40k.app/1008/factions/adepta-sororitas/army-rules/updates",
+        "https://www.40k.app/1008/factions/adepta-sororitas/army-rules?",
+        "https://www.40k.app/1008/factions/adepta-sororitas/army-rules#star-engines",
+        "https://www.40k.app/995/factions/adepta-sororitas/army-rules",
+        "https://www.40k.app/01008/factions/adepta-sororitas/army-rules",
+        "https://www.40k.app/factions/adepta-sororitas/army-rules",
+    ],
+)
+def test_f00_versioned_candidate_rejects_rehashed_wrong_url(source_url: str) -> None:
+    payload = _versioned_faction_candidate()
+    rows = _observations(payload)
+    rows[0]["source_url"] = source_url
+    rows[0]["source_observation_sha256"] = observation_fingerprint(rows[0])
+    with pytest.raises(FactionSourceError, match=r"canonical HTTPS|page identity|page kind"):
+        validate_faction_source_audit_bytes(json.dumps(payload).encode())
+
+
+def test_f00_versioned_candidate_rejects_wrong_release_feed() -> None:
+    payload = _versioned_faction_candidate()
+    version = payload["version_evidence"]
+    assert isinstance(version, dict)
+    version["source_url"] = "https://www.40k.app/995/factions/updates"
+    with pytest.raises(FactionSourceError, match="retained update feed"):
+        validate_faction_source_audit_bytes(json.dumps(payload).encode())
+
+
+def test_f00_unregistered_versioned_candidate_reaches_registry_gate() -> None:
+    audit = validate_faction_source_audit_bytes(json.dumps(_versioned_faction_candidate()).encode())
+    with pytest.raises(RuleEvidenceError) as raised:
+        faction_source_package_from_audit(audit, package_name="unregistered-v1008-test-source")
+    assert isinstance(raised.value.__cause__, SourceAuthorityRegistryError)

@@ -7,6 +7,7 @@ from warhammer40k_core.engine.abilities import AbilityCatalogIndex
 from warhammer40k_core.engine.catalog_setup_reactive_shoot_charge import (
     CATALOG_SETUP_REACTIVE_CHARGE_MOVE_EVENT,
     CATALOG_SETUP_REACTIVE_SOURCE_KIND,
+    setup_charge_suppressed,
     setup_reactive_active_player_id,
     setup_reactive_battlefield_scenario,
     setup_reactive_payload_distance_map,
@@ -91,6 +92,26 @@ def invalid_catalog_setup_reactive_charge_move_status(
     if isinstance(parsed, LifecycleStatus):
         return parsed
     submitted_request, proposal = parsed
+    # A different target is not a movement attempt. Reject it before the
+    # generic proposal failure path can emit an event without a decision.
+    context = setup_reactive_proposal_context(proposal_request)
+    source = setup_reactive_payload_object(context["source_context"])
+    suppress = setup_charge_suppressed(ability_index, source)
+    if (
+        context.get("charge_bonus_suppressed") is not suppress
+        or source.get("source_unit_instance_id") != proposal.unit_instance_id
+        or source.get("target_unit_instance_id") != context.get("target_unit_instance_id")
+        or (
+            not proposal.is_no_move_choice
+            and tuple(proposal.charge_target_unit_instance_ids)
+            != (source.get("target_unit_instance_id"),)
+        )
+    ):
+        return LifecycleStatus.invalid(
+            stage=state.stage,
+            message="Setup charge source or selected target changed.",
+            payload={"invalid_reason": "setup_reactive_charge_authority_drift"},
+        )
     proposal_validation = proposal.validation_result_for_request(submitted_request)
     if not proposal_validation.is_valid:
         return _reject_invalid_setup_reactive_charge_proposal(
@@ -111,7 +132,6 @@ def invalid_catalog_setup_reactive_charge_move_status(
             proposal_validation=path_validation,
             message="Setup-reactive Charge path is stale.",
         )
-    context = setup_reactive_proposal_context(proposal_request)
     roll = ChargeRollResult.from_payload(
         cast(ChargeRollResultPayload, setup_reactive_payload_object(context["charge_roll"]))
     )
@@ -193,6 +213,26 @@ def apply_catalog_setup_reactive_charge_move(
     if isinstance(parsed, LifecycleStatus):
         return parsed
     proposal_request, proposal = parsed
+    # A different target is not a movement attempt. Reject it before the
+    # generic proposal failure path can emit an event without a decision.
+    context = setup_reactive_proposal_context(proposal_request)
+    source = setup_reactive_payload_object(context["source_context"])
+    suppress = setup_charge_suppressed(ability_index, source)
+    if (
+        context.get("charge_bonus_suppressed") is not suppress
+        or source.get("source_unit_instance_id") != proposal.unit_instance_id
+        or source.get("target_unit_instance_id") != context.get("target_unit_instance_id")
+        or (
+            not proposal.is_no_move_choice
+            and tuple(proposal.charge_target_unit_instance_ids)
+            != (source.get("target_unit_instance_id"),)
+        )
+    ):
+        return LifecycleStatus.invalid(
+            stage=state.stage,
+            message="Setup charge source or selected target changed.",
+            payload={"invalid_reason": "setup_reactive_charge_authority_drift"},
+        )
     proposal_validation = proposal.validation_result_for_request(proposal_request)
     if not proposal_validation.is_valid:
         return _reject_invalid_setup_reactive_charge_proposal(
@@ -227,7 +267,6 @@ def apply_catalog_setup_reactive_charge_move(
     unit_placement = charge_movement_placement(
         scenario=scenario, unit_instance_id=proposal.unit_instance_id
     )
-    context = setup_reactive_proposal_context(proposal_request)
     roll = ChargeRollResult.from_payload(
         cast(ChargeRollResultPayload, setup_reactive_payload_object(context["charge_roll"]))
     )
@@ -281,6 +320,30 @@ def apply_catalog_setup_reactive_charge_move(
     )
     from warhammer40k_core.engine.move_completion_triggers import record_move_completion_event
 
+    if not suppress and ruleset_descriptor.charge_policy.grants_fights_first_until_end_turn:
+        from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
+        from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
+        from warhammer40k_core.engine.fights_first import CHARGE_FIGHTS_FIRST_EFFECT_KIND
+
+        state.record_persisting_effect(
+            PersistingEffect(
+                effect_id=f"{result.result_id}:charge:fights-first",
+                source_rule_id="core-rules:charge:fights-first",
+                owner_player_id=proposal_request.actor_id,
+                target_unit_instance_ids=(resolution.unit_instance_id,),
+                started_battle_round=state.battle_round,
+                started_phase=BattlePhaseKind.MOVEMENT,
+                expiration=EffectExpiration.end_turn(
+                    battle_round=state.battle_round,
+                    player_id=setup_reactive_active_player_id(state),
+                ),
+                effect_payload={
+                    "effect_kind": CHARGE_FIGHTS_FIRST_EFFECT_KIND,
+                    "proposal_request_id": proposal_request.request_id,
+                    "decision_result_id": result.result_id,
+                },
+            )
+        )
     record_move_completion_event(
         state=state,
         decisions=decisions,
@@ -297,8 +360,16 @@ def apply_catalog_setup_reactive_charge_move(
                 "proposal_request_id": proposal_request.request_id,
                 "proposal_validation": proposal_validation.to_payload(),
                 "transition_batch": transition_batch.to_payload(),
-                "charge_bonus_suppressed": True,
-                "suppressed_charge_bonus": "fights_first",
+                "charge_bonus_suppressed": suppress,
+                **(
+                    {"suppressed_charge_bonus": "fights_first"}
+                    if suppress
+                    else {
+                        "source_rule_id": source["source_rule_id"],
+                        "trigger_event_id": source["trigger_event_id"],
+                        "target_unit_instance_id": source["target_unit_instance_id"],
+                    }
+                ),
                 **resolution.movement_payload,
             }
         ),

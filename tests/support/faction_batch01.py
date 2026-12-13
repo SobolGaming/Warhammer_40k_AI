@@ -194,6 +194,7 @@ def scene(
     setup: bool = False,
     terrain_features: tuple[TerrainFeatureDefinition, ...] = (),
     detachment_id_by_faction: Mapping[str, str] | None = None,
+    rules_overlay_ids: tuple[str, ...] = (),
 ) -> Scene:
     from tests.support.section10_fixtures import shooting_mission
 
@@ -244,7 +245,7 @@ def scene(
         ),
         game_id=seed,
         ruleset_descriptor=runtime_ruleset_descriptor_for_mission_setup(
-            mission, rules_overlay_ids=()
+            mission, rules_overlay_ids=rules_overlay_ids
         ),
         army_catalog=catalog,
         army_muster_requests=tuple(requests),

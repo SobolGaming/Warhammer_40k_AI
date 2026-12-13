@@ -31,6 +31,10 @@ from warhammer40k_core.engine.faction_content.activation import (
     RuntimeContentActivation,
     RuntimeEnhancementAssignment,
 )
+from warhammer40k_core.engine.faction_rule_execution import (
+    FactionRuleIrResolver,
+    default_faction_rule_ir_resolver,
+)
 from warhammer40k_core.engine.fall_back_hooks import (
     FallBackEligibilityContext,
     FallBackEligibilityGrant,
@@ -222,12 +226,14 @@ def advance_eligibility_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[AdvanceEligibilityHookBinding, ...]:
     bindings: list[AdvanceEligibilityHookBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.advance_eligibility_abilities:
         for source in _generic_rule_ability_sources(
             activation=activation,
             execution_records=execution_records,
+            rule_ir_resolver=rule_ir_resolver,
             coverage_descriptor_id=descriptor.coverage_descriptor_id,
             ability_ids=descriptor.ability_ids(),
         ):
@@ -245,6 +251,7 @@ def fall_back_eligibility_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[FallBackEligibilityHookBinding, ...]:
     if type(activation) is not RuntimeContentActivation:
         raise GameLifecycleError("Generic Fall Back bindings require activation.")
@@ -259,7 +266,7 @@ def fall_back_eligibility_hook_bindings(
             continue
         if record.detachment_id not in selected_detachment_ids:
             continue
-        rule_ir = _rule_ir_for_record(record)
+        rule_ir = _rule_ir_for_record(record, rule_ir_resolver=rule_ir_resolver)
         if not rule_ir_grants_any_ability(
             rule_ir,
             abilities=(_FALL_BACK_SHOOT_ABILITY, _FALL_BACK_CHARGE_ABILITY),
@@ -330,12 +337,14 @@ def shooting_target_restriction_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[ShootingTargetRestrictionHookBinding, ...]:
     bindings: list[ShootingTargetRestrictionHookBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.shooting_target_restriction_abilities:
         for source in _generic_rule_ability_sources(
             activation=activation,
             execution_records=execution_records,
+            rule_ir_resolver=rule_ir_resolver,
             coverage_descriptor_id=descriptor.coverage_descriptor_id,
             ability_ids=descriptor.ability_ids(),
         ):
@@ -356,12 +365,14 @@ def shooting_unit_selected_grant_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[ShootingUnitSelectedGrantBinding, ...]:
     bindings: list[ShootingUnitSelectedGrantBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.shooting_unit_selected_grant_abilities:
         for source in _generic_rule_ability_sources(
             activation=activation,
             execution_records=execution_records,
+            rule_ir_resolver=rule_ir_resolver,
             coverage_descriptor_id=descriptor.coverage_descriptor_id,
             ability_ids=descriptor.ability_ids(),
         ):
@@ -382,6 +393,7 @@ def fight_unit_selected_grant_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[FightUnitSelectedGrantBinding, ...]:
     bindings: list[FightUnitSelectedGrantBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.fight_unit_selected_grant_abilities:
@@ -389,12 +401,14 @@ def fight_unit_selected_grant_hook_bindings(
             *_generic_rule_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
             *_generic_rule_enhancement_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
@@ -417,12 +431,14 @@ def movement_end_surge_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[MovementEndSurgeHookBinding, ...]:
     bindings: list[MovementEndSurgeHookBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.movement_end_surge_abilities:
         for source in _generic_rule_ability_sources(
             activation=activation,
             execution_records=execution_records,
+            rule_ir_resolver=rule_ir_resolver,
             coverage_descriptor_id=descriptor.coverage_descriptor_id,
             ability_ids=descriptor.ability_ids(),
         ):
@@ -440,12 +456,14 @@ def reserve_arrival_distance_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[ReserveArrivalDistanceHookBinding, ...]:
     bindings: list[ReserveArrivalDistanceHookBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.reserve_arrival_distance_abilities:
         for source in _generic_rule_ability_sources(
             activation=activation,
             execution_records=execution_records,
+            rule_ir_resolver=rule_ir_resolver,
             coverage_descriptor_id=descriptor.coverage_descriptor_id,
             ability_ids=descriptor.ability_ids(),
         ):
@@ -466,12 +484,14 @@ def phase_end_objective_control_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[PhaseEndObjectiveControlHookBinding, ...]:
     bindings: list[PhaseEndObjectiveControlHookBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.phase_end_objective_control_abilities:
         for source in _generic_rule_ability_sources(
             activation=activation,
             execution_records=execution_records,
+            rule_ir_resolver=rule_ir_resolver,
             coverage_descriptor_id=descriptor.coverage_descriptor_id,
             ability_ids=descriptor.ability_ids(),
         ):
@@ -573,6 +593,7 @@ def stratagem_cost_choice_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[StratagemCostChoiceHookBinding, ...]:
     bindings: list[StratagemCostChoiceHookBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.stratagem_cost_choice_abilities:
@@ -580,12 +601,14 @@ def stratagem_cost_choice_hook_bindings(
             *_generic_rule_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
             *_generic_rule_enhancement_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
@@ -612,6 +635,7 @@ def stratagem_cost_modifier_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[StratagemCostModifierBinding, ...]:
     bindings: list[StratagemCostModifierBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.stratagem_cost_modifier_abilities:
@@ -619,12 +643,14 @@ def stratagem_cost_modifier_bindings(
             *_generic_rule_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
             *_generic_rule_enhancement_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
@@ -756,6 +782,7 @@ def attack_sequence_completed_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[AttackSequenceCompletedHookBinding, ...]:
     bindings: list[AttackSequenceCompletedHookBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.attack_sequence_completed_abilities:
@@ -763,12 +790,14 @@ def attack_sequence_completed_hook_bindings(
             *_generic_rule_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
             *_generic_rule_enhancement_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
@@ -790,6 +819,7 @@ def mortal_wound_feel_no_pain_hook_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[MortalWoundFeelNoPainContinuationHookBinding, ...]:
     bindings = [
         MortalWoundFeelNoPainContinuationHookBinding(
@@ -804,12 +834,14 @@ def mortal_wound_feel_no_pain_hook_bindings(
             *_generic_rule_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
             *_generic_rule_enhancement_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
@@ -830,6 +862,7 @@ def weapon_profile_modifier_bindings(
     *,
     activation: RuntimeContentActivation,
     execution_records: tuple[_Phase17FExecutionRecord, ...],
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[WeaponProfileModifierBinding, ...]:
     bindings: list[WeaponProfileModifierBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.weapon_profile_modifier_abilities:
@@ -837,12 +870,14 @@ def weapon_profile_modifier_bindings(
             *_generic_rule_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
             *_generic_rule_enhancement_ability_sources(
                 activation=activation,
                 execution_records=execution_records,
+                rule_ir_resolver=rule_ir_resolver,
                 coverage_descriptor_id=descriptor.coverage_descriptor_id,
                 ability_ids=descriptor.ability_ids(),
             ),
@@ -1263,6 +1298,7 @@ def _generic_rule_enhancement_ability_sources(
     coverage_descriptor_id: str,
     ability_ids: tuple[str, ...],
     enhancement_id: str | None = None,
+    rule_ir_resolver: FactionRuleIrResolver = default_faction_rule_ir_resolver,
 ) -> tuple[GenericRuleAbilitySource, ...]:
     if type(activation) is not RuntimeContentActivation:
         raise GameLifecycleError("Generic RuleIR enhancement bindings require activation.")
@@ -1292,7 +1328,7 @@ def _generic_rule_enhancement_ability_sources(
             continue
         if record_enhancement_id not in assignments_by_enhancement_id:
             continue
-        rule_ir = _rule_ir_for_record(record)
+        rule_ir = _rule_ir_for_record(record, rule_ir_resolver=rule_ir_resolver)
         if not rule_ir_grants_any_ability(rule_ir, abilities=ability_ids):
             continue
         sources.append(GenericRuleAbilitySource(record=record, rule_ir=rule_ir))

@@ -255,6 +255,8 @@ def ability_support_index_inputs(source_json_dir: Path) -> tuple[Path, ...]:
                 Path(next_three.__file__).with_name(next_three.AUDIT_ARTIFACT_NAME),
                 Path(final_four.__file__).with_name(final_four.AUDIT_ARTIFACT_NAME),
                 rules / "source_authority_registry.json",
+                rules / "source_packages/warhammer_40000_11th/december_2026/observations.json",
+                rules / "source_packages/warhammer_40000_11th/mfm_2026_12.py",
                 rules
                 / "source_packages"
                 / "warhammer_40000_11th"

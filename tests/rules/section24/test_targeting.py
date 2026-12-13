@@ -108,3 +108,45 @@ def test_native_ranger_stealth_requires_every_physical_model_and_marks_target(
     )
     assert result.is_legal
     assert ("stealth" in result.targeting_rule_ids) is all_models
+
+
+@pytest.mark.parametrize("stealth", [False, True])
+@pytest.mark.parametrize("ignores", [False, True])
+@pytest.mark.parametrize("other_cover", [False, True])
+def test_ignores_cover_has_no_effect_against_stealth(
+    section24_definitions: Section02Definitions, stealth: bool, ignores: bool, other_cover: bool
+) -> None:
+    from tests.support.section24_fixtures import profile_grant
+    from warhammer40k_core.core.weapon_profiles import WeaponKeyword
+    from warhammer40k_core.engine.attack_sequence_hit_wound import (
+        _benefit_of_cover_ballistic_skill_penalty,
+    )
+    from warhammer40k_core.engine.shooting_types import ShootingType
+    from warhammer40k_core.engine.weapon_declaration import RangedAttackPool
+
+    d = section24_definitions
+    own = d.unit(LORD)
+    target = d.unit(RANGERS if stealth else LORD, army_id="enemy", identity="target")
+    state = native_state(
+        d,
+        own,
+        (Pose.at(10, 10),),
+        enemy=target,
+        enemy_poses=tuple(Pose.at(18, 10 + 1.5 * i) for i in range(len(target.own_models))),
+    )
+    profile = profile_grant(bolt(d), WeaponKeyword.IGNORES_COVER) if ignores else bolt(d)
+    pool = RangedAttackPool(
+        "bolt1",
+        own.own_model_ids()[0],
+        f"{LORD}:bolt-pistol",
+        profile.profile_id,
+        profile,
+        target.unit_instance_id,
+        ShootingType.NORMAL,
+        1,
+        target.own_model_ids(),
+        target.own_model_ids(),
+    )
+    assert _benefit_of_cover_ballistic_skill_penalty(
+        state=state, pool=pool, provisional_cover=other_cover
+    ) == int(stealth or (other_cover and not ignores))

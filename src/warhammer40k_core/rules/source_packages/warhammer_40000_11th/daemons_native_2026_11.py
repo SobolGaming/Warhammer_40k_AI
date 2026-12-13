@@ -11,7 +11,6 @@ from warhammer40k_core.rules.faction_source_governance import (
     FactionSourceError,
     validate_faction_source_audit_bytes,
 )
-from warhammer40k_core.rules.faction_source_package import faction_source_package_from_audit
 from warhammer40k_core.rules.source_evidence import RuleSourcePackage
 from warhammer40k_core.rules.source_overlay import (
     OverlaySourceArtifact,
@@ -30,11 +29,13 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from warhammer40k_core.rules.source_patch import source_row_hash
 from warhammer40k_core.rules.wahapedia_schema import WahapediaJsonArtifact
 
+from . import mfm_2026_12
+
 ARTIFACT_NAME = "daemons_native_2026_11.overlay-pack.json"
 AUDIT_ARTIFACT_NAME = "daemons_native_2026_11.audit.json"
 OVERLAY_SHA256 = "b0ccc944e022622bbeded025608a5b2d7ddd224c0f4cae9cca30b59f7adaf4aa"
 AUDIT_SHA256 = "c5520d359da6f3732765803fea9258fb50d3726cce49392b9f85411aa0e18940"
-SOURCE_PACKAGE_NAME = "reviewed-daemons-native-observations-2026-11"
+SOURCE_PACKAGE_NAME = mfm_2026_12.FACTION_PACKAGE_NAME
 SOURCE_VERSION = "reviewed-2026-11-04"
 KEYWORD_SOURCE_IDS = (
     ("000001148", "faction-app:chaos-daemons:datasheet:belakor"),
@@ -84,7 +85,7 @@ def source_audit() -> FactionSourceAudit:
 
 @cache
 def source_package() -> RuleSourcePackage:
-    return faction_source_package_from_audit(source_audit(), package_name=SOURCE_PACKAGE_NAME)
+    return mfm_2026_12.registered_observations(source_audit())
 
 
 def source_release_manifest() -> SourceReleaseManifest:

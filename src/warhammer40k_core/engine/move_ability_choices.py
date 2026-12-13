@@ -9,9 +9,11 @@ from warhammer40k_core.engine.decision_request import DecisionOption
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_units import RulesUnitView
-from warhammer40k_core.rules.movement_ability import MovementAbilityDescriptor
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    core_super_heavy_walker_2026_09 as source,
+    core_december_errata_2026 as source,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.core_december_errata_2026 import (
+    MovementAbilityDescriptor,
 )
 
 if TYPE_CHECKING:

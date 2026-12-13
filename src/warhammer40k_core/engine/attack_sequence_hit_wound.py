@@ -2,6 +2,8 @@
 # pyright: reportUnusedImport=false
 from __future__ import annotations
 
+from warhammer40k_core.engine.stealth import ignores_cover_applies
+
 from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
 from warhammer40k_core.engine.interpreted_dice import CriticalRollThreshold
 from warhammer40k_core.engine.dice_roll_history import roll_or_reuse_d3
@@ -661,7 +663,9 @@ def _benefit_of_cover_ballistic_skill_penalty(
 
     if pool.weapon_profile.range_profile.kind is not RangeProfileKind.DISTANCE:
         return 0
-    if has_weapon_keyword(pool.weapon_profile, WeaponKeyword.IGNORES_COVER):
+    if ignores_cover_applies(
+        state=state, pool=pool, runtime_modifier_registry=runtime_modifier_registry
+    ):
         return 0
     if _target_has_effect_cover_denial(
         state=state,

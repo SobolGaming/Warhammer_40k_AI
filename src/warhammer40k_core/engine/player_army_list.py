@@ -405,7 +405,7 @@ def army_muster_request_from_player_army_list(
     *,
     catalog: ArmyCatalog,
     army_list: PlayerArmyList,
-    points_source_package: MfmSourcePackage,
+    points_source_package: MfmSourcePackage | None = None,
     army_id: str,
     player_id: str,
 ) -> ArmyMusterRequest:
@@ -413,6 +413,10 @@ def army_muster_request_from_player_army_list(
         raise PlayerArmyListError("Player army-list mustering requires an ArmyCatalog.")
     if type(army_list) is not PlayerArmyList:
         raise PlayerArmyListError("army_list must be a PlayerArmyList.")
+    if points_source_package is None:
+        from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+        points_source_package = mfm_2026_12.source_package()
     if type(points_source_package) is not MfmSourcePackage:
         raise PlayerArmyListError("Player army-list mustering requires an MfmSourcePackage.")
     if army_list.provenance.points_source_package_id != points_source_package.source_package_id:

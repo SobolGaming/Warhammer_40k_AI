@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from dataclasses import replace
 from functools import partial
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
@@ -42,6 +43,29 @@ from warhammer40k_core.rules.rule_ir import (
 )
 
 
+def _spent_setup_choice(
+    state: GameState, decisions: DecisionController, record_id: str, unit_id: str
+) -> bool:
+    for event in decisions.event_log.records:
+        if event.event_type not in (
+            "catalog_setup_reactive_shoot_charge_declined",
+            "catalog_setup_reactive_shoot_requested",
+            "catalog_setup_reactive_charge_roll_resolved",
+        ) or not isinstance(event.payload, dict):
+            continue
+        row = event.payload
+        source = row.get("source_context", row)
+        if (
+            row.get("battle_round") == state.battle_round
+            and row.get("active_player_id") == state.active_player_id
+            and isinstance(source, dict)
+            and source.get("catalog_record_id") == record_id
+            and source.get("source_unit_instance_id") == unit_id
+        ):
+            return True
+    return False
+
+
 def _candidates_for_player_and_trigger(
     *,
     state: GameState,
@@ -50,6 +74,7 @@ def _candidates_for_player_and_trigger(
     active_player_id: str,
     trigger_event: EventRecord,
     ability_index: AbilityCatalogIndex,
+    grouped: dict[tuple[str, str], dict[str, _SetupReactiveCandidate]],
     ruleset_descriptor: RulesetDescriptor,
     army_catalog: ArmyCatalog,
     reaction_queue: ReactionQueue | None,
@@ -83,8 +108,15 @@ def _candidates_for_player_and_trigger(
         if rule_ir is None:
             continue
         clause = rule_ir.clauses[0]
+        from warhammer40k_core.engine.catalog_rule_consumption import setup_charge_suppression
+
+        selected_once = setup_charge_suppression(clause) is False
         range_limit = setup_reactive_range_limit_inches(clause)
         for source_rules_unit in player_rules_units(state=state, player_id=player_id):
+            if selected_once and _spent_setup_choice(
+                state, decisions, record.record_id, source_rules_unit.unit_instance_id
+            ):
+                continue
             if _setup_reactive_event_already_recorded(
                 decisions=decisions,
                 trigger_event_id=trigger_event.event_id,
@@ -182,6 +214,11 @@ def _candidates_for_player_and_trigger(
                 can_shoot=can_shoot,
                 can_charge=can_charge,
             )
+            if selected_once:
+                grouped.setdefault(
+                    (record.record_id, source_model.model_instance_id), {}
+                ).setdefault(target_rules_unit_id, candidate)
+                continue
             candidates.append(
                 _rule_candidate(
                     state=state,
@@ -217,7 +254,8 @@ def setup_reactive_end_candidates(
             "Setup-reactive candidates require their loaded rules and catalog."
         )
     active = _active_player_id(context.state)
-    return tuple(
+    grouped: dict[tuple[str, str], dict[str, _SetupReactiveCandidate]] = {}
+    events = tuple(
         candidate
         for event in setup_trigger_events(
             state=context.state,
@@ -232,12 +270,25 @@ def setup_reactive_end_candidates(
             player_id=player,
             active_player_id=active,
             trigger_event=event,
+            grouped=grouped,
             ability_index=index,
             ruleset_descriptor=context.ruleset_descriptor,
             army_catalog=context.army_catalog,
             reaction_queue=context.reaction_queue,
         )
     )
+    choices: list[TimingRuleCandidate] = []
+    for targets in grouped.values():
+        first, *others = targets.values()
+        choices.append(
+            _rule_candidate(
+                state=context.state,
+                decisions=context.decisions,
+                reaction_queue=context.reaction_queue,
+                candidate=replace(first, alternatives=tuple(others)),
+            )
+        )
+    return (*events, *choices)
 
 
 def _rule_candidate(
@@ -265,6 +316,11 @@ def _rule_candidate(
                 "source_model_instance_id": candidate.source_model.model_instance_id,
                 "target_unit_instance_id": candidate.target_rules_unit_id,
                 "trigger_event_id": candidate.trigger_event_id,
+                **(
+                    {"other_trigger_ids": [c.trigger_event_id for c in candidate.alternatives]}
+                    if candidate.alternatives
+                    else {}
+                ),
             },
         ),
         activate=partial(_activate, state, decisions, reaction_queue, candidate),

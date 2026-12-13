@@ -46,6 +46,7 @@ def disembark_session(
     unit_poses: dict[str, tuple[Pose, ...]] | None = None,
     oversized_base_diameter_inches: float | None = None,
     supported_carrier: bool = False,
+    record_deployment: bool = False,
     config: GameConfig | None = None,
 ) -> LocalGameSession:
     config = _config() if config is None else config
@@ -167,6 +168,8 @@ def disembark_session(
                 "reserve_state": reserve.to_payload(),
             },
         )
+    if record_deployment:
+        _record_transport_deployment(state, decisions)
     enter_battle_for_fixture(state, decisions=decisions)
     if reserve_transport:
         state.battle_round = 2
@@ -208,3 +211,43 @@ def disembark_session(
             )
         )
     return LocalGameSession(lifecycle=lifecycle)
+
+
+def _record_transport_deployment(state: GameState, decisions: DecisionController) -> None:
+    """Anchor movement history with the models deployed outside the carrier."""
+    from tests.setup_completion_helpers import ensure_army_mustered_events_for_fixture
+    from warhammer40k_core.engine.battlefield_state import (
+        BattlefieldPlacementKind,
+        BattlefieldTransitionBatch,
+        ModelPlacementRecord,
+    )
+
+    board = state.battlefield_state
+    assert board is not None
+    ensure_army_mustered_events_for_fixture(state, decisions=decisions)
+    deployed = tuple(
+        ModelPlacementRecord(
+            model.model_instance_id,
+            BattlefieldPlacementKind.DEPLOYMENT,
+            model.pose,
+            "setup",
+            "deploy_armies",
+        )
+        for army in board.placed_armies
+        for unit in army.unit_placements
+        for model in unit.model_placements
+    )
+    batch = BattlefieldTransitionBatch(
+        placements=tuple(sorted(deployed, key=lambda row: row.model_instance_id))
+    )
+    decisions.event_log.append(
+        "battlefield_models_placed",
+        {
+            "game_id": state.game_id,
+            "setup_step": "deploy_armies",
+            "battlefield_id": board.battlefield_id,
+            "placement_kind": "deployment",
+            "placed_model_count": len(deployed),
+            "transition_batch": batch.to_payload(),
+        },
+    )

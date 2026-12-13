@@ -1,0 +1,80 @@
+{
+  "schema": "event-companion-mission-page-review-v1",
+  "source_pdf_sha256": "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c",
+  "source_pdf_page": 4,
+  "readiness": "source_review_only",
+  "determined_acquisition_candidate": {
+    "primary_mission_id": "primary-determined-acquisition",
+    "mission_name": "Determined Acquisition",
+    "engine_support_status": "engine_implemented",
+    "scoring_kind": "determined_acquisition",
+    "max_vp_per_turn": 15,
+    "vp_per_controlled_objective": null,
+    "scoring_rules": [
+      {
+        "rule_id": "determined-acquisition-new-objectives-turn-end",
+        "battle_round_window_text": null,
+        "trigger_text": null,
+        "canonical_text": null,
+        "timing": "turn_end",
+        "turn_scope": "own_player_turn",
+        "source_kind": "primary",
+        "victory_points": 2,
+        "cap": null,
+        "condition": "control_one_or_more_new_non_home_objectives",
+        "resolution_mode": "independent",
+        "resolution_group_id": null
+      },
+      {
+        "rule_id": "determined-acquisition-each-objective",
+        "battle_round_window_text": null,
+        "trigger_text": null,
+        "canonical_text": null,
+        "timing": "command_phase_or_round_five_turn_end",
+        "turn_scope": "own_player_turn",
+        "source_kind": "primary",
+        "victory_points": 3,
+        "cap": null,
+        "condition": "each_non_home_objective_controlled_from_battle_round_two",
+        "resolution_mode": "cumulative",
+        "resolution_group_id": "determined-acquisition-command-primary"
+      },
+      {
+        "rule_id": "determined-acquisition-opponent-territory-bonus",
+        "battle_round_window_text": null,
+        "trigger_text": null,
+        "canonical_text": null,
+        "timing": "command_phase_or_round_five_turn_end",
+        "turn_scope": "own_player_turn",
+        "source_kind": "primary",
+        "victory_points": 3,
+        "cap": null,
+        "condition": "each_controlled_objective_in_opponent_territory",
+        "resolution_mode": "cumulative",
+        "resolution_group_id": "determined-acquisition-command-primary"
+      }
+    ]
+  },
+  "faq_cases": [
+    {
+      "mission_id": "primary-punishment",
+      "condition": "enemy_aircraft_is_eligible_for_condemnation",
+      "control_layout_id": "purge-the-foe-vs-disruption-layout-3"
+    },
+    {
+      "mission_id": "plunder",
+      "condition": "a_legal_strategic_reserves_arrival_can_start_plunder_or_contest_at_the_six_inch_edge_boundary",
+      "control_layout_id": "reconnaissance-vs-priority-assets-layout-2"
+    }
+  ],
+  "opponent_territory_bonus_layout_evidence": {
+    "visual_review_pages": [
+      15,
+      16,
+      17
+    ],
+    "home_objectives_depicted_in_own_territory": true,
+    "runtime_associations": "pending"
+  },
+  "predecessor_scoring_artifact_sha256": "4783a4013a485cc4e6ef1669be2c12c19fa44e5175a5a220c17809b8a54774b7"
+}

@@ -11,7 +11,6 @@ from warhammer40k_core.rules.faction_source_governance import (
     FactionSourceError,
     validate_faction_source_audit_bytes,
 )
-from warhammer40k_core.rules.faction_source_package import faction_source_package_from_audit
 from warhammer40k_core.rules.source_evidence import RuleSourcePackage
 from warhammer40k_core.rules.source_overlay import (
     OverlaySourceArtifact,
@@ -22,6 +21,8 @@ from warhammer40k_core.rules.source_overlay import (
     apply_source_release_overlays,
 )
 from warhammer40k_core.rules.wahapedia_schema import WahapediaJsonArtifact
+
+from . import mfm_2026_12
 
 ARTIFACT_NAME = "wave_serpent_frame_2026_11.overlay-pack.json"
 
@@ -59,7 +60,7 @@ def source_release_manifest() -> SourceReleaseManifest:
 
 AUDIT_ARTIFACT_NAME = "wave_serpent_frame_2026_11.audit.json"
 AUDIT_SHA256 = "b4c1acebb902bac7811df028b8f107ed47e531ba8bf0e3e69fbb8b1e9f518e7d"
-SOURCE_PACKAGE_NAME = "reviewed-wave-serpent-frame-observations-2026-11"
+SOURCE_PACKAGE_NAME = mfm_2026_12.FACTION_PACKAGE_NAME
 
 
 def source_audit_from_json_bytes(raw: bytes) -> FactionSourceAudit:
@@ -77,7 +78,7 @@ def source_audit() -> FactionSourceAudit:
 
 @cache
 def source_package() -> RuleSourcePackage:
-    return faction_source_package_from_audit(source_audit(), package_name=SOURCE_PACKAGE_NAME)
+    return mfm_2026_12.registered_observations(source_audit())
 
 
 def apply_current_frame(

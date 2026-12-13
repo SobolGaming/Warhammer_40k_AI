@@ -779,10 +779,10 @@ def _active_tactical_secondary_cards(
 
 def _event_companion_tactical_replacement_enabled(state: GameState) -> bool:
     mission_setup = state.mission_setup
-    return (
-        mission_setup is not None
-        and mission_setup.mission_pack_id == EVENT_COMPANION_MISSION_PACK_ID
-    )
+    return mission_setup is not None and mission_setup.mission_pack_id in {
+        EVENT_COMPANION_MISSION_PACK_ID,
+        "11e-warhammer-event-companion-2026-12",
+    }
 
 
 def _tactical_secondary_procedure_source_id(state: GameState) -> str:

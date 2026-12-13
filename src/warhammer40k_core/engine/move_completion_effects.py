@@ -292,7 +292,9 @@ def _validate_pending(
     )
     requests = tuple(
         candidate.request_template
-        for candidate in move_completion_rule_registry().candidates_for(context)
+        for candidate in move_completion_rule_registry(
+            tuple(state.army_definitions)
+        ).candidates_for(context)
         if candidate.request_template is not None
     )
     if request not in requests:

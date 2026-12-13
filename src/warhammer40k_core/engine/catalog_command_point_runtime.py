@@ -728,6 +728,8 @@ class CatalogCommandPointRuntime:
                             raise GameLifecycleError(
                                 "Catalog CP phase gain ability timing descriptor drift."
                             )
+                        if not self._has_roster_source(player_id, record):
+                            continue
                         digest = hashlib.sha256(
                             f"{player_id}:{record.record_id}:{clause.clause_id}".encode()
                         ).hexdigest()[:16]
@@ -742,6 +744,16 @@ class CatalogCommandPointRuntime:
                         )
         return tuple(sorted(sources, key=lambda source: source.subscription_id))
 
+    def _has_roster_source(self, player_id: str, record: AbilityCatalogRecord) -> bool:
+        army = _army_for_player(self.armies, player_id=player_id)
+        # Registration must survive casualties. Live eligibility is checked at dispatch.
+        return any(
+            _record_source_matches_runtime_unit(
+                record=record, army=army, unit=unit, current_model_instance_ids=unit.own_model_ids()
+            )
+            for unit in army.units
+        )
+
     def _has_destroyed_unit_gain_records(self) -> bool:
         return any(
             record.definition.handler_id == GENERIC_RULE_IR_ABILITY_HANDLER_ID
@@ -749,7 +761,8 @@ class CatalogCommandPointRuntime:
                 clause_is_supported_destroyed_unit_command_point_gain(clause)
                 for clause in catalog_rule_clauses_from_record(record)
             )
-            for index in self.ability_indexes_by_player_id.values()
+            and self._has_roster_source(player_id, record)
+            for player_id, index in self.ability_indexes_by_player_id.items()
             for record in index.records_for(TimingTriggerKind.AFTER_UNIT_DESTROYED)
         )
 

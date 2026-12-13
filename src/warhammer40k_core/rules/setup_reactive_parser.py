@@ -50,6 +50,25 @@ _SETUP_REACTIVE_SHOOT_CHARGE_RE = re.compile(
 )
 
 
+_SETUP_REACTIVE_CURRENT_SHOOT_CHARGE_RE = re.compile(
+    r"(?P<trigger>\bat\s+the\s+end\s+of\s+your\s+opponent's\s+Movement\s+phase),\s+"
+    r"you\s+can\s+(?P<select>select\s+one\s+enemy\s+unit\s+that\s+was\s+set\s+up\s+"
+    r"on\s+the\s+battlefield\s+within\s+(?P<distance>\d+(?:\.\d+)?)\"\s+of\s+"
+    r"this\s+model\s+this\s+phase);\s+"
+    r"(?P<source>this\s+model)\s+can\s+then\s+either\s*:\s*"
+    r"(?:\u25a0|-)?\s*(?P<shoot>Shoot\s+at\s+that\s+unit,\s+but\s+only\s+if\s+it\s+"
+    r"is\s+an\s+eligible\s+target)\.\s*"
+    r"(?:\u25a0|-)?\s*(?P<charge>Declare\s+a\s+charge\.\s*This\s+unit\s+must\s+end\s+"
+    r"that\s+charge\s+move\s+engaged\s+with\s+the\s+enemy\s+unit\s+you\s+selected)"
+    r"\.?\s*$",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def is_complete_current_setup_reactive_shoot_charge(text: str) -> bool:
+    return _SETUP_REACTIVE_CURRENT_SHOOT_CHARGE_RE.search(text) is not None
+
+
 def compile_setup_reactive_shoot_charge_clause(
     *,
     source_id: str,
@@ -57,8 +76,12 @@ def compile_setup_reactive_shoot_charge_clause(
     clause_text: SetupReactiveClauseText,
 ) -> RuleClause | None:
     match = _SETUP_REACTIVE_SHOOT_CHARGE_RE.search(clause_text.text)
+    suppress_bonus = match is not None
+    if match is None:
+        match = _SETUP_REACTIVE_CURRENT_SHOOT_CHARGE_RE.search(clause_text.text)
     if match is None:
         return None
+    suppression = (("suppressed_charge_bonus", "fights_first"),) if suppress_bonus else ()
     distance_inches = _numeric_distance_inches(match.group("distance"))
     clause_id = f"{source_id}:clause:{clause_index:03d}"
     return RuleClause(
@@ -132,8 +155,8 @@ def compile_setup_reactive_shoot_charge_clause(
                         ("action_source", "this_model"),
                         ("target_reference", "selected_unit"),
                         ("must_end_engaged_with_selected_unit", True),
-                        ("suppress_charge_bonus", True),
-                        ("suppressed_charge_bonus", "fights_first"),
+                        ("suppress_charge_bonus", suppress_bonus),
+                        *suppression,
                     )
                 ),
             ),

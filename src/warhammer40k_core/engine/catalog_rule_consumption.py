@@ -4912,9 +4912,32 @@ def _clause_is_supported_setup_reactive_shoot_charge(clause: RuleClause) -> bool
         and charge.get("action_source") == "this_model"
         and charge.get("target_reference") == "selected_unit"
         and charge.get("must_end_engaged_with_selected_unit") is True
-        and charge.get("suppress_charge_bonus") is True
-        and charge.get("suppressed_charge_bonus") == "fights_first"
+        and (
+            (
+                charge.get("suppress_charge_bonus") is True
+                and charge.get("suppressed_charge_bonus") == "fights_first"
+            )
+            or (
+                charge.get("suppress_charge_bonus") is False
+                and "suppressed_charge_bonus" not in charge
+            )
+        )
     )
+
+
+def setup_charge_suppression(clause: RuleClause) -> bool | None:
+    """Return only the explicit, fully admitted charge variant."""
+    if not _clause_is_supported_setup_reactive_shoot_charge(clause):
+        return None
+    charges = [
+        parameter_payload(effect.parameters)
+        for effect in clause.effects
+        if effect.kind is RuleEffectKind.OUT_OF_PHASE_ACTION
+        and _setup_reactive_action_token(effect) == "charge"
+    ]
+    if len(charges) != 1:
+        return None
+    return charges[0]["suppress_charge_bonus"] is True
 
 
 def _clause_has_selected_unit_setup_constraint(clause: RuleClause) -> bool:

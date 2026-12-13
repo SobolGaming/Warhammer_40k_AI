@@ -36,7 +36,7 @@ from warhammer40k_core.geometry.terrain import TerrainFeatureDefinition
 from warhammer40k_core.geometry.visibility_algebra import VisibilityComputationError
 from warhammer40k_core.geometry.volume import Model, ModelVolume
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    core_emergency_disembark_placement_2026_09 as placement_source,
+    core_december_errata_2026 as placement_source,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     core_large_model_disembark_2026_09 as oversized_source,
@@ -148,8 +148,7 @@ class _PlacementContext:
             oversized_distance=rational(OVERSIZED_POLICY.maximum_base_distance_inches),
             ordinary_size_fit=ordinary,
             require_unengaged=not ordinary,
-            closer_than=None,
-            closest_tolerance=rational(PLACEMENT_POLICY.closest_tolerance_inches),
+            preferred_distance=None,
             required_neighbors=required_neighbors,
         )
 
@@ -250,17 +249,19 @@ def append_emergency_disembark_placement_violations(
                     unit.unit_instance_id,
                 )
             )
-        if _exists(
-            replace(
-                query,
-                require_unengaged=not query.ordinary_size_fit or unengaged_exists,
-                closer_than=model,
-            )
-        ):
+            continue
+        # 18.05 uses near-edge distance for the preference, preserving whole
+        # containment at six inches and unengaged priority across the full area.
+        preferred = replace(
+            query,
+            require_unengaged=not query.ordinary_size_fit or unengaged_exists,
+            preferred_distance=Fraction(PLACEMENT_POLICY.preferred_distance_inches),
+        )
+        if not _exists(preferred, submitted=True) and _exists(preferred):
             violations.append(
                 _violation(
-                    TransportOperationViolationCode.EMERGENCY_DISEMBARK_NOT_CLOSEST,
-                    "Emergency Disembark must set up as close as possible to the Transport.",
+                    TransportOperationViolationCode.EMERGENCY_DISEMBARK_PREFERRED_DISTANCE_AVAILABLE,
+                    "Emergency Disembark must set up within 3 inches when possible.",
                     model.model_id,
                     unit.unit_instance_id,
                 )
@@ -415,7 +416,7 @@ def _required_inches(value: float | None, field_name: str) -> Fraction:
 def _require_placement_policy() -> None:
     if (
         PLACEMENT_POLICY.setup_distance_inches != 6
-        or PLACEMENT_POLICY.requires_closest_possible is not True
+        or PLACEMENT_POLICY.preferred_distance_inches != 3
         or PLACEMENT_POLICY.prefers_unengaged is not True
         or PLACEMENT_POLICY.allows_engaged_when_unengaged_impossible is not True
         or PLACEMENT_POLICY.destroys_only_unplaceable_models is not True

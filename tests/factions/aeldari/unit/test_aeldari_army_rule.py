@@ -11,10 +11,8 @@ from tests.factions.aeldari.army_rule_helpers import (
     FIGHT_ACTIVATION_DECISION_TYPE,
     FIGHT_ACTIVATION_MOVEMENT_DISTANCE_EFFECT_KIND,
     MOVEMENT_PROPOSAL_DECISION_TYPE,
-    SELECT_MOVEMENT_ACTION_DECISION_TYPE,
     SELECT_MOVEMENT_ACTION_GRANT_DECISION_TYPE,
     SUBMIT_MELEE_DECLARATION_DECISION_TYPE,
-    SUBMIT_SHOOTING_DECLARATION_DECISION_TYPE,
     BattlePhase,
     BattlePhaseKind,
     ChargeDeclarationContext,
@@ -32,23 +30,18 @@ from tests.factions.aeldari.army_rule_helpers import (
     MovementPhaseActionKind,
     Pose,
     ProposalKind,
-    ShootingType,
-    WeaponKeyword,
     _advance_to_movement_unit_selection,
     _aeldari_config,
-    _aeldari_vehicle_is_selectable_to_shoot,
     _decision_request,
     _decline_stratagem_window_if_present,
     _displacement_batch_for_unit,
     _drain_fight_movement_requests,
-    _event_payload,
     _persisting_effects_for_unit_by_kind,
     _place_unit_poses,
     _prepared_aeldari_state_at_phase,
     _rehydrate_lifecycle_with_empty_decisions,
     _runtime_content_bundle,
     _select_aeldari_vehicle_for_movement,
-    _shooting_declaration_request_for_aeldari_vehicle,
     _single_persisting_effect_for_unit_by_kind,
     _state,
     _unit_line_poses,
@@ -91,259 +84,161 @@ def test_aeldari_battle_focus_agile_manoeuvres_text_is_source_backed_from_json()
     assert "Shooting phase, just after an enemy unit has shot." in description
 
 
-def test_aeldari_star_engines_grants_advanced_vehicle_assault_until_end_of_turn() -> None:
-    config = _aeldari_config()
-    lifecycle, movement_status = _advance_to_movement_unit_selection(config)
-    bundle = _runtime_content_bundle(lifecycle)
-    summary = bundle.to_summary_payload()
-    assert {
-        army_rule.SWIFT_AS_THE_WIND_HOOK_ID,
-        army_rule.FLITTING_SHADOWS_HOOK_ID,
-        army_rule.STAR_ENGINES_HOOK_ID,
-    } <= set(summary["advance_move_hook_ids"])
-    assert army_rule.OPPORTUNITY_SEIZED_HOOK_ID in summary["movement_end_surge_hook_ids"]
-    assert army_rule.FLITTING_SHADOWS_HOOK_ID in summary["charge_declaration_hook_ids"]
-    assert army_rule.FADE_BACK_HOOK_ID in summary["shooting_end_surge_hook_ids"]
-    assert army_rule.SUDDEN_STRIKE_HOOK_ID in summary["move_completion_rule_hook_ids"]
-    assert army_rule.SUDDEN_STRIKE_HOOK_ID not in summary["fight_activation_ability_hook_ids"]
+def test_december_star_engines_boosts_one_witnessed_normal_move_and_replays() -> None:
+    from warhammer40k_core.core.dice import (
+        RandomCharacteristicRoll,
+        RandomCharacteristicRollPayload,
+    )
+    from warhammer40k_core.engine.replay import ReplayRunner, ReplayRunStatus
 
-    action_status = lifecycle.submit_decision(
-        DecisionResult.for_request(
-            result_id="phase17g-aeldari-select-vehicle",
-            request=_decision_request(movement_status),
-            selected_option_id=_AELDARI_UNIT_ID,
+    session = LocalGameSession()
+    lifecycle, status = _advance_to_movement_unit_selection(_aeldari_config(), session=session)
+    action = _select_aeldari_vehicle_for_movement(lifecycle, status)
+    choice = _decision_request(
+        session.submit_option(
+            request_id=action.request_id,
+            option_id=MovementPhaseActionKind.NORMAL_MOVE.value,
+            result_id="star-engines:normal",
         )
     )
-    action_status = _decline_stratagem_window_if_present(
-        lifecycle,
-        action_status,
-        result_id="phase17g-aeldari-decline-selected-to-move",
-    )
-    action_request = _decision_request(action_status)
-    assert action_request.decision_type == SELECT_MOVEMENT_ACTION_DECISION_TYPE
-
-    grant_status = lifecycle.submit_decision(
-        DecisionResult.for_request(
-            result_id="phase17g-aeldari-advance-action",
-            request=action_request,
-            selected_option_id=MovementPhaseActionKind.ADVANCE.value,
+    assert choice.decision_type == SELECT_MOVEMENT_ACTION_GRANT_DECISION_TYPE
+    session = session.fork()
+    proposal = _decision_request(
+        session.submit_option(
+            request_id=choice.request_id,
+            option_id=army_rule.STAR_ENGINES_HOOK_ID,
+            result_id="star-engines:use",
         )
     )
-    grant_request = _decision_request(grant_status)
-    assert grant_request.decision_type == SELECT_MOVEMENT_ACTION_GRANT_DECISION_TYPE
-    assert {option.option_id for option in grant_request.options} == {
-        DECLINE_MOVEMENT_ACTION_GRANT_OPTION_ID,
-        army_rule.SWIFT_AS_THE_WIND_HOOK_ID,
-        army_rule.FLITTING_SHADOWS_HOOK_ID,
-        army_rule.HOOK_ID,
-    }
-
-    proposal_status = lifecycle.submit_decision(
-        DecisionResult.for_request(
-            result_id="phase17g-aeldari-star-engines",
-            request=grant_request,
-            selected_option_id=army_rule.HOOK_ID,
-        )
-    )
-    proposal_request = _decision_request(proposal_status)
-    assert proposal_request.decision_type == MOVEMENT_PROPOSAL_DECISION_TYPE
-    advance_status = submit_movement_proposal(
-        lifecycle,
-        request=proposal_request,
-        result_id="phase17g-aeldari-advance-proposal",
-        unit_instance_id=_AELDARI_UNIT_ID,
-        movement_phase_action=MovementPhaseActionKind.ADVANCE,
-        movement_mode=MovementMode.ADVANCE,
-        witness=straight_line_witness_for_unit(
-            lifecycle,
-            unit_instance_id=_AELDARI_UNIT_ID,
-            dx=6.0,
-        ),
-    )
-    _decline_stratagem_window_if_present(
-        lifecycle,
-        advance_status,
-        result_id="phase17g-aeldari-decline-after-advance",
-    )
-
+    assert proposal.decision_type == MOVEMENT_PROPOSAL_DECISION_TYPE
+    lifecycle = session.lifecycle
     state = _state(lifecycle)
-    advanced_state = state.advanced_unit_state_for_unit(
-        player_id="player-a",
-        battle_round=1,
-        unit_instance_id=_AELDARI_UNIT_ID,
-    )
-    assert advanced_state is not None
-    assert not advanced_state.can_shoot
-
-    spend_effect = _single_persisting_effect_for_unit_by_kind(
-        state,
-        _AELDARI_UNIT_ID,
-        army_rule.BATTLE_FOCUS_TOKEN_SPENT_EFFECT_KIND,
-    )
-    spend_payload = cast(dict[str, JsonValue], spend_effect.effect_payload)
-    assert spend_effect.source_rule_id == army_rule.SOURCE_RULE_ID
-    assert spend_effect.owner_player_id == "player-a"
-    assert spend_effect.expiration.expiration_kind is EffectExpirationKind.END_BATTLE_ROUND
-    assert spend_payload == {
-        "turn_player_id": "player-a",
-        "effect_kind": army_rule.BATTLE_FOCUS_TOKEN_SPENT_EFFECT_KIND,
-        "maneuver": army_rule.STAR_ENGINES_MANEUVER,
-        "unit_instance_id": _AELDARI_UNIT_ID,
-        "battle_focus_token_cost": 1,
-        "movement_action_request_id": action_request.request_id,
-        "movement_action_result_id": "phase17g-aeldari-advance-action",
-    }
-
-    grant_event = _event_payload(lifecycle, "movement_action_grant_decision_resolved")
     effect = _single_persisting_effect_for_unit_by_kind(
         state,
         _AELDARI_UNIT_ID,
-        "ranged_weapon_keyword_grant",
+        army_rule.AGILE_MANOEUVRE_EFFECT_KIND,
     )
-    effect_payload = cast(dict[str, JsonValue], effect.effect_payload)
-    assert effect.source_rule_id == army_rule.SOURCE_RULE_ID
-    assert effect.owner_player_id == "player-a"
-    assert effect.target_unit_instance_ids == (_AELDARI_UNIT_ID,)
-    assert effect.expiration.expiration_kind is EffectExpirationKind.END_TURN
-    assert effect_payload == {
-        "effect_kind": "ranged_weapon_keyword_grant",
-        "granted_weapon_keywords": [WeaponKeyword.ASSAULT.value],
-        "source_movement_request_id": action_request.request_id,
-        "source_movement_result_id": "phase17g-aeldari-advance-action",
-    }
-
-    grants = cast(list[JsonValue], grant_event["selected_grants"])
-    grant = cast(dict[str, JsonValue], grants[0])
-    assert grant["hook_id"] == army_rule.HOOK_ID
-    assert grant["source_id"] == army_rule.SOURCE_RULE_ID
-    assert grant["label"] == "Battle Focus: Star Engines"
-    assert grant["granted_ranged_weapon_keywords"] == [WeaponKeyword.ASSAULT.value]
-
-    declaration_request = _shooting_declaration_request_for_aeldari_vehicle(
-        state=state,
-        config=config,
+    payload = cast(dict[str, JsonValue], effect.effect_payload)
+    assert effect.expiration.expiration_kind is EffectExpirationKind.END_PHASE
+    assert payload["maneuver"] == army_rule.STAR_ENGINES_MANEUVER
+    roll = RandomCharacteristicRoll.from_payload(
+        cast(RandomCharacteristicRollPayload, payload["movement_bonus_roll"])
     )
-    declaration_payload = cast(dict[str, JsonValue], declaration_request.payload)
-    proposal = cast(dict[str, JsonValue], declaration_payload["proposal_request"])
-    available_weapons = cast(list[JsonValue], proposal["available_weapons"])
-    heavy_cannon = cast(dict[str, JsonValue], available_weapons[0])
-    weapon_profile = cast(dict[str, JsonValue], heavy_cannon["weapon_profile"])
+    assert roll.roll_state.original_result.spec.expression.canonical() == "D6+1"
+    bonus = payload["movement_characteristic_bonus_inches"]
+    assert type(bonus) is int
+    assert 2 <= bonus <= 7
+    assert roll.value == bonus
+    assert "movement_bonus_inches" not in payload
+    assert (
+        len(
+            _persisting_effects_for_unit_by_kind(
+                state, _AELDARI_UNIT_ID, army_rule.BATTLE_FOCUS_TOKEN_SPENT_EFFECT_KIND
+            )
+        )
+        == 1
+    )
 
-    assert declaration_request.decision_type == SUBMIT_SHOOTING_DECLARATION_DECISION_TYPE
-    assert proposal["selected_shooting_type"] == ShootingType.ASSAULT.value
-    assert heavy_cannon["wargear_id"] == "core-heavy-cannon"
-    assert weapon_profile["keywords"] == [
-        WeaponKeyword.ASSAULT.value,
-        WeaponKeyword.HEAVY.value,
-    ]
-    assert army_rule.SOURCE_RULE_ID in cast(list[JsonValue], weapon_profile["source_ids"])
+    too_far = submit_movement_proposal(
+        lifecycle,
+        request=proposal,
+        result_id="star-engines:too-far",
+        unit_instance_id=_AELDARI_UNIT_ID,
+        movement_phase_action=MovementPhaseActionKind.NORMAL_MOVE,
+        movement_mode=MovementMode.NORMAL,
+        witness=straight_line_witness_for_unit(
+            lifecycle, unit_instance_id=_AELDARI_UNIT_ID, dx=10.25 + bonus
+        ),
+    )
+    assert isinstance(too_far.payload, dict)
+    assert too_far.payload["violation_code"] == "movement_distance_exceeded"
+    session = session.fork()
+    lifecycle = session.lifecycle
+    state = _state(lifecycle)
+    retry = lifecycle.pending_decision_request()
+    assert retry is not None
+    assert retry.decision_type == MOVEMENT_PROPOSAL_DECISION_TYPE
+    assert retry.request_id == too_far.payload["next_request_id"]
+    assert retry.request_id != proposal.request_id
+    assert state.battlefield_state is not None
+    (before,) = state.battlefield_state.unit_placement_by_id(_AELDARI_UNIT_ID).model_placements
+    move = submit_movement_proposal(
+        lifecycle,
+        request=retry,
+        result_id="star-engines:within-budget",
+        unit_instance_id=_AELDARI_UNIT_ID,
+        movement_phase_action=MovementPhaseActionKind.NORMAL_MOVE,
+        movement_mode=MovementMode.NORMAL,
+        witness=straight_line_witness_for_unit(
+            lifecycle, unit_instance_id=_AELDARI_UNIT_ID, dx=10.0 + bonus
+        ),
+    )
+    _decline_stratagem_window_if_present(lifecycle, move, result_id="star-engines:finish-move")
+    assert state.battlefield_state is not None
+    (after,) = state.battlefield_state.unit_placement_by_id(_AELDARI_UNIT_ID).model_placements
+    assert after.pose.position.x - before.pose.position.x == 10.0 + bonus
+    assert (
+        len(
+            [
+                event
+                for event in lifecycle.decision_controller.event_log.records
+                if event.event_type == "random_characteristic_rolled"
+                and isinstance(event.payload, dict)
+                and event.payload["scope_id"] == roll.scope_id
+            ]
+        )
+        == 1
+    )
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="star-engines:normal-move")
+    ).run()
+    assert replay.status is ReplayRunStatus.REPRODUCED
 
 
-def test_aeldari_star_engines_decline_does_not_grant_assault() -> None:
-    config = _aeldari_config()
-    lifecycle, movement_status = _advance_to_movement_unit_selection(config)
-    action_request = _select_aeldari_vehicle_for_movement(lifecycle, movement_status)
-
-    grant_status = lifecycle.submit_decision(
-        DecisionResult.for_request(
-            result_id="phase17g-aeldari-decline-advance-action",
-            request=action_request,
-            selected_option_id=MovementPhaseActionKind.ADVANCE.value,
+@pytest.mark.parametrize("use_normal_move", [False, True])
+def test_december_star_engines_decline_and_advance_do_not_spend_focus(
+    use_normal_move: bool,
+) -> None:
+    lifecycle, status = _advance_to_movement_unit_selection(_aeldari_config())
+    action = _select_aeldari_vehicle_for_movement(lifecycle, status)
+    move_kind = (
+        MovementPhaseActionKind.NORMAL_MOVE if use_normal_move else MovementPhaseActionKind.ADVANCE
+    )
+    choice = _decision_request(
+        lifecycle.submit_decision(
+            DecisionResult.for_request(
+                result_id="star-engines:select-move",
+                request=action,
+                selected_option_id=move_kind.value,
+            )
         )
     )
-    grant_request = _decision_request(grant_status)
-    assert grant_request.decision_type == SELECT_MOVEMENT_ACTION_GRANT_DECISION_TYPE
-
-    proposal_status = lifecycle.submit_decision(
+    assert choice.decision_type == SELECT_MOVEMENT_ACTION_GRANT_DECISION_TYPE
+    assert (army_rule.STAR_ENGINES_HOOK_ID in {option.option_id for option in choice.options}) == (
+        use_normal_move
+    )
+    if not use_normal_move:
+        with pytest.raises(DecisionError):
+            lifecycle.submit_decision(
+                DecisionResult(
+                    result_id="star-engines:invalid-advance",
+                    request_id=choice.request_id,
+                    decision_type=choice.decision_type,
+                    actor_id=choice.actor_id,
+                    selected_option_id=army_rule.STAR_ENGINES_HOOK_ID,
+                    payload={},
+                )
+            )
+        assert lifecycle.pending_decision_request() == choice
+    lifecycle.submit_decision(
         DecisionResult.for_request(
-            result_id="phase17g-aeldari-decline-star-engines",
-            request=grant_request,
+            result_id="star-engines:decline",
+            request=choice,
             selected_option_id=DECLINE_MOVEMENT_ACTION_GRANT_OPTION_ID,
         )
     )
-    proposal_request = _decision_request(proposal_status)
-    assert proposal_request.decision_type == MOVEMENT_PROPOSAL_DECISION_TYPE
-    advance_status = submit_movement_proposal(
-        lifecycle,
-        request=proposal_request,
-        result_id="phase17g-aeldari-decline-advance-proposal",
-        unit_instance_id=_AELDARI_UNIT_ID,
-        movement_phase_action=MovementPhaseActionKind.ADVANCE,
-        movement_mode=MovementMode.ADVANCE,
-        witness=straight_line_witness_for_unit(
-            lifecycle,
-            unit_instance_id=_AELDARI_UNIT_ID,
-            dx=6.0,
-        ),
-    )
-    _decline_stratagem_window_if_present(
-        lifecycle,
-        advance_status,
-        result_id="phase17g-aeldari-decline-after-declined-advance",
-    )
-
-    state = _state(lifecycle)
-    assert (
-        _persisting_effects_for_unit_by_kind(
-            state,
-            _AELDARI_UNIT_ID,
-            army_rule.BATTLE_FOCUS_TOKEN_SPENT_EFFECT_KIND,
-        )
-        == ()
-    )
-    assert (
-        _persisting_effects_for_unit_by_kind(
-            state,
-            _AELDARI_UNIT_ID,
-            "ranged_weapon_keyword_grant",
-        )
-        == ()
-    )
-    assert not _aeldari_vehicle_is_selectable_to_shoot(state=state, config=config)
-
-
-def test_aeldari_star_engines_rejects_invented_advance_grant_option() -> None:
-    config = _aeldari_config()
-    lifecycle, movement_status = _advance_to_movement_unit_selection(config)
-    action_request = _select_aeldari_vehicle_for_movement(lifecycle, movement_status)
-
-    grant_status = lifecycle.submit_decision(
-        DecisionResult.for_request(
-            result_id="phase17g-aeldari-invalid-advance-action",
-            request=action_request,
-            selected_option_id=MovementPhaseActionKind.ADVANCE.value,
-        )
-    )
-    grant_request = _decision_request(grant_status)
-    assert grant_request.decision_type == SELECT_MOVEMENT_ACTION_GRANT_DECISION_TYPE
-
-    with pytest.raises(DecisionError):
-        lifecycle.submit_decision(
-            DecisionResult(
-                result_id="phase17g-aeldari-invented-star-engines",
-                request_id=grant_request.request_id,
-                decision_type=grant_request.decision_type,
-                actor_id=grant_request.actor_id,
-                selected_option_id="invented_star_engines",
-                payload={
-                    "submission_kind": SELECT_MOVEMENT_ACTION_GRANT_DECISION_TYPE,
-                    "unit_instance_id": _AELDARI_UNIT_ID,
-                    "movement_phase_action": MovementPhaseActionKind.ADVANCE.value,
-                    "movement_mode": MovementMode.ADVANCE.value,
-                    "source_decision_request_id": action_request.request_id,
-                    "source_decision_result_id": "phase17g-aeldari-invalid-advance-action",
-                    "selected_movement_action_grants": [],
-                },
-            )
-        )
-
-    assert (
-        _persisting_effects_for_unit_by_kind(
-            _state(lifecycle),
-            _AELDARI_UNIT_ID,
-            army_rule.BATTLE_FOCUS_TOKEN_SPENT_EFFECT_KIND,
-        )
-        == ()
+    assert not _persisting_effects_for_unit_by_kind(
+        _state(lifecycle), _AELDARI_UNIT_ID, army_rule.BATTLE_FOCUS_TOKEN_SPENT_EFFECT_KIND
     )
 
 
@@ -358,13 +253,13 @@ def test_movement_grant_batch_restores_and_replays_through_the_session(use_grant
     action = _select_aeldari_vehicle_for_movement(lifecycle, status)
     status = session.submit_option(
         request_id=action.request_id,
-        option_id=MovementPhaseActionKind.ADVANCE.value,
-        result_id="grant-batch:advance",
+        option_id=MovementPhaseActionKind.NORMAL_MOVE.value,
+        result_id="grant-batch:normal",
     )
     request = _decision_request(status)
     assert request.decision_type == SELECT_MOVEMENT_ACTION_GRANT_DECISION_TYPE
     assert isinstance(request.payload, dict)
-    assert request.payload["source_decision_result_id"] == "grant-batch:advance"
+    assert request.payload["source_decision_result_id"] == "grant-batch:normal"
     participant_id = request.payload["timing_participant_id"]
     for player_id in ("player-a", "player-b"):
         assert session.view(viewer_player_id=player_id)["pending_decision"] is not None
@@ -422,6 +317,7 @@ def test_aeldari_swift_as_the_wind_adds_two_inches_to_normal_move() -> None:
         DECLINE_MOVEMENT_ACTION_GRANT_OPTION_ID,
         army_rule.SWIFT_AS_THE_WIND_HOOK_ID,
         army_rule.FLITTING_SHADOWS_HOOK_ID,
+        army_rule.STAR_ENGINES_HOOK_ID,
     }
 
     proposal_status = lifecycle.submit_decision(

@@ -751,7 +751,9 @@ def test_gate_of_infinity_arrival_retains_attached_identity_and_replay() -> None
             mortal_wound_hooks=UnitMoveCompletedMortalWoundHookRegistry.empty(),
             battle_shock_move_hooks=None,
             battle_shock_hooks=None,
-            additional_candidates=move_completion_rule_registry().candidates_for,
+            additional_candidates=move_completion_rule_registry(
+                tuple(state.army_definitions)
+            ).candidates_for,
         )
         is None
     )

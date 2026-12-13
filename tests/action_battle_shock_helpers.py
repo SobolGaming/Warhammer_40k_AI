@@ -96,8 +96,8 @@ def action_walker_catalog(catalog: ArmyCatalog, *, permission: bool) -> ArmyCata
     )
 
 
-def shocked_action_opportunity_session(
-    *, permission: bool, game_id: str = "order110-walker-0"
+def walker_movement_session(
+    *, selected: bool, game_id: str, permission: bool = False
 ) -> tuple[LocalGameSession, str]:
     from tests.action_movement_interruption_helpers import action_opportunity_session
     from warhammer40k_core.engine.event_log import validate_json_value
@@ -121,7 +121,7 @@ def shocked_action_opportunity_session(
     assert request is not None
     request = session.submit_option(
         request_id=request.request_id,
-        option_id="normal_move:move_keywords",
+        option_id="normal_move:move_keywords" if selected else "normal_move",
         result_id="order110:select-move",
     ).decision_request
     assert request is not None
@@ -151,15 +151,23 @@ def shocked_action_opportunity_session(
         payload=validate_json_value(submission.to_payload()),
     )
     assert status.status_kind is not LifecycleStatusKind.INVALID, status
-    rolls = [
-        e.payload
-        for e in session.lifecycle.decision_controller.event_log.records
-        if e.event_type == "move_keyword_roll_resolved"
-    ]
-    assert state.battle_shocked_unit_ids, rolls
+    return session, unit_id
+
+
+def shocked_action_opportunity_session(
+    *, permission: bool, game_id: str = "order110-walker-0"
+) -> tuple[LocalGameSession, str]:
+    from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
     from warhammer40k_core.engine.stratagems_requests import stratagem_decline_payload
 
-    request = status.decision_request
+    session, unit_id = walker_movement_session(
+        selected=False, game_id=game_id, permission=permission
+    )
+    state = session.lifecycle.state
+    assert state is not None
+    resolve_action_battle_shock_test(session, unit_id)
+    assert state.battle_shocked_unit_ids
+    request = session.advance_until_decision_or_terminal().decision_request
     assert request is not None
     assert request.decision_type == "submit_stratagem_target_proposal"
     status = session.submit_parameterized_payload(

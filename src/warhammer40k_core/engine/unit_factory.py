@@ -593,26 +593,29 @@ class UnitFactory:
         except (GameLifecycleError, ListValidationError, UnitResourceEntitlementError) as exc:
             raise UnitFactoryError("UnitMusterSelection is invalid.") from exc
         own_models: list[ModelInstance] = []
+        model_ids_by_profile: dict[str, tuple[str, ...]] = {}
         for profile_selection in model_profile_selections:
             profile = datasheet.model_profile_by_id(profile_selection.model_profile_id)
-            own_models.extend(
-                _instantiate_models_for_profile(
-                    army_id=army_id,
-                    unit_selection_id=selection.unit_selection_id,
+            profile_models = _instantiate_models_for_profile(
+                army_id=army_id,
+                unit_selection_id=selection.unit_selection_id,
+                datasheet=datasheet,
+                profile=profile,
+                model_count=profile_selection.model_count,
+                keyword_assignment=model_keyword_assignment(
                     datasheet=datasheet,
-                    profile=profile,
-                    model_count=profile_selection.model_count,
-                    keyword_assignment=model_keyword_assignment(
-                        datasheet=datasheet,
-                        model_profile_id=profile.model_profile_id,
-                        assignments=self.catalog.model_keyword_assignments,
-                    ),
-                    geometry_record=self._catalog_model_geometry(profile.model_profile_id),
-                )
+                    model_profile_id=profile.model_profile_id,
+                    assignments=self.catalog.model_keyword_assignments,
+                ),
+                geometry_record=self._catalog_model_geometry(profile.model_profile_id),
             )
-        model_wargear_ids = _model_wargear_ids_by_model_id(
+            own_models.extend(profile_models)
+            model_ids_by_profile[profile.model_profile_id] = tuple(
+                model.model_instance_id for model in profile_models
+            )
+        model_wargear_ids = model_wargear_ids_by_model_id(
             datasheet=datasheet,
-            own_models=tuple(own_models),
+            model_ids_by_profile=model_ids_by_profile,
             wargear_selections=wargear_selections,
             selected_mustering_options=selected_mustering_options,
         )
@@ -767,22 +770,21 @@ def _instantiate_models_for_profile(
     )
 
 
-def _model_wargear_ids_by_model_id(
+def model_wargear_ids_by_model_id(
     *,
     datasheet: DatasheetDefinition,
-    own_models: tuple[ModelInstance, ...],
+    model_ids_by_profile: dict[str, tuple[str, ...]],
     wargear_selections: tuple[WargearSelection, ...],
     selected_mustering_options: tuple[DatasheetMusteringOption, ...],
 ) -> dict[str, tuple[str, ...]]:
+    """Allocate the final loadout for each model without requiring geometry."""
     options_by_id = {option.option_id: option for option in datasheet.wargear_options}
-    models_by_profile: dict[str, tuple[ModelInstance, ...]] = {}
-    for model in own_models:
-        profile_models = models_by_profile.get(model.model_profile_id, ())
-        models_by_profile[model.model_profile_id] = tuple(
-            sorted((*profile_models, model), key=lambda item: item.model_instance_id)
-        )
+    model_ids_by_profile = {
+        profile_id: tuple(sorted(model_ids))
+        for profile_id, model_ids in model_ids_by_profile.items()
+    }
     wargear_by_model_id: dict[str, list[str]] = {
-        model.model_instance_id: [] for model in own_models
+        model_id: [] for model_ids in model_ids_by_profile.values() for model_id in model_ids
     }
 
     structured_selections: list[tuple[DatasheetWargearOption, WargearSelection]] = []
@@ -804,15 +806,12 @@ def _model_wargear_ids_by_model_id(
             raise UnitFactoryError(
                 "Non-default wargear selection requires structured model assignment effects."
             )
-        for model in models_by_profile.get(option.model_profile_id, ()):
-            wargear_by_model_id[model.model_instance_id].extend(selection.wargear_ids)
+        for model_id in model_ids_by_profile.get(option.model_profile_id, ()):
+            wargear_by_model_id[model_id].extend(selection.wargear_ids)
 
     allocate_structured_wargear(
         selections=_ordered_structured_wargear_selections(structured_selections),
-        model_ids_by_profile={
-            profile: tuple(model.model_instance_id for model in models)
-            for profile, models in models_by_profile.items()
-        },
+        model_ids_by_profile=model_ids_by_profile,
         stocks=wargear_by_model_id,
         error_type=UnitFactoryError,
     )
@@ -820,10 +819,10 @@ def _model_wargear_ids_by_model_id(
     for mustering_option in selected_mustering_options:
         _apply_mustering_option_wargear_effects_to_models(
             option=mustering_option,
-            models=(
-                own_models
+            model_ids=(
+                tuple(wargear_by_model_id)
                 if mustering_option.model_profile_id is None
-                else models_by_profile.get(mustering_option.model_profile_id, ())
+                else model_ids_by_profile.get(mustering_option.model_profile_id, ())
             ),
             wargear_by_model_id=wargear_by_model_id,
         )
@@ -893,7 +892,7 @@ def _structured_selection_dependencies(
 def _apply_mustering_option_wargear_effects_to_models(
     *,
     option: DatasheetMusteringOption,
-    models: tuple[ModelInstance, ...],
+    model_ids: tuple[str, ...],
     wargear_by_model_id: dict[str, list[str]],
 ) -> None:
     for effect in option.effects:
@@ -902,7 +901,7 @@ def _apply_mustering_option_wargear_effects_to_models(
         if effect.kind is DatasheetMusteringOptionEffectKind.ADD_WARGEAR:
             _apply_mustering_add_wargear_effect_to_models(
                 effect=effect,
-                models=models,
+                model_ids=model_ids,
                 wargear_by_model_id=wargear_by_model_id,
             )
             continue
@@ -912,17 +911,16 @@ def _apply_mustering_option_wargear_effects_to_models(
 def _apply_mustering_add_wargear_effect_to_models(
     *,
     effect: DatasheetMusteringOptionEffect,
-    models: tuple[ModelInstance, ...],
+    model_ids: tuple[str, ...],
     wargear_by_model_id: dict[str, list[str]],
 ) -> None:
     if effect.model_count != 1 or effect.wargear_count != 1:
         raise UnitFactoryError("Mustering option wargear effects support one model bearer.")
     if effect.wargear_id is None:
         raise UnitFactoryError("Mustering option wargear effect is missing wargear_id.")
-    if not models:
+    if not model_ids:
         raise UnitFactoryError("Mustering option has no eligible model bearers.")
-    model = sorted(models, key=lambda item: item.model_instance_id)[0]
-    wargear_by_model_id[model.model_instance_id].append(effect.wargear_id)
+    wargear_by_model_id[min(model_ids)].append(effect.wargear_id)
 
 
 def _model_geometry_for_profile(

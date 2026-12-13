@@ -831,6 +831,18 @@ def _resolved_movement_action_grant_unit_effect_payload(
         return payload
     if not isinstance(payload, dict):
         raise GameLifecycleError("Random movement bonus requires an object unit effect payload.")
+    if {"movement_bonus_inches", "movement_characteristic_bonus_inches", "movement_bonus_roll"} & (
+        payload.keys()
+    ):
+        raise GameLifecycleError("Random movement bonus payload is already resolved.")
+    modifies_characteristic = payload.get("modify_movement_characteristic", False)
+    if type(modifies_characteristic) is not bool:
+        raise GameLifecycleError("Random movement bonus characteristic flag must be a bool.")
+    bonus_key = (
+        "movement_characteristic_bonus_inches"
+        if modifies_characteristic
+        else "movement_bonus_inches"
+    )
     scope_id = (
         f"{unit_instance_id}:{grant.hook_id}:{source_request_id}:{source_result_id}:movement-bonus"
     )
@@ -844,12 +856,10 @@ def _resolved_movement_action_grant_unit_effect_payload(
         reason=f"{grant.label} movement bonus",
         actor_id=player_id,
     )
-    if "movement_bonus_inches" in payload or "movement_bonus_roll" in payload:
-        raise GameLifecycleError("Random movement bonus payload is already resolved.")
     return validate_json_value(
         {
             **payload,
-            "movement_bonus_inches": roll.value,
+            bonus_key: roll.value,
             "movement_bonus_roll": roll.to_payload(),
         }
     )

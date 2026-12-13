@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from typing import cast
 
+from warhammer40k_core.core.dice import DiceExpression
+from warhammer40k_core.core.modifiers import ModifierOperation, ModifierTerm
 from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
 from warhammer40k_core.core.validation import IdentifierValidator
-from warhammer40k_core.core.weapon_profiles import WeaponKeyword
 from warhammer40k_core.engine.advance_hooks import (
     AdvanceMoveContext,
     AdvanceMoveGrant,
@@ -37,6 +38,7 @@ from warhammer40k_core.engine.faction_content.common import canonical_keyword as
 from warhammer40k_core.engine.faction_resources import FactionResourceTransactionKind
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.list_validation import BattleSize
+from warhammer40k_core.engine.movement_budget_modifiers import MovementBudgetModifierContext
 from warhammer40k_core.engine.movement_end_surge_hooks import (
     MovementEndSurgeContext,
     MovementEndSurgeDistanceSpec,
@@ -47,10 +49,8 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.physical_engagement import (
     scenario_rules_units_are_physically_engaged,
 )
-from warhammer40k_core.engine.ranged_weapon_keyword_effects import (
-    ranged_weapon_keyword_grant_payload,
-)
 from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
+from warhammer40k_core.engine.runtime_modifiers import MovementBudgetModifierBinding
 from warhammer40k_core.engine.shooting_end_surge_hooks import (
     ShootingEndSurgeContext,
     ShootingEndSurgeGrant,
@@ -83,6 +83,7 @@ VEHICLE = "VEHICLE"
 TITANIC = "TITANIC"
 _BATTLE_FOCUS_TOKENS_BY_BATTLE_SIZE = {BattleSize.STRIKE_FORCE: 4}
 _SWIFT_MOVEMENT_BONUS_INCHES = 2
+_STAR_ENGINES_MOVEMENT_BONUS = DiceExpression(quantity=1, sides=6, modifier=1)
 _AGILE_SURGE_DISTANCE_BONUS_INCHES = 1
 
 
@@ -104,6 +105,13 @@ def runtime_contribution() -> RuntimeContentContribution:
                 hook_id=STAR_ENGINES_HOOK_ID,
                 source_id=SOURCE_RULE_ID,
                 handler=star_engines_movement_grant,
+            ),
+        ),
+        movement_budget_modifier_bindings=(
+            MovementBudgetModifierBinding(
+                modifier_id=STAR_ENGINES_HOOK_ID,
+                source_id=SOURCE_RULE_ID,
+                handler=_star_engines_movement_modifier,
             ),
         ),
         movement_end_surge_hook_bindings=(
@@ -311,7 +319,7 @@ def flitting_shadows_charge_declaration_grant(
 def star_engines_movement_grant(context: AdvanceMoveContext) -> AdvanceMoveGrant | None:
     if type(context) is not AdvanceMoveContext:
         raise GameLifecycleError("Aeldari Star Engines requires an AdvanceMoveContext.")
-    if context.movement_phase_action != "advance":
+    if context.movement_phase_action != "normal_move":
         return None
     army, unit = _eligible_agile_manoeuvre_army_and_unit(
         state=context.state,
@@ -345,7 +353,8 @@ def star_engines_movement_grant(context: AdvanceMoveContext) -> AdvanceMoveGrant
         hook_id=STAR_ENGINES_HOOK_ID,
         source_id=SOURCE_RULE_ID,
         label="Battle Focus: Star Engines",
-        granted_ranged_weapon_keywords=(WeaponKeyword.ASSAULT.value,),
+        granted_ranged_weapon_keywords=(),
+        movement_bonus_dice_expression=_STAR_ENGINES_MOVEMENT_BONUS,
         replay_payload=_movement_replay_payload(
             maneuver=STAR_ENGINES_MANEUVER,
             unit_instance_id=unit.unit_instance_id,
@@ -356,13 +365,35 @@ def star_engines_movement_grant(context: AdvanceMoveContext) -> AdvanceMoveGrant
             unit_instance_id=unit.unit_instance_id,
             context=context,
         ),
-        unit_effect_payload=ranged_weapon_keyword_grant_payload(
-            granted_keywords=(WeaponKeyword.ASSAULT,),
-            source_movement_request_id=context.movement_request_id,
-            source_movement_result_id=context.movement_result_id,
-        ),
-        unit_effect_expiration="end_turn",
+        unit_effect_payload={
+            "effect_kind": AGILE_MANOEUVRE_EFFECT_KIND,
+            "maneuver": STAR_ENGINES_MANEUVER,
+            "unit_instance_id": unit.unit_instance_id,
+            "modify_movement_characteristic": True,
+            "movement_action_request_id": context.movement_request_id,
+            "movement_action_result_id": context.movement_result_id,
+        },
+        unit_effect_expiration="end_phase",
     )
+
+
+def _star_engines_movement_modifier(
+    context: MovementBudgetModifierContext,
+) -> tuple[ModifierTerm, ...]:
+    for effect in context.state.persisting_effects_for_unit(context.unit_instance_id):
+        payload = effect.effect_payload
+        if (
+            effect.source_rule_id != SOURCE_RULE_ID
+            or not isinstance(payload, dict)
+            or payload.get("effect_kind") != AGILE_MANOEUVRE_EFFECT_KIND
+            or payload.get("maneuver") != STAR_ENGINES_MANEUVER
+        ):
+            continue
+        bonus = payload.get("movement_characteristic_bonus_inches")
+        if type(bonus) is not int or not 2 <= bonus <= 7:
+            raise GameLifecycleError("Star Engines movement characteristic bonus drifted.")
+        return (ModifierTerm(ModifierOperation.ADD, bonus),)
+    return ()
 
 
 def opportunity_seized_surge_grants(

@@ -1,0 +1,52 @@
+{
+  "version": "1.7",
+  "published": "2026-12-09",
+  "source_url": "https://40k-rules.warhammer-community.com/en/update-log",
+  "observed_utc": "2026-12-12T16:40:42.979228+00:00",
+  "source_sha256": "d3e8ea029d8b93c24d93564362931adff9c8da3519de9becfa3caf0484447540",
+  "core_rules_sha256": "2efaea679dc5aa5b2946826360dff37da4726b713f1f3bc75b3f0900785499de",
+  "section_anchors": {
+    "17.01": "gDGI-qnKQtmsBHk5XsvKbw",
+    "18.05": "6ej5B_zQTN6T7vNDD20V1w",
+    "24.18": "vTmKTXJfSTKcCBU3cxFhLg",
+    "24.35": "-XYwszCLRcyTC-orWeLA_A"
+  },
+  "placement": {
+    "source_rule_id": "gw-11e-core-emergency-disembark-placement:emergency-disembark-placement",
+    "setup_distance_inches": 6,
+    "preferred_distance_inches": 3,
+    "prefers_unengaged": true,
+    "allows_engaged_when_unengaged_impossible": true,
+    "destroys_only_unplaceable_models": true
+  },
+  "movement": {
+    "descriptor_id": "core-move-ability:super-heavy-walker",
+    "source_rule_id": "gw-11e-core-super-heavy-walker:super-heavy-walker",
+    "ability_ids": [
+      "core-super-heavy-walker",
+      "super-heavy-walker"
+    ],
+    "activation_keyword": "SUPER_HEAVY_WALKER",
+    "movement_modes": [
+      "normal",
+      "advance",
+      "fall_back",
+      "fly_take_to_skies"
+    ],
+    "model_transit_excluded_keywords": [
+      "TITANIC"
+    ],
+    "horizontal_terrain_transit_height_inches": 4.0,
+    "optional_move_keywords": [
+      "MOBILE"
+    ],
+    "completion_roll_expression": "D6",
+    "mortal_wound_trigger": 1,
+    "mortal_wound_die_sides": 3,
+    "runtime_consumer_ids": [
+      "warhammer40k_core.engine.move_ability_choices:movement_keyword_options",
+      "warhammer40k_core.engine.movement_legality:MovementCapabilitySet",
+      "warhammer40k_core.engine.move_keyword_completion:move_keyword_completion_bindings"
+    ]
+  }
+}

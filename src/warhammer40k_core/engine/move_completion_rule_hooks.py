@@ -35,8 +35,22 @@ class MoveCompletionRuleBinding:
 @dataclass(frozen=True, slots=True)
 class MoveCompletionRuleRegistry:
     bindings: tuple[MoveCompletionRuleBinding, ...]
+    contextual: (
+        Callable[[UnitMoveCompletedContext], tuple[MoveCompletionRuleBinding, ...]] | None
+    ) = None
+
+    def _at_trigger(self, context: UnitMoveCompletedContext) -> MoveCompletionRuleRegistry:
+        if self.contextual is None:
+            return self
+        return MoveCompletionRuleRegistry((*self.bindings, *self.contextual(context)))
+
+    def _participating_hooks(self, participants: tuple[SequencingParticipant, ...]) -> list[str]:
+        sources = {participant.source_rule_id for participant in participants}
+        return [binding.hook_id for binding in self.bindings if binding.source_rule_id in sources]
 
     def __post_init__(self) -> None:
+        if self.contextual is not None and not callable(self.contextual):
+            raise GameLifecycleError("Move rule contextual source owner is invalid.")
         if type(self.bindings) is not tuple or any(
             type(binding) is not MoveCompletionRuleBinding for binding in self.bindings
         ):
@@ -49,7 +63,7 @@ class MoveCompletionRuleRegistry:
             raise GameLifecycleError("Move rule discovery requires its typed decision context.")
         before = (context.state.to_payload(), context.decisions.to_payload())
         found: list[TimingRuleCandidate] = []
-        for binding in self.bindings:
+        for binding in self._at_trigger(context).bindings:
             candidates = binding.candidates(context)
             if type(candidates) is not tuple or any(
                 type(candidate) is not TimingRuleCandidate
@@ -89,21 +103,22 @@ class MoveCompletionRuleRegistry:
             for event in decisions.event_log.records
         ):
             raise GameLifecycleError("Move rule occurrence was already captured.")
-        participants = self._participants_at_trigger(context)
+        active = self._at_trigger(context)
+        participants = active._participants_at_trigger(context)
         decisions.event_log.append(
             "move_rule_candidates_observed",
             validate_json_value(
                 {
                     "game_id": context.state.game_id,
                     "trigger_event_id": context.trigger_event_id,
-                    "hook_ids": [binding.hook_id for binding in self.bindings],
+                    "hook_ids": active._participating_hooks(participants),
                     "participants": [participant.to_payload() for participant in participants],
                 }
             ),
         )
 
     def candidates_for(self, context: UnitMoveCompletedContext) -> tuple[TimingRuleCandidate, ...]:
-        if not self.bindings:
+        if not self.bindings and self.contextual is None:
             return ()
         decisions = context.decisions
         if decisions is None:
@@ -127,15 +142,16 @@ class MoveCompletionRuleRegistry:
             or decisions.event_log.records.index(records[0]) != source_indices[0] + 2
         ):
             raise GameLifecycleError("Move rule capture lost its exact observation boundary.")
+        active = self._at_trigger(context)
+        expected = active._participants_at_trigger(context)
         payload = records[0].payload
         if (
             set(payload) != {"game_id", "trigger_event_id", "hook_ids", "participants"}
             or payload["game_id"] != context.state.game_id
-            or payload["hook_ids"] != [binding.hook_id for binding in self.bindings]
+            or payload["hook_ids"] != active._participating_hooks(expected)
             or not isinstance(payload["participants"], list)
         ):
             raise GameLifecycleError("Move rule capture schema or provider identity drift.")
-        expected = self._participants_at_trigger(context)
         if payload["participants"] != [participant.to_payload() for participant in expected]:
             raise GameLifecycleError("Captured move rule population or source evidence drift.")
         before = (context.state.to_payload(), decisions.to_payload())
@@ -152,7 +168,7 @@ class MoveCompletionRuleRegistry:
             seen.add(participant.participant_id)
             bindings = tuple(
                 binding
-                for binding in self.bindings
+                for binding in active.bindings
                 if binding.source_rule_id == participant.source_rule_id
             )
             if len(bindings) != 1:

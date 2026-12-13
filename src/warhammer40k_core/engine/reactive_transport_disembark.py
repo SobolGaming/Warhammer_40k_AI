@@ -49,6 +49,11 @@ from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.transport_cargo_membership import transport_cargo_for_phase
+from warhammer40k_core.engine.transport_disembark_state import (
+    TransportRestrictionOverride,
+    TransportRestrictionOverrideKind,
+)
+from warhammer40k_core.engine.transport_reaction_policy import TransportReaction, transport_reaction
 from warhammer40k_core.engine.transports import (
     DisembarkModeKind,
     TransportCargoState,
@@ -56,9 +61,6 @@ from warhammer40k_core.engine.transports import (
 )
 from warhammer40k_core.engine.unit_move_completed_hooks import is_active_player_movement
 from warhammer40k_core.geometry.measurement import DistanceMeasurementContext
-from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    world_eaters_faction_pack_2026_09 as source,
-)
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.decision_controller import DecisionController
@@ -84,7 +86,6 @@ def reactive_disembark_candidates(
         decisions is None
         or context.completed_phase is not BattlePhase.MOVEMENT
         or not is_active_player_movement(state, context.triggering_player_id)
-        or context.movement_action not in source.MEET_ANY_CHALLENGE_TRIGGER_ACTIONS
     ):
         return ()
     enemy = rules_unit_view_by_id(state=state, unit_instance_id=context.triggering_unit_instance_id)
@@ -95,13 +96,12 @@ def reactive_disembark_candidates(
         transport = rules_unit_view_by_id(
             state=state, unit_instance_id=cargo.transport_unit_instance_id
         )
-        if not any(
-            ability.source_id == source.MEET_ANY_CHALLENGE_SOURCE_ID
-            for component in transport.components
-            for ability in component.unit.datasheet_abilities
-        ):
+        policy = transport_reaction(transport)
+        if policy is None or context.movement_action not in policy.actions:
             continue
-        identity = _authority_payload(cargo.transport_unit_instance_id, context.trigger_event_id)
+        identity = _authority_payload(
+            state, cargo.transport_unit_instance_id, context.trigger_event_id
+        )
         if any(
             event.event_type == _OPENED and event.payload == identity
             for event in decisions.event_log.records
@@ -113,7 +113,7 @@ def reactive_disembark_candidates(
         targets = _placed_models(state, enemy)
         if not any(
             DistanceMeasurementContext.from_models(origin, target).closest_distance_inches()
-            <= source.MEET_ANY_CHALLENGE_RANGE_INCHES
+            <= policy.distance_inches
             for origin in origins
             for target in targets
         ):
@@ -123,7 +123,7 @@ def reactive_disembark_candidates(
                 participant=SequencingParticipant(
                     participant_id=f"reactive-disembark:{canonical_payload_sha256(identity)}",
                     player_id=cargo.player_id,
-                    source_rule_id=source.MEET_ANY_CHALLENGE_SOURCE_ID,
+                    source_rule_id=policy.source_id,
                     requirement=SequencingRequirement.OPTIONAL,
                     payload=identity,
                 ),
@@ -144,8 +144,42 @@ def _placed_models(state: GameState, unit: RulesUnitView) -> tuple[Model, ...]:
     )
 
 
+def _required_reaction(state: GameState, transport_id: str) -> TransportReaction:
+    policy = transport_reaction(rules_unit_view_by_id(state=state, unit_instance_id=transport_id))
+    if policy is None:
+        raise GameLifecycleError("Missing admitted transport reaction.")
+    return policy
+
+
+def _placement_policy(
+    state: GameState, cargo: TransportCargoState, paid_use: StratagemUseRecord | None
+) -> tuple[tuple[DisembarkModeKind, ...], tuple[TransportRestrictionOverride, ...]]:
+    if paid_use is not None:
+        profile = paid_disembark_profile(paid_use.effect_payload)
+        if profile is None:
+            raise GameLifecycleError("Missing paid Disembark authority.")
+        return (
+            _DISEMBARK_MODES
+            if profile.surge_bonus_inches is not None
+            else (DisembarkModeKind.TACTICAL_DISEMBARK,),
+            profile.placement_overrides(paid_use.source_id),
+        )
+    policy = _required_reaction(state, cargo.transport_unit_instance_id)
+    if policy.modes == (DisembarkModeKind.RAPID_DISEMBARK,):
+        return policy.modes, (
+            TransportRestrictionOverride(
+                override_kind=TransportRestrictionOverrideKind.ALLOW_REACTIVE_RAPID,
+                source_rule_id=policy.source_id,
+            ),
+        )
+    return policy.modes, ()
+
+
 def _authority_payload(
-    transport_id: str, trigger_event_id: str, paid_use: StratagemUseRecord | None = None
+    state: GameState,
+    transport_id: str,
+    trigger_event_id: str,
+    paid_use: StratagemUseRecord | None = None,
 ) -> dict[str, JsonValue]:
     if paid_use is not None:
         return {
@@ -158,7 +192,7 @@ def _authority_payload(
     return {
         "transport_unit_instance_id": transport_id,
         "trigger_event_id": trigger_event_id,
-        "source_rule_id": source.MEET_ANY_CHALLENGE_SOURCE_ID,
+        "source_rule_id": _required_reaction(state, transport_id).source_id,
     }
 
 
@@ -170,7 +204,8 @@ def _open(
     paid_use: StratagemUseRecord | None = None,
 ) -> LifecycleStatus:
     decisions.event_log.append(
-        _OPENED, _authority_payload(cargo.transport_unit_instance_id, trigger_event_id, paid_use)
+        _OPENED,
+        _authority_payload(state, cargo.transport_unit_instance_id, trigger_event_id, paid_use),
     )
     status = _offer(state, decisions, cargo, trigger_event_id, paid_use)
     if status is None:
@@ -304,7 +339,9 @@ def _offer(
         request_id=state.next_decision_request_id(),
         decision_type=SELECT_REACTIVE_DISEMBARK,
         actor_id=cargo.player_id,
-        payload=_authority_payload(cargo.transport_unit_instance_id, trigger_event_id, paid_use),
+        payload=_authority_payload(
+            state, cargo.transport_unit_instance_id, trigger_event_id, paid_use
+        ),
         options=(
             DecisionOption(DECLINE_REACTIVE_DISEMBARK, "Keep the passengers embarked"),
             *(
@@ -368,7 +405,7 @@ def _authorized_cargo(
         raise GameLifecycleError("Reactive disembark transport owner or cargo drift.")
     if "stratagem_use_id" not in payload:
         if (
-            payload != _authority_payload(transport_id, trigger_event_id)
+            payload != _authority_payload(state, transport_id, trigger_event_id)
             or state.current_battle_phase is not BattlePhase.MOVEMENT
             or request.actor_id == state.active_player_id
         ):
@@ -381,7 +418,7 @@ def _authorized_cargo(
         raise GameLifecycleError("Paid Disembark lacks its unique Stratagem use.")
     (use,) = matches
     if (
-        payload != _authority_payload(transport_id, trigger_event_id, use)
+        payload != _authority_payload(state, transport_id, trigger_event_id, use)
         or use.target_binding.target_unit_instance_id != transport_id
         or use.player_id != request.actor_id
         or use.active_player_id != state.active_player_id
@@ -403,6 +440,17 @@ def _authorized_cargo(
     ):
         raise GameLifecycleError("Paid Disembark lost its native timing context.")
     return cargo, trigger_event_id, use
+
+
+def validate_pending_reactive_disembark(
+    *, state: GameState, decisions: DecisionController, request: DecisionRequest
+) -> None:
+    """A replay can start at either pending request, before any tail is verified."""
+    authority = request.payload
+    if request.decision_type != SELECT_REACTIVE_DISEMBARK:
+        offer = MovementProposalRequest.from_decision_request_payload(request.payload)
+        authority = (offer.context or {}).get(_AUTHORITY)
+    _authorized_cargo(state, decisions, request, authority)
 
 
 def validate_reactive_disembark_placement(
@@ -439,17 +487,7 @@ def _resolve_placement(
     cargo, _, paid_use = _authorized_cargo(
         state, decisions, request, (offer.context or {}).get(_AUTHORITY)
     )
-    profile = None if paid_use is None else paid_disembark_profile(paid_use.effect_payload)
-    modes = (
-        _DISEMBARK_MODES
-        if profile is None or profile.surge_bonus_inches is not None
-        else (DisembarkModeKind.TACTICAL_DISEMBARK,)
-    )
-    overrides = (
-        ()
-        if profile is None or paid_use is None
-        else profile.placement_overrides(paid_use.source_id)
-    )
+    modes, overrides = _placement_policy(state, cargo, paid_use)
     if not offer.spatial_context_validation(
         current_spatial_context_hash=state.physical_proposal_context_hash()
     ).is_valid:
@@ -554,16 +592,7 @@ def apply_reactive_disembark_decision(
         unit = units.get(selection)
         if unit is None:
             raise GameLifecycleError("Reactive Disembark passenger is no longer eligible.")
-        modes = (
-            _DISEMBARK_MODES
-            if profile is None or profile.surge_bonus_inches is not None
-            else (DisembarkModeKind.TACTICAL_DISEMBARK,)
-        )
-        overrides = (
-            ()
-            if profile is None or paid_use is None
-            else profile.placement_overrides(paid_use.source_id)
-        )
+        modes, overrides = _placement_policy(state, cargo, paid_use)
         offer = MovementProposalRequest(
             request_id=state.next_decision_request_id(),
             decision_type=PLACEMENT_PROPOSAL_DECISION_TYPE,
@@ -579,7 +608,7 @@ def apply_reactive_disembark_decision(
             placement_kinds=(BattlefieldPlacementKind.DISEMBARK,),
             context={
                 _AUTHORITY: _authority_payload(
-                    cargo.transport_unit_instance_id, trigger_id, paid_use
+                    state, cargo.transport_unit_instance_id, trigger_id, paid_use
                 ),
                 "transport_unit_instance_id": cargo.transport_unit_instance_id,
                 "component_unit_instance_ids": validate_json_value(
@@ -588,7 +617,7 @@ def apply_reactive_disembark_decision(
                 "model_instance_ids": validate_json_value(
                     sorted(model.model_instance_id for model in unit.alive_models())
                 ),
-                "disembark_mode": DisembarkModeKind.TACTICAL_DISEMBARK.value,
+                "disembark_mode": modes[0].value,
                 "allowed_disembark_modes": [mode.value for mode in modes],
                 "transport_movement_status": TransportMovementStatus.NOT_MOVED.value,
                 "restriction_overrides": [

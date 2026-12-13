@@ -20,6 +20,7 @@ EXPECTED_FACTION_AUDIT_SHA256 = "b24acc551927200dfc5562b509ce5138dddf7841dd2b5eb
 FACTION_AUDIT_PATH = Path(__file__).with_name("faction_source_observations.json")
 
 ContentKind = Literal["faction", "detachment", "datasheet"]
+_VERSIONED_FACTION_APP_DATA = "1008"
 _SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 _FACTION_PATH = re.compile(
     rf"/factions/(?P<faction>{_SLUG})/(?P<kind>army-rules|detachments|units)"
@@ -140,7 +141,8 @@ def validate_faction_source_audit_bytes(raw: bytes) -> FactionSourceAudit:
         raise FactionSourceError("Faction source audit requires a selected App-data version.")
     _unique(audit.selected_source_ids, "selected source IDs")
     version = audit.version_evidence
-    if version.source_url != "https://www.40k.app/factions/updates":
+    version_path = _faction_app_version_path(audit.app_version)
+    if version.source_url != f"https://www.40k.app{version_path}/factions/updates":
         raise FactionSourceError("Faction source version requires the retained update feed.")
     _timestamp(version.observed_at)
     _hash_matches(version.statement, version.transcription_sha256)
@@ -219,7 +221,11 @@ def authorize_faction_observation(
         if identity != (source_id, transcription_sha256, source_title, observed_at, app_version):
             raise FactionSourceError("Faction evidence does not match its retained observation.")
         return
-    if audit_id == "aeldari-maintained-app-mirror-2026-11-02":
+    if audit_id == "december-v1008-closed-faction-app-mirror-2026-12-12":
+        from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+        audit = mfm_2026_12.source_audit()
+    elif audit_id == "aeldari-maintained-app-mirror-2026-11-02":
         from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
             aeldari_current_2026_11,
         )
@@ -281,15 +287,21 @@ def authorize_faction_observation(
     raise FactionSourceError("Faction source observation is unregistered.")
 
 
-def faction_source_url_identity(source_url: str) -> tuple[ContentKind, str, str]:
+def _faction_app_version_path(app_version: str | None) -> str:
+    return f"/{_VERSIONED_FACTION_APP_DATA}" if app_version == _VERSIONED_FACTION_APP_DATA else ""
+
+
+def faction_source_url_identity(
+    source_url: str, *, app_version: str | None = None
+) -> tuple[ContentKind, str, str]:
     """Canonical provider navigation is metadata, never a catalog identity join."""
     split = urlsplit(source_url)
-    match = _FACTION_PATH.fullmatch(split.path)
+    version_path = _faction_app_version_path(app_version)
+    path = split.path.removeprefix(version_path)
+    match = _FACTION_PATH.fullmatch(path) if split.path == version_path + path else None
     if (
         split.scheme != "https"
-        or split.netloc != "www.40k.app"
-        or split.query
-        or split.fragment
+        or source_url != f"https://www.40k.app{split.path}"
         or any(ord(character) < 33 for character in source_url)
         or match is None
     ):
@@ -313,7 +325,7 @@ def _validate_observation(row: FactionSourceObservation, audit: FactionSourceAud
     if row.app_version != audit.app_version or row.locale != audit.locale:
         raise FactionSourceError("Faction source versions and locales cannot be mixed.")
     _timestamp(row.observed_at)
-    if faction_source_url_identity(row.source_url) != (
+    if faction_source_url_identity(row.source_url, app_version=audit.app_version) != (
         row.content_kind,
         row.owning_faction_source_id,
         row.source_id,

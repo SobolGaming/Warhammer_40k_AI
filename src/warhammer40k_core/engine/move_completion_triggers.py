@@ -132,7 +132,7 @@ def capture_move_rules(
 
     if not isinstance(event.payload, dict):
         raise GameLifecycleError("Move rule capture requires its source payload.")
-    move_completion_rule_registry().capture_for(
+    move_completion_rule_registry(tuple(state.army_definitions)).capture_for(
         _hooks.UnitMoveCompletedContext(
             state=state,
             decisions=decisions,

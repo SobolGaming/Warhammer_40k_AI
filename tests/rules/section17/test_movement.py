@@ -86,7 +86,7 @@ def test_transit_permission_never_allows_ending_on_another_model(
         MovementMode.CONSOLIDATE,
     ],
 )
-def test_source_move_scope_and_faq39_keep_vehicle_blockers_and_enemy_restrictions(
+def test_source_move_scope_and_faq39_keep_enemy_vehicle_restrictions(
     section17_definitions: Section02Definitions,
     sheet: str,
     friendly: bool,
@@ -123,9 +123,7 @@ def test_source_move_scope_and_faq39_keep_vehicle_blockers_and_enemy_restriction
         friendly_vehicle_monster_model_ids=(blocker.model_id,) if friendly else (),
         enemy_vehicle_monster_model_ids=() if friendly else (blocker.model_id,),
     )
-    expected = friendly and (
-        sheet == LORD or mode not in (MovementMode.NORMAL, MovementMode.ADVANCE)
-    )
+    expected = friendly
     result = path.validate()
     assert result.is_valid is expected, result.violations
     assert PathValidationContext.from_payload(path.to_payload()).validate() == result
@@ -186,3 +184,36 @@ def test_normal_runtime_builder_preserves_core_model_keyword_capabilities(
     assert "is_monster" in flags
     assert "blocks_friendly_vehicle_monster_pass_through" in flags
     assert "is_vehicle" not in flags
+
+
+@pytest.mark.parametrize("titanic", [False, True])
+@pytest.mark.parametrize("friendly", [False, True])
+def test_walker_only_excludes_enemy_titanic(
+    section17_definitions: Section02Definitions, titanic: bool, friendly: bool
+) -> None:
+    d = section17_definitions
+    unit = d.unit(DEFILER)
+    mover = geometry(unit, (Pose.at(10, 10),))[0]
+    blocker = geometry(d.unit(PRINCE, identity="blocker"), (Pose.at(20, 10),))[0]
+    legality = MovementLegalityContext.from_keywords(
+        keywords=(*unit.own_models[0].keywords, "SUPER_HEAVY_WALKER"),
+        ruleset_descriptor=RulesetDescriptor.warhammer_40000_eleventh(),
+        movement_mode=MovementMode.NORMAL,
+        movement_phase_action=None,
+        displacement_kind=ModelDisplacementKind.NORMAL_MOVE,
+    )
+    assert legality.capabilities.friendly_model_transit_blocker_keywords == ()
+    assert legality.capabilities.enemy_model_transit_blocker_keywords == ("TITANIC",)
+    path = legality.to_path_validation_context(
+        moving_model=mover,
+        witness=PathWitness.for_paths(((mover.model_id, (mover.pose, Pose.at(30, 10))),)),
+        battlefield_width_inches=60,
+        battlefield_depth_inches=44,
+        friendly_models=(blocker,) if friendly else (),
+        enemy_models=() if friendly else (blocker,),
+        friendly_vehicle_monster_model_ids=(blocker.model_id,) if friendly else (),
+        enemy_vehicle_monster_model_ids=() if friendly else (blocker.model_id,),
+        enemy_model_transit_blocker_ids=(blocker.model_id,) if titanic and not friendly else (),
+    )
+    assert path.validate().is_valid is (friendly or not titanic)
+    assert PathValidationContext.from_payload(path.to_payload()).validate() == path.validate()

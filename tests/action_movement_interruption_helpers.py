@@ -173,6 +173,7 @@ def action_opportunity_session(
     )
     config = replace(
         config,
+        private_rng_seed=state.private_rng_seed,
         army_muster_requests=tuple(
             replace(req, attachment_declarations=attachments)
             if req.player_id == "player-b"

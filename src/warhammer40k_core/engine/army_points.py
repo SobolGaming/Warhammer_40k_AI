@@ -23,6 +23,7 @@ from warhammer40k_core.engine.army_mustering import (
 from warhammer40k_core.engine.list_validation import (
     UnitMusterSelection,
     resolve_model_profile_selections,
+    resolve_mustering_option_selections,
     resolve_wargear_selections,
 )
 from warhammer40k_core.engine.list_validation_errors import (
@@ -32,6 +33,7 @@ from warhammer40k_core.engine.roster_points import (
     RosterEnhancementPointValue,
     RosterUnitPointValue,
 )
+from warhammer40k_core.engine.unit_factory import UnitFactoryError, model_wargear_ids_by_model_id
 from warhammer40k_core.engine.wargear_selections import (
     ModelProfileSelection,
     WargearSelection,
@@ -430,6 +432,7 @@ def _unit_point_line(
         catalog=catalog,
         datasheet=datasheet,
         selection=selection,
+        model_selections=model_selections,
     )
     bracket = mfm_unit.cost_bracket_for_unit_number(unit_number)
     base_row, add_on_rows = _base_and_add_on_rows(
@@ -437,11 +440,20 @@ def _unit_point_line(
         datasheet=datasheet,
         model_selections=model_selections,
     )
-    wargear_points, wargear_source_ids = _wargear_points(
-        catalog=catalog,
-        mfm_unit=mfm_unit,
-        wargear_selections=wargear_selections,
-    )
+    wargear_points = 0
+    wargear_source_ids: tuple[str, ...] = ()
+    if mfm_unit.wargear_costs:
+        loadouts = _resolved_model_loadouts(
+            datasheet=datasheet,
+            selection=selection,
+            model_selections=model_selections,
+            wargear_selections=wargear_selections,
+        )
+        wargear_points, wargear_source_ids = _wargear_points(
+            catalog=catalog,
+            mfm_unit=mfm_unit,
+            model_loadouts=loadouts,
+        )
     base_points = base_row.points + sum(row.points for row in add_on_rows)
     source_ids = tuple(
         sorted(
@@ -550,11 +562,11 @@ def _wargear_points(
     *,
     catalog: ArmyCatalog,
     mfm_unit: MfmUnitRecord,
-    wargear_selections: tuple[WargearSelection, ...],
+    model_loadouts: dict[str, tuple[str, ...]],
 ) -> tuple[int, tuple[str, ...]]:
     selected_counts: dict[str, int] = {}
-    for selection in wargear_selections:
-        for wargear_id in selection.wargear_ids:
+    for wargear_ids in model_loadouts.values():
+        for wargear_id in wargear_ids:
             wargear = _catalog_wargear(catalog=catalog, wargear_id=wargear_id)
             source_wargear_id = source_label_slug(wargear.name)
             selected_counts[source_wargear_id] = selected_counts.get(source_wargear_id, 0) + 1
@@ -708,7 +720,9 @@ def _mfm_faction_by_catalog_faction_id(
     catalog_faction = _catalog_faction(catalog=catalog, faction_id=faction_id)
     requested_ids = (catalog_faction.faction_id, source_label_slug(catalog_faction.name))
     if source_package is None:
-        return _current_mfm_faction_by_ids(requested_ids)
+        from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+        source_package = mfm_2026_12.source_package()
     if type(source_package) is not MfmSourcePackage:
         raise ArmyPointsError("MFM lookup requires an MfmSourcePackage.")
     matches = tuple(
@@ -717,30 +731,6 @@ def _mfm_faction_by_catalog_faction_id(
     if len(matches) != 1:
         raise ArmyPointsError("MFM faction selection did not resolve to one faction.")
     return matches[0]
-
-
-def _current_mfm_faction_by_ids(requested_ids: tuple[str, str]) -> MfmFactionRecord:
-    supported_ids = frozenset(_current_mfm_supported_faction_ids())
-    matches = tuple(requested_id for requested_id in requested_ids if requested_id in supported_ids)
-    if len(matches) != 1:
-        raise ArmyPointsError("MFM faction selection did not resolve to one generated faction.")
-    return _current_mfm_faction_record(matches[0])
-
-
-def _current_mfm_supported_faction_ids() -> tuple[str, ...]:
-    from warhammer40k_core.rules.source_packages.warhammer_40000_11th.mfm_2026_10 import (
-        supported_faction_ids,
-    )
-
-    return supported_faction_ids()
-
-
-def _current_mfm_faction_record(faction_id: str) -> MfmFactionRecord:
-    from warhammer40k_core.rules.source_packages.warhammer_40000_11th.mfm_2026_10 import (
-        faction_record,
-    )
-
-    return faction_record(faction_id)
 
 
 def _mfm_unit_for_datasheet(
@@ -857,19 +847,46 @@ def _resolved_wargear_selections(
     catalog: ArmyCatalog,
     datasheet: DatasheetDefinition,
     selection: UnitMusterSelection,
+    model_selections: tuple[ModelProfileSelection, ...],
 ) -> tuple[WargearSelection, ...]:
     try:
         return resolve_wargear_selections(
             catalog=catalog,
             datasheet=datasheet,
             requested_selections=selection.wargear_selections,
-            model_profile_selections=_resolved_model_profile_selections(
-                datasheet=datasheet,
-                selection=selection,
-            ),
+            model_profile_selections=model_selections,
         )
     except ListValidationError as exc:
         raise ArmyPointsError("MFM points received invalid wargear selections.") from exc
+
+
+def _resolved_model_loadouts(
+    *,
+    datasheet: DatasheetDefinition,
+    selection: UnitMusterSelection,
+    model_selections: tuple[ModelProfileSelection, ...],
+    wargear_selections: tuple[WargearSelection, ...],
+) -> dict[str, tuple[str, ...]]:
+    model_ids_by_profile = {
+        profile.model_profile_id: tuple(
+            f"{profile.model_profile_id}:{ordinal:03d}"
+            for ordinal in range(1, profile.model_count + 1)
+        )
+        for profile in model_selections
+    }
+    try:
+        mustering_options = resolve_mustering_option_selections(
+            datasheet=datasheet,
+            requested_selections=selection.mustering_option_selections,
+        )
+        return model_wargear_ids_by_model_id(
+            datasheet=datasheet,
+            model_ids_by_profile=model_ids_by_profile,
+            wargear_selections=wargear_selections,
+            selected_mustering_options=mustering_options,
+        )
+    except (ListValidationError, UnitFactoryError) as exc:
+        raise ArmyPointsError("MFM points could not resolve model loadouts.") from exc
 
 
 def _validate_request_catalog_identity(

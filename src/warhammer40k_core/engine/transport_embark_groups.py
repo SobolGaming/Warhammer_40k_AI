@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.transports import TransportCapacityProfile
+
+
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldRemovalKind,
     BattlefieldRuntimeState,
@@ -77,6 +83,7 @@ def embark_transition_batch_for_rules_unit(
 
 def cargo_model_count(
     *,
+    capacity_profile: TransportCapacityProfile,
     scenario: BattlefieldScenario,
     embarked_unit_instance_ids: tuple[str, ...],
 ) -> int:
@@ -86,7 +93,7 @@ def cargo_model_count(
         unit = units.get(unit_id)
         if unit is None:
             raise GameLifecycleError("Transport cargo references an unknown embarked unit.")
-        count += sum(model.is_alive for model in unit.own_models)
+        count += capacity_profile.occupied_slots(unit)
     return count
 
 

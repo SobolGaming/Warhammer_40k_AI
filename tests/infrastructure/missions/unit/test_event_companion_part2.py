@@ -1379,7 +1379,7 @@ def test_current_event_layouts_have_bounded_october_source_and_complete_markers(
 
 
 def test_current_layout_viewer_projects_and_renders_all_source_geometry() -> None:
-    payload = mock_event_layout_ui.build_data_payload()
+    payload = mock_event_layout_ui.build_october_data_payload()
     layouts = cast(dict[str, Any], payload["layouts"])
     artifact = event_layouts.battlefield_artifact()
     assert set(layouts) == {layout.layout_id for layout in artifact.layouts}
@@ -1447,3 +1447,20 @@ def test_current_layout_viewer_projects_and_renders_all_source_geometry() -> Non
         check=False,
     )
     assert malformed.returncode != 0
+
+
+def test_current_viewer_uses_reviewed_december_setups() -> None:
+    payload = mock_event_layout_ui.build_data_payload()
+    assert payload["mission_pack_id"] == "11e-warhammer-event-companion-2026-12"
+    layouts = cast(dict[str, Any], payload["layouts"])
+    assert len(layouts) == 45
+    assert sum(row["logical_terrain_area_count"] for row in layouts.values()) == 609
+    assert (
+        sum(
+            len(row["battlefield_view"]["authoritative"]["terrain_features_by_id"])
+            for row in layouts.values()
+        )
+        == 1350
+    )
+    assert sum(len(row["terrain_area_contacts"]) for row in layouts.values()) == 213
+    assert all(row["source_unbound_objective_ids"] == [] for row in layouts.values())

@@ -38,7 +38,9 @@ def test_move_keyword_paths_share_authority_and_direct_status_owner() -> None:
         assert ".lower()" not in text
         assert '== "Super-Heavy Walker"' not in text
     completion = (ENGINE / "move_keyword_completion.py").read_text()
-    assert "apply_direct_battle_shock_state(" in completion
+    assert "apply_direct_battle_shock_state(" not in completion
+    assert "resolve_mortal_wound_effects" in completion
+    assert "move_mortal_damage_spec(" in completion
     assert "BattleShockTestRequest(" not in completion
     assert "MoveCompletionRuleBinding(" in completion
     assert "validate_move_keyword_history(" in completion
