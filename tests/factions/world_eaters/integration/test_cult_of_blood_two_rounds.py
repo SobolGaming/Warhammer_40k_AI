@@ -217,14 +217,16 @@ def test_butcher_lord_bearer_and_mfm_attachment(bodyguard: str) -> None:
 
 @pytest.mark.parametrize("idol", [cult.RAGE, cult.WRATH, cult.BLOOD])
 def test_cult_command_and_exact_replay(idol: str) -> None:
-    _play(stop_after_first_choice=True, opening=idol)
+    session = play_cult(stop_after_first_choice=True, opening=idol)
+    _assert_exact_replay(session)
+    _assert_idol_boundaries(session, config_for_cult(), idol)
 
 
 def test_cult_two_rounds_and_exact_replay() -> None:
-    _play(stop_after_first_choice=False)
+    play_cult(stop_after_first_choice=False)
 
 
-def _play(*, stop_after_first_choice: bool, opening: str = cult.RAGE) -> None:
+def play_cult(*, stop_after_first_choice: bool, opening: str = cult.RAGE) -> LocalGameSession:
     from warhammer40k_core.engine.decision_request import DecisionError
 
     config = config_for_cult()
@@ -307,9 +309,7 @@ def _play(*, stop_after_first_choice: bool, opening: str = cult.RAGE) -> None:
                 )
             if stop_after_first_choice:
                 assert selections == [("player-a", opening)]
-                _assert_exact_replay(session)
-                _assert_idol_boundaries(session, config, opening)
-                return
+                return session
     else:
         pytest.fail("Two native rounds exceeded the decision budget.")
     assert selections == [
@@ -326,6 +326,7 @@ def _play(*, stop_after_first_choice: bool, opening: str = cult.RAGE) -> None:
         == 4
     )
     _assert_exact_replay(session)
+    return session
 
 
 def _assert_exact_replay(session: LocalGameSession) -> None:

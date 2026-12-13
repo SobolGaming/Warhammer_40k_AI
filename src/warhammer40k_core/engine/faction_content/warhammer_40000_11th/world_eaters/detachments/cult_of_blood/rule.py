@@ -18,6 +18,7 @@ from warhammer40k_core.engine.command_phase_start_hooks import (
 )
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
+from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.faction_content.common import (
@@ -254,26 +255,46 @@ def apply_result(context: CommandPhaseStartResultContext) -> bool:
 
 
 def active(state: GameState, unit_id: str, idol: str) -> bool:
+    if state.battlefield_state is None:
+        return False
     effects = tuple(
-        effect
-        for effect in state.persisting_effects
-        if effect.source_rule_id == HOOK and payload_object(effect.effect_payload)["idol"] == idol
+        e for e in state.persisting_effects if e.source_rule_id in (HOOK, source.BRAZEN.source_id)
     )
-    if not effects or state.battlefield_state is None:
+    if not effects:
         return False
     view = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
     if not set(source.CULTISTS).intersection(view.keywords):
         return False
-    if not any(effect.owner_player_id == view.owner_player_id for effect in effects):
-        return False
+    army = state.army_definition_for_player(view.owner_player_id)
+    if army is None:
+        raise GameLifecycleError("Idol recipient has no army.")
+    assigned = frozenset(assigned_enhancement_bearer_model_ids(army, enhancement_id=source.CHOSEN))
+    modes: dict[str, str] = {}
+    for source_id in (HOOK, source.BRAZEN.source_id):
+        for effect in effects:
+            if (
+                effect.source_rule_id == source_id
+                and effect.owner_player_id == view.owner_player_id
+            ):
+                key = payload_string(payload_object(effect.effect_payload), "idol")
+                modes.update(dict.fromkeys(effect.target_unit_instance_ids, key))
+    emitters = frozenset(
+        model.model_instance_id
+        for unit in army.units
+        if modes.get(unit.unit_instance_id) == idol
+        for model in unit.own_models
+    )
     return any(
-        rules_unit_within_friendly_keyworded_models(
+        models
+        and rules_unit_within_friendly_keyworded_models(
             state=state,
             source_unit_instance_id=unit_id,
             required_keyword_sequence=("WORLD EATERS", keyword),
-            max_range_inches=radius,
+            max_range_inches=radius + extra,
+            candidate_model_ids=models,
         )
-        for keyword, radius in (("MONSTER", 6.0), ("TITANIC", 9.0))
+        for models, extra in ((emitters - assigned, 0), (emitters & assigned, 3))
+        for keyword, radius in (("MONSTER", 6), ("TITANIC", 9))
     )
 
 

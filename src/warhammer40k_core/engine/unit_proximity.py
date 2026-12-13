@@ -45,6 +45,7 @@ def rules_unit_within_friendly_keyworded_models(
     source_unit_instance_id: str,
     required_keyword_sequence: tuple[str, ...],
     max_range_inches: float,
+    candidate_model_ids: frozenset[str] | None = None,
 ) -> bool:
     _require_game_state(state, operation="Keyworded-model proximity")
     if state.battlefield_state is None:
@@ -69,6 +70,7 @@ def rules_unit_within_friendly_keyworded_models(
                 model
                 for model in unit.own_models
                 if model.model_instance_id in active_ids
+                and (candidate_model_ids is None or model.model_instance_id in candidate_model_ids)
                 and required_keywords.issubset({*model.keywords, *model.faction_keywords})
             )
             if not keyworded_models:

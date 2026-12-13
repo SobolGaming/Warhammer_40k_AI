@@ -1,66 +1,96 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "9fda844aef008ca7f4f7f1c14ccd99d05f162a68",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a22c486c63c3365ef2aabff06d4f3b344c0893f6d179630269aed312dc09e2d",
-  "operation_map_sha256": "601e6e17f069689401e81dbbb354df5a7cd0b894b8226c3bb036eb30cfc5380d",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:6d2fc2b86a54fa39aff5b117219efa42fed6de6e846dec8fa68c71c09bbade56",
+  "operation_map_sha256": "3fe8ffeae7d8b7f1cb6c0cd1554ccc60453c25725fc4fb06806c1cae50959f7c",
   "changes": {
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "before_sha256": "0b8546d29d2be2596fdf7041d02eb768b94cb03a84ce0ce48d9d0a91c95188ef",
-      "after_sha256": "fd26346face5fb6382aba3762596d2c444296f9eaf2012fc04d14c666d05fea7",
+      "after_sha256": "012578fb071151fff8f4399070ee89f71e0fcc56384c09dd2a5a662a22f2b5eb",
       "owners": {
         "@document": {
           "before": "0b8546d29d2be2596fdf7041d02eb768b94cb03a84ce0ce48d9d0a91c95188ef",
-          "after": "fd26346face5fb6382aba3762596d2c444296f9eaf2012fc04d14c666d05fea7"
+          "after": "012578fb071151fff8f4399070ee89f71e0fcc56384c09dd2a5a662a22f2b5eb"
         }
       }
     },
     "docs/factions/cult-of-blood-december.md": {
       "before_sha256": null,
-      "after_sha256": "72668bc9525bf77820aa35cad4c1bc53994a0035d59887395dd6792323cc6a58",
+      "after_sha256": "cadc48b4b3f91dee983198150180a6bef0d6508d475af0a5cc56b3f32967b326",
       "owners": {
         "@document": {
           "before": null,
-          "after": "72668bc9525bf77820aa35cad4c1bc53994a0035d59887395dd6792323cc6a58"
+          "after": "cadc48b4b3f91dee983198150180a6bef0d6508d475af0a5cc56b3f32967b326"
         }
       }
     },
-    "docs/performance/current/queue7-cult-december-9fda844-fight.json": {
+    "docs/performance/current/queue7-cult-v1008-9fda844-fight.json": {
       "before_sha256": null,
-      "after_sha256": "7953e0db24b87277cc070b0799cb82e74cb5dab8371cbfb953a148c7f60c99b0",
+      "after_sha256": "89cea00c0c2fe2af280d6ee62f6370abb70e8303bd4eee969bb30e2721eaecb0",
       "owners": {
         "@document": {
           "before": null,
-          "after": "7953e0db24b87277cc070b0799cb82e74cb5dab8371cbfb953a148c7f60c99b0"
+          "after": "89cea00c0c2fe2af280d6ee62f6370abb70e8303bd4eee969bb30e2721eaecb0"
         }
       }
     },
-    "docs/performance/current/queue7-cult-december-9fda844-roster.json": {
+    "docs/performance/current/queue7-cult-v1008-9fda844-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "9da0355863d7e547cad2dc215fb173ea61e28c7eebf3f1d404f6e5e9ace86773",
+      "after_sha256": "f14d9e5cdc374810757d5ccbd90ef57879dc59dfff4a28853725ad8763d603d5",
       "owners": {
         "@document": {
           "before": null,
-          "after": "9da0355863d7e547cad2dc215fb173ea61e28c7eebf3f1d404f6e5e9ace86773"
+          "after": "f14d9e5cdc374810757d5ccbd90ef57879dc59dfff4a28853725ad8763d603d5"
+        }
+      }
+    },
+    "docs/performance/current/queue7-cult-v1008-9fda844-reconstruction.json": {
+      "before_sha256": null,
+      "after_sha256": "dbe3e3ae655b40f2807da5bbc2414ac614bea819753f7e37a34dfc31b42a470e",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "dbe3e3ae655b40f2807da5bbc2414ac614bea819753f7e37a34dfc31b42a470e"
+        }
+      }
+    },
+    "docs/performance/current/queue7-cult-v1008-9fda844-roster.json": {
+      "before_sha256": null,
+      "after_sha256": "02e6f8cc0e71e2b68c8fead7ad5ac74dcb681ae7e4c730e41f8b1cbc9ec9a209",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "02e6f8cc0e71e2b68c8fead7ad5ac74dcb681ae7e4c730e41f8b1cbc9ec9a209"
+        }
+      }
+    },
+    "docs/performance/current/queue7-cult-v1008-9fda844-visibility.json": {
+      "before_sha256": null,
+      "after_sha256": "7ceec6e3c637697fd87171531f422926d7fc1a82ef2179f7a2af132eea133f68",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "7ceec6e3c637697fd87171531f422926d7fc1a82ef2179f7a2af132eea133f68"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "c400177095c8c7a35bdd01ed13880134083a86049791acc6a080695cce575be6",
-      "after_sha256": "297244b4867b260491b94294f1867125a1ee2913624f0cb7e854c7ee0276bb26",
+      "after_sha256": "3fe43fa37d3ab9425ab912e9a724a3bfc0f4973a3be6b0d79557a2374f0e257b",
       "owners": {
         "@document": {
           "before": "c400177095c8c7a35bdd01ed13880134083a86049791acc6a080695cce575be6",
-          "after": "297244b4867b260491b94294f1867125a1ee2913624f0cb7e854c7ee0276bb26"
+          "after": "3fe43fa37d3ab9425ab912e9a724a3bfc0f4973a3be6b0d79557a2374f0e257b"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "bbc80bc71efb669333f304a54a3f0312bf00406e2788caca1c5f0c68e07501be",
-      "after_sha256": "a0e988652e5df3ea8f7751d02f7f86d7cf12915743869899d4fc7100c8e357ef",
+      "after_sha256": "a28b51f4f4307de6033a72c104879e37855e345cfc1685b94ab2434b49b2b666",
       "owners": {
         "@document": {
           "before": "bbc80bc71efb669333f304a54a3f0312bf00406e2788caca1c5f0c68e07501be",
-          "after": "a0e988652e5df3ea8f7751d02f7f86d7cf12915743869899d4fc7100c8e357ef"
+          "after": "a28b51f4f4307de6033a72c104879e37855e345cfc1685b94ab2434b49b2b666"
         }
       }
     },
@@ -138,31 +168,131 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/catalog_prebattle_redeploy.py": {
+      "before_sha256": "66b52ecfcf2b9be02d8480cfee94e77e1484f3cdf2518e86874fb0938d27f7f4",
+      "after_sha256": "459a71564ef6495b4f6e991da8127f0896737b9490d162f7716f798671bd814c",
+      "owners": {
+        "_permission_use_count": {
+          "before": "12c41837104e368d6b52a1af4f3246858f71f9735d545efdc337e8b1c864a663",
+          "after": "6b7bc49d76068deac5f5e25191d39dcda561591ae138d39e28b686ab74fbd1f2"
+        },
+        "available_catalog_redeploy_permissions": {
+          "before": "3bd2602a8cc5efbee783032caf6288a812d5a1bd95049ba3735ad1bf0bc06caf",
+          "after": "a29e618edc71bca1cb7bfa1ad83c90d9bd1775f1865fa58d65cd47cb22036dd3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/cult_ambush_resurgence.py": {
+      "before_sha256": "dc3cf36436a4a5c1dfaddfe3578ef080f5d8dffbb83cde755d3d5d2b3fe08057",
+      "after_sha256": "47c836723b77ec6f48197b7bc28a060373162a06c1612554c40c82cd720c70f5",
+      "owners": {
+        "@module": {
+          "before": "fbcfe12eae67cce8ad58092957a5fb3918ba895972854f1f3b34069142bbd9ca",
+          "after": "aa33bc9e6fa7bc701c197b9025ae92006e7ef6894c980affc6e43988cdfe4c1f"
+        },
+        "_next_replacement_unit_id": {
+          "before": "b6d4b0da663f66be4ab73e909a11b1411898655d25592880f6d2fe88ecbd939d",
+          "after": null
+        },
+        "replacement_unit_for_destroyed_unit": {
+          "before": "6846a918dd96cdff75bf6d2b4321c170c9691f59b086cadbc5c49da1a6b0ce2d",
+          "after": "5d27f9265e5145e72e3634c7091d4c8268eff17a066f11c128cb582ef24ddbb2"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/destroyed_stratagem_targets.py": {
+      "before_sha256": null,
+      "after_sha256": "15e3961a3195c17b4d094ad6fc62160c0a9048c5ca7401262d90ce4005854109",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "1774018cb2dc2a06d4417fbe3e57cfd69d5fa3643dc21097ed0c3cc93a4f6ecc"
+        },
+        "destroyed_component_error": {
+          "before": null,
+          "after": "a1dba76ec33a6270edc355baea821208055e0206341eaf37ff98f4261628c30f"
+        }
+      }
+    },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/enhancements.py": {
       "before_sha256": "e24147985634a3babbd4b6e143c5e8e6bbbb3c51a7140c5816000ffdd0f2a8fc",
-      "after_sha256": "59569fc3f9169d5746d8b37ad9a1313613f755a1e5c85083664cedf451f6cc2a",
+      "after_sha256": "8bfa74f7d10d5e0850e72ce70d9add9ed49e42390184aab5b083e3bb0a824fbc",
       "owners": {
         "@module": {
           "before": "49941da9ba02a6765ae789977d316f5088b7418bf72955743945a1428c28491d",
-          "after": "e1efe8ee0b8a6e98946e96c636ddc57aaee8936e5e69cfc3073a634386948360"
+          "after": "4ff1ecfc68e507c1f1a00b27775b416fff1b86b4bb0aaf23fc1aa910f19d4a49"
+        },
+        "_brazen_form": {
+          "before": null,
+          "after": "5a9caa86bb555c3a286d83ab37c9dda9bb5c30c4fb6f9fd653608366efd2798d"
         },
         "_infiltrators": {
           "before": null,
           "after": "91ac25a1aad8ef42d52d3529fd3c77bd7379e234e91b778a76cd21b7f8be06f6"
         },
+        "_redeploy": {
+          "before": null,
+          "after": "ca4d7aa517c9f2bf26200cc7f5bdeb7a29c7eb14d6261fd9a06673b08ad3aadc"
+        },
         "runtime_contribution": {
           "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
-          "after": "b4a9e8569f1adc1c39b97dea22602d7f6745539d611744fbafc7ab359a42be8c"
+          "after": "dc5c291abef350e7af8904f7d3df7460fea51bd30259bb5026bb976f42dba18e"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/reactions.py": {
+      "before_sha256": null,
+      "after_sha256": "dadfbcbfb8be01f619178e52a5a87ff6561335843643d04b80d9922de7301ad0",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "6d82bd54fff928008b9a4c33474e715332d2c6d55aa1ed0516d368aa83eb99df"
+        },
+        "_destruction": {
+          "before": null,
+          "after": "3aeb5acbfd21270397849de78f427d486dddf75cd072ce1453180601e06c87ea"
+        },
+        "_replace": {
+          "before": null,
+          "after": "af53ff38df0959740913fa37fb9a478f321a4356e413e187c7256c8f4d8e8ca5"
+        },
+        "_reroll": {
+          "before": null,
+          "after": "7ef2e339c331367eb7bced454e66302aa9752d55b3766d9f5664d4a4e9e86787"
+        },
+        "apply": {
+          "before": null,
+          "after": "4c5d16b615b560cd95cc285e6183c265d4d818b0cf85514594f74e98757898f3"
+        },
+        "drawn_candidates": {
+          "before": null,
+          "after": "29cfac30a9a67d0c795f39a44400ca846ed3952436f33b85ab3ce4d6c6c20c3f"
+        },
+        "fail_reroll": {
+          "before": null,
+          "after": "98548380c96d87d41d1151564f2e5e6da60920c427cc8ccbced9960fb9c3dfac"
+        },
+        "near_idol": {
+          "before": null,
+          "after": "24983d1238d02ed5edc938d1ca6a91f23205c6dff7245c4fdb8cf2123aa39b9b"
+        },
+        "vengeance_candidates": {
+          "before": null,
+          "after": "69b314862c4258c3eda48cdec36f6057140d8528b6fb8294033f7f4205614a80"
+        },
+        "vengeance_reroll": {
+          "before": null,
+          "after": "ebfcc15592eea752e248e7239f3a350643e0c350a73dc539b2517f847fef810f"
         }
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/rule.py": {
       "before_sha256": "85f8acaa3364351f1eb73812e9a24dd11930882c6b6c2a047a5c061d58f54984",
-      "after_sha256": "005b6f4a950a575bfaffb9537abc8ede81d942b6f3b816f27b462c518bb7fd72",
+      "after_sha256": "296e6e91e82d63d760b9f0d761af86e177422f91165eb42fbd0f813741874e7c",
       "owners": {
         "@module": {
           "before": "69ffed098f749ebf91ca581d102d2e66e21da228bc6de9d5c97aa94086c62749",
-          "after": "d6cdbccc7807200ea8b778d105213af38ddc7fb396f07a05b49aae3e46d2d10c"
+          "after": "d491ee4735f761f127037a6c630ea7b58e50af82617bc0994fdf3b6c1e267a53"
         },
         "_attack": {
           "before": null,
@@ -182,7 +312,7 @@
         },
         "active": {
           "before": null,
-          "after": "e0f35d80549fe604fe98a79c2a3e7f0c7ce12cfa21a9be560035810f6deb7885"
+          "after": "c11fe53d915d310859131d3a1a2a85de0a9740c989f6ab51305ec0f76dcec7ea"
         },
         "apply_result": {
           "before": null,
@@ -203,6 +333,88 @@
         "runtime_contribution": {
           "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
           "after": "0f43df44293d9b4b1e02b27157df6be4798acc7fe1a3065fb157f8f1352ff3f5"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/stratagems.py": {
+      "before_sha256": "7f98df30e20d4273bcae4667190ff315877f3fc8eebfe2ce9dd7b740e7b90adb",
+      "after_sha256": "65ba82438c7da547558cbe7143ab45faec3107f2396f9d3816e28ce7e2cced5e",
+      "owners": {
+        "@module": {
+          "before": "20b3895a1665ea180ae55ecd5e191d8085e195872423ef44b461751abc2a73f9",
+          "after": "4dbedbfc4aa83794f6d4d61f59b608831dc4e5d6f5e14568a01620a048376da2"
+        },
+        "record": {
+          "before": null,
+          "after": "849afc6aead5f4ce240fb28a2ec07800e071cee802af3c319d9e11906e063f97"
+        },
+        "runtime_contribution": {
+          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
+          "after": "e98365b71217cc86f6d833a2fd2c525feaf9cc33b7f2301e22f934cf2874e8c5"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/fight_resolution.py": {
+      "before_sha256": "3917277fe61e27d55562c3c5441c292a334f11a51bf2289250267879d04684f8",
+      "after_sha256": "79a585a79faa762efb0c483f3a198c8549dfdb00eeec7f6b0d0d0d8db9610dc7",
+      "owners": {
+        "@module": {
+          "before": "82b8d7058dad3b219097c52b7b1c7f547f7c5f01aceca0d30ec8e2a846b4e417",
+          "after": "e320885218531193a934ff0754e7909f67f78b5d56576cd539635ab56662962f"
+        },
+        "_fight_activation_melee_targeting_effects": {
+          "before": "815a57bf6c6d6e1c63f0becd159efc6b41650e1e7d5a4b19ca549411bb4bbef5",
+          "after": "b184a1c874f92156ff2b75dd0658369990ac5c095595d8c667cabd73367167f2"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/game_state.py": {
+      "before_sha256": "6562dc42eb565534a39cc6aa21820dd99ed3703d4ed6fe7c3c9bcf2ac7b9556f",
+      "after_sha256": "48ebb6c5badcce16a1d2481e7dcd7f358439b90546fa22130cb3410b7f88eabc",
+      "owners": {
+        "GameState.add_unit_to_army": {
+          "before": "2192340e6787b4c280b90cafdda7ffba589d3c29f74ebcf70205640a9a3b6d16",
+          "after": "3e9644a5d8f1833dbc5b38f3b726bc72efaccac6cf89499ce6313d583e03241a"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/melee_distance_effects.py": {
+      "before_sha256": null,
+      "after_sha256": "b4bb1e4cdf0c6f612e223236c49ec182eb2dc0219e288d148470df48c0a1368a",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "6122e5e9c2c53761aff01b35dc174d232f1e6915fbb17b029092045cf544ac5b"
+        },
+        "melee_distance_applies": {
+          "before": null,
+          "after": "4607e90c78cc549baa1e1b28de8f910944a44dc05d7208bcd153d4b034ad4e54"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/replacement_units.py": {
+      "before_sha256": null,
+      "after_sha256": "c02ce38f7187b2a95b5e7f709d08f618179e8ed3de7949b21fb990abeed47378",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "74cc2ab184f5f1da2a8fd8fa3673e541c16d03883a93733af47426cff2cb96e2"
+        },
+        "_next_replacement_unit_id": {
+          "before": null,
+          "after": "20ad91a4978dfd79481d7af8c3dc4546dd94ac477f15cf8b16972996c85be565"
+        },
+        "army_with_added_unit": {
+          "before": null,
+          "after": "7abdd60cf395524bed07032aa107e9ec27ed136bfcb160dd373ec167d8d0d911"
+        },
+        "replacement_unit_for_destroyed_unit": {
+          "before": null,
+          "after": "863354893f549d93f93998777eb17c84c57fea8bebafd05e24fdae117cc1a6d5"
+        },
+        "replacement_unit_points": {
+          "before": null,
+          "after": "60e9f6b281af8f096ef0c7384ce2ec83bb4f79b0653c661fa122693dc06198ed"
         }
       }
     },
@@ -260,17 +472,73 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+      "before_sha256": "d3b703926903232d4219f9e3e5cc802038fb01fafeecf02ead27237a39d9d965",
+      "after_sha256": "22222c08588a116b1aa486760b6d42fa6b6b44908aaae3080354685710d08747",
+      "owners": {
+        "_handler_unavailable_reason": {
+          "before": "5c9292f713d06dd97de333b30a5eb2888ae2ca2a4bd683b58aee5c9001262044",
+          "after": "3ad8abc38fac8aed2c66ad9aba43f1821ff560c23cff1c3bba0d3ec5d3648b75"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
+      "before_sha256": "d122c3c76a256f683481005c3b9aec3fa2c48a8a6bd19573f5acdb214ff09946",
+      "after_sha256": "f2d808df0b3153f614f1caf9028a33bc4b2e34e7f922307f2322b27e724e9013",
+      "owners": {
+        "@module": {
+          "before": "f3338ad5e8e9eb8f8da5d38a0b7b37d7c5c86a64b1a9621e550e53de9ddfcc85",
+          "after": "3235bd8fb7f9f6dd09e366c11f89b7532923c760778020c67093d6d7fbb4f2f4"
+        },
+        "stratagem_turn_unavailable_reason": {
+          "before": "c542d0baab2ad3aabb4a8c16903bd359c9470f39ebd533dbdafed48702ec7de5",
+          "after": "80380cd22bb1443301aa3e3f86984c16d518fd72e65225719a6a1f7a36d8c03a"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_targeting.py": {
+      "before_sha256": "6c405b2b6e90086d526648013a1c3831c265890a9658a355eda74c3fa18cab02",
+      "after_sha256": "e417b7018587e89ca3cbd595e65ba4a6281050de5d45f940ddf6138d31846f34",
+      "owners": {
+        "@module": {
+          "before": "042956cb46a2ad5ba4ec8e8b578f578c195154b44403873dc2949f6b45f56158",
+          "after": "cbe884ece47f7626147bd8b25565d567097f073b9dbddc63a90915d8ac7ec77e"
+        },
+        "_target_binding_error": {
+          "before": "3560f8110774c10f05982dcedd75e3d244c5b5f5c2bbd150ad516e62ccebcaac",
+          "after": "12457e1e9393b778bc0b093fdf894380235d146868de999b0e740d59a5446e14"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/unit_proximity.py": {
+      "before_sha256": "77f9b373a515750d34f377fa3c1f49f9400278ff228cbc464d58102e00dcf1d7",
+      "after_sha256": "6011a0caa96280cefc01fba6e148e65bb5ff2827e0138ebdf22b3547ba4925bb",
+      "owners": {
+        "rules_unit_within_friendly_keyworded_models": {
+          "before": "dc7d0329478b441a87688d6fa470f5fd26485c012fb0990bc00ff580fa6021f1",
+          "after": "8fb0b75ae4161a2843a6cb9fd05b94623bf02b31d36ff516fb5361b1d392e1c9"
+        }
+      }
+    },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_cult_of_blood_v1008.py": {
       "before_sha256": null,
-      "after_sha256": "13714d970aff4ef3e162414b688307c3428cf48970c38dc837606ee9da238340",
+      "after_sha256": "6c7cc8f39f5b2ffd3a72d267dda445c1b9f493ca45a30a0953237d9fd3bcb1bc",
       "owners": {
         "@module": {
           "before": null,
-          "after": "38b1806898c18e82f0c80cd6697aebba444a104133394e271feaf854bbbb271e"
+          "after": "5663f892abe800e1cf9b0f5acac3bee616c2a895f39e34750a8e4536bdf87248"
+        },
+        "_card": {
+          "before": null,
+          "after": "9c603da79a61ea30dc92b34ae4188adebfef3dceb1071341398ad49ce9902768"
+        },
+        "strategic_slaughter_rule_ir": {
+          "before": null,
+          "after": "e59db185f752213dd0d3be58b247e6005341dd6bb968aec118afbce861080162"
         },
         "with_cult_of_blood": {
           "before": null,
-          "after": "b07dcd9bffee8c90eb2102a11559a886de60a1ce5fd16b9488a3cf71f8c41301"
+          "after": "d745b7da999149014d4fc8d2ebf33f6971dcf08fd4e1351449d60fa464f74f8e"
         }
       }
     },
@@ -302,7 +570,7 @@
     },
     "tests/factions/world_eaters/integration/test_cult_of_blood_two_rounds.py": {
       "before_sha256": null,
-      "after_sha256": "3a3e61fa14a55644f3cc0bc89bf009da28fb3793f44f7e29c80ecf1a05e0b162",
+      "after_sha256": "827b51f41a640117e54caf345828d99d91091177f41558809cc3a0e1c7666127",
       "owners": {
         "@module": {
           "before": null,
@@ -316,10 +584,6 @@
           "before": null,
           "after": "28f64b1ce4f13b004ccb22ec3df4f0c9d854e900450a44e33dd1accde2f5de43"
         },
-        "_play": {
-          "before": null,
-          "after": "525cabb89f8a54b21326bf6327109e70ab63608799427508d9d1121aef44f5dd"
-        },
         "_pose": {
           "before": null,
           "after": "3c00de58af48152552efa89a080c4f5b1457e43845e0766fd89515eea3dde809"
@@ -328,13 +592,17 @@
           "before": null,
           "after": "c87bf777846dc34dcc50072d4f4aa564efc68025f0e57895aec8e68d77dc9884"
         },
+        "play_cult": {
+          "before": null,
+          "after": "c08a2397c04a860f7bc67d04cccc03a90a959127a68d058b89fd44c7d73754fd"
+        },
         "test_butcher_lord_bearer_and_mfm_attachment": {
           "before": null,
           "after": "eb03b8f7ea5461056b006c0b5c48d9c3f7f597ef43c18ba9969691ca8036d496"
         },
         "test_cult_command_and_exact_replay": {
           "before": null,
-          "after": "792c131d98f67dec0dd8b000d670591f580b8ef38d7f91b83bc179e864b08367"
+          "after": "63ea6ed258c6f7f87ef70b6d171b43b3ffbb0c405f2b6d463757464aeac41b03"
         },
         "test_cult_muster_is_local_to_the_selected_detachment": {
           "before": null,
@@ -342,7 +610,93 @@
         },
         "test_cult_two_rounds_and_exact_replay": {
           "before": null,
-          "after": "3d71fe39d9ec715847a30e0da81f04020ecd9e248df470a91829b81fffefc38d"
+          "after": "338b1c516248baf1aa4b91c9a28797866d55ed7899eb7c95adfa419982b8be9c"
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_cult_mechanics.py": {
+      "before_sha256": null,
+      "after_sha256": "967f32693f630fe95cdc31e140ad2341c28ca83160207dc7f7e9734911c22c01",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "f00ba93900515e08d816b0e543ead02494d3c95320b417ff73f43f9ce390474d"
+        },
+        "assign_for_mechanic": {
+          "before": null,
+          "after": "9ba18d1885be5ae87b08a916675333048e1c2f17a8a92dc21f7e94efc4350c6a"
+        },
+        "attack": {
+          "before": null,
+          "after": "c8dd1586d205a10ade84ab03eba1bb36eb2fe5e7eb2d7ae07dc82da9f94054e8"
+        },
+        "destroy": {
+          "before": null,
+          "after": "88c4bc3ce6d198927bee91a08443d6433d1bad313287839ab946f4332aea3ec6"
+        },
+        "fight": {
+          "before": null,
+          "after": "23a897d29526a856d02b9de4c611cf9f4868ffafc901e6b59355198f0b1a7286"
+        },
+        "move_one": {
+          "before": null,
+          "after": "ba70aaf5825be9d7bdf0d501e77480498258b2643a5c4f86814b23ca65430bc0"
+        },
+        "opening": {
+          "before": null,
+          "after": "91edd91ee82f7e64857feceb4da8d8feefb203b8166521e2162adfa91ce3f3d9"
+        },
+        "options": {
+          "before": null,
+          "after": "fae158ea33be3ca676fd9baada84b647c2c3dbcebd80863136c34ebc50c08216"
+        },
+        "pay": {
+          "before": null,
+          "after": "d1870ff08c050ace7160290d2bbdae05169e8386a55f4b54c50c3f4df16c6bba"
+        },
+        "state": {
+          "before": null,
+          "after": "577fd5dc23de68d6be940469b910ab44df17842b000d5f108f3b1672c616f5cd"
+        },
+        "test_brazen_idol_independent_of_army_history": {
+          "before": null,
+          "after": "573932799543863157d243c6a09231605d9ec1281bf48286325018ede1719b24"
+        },
+        "test_chosen_extends_idol_but_not_printed_distance": {
+          "before": null,
+          "after": "9758ba31d8a483c3dd91dec167de137fd800a49b06120ae7b00865b747bc2fbe"
+        },
+        "test_destruction_windows_require_attribution_and_correct_component": {
+          "before": null,
+          "after": "06ca93a05d0858b0bb33d8bdab482c5354141ad43d89b2d68cb25651a1c6a51a"
+        },
+        "test_drawn_replacement_has_new_identity_and_full_strength": {
+          "before": null,
+          "after": "ba29e05ac1493612dbf17d12a8705d42b939b6d62e26bedd2a3870f9beab6f36"
+        },
+        "test_fail_and_horde_reject_unengaged": {
+          "before": null,
+          "after": "29d1288bdeef7ebcab6dff05c5f93ab1ecbb56384ade402b98789e12c07d2f1a"
+        },
+        "test_form_monster_effects_only": {
+          "before": null,
+          "after": "f1bfd76ff873ebe9cebba8371380e406d40d9523443ee95d9265023ba18eddfb"
+        },
+        "test_horde_measures_individual_models_against_engaged_enemy": {
+          "before": null,
+          "after": "48ac670c962baa1c0d3d2a1e5f2c0ed79916f97806f8a5cc3732af2a4e1656af"
+        },
+        "test_redeploy_shares_three_choices_across_both_keywords": {
+          "before": null,
+          "after": "435418a9b6bec9a2f7acd92fd0ce3bd50090740860b96f7273f71e3fc0f839d4"
+        },
+        "test_shadow_requires_selection_and_rejects_own_shooting": {
+          "before": null,
+          "after": "edd3baaa9c15f24cb01288f0da22244c8c5f0959d32ad9ad7645ce83e79e489a"
+        },
+        "test_vengeance_tracks_only_killer": {
+          "before": null,
+          "after": "fefca063057faa5d01c93d5f727f25eeda7bb18c44d00677d374a1c14df84812"
         }
       }
     },
@@ -374,7 +728,7 @@
       ],
       "selected_families": [],
       "rationale": "Document the issued Idol decision and engine-owned history for adapters.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "docs/factions/cult-of-blood-december.md": {
@@ -385,7 +739,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/queue7-cult-december-9fda844-fight.json": {
+    "docs/performance/current/queue7-cult-v1008-9fda844-fight.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
@@ -393,7 +747,31 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/queue7-cult-december-9fda844-roster.json": {
+    "docs/performance/current/queue7-cult-v1008-9fda844-objective_control.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the paired provisional workload samples from the same Windows host.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/queue7-cult-v1008-9fda844-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the paired provisional workload samples from the same Windows host.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/queue7-cult-v1008-9fda844-roster.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the paired provisional workload samples from the same Windows host.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/queue7-cult-v1008-9fda844-visibility.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
@@ -411,8 +789,8 @@
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Register only affected Cult, roster and charge-grant owners.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "rationale": "Register affected roster, reaction, targeting and charge-grant owners.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
@@ -436,7 +814,7 @@
         "roster"
       ],
       "rationale": "Use detachment keywords for unit construction and duplication limits.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/engine/army_points.py": {
@@ -448,7 +826,7 @@
         "roster"
       ],
       "rationale": "Resolve an assigned leader permission from its paid MFM entry.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/engine/catalog_attack_context_rule_runtime.py": {
@@ -460,7 +838,7 @@
         "fight"
       ],
       "rationale": "Check the bearer and profile of the charge-triggered grant.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py": {
@@ -474,7 +852,7 @@
         "fight"
       ],
       "rationale": "Dispatch shared charge grants to individual models or led units.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/engine/catalog_datasheet_rule_support.py": {
@@ -487,7 +865,41 @@
         "fight"
       ],
       "rationale": "Validate the charge trigger, duration and exact profile selector.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/catalog_prebattle_redeploy.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-redeploy"
+      ],
+      "selected_families": [],
+      "rationale": "Share the sourced redeploy ceiling across both selectors for the acting player.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/cult_ambush_resurgence.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-resurgence"
+      ],
+      "selected_families": [
+        "roster"
+      ],
+      "rationale": "Preserve the prior replacement namespace through the shared physical copy helper.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/destroyed_stratagem_targets.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-destroyed-target"
+      ],
+      "selected_families": [
+        "fight"
+      ],
+      "rationale": "Check a single destroyed physical component and its pre-destruction keywords.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/enhancements.py": {
@@ -495,9 +907,24 @@
       "operations": [
         "queue7-cult-butcher"
       ],
-      "selected_families": [],
-      "rationale": "Grant Infiltrators to the physical Butcher Lord bearer.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "selected_families": [
+        "roster"
+      ],
+      "rationale": "Bind physical bearer effects and source-limited redeployment.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/reactions.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-reactions"
+      ],
+      "selected_families": [
+        "fight",
+        "roster"
+      ],
+      "rationale": "Bind paid effects to sourced destruction occurrences, rerolls and expiry.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/rule.py": {
@@ -509,7 +936,67 @@
         "fight"
       ],
       "rationale": "Offer finite Idol choices and check proximity for each modifier.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/stratagems.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-stratagems"
+      ],
+      "selected_families": [
+        "fight"
+      ],
+      "rationale": "Declare six paid choices with their timing windows and target restrictions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/fight_resolution.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-fight-target"
+      ],
+      "selected_families": [
+        "fight"
+      ],
+      "rationale": "Retain per-model proximity and engagement checks for the phase duration.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/game_state.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-unit-addition"
+      ],
+      "selected_families": [
+        "roster"
+      ],
+      "rationale": "Pass an optional replacement identity into the unit addition ledger.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/melee_distance_effects.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-melee-duration"
+      ],
+      "selected_families": [
+        "fight"
+      ],
+      "rationale": "Scope melee targeting grants to an activation or one Fight phase.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/replacement_units.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-replacement"
+      ],
+      "selected_families": [
+        "roster"
+      ],
+      "rationale": "Preserve original profiles and MFM valuation on a new component identity.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/engine/roster_attachment_validation.py": {
@@ -521,7 +1008,7 @@
         "roster"
       ],
       "rationale": "Consider additional bodyguards when native leadership does not match.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/engine/roster_keyword_grants.py": {
@@ -533,7 +1020,7 @@
         "roster"
       ],
       "rationale": "Apply sourced keywords to models of the selected detachment.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/engine/roster_unit_limits.py": {
@@ -545,7 +1032,66 @@
         "roster"
       ],
       "rationale": "Use a sourced Battleline grant to select the existing unit limit.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "order135-visibility-hot-consumers",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [
+        "visibility"
+      ],
+      "rationale": "Use shared trigger constraints for opted-in paid effects.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-destruction-occurrence",
+        "order135-visibility-hot-consumers",
+        "skulls-beget-blood-shooting-resolution"
+      ],
+      "selected_families": [
+        "fight",
+        "objective_control",
+        "reconstruction",
+        "visibility"
+      ],
+      "rationale": "Check allowed phases and opponent-turn restrictions at declaration.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/stratagems_targeting.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "secured-objective-resolution",
+        "blood-begets-skulls-charge-preselection",
+        "gore-hungry-onslaught-source-backed-terrain",
+        "paid-fall-back-reaction-source",
+        "queue7-cult-component-target"
+      ],
+      "selected_families": [
+        "fight",
+        "objective_control"
+      ],
+      "rationale": "Validate destroyed components using retained physical keywords.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
+    },
+    "src/warhammer40k_core/engine/unit_proximity.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-aura-proximity"
+      ],
+      "selected_families": [
+        "fight"
+      ],
+      "rationale": "Limit each aura test to the currently assigned emitter models.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_cult_of_blood_v1008.py": {
@@ -554,8 +1100,8 @@
         "source-record"
       ],
       "selected_families": [],
-      "rationale": "Construct a provisional overlay with December roster pricing.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "rationale": "Register the versioned card and validate December MFM identities and prices.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_december_v1008.py": {
@@ -565,7 +1111,7 @@
       ],
       "selected_families": [],
       "rationale": "Validate the foot Prince clauses and bind their catalog effects.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "These rule branches consume existing proximity, decision, roster and modifier APIs. Geometry search, replay and random draw protocols are unchanged."
     },
     "tests/factions/world_eaters/integration/test_cult_of_blood_two_rounds.py": {
@@ -575,7 +1121,17 @@
       ],
       "selected_families": [],
       "rationale": "Exercise native muster, attachments, choices, boundaries and replay.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
+      "unchanged_work": "Focused acceptance and rejection tests leave the performance fixtures and measurement drivers unchanged."
+    },
+    "tests/factions/world_eaters/unit/test_cult_mechanics.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-cult-mechanics-proof"
+      ],
+      "selected_families": [],
+      "rationale": "Check paid choices, rejection, duration, attribution and restored reserve state.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "Focused acceptance and rejection tests leave the performance fixtures and measurement drivers unchanged."
     },
     "tests/factions/world_eaters/unit/test_december_prince.py": {
@@ -585,14 +1141,17 @@
       ],
       "selected_families": [],
       "rationale": "Exercise escort distance, charge duration and model ownership.",
-      "source_obligation": "The December qualification separates Cult roster and selection effects from individual Prince charge and escort conditions.",
+      "source_obligation": "The December qualification separates Cult roster, paid stratagems, targeting and selection effects from individual Prince charge and escort conditions.",
       "unchanged_work": "Focused acceptance and rejection tests leave the performance fixtures and measurement drivers unchanged."
     }
   },
   "milestone": "ordinary",
   "comparisons": {
-    "roster": "docs/performance/current/queue7-cult-december-9fda844-roster.json",
-    "fight": "docs/performance/current/queue7-cult-december-9fda844-fight.json"
+    "roster": "docs/performance/current/queue7-cult-v1008-9fda844-roster.json",
+    "fight": "docs/performance/current/queue7-cult-v1008-9fda844-fight.json",
+    "visibility": "docs/performance/current/queue7-cult-v1008-9fda844-visibility.json",
+    "objective_control": "docs/performance/current/queue7-cult-v1008-9fda844-objective_control.json",
+    "reconstruction": "docs/performance/current/queue7-cult-v1008-9fda844-reconstruction.json"
   },
   "full_game": null
 }

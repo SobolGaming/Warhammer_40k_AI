@@ -2397,6 +2397,7 @@ class GameState:
         player_id: str,
         unit: UnitInstance,
         source_id: str,
+        replacement_of: str | None = None,
     ) -> StartingStrengthRecord:
         requested_player_id = _validate_player_id(player_id, player_ids=self.player_ids)
         if type(unit) is not UnitInstance:
@@ -2418,17 +2419,9 @@ class GameState:
             if army_definition.player_id != requested_player_id:
                 updated_armies.append(army_definition)
                 continue
-            updated_armies.append(
-                replace(
-                    army_definition,
-                    units=tuple(
-                        sorted(
-                            (*army_definition.units, unit),
-                            key=lambda stored: stored.unit_instance_id,
-                        )
-                    ),
-                )
-            )
+            from warhammer40k_core.engine.replacement_units import army_with_added_unit
+
+            updated_armies.append(army_with_added_unit(army_definition, unit, replacement_of))
             added = True
         if not added:
             raise GameLifecycleError("Cannot add a unit before the player's army is mustered.")

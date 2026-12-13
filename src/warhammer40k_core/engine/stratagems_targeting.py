@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from warhammer40k_core.core.keyword_membership import keyword_inventory_contains
+from warhammer40k_core.engine.destroyed_stratagem_targets import destroyed_component_error
 from warhammer40k_core.engine.unit_keyword_queries import (
     unit_has_keyword as _native_unit_has_keyword,
 )
@@ -204,6 +205,8 @@ def _target_binding_error(
         if permission.denial_reason is None:
             raise GameLifecycleError("Denied stratagem target permission must explain denial.")
         return permission.denial_reason
+    if target_spec.target_policy_id == "destroyed_friendly_component":
+        return destroyed_component_error(state, target_unit_instance_id, target_spec, context)
     if not _target_unit_satisfies_required_keywords(
         state=state,
         target_binding=target_binding,

@@ -358,12 +358,16 @@
       ],
       "owners": [
         "@module",
+        "_brazen_form",
         "_infiltrators",
+        "_redeploy",
         "runtime_contribution"
       ],
-      "families": [],
+      "families": [
+        "roster"
+      ],
       "mandatory": true,
-      "sensitive": false
+      "sensitive": true
     },
     "queue7-cult-idol-options": {
       "paths": [
@@ -441,9 +445,9 @@
         "@module",
         "_assert_exact_replay",
         "_assert_idol_boundaries",
-        "_play",
         "_pose",
         "config_for_cult",
+        "play_cult",
         "test_butcher_lord_bearer_and_mfm_attachment",
         "test_cult_command_and_exact_replay",
         "test_cult_muster_is_local_to_the_selected_detachment",
@@ -48235,6 +48239,200 @@
       ],
       "owners": [
         "_december_operative_text"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-cult-redeploy": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_prebattle_redeploy.py"
+      ],
+      "owners": [
+        "_permission_use_count",
+        "available_catalog_redeploy_permissions"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-cult-resurgence": {
+      "paths": [
+        "src/warhammer40k_core/engine/cult_ambush_resurgence.py"
+      ],
+      "owners": [
+        "@module",
+        "_next_replacement_unit_id",
+        "replacement_unit_for_destroyed_unit"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-destroyed-target": {
+      "paths": [
+        "src/warhammer40k_core/engine/destroyed_stratagem_targets.py"
+      ],
+      "owners": [
+        "@module",
+        "destroyed_component_error"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-reactions": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/reactions.py"
+      ],
+      "owners": [
+        "@module",
+        "_destruction",
+        "_replace",
+        "_reroll",
+        "apply",
+        "drawn_candidates",
+        "fail_reroll",
+        "near_idol",
+        "vengeance_candidates",
+        "vengeance_reroll"
+      ],
+      "families": [
+        "fight",
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-stratagems": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "record",
+        "runtime_contribution"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-fight-target": {
+      "paths": [
+        "src/warhammer40k_core/engine/fight_resolution.py"
+      ],
+      "owners": [
+        "@module",
+        "_fight_activation_melee_targeting_effects"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-unit-addition": {
+      "paths": [
+        "src/warhammer40k_core/engine/game_state.py"
+      ],
+      "owners": [
+        "GameState.add_unit_to_army"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-melee-duration": {
+      "paths": [
+        "src/warhammer40k_core/engine/melee_distance_effects.py"
+      ],
+      "owners": [
+        "@module",
+        "melee_distance_applies"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-replacement": {
+      "paths": [
+        "src/warhammer40k_core/engine/replacement_units.py"
+      ],
+      "owners": [
+        "@module",
+        "_next_replacement_unit_id",
+        "army_with_added_unit",
+        "replacement_unit_for_destroyed_unit",
+        "replacement_unit_points"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-component-target": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_targeting.py"
+      ],
+      "owners": [
+        "@module",
+        "_target_binding_error"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-aura-proximity": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_proximity.py"
+      ],
+      "owners": [
+        "rules_unit_within_friendly_keyworded_models"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-mechanics-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_cult_mechanics.py"
+      ],
+      "owners": [
+        "@module",
+        "assign_for_mechanic",
+        "attack",
+        "destroy",
+        "fight",
+        "move_one",
+        "opening",
+        "options",
+        "pay",
+        "state",
+        "test_brazen_idol_independent_of_army_history",
+        "test_chosen_extends_idol_but_not_printed_distance",
+        "test_destruction_windows_require_attribution_and_correct_component",
+        "test_drawn_replacement_has_new_identity_and_full_strength",
+        "test_fail_and_horde_reject_unengaged",
+        "test_form_monster_effects_only",
+        "test_horde_measures_individual_models_against_engaged_enemy",
+        "test_redeploy_shares_three_choices_across_both_keywords",
+        "test_shadow_requires_selection_and_rejects_own_shooting",
+        "test_vengeance_tracks_only_killer"
       ],
       "families": [],
       "mandatory": true,

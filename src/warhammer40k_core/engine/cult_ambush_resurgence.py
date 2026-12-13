@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_units import RulesUnitComponent, rules_unit_view_by_id
-from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
+from warhammer40k_core.engine.unit_factory import UnitInstance
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import tacoma_open_2026
 
 if TYPE_CHECKING:
@@ -116,30 +116,13 @@ def resurgence_cost(*, unit: UnitInstance, starting_strength: int) -> int | None
 
 
 def replacement_unit_for_destroyed_unit(
-    state: GameState,
-    destroyed_unit: UnitInstance,
+    state: GameState, destroyed_unit: UnitInstance
 ) -> UnitInstance:
-    new_unit_id = _next_replacement_unit_id(state, destroyed_unit.unit_instance_id)
-    new_models: list[ModelInstance] = []
-    for index, model in enumerate(destroyed_unit.own_models, start=1):
-        new_models.append(
-            replace(
-                model,
-                model_instance_id=f"{new_unit_id}:model-{index:03d}",
-                wounds_remaining=model.initial_wounds,
-            )
-        )
-    return replace(destroyed_unit, unit_instance_id=new_unit_id, own_models=tuple(new_models))
+    from warhammer40k_core.engine.replacement_units import (
+        replacement_unit_for_destroyed_unit as clone,
+    )
 
-
-def _next_replacement_unit_id(state: GameState, destroyed_unit_id: str) -> str:
-    existing_ids = {unit.unit_instance_id for army in state.army_definitions for unit in army.units}
-    index = 1
-    while True:
-        candidate = f"{destroyed_unit_id}:cult-ambush-{index:03d}"
-        if candidate not in existing_ids:
-            return candidate
-        index += 1
+    return clone(state, destroyed_unit, identity_tag="cult-ambush")
 
 
 def _unit_has_cult_ambush_ability(unit: UnitInstance) -> bool:
