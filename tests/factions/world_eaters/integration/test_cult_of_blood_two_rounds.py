@@ -46,6 +46,45 @@ def test_cult_muster_is_local_to_the_selected_detachment() -> None:
     assert not validate_roster_legality(catalog=catalog, request=bad).is_legal
 
 
+@pytest.mark.parametrize("selection_id", ["jakhals", "goremongers"])
+def test_cult_duplicate_limit_requires_catalog_grant(selection_id: str) -> None:
+    config = config_for_cult()
+    catalog = config.army_catalog
+    assert catalog is not None
+    request = config.army_muster_requests[0]
+    unit = next(u for u in request.unit_selections if u.unit_selection_id == selection_id)
+    price = next(p for p in request.unit_points if p.unit_selection_id == selection_id)
+    without_grant = replace(
+        catalog,
+        detachments=tuple(
+            replace(d, rule_source_ids=tuple(s for s in d.rule_source_ids if s != cult.KEYWORDS))
+            if d.detachment_id == cult.DETACHMENT
+            else d
+            for d in catalog.detachments
+        ),
+    )
+    copies = tuple(f"{selection_id}-{i}" for i in range(2, 8))
+    for count in (6, 7):
+        ids = copies[: count - 1]
+        roster = replace(
+            request,
+            unit_selections=request.unit_selections
+            + tuple(replace(unit, unit_selection_id=i) for i in ids),
+            unit_points=request.unit_points
+            + tuple(replace(price, unit_selection_id=i) for i in ids),
+        )
+        result = validate_roster_legality(
+            catalog=catalog, request=roster, model_geometries=config.model_geometries
+        )
+        assert [v.violation_code for v in result.violations] == (
+            [] if count == 6 else ["unit_limit_exceeded"]
+        )
+        control = validate_roster_legality(
+            catalog=without_grant, request=roster, model_geometries=config.model_geometries
+        )
+        assert [v.violation_code for v in control.violations] == ["unit_limit_exceeded"]
+
+
 @pytest.mark.parametrize("bodyguard", ["jakhals", "goremongers"])
 def test_butcher_lord_bearer_and_mfm_attachment(bodyguard: str) -> None:
     from warhammer40k_core.engine.deployment_ability_queries import rules_unit_has_infiltrators

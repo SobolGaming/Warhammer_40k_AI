@@ -52,7 +52,7 @@ from warhammer40k_core.engine.model_keyword_grants import (
 from warhammer40k_core.engine.roster_catalog_identity import (
     validate_request_matches_catalog as _validate_request_matches_catalog,
 )
-from warhammer40k_core.engine.roster_keyword_grants import apply_roster_keywords
+from warhammer40k_core.engine.roster_keyword_grants import apply_roster_keywords, keyword_grants
 from warhammer40k_core.engine.roster_points import (
     RosterEnhancementPointValue,
     RosterEnhancementPointValuePayload,
@@ -1548,7 +1548,11 @@ def _append_unit_limit_violations(
         datasheet = datasheets_by_selection_id.get(first_selection_id)
         if datasheet is None:
             continue
-        limit = datasheet_unit_limit(datasheet, policy=policy, selected=selected)
+        limit = datasheet_unit_limit(
+            datasheet,
+            policy=policy,
+            granted_keywords=tuple(grant.granted for grant in keyword_grants(datasheet, selected)),
+        )
         if len(selection_ids) > limit:
             violations.append(
                 RosterLegalityViolation(

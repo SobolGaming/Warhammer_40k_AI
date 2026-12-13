@@ -48260,7 +48260,6 @@
         "src/warhammer40k_core/engine/roster_unit_limits.py"
       ],
       "owners": [
-        "@module",
         "datasheet_unit_limit"
       ],
       "families": [
@@ -48278,6 +48277,7 @@
         "_assert_idol_boundaries",
         "test_butcher_lord_bearer_and_mfm_attachment",
         "test_cult_command_and_exact_replay",
+        "test_cult_duplicate_limit_requires_catalog_grant",
         "test_cult_muster_is_local_to_the_selected_detachment",
         "test_cult_two_rounds_and_exact_replay"
       ],
