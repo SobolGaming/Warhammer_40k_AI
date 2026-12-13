@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 from dataclasses import FrozenInstanceError, replace
+from itertools import combinations
+from math import dist
 from typing import cast
 
 import pytest
@@ -27,6 +29,7 @@ from warhammer40k_core.ai.deployment_candidate_search import (
     DeploymentCandidateExhaustedError,
     DeploymentCandidateSet,
     DeploymentSearchStop,
+    compact_deployment_offsets,
 )
 from warhammer40k_core.ai.deployment_candidate_validation import ValidatedDeploymentCandidates
 from warhammer40k_core.ai.deployment_candidates import (
@@ -63,9 +66,65 @@ from warhammer40k_core.ai.training_targets import (
 )
 from warhammer40k_core.ai.training_transitions import ParameterizedAcceptedTransition
 from warhammer40k_core.build_identity import current_engine_build_id
+from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.event_log import JsonValue, canonical_json
 from warhammer40k_core.engine.phase import LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
+from warhammer40k_core.engine.unit_coherency import UnitCoherencyContext
+from warhammer40k_core.geometry.base import CircularBase, OvalBase
+from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.geometry.volume import Model, ModelVolume
+
+
+def test_compact_deployment_keeps_attached_mixed_bases_coherent() -> None:
+    # December Berzerkers request 18: ten 32 mm circles and one 90 x 52.5 mm oval.
+    diameter = 32 / 25.4
+    length, width = 90 / 25.4, 52.5 / 25.4
+    radius = diameter / 2
+    bounds = ((-radius, -radius, radius, radius),) * 10 + (
+        (-length / 2, -width / 2, length / 2, width / 2),
+    )
+    bases = (CircularBase(radius),) * 10 + (OvalBase(length, width),)
+    check = UnitCoherencyContext.from_ruleset_descriptor(
+        RulesetDescriptor.warhammer_40000_eleventh_chapter_approved_2026_27(),
+        unit_instance_id="attached",
+    )
+
+    def placed(offsets: tuple[tuple[float, float], ...]) -> tuple[Model, ...]:
+        return tuple(
+            Model(f"model-{i}", Pose.at(x, y), base, ModelVolume(1.0))
+            for i, (base, (x, y)) in enumerate(zip(bases, offsets, strict=True))
+        )
+
+    uniform = tuple(((i // 4) * (length + 0.12), (i % 4) * (width + 0.12)) for i in range(11))
+    violations = check.validate_models(placed(uniform)).violations
+    assert any(v.violation_code == "unit_coherency_not_single_group" for v in violations)
+    proposals = compact_deployment_offsets(bounds)
+    assert proposals == compact_deployment_offsets(bounds)
+    assert len(set(proposals)) == len(proposals) == 3
+    # The accepted three-column proposal at the captured board anchor.
+    x, y = proposals[1][-1]
+    assert (x + 25.75, y + 12) == (24.370157480314962, 9.87023622047244)
+    for offsets in proposals:
+        models = placed(offsets)
+        assert check.validate_models(models).is_coherent
+        assert not any(a.base_overlaps(b) for a, b in combinations(models, 2))
+
+
+def test_compact_deployment_handles_local_origins_and_small_groups() -> None:
+    small = (0.0, -0.5, 1.0, 0.5)
+    assert compact_deployment_offsets((small,)) == ()
+    assert compact_deployment_offsets((small, small)) == ()
+    pair = compact_deployment_offsets((small, (-1.0, -0.5, 1.0, 0.5)))
+    assert len(pair) == 2
+    assert dist(pair[0][0], (0.56, -0.06)) < 1e-12
+    assert dist(pair[0][1], (-0.56, -0.06)) < 1e-12
+    with pytest.raises(PolicyError, match="at least one"):
+        compact_deployment_offsets(())
+    with pytest.raises(PolicyError, match="positive size"):
+        compact_deployment_offsets((small, (0.0, 0.0, 0.0, 1.0)))
+    with pytest.raises(PolicyError, match="finite"):
+        compact_deployment_offsets((small, (0.0, 0.0, float("inf"), 1.0)))
 
 
 def _setup(

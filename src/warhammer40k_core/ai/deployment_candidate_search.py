@@ -90,6 +90,56 @@ def _number(value: object) -> float:
     return 0.0 if number == 0 else number
 
 
+def compact_deployment_offsets(
+    envelopes: tuple[tuple[float, float, float, float], ...],
+) -> tuple[tuple[tuple[float, float], ...], ...]:
+    """Propose up to three mixed-base formations in the original model order.
+
+    Each actor-visible footprint supplies (min_x, min_y, max_x, max_y) in inches
+    relative to its model origin at the intended facing. Add a common anchor to
+    the offsets before submitting. Only the engine can accept a placement.
+    """
+    if not envelopes:
+        raise PolicyError("Deployment requires at least one footprint.")
+    widths: list[float] = []
+    depths: list[float] = []
+    for bounds in envelopes:
+        if len(bounds) != 4:
+            raise PolicyError("Expected four footprint bounds.")
+        left, bottom, right, top = map(_number, bounds)
+        if right <= left or top <= bottom:
+            raise PolicyError("Deployment footprints must have positive size.")
+        widths.append(_number(right - left))
+        depths.append(_number(top - bottom))
+
+    if len(set(zip(widths, depths, strict=True))) == 1:
+        return ()
+
+    # Stable ties preserve request order. Give each row its own depth so a
+    # large oval does not force wide gaps between the smaller bases.
+    gap = 0.12
+    order = sorted(range(len(envelopes)), key=lambda i: -widths[i])
+    columns = math.ceil(math.sqrt(len(order)))
+    formations: list[tuple[tuple[float, float], ...]] = []
+    for count in (columns, columns - 1, columns + 1):
+        offsets = [(0.0, 0.0)] * len(order)
+        y = 0.0
+        for start in range(0, len(order), count):
+            row = order[start : start + count]
+            x = -(sum(widths[i] for i in row) + gap * (len(row) - 1)) / 2
+            depth = max(depths[i] for i in row)
+            for i in row:
+                left, bottom, _, _ = envelopes[i]
+                offsets[i] = (x - left, y + (depth - depths[i]) / 2 - bottom)
+                x += widths[i] + gap
+            y += depth + gap
+        # Include the final row pitch in centering to preserve the rollout anchor.
+        formation = tuple((_number(dx), _number(dy - y / 2)) for dx, dy in offsets)
+        if formation not in formations:
+            formations.append(formation)
+    return tuple(formations)
+
+
 def _translated(proposal: JsonValue, dx: float, dy: float) -> JsonValue:
     if not isinstance(proposal, dict):
         raise PolicyError("Deployment seed must be a proposal object.")
