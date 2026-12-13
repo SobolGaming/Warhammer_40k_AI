@@ -45,6 +45,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     court_of_slaughter_anvanth_2026_08 as paired,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     starfang_keyword_2026_11 as starfang,
 )
@@ -177,6 +178,15 @@ def test_exact_deep_strike_successor_rejects_unreviewed_delta(mutation: str) -> 
         before_deep_strike_catalog(catalog)
 
 
+def _december_operative_text(source_id: str, previous_url: str) -> str:
+    audit = mfm_2026_12.source_audit()
+    assert audit.app_version == "1008"
+    (current,) = [row for row in audit.observations if row.source_id == source_id]
+    assert current.source_url == previous_url.replace("/factions/", "/1008/factions/", 1)
+    assert current.completeness == "complete_page"
+    return current.operative_text
+
+
 def test_source_only_admission_and_complete_dependency() -> None:
     (rule,) = source.source_rules()
     assert rule.source_id == "gw-11e-core-abilities:core:deep-strike"
@@ -191,11 +201,26 @@ def test_source_only_admission_and_complete_dependency() -> None:
         source.source_package().source_catalog.source_text_by_id(rule.source_id).raw_text
         == CURRENT_TEXT
     )
+    historical = starfang.source_audit().observations[0]
+    assert mfm_2026_12.source_audit().app_version == "1008"
+    (current,) = [
+        row
+        for row in mfm_2026_12.source_audit().observations
+        if row.source_id == historical.source_id
+    ]
+    assert current.transcription_sha256 == (
+        "d49f0c1a8333573a48641b977e49f0f474683d1ae305a6ef05ae58853ca80c00"
+    )
+    assert historical.transcription_sha256 == (
+        "97c463b73c7c80009d1ca94f0d01e8e79817864690b469554a50994fb993fcef"
+    )
+    assert current.source_url == "https://www.40k.app/1008/factions/aeldari/units/starfangs"
+    assert current.source_url == historical.source_url.replace("/factions/", "/1008/factions/", 1)
     assert (
         starfang.source_package()
         .source_catalog.source_text_by_id("faction-app:aeldari:datasheet:starfangs")
         .raw_text
-        == starfang.source_audit().observations[0].operative_text
+        == current.operative_text
     )
 
 
@@ -513,11 +538,11 @@ def test_wave_serpent_frame_source_admission_and_index_inputs() -> None:
         wave_serpent_frame_2026_11 as frame,
     )
 
-    assert (
-        frame.source_package()
-        .source_catalog.source_text_by_id("faction-app:aeldari:datasheet:wave-serpent")
-        .raw_text
-        == frame.source_audit().observations[0].operative_text
+    assert frame.source_package().source_catalog.source_text_by_id(
+        "faction-app:aeldari:datasheet:wave-serpent"
+    ).raw_text == _december_operative_text(
+        "faction-app:aeldari:datasheet:wave-serpent",
+        frame.source_audit().observations[0].source_url,
     )
     inputs = ability_support_index_inputs(DEFAULT_SOURCE_JSON_DIR)
     assert Path(frame.__file__).with_name(frame.ARTIFACT_NAME) in inputs
@@ -643,10 +668,9 @@ def test_daemons_current_two_complete_pages_and_partial_support_scope() -> None:
     for row in audit.observations:
         assert row.content_kind == "datasheet"
         assert row.completeness == "complete_page"
-        assert (
-            current.source_package().source_catalog.source_text_by_id(row.source_id).raw_text
-            == row.operative_text
-        )
+        assert current.source_package().source_catalog.source_text_by_id(
+            row.source_id
+        ).raw_text == _december_operative_text(row.source_id, row.source_url)
     assert all("detachment" not in source for source in audit.selected_source_ids)
     inputs = ability_support_index_inputs(DEFAULT_SOURCE_JSON_DIR)
     for filename in (current.ARTIFACT_NAME, current.AUDIT_ARTIFACT_NAME):
@@ -896,10 +920,9 @@ def test_daemons_next_three_full_catalog_delta_and_pinned_source() -> None:
     assert set(source.selected_source_ids) == {s for _, s in current.KEYWORD_SOURCE_IDS}
     for row in source.observations:
         assert row.completeness == "complete_page"
-        assert (
-            current.source_package().source_catalog.source_text_by_id(row.source_id).raw_text
-            == row.operative_text
-        )
+        assert current.source_package().source_catalog.source_text_by_id(
+            row.source_id
+        ).raw_text == _december_operative_text(row.source_id, row.source_url)
     raw = Path(current.__file__).with_name(current.AUDIT_ARTIFACT_NAME).read_bytes()
     with pytest.raises(FactionSourceError, match="reviewed pin"):
         current.source_audit_from_json_bytes(raw + b" ")
@@ -998,10 +1021,9 @@ def test_daemons_final_four_full_catalog_delta_and_pinned_source() -> None:
     assert set(source.selected_source_ids) == {s for _, s in current.KEYWORD_SOURCE_IDS}
     for row in source.observations:
         assert row.completeness == "complete_page"
-        assert (
-            current.source_package().source_catalog.source_text_by_id(row.source_id).raw_text
-            == row.operative_text
-        )
+        assert current.source_package().source_catalog.source_text_by_id(
+            row.source_id
+        ).raw_text == _december_operative_text(row.source_id, row.source_url)
     raw = Path(current.__file__).with_name(current.AUDIT_ARTIFACT_NAME).read_bytes()
     with pytest.raises(FactionSourceError, match="reviewed pin"):
         current.source_audit_from_json_bytes(raw + b" ")

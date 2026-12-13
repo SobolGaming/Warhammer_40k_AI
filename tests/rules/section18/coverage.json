@@ -735,8 +735,8 @@
           "acceptance": "Destruction interrupts before removing the carrier, hazards resolve first, and every cargo unit receives its Emergency placement before carrier removal.",
           "semantic_assertions": [
             {
-              "node": "tests/rules/section18/test_emergency.py::test_emergency_requires_closest_legal_setup_within_six_before_carrier_removal",
-              "function_ast_sha256": "9747e885d9af096120ecf8097f5a1ffa5d803ed40b2449ea86269b61b5312d9e",
+              "node": "tests/rules/section18/test_emergency.py::test_emergency_prefers_within_three_and_requires_wholly_within_six",
+              "function_ast_sha256": "895f22abd2d887d1a41187bbe154cfbc761564da11a747b43719f1c2d324e061",
               "assertions": [
                 "assert result.placement.is_valid is valid, result.placement.violations",
                 "assert s.scenario.battlefield_state.unit_placement_or_none(s.transport.unit_instance_id) is not None",
@@ -2096,11 +2096,11 @@
           "source_blocks": [
             7
           ],
-          "acceptance": "Wholly six inches, closest possible legal unengaged position.",
+          "acceptance": "December 18.05 prefers placement wholly within three inches when possible and requires wholly within six. Unengaged placement takes precedence.",
           "semantic_assertions": [
             {
-              "node": "tests/rules/section18/test_emergency.py::test_emergency_requires_closest_legal_setup_within_six_before_carrier_removal",
-              "function_ast_sha256": "9747e885d9af096120ecf8097f5a1ffa5d803ed40b2449ea86269b61b5312d9e",
+              "node": "tests/rules/section18/test_emergency.py::test_emergency_prefers_within_three_and_requires_wholly_within_six",
+              "function_ast_sha256": "895f22abd2d887d1a41187bbe154cfbc761564da11a747b43719f1c2d324e061",
               "assertions": [
                 "assert result.placement.is_valid is valid, result.placement.violations",
                 "assert s.scenario.battlefield_state.unit_placement_or_none(s.transport.unit_instance_id) is not None",
@@ -2135,7 +2135,7 @@
           "source_blocks": [
             8
           ],
-          "acceptance": "If no unengaged setup exists, use closest legal engaged setup within six.",
+          "acceptance": "December 18.05 permits engaged placement only if no legal unengaged setup exists within six inches.",
           "semantic_assertions": [
             {
               "node": "tests/rules/section18/test_emergency.py::test_emergency_prefers_an_unengaged_legal_point_over_engaged_contact",
@@ -2147,8 +2147,8 @@
               "expected_exceptions": []
             },
             {
-              "node": "tests/rules/section18/test_emergency.py::test_emergency_permits_engaged_closest_setup_when_no_unengaged_point_exists",
-              "function_ast_sha256": "04771e2e077c83ab5151cb5d7dbf1a80ae86ce4de5b4f159fd3b02f283201920",
+              "node": "tests/rules/section18/test_emergency.py::test_emergency_permits_engaged_setup_when_no_unengaged_point_exists",
+              "function_ast_sha256": "c3803f29ef2feacc5020fd75b690f0efe230965915d10d587265c6ecd8ea46c6",
               "assertions": [
                 "assert result.placement.is_valid, result.placement.violations",
                 "assert not result.destroyed_model_instance_ids",
@@ -2200,8 +2200,8 @@
           "acceptance": "Emergency survivor placement uses the shared legal setup owner before carrier removal.",
           "semantic_assertions": [
             {
-              "node": "tests/rules/section18/test_emergency.py::test_emergency_requires_closest_legal_setup_within_six_before_carrier_removal",
-              "function_ast_sha256": "9747e885d9af096120ecf8097f5a1ffa5d803ed40b2449ea86269b61b5312d9e",
+              "node": "tests/rules/section18/test_emergency.py::test_emergency_prefers_within_three_and_requires_wholly_within_six",
+              "function_ast_sha256": "895f22abd2d887d1a41187bbe154cfbc761564da11a747b43719f1c2d324e061",
               "assertions": [
                 "assert result.placement.is_valid is valid, result.placement.violations",
                 "assert s.scenario.battlefield_state.unit_placement_or_none(s.transport.unit_instance_id) is not None",
@@ -2261,8 +2261,8 @@
           "acceptance": "The cargo gains actual shared Battle-shock until cleared; the separate charge lock lasts through end of the actual destruction turn, including opponent turn.",
           "semantic_assertions": [
             {
-              "node": "tests/rules/section18/test_emergency.py::test_emergency_requires_closest_legal_setup_within_six_before_carrier_removal",
-              "function_ast_sha256": "9747e885d9af096120ecf8097f5a1ffa5d803ed40b2449ea86269b61b5312d9e",
+              "node": "tests/rules/section18/test_emergency.py::test_emergency_prefers_within_three_and_requires_wholly_within_six",
+              "function_ast_sha256": "895f22abd2d887d1a41187bbe154cfbc761564da11a747b43719f1c2d324e061",
               "assertions": [
                 "assert result.placement.is_valid is valid, result.placement.violations",
                 "assert s.scenario.battlefield_state.unit_placement_or_none(s.transport.unit_instance_id) is not None",
@@ -2339,8 +2339,8 @@
           "acceptance": "Emergency maximum setup distance remains wholly six inches.",
           "semantic_assertions": [
             {
-              "node": "tests/rules/section18/test_emergency.py::test_emergency_requires_closest_legal_setup_within_six_before_carrier_removal",
-              "function_ast_sha256": "9747e885d9af096120ecf8097f5a1ffa5d803ed40b2449ea86269b61b5312d9e",
+              "node": "tests/rules/section18/test_emergency.py::test_emergency_prefers_within_three_and_requires_wholly_within_six",
+              "function_ast_sha256": "895f22abd2d887d1a41187bbe154cfbc761564da11a747b43719f1c2d324e061",
               "assertions": [
                 "assert result.placement.is_valid is valid, result.placement.violations",
                 "assert s.scenario.battlefield_state.unit_placement_or_none(s.transport.unit_instance_id) is not None",
@@ -3876,7 +3876,7 @@
     "tests/rules/section18/test_combat.py": "cd52e0d1b51def7655f99cf189396af2a5f7eedb8d2b4a53e3319bc7a6a311af",
     "tests/rules/section18/test_disembark.py": "4ca60395ad8dd62064b49e77c0c48660a89abf901ab4da711c0f8ef8f80c5cf8",
     "tests/rules/section18/test_embark.py": "52a6932ef18fe93ae8fbba796aa9d0af79842884ed3cfd5c337aa13a15949261",
-    "tests/rules/section18/test_emergency.py": "dd10071fe5d07adf4d5960320ce0dba5bda9f58187e5d52df08f1ef2e0871416",
+    "tests/rules/section18/test_emergency.py": "134b41229082707d5837bd227a57317f701de564ccf107298051222005458184",
     "tests/rules/section18/test_emergency_status.py": "b3c40d4c04b92f0fcc2c6be9d96b2a38c418e39cce5a83a8ae4e9b7f4e98a8ff",
     "tests/rules/section18/test_facade.py": "b53c4e702a7ac6a8dc5aef357cee18530e26773fb60dbd9e8b544b92303d8e6f",
     "tests/rules/section18/test_faqs.py": "8897688f2eaaeb5a19c1e90f0f52994b276ded51ee36b67aa1031c0c70673178",

@@ -85,7 +85,9 @@ from warhammer40k_core.engine.generic_rule_ability_registry_defaults import (
     DEFAULT_GENERIC_RULE_ABILITY_REGISTRY,
 )
 from warhammer40k_core.engine.generic_rule_effect_payloads import (
+    generic_rule_effect_parameters,
     generic_rule_effect_payload_grants_ability,
+    single_grant_ability_payload,
 )
 from warhammer40k_core.engine.generic_rule_lifecycle_ability_sources import (
     army_for_player,
@@ -1261,11 +1263,11 @@ def _fight_activation_option_for_context(
         if result.reason is None:
             raise GameLifecycleError("Generic fight activation RuleIR failed without reason.")
         raise GameLifecycleError(f"Generic fight activation RuleIR failed: {result.reason}.")
-    effect_payload = _single_grant_ability_payload(
+    effect_payload = single_grant_ability_payload(
         result.effect_payloads,
         ability=_FIGHT_ACTIVATION_TARGETING_ABILITY,
     )
-    parameters = _effect_parameters(effect_payload)
+    parameters = generic_rule_effect_parameters(effect_payload)
     if _optional_bool_parameter(parameters, "requires_charge_move") and not _unit_made_charge_move(
         state=context.state,
         unit_instance_id=context.unit_instance_id,
@@ -1390,41 +1392,6 @@ def _effect_payloads_grant_ability(
         generic_rule_effect_payload_grants_ability(payload, ability=requested_ability)
         for payload in effect_payloads
     )
-
-
-def _single_grant_ability_payload(
-    effect_payloads: tuple[dict[str, JsonValue], ...],
-    *,
-    ability: str,
-) -> dict[str, JsonValue]:
-    matching = tuple(
-        payload
-        for payload in effect_payloads
-        if generic_rule_effect_payload_grants_ability(payload, ability=ability)
-    )
-    if len(matching) != 1:
-        raise GameLifecycleError("Generic fight activation RuleIR must grant exactly one ability.")
-    return matching[0]
-
-
-def _effect_parameters(effect_payload: Mapping[str, JsonValue]) -> dict[str, JsonValue]:
-    raw_effect = effect_payload.get("effect")
-    if not isinstance(raw_effect, dict):
-        raise GameLifecycleError("Generic lifecycle effect payload requires effect object.")
-    raw_parameters = raw_effect.get("parameters")
-    if not isinstance(raw_parameters, list):
-        raise GameLifecycleError("Generic lifecycle effect payload requires parameters.")
-    parameters: dict[str, JsonValue] = {}
-    for raw_parameter in raw_parameters:
-        if not isinstance(raw_parameter, dict):
-            raise GameLifecycleError("Generic lifecycle effect parameter must be an object.")
-        key = raw_parameter.get("key")
-        if type(key) is not str:
-            raise GameLifecycleError("Generic lifecycle effect parameter requires key.")
-        if key in parameters:
-            raise GameLifecycleError("Generic lifecycle effect parameters must be unique.")
-        parameters[key] = validate_json_value(raw_parameter.get("value"))
-    return parameters
 
 
 def _optional_bool_parameter(parameters: Mapping[str, JsonValue], key: str) -> bool:

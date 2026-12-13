@@ -20,10 +20,13 @@ from tests.support.section18_fixtures import (
     YRIEL,
     transport_scene,
 )
+from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.engine.army_mustering import DedicatedTransportCapacityProfile
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.game_state import GameState
+from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.phases.movement_handler import MovementPhaseHandler
 from warhammer40k_core.engine.transport_keyword_eligibility import ModelCapacity
 from warhammer40k_core.engine.transport_state_integrity import (
     validate_transport_cargo_state_consistency,
@@ -82,9 +85,19 @@ def test_wave_serpent_weighted_embark_restore_and_replay(
     assert request.decision_type == "select_embark_transport"
     # Section 18 constructs units directly. Restore the native state and pending
     # decision log without asserting that this movement fixture is a mustered roster.
-    restored = movement_session(definitions, GameState.from_payload(scene.state.to_payload()))
-    restored.lifecycle.decision_controller = DecisionController.from_payload(
-        session.lifecycle.decision_controller.to_payload()
+    config = session.lifecycle.config
+    assert config is not None
+    restored = LocalGameSession(
+        GameLifecycle(
+            state=GameState.from_payload(scene.state.to_payload()),
+            _config=config,
+            _movement_phase_handler=MovementPhaseHandler(
+                ruleset_descriptor=config.ruleset_descriptor, army_catalog=config.army_catalog
+            ),
+            decision_controller=DecisionController.from_payload(
+                session.lifecycle.decision_controller.to_payload()
+            ),
+        )
     )
     for branch in (session, restored):
         branch.submit_option(

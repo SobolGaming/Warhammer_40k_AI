@@ -4,6 +4,7 @@ import ast
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -550,7 +551,19 @@ def _v4_provenance_text(report: dict[str, Any], historical: dict[str, str]) -> s
 
 def _vyper_provenance_text(path: Path, raw: bytes) -> str:
     relative = path.relative_to(ROOT).as_posix()
-    if relative != VYPER_CURRENT_COMPARISON:
+    if relative == VYPER_BEHAVIORAL_TEST:
+        # The December successor selects October explicitly for older pricing controls.
+        # Keep the original pin and require the Vyper identity proof to be byte identical.
+        assert hashlib.sha256(raw).hexdigest() == (
+            "19cd134672d540161c931dca8ca60d6ca407d33c821538a75237f561ca011813"
+        ), "Vyper provenance document requires its exact reviewed bytes."
+        base = "420d0e48a2732b4bec98a106f76d6eb9a409273f"
+        prior = subprocess.check_output(["git", "show", f"{base}:{relative}"], cwd=ROOT)
+        assert hashlib.sha256(prior).hexdigest() == VYPER_PROVENANCE_DOCUMENT_SHA256[relative]
+        marker = b"def test_current_vyper_title_preserves_model_and_rule_identity("
+        assert prior.count(marker) == raw.count(marker) == 1
+        assert prior.split(marker)[1] == raw.split(marker)[1]
+    elif relative != VYPER_CURRENT_COMPARISON:
         assert hashlib.sha256(raw).hexdigest() == VYPER_PROVENANCE_DOCUMENT_SHA256[relative], (
             "Vyper provenance document requires its exact reviewed bytes."
         )

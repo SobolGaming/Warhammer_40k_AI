@@ -88,11 +88,11 @@
           "source_blocks": [
             1
           ],
-          "acceptance": "Other Monster/Vehicle models remain excluded; ordinary models and non-Normal/Advance enemy transit are not granted this permission.",
+          "acceptance": "December 17.01 excludes enemy Monster/Vehicle models from this grant. Check friendly transit separately and retain endpoint restrictions.",
           "semantic_assertions": [
             {
-              "node": "tests/rules/section17/test_movement.py::test_source_move_scope_and_faq39_keep_vehicle_blockers_and_enemy_restrictions",
-              "function_ast_sha256": "f6f1ae809d46a89a9b2fe402d418c13108721cc34f3b08a91dcf374f5d01168f",
+              "node": "tests/rules/section17/test_movement.py::test_source_move_scope_and_faq39_keep_enemy_vehicle_restrictions",
+              "function_ast_sha256": "29644bf3a5e4c81d71415d639180e7270b6f76336158961f2616af155162c8ea",
               "assertions": [
                 "assert result.is_valid is expected, result.violations",
                 "assert PathValidationContext.from_payload(path.to_payload()).validate() == result",
@@ -118,16 +118,18 @@
               ]
             },
             {
-              "node": "tests/rules/section17/test_blocker_ownership.py::test_actual_crossed_monster_vehicle_rejects_and_allows_legal_retry",
-              "function_ast_sha256": "dad452f0134b6dd6fde1466a4cb1e2563280dcc12d45533050ed4ee2d1d407b7",
+              "node": "tests/rules/section17/test_blocker_ownership.py::test_crossed_friendly_vehicle_is_allowed_but_enemy_rejects_and_allows_retry",
+              "function_ast_sha256": "9de94737f0e93e638964c5b8fb0fb067b4aed1e63e3e231c28e1bc7a851b51da",
               "assertions": [
                 "assert keyword in blocker.own_models[1].keywords",
                 "assert keyword not in blocker.own_models[0].keywords",
                 "assert result.status_kind is LifecycleStatusKind.INVALID",
-                "assert 'vehicle_monster_transit_forbidden' in str(result.to_payload())",
+                "assert 'enemy_vehicle_monster_transit_forbidden' in str(result.to_payload())",
                 "assert state.battlefield_state == original",
                 "assert not events(session, 'movement_activation_completed')",
                 "assert legal.status_kind is not LifecycleStatusKind.INVALID, legal",
+                "assert len(events(session, 'movement_activation_completed')) == 1",
+                "assert result.status_kind is not LifecycleStatusKind.INVALID, result",
                 "assert len(events(session, 'movement_activation_completed')) == 1"
               ]
             },
@@ -196,16 +198,18 @@
               ]
             },
             {
-              "node": "tests/rules/section17/test_blocker_ownership.py::test_actual_crossed_monster_vehicle_rejects_and_allows_legal_retry",
-              "function_ast_sha256": "dad452f0134b6dd6fde1466a4cb1e2563280dcc12d45533050ed4ee2d1d407b7",
+              "node": "tests/rules/section17/test_blocker_ownership.py::test_crossed_friendly_vehicle_is_allowed_but_enemy_rejects_and_allows_retry",
+              "function_ast_sha256": "9de94737f0e93e638964c5b8fb0fb067b4aed1e63e3e231c28e1bc7a851b51da",
               "assertions": [
                 "assert keyword in blocker.own_models[1].keywords",
                 "assert keyword not in blocker.own_models[0].keywords",
                 "assert result.status_kind is LifecycleStatusKind.INVALID",
-                "assert 'vehicle_monster_transit_forbidden' in str(result.to_payload())",
+                "assert 'enemy_vehicle_monster_transit_forbidden' in str(result.to_payload())",
                 "assert state.battlefield_state == original",
                 "assert not events(session, 'movement_activation_completed')",
                 "assert legal.status_kind is not LifecycleStatusKind.INVALID, legal",
+                "assert len(events(session, 'movement_activation_completed')) == 1",
+                "assert result.status_kind is not LifecycleStatusKind.INVALID, result",
                 "assert len(events(session, 'movement_activation_completed')) == 1"
               ]
             },
@@ -758,8 +762,8 @@
       "source_sha256": "f3c9e8b3182c4e2071fac4e28a5f24038296b51c1e9815e075078612dfa184ee",
       "semantic_assertions": [
         {
-          "node": "tests/rules/section17/test_movement.py::test_source_move_scope_and_faq39_keep_vehicle_blockers_and_enemy_restrictions",
-          "function_ast_sha256": "f6f1ae809d46a89a9b2fe402d418c13108721cc34f3b08a91dcf374f5d01168f",
+          "node": "tests/rules/section17/test_movement.py::test_source_move_scope_and_faq39_keep_enemy_vehicle_restrictions",
+          "function_ast_sha256": "29644bf3a5e4c81d71415d639180e7270b6f76336158961f2616af155162c8ea",
           "assertions": [
             "assert result.is_valid is expected, result.violations",
             "assert PathValidationContext.from_payload(path.to_payload()).validate() == result",

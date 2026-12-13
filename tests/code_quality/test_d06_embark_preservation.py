@@ -24,6 +24,27 @@ def test_d06_preserves_original_ownership_setup_capacity_and_atomic_resolution()
         assert hashlib.sha256((ARCHIVE / name).read_bytes()).hexdigest() == digest
     old = _functions(ARCHIVE / "baseline-embark-validation.py.txt")
     new = _functions(OWNER)
+    # Compare the entire original resolver after proving the one December
+    # replacement exactly. No other condition, lookup or mutation may change.
+    old_capacity = ast.parse(
+        "cargo_model_count(scenario=scenario, "
+        "embarked_unit_instance_ids=active_cargo.embarked_unit_instance_ids)"
+        " + len(rules_unit.alive_models())",
+        mode="eval",
+    ).body
+    weighted = ast.parse(
+        "cargo_model_count(capacity_profile=active_cargo.capacity_profile, scenario=scenario, "
+        "embarked_unit_instance_ids=active_cargo.embarked_unit_instance_ids)"
+        " + sum(active_cargo.capacity_profile.occupied_slots(c.unit)"
+        " for c in rules_unit.living_components)",
+        mode="eval",
+    ).body
+    (capacity,) = [
+        node
+        for node in ast.walk(old["resolve_embark"])
+        if isinstance(node, ast.Compare) and ast.dump(node.left) == ast.dump(old_capacity)
+    ]
+    capacity.left = weighted
     for name in ("resolve_embark", "embark_after_setup_forbidden"):
         assert ast.dump(old[name], include_attributes=False) == ast.dump(
             new[name], include_attributes=False

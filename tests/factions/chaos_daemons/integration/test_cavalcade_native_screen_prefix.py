@@ -198,10 +198,11 @@ def test_native_prefix_preserves_real_rules_terrain_and_exact_history(
     before = state.battlefield_state
     assert before is not None
     if recipe != "ranged-sidestep":
+        # The December friendly transit grant still forbids overlapping endpoints.
         diagnostic = (
             "model_cannot_be_placed_at_endpoint"
             if recipe == "blocked-screen"
-            else "friendly_vehicle_monster_transit_forbidden"
+            else "end_on_model_overlap"
         )
         with pytest.raises(AssertionError, match=diagnostic):
             complete_native_prefix(session, recipe=recipe)

@@ -117,6 +117,12 @@ def _stage4_grey_knights_predecessor(
     except SystemExit as error:
         raise ValueError(drift) from error
     change = transition["tests"][relative]
+    # The December caller supplies the roster to the move completion registry.
+    # Authenticate both versions before following the original Stage 4 chain.
+    if successor_digest == "1c5feb1b1e6bfded5e3a56aa023a7951c0df089aa1a67669ff28341b8a8e991d":
+        december_base = "420d0e48a2732b4bec98a106f76d6eb9a409273f"
+        prior = subprocess.check_output(["git", "show", f"{december_base}:{relative}"], cwd=root)
+        successor_digest = hashlib.sha256(prior).hexdigest()
     if (
         successor_digest != change["after"]["sha256"]
         or predecessor_digest != change["before"]["sha256"]

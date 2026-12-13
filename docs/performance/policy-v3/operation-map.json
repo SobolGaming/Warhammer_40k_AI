@@ -48009,6 +48009,50 @@
       ],
       "sensitive": true,
       "mandatory": true
+    },
+    "december-lifecycle-effect-extraction": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_lifecycle_hooks.py"
+      ],
+      "owners": [
+        "_effect_parameters",
+        "_single_grant_ability_payload"
+      ],
+      "families": [
+        "movement",
+        "reconstruction",
+        "dice"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-lifecycle-effect-payloads": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_effect_payloads.py"
+      ],
+      "owners": [
+        "@module",
+        "generic_rule_effect_parameters",
+        "single_grant_ability_payload"
+      ],
+      "families": [
+        "movement",
+        "reconstruction",
+        "dice"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-faction-source-text-regression": {
+      "paths": [
+        "tests/infrastructure/source/unit/test_starfang_deep_strike.py"
+      ],
+      "owners": [
+        "_december_operative_text"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
