@@ -13,8 +13,10 @@ from warhammer40k_core.engine.actions import (
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.mission_action_options import mission_action_for_state
 from warhammer40k_core.engine.mission_action_policies import (
+    PRIMARY_ACTION_SOURCE_IDS,
     MissionActionPolicyDescriptor,
     mission_action_policy_descriptors,
+    mission_action_policy_for_setup,
 )
 from warhammer40k_core.engine.mission_action_terminal_integrity import (
     MISSION_ACTION_TERMINAL_EVENT_TYPES,
@@ -165,7 +167,7 @@ def validate_primary_mission_action_integrity(
             raise GameLifecycleError("Primary Mission Action event has no persisted action state.")
 
     for action in actions:
-        policy = policies[action.mission_action_id]
+        policy = mission_action_policy_for_setup(state.mission_setup, action.mission_action_id)
         runtime_action = mission_action_for_state(
             state=state,
             mission_action_id=action.mission_action_id,
@@ -236,7 +238,7 @@ def validate_primary_mission_action_integrity(
         state=state,
         action_ids=frozenset(action_by_id),
         policy_ids=frozenset(policies),
-        policy_source_ids=frozenset(policy.source_id for policy in policies.values()),
+        policy_source_ids=PRIMARY_ACTION_SOURCE_IDS,
     )
 
 
@@ -339,6 +341,8 @@ def _validate_lifecycle_policy_evidence(
     completion_payload = terminal_payload.get(PRIMARY_MISSION_ACTION_COMPLETION_EVIDENCE_KEY)
     completion_failed = terminal_event.event_type == "mission_action_completion_failed"
     if terminal_event.event_type == "mission_action_interrupted" and not completion_failed:
+        if terminal_payload.get("source_id") != runtime_action.source_id:
+            raise GameLifecycleError("Primary Mission Action interruption source drifted.")
         if completion_payload is not None:
             raise GameLifecycleError("Interrupted Primary Mission Action has completion evidence.")
         return

@@ -13,7 +13,7 @@ from warhammer40k_core.engine.mission_action_eligibility import (
 )
 from warhammer40k_core.engine.mission_action_policies import (
     MissionActionPolicyDescriptor,
-    mission_action_policy_for_id,
+    mission_action_policy_for_setup,
 )
 from warhammer40k_core.engine.mission_terrain import (
     logical_terrain_area_within_player_territory,
@@ -61,7 +61,7 @@ def primary_mission_action_start_targets(
     action: MissionActionDefinition,
     runtime_modifier_registry: RuntimeModifierRegistry,
 ) -> tuple[PrimaryMissionActionStartTarget, ...]:
-    policy = mission_action_policy_for_id(action.mission_action_id)
+    policy = mission_action_policy_for_setup(state.mission_setup, action.mission_action_id)
     _validate_runtime_action(action=action, policy=policy)
     if policy.start_timing == "shooting_phase_action_start_from_battle_round_two" and (
         state.battle_round < 2

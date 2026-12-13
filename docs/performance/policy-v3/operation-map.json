@@ -48054,6 +48054,64 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "december-primary-action-provenance": {
+      "paths": [
+        "src/warhammer40k_core/engine/mission_action_options.py",
+        "src/warhammer40k_core/engine/mission_action_policies.py",
+        "src/warhammer40k_core/engine/mission_decisions.py",
+        "src/warhammer40k_core/engine/mission_turn_end_sequencing.py",
+        "src/warhammer40k_core/engine/primary_mission_action_integrity.py",
+        "src/warhammer40k_core/engine/primary_mission_action_options.py",
+        "src/warhammer40k_core/engine/primary_mission_action_resolution.py",
+        "src/warhammer40k_core/engine/primary_mission_choices.py",
+        "src/warhammer40k_core/engine/primary_mission_decision_integrity.py",
+        "src/warhammer40k_core/engine/primary_mission_state_validation.py",
+        "src/warhammer40k_core/engine/primary_scoring_marker_conditions.py",
+        "src/warhammer40k_core/engine/primary_scoring_operation_marker_conditions.py"
+      ],
+      "owners": [
+        "@module",
+        "_action_descriptor",
+        "_apply_sensor_sweep_choice",
+        "_apply_start_mission_action",
+        "_sensor_sweep_descriptor",
+        "_validate_lifecycle_policy_evidence",
+        "_validate_mission_action_start_decisions",
+        "active_decoy_objective_ids",
+        "active_triangulated_objective_ids",
+        "evaluate_operation_marker_scoring_condition",
+        "mission_action_marker_identity",
+        "mission_action_policy_for_pack",
+        "mission_action_policy_for_setup",
+        "mission_turn_end_candidates",
+        "primary_mission_action_start_evidence_for_selection",
+        "primary_mission_action_start_targets",
+        "resolve_primary_mission_action_at_turn_end",
+        "sensor_sweep_marker_removal_choice_request",
+        "validate_primary_mission_action_integrity"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-primary-action-regression": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_primary_actions.py"
+      ],
+      "owners": [
+        "@module",
+        "_config",
+        "_pose",
+        "_setup",
+        "test_december_sabotage_through_turn_end",
+        "test_interrupted_primary_action_requires_registered_runtime_source",
+        "test_registered_primary_action_sources",
+        "test_reject_unregistered_or_crossed_pack"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

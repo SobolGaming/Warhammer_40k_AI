@@ -46,7 +46,7 @@ from warhammer40k_core.engine.mission_action_options import (
 )
 from warhammer40k_core.engine.mission_action_policies import (
     mission_action_policy_descriptors,
-    mission_action_policy_for_id,
+    mission_action_policy_for_setup,
 )
 from warhammer40k_core.engine.mission_action_requests import (
     request_mission_action_start as request_mission_action_start,
@@ -839,7 +839,7 @@ def _apply_start_mission_action(
     target_id = _payload_string(payload, key="target_id")
     condition_target_id = _payload_optional_string(payload, key="condition_target_id")
     primary_policy = (
-        mission_action_policy_for_id(mission_action.mission_action_id)
+        mission_action_policy_for_setup(state.mission_setup, mission_action.mission_action_id)
         if mission_action.mission_action_id in _PRIMARY_MISSION_ACTION_IDS
         else None
     )

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.mission_action_policies import mission_action_marker_identity
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.primary_mission_state import (
@@ -87,7 +88,7 @@ def active_decoy_objective_ids(
         player_id=player_id,
         mission_id=mission_id,
         mission_setup=mission_setup,
-        source_identity=decoy_marker_source_identity(),
+        source_identity=mission_action_marker_identity(mission_setup, DECOY_OBJECTIVE_ACTION_ID),
         require_consecrated_designation=False,
     )
 
@@ -104,7 +105,9 @@ def active_triangulated_objective_ids(
         player_id=player_id,
         mission_id=mission_id,
         mission_setup=mission_setup,
-        source_identity=triangulated_marker_source_identity(),
+        source_identity=mission_action_marker_identity(
+            mission_setup, TRIANGULATE_OBJECTIVE_ACTION_ID
+        ),
         require_consecrated_designation=False,
     )
 
