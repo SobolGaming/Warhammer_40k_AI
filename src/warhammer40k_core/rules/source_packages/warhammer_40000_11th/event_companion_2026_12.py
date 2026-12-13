@@ -31,7 +31,7 @@ EXPECTED_SOURCE_IMPORT_HASH = "8b3cf6d1720c97c340ab6da8b96de53aa59a943139f4466e3
 
 
 def _read(name: str, expected: str) -> bytes:
-    raw = package_artifact_bytes(__package__, name)
+    raw = package_artifact_bytes(__name__.rpartition(".")[0], name)
     if hashlib.sha256(raw).hexdigest() != expected:
         raise MissionPackError("December Event Companion source artifact drift.")
     return raw
@@ -77,13 +77,15 @@ def primary_mission_rows() -> tuple[chapter.SourcePrimaryMissionRow, ...]:
         review["determined_acquisition_candidate"], type=PrimaryMissionScoringArtifact
     )
     rules = tuple(
-        prior._event_primary_rule(
-            rule.rule_id,
-            rule.timing,
-            rule.victory_points,
-            rule.condition,
-            rule.resolution_mode,
-            rule.resolution_group_id,
+        chapter.SourceScoringRuleRow(
+            rule_id=rule.rule_id,
+            timing=rule.timing,
+            source_kind="primary",
+            victory_points=rule.victory_points,
+            cap=None,
+            condition=rule.condition,
+            resolution_mode=rule.resolution_mode,
+            resolution_group_id=rule.resolution_group_id,
         )
         for rule in mission.scoring_rules
     )

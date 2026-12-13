@@ -331,7 +331,7 @@ TERRITORIES = (
 )
 
 
-def _check_variant(row: Row, number: int, xref: int | None, count: int) -> None:
+def check_variant(row: Row, number: int, xref: int | None, count: int) -> None:
     require(
         number == 1
         and row.input_kind == "pickup_v2"
@@ -363,7 +363,7 @@ def check_regions(row: Row, number: int, xref: int | None, lines: bytes) -> tupl
         evidence = json.loads(lines)
         dots = evidence["raster"][str(row.page)]
         require(evidence["sha256"][1] == PDF and dots["xref"] == xref, "territory raster")
-        _check_variant(row, number, xref, dots["line"]["count"])
+        check_variant(row, number, xref, dots["line"]["count"])
     else:
         validate_territory_geometry(
             template_number=number, territories_by_role={a.role: a for a in t.territories}
@@ -415,7 +415,7 @@ def _canonical_sha(value: object) -> str:
     ).hexdigest()
 
 
-def _check_revisions(revisions: dict[int, bytes]) -> None:
+def check_revisions(revisions: dict[int, bytes]) -> None:
     require(revisions.keys() == REVISIONS.keys(), "both reviewed revisions required")
     for page, raw in revisions.items():
         require(hashlib.sha256(raw).hexdigest() == REVISIONS[page][0], "revision pickup hash")
@@ -750,7 +750,7 @@ def _occurrences(items: tuple[Occurrence, ...], page: int, evidence: Evidence) -
     return {q[0]: q[-1] for q in items}
 
 
-def _check_mates(mates: dict[str, str], ids: set[str]) -> None:
+def check_mates(mates: dict[str, str], ids: set[str]) -> None:
     require(
         mates.keys() == ids and all(a != b and mates.get(b) == a for a, b in mates.items()),
         "mirror identities",
@@ -846,8 +846,8 @@ def _proof(
     )
     by_area = {q[0]: q[1] for q in source.terrain_area_specs}
     by_feature = {q[0]: (q[1], q[2]) for q in source.terrain_feature_placement_specs}
-    _check_mates(areas, set(by_area))
-    _check_mates(components, set(by_feature))
+    check_mates(areas, set(by_area))
+    check_mates(components, set(by_feature))
     require(all(by_area[k] == by_area[v] for k, v in areas.items()), "mirror template")
     require(
         all(
@@ -890,7 +890,7 @@ def build_catalog(
         ("sidecar", sidecar, EVIDENCE),
     ):
         require(hashlib.sha256(data).hexdigest() == digest, label + " hash")
-    _check_revisions(revisions)
+    check_revisions(revisions)
     evidence = msgspec.json.decode(sidecar, type=Evidence)
     require(
         evidence.sha256

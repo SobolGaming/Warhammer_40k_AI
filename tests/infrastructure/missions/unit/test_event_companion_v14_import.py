@@ -10,12 +10,12 @@ from tools.build_event_companion_v14 import (
     VARIANTS,
     ImportBlocked,
     Row,
-    _check_mates,
-    _check_revisions,
-    _check_variant,
     build_catalog,
     check_junction,
+    check_mates,
     check_regions,
+    check_revisions,
+    check_variant,
     component_pairs,
     materialize,
 )
@@ -23,6 +23,9 @@ from tools.build_event_companion_v14 import (
 from warhammer40k_core.geometry.shapely_backend import deployment_zone_shapes_cover_polygon
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     event_companion_2026_06 as ec,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    event_companion_layouts_2026_06 as layouts,
 )
 
 
@@ -44,7 +47,7 @@ def test_separate_is_not_an_exemption() -> None:
 
 def test_control_projection_roundtrip_and_exact_components() -> None:
     control = ec.battlefield_layout_definitions()[4]
-    source = ec._battlefield_layout_source(control.battlefield_layout_id)
+    source = layouts.BATTLEFIELD_LAYOUTS_BY_ID[control.battlefield_layout_id]
     layout = materialize(
         source, control.attacker_edge, control.defender_edge, ec.terrain_area_footprint_templates()
     )
@@ -77,7 +80,7 @@ def test_only_reviewed_december_variant_accepts_new_endpoints(page: int) -> None
     standard = next(
         s for s in ec.battlefield_layout_definitions() if s.battlefield_layout_id == lid
     )
-    control = ec._battlefield_layout_source(lid)
+    control = layouts.BATTLEFIELD_LAYOUTS_BY_ID[lid]
     assert control.territory_shape_specs[0][1][0][:2] == ((0.0, 26.0), (44.0, 34.0))
     row = Row(
         "inactive-event-companion-v1.4-source-row",
@@ -93,10 +96,10 @@ def test_only_reviewed_december_variant_accepts_new_endpoints(page: int) -> None
         {},
     )
     with pytest.raises(ImportBlocked, match="endpoints"):
-        _check_variant(row, 1, xref, count)
+        check_variant(row, 1, xref, count)
     edited = replace(control, territory_shape_specs=TERRITORIES)
     variant = msgspec.structs.replace(row, definition=edited)
-    _check_variant(variant, 1, xref, count)
+    check_variant(variant, 1, xref, count)
     with pytest.raises(ImportBlocked, match="receipt"):
         check_regions(variant, 1, xref, b"{}")
     for invalid in (
@@ -105,9 +108,9 @@ def test_only_reviewed_december_variant_accepts_new_endpoints(page: int) -> None
         msgspec.structs.replace(variant, layout_sha256=pickup),
     ):
         with pytest.raises(ImportBlocked, match="binding"):
-            _check_variant(invalid, 1, xref, count)
+            check_variant(invalid, 1, xref, count)
     with pytest.raises(ImportBlocked, match="binding"):
-        _check_variant(variant, 1, xref + 1, count)
+        check_variant(variant, 1, xref + 1, count)
     rebuilt = materialize(edited, "north", "south", ec.terrain_area_footprint_templates())
     assert rebuilt.deployment_zones == standard.deployment_zones
     for a, b in zip(rebuilt.battlefield_regions, standard.battlefield_regions, strict=True):
@@ -131,9 +134,9 @@ def test_unchanged_page_37_rejects_variant() -> None:
     control = next(
         s
         for s in ec.battlefield_layout_definitions()
-        if ec._battlefield_layout_source(s.battlefield_layout_id).source_page == 37
+        if layouts.BATTLEFIELD_LAYOUTS_BY_ID[s.battlefield_layout_id].source_page == 37
     )
-    s = ec._battlefield_layout_source(control.battlefield_layout_id)
+    s = layouts.BATTLEFIELD_LAYOUTS_BY_ID[control.battlefield_layout_id]
     row = Row(
         "inactive-event-companion-v1.4-source-row",
         37,
@@ -160,16 +163,16 @@ def test_unchanged_page_37_rejects_variant() -> None:
 @pytest.mark.parametrize("revisions", [{44: b"x"}, {53: b"x"}, {44: b"x", 53: b"y", 41: b"z"}])
 def test_requires_exact_successor_set(revisions: dict[int, bytes]) -> None:
     with pytest.raises(ImportBlocked, match="both reviewed"):
-        _check_revisions(revisions)
+        check_revisions(revisions)
 
 
 def test_rejects_forged_successor() -> None:
     with pytest.raises(ImportBlocked, match="revision pickup hash"):
-        _check_revisions(dict.fromkeys((23, 41, 44, 53), b"unreviewed"))
+        check_revisions(dict.fromkeys((23, 41, 44, 53), b"unreviewed"))
 
 
 def test_only_reciprocal_physical_and_component_mirrors() -> None:
     ids = {"first", "second"}
-    _check_mates({"first": "second", "second": "first"}, ids)
+    check_mates({"first": "second", "second": "first"}, ids)
     with pytest.raises(ImportBlocked, match="mirror identities"):
-        _check_mates({"first": "second", "second": "second"}, ids)
+        check_mates({"first": "second", "second": "second"}, ids)

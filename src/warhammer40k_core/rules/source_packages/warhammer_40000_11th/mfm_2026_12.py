@@ -49,7 +49,7 @@ _DIGESTS = {
 def _read(key: str) -> bytes:
     if key not in _DIGESTS:
         raise SourcePackageArtifactError("Unknown December source.")
-    raw = package_artifact_bytes(__package__, f"december_2026/{key}.json")
+    raw = package_artifact_bytes(__name__.rpartition(".")[0], f"december_2026/{key}.json")
     if hashlib.sha256(raw).hexdigest() != _DIGESTS[key]:
         raise SourcePackageArtifactError("December package byte mismatch.")
     return raw
@@ -106,7 +106,7 @@ def roster_bytes(name: str) -> bytes:
     key = "army-list-" + name
     if key not in _ROSTER_DIGESTS:
         raise SourcePackageArtifactError("No reviewed December player list.")
-    raw = package_artifact_bytes(__package__, f"december_2026/{key}.json")
+    raw = package_artifact_bytes(__name__.rpartition(".")[0], f"december_2026/{key}.json")
     if hashlib.sha256(raw).hexdigest() != _ROSTER_DIGESTS[key]:
         raise SourcePackageArtifactError("December player list drift.")
     return raw
