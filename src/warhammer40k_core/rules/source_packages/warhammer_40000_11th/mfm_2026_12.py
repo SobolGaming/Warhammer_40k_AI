@@ -34,15 +34,15 @@ _ROSTER_DIGESTS = {
     "army-list-monster-mash": "644ebd1c6df29f1d8442a850f7b653f5e9a0a02599932cce74077d08497cafb7",
 }
 _DIGESTS = {
-    "observations": "f47d295b34f0ce51f977411550aa09d1b54114fcf209a539f7b95b3df5157250",
+    "observations": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679",
     "mfm": "b5aad50a572784fe23bf6b455743fbdeddd2c730cf983ec885e286228d71ef53",
     "anvanth-11th": "016e2286ca7a12d7c60cd77f77e33e4080a487cf0eca167ace569d457c41c083",
-    "berzerkers": "b169eef3a7cc546f5c2dcaaa5401a198bf6dafd17b8d441195b10335713c6fff",
+    "berzerkers": "17673de56ef467e9ff69394a60c5831d2aab3d1a05c9d1b448e26231cf052e38",
     "court-of-slaughter": "dbaa0b579be26861536e023bf971130bacb4c52c286c422e6ac9bc66e5bdf51b",
     "cavalcade-shadow-bloodthirster": (
-        "b07f37e344b55f06913d07c56b9ec52c1ad33dc212ed413318c3b530a6acf127"
+        "cc3d3239cc5b635702287869933385aa8511fac02c12ac7512f340adba3caaf9"
     ),
-    "monster-mash": "de3e03e3919454e894513a5a2af3fa55d054670edf2f57e0536391c67162d1d0",
+    "monster-mash": "3746f94e356a2a01d87a9bd88baa21ec89ea9e0f5df055d00575090fb82023d7",
 }
 
 
@@ -79,7 +79,7 @@ def source_audit() -> FactionSourceAudit:
 
 @cache
 def faction_package() -> RuleSourcePackage:
-    """Resolve the exact 45 observations against the live authority registry."""
+    """Resolve the exact 56 observations against the live authority registry."""
     audit = source_audit()
     return faction_source_package_from_audit(audit, package_name=FACTION_PACKAGE_NAME)
 

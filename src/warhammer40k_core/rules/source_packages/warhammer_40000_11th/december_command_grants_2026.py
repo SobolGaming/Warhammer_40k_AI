@@ -6,7 +6,7 @@ from importlib.resources import files
 
 from warhammer40k_core.core.datasheet import DatasheetAbilityDescriptor
 
-EXPECTED_SHA256 = "c42863ff96ca9225a1bf92872541070a9634ef7564793e7ba45f9f582ad0359a"
+EXPECTED_SHA256 = "ad9f54388a5209e846a088d4d21ecb41abfc516c04b87c5bb79cbd51978338d8"
 
 
 def _descriptors() -> tuple[

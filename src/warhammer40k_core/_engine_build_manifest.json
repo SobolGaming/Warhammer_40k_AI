@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f0d7ef9c7a66ceee1adc58196a7fae80b96ad86727de031b63f863ba95cf8224",
-  "fingerprint": "f0d7ef9c7a66ceee1adc58196a7fae80b96ad86727de031b63f863ba95cf8224",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:42ca4d40de01d04f6e5a05150a2614b2648747467f1b160a1ed831c34806ad90",
+  "fingerprint": "42ca4d40de01d04f6e5a05150a2614b2648747467f1b160a1ed831c34806ad90",
   "resource_count": 3450,
   "resources": [
     {
@@ -15045,14 +15045,14 @@
       "sha256": "f0265e6371c9a0999d5170d09680e391bb25b87cb5ae5763f6b72e810f4337b0"
     },
     {
-      "byte_length": 140853,
+      "byte_length": 148441,
       "path": "warhammer40k_core/rules/source_authority_registry.json",
-      "sha256": "79bff286f31c5c165a4d3696cf5751282f23f51917472e4566d05cfb483497d3"
+      "sha256": "b51d3542c48c74a77d3a2588f07a82aad234ca24b3bc1ac74213b75124daad0f"
     },
     {
       "byte_length": 26543,
       "path": "warhammer40k_core/rules/source_authority_registry.py",
-      "sha256": "b381c3d62e74576d7e3b730c89976aa14354bd6e0d44d71b728c9988f9c3cae0"
+      "sha256": "01e8c0f1acc2a5e2a46f8ad835e998da38e3f0d2afd4d758ff60ac3aa02cd3ce"
     },
     {
       "byte_length": 19955,
@@ -16000,14 +16000,14 @@
       "sha256": "644ebd1c6df29f1d8442a850f7b653f5e9a0a02599932cce74077d08497cafb7"
     },
     {
-      "byte_length": 308296,
+      "byte_length": 273172,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/berzerkers.json",
-      "sha256": "b169eef3a7cc546f5c2dcaaa5401a198bf6dafd17b8d441195b10335713c6fff"
+      "sha256": "17673de56ef467e9ff69394a60c5831d2aab3d1a05c9d1b448e26231cf052e38"
     },
     {
-      "byte_length": 243571,
+      "byte_length": 240272,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/cavalcade-shadow-bloodthirster.json",
-      "sha256": "b07f37e344b55f06913d07c56b9ec52c1ad33dc212ed413318c3b530a6acf127"
+      "sha256": "cc3d3239cc5b635702287869933385aa8511fac02c12ac7512f340adba3caaf9"
     },
     {
       "byte_length": 867822,
@@ -16020,24 +16020,24 @@
       "sha256": "b5aad50a572784fe23bf6b455743fbdeddd2c730cf983ec885e286228d71ef53"
     },
     {
-      "byte_length": 397047,
+      "byte_length": 395739,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/monster-mash.json",
-      "sha256": "de3e03e3919454e894513a5a2af3fa55d054670edf2f57e0536391c67162d1d0"
+      "sha256": "3746f94e356a2a01d87a9bd88baa21ec89ea9e0f5df055d00575090fb82023d7"
     },
     {
-      "byte_length": 262728,
+      "byte_length": 320773,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/observations.json",
-      "sha256": "f47d295b34f0ce51f977411550aa09d1b54114fcf209a539f7b95b3df5157250"
+      "sha256": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679"
     },
     {
-      "byte_length": 12890,
+      "byte_length": 18956,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_command_grants_2026.json",
-      "sha256": "c42863ff96ca9225a1bf92872541070a9634ef7564793e7ba45f9f582ad0359a"
+      "sha256": "ad9f54388a5209e846a088d4d21ecb41abfc516c04b87c5bb79cbd51978338d8"
     },
     {
       "byte_length": 1216,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_command_grants_2026.py",
-      "sha256": "e932538ae9453f2a0d2a021acc48632fb051c124b935919dbcfcb14cd302eac1"
+      "sha256": "156ed99eebc33ec3a6ade51ad3658f3f72e49bbcfa05c67282ecb2959fa1965c"
     },
     {
       "byte_length": 4474,
@@ -16962,7 +16962,7 @@
     {
       "byte_length": 4781,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py",
-      "sha256": "45d1fbcd2d448624429432a5f6ee8dfe5a6380f6c76d0bfd29791e696d955939"
+      "sha256": "68ac75438b8c3e3bee3969dc27cd0131df444098cabe4c717cb525c295ffa865"
     },
     {
       "byte_length": 5416,

@@ -2521,6 +2521,116 @@
           "row_id": "faction-app:chaos-daemons:datasheet:soul-grinder:app-data-1008",
           "source_observation_sha256": "fee6f30cc281b281617ec1fcf6e5b7c3051123fcaea9c7cca52e801b1a1c772e",
           "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/soul-grinder"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T13:52:00.705Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:kharn-the-betrayer:app-data-1008",
+          "source_observation_sha256": "254be9c2bd6315678905d02598a4ea631e265e0db316ae61c6e195fca13f67ef",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/kharn-the-betrayer"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T13:52:06.984Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:slaughterbound:app-data-1008",
+          "source_observation_sha256": "9e5ced742528373966f3039239af39d2e2b253ca007a027577e426dabdcdf07d",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/slaughterbound"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T13:52:07.649Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:khorne-berzerkers:app-data-1008",
+          "source_observation_sha256": "efbcffbf05aa268a9d12a68af5825de7a718267fa17163717c0e7205e7f303a0",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/khorne-berzerkers"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T13:52:08.217Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:jakhals:app-data-1008",
+          "source_observation_sha256": "7909bc7fdbc0e70aefe712f0f3aebc1b97464375adfdf09d0c87fb6b873f5ef6",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/jakhals"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T13:52:13.305Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:eightbound:app-data-1008",
+          "source_observation_sha256": "7aa38b015825d9c5c195b1b6b8ccc9a0cb45982a90a53d65e31ff41335276a05",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/eightbound"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T13:52:13.873Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:exalted-eightbound:app-data-1008",
+          "source_observation_sha256": "6b58fba5b70fc027803cfa62ed36c331c4dcb6b30f24f649601ab372b4e4c724",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/exalted-eightbound"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T13:52:14.414Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:goremongers:app-data-1008",
+          "source_observation_sha256": "f6562269797c047b1f8c683d515234ed08ea49ac3985f23e6f8f9a4dbaa48cda",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/goremongers"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T13:52:14.926Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:forgefiend:app-data-1008",
+          "source_observation_sha256": "142c2e6bc0cd9da2b0fe84a27121a0ff7d518a11491b7d87247c86ce55148d36",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/forgefiend"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T14:11:35.326Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:bloodcrushers:app-data-1008",
+          "source_observation_sha256": "9bed114b743e1e1f87a75ebf58ef03917868ee500448b9412bc3dbc4081c2b18",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/bloodcrushers"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T14:11:41.725Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:seekers:app-data-1008",
+          "source_observation_sha256": "927b0d5aba605c5b8bfa86271baa283dbae87b5cd37fbac073a3c129eebdbcc2",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/seekers"
+        },
+        {
+          "audit_id": "december-v1008-closed-faction-app-mirror-2026-12-12",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-13T14:11:42.118Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:flamers:app-data-1008",
+          "source_observation_sha256": "c6b871682ce809cd86206939f9e1c58ed57abe8a95cb8461a184401f5fbc22a0",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/flamers"
         }
       ],
       "corpus": "matched_play_factions_detachments_datasheets",
@@ -2570,11 +2680,13 @@
             "faction-app:aeldari:datasheet:wraithknight",
             "faction-app:chaos-daemons:army-rules",
             "faction-app:chaos-daemons:datasheet:belakor",
+            "faction-app:chaos-daemons:datasheet:bloodcrushers",
             "faction-app:chaos-daemons:datasheet:bloodletters",
             "faction-app:chaos-daemons:datasheet:bloodthirster",
             "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
             "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
             "faction-app:chaos-daemons:datasheet:daemonettes",
+            "faction-app:chaos-daemons:datasheet:flamers",
             "faction-app:chaos-daemons:datasheet:flesh-hounds",
             "faction-app:chaos-daemons:datasheet:great-unclean-one",
             "faction-app:chaos-daemons:datasheet:kairos-fateweaver",
@@ -2583,6 +2695,7 @@
             "faction-app:chaos-daemons:datasheet:nurglings",
             "faction-app:chaos-daemons:datasheet:plaguebearers",
             "faction-app:chaos-daemons:datasheet:rotigus",
+            "faction-app:chaos-daemons:datasheet:seekers",
             "faction-app:chaos-daemons:datasheet:shalaxi-helbane",
             "faction-app:chaos-daemons:datasheet:skarbrand",
             "faction-app:chaos-daemons:datasheet:skullmaster",
@@ -2599,13 +2712,21 @@
             "faction-app:world-eaters:datasheet:daemon-prince-of-khorne",
             "faction-app:world-eaters:datasheet:daemon-prince-of-khorne-with-wings",
             "faction-app:world-eaters:datasheet:defiler",
+            "faction-app:world-eaters:datasheet:eightbound",
+            "faction-app:world-eaters:datasheet:exalted-eightbound",
+            "faction-app:world-eaters:datasheet:forgefiend",
+            "faction-app:world-eaters:datasheet:goremongers",
+            "faction-app:world-eaters:datasheet:jakhals",
+            "faction-app:world-eaters:datasheet:kharn-the-betrayer",
+            "faction-app:world-eaters:datasheet:khorne-berzerkers",
             "faction-app:world-eaters:datasheet:lord-invocatus",
-            "faction-app:world-eaters:datasheet:lord-on-juggernaut"
+            "faction-app:world-eaters:datasheet:lord-on-juggernaut",
+            "faction-app:world-eaters:datasheet:slaughterbound"
           ],
-          "catalog_sha256": "50211e3ae8788c1d47badc470d3e5b46b63bfc4956584726eeaf0b50ae0a67aa",
+          "catalog_sha256": "8358782503e0cc0c7e16b15de4e3ca6f3e37050b0da0b19d350b6184cb0e36cb",
           "namespace": "core-v2-reviewed-app-mirror",
           "package_name": "reviewed-december-v1008-closed-faction-observations",
-          "version": "app-data-1008-observed-2026-12-12"
+          "version": "app-data-1008-observed-2026-12-13"
         }
       ]
     }

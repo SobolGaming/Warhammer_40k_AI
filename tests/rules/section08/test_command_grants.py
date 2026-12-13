@@ -45,6 +45,7 @@ from warhammer40k_core.engine.player_army_list import (
     load_player_army_list,
 )
 from warhammer40k_core.engine.scoring import initial_victory_point_ledgers
+from warhammer40k_core.engine.tournament import current_tournament_muster
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.mission_pack_import import (
     warhammer_event_companion_2026_07_mission_pack,
@@ -60,6 +61,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     mfm_2026_10,
+    mfm_2026_12,
 )
 
 WAYLEAPER, KAIROS, EXULTANT, ANGRON = "000002759", "000001117", "000004078", "000002621"
@@ -73,15 +75,28 @@ GRANTS = {
 def test_exact_command_source_join() -> None:
     assert (
         sha256(SOURCE).hexdigest()
-        == "c42863ff96ca9225a1bf92872541070a9634ef7564793e7ba45f9f582ad0359a"
+        == "ad9f54388a5209e846a088d4d21ecb41abfc516c04b87c5bb79cbd51978338d8"
     )
     assert (
         json.loads(SOURCE)["source_catalog"]
-        == "50211e3ae8788c1d47badc470d3e5b46b63bfc4956584726eeaf0b50ae0a67aa"
+        == "8358782503e0cc0c7e16b15de4e3ca6f3e37050b0da0b19d350b6184cb0e36cb"
     )
-    assert len(COMMAND_POLICY.strategic_commander) == len(GRANTS) == 11
+    assert len(COMMAND_POLICY.strategic_commander) == len(GRANTS) == 18
     assert len(COMMAND_POLICY.tactical_leader) == 5
     assert COMMAND_POLICY.tactical_source_rule_id == "gw-11e-december-errata-2026:tactical-leader"
+    observations = {o.source_id: o for o in mfm_2026_12.source_audit().observations}
+    for sheet, links in json.loads(SOURCE)["links"].items():
+        for source_id, fingerprint in links.items():
+            observation = observations[source_id]
+            assert observation.app_version == "1008"
+            assert observation.source_observation_sha256 == fingerprint
+            if source_id.endswith(":army-rules"):
+                assert (
+                    GRANTS[sheet]["strategic_commander"].effect_description
+                    in observation.operative_text
+                )
+            else:
+                assert "STRATEGIC COMMANDER" in observation.operative_text.splitlines()
 
 
 @pytest.mark.parametrize(
@@ -271,6 +286,31 @@ def test_angron_living_warlord_once_then_destroyed() -> None:
     _check_commander(army, ANGRON, "berzerkers:angron")
 
 
+@pytest.mark.parametrize(
+    ("name", "sheet", "unit", "carriers"),
+    [
+        ("cavalcade-shadow-bloodthirster", "000001148", "belakor", 3),
+        ("monster-mash", "000001148", "belakor", 5),
+        ("berzerkers", ANGRON, "angron", 2),
+    ],
+)
+def test_december_warlord_command_grant(name: str, sheet: str, unit: str, carriers: int) -> None:
+    current = current_tournament_muster(name, army_id="active", player_id="player-a")
+    army = muster_army(
+        catalog=current.catalog, request=current.request, model_geometries=current.model_geometries
+    )
+    assert army.roster_legality_report.is_legal
+    assert (
+        sum(
+            ability in COMMAND_POLICY.strategic_commander
+            for bearer in army.units
+            for ability in bearer.datasheet_abilities
+        )
+        == carriers
+    )
+    _check_commander(army, sheet, f"active:{unit}")
+
+
 def _check_commander(army: ArmyDefinition, sheet: str, unit_id: str) -> None:
     unit = army.unit_by_id(unit_id)
     (model,) = unit.own_models
@@ -302,11 +342,62 @@ def _check_commander(army: ArmyDefinition, sheet: str, unit_id: str) -> None:
     state.battle_round = 1
     decisions = DecisionController()
     registry = BattleRoundStartHookRegistry.from_bindings((hook,))
-    for _ in range(2):
-        assert registry.next_request_for(BattleRoundStartRequestContext(state, decisions)) is None
-        assert state.command_point_total("player-a") == 1
-        assert state.command_point_total("player-b") == 0
+    # Replay the round-start boundary from the same pre-gain state, without deployment.
+    prior = state.to_payload()
+    assert registry.next_request_for(BattleRoundStartRequestContext(state, decisions)) is None
+    (transaction,) = state.command_point_ledger_for_player("player-a").transactions
+    assert transaction.source_id == hook.source_id
+    assert transaction.amount == 1
+    assert transaction.source_kind is CommandPointSourceKind.OTHER
+    assert not transaction.cap_exempt
+    replay = GameState.from_payload(prior)
+    events = DecisionController()
+    assert registry.next_request_for(BattleRoundStartRequestContext(replay, events)) is None
+    assert (replay.to_payload(), events.to_payload()) == (
+        state.to_payload(),
+        decisions.to_payload(),
+    )
+    state = GameState.from_payload(state.to_payload())
+    decisions = DecisionController.from_payload(decisions.to_payload())
+    assert registry.next_request_for(BattleRoundStartRequestContext(state, decisions)) is None
+    assert (state.to_payload(), decisions.to_payload()) == (
+        replay.to_payload(),
+        events.to_payload(),
+    )
+    assert state.command_point_total("player-a") == 1
+    assert state.command_point_total("player-b") == 0
     registry.validate_history(state=state, decisions=decisions)
+    capped = GameState.from_payload(prior)
+    capped.gain_command_points(
+        player_id="player-a", amount=1, source_id="prior", source_kind=CommandPointSourceKind.OTHER
+    )
+    capped_events = DecisionController()
+    for _ in range(2):
+        assert (
+            registry.next_request_for(BattleRoundStartRequestContext(capped, capped_events)) is None
+        )
+    (event,) = (
+        row
+        for row in capped_events.event_log.records
+        if row.event_type in {"command_points_gained", "command_points_gain_capped"}
+    )
+    assert event.event_type == "command_points_gain_capped"
+    assert isinstance(event.payload, dict)
+    assert event.payload["source_id"] == hook.source_id
+    assert event.payload["applied_amount"] == 0
+    assert capped.command_point_total("player-a") == 1
+    registry.validate_history(state=capped, decisions=capped_events)
+    keys = model.keyword_assignment
+    ordinary = replace(
+        model,
+        keyword_assignment=replace(
+            keys, keywords=tuple(k for k in keys.keywords if k != "WARLORD")
+        ),
+    )
+    non_warlord = replace(unit, own_models=(ordinary,))
+    assert not COMMAND_POLICY.round_bindings(
+        (replace(army, units=tuple(non_warlord if u == unit else u for u in army.units)),)
+    )
     state.battle_round = 2
     destroyed = replace(unit, own_models=(replace(model, wounds_remaining=0),))
     state.army_definitions[0] = replace(

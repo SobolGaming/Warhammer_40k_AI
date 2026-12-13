@@ -66,10 +66,10 @@ def test_standard_graph_resolves_all_reviewed_layouts() -> None:
 
 def test_december_closed_source_and_scoring() -> None:
     package = prices.faction_package()
-    assert len(package.source_evidence_catalog.records) == 90
+    assert len(package.source_evidence_catalog.records) == 112
     assert (
         package.source_catalog.catalog_sha256()
-        == "50211e3ae8788c1d47badc470d3e5b46b63bfc4956584726eeaf0b50ae0a67aa"
+        == "8358782503e0cc0c7e16b15de4e3ca6f3e37050b0da0b19d350b6184cb0e36cb"
     )
     row = next(
         r
@@ -121,3 +121,22 @@ def test_december_muster(name: str, total: int) -> None:
     assert calculate_mfm_army_points(
         catalog=current.catalog, request=current.request
     ) == calculate_mfm_army_points(catalog=catalog, request=request, source_package=points)
+
+    if name in {"monster-mash", "cavalcade-shadow-bloodthirster"}:
+        (outbreak,) = (
+            a
+            for a in catalog.datasheet_by_id("000001132").abilities
+            if a.ability_id == "000001132:infected-outbreak"
+        )
+        assert outbreak.source_id == "faction-app:chaos-daemons:datasheet:plaguebearers"
+        page = next(
+            o for o in prices.source_audit().observations if o.source_id == outbreak.source_id
+        )
+        assert (
+            outbreak.effect_description
+            == page.operative_text.split("Infected Outbreak\n\n")[1].split("\n\n")[0]
+        )
+        assert outbreak.support.value == "unsupported"
+        assert outbreak.rule_ir_payload is None
+        assert len(outbreak.rule_ir_diagnostics) == 4
+        assert all(d["blocking"] is True for d in outbreak.rule_ir_diagnostics)

@@ -1756,6 +1756,496 @@
       "source_title": "Soul Grinder Datasheet & Points \u2013 Chaos Daemons | 40k.app",
       "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/soul-grinder",
       "transcription_sha256": "202034e7ab88c9c067b411ebc9be8f845da0f844118e2094015cf77b8ede3f36"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "d18f07cc1f557829ae418d29c5090caa527ed59b3c2aa9accf42fc573a78f2f2",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nKh\u00e2rn the Betrayer\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nKh\u00e2rn the Betrayer 40mm\n\nInvulnerable save: 4+\n\n8\"\n5\n3+\n5\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n3+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nGorechild\n8\n2+\n7\n-2\n3\nKEYWORDS\nCHAOS\nCHARACTER\nEPIC HERO\nGRENADES\nINFANTRY\nKH\u00c2RN THE BETRAYER\nKHORNE\nCOSTS\n1 model\n115 pts\nUNIT COMPOSITION\n1 Kh\u00e2rn the Betrayer \u2013 EPIC HERO\n\nThis model is equipped with: plasma pistol; Gorechild.\n\nLeads\nKHORNE BERZERKERS\nBecome a supporter and remove ads\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nLegendary Killer\n\nWhile this model is leading a unit, each time a model in that unit makes a melee attack, re-roll a Hit roll of 1 and re-roll a Wound roll of 1.\n\nThe Betrayer\n\nAt the end of your Charge phase, if this unit is on the battlefield, is unengaged, and contains a bodyguard model, this unit makes a leadership roll:\n\nIf that leadership roll is failed, one bodyguard model in this unit is destroyed.\nBerzerker Frenzy\n\nThe first time this model is destroyed, at the end of the phase, roll one D6: on a 2+, set this model back up on the battlefield as close as possible to where it was destroyed and not within Engagement Range of one or more enemy units, with 3 wounds remaining.\n\nSTATS\n54%\nof World Eaters lists\n#4\nmost-taken in faction\n53%\nfrom 54% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBUTCHERS OF KHORNE\nMost often leads\nKHORNE BERZERKERS\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nCHAOS RHINO\nANGRON",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Kh\u00e2rn the Betrayer 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Kh\u00e2rn the Betrayer",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:kharn-the-betrayer:app-data-1008",
+      "observed_at": "2026-12-13T13:52:00.705Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nKh\u00e2rn the Betrayer 40mm\n\nInvulnerable save: 4+\n\n8\"\n5\n3+\n5\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n3+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nGorechild\n8\n2+\n7\n-2\n3\nKEYWORDS\nCHAOS\nCHARACTER\nEPIC HERO\nGRENADES\nINFANTRY\nKH\u00c2RN THE BETRAYER\nKHORNE\nCOSTS\n1 model\n115 pts\nUNIT COMPOSITION\n1 Kh\u00e2rn the Betrayer \u2013 EPIC HERO\n\nThis model is equipped with: plasma pistol; Gorechild.\n\nLeads\nKHORNE BERZERKERS\nBecome a supporter and remove ads\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nLegendary Killer\n\nWhile this model is leading a unit, each time a model in that unit makes a melee attack, re-roll a Hit roll of 1 and re-roll a Wound roll of 1.\n\nThe Betrayer\n\nAt the end of your Charge phase, if this unit is on the battlefield, is unengaged, and contains a bodyguard model, this unit makes a leadership roll:\n\nIf that leadership roll is failed, one bodyguard model in this unit is destroyed.\nBerzerker Frenzy\n\nThe first time this model is destroyed, at the end of the phase, roll one D6: on a 2+, set this model back up on the battlefield as close as possible to where it was destroyed and not within Engagement Range of one or more enemy units, with 3 wounds remaining.\n\nSTATS\n54%\nof World Eaters lists\n#4\nmost-taken in faction\n53%\nfrom 54% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBUTCHERS OF KHORNE\nMost often leads\nKHORNE BERZERKERS\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nCHAOS RHINO\nANGRON",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:world-eaters:datasheet:kharn-the-betrayer",
+      "source_observation_sha256": "254be9c2bd6315678905d02598a4ea631e265e0db316ae61c6e195fca13f67ef",
+      "source_title": "Kh\u00e2rn the Betrayer Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/kharn-the-betrayer",
+      "transcription_sha256": "ede4c1568de8240272bfaec86179bed626640b909cf616484d854829d7bf3277"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "e81382bd4de1688b5e222af5009071c7cfd0819bf503db50c5780da5887fe416",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nSlaughterbound\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nSlaughterbound 50mm\n\nInvulnerable save: 5+\n\n10\"\n6\n3+\n6\n6+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nLacerator and daemonic claw\n6\n2+\n10\n-2\n2\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nINFANTRY\nKHORNE\nPOSSESSED\nSLAUGHTERBOUND\nCOSTS\n1 model\n90 pts\nUNIT COMPOSITION\n1 Slaughterbound\n\nThis model Is equipped with: lacerator and daemonic claw.\n\nLeads\nEIGHTBOUND\nEXALTED EIGHTBOUND\nCORE ABILITIES\nDEADLY DEMISE D3\nLEADER\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nRage Eternal\n\nWhile this model is leading a unit, in your Command phase, you can return one destroyed Bodyguard model to that unit.\n\nPossessed Lord\n\nOnce per battle, at the start of the Fight phase, this model can use this ability. If it does, until the end of the phase, add 3 to the Attacks characteristic of melee weapons equipped by this model and those weapons have the [DEVASTATING WOUNDS] ability.\n\nLORD OF THE EIGHTBOUND\n\nIf this model is attached to a WORLD EATERS POSSESSED unit during the Declare Battle Formations step, until the end of the battle, this model has the Deep Strike and Scouts 6\" abilities.\n\nSTATS\n47%\nof World Eaters lists, 1.4 per list\n#7\nmost-taken in faction\n51%\nfrom 47% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nMost often leads\nEXALTED EIGHTBOUND\nEIGHTBOUND\nOften taken with\nEXALTED EIGHTBOUND\nKHORNE BERZERKERS\nJAKHALS\nEIGHTBOUND\nKH\u00c2RN THE BETRAYER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Slaughterbound 50mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Slaughterbound",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:slaughterbound:app-data-1008",
+      "observed_at": "2026-12-13T13:52:06.984Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nSlaughterbound 50mm\n\nInvulnerable save: 5+\n\n10\"\n6\n3+\n6\n6+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nLacerator and daemonic claw\n6\n2+\n10\n-2\n2\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nINFANTRY\nKHORNE\nPOSSESSED\nSLAUGHTERBOUND\nCOSTS\n1 model\n90 pts\nUNIT COMPOSITION\n1 Slaughterbound\n\nThis model Is equipped with: lacerator and daemonic claw.\n\nLeads\nEIGHTBOUND\nEXALTED EIGHTBOUND\nCORE ABILITIES\nDEADLY DEMISE D3\nLEADER\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nRage Eternal\n\nWhile this model is leading a unit, in your Command phase, you can return one destroyed Bodyguard model to that unit.\n\nPossessed Lord\n\nOnce per battle, at the start of the Fight phase, this model can use this ability. If it does, until the end of the phase, add 3 to the Attacks characteristic of melee weapons equipped by this model and those weapons have the [DEVASTATING WOUNDS] ability.\n\nLORD OF THE EIGHTBOUND\n\nIf this model is attached to a WORLD EATERS POSSESSED unit during the Declare Battle Formations step, until the end of the battle, this model has the Deep Strike and Scouts 6\" abilities.\n\nSTATS\n47%\nof World Eaters lists, 1.4 per list\n#7\nmost-taken in faction\n51%\nfrom 47% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nMost often leads\nEXALTED EIGHTBOUND\nEIGHTBOUND\nOften taken with\nEXALTED EIGHTBOUND\nKHORNE BERZERKERS\nJAKHALS\nEIGHTBOUND\nKH\u00c2RN THE BETRAYER",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:world-eaters:datasheet:slaughterbound",
+      "source_observation_sha256": "9e5ced742528373966f3039239af39d2e2b253ca007a027577e426dabdcdf07d",
+      "source_title": "Slaughterbound Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/slaughterbound",
+      "transcription_sha256": "1621442383aa91fde0771ecfea30fd1905bd9493c5a42dec5e3fae02a0a641f4"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "04d2938d908dd0f7d3a411a457c8ee0dc0fe8c6955a7bcfed44ecdce01f97c36",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nKhorne Berzerkers\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nKhorne Berzerker Champion 32mm\n8\"\n5\n3+\n2\n6+\n2\nKhorne Berzerker 32mm\n8\"\n5\n3+\n2\n6+\n2\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n4+\n5\n-1\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n4+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n4+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainblade\n4\n3+\n5\n-1\n1\nKhornate eviscerator\n3\n3+\n8\n-2\n2\nKEYWORDS\nBATTLELINE\nBERZERKERS\nCHAOS\nGRENADES\nINFANTRY\nKHORNE\nCOSTS\n10 models\n180 pts\n20 models\n340 pts\nUNIT COMPOSITION\n1 Khorne Berzerker Champion\n9-19 Khorne Berzerkers\n\nEvery model is equipped with: bolt pistol; chainblade.\n\nLed by\nMASTER OF EXECUTIONS\nLORD INVOCATUS\nKH\u00c2RN THE BETRAYER\nLORD ON JUGGERNAUT\nWARGEAR OPTIONS\nThe Khorne Berzerker Champion\u2019s bolt pistol can be replaced with 1 plasma pistol.\nFor every 5 models in this unit, 1 Khorne Berzerker\u2019s bolt pistol can be replaced with 1 plasma pistol.\nFor every 5 models in this unit, 1 Khorne Berzerker\u2019s chainblade can be replaced with 1 Khornate eviscerator.\n1 model can be equipped with 1 icon of Khorne.\nWARGEAR\nIcon of Khorne\n\nIf the bearer\u2019s unit contains one or more Icons of Khorne, each time the bearer\u2019s unit destroys an enemy unit, you gain 1 Bloodshed point. Each time you make a Blessings of Khorne roll, roll one additional D6 for each Bloodshed point you have, after which, all your Bloodshed points are lost.\n\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nBlood Surge\n\nIn your opponent\u2019s Shooting phase, when an enemy unit has shot, if a model in this unit was destroyed as a result of those attacks, this unit can make a surge move of up to D6+2\u201d.\n\nMurderous Charge\n\nIf this unit made a charge move this turn, this unit\u2019s melee attacks have +1 S.\n\nSTATS\n81%\nof World Eaters lists, 2.0 per list\n#1\nmost-taken in faction\n79%\nfrom 83% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nKHORNE DAEMONKIN\nMost often led by\nMASTER OF EXECUTIONS\nKH\u00c2RN THE BETRAYER\nLORD ON JUGGERNAUT\nOften taken with\nJAKHALS\nKH\u00c2RN THE BETRAYER\nMASTER OF EXECUTIONS\nEXALTED EIGHTBOUND\nANGRON",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Khorne Berzerker Champion 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Khorne Berzerker Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Khorne Berzerker 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Khorne Berzerker",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:khorne-berzerkers:app-data-1008",
+      "observed_at": "2026-12-13T13:52:07.649Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nKhorne Berzerker Champion 32mm\n8\"\n5\n3+\n2\n6+\n2\nKhorne Berzerker 32mm\n8\"\n5\n3+\n2\n6+\n2\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n4+\n5\n-1\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n4+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n4+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainblade\n4\n3+\n5\n-1\n1\nKhornate eviscerator\n3\n3+\n8\n-2\n2\nKEYWORDS\nBATTLELINE\nBERZERKERS\nCHAOS\nGRENADES\nINFANTRY\nKHORNE\nCOSTS\n10 models\n180 pts\n20 models\n340 pts\nUNIT COMPOSITION\n1 Khorne Berzerker Champion\n9-19 Khorne Berzerkers\n\nEvery model is equipped with: bolt pistol; chainblade.\n\nLed by\nMASTER OF EXECUTIONS\nLORD INVOCATUS\nKH\u00c2RN THE BETRAYER\nLORD ON JUGGERNAUT\nWARGEAR OPTIONS\nThe Khorne Berzerker Champion\u2019s bolt pistol can be replaced with 1 plasma pistol.\nFor every 5 models in this unit, 1 Khorne Berzerker\u2019s bolt pistol can be replaced with 1 plasma pistol.\nFor every 5 models in this unit, 1 Khorne Berzerker\u2019s chainblade can be replaced with 1 Khornate eviscerator.\n1 model can be equipped with 1 icon of Khorne.\nWARGEAR\nIcon of Khorne\n\nIf the bearer\u2019s unit contains one or more Icons of Khorne, each time the bearer\u2019s unit destroys an enemy unit, you gain 1 Bloodshed point. Each time you make a Blessings of Khorne roll, roll one additional D6 for each Bloodshed point you have, after which, all your Bloodshed points are lost.\n\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nBlood Surge\n\nIn your opponent\u2019s Shooting phase, when an enemy unit has shot, if a model in this unit was destroyed as a result of those attacks, this unit can make a surge move of up to D6+2\u201d.\n\nMurderous Charge\n\nIf this unit made a charge move this turn, this unit\u2019s melee attacks have +1 S.\n\nSTATS\n81%\nof World Eaters lists, 2.0 per list\n#1\nmost-taken in faction\n79%\nfrom 83% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nKHORNE DAEMONKIN\nMost often led by\nMASTER OF EXECUTIONS\nKH\u00c2RN THE BETRAYER\nLORD ON JUGGERNAUT\nOften taken with\nJAKHALS\nKH\u00c2RN THE BETRAYER\nMASTER OF EXECUTIONS\nEXALTED EIGHTBOUND\nANGRON",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:world-eaters:datasheet:khorne-berzerkers",
+      "source_observation_sha256": "efbcffbf05aa268a9d12a68af5825de7a718267fa17163717c0e7205e7f303a0",
+      "source_title": "Khorne Berzerkers Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/khorne-berzerkers",
+      "transcription_sha256": "514c54456d99525d36b0ad91ebc8753cd3cc6a943fe11d3db44985b33422ae9d"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "0480bd6b7059cdc1c1da9f31ab0ab7ca09359ea1a24fda36487fb775256701e4",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nJakhals\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nJakhal Pack Leader Jakhals: 28.5mm Dishonoured: 40mm\n7\"\n4\n6+\n1\n7+\n1\nJakhal Jakhals: 28.5mm Dishonoured: 40mm\n7\"\n4\n6+\n1\n7+\n1\nDishonoured Jakhals: 28.5mm Dishonoured: 40mm\n7\"\n4\n6+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nAutopistol\nPISTOL\n12\"\n1\n4+\n3\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainblades\n3\n4+\n3\n0\n1\nMauler chainblade\n3\n5+\n4\n-1\n2\nPaired manglers\n4\n4+\n4\n0\n1\nSkullsmasher and mangler\n2\n4+\n4\n-1\n2\nKEYWORDS\nCHAOS\nGRENADES\nINFANTRY\nJAKHALS\nKHORNE\nCOSTS\n10 models\n65 pts\n20 models\n120 pts\nUNIT COMPOSITION\n1 Jakhal Pack Leader, 1 Dishonoured and 8 Jakhals\n\nor:\n\n1 Jakhal Pack Leader, 2 Dishonoured and 17 Jakhals\n\nThe Jakhal Pack Leader and every Jakhal is equipped with: autopistol; chainblades.\n\nEvery Dishonoured is equipped with: paired manglers.\n\nWARGEAR OPTIONS\nFor every 10 models in this unit, 1 Jakhal\u2019s chainblades can be replaced with 1 mauler chainblade.\nAny number of Dishonoured models can each have their paired manglers replaced with 1 skullsmasher and mangler.\nFor every 10 models in this unit, 1 Jakhal can be equipped with 1 icon of Khorne.\nWARGEAR\nIcon of Khorne\n\nIf the bearer\u2019s unit contains one or more Icons of Khorne, each time the bearer\u2019s unit destroys an enemy unit, you gain 1 Bloodshed point. Each time you make a Blessings of Khorne roll, roll one additional D6 for each Bloodshed point you have, after which, all your Bloodshed points are lost.\n\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nObjective Ravaged\n\nAt the end of your Command phase, if this unit is within range of an objective marker you control, that objective marker remains under your control until your opponent\u2019s Level of Control over that objective marker is greater than yours at the end of a phase.\n\nSTATS\n64%\nof World Eaters lists, 1.4 per list\n#2\nmost-taken in faction\n79%\nfrom 66% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nKHORNE DAEMONKIN\nOften taken with\nKHORNE BERZERKERS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER\nMASTER OF EXECUTIONS\nANGRON",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Jakhal Pack Leader Jakhals: 28.5mm Dishonoured: 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Jakhal Pack Leader",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Jakhal Jakhals: 28.5mm Dishonoured: 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Jakhal",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Dishonoured Jakhals: 28.5mm Dishonoured: 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Dishonoured",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:jakhals:app-data-1008",
+      "observed_at": "2026-12-13T13:52:08.217Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nJakhal Pack Leader Jakhals: 28.5mm Dishonoured: 40mm\n7\"\n4\n6+\n1\n7+\n1\nJakhal Jakhals: 28.5mm Dishonoured: 40mm\n7\"\n4\n6+\n1\n7+\n1\nDishonoured Jakhals: 28.5mm Dishonoured: 40mm\n7\"\n4\n6+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nAutopistol\nPISTOL\n12\"\n1\n4+\n3\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainblades\n3\n4+\n3\n0\n1\nMauler chainblade\n3\n5+\n4\n-1\n2\nPaired manglers\n4\n4+\n4\n0\n1\nSkullsmasher and mangler\n2\n4+\n4\n-1\n2\nKEYWORDS\nCHAOS\nGRENADES\nINFANTRY\nJAKHALS\nKHORNE\nCOSTS\n10 models\n65 pts\n20 models\n120 pts\nUNIT COMPOSITION\n1 Jakhal Pack Leader, 1 Dishonoured and 8 Jakhals\n\nor:\n\n1 Jakhal Pack Leader, 2 Dishonoured and 17 Jakhals\n\nThe Jakhal Pack Leader and every Jakhal is equipped with: autopistol; chainblades.\n\nEvery Dishonoured is equipped with: paired manglers.\n\nWARGEAR OPTIONS\nFor every 10 models in this unit, 1 Jakhal\u2019s chainblades can be replaced with 1 mauler chainblade.\nAny number of Dishonoured models can each have their paired manglers replaced with 1 skullsmasher and mangler.\nFor every 10 models in this unit, 1 Jakhal can be equipped with 1 icon of Khorne.\nWARGEAR\nIcon of Khorne\n\nIf the bearer\u2019s unit contains one or more Icons of Khorne, each time the bearer\u2019s unit destroys an enemy unit, you gain 1 Bloodshed point. Each time you make a Blessings of Khorne roll, roll one additional D6 for each Bloodshed point you have, after which, all your Bloodshed points are lost.\n\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nObjective Ravaged\n\nAt the end of your Command phase, if this unit is within range of an objective marker you control, that objective marker remains under your control until your opponent\u2019s Level of Control over that objective marker is greater than yours at the end of a phase.\n\nSTATS\n64%\nof World Eaters lists, 1.4 per list\n#2\nmost-taken in faction\n79%\nfrom 66% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nKHORNE DAEMONKIN\nOften taken with\nKHORNE BERZERKERS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER\nMASTER OF EXECUTIONS\nANGRON",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:world-eaters:datasheet:jakhals",
+      "source_observation_sha256": "7909bc7fdbc0e70aefe712f0f3aebc1b97464375adfdf09d0c87fb6b873f5ef6",
+      "source_title": "Jakhals Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/jakhals",
+      "transcription_sha256": "d18b4f23ab75bf1c956b7758864e159aa843da251af9de6eb4c97815f5c234f0"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "9b187b2d4bf84fd992432e464c906fea351dec622301d90811fd4cd4bcbbdff3",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nEightbound\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nEightbound Champion 40mm\n\nInvulnerable save: 5+\n\n10\"\n6\n3+\n3\n6+\n1\nEightbound 40mm\n\nInvulnerable save: 5+\n\n10\"\n6\n3+\n3\n6+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainblades\n5\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nDAEMON\nEIGHTBOUND\nINFANTRY\nKHORNE\nPOSSESSED\nCOSTS\n3 models\n125 pts\n6 models\n250 pts\n3rd+ in your army\n+15 pts\nUNIT COMPOSITION\n1 Eightbound Champion\n2-5 Eightbound\n\nEvery model is equipped with: chainblades.\n\nLed by\nSLAUGHTERBOUND\nLORD INVOCATUS\nLORD ON JUGGERNAUT\nCORE ABILITIES\nSCOUTS 6\"\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nBeacons of Rage\n\nWhile a friendly WORLD EATERS unit is within 6\" of this unit, each time a model in that unit makes a melee attack that targets a unit (excluding MONSTERS and VEHICLES), add 1 to the Hit roll. If that attack targets a unit (excluding MONSTERS and VEHICLES) that is Below Half-strength, add 1 to the Wound roll as well.\n\nSTATS\n43%\nof World Eaters lists, 1.4 per list\n#9\nmost-taken in faction\n50%\nfrom 40% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nMost often led by\nSLAUGHTERBOUND\nLORD INVOCATUS\nLORD ON JUGGERNAUT\nOften taken with\nKHORNE BERZERKERS\nSLAUGHTERBOUND\nJAKHALS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Eightbound Champion 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Eightbound Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Eightbound 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Eightbound",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:eightbound:app-data-1008",
+      "observed_at": "2026-12-13T13:52:13.305Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nEightbound Champion 40mm\n\nInvulnerable save: 5+\n\n10\"\n6\n3+\n3\n6+\n1\nEightbound 40mm\n\nInvulnerable save: 5+\n\n10\"\n6\n3+\n3\n6+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainblades\n5\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nDAEMON\nEIGHTBOUND\nINFANTRY\nKHORNE\nPOSSESSED\nCOSTS\n3 models\n125 pts\n6 models\n250 pts\n3rd+ in your army\n+15 pts\nUNIT COMPOSITION\n1 Eightbound Champion\n2-5 Eightbound\n\nEvery model is equipped with: chainblades.\n\nLed by\nSLAUGHTERBOUND\nLORD INVOCATUS\nLORD ON JUGGERNAUT\nCORE ABILITIES\nSCOUTS 6\"\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nBeacons of Rage\n\nWhile a friendly WORLD EATERS unit is within 6\" of this unit, each time a model in that unit makes a melee attack that targets a unit (excluding MONSTERS and VEHICLES), add 1 to the Hit roll. If that attack targets a unit (excluding MONSTERS and VEHICLES) that is Below Half-strength, add 1 to the Wound roll as well.\n\nSTATS\n43%\nof World Eaters lists, 1.4 per list\n#9\nmost-taken in faction\n50%\nfrom 40% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nMost often led by\nSLAUGHTERBOUND\nLORD INVOCATUS\nLORD ON JUGGERNAUT\nOften taken with\nKHORNE BERZERKERS\nSLAUGHTERBOUND\nJAKHALS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:world-eaters:datasheet:eightbound",
+      "source_observation_sha256": "7aa38b015825d9c5c195b1b6b8ccc9a0cb45982a90a53d65e31ff41335276a05",
+      "source_title": "Eightbound Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/eightbound",
+      "transcription_sha256": "37f0af88b778d84a3ad4d0515ee808a519f43071bc3e2d1dc32515e6fd14ea95"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "3f0b03f310a16293a6c30e60b9c72108b04f2bd696a40c73040e61c50e050aef",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nExalted Eightbound\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nExalted Eightbound Champion 40mm\n\nInvulnerable save: 5+\n\n10\"\n6\n3+\n3\n6+\n1\nExalted Eightbound 40mm\n\nInvulnerable save: 5+\n\n10\"\n6\n3+\n3\n6+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainblades\nANTI-MONSTER 3+\nANTI-VEHICLE 3+\n4\n3+\n8\n-3\n2\nKEYWORDS\nCHAOS\nDAEMON\nEXALTED EIGHTBOUND\nINFANTRY\nKHORNE\nPOSSESSED\nCOSTS\n3 models\n135 pts\n6 models\n270 pts\n3rd+ in your army\n+15 pts\nUNIT COMPOSITION\n1 Exalted Eightbound Champion\n2-5 Exalted Eightbound\n\nEvery model Is equipped with: chainblades.\n\nLed by\nLORD INVOCATUS\nSLAUGHTERBOUND\nLORD ON JUGGERNAUT\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nRend and Tear\n\nEach time a model in this unit makes a melee attack that targets a MONSTER or VEHICLE unit, until the end of the phase, improve the Damage characteristic of that attack by 1.\n\nSTATS\n55%\nof World Eaters lists, 1.2 per list\n#3\nmost-taken in faction\n65%\nfrom 54% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nMost often led by\nSLAUGHTERBOUND\nLORD INVOCATUS\nLORD ON JUGGERNAUT\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nSLAUGHTERBOUND\nKH\u00c2RN THE BETRAYER\nEIGHTBOUND",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Exalted Eightbound Champion 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Exalted Eightbound Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Exalted Eightbound 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Exalted Eightbound",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:exalted-eightbound:app-data-1008",
+      "observed_at": "2026-12-13T13:52:13.873Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nExalted Eightbound Champion 40mm\n\nInvulnerable save: 5+\n\n10\"\n6\n3+\n3\n6+\n1\nExalted Eightbound 40mm\n\nInvulnerable save: 5+\n\n10\"\n6\n3+\n3\n6+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainblades\nANTI-MONSTER 3+\nANTI-VEHICLE 3+\n4\n3+\n8\n-3\n2\nKEYWORDS\nCHAOS\nDAEMON\nEXALTED EIGHTBOUND\nINFANTRY\nKHORNE\nPOSSESSED\nCOSTS\n3 models\n135 pts\n6 models\n270 pts\n3rd+ in your army\n+15 pts\nUNIT COMPOSITION\n1 Exalted Eightbound Champion\n2-5 Exalted Eightbound\n\nEvery model Is equipped with: chainblades.\n\nLed by\nLORD INVOCATUS\nSLAUGHTERBOUND\nLORD ON JUGGERNAUT\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nRend and Tear\n\nEach time a model in this unit makes a melee attack that targets a MONSTER or VEHICLE unit, until the end of the phase, improve the Damage characteristic of that attack by 1.\n\nSTATS\n55%\nof World Eaters lists, 1.2 per list\n#3\nmost-taken in faction\n65%\nfrom 54% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nMost often led by\nSLAUGHTERBOUND\nLORD INVOCATUS\nLORD ON JUGGERNAUT\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nSLAUGHTERBOUND\nKH\u00c2RN THE BETRAYER\nEIGHTBOUND",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:world-eaters:datasheet:exalted-eightbound",
+      "source_observation_sha256": "6b58fba5b70fc027803cfa62ed36c331c4dcb6b30f24f649601ab372b4e4c724",
+      "source_title": "Exalted Eightbound Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/exalted-eightbound",
+      "transcription_sha256": "1ea003520f0c99c090d63a2c70459431a0666afeed43fedcca6af772679b4673"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "c649ee8902559c0f9069380b41c505b4dad06d1fc62c19fda485697c9677760d",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nGoremongers\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nBlood Herald 32mm\n9\"\n4\n6+\n1\n7+\n1\nGoremongers 32mm\n9\"\n4\n6+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nAutopistol\nPISTOL\n12\"\n1\n4+\n3\n0\n1\nBlood harpoon\nASSAULT\nSUSTAINED HITS D3\n18\"\n1\n4+\n5\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainblade\nLANCE\n3\n4+\n3\n0\n1\nClose combat weapon\n2\n4+\n3\n0\n1\nKEYWORDS\nCHAOS\nGOREMONGERS\nGRENADES\nINFANTRY\nKHORNE\nCOSTS\n8 models\n70 pts\nUNIT COMPOSITION\n1 Blood Herald\n7 Goremongers\n\nEvery model is equipped with: autopistol; chainblade; close combat weapon.\n\nWARGEAR OPTIONS\n1 Goremonger\u2019s chainblade can be replaced with 1 autopistol.\n1 Goremonger\u2019s chainblade can be replaced with 1 blood harpoon.\nCORE ABILITIES\nINFILTRATORS\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nLoping Speed\n\nIn your opponent's Movement phase, if an enemy unit ends a move within 8\u201d of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to D6\u201d.\n\nSTATS\n20%\nof World Eaters lists\n#15\nmost-taken in faction\n26%\nfrom 22% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nOften taken with\nJAKHALS\nKHORNE BERZERKERS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER\nSLAUGHTERBOUND",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Blood Herald 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Blood Herald",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Goremongers 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Goremongers",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:goremongers:app-data-1008",
+      "observed_at": "2026-12-13T13:52:14.414Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nBlood Herald 32mm\n9\"\n4\n6+\n1\n7+\n1\nGoremongers 32mm\n9\"\n4\n6+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nAutopistol\nPISTOL\n12\"\n1\n4+\n3\n0\n1\nBlood harpoon\nASSAULT\nSUSTAINED HITS D3\n18\"\n1\n4+\n5\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainblade\nLANCE\n3\n4+\n3\n0\n1\nClose combat weapon\n2\n4+\n3\n0\n1\nKEYWORDS\nCHAOS\nGOREMONGERS\nGRENADES\nINFANTRY\nKHORNE\nCOSTS\n8 models\n70 pts\nUNIT COMPOSITION\n1 Blood Herald\n7 Goremongers\n\nEvery model is equipped with: autopistol; chainblade; close combat weapon.\n\nWARGEAR OPTIONS\n1 Goremonger\u2019s chainblade can be replaced with 1 autopistol.\n1 Goremonger\u2019s chainblade can be replaced with 1 blood harpoon.\nCORE ABILITIES\nINFILTRATORS\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nLoping Speed\n\nIn your opponent's Movement phase, if an enemy unit ends a move within 8\u201d of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to D6\u201d.\n\nSTATS\n20%\nof World Eaters lists\n#15\nmost-taken in faction\n26%\nfrom 22% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nOften taken with\nJAKHALS\nKHORNE BERZERKERS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER\nSLAUGHTERBOUND",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:world-eaters:datasheet:goremongers",
+      "source_observation_sha256": "f6562269797c047b1f8c683d515234ed08ea49ac3985f23e6f8f9a4dbaa48cda",
+      "source_title": "Goremongers Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/goremongers",
+      "transcription_sha256": "d9d5e5d5632505aa62a0ccc30917c6de63966fd87c39798d2dd743d20524c810"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "04efb7f93083dc3546475b337abdb3c29de4d8da4faa659d8c4bfe6b5dd4501c",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nForgefiend\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nForgefiend 120x92mm Oval Base\n\nInvulnerable save: 5+\n\n10\"\n10\n3+\n12\n6+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nEctoplasma cannon\nBLAST\nRAPID FIRE 1\n36\"\nD3\n4+\n10\n-3\n3\nHades autocannon\nRAPID FIRE 4\n36\"\n6\n4+\n8\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nForgefiend claws\n6\n3+\n6\n0\n1\nForgefiend jaws\n8\n3+\n7\n-1\n2\nKEYWORDS\nCHAOS\nDAEMON\nFORGEFIEND\nKHORNE\nVEHICLE\nWALKER\nCOSTS\n1 model\n150 pts\n3rd+ in your army\n+15 pts\nEctoplasma cannon\n+5 pts\nUNIT COMPOSITION\n1 Forgefiend\n\nThis model is equipped with: 2 Hades autocannons; 1 Forgefiend jaws.\n\nWARGEAR OPTIONS\nThis model\u2019s 2 Hades autocannons can be replaced with 2 ectoplasma cannons.\nThis model\u2019s Forgefiend jaws can be replaced with 1 ectoplasma cannon and 1 Forgefiend claws.\nCORE ABILITIES\nDEADLY DEMISE D3\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nFurious Onslaught\n\nEach time this model makes a ranged attack that targets the closest eligible target within 18\", you can re-roll the Hit roll.\n\nDAMAGED: 1-4 WOUNDS REMAINING\n\nWhile this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n26%\nof World Eaters lists, 1.5 per list\n#12\nmost-taken in faction\n27%\nfrom 25% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER\nANGRON",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Forgefiend 120x92mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Forgefiend",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:forgefiend:app-data-1008",
+      "observed_at": "2026-12-13T13:52:14.926Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nForgefiend 120x92mm Oval Base\n\nInvulnerable save: 5+\n\n10\"\n10\n3+\n12\n6+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nEctoplasma cannon\nBLAST\nRAPID FIRE 1\n36\"\nD3\n4+\n10\n-3\n3\nHades autocannon\nRAPID FIRE 4\n36\"\n6\n4+\n8\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nForgefiend claws\n6\n3+\n6\n0\n1\nForgefiend jaws\n8\n3+\n7\n-1\n2\nKEYWORDS\nCHAOS\nDAEMON\nFORGEFIEND\nKHORNE\nVEHICLE\nWALKER\nCOSTS\n1 model\n150 pts\n3rd+ in your army\n+15 pts\nEctoplasma cannon\n+5 pts\nUNIT COMPOSITION\n1 Forgefiend\n\nThis model is equipped with: 2 Hades autocannons; 1 Forgefiend jaws.\n\nWARGEAR OPTIONS\nThis model\u2019s 2 Hades autocannons can be replaced with 2 ectoplasma cannons.\nThis model\u2019s Forgefiend jaws can be replaced with 1 ectoplasma cannon and 1 Forgefiend claws.\nCORE ABILITIES\nDEADLY DEMISE D3\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nFurious Onslaught\n\nEach time this model makes a ranged attack that targets the closest eligible target within 18\", you can re-roll the Hit roll.\n\nDAMAGED: 1-4 WOUNDS REMAINING\n\nWhile this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n26%\nof World Eaters lists, 1.5 per list\n#12\nmost-taken in faction\n27%\nfrom 25% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER\nANGRON",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:world-eaters:datasheet:forgefiend",
+      "source_observation_sha256": "142c2e6bc0cd9da2b0fe84a27121a0ff7d518a11491b7d87247c86ce55148d36",
+      "source_title": "Forgefiend Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/forgefiend",
+      "transcription_sha256": "ad78f13a48306669261565f08bbcfbfe97b8c5fe416abf401708cc29e280d8b4"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "84b8f66d7865e98527787c1975815caad60beb9fa04f5113fe97d33efda6f4cd",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nBloodcrushers\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nBloodhunter 90 x 52.5mm Oval Base\n\nInvulnerable save: 5+\n\n10\"\n7\n3+\n4\n7+\n2\nBloodcrusher 90 x 52.5mm Oval Base\n\nInvulnerable save: 5+\n\n10\"\n7\n3+\n4\n7+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHellblade\n2\n3+\n5\n-2\n2\nJuggernaut\u2019s bladed horn\nEXTRA ATTACKS\nLANCE\n4\n4+\n6\n-1\n1\nKEYWORDS\nBLOODCRUSHERS\nCHAOS\nDAEMON\nKHORNE\nMOUNTED\nCOSTS\n3 models\n95 pts\n6 models\n210 pts\n3rd+ in your army\n+40 pts\nUNIT COMPOSITION\n1 Bloodhunter\n2-5 Bloodcrushers\n\nEvery model is equipped with: hellblade; Juggernaut\u2019s bladed horn.\n\nLed by\nSKULLMASTER\nBecome a supporter and remove ads\nWARGEAR OPTIONS\n1 Bloodcrusher that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.\n1 Bloodcrusher that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.\nWARGEAR\nDaemonic Icon\n\nModels in the bearer\u2019s unit have a Leadership characteristic of 6+.\n\nInstrument of Chaos\n\nAdd 1 to Charge rolls made for the bearer\u2019s unit.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nBrass Stampede\n\nEach time this unit ends a Charge move, select one enemy unit within Engagement Range of this unit and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers D3 mortal wounds.\n\nSTATS\n29%\nof Chaos Daemons lists, 1.6 per list\n#4\nmost-taken in faction\nIN ARMY LISTS\nPopular detachments\nBLOOD LEGION\nWARPTIDE\nCAVALCADE OF CHAOS\nMost often led by\nSKULLMASTER\nOften taken with\nBLOODLETTERS\nSKULLMASTER\nFLESH HOUNDS\nBLOODTHIRSTER\nBLOODMASTER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Bloodhunter 90 x 52.5mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Bloodhunter",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Bloodcrusher 90 x 52.5mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Bloodcrusher",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:bloodcrushers:app-data-1008",
+      "observed_at": "2026-12-13T14:11:35.326Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nBloodhunter 90 x 52.5mm Oval Base\n\nInvulnerable save: 5+\n\n10\"\n7\n3+\n4\n7+\n2\nBloodcrusher 90 x 52.5mm Oval Base\n\nInvulnerable save: 5+\n\n10\"\n7\n3+\n4\n7+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHellblade\n2\n3+\n5\n-2\n2\nJuggernaut\u2019s bladed horn\nEXTRA ATTACKS\nLANCE\n4\n4+\n6\n-1\n1\nKEYWORDS\nBLOODCRUSHERS\nCHAOS\nDAEMON\nKHORNE\nMOUNTED\nCOSTS\n3 models\n95 pts\n6 models\n210 pts\n3rd+ in your army\n+40 pts\nUNIT COMPOSITION\n1 Bloodhunter\n2-5 Bloodcrushers\n\nEvery model is equipped with: hellblade; Juggernaut\u2019s bladed horn.\n\nLed by\nSKULLMASTER\nBecome a supporter and remove ads\nWARGEAR OPTIONS\n1 Bloodcrusher that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.\n1 Bloodcrusher that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.\nWARGEAR\nDaemonic Icon\n\nModels in the bearer\u2019s unit have a Leadership characteristic of 6+.\n\nInstrument of Chaos\n\nAdd 1 to Charge rolls made for the bearer\u2019s unit.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nBrass Stampede\n\nEach time this unit ends a Charge move, select one enemy unit within Engagement Range of this unit and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers D3 mortal wounds.\n\nSTATS\n29%\nof Chaos Daemons lists, 1.6 per list\n#4\nmost-taken in faction\nIN ARMY LISTS\nPopular detachments\nBLOOD LEGION\nWARPTIDE\nCAVALCADE OF CHAOS\nMost often led by\nSKULLMASTER\nOften taken with\nBLOODLETTERS\nSKULLMASTER\nFLESH HOUNDS\nBLOODTHIRSTER\nBLOODMASTER",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:chaos-daemons:datasheet:bloodcrushers",
+      "source_observation_sha256": "9bed114b743e1e1f87a75ebf58ef03917868ee500448b9412bc3dbc4081c2b18",
+      "source_title": "Bloodcrushers Datasheet & Points \u2013 Chaos Daemons | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/bloodcrushers",
+      "transcription_sha256": "2f2a6805d88537b8642bdb25032ab790e68caa0f57670939e9dbf60afa8abadf"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "4089859ef868128c92313ac77d51c15c6060d6d001dff589bea6d40a9043c790",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nSeekers\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nHeartseeker 60 x 35.5mm Oval Base\n\nInvulnerable save: 5+\n\n14\"\n4\n7+\n2\n7+\n1\nSeeker 60 x 35.5mm Oval Base\n\nInvulnerable save: 5+\n\n14\"\n4\n7+\n2\n7+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nLashing tongue\nEXTRA ATTACKS\nLETHAL HITS\n2\n4+\n4\n0\n1\nSlashing claws\nDEVASTATING WOUNDS\n3\n3+\n4\n-1\n1\nKEYWORDS\nCHAOS\nDAEMON\nMOUNTED\nSEEKERS\nSLAANESH\nCOSTS\n5 models\n85 pts\n10 models\n155 pts\nUNIT COMPOSITION\n1 Heartseeker\n4-9 Seekers\n\nEvery model is equipped with: lashing tongue; slashing claws.\n\nWARGEAR OPTIONS\n1 Seeker that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.\n1 Seeker that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.\nWARGEAR\nDaemonic Icon\n\nModels in the bearer\u2019s unit have a Leadership characteristic of 6+.\n\nInstrument of Chaos\n\nAdd 1 to Charge rolls made for the bearer\u2019s unit.\n\nCORE ABILITIES\nDEEP STRIKE\nSCOUTS 9\"\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nUnholy Speed\n\nYou can re-roll Advance and Charge rolls made for this unit.\n\nSTATS\n7%\nof Chaos Daemons lists, 1.7 per list\n#37\nmost-taken in faction\nIN ARMY LISTS\nPopular detachments\nLEGION OF EXCESS\nWARPTIDE\nLORDS OF THE WARP\nOften taken with\nDAEMONETTES\nKEEPER OF SECRETS\nFIENDS\nINFERNAL ENRAPTURESS\nSHALAXI HELBANE",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Heartseeker 60 x 35.5mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Heartseeker",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Seeker 60 x 35.5mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Seeker",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:seekers:app-data-1008",
+      "observed_at": "2026-12-13T14:11:41.725Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nHeartseeker 60 x 35.5mm Oval Base\n\nInvulnerable save: 5+\n\n14\"\n4\n7+\n2\n7+\n1\nSeeker 60 x 35.5mm Oval Base\n\nInvulnerable save: 5+\n\n14\"\n4\n7+\n2\n7+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nLashing tongue\nEXTRA ATTACKS\nLETHAL HITS\n2\n4+\n4\n0\n1\nSlashing claws\nDEVASTATING WOUNDS\n3\n3+\n4\n-1\n1\nKEYWORDS\nCHAOS\nDAEMON\nMOUNTED\nSEEKERS\nSLAANESH\nCOSTS\n5 models\n85 pts\n10 models\n155 pts\nUNIT COMPOSITION\n1 Heartseeker\n4-9 Seekers\n\nEvery model is equipped with: lashing tongue; slashing claws.\n\nWARGEAR OPTIONS\n1 Seeker that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.\n1 Seeker that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.\nWARGEAR\nDaemonic Icon\n\nModels in the bearer\u2019s unit have a Leadership characteristic of 6+.\n\nInstrument of Chaos\n\nAdd 1 to Charge rolls made for the bearer\u2019s unit.\n\nCORE ABILITIES\nDEEP STRIKE\nSCOUTS 9\"\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nUnholy Speed\n\nYou can re-roll Advance and Charge rolls made for this unit.\n\nSTATS\n7%\nof Chaos Daemons lists, 1.7 per list\n#37\nmost-taken in faction\nIN ARMY LISTS\nPopular detachments\nLEGION OF EXCESS\nWARPTIDE\nLORDS OF THE WARP\nOften taken with\nDAEMONETTES\nKEEPER OF SECRETS\nFIENDS\nINFERNAL ENRAPTURESS\nSHALAXI HELBANE",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:chaos-daemons:datasheet:seekers",
+      "source_observation_sha256": "927b0d5aba605c5b8bfa86271baa283dbae87b5cd37fbac073a3c129eebdbcc2",
+      "source_title": "Seekers Datasheet & Points \u2013 Chaos Daemons | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/seekers",
+      "transcription_sha256": "e2582154a47e1a19bc0a00db5ff73e76e0e547854bffb1e0a427d2fb882c4446"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "38ba25bdef6866559ffb5105b8692eb090b8dad595c5567a3cf5da7ed4670cf6",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nFlamers\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nPyrocaster 32mm\n\nInvulnerable save: 4+\n\n9\"\n4\n7+\n3\n7+\n1\nFlamer 32mm\n\nInvulnerable save: 4+\n\n9\"\n4\n7+\n3\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nFlickering flames\nIGNORES COVER\nPSYCHIC\nTORRENT\n12\"\nD6\n-\n4\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nFlamer mouths\n3\n4+\n4\n0\n1\nKEYWORDS\nCHAOS\nDAEMON\nFLAMERS\nFLY\nINFANTRY\nTZEENTCH\nCOSTS\n3 models\n65 pts\n6 models\n130 pts\nUNIT COMPOSITION\n1 Pyrocaster\n2-5 Flamers\n\nEvery model is equipped with: Flickering Flames; Flamer mouths.\n\nLed by\nEXALTED FLAMER\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nBounding Leaps\n\nThis unit is eligible to shoot in a turn in which it Fell Back.\n\nSTATS\n16%\nof Chaos Daemons lists, 1.4 per list\n#18\nmost-taken in faction\nIN ARMY LISTS\nPopular detachments\nSCINTILLATING LEGION\nWARPTIDE\nDAEMONIC INCURSION\nMost often led by\nEXALTED FLAMER\nOften taken with\nPINK HORRORS\nLORD OF CHANGE\nSCREAMERS\nKAIROS FATEWEAVER\nEXALTED FLAMER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Pyrocaster 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Pyrocaster",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Flamer 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Flamer",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:flamers:app-data-1008",
+      "observed_at": "2026-12-13T14:11:42.118Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nPyrocaster 32mm\n\nInvulnerable save: 4+\n\n9\"\n4\n7+\n3\n7+\n1\nFlamer 32mm\n\nInvulnerable save: 4+\n\n9\"\n4\n7+\n3\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nFlickering flames\nIGNORES COVER\nPSYCHIC\nTORRENT\n12\"\nD6\n-\n4\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nFlamer mouths\n3\n4+\n4\n0\n1\nKEYWORDS\nCHAOS\nDAEMON\nFLAMERS\nFLY\nINFANTRY\nTZEENTCH\nCOSTS\n3 models\n65 pts\n6 models\n130 pts\nUNIT COMPOSITION\n1 Pyrocaster\n2-5 Flamers\n\nEvery model is equipped with: Flickering Flames; Flamer mouths.\n\nLed by\nEXALTED FLAMER\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nBounding Leaps\n\nThis unit is eligible to shoot in a turn in which it Fell Back.\n\nSTATS\n16%\nof Chaos Daemons lists, 1.4 per list\n#18\nmost-taken in faction\nIN ARMY LISTS\nPopular detachments\nSCINTILLATING LEGION\nWARPTIDE\nDAEMONIC INCURSION\nMost often led by\nEXALTED FLAMER\nOften taken with\nPINK HORRORS\nLORD OF CHANGE\nSCREAMERS\nKAIROS FATEWEAVER\nEXALTED FLAMER",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Versioned matched-play faction rules or datasheet; tournament companion scope.",
+      "source_id": "faction-app:chaos-daemons:datasheet:flamers",
+      "source_observation_sha256": "c6b871682ce809cd86206939f9e1c58ed57abe8a95cb8461a184401f5fbc22a0",
+      "source_title": "Flamers Datasheet & Points \u2013 Chaos Daemons | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/flamers",
+      "transcription_sha256": "359c25a56e3f21e06509e2086c60b706db217bfd3698377fcc6f71c4576b60db"
     }
   ],
   "official_sources": [
@@ -1842,7 +2332,18 @@
     "faction-app:chaos-daemons:datasheet:flesh-hounds",
     "faction-app:chaos-daemons:datasheet:plaguebearers",
     "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
-    "faction-app:chaos-daemons:datasheet:soul-grinder"
+    "faction-app:chaos-daemons:datasheet:soul-grinder",
+    "faction-app:world-eaters:datasheet:kharn-the-betrayer",
+    "faction-app:world-eaters:datasheet:slaughterbound",
+    "faction-app:world-eaters:datasheet:khorne-berzerkers",
+    "faction-app:world-eaters:datasheet:jakhals",
+    "faction-app:world-eaters:datasheet:eightbound",
+    "faction-app:world-eaters:datasheet:exalted-eightbound",
+    "faction-app:world-eaters:datasheet:goremongers",
+    "faction-app:world-eaters:datasheet:forgefiend",
+    "faction-app:chaos-daemons:datasheet:bloodcrushers",
+    "faction-app:chaos-daemons:datasheet:seekers",
+    "faction-app:chaos-daemons:datasheet:flamers"
   ],
   "version_evidence": {
     "observed_at": "2026-12-12T17:13:22.738Z",

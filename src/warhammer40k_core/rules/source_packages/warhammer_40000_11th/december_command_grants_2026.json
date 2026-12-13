@@ -56,6 +56,21 @@
         "timing_tags": []
       }
     },
+    "000001105": {
+      "strategic_commander": {
+        "ability_id": "000001105:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:skarbrand:strategic-commander",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
     "000001117": {
       "strategic_commander": {
         "ability_id": "000001117:strategic-commander",
@@ -84,9 +99,99 @@
         "timing_tags": []
       }
     },
+    "000001120": {
+      "strategic_commander": {
+        "ability_id": "000001120:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:lord-of-change:strategic-commander",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
+    "000001148": {
+      "strategic_commander": {
+        "ability_id": "000001148:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:belakor:strategic-commander",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
+    "000001465": {
+      "strategic_commander": {
+        "ability_id": "000001465:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:rotigus:strategic-commander",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
+    "000001648": {
+      "strategic_commander": {
+        "ability_id": "000001648:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:shalaxi-helbane:strategic-commander",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
+    "000002582": {
+      "strategic_commander": {
+        "ability_id": "000002582:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:bloodthirster:strategic-commander",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
     "000002621": {
       "strategic_commander": {
         "ability_id": "000002621:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:world-eaters:army-rules",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
+    "000002623": {
+      "strategic_commander": {
+        "ability_id": "000002623:strategic-commander",
         "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
         "name": "Strategic Commander",
         "parameter_tokens": [],
@@ -240,13 +345,41 @@
       "faction-app:aeldari:army-rules": "1a8a01f5a7d43b2e173b1907ff84d5cce1e79af37e25a9b1d433cb06536a14c2",
       "faction-app:aeldari:datasheet:autarch": "3204f4d7a4182805d93d2eb1d69721ff6ad2d8c6f5fced03a11a4aa3822ceda0"
     },
+    "000001105": {
+      "faction-app:chaos-daemons:army-rules": "ba51dbf84d0c3f8b44a529f5bc1aab74d309e523c4cab3005a61a109a0199947",
+      "faction-app:chaos-daemons:datasheet:skarbrand": "516f28e74dc1cae648d150f0e143e19acf8a272a464104cdb569a0162aa88bd6"
+    },
     "000001117": {
       "faction-app:chaos-daemons:army-rules": "ba51dbf84d0c3f8b44a529f5bc1aab74d309e523c4cab3005a61a109a0199947",
       "faction-app:chaos-daemons:datasheet:kairos-fateweaver": "8e976c5d6dad2f8571c8cc64cf9006610185d29a524c3feed5822ab0d168b6d4"
     },
+    "000001120": {
+      "faction-app:chaos-daemons:army-rules": "ba51dbf84d0c3f8b44a529f5bc1aab74d309e523c4cab3005a61a109a0199947",
+      "faction-app:chaos-daemons:datasheet:lord-of-change": "2d003e9dc61e8ef0b3974ae3084bef7215641e0da047c579c6d32eba786c7160"
+    },
+    "000001148": {
+      "faction-app:chaos-daemons:army-rules": "ba51dbf84d0c3f8b44a529f5bc1aab74d309e523c4cab3005a61a109a0199947",
+      "faction-app:chaos-daemons:datasheet:belakor": "e70f7153723cf3deaaf3f6e50710fd020fb764fb55a43437a26953e2a17f5987"
+    },
+    "000001465": {
+      "faction-app:chaos-daemons:army-rules": "ba51dbf84d0c3f8b44a529f5bc1aab74d309e523c4cab3005a61a109a0199947",
+      "faction-app:chaos-daemons:datasheet:rotigus": "405eb9311ff17ec2a47056fd39b3ada304b1791465c8d52fbc87df028d8439c9"
+    },
+    "000001648": {
+      "faction-app:chaos-daemons:army-rules": "ba51dbf84d0c3f8b44a529f5bc1aab74d309e523c4cab3005a61a109a0199947",
+      "faction-app:chaos-daemons:datasheet:shalaxi-helbane": "6acad1bc1352435fcb27823c8c23115e7c6cc4412fdc64bddef1989368b4f549"
+    },
+    "000002582": {
+      "faction-app:chaos-daemons:army-rules": "ba51dbf84d0c3f8b44a529f5bc1aab74d309e523c4cab3005a61a109a0199947",
+      "faction-app:chaos-daemons:datasheet:bloodthirster": "94b1004460d3b5e30604fba19995f6f65b26e83de308c3d4052a844f48d33a19"
+    },
     "000002621": {
       "faction-app:world-eaters:army-rules": "1269993dd70d68e459e598ba03a336bf9abc0d9ef90b36bd689a172773ddbe0f",
       "faction-app:world-eaters:datasheet:angron": "90ea51d38d1f4e7ee0ee87dba9bc11932a20a21fe570c08bbaf08472ba6fbbad"
+    },
+    "000002623": {
+      "faction-app:world-eaters:army-rules": "1269993dd70d68e459e598ba03a336bf9abc0d9ef90b36bd689a172773ddbe0f",
+      "faction-app:world-eaters:datasheet:lord-invocatus": "22ede19ac4b55de194be7cb2ca7f7695a1c8a938584f11de3fa6fd6c69262e13"
     },
     "000002624": {
       "faction-app:world-eaters:army-rules": "1269993dd70d68e459e598ba03a336bf9abc0d9ef90b36bd689a172773ddbe0f",
@@ -277,7 +410,7 @@
       "faction-app:aeldari:datasheet:prince-yriel": "7107e2e65e2b5e40df0b72ed33c198406dccad998d9fc5727d8e0a79e8723e99"
     }
   },
-  "source_catalog": "50211e3ae8788c1d47badc470d3e5b46b63bfc4956584726eeaf0b50ae0a67aa",
-  "source_manifest": "9bafa906e9d083d564b7ce5fe952464a847ff1950e2656303a674e7b25fbad25",
+  "source_catalog": "8358782503e0cc0c7e16b15de4e3ca6f3e37050b0da0b19d350b6184cb0e36cb",
+  "source_manifest": "7a961a3cd9c900dce5f4ede2e12fb2d0345181969dab6d50bd5eaf0802d80675",
   "tactical_source_rule_id": "gw-11e-december-errata-2026:tactical-leader"
 }

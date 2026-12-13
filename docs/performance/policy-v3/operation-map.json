@@ -47803,6 +47803,7 @@
         "_bind",
         "_check_commander",
         "test_angron_living_warlord_once_then_destroyed",
+        "test_december_warlord_command_grant",
         "test_exact_command_source_join",
         "test_native_commander_and_epic_challenge_accounting",
         "test_only_exact_grant_registers"

@@ -25,7 +25,7 @@ CORE_RULES_LEGACY_FORTY_K_APP_POLICY_ID = (
 )
 CORE_RULES_SOURCE_AUTHORITY_SCOPE: SourceAuthorityScope = "warhammer_40000_11th_core_rules"
 EXPECTED_SOURCE_AUTHORITY_REGISTRY_SHA256 = (
-    "79bff286f31c5c165a4d3696cf5751282f23f51917472e4566d05cfb483497d3"
+    "b51d3542c48c74a77d3a2588f07a82aad234ca24b3bc1ac74213b75124daad0f"
 )
 
 _REGISTRY_PATH = Path(__file__).with_name("source_authority_registry.json")
