@@ -3,17 +3,17 @@
   "family": "dice_sustained",
   "workload_id": "order96-sustained-d3-optional-wound-rerolls-v1",
   "base_revision": "1c2fe49bfb3147e0b7e27bb92b2d2ff86988270b",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d5fdb780ab7bab84a5e631e472b3574c8061113552c5127119714a46d296ec8e",
-  "head_input_digest": "d8a4987e812ed69097a2c20af2e8b0f2ac718eb8b2bf43c2a522dac2b194878a",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c035d8f2d7337806fce264944fa3d40ac27914586c88ce00287ac812e337c92f",
+  "head_input_digest": "4857f3ba1aeb35108d7fec478ec3e3ec1dba47004f8a90567d2100098ebaca7a",
   "budget_profile": "current-change-relative-v1",
   "base": {
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
     "workload_sha256": "fc4fe1423d4864d251bf8f5b2c1eaf305b4f21a358cc668c8b5a20c166f75daf",
-    "fixture_sha256": "539ca7ce83c36a23443eb825d4b2f755632cf277f0394f7e31295e9eab759d1d",
+    "fixture_sha256": "c65839d6fa07b889c30ba07cd7846799604dcfa1970e6cab52c6fb5702e1aa19",
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:62e1465762e748471605abad1a1c4ade19de001bcebde2ce7883dc7a08ddbf26",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
-      "memory_bytes": 67359367168,
+      "memory_bytes": 67359383552,
       "logical_cpus": 64,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
@@ -24,43 +24,43 @@
     "coverage": false,
     "samples": {
       "shooting/false": [
-        1.9763306020000755,
-        1.8752391379999835,
-        1.9263303540000152,
-        1.9065275839999458,
-        1.9471201630000223
+        2.0644924719999835,
+        1.968444042000101,
+        1.9866887359999055,
+        2.0107980679999855,
+        2.003174898999987
       ],
       "shooting/true": [
-        1.9311792229999583,
-        1.928011475000062,
-        1.9306152420000444,
-        1.9426091939999424,
-        1.96049769199999
+        2.0687618919996567,
+        2.0499563360003776,
+        2.027855370999987,
+        2.0307357399997272,
+        2.034057698000197
       ],
       "fight/false": [
-        2.939200706000065,
-        2.9522194930000296,
-        2.9873416509999515,
-        2.9532742500000495,
-        2.9296366680000574
+        2.977921660999982,
+        2.966790797000158,
+        3.06864610599996,
+        3.008155434999935,
+        2.9906608699998287
       ],
       "fight/true": [
-        3.282697885999937,
-        3.1987287400000923,
-        3.1795393479999348,
-        3.1751632240000163,
-        3.146719823000012
+        3.398979751999832,
+        3.2931728980001935,
+        3.2560636009998234,
+        3.299787126999945,
+        3.247700135999821
       ]
     }
   },
   "head": {
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
     "workload_sha256": "fc4fe1423d4864d251bf8f5b2c1eaf305b4f21a358cc668c8b5a20c166f75daf",
-    "fixture_sha256": "539ca7ce83c36a23443eb825d4b2f755632cf277f0394f7e31295e9eab759d1d",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d5fdb780ab7bab84a5e631e472b3574c8061113552c5127119714a46d296ec8e",
+    "fixture_sha256": "c65839d6fa07b889c30ba07cd7846799604dcfa1970e6cab52c6fb5702e1aa19",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c035d8f2d7337806fce264944fa3d40ac27914586c88ce00287ac812e337c92f",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
-      "memory_bytes": 67359367168,
+      "memory_bytes": 67359383552,
       "logical_cpus": 64,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
@@ -71,32 +71,32 @@
     "coverage": false,
     "samples": {
       "shooting/false": [
-        2.055615100000068,
-        1.927195920000031,
-        1.9554377780000323,
-        1.9134340670000256,
-        1.9278821410000546
+        2.345353710999916,
+        2.0294157610001093,
+        1.9910944690000179,
+        2.0011533850001797,
+        2.056201860999863
       ],
       "shooting/true": [
-        2.019908317999807,
-        2.0405698449999363,
-        2.0995466740000666,
-        2.023952409000003,
-        1.976086978000012
+        2.1168785180002487,
+        2.147442994999892,
+        2.0825210870002593,
+        2.036504710000372,
+        2.005256954000288
       ],
       "fight/false": [
-        2.9032147250002254,
-        2.9027112090000173,
-        2.871487442999978,
-        2.911649982999961,
-        2.9491805360000853
+        3.033235887000046,
+        3.0211698109997087,
+        3.067303491000075,
+        3.051731729000039,
+        3.0362963530001252
       ],
       "fight/true": [
-        3.2682630060000974,
-        3.188522493000164,
-        3.210568490000014,
-        3.18783583000004,
-        3.174597133000134
+        3.3429631149997476,
+        3.2253287620001174,
+        3.260064616999898,
+        3.2974467560002267,
+        3.2575536519998423
       ]
     }
   },
