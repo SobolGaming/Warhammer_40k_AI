@@ -4889,8 +4889,7 @@
         "src/warhammer40k_core/engine/active_player_boundary_history.py"
       ],
       "owners": [
-        "_fold_scopes",
-        "active_player_authority_before_event"
+        "_fold_scopes"
       ],
       "families": [
         "fight_selection_reconstruction"
@@ -49192,6 +49191,19 @@
       ],
       "sensitive": false,
       "mandatory": false
+    },
+    "queue9-ec-active-player-before-event": {
+      "paths": [
+        "src/warhammer40k_core/engine/active_player_boundary_history.py"
+      ],
+      "owners": [
+        "active_player_authority_before_event"
+      ],
+      "families": [
+        "fight_selection_reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

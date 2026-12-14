@@ -168,8 +168,10 @@ def _disembark_candidates_for_movement_unit(
         if assault_disembark_transport_movement_is_eligible(movement_status)
         else ((), ())
     )
-    if movement_status is TransportMovementStatus.ADVANCE:
-        from warhammer40k_core.engine.transport_reaction_policy import advance_disembark_source
+    if ordinary_mode is None:
+        from warhammer40k_core.engine.transport_reaction_policy import (
+            transport_rapid_movement_grant,
+        )
         from warhammer40k_core.engine.transport_disembark_state import (
             TransportRestrictionOverrideKind,
         )
@@ -177,13 +179,13 @@ def _disembark_candidates_for_movement_unit(
         transport = rules_unit_view_from_armies(
             armies=tuple(state.army_definitions), unit_instance_id=transport_id
         )
-        source = advance_disembark_source(transport)
-        if source is not None:
+        grant = transport_rapid_movement_grant(transport, movement_status)
+        if grant is not None:
             ordinary_mode = DisembarkModeKind.RAPID_DISEMBARK
             rapid_overrides = (
                 TransportRestrictionOverride(
-                    override_kind=TransportRestrictionOverrideKind.ALLOW_RAPID_AFTER_ADVANCE,
-                    source_rule_id=source,
+                    override_kind=TransportRestrictionOverrideKind.RAPID_MOVEMENT_GRANT,
+                    source_rule_id=grant.source_id,
                 ),
             )
     if ordinary_mode is not None:

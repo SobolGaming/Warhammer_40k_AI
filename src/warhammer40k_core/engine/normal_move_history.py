@@ -320,23 +320,23 @@ def normal_move_from_completion(state: GameState, event: EventRecord) -> NormalM
         from warhammer40k_core.engine.transport_disembark_state import (
             TransportRestrictionOverrideKind,
         )
-        from warhammer40k_core.engine.transport_reaction_policy import admits_advance_disembark
+        from warhammer40k_core.engine.transport_reaction_policy import rapid_movement_grant
 
         overrides = payload.get("restriction_overrides")
         if not isinstance(overrides, list) or not any(
             isinstance(o, dict)
             and o.get("override_kind")
-            == TransportRestrictionOverrideKind.ALLOW_RAPID_AFTER_ADVANCE.value
+            == TransportRestrictionOverrideKind.RAPID_MOVEMENT_GRANT.value
             for o in overrides
         ):
             return None
         if (
             len(overrides) != 1
             or not isinstance(overrides[0], dict)
-            or payload.get("transport_movement_status") != "advance"
             or payload.get("disembark_mode") != "rapid_disembark"
             or type(source := overrides[0].get("source_rule_id")) is not str
-            or not admits_advance_disembark(source)
+            or (grant := rapid_movement_grant(source)) is None
+            or payload.get("transport_movement_status") != grant.status.value
         ):
             raise GameLifecycleError("Normal Move disembark permission drifted.")
         source_kind = NormalMoveSourceKind.DISEMBARK

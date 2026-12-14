@@ -533,12 +533,14 @@ def _complete_rapid_disembark(
         PlacementProposalPayload,
         ProposalKind,
     )
+    from warhammer40k_core.engine.rules_units import rules_unit_view_from_armies
     from warhammer40k_core.engine.transport_disembark_state import (
         DisembarkModeKind,
         TransportMovementStatus,
         TransportRestrictionOverride,
         TransportRestrictionOverrideKind,
     )
+    from warhammer40k_core.engine.transport_reaction_policy import transport_rapid_movement_grant
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008
 
     restored = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
@@ -546,10 +548,21 @@ def _complete_rapid_disembark(
     state = restored.lifecycle.state
     assert state is not None
     army = state.army_definitions[0]
+    transport = rules_unit_view_from_armies(
+        armies=tuple(state.army_definitions), unit_instance_id=rhino
+    )
+    cargo_view = rules_unit_view_from_armies(
+        armies=tuple(state.army_definitions), unit_instance_id=passenger
+    )
+    grant = transport_rapid_movement_grant(transport, TransportMovementStatus.ADVANCE)
+    assert grant is not None
+    assert grant.source_id == ec_rhino_v1008.SOURCE
+    assert transport_rapid_movement_grant(transport, TransportMovementStatus.FALL_BACK) is None
+    assert transport_rapid_movement_grant(cargo_view, TransportMovementStatus.ADVANCE) is None
     offer = MovementProposalRequest.from_decision_request_payload(req.payload)
     assert offer.context is not None
     permit = TransportRestrictionOverride(
-        override_kind=TransportRestrictionOverrideKind.ALLOW_RAPID_AFTER_ADVANCE,
+        override_kind=TransportRestrictionOverrideKind.RAPID_MOVEMENT_GRANT,
         source_rule_id=ec_rhino_v1008.SOURCE,
     )
     assert offer.context.get("restriction_overrides", []) == (

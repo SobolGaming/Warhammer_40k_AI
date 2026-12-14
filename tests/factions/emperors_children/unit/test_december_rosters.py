@@ -206,14 +206,20 @@ def test_post_advance_disembark_rejects_fall_back_and_forged_source() -> None:
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008 as rhino
 
     permission = TransportRestrictionOverride(
-        TransportRestrictionOverrideKind.ALLOW_RAPID_AFTER_ADVANCE, rhino.SOURCE
+        TransportRestrictionOverrideKind.RAPID_MOVEMENT_GRANT, rhino.SOURCE
     )
+    with pytest.raises(GameLifecycleError, match="Invalid Rapid Disembark movement grant"):
+        validate_disembark_mode_status(
+            disembark_mode=DisembarkModeKind.ASSAULT_DISEMBARK,
+            transport_movement_status=TransportMovementStatus.ADVANCE,
+            restriction_overrides=(permission,),
+        )
     for status, override in (
         (TransportMovementStatus.FALL_BACK, permission),
         (TransportMovementStatus.NORMAL_MOVE, permission),
         (TransportMovementStatus.ADVANCE, replace(permission, source_rule_id="wrong-source")),
     ):
-        with pytest.raises(GameLifecycleError, match="Invalid post-Advance"):
+        with pytest.raises(GameLifecycleError, match="Invalid Rapid Disembark movement grant"):
             validate_disembark_mode_status(
                 disembark_mode=DisembarkModeKind.RAPID_DISEMBARK,
                 transport_movement_status=status,

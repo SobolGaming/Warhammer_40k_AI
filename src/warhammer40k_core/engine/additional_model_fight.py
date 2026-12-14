@@ -46,6 +46,7 @@ _DECLINED = "additional_model_fight_declined"
 
 def engaged_enemies(state: GameState, player_id: str, bearer: ModelInstance) -> tuple[str, ...]:
     from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
+    from warhammer40k_core.engine.physical_engagement import geometry_models_are_physically_engaged
 
     board = state.battlefield_state
     if board is None:
@@ -58,7 +59,7 @@ def engaged_enemies(state: GameState, player_id: str, bearer: ModelInstance) -> 
     origin = geometry_model_for_placement(
         model=bearer, placement=board.model_placement_by_id(bearer.model_instance_id)
     )
-    policy = state.runtime_ruleset_descriptor().engagement_policy
+    descriptor = state.runtime_ruleset_descriptor()
     return tuple(
         sorted(
             model.model_instance_id
@@ -68,12 +69,14 @@ def engaged_enemies(state: GameState, player_id: str, bearer: ModelInstance) -> 
             for model in unit.own_models
             if model.is_alive
             and scenario.model_is_present_on_battlefield(model.model_instance_id)
-            and origin.is_within_engagement_range(
-                geometry_model_for_placement(
-                    model=model, placement=board.model_placement_by_id(model.model_instance_id)
+            and geometry_models_are_physically_engaged(
+                first_models=(origin,),
+                second_models=(
+                    geometry_model_for_placement(
+                        model=model, placement=board.model_placement_by_id(model.model_instance_id)
+                    ),
                 ),
-                horizontal_inches=policy.horizontal_inches,
-                vertical_inches=policy.vertical_inches,
+                ruleset_descriptor=descriptor,
             )
         )
     )
