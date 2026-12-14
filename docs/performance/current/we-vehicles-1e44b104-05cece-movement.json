@@ -1,0 +1,68 @@
+{
+  "policy": "rules-engine-performance-v3",
+  "family": "movement",
+  "workload_id": "order80-normal-move-occurrence-v1",
+  "base_revision": "1e44b1049f3c99ac73b4ebae3633bec8171e1629",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:05cece33a0f627a3cae6756db9c9fa72559bde0441b25cf9cce5c0ff9ad2a440",
+  "head_input_digest": "09d2edab8de17f1e1383f60d2622beb4688dacb55d87b962b19ba8adc8860723",
+  "budget_profile": "current-change-relative-v1",
+  "base": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ab1599e606821c5dfbe4a1460601bf7b2dc7b6380f3e1579be20bdd35feb2b3d",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 137327259648,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.5",
+      "logical_cpus": 64,
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "workload_sha256": "1af0bb7fa3733e4e31b8fa73f35839956e2ef5d2e952e6e378c2639ea9dd0427",
+    "fixture_sha256": "4dc7348d9838462fbc3ab553389c28267abfb49ecae7f493bf2c82a9938e058e",
+    "samples": {
+      "finite": [
+        1.9096879999851808,
+        1.8026392000028864,
+        1.8132230000046548
+      ],
+      "parameterized": [
+        1.6146937000157777,
+        1.601884500007145,
+        1.6011312999762595
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false
+  },
+  "head": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:05cece33a0f627a3cae6756db9c9fa72559bde0441b25cf9cce5c0ff9ad2a440",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 137327259648,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.5",
+      "logical_cpus": 64,
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "workload_sha256": "1af0bb7fa3733e4e31b8fa73f35839956e2ef5d2e952e6e378c2639ea9dd0427",
+    "fixture_sha256": "4dc7348d9838462fbc3ab553389c28267abfb49ecae7f493bf2c82a9938e058e",
+    "samples": {
+      "finite": [
+        1.8747557000024244,
+        1.8176783999952022,
+        1.7940730999980588
+      ],
+      "parameterized": [
+        1.6170796999940649,
+        1.5923517000046559,
+        1.5834456000011414
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false
+  },
+  "historical_failures": []
+}
