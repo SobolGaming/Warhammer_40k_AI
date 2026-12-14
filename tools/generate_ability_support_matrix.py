@@ -4416,11 +4416,21 @@ def _chaos_daemons_support_markdown(
     ):
         raise ValueError("Chaos Daemons detachment rules differ from the reviewed inventory.")
     status = {"Full": "Supported", "Partial": "Partial", "None": "Missing"}
-    rules = [
-        (d.detachment, name, status[d.overall])
-        for d in detachments
-        for name in names[d.detachment_id]
-    ]
+    detachments_by_status: list[tuple[str, str, str]] = []
+    rules: list[tuple[str, str, str]] = []
+    for d in detachments:
+        supported = status[d.overall]
+        if d.detachment_id == "shadow-legion":
+            # The earlier inventory grouped three headings under the detachment name.
+            # Only an opt-in overlay implements December Penumbral Puppetry.
+            rules.append((d.detachment, "Thralls of the First Prince", supported))
+            rules.append((d.detachment, "Keywords", supported))
+            if supported == "Supported":
+                supported = "Partial"
+            rules.append((d.detachment, "First Prince of Chaos", supported))
+        else:
+            rules.extend((d.detachment, name, supported) for name in names[d.detachment_id])
+        detachments_by_status.append(("", d.detachment, supported))
 
     def options(rows: tuple[Phase17ECoverageRow, ...]) -> list[tuple[str, str, str]]:
         return sorted(
@@ -4440,9 +4450,12 @@ def _chaos_daemons_support_markdown(
         ]
         for d in catalog.datasheets
     }
-    for d in catalog.datasheets:
-        if d.attachment_eligibilities and d.datasheet_id not in leader_ids:
-            gaps[d.datasheet_id].append("Leader attachment")
+    for sheet in catalog.datasheets:
+        if sheet.attachment_eligibilities and sheet.datasheet_id not in leader_ids:
+            gaps[sheet.datasheet_id].append("Leader attachment")
+    # The v1008 foot Prince is outside the two roster catalogs. Its earlier
+    # Stealth aura does not establish the new shooter-selection window.
+    gaps["000001149"] = ["Prince of Darkness"]
     coverage = {
         "All consumed": "Supported",
         "IR parsed; host needed": "Partial",
@@ -4460,7 +4473,7 @@ def _chaos_daemons_support_markdown(
         for row in sorted(group.rows, key=lambda r: r.datasheet)
     ]
     sections = (
-        ("Detachments", "", [("", d.detachment, status[d.overall]) for d in detachments]),
+        ("Detachments", "", detachments_by_status),
         ("Detachment rules", "Detachment", rules),
         ("Enhancements", "Detachment", options(enhancements)),
         ("Stratagems", "Detachment", options(stratagems)),
@@ -4493,7 +4506,7 @@ def _chaos_daemons_support_markdown(
             "",
             "## Source",
             "",
-            "[Chaos Daemons faction pack \u00b7 9 December 2026]"
+            "[Chaos Daemons faction pack v1.3, 9 December 2026]"
             "(https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_"
             "chaos_daemons-rvibmnb3g1-t9nu1ouxda.pdf). "
             "The simulator uses App data v1008 and December MFM v1.7. "
@@ -4504,6 +4517,9 @@ def _chaos_daemons_support_markdown(
             "- Cavalcade Shadow Bloodthirster (1,995 points) and Monster Mash (1,990 points) "
             "can muster and deploy on Take and Hold vs Purge the Foe, layout 1. "
             "Full-game support remains unverified. Check the session's `capability_manifest`.",
+            "- Shadow Legion needs `candidate:40k-app:v1008:shadow-legion` for December "
+            "Penumbral Puppetry. The foot Daemon Prince still lacks the updated "
+            "Prince of Darkness trigger when an enemy is selected to shoot.",
             "- Heights are representative. Skullmaster uses 68 mm and both Daemonette profiles "
             "use 40 mm. Raised Icons have no separate height adjustment.",
             "- Exalted Flamer and Feculent Gnarlmaw need their opt-in catalogs. "

@@ -165,11 +165,15 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Unit Datasheet Source Treatments" not in document
     assert "Earlier rule tests" in document
     assert "Infected Outbreak" in document
-    assert "| [Detachments](#detachments) | 9 | 0 | 0 |" in document
-    assert "| [Detachment rules](#detachment-rules) | 11 | 0 | 0 |" in document
+    assert "candidate:40k-app:v1008:shadow-legion" in document
+    assert "Thralls of the First Prince<br>Keywords | First Prince of Chaos | None" in document
+    assert "Prince of Darkness trigger" in document
+    assert " | Daemon Prince of Chaos | None |" in document
+    assert "| [Detachments](#detachments) | 8 | 1 | 0 |" in document
+    assert "| [Detachment rules](#detachment-rules) | 12 | 1 | 0 |" in document
     assert "| [Enhancements](#enhancements) | 29 | 0 | 0 |" in document
     assert "| [Stratagems](#stratagems) | 46 | 0 | 0 |" in document
-    assert "| [Unit datasheets](#unit-datasheets) | 32 | 21 | 0 |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 31 | 22 | 0 |" in document
     reviews = {r.datasheet_id: r for g in _chaos_daemons_datasheet_review_groups() for r in g.rows}
     beast = reviews["000001134"]
     assert "Grotesque Regeneration restores" in beast.supported_semantics
