@@ -733,6 +733,7 @@ def advance_fight_phase_body(
         )
     if fight_state.current_step is FightPhaseStepKind.PILE_IN:
         return _advance_fight_movement_step(
+            handler=handler,
             state=state,
             decisions=decisions,
             policy=policy,
@@ -792,6 +793,7 @@ def advance_fight_phase_body(
         )
     if fight_state.current_step is FightPhaseStepKind.CONSOLIDATE:
         return _advance_fight_movement_step(
+            handler=handler,
             state=state,
             decisions=decisions,
             policy=policy,
@@ -1021,8 +1023,46 @@ def _fight_activation_ability_window_resolved(
     return False
 
 
+def consolidation_start_context(state: GameState) -> StratagemEligibilityContext | None:
+    fight = state.fight_phase_state
+    if (
+        state.current_battle_phase is not BattlePhase.FIGHT
+        or fight is None
+        or fight.current_step is not FightPhaseStepKind.CONSOLIDATE
+        or fight.consolidate_state is None
+        or fight.active_activation is not None
+        or fight.pending_completed_attack_sequence is not None
+    ):
+        return None
+    movement = fight.consolidate_state
+    eligible = _eligible_fight_movement_unit_ids(
+        state=state,
+        fight_state=fight,
+        policy=state.runtime_ruleset_descriptor().fight_policy,
+        step=FightPhaseStepKind.CONSOLIDATE,
+        player_id=movement.next_player_id,
+    )
+    uid = next((u for u in eligible if u not in movement.completed_unit_ids), None)
+    if uid is None:
+        return None
+    return _consolidation_context(state, movement.next_player_id, uid)
+
+
+def _consolidation_context(
+    state: GameState, player_id: str, uid: str
+) -> StratagemEligibilityContext:
+    return StratagemEligibilityContext.from_state(
+        state=state,
+        player_id=player_id,
+        trigger_kind=TimingTriggerKind.BEFORE_UNIT_STARTS_MOVE,
+        timing_window_id=f"consolidate:{state.battle_round}:{state.active_player_id}:{uid}",
+        trigger_payload={"consolidating_unit_ids": [uid]},
+    )
+
+
 def _advance_fight_movement_step(
     *,
+    handler: FightPhaseHandler,
     state: GameState,
     decisions: DecisionController,
     policy: FightPolicyDescriptor,
@@ -1041,6 +1081,31 @@ def _advance_fight_movement_step(
         unit_id for unit_id in eligible_unit_ids if unit_id not in movement_state.completed_unit_ids
     )
     if remaining_unit_ids:
+        if step is FightPhaseStepKind.CONSOLIDATE:
+            from warhammer40k_core.engine.stratagems_requests import (
+                request_phase_stratagem_opportunity,
+            )
+
+            records = tuple(
+                r
+                for r in handler.stratagem_index.records_for(
+                    TimingTriggerKind.BEFORE_UNIT_STARTS_MOVE
+                )
+                if not r.disabled and r.definition.timing.phase is BattlePhase.FIGHT
+            )
+            if records:
+                window = request_phase_stratagem_opportunity(
+                    state=state,
+                    decisions=decisions,
+                    cost_modifiers=handler.stratagem_cost_modifier_registry,
+                    records=records,
+                    context=_consolidation_context(
+                        state, movement_state.next_player_id, remaining_unit_ids[0]
+                    ),
+                    status="consolidation_start",
+                )
+                if window is not None:
+                    return window
         return request_fight_movement(
             state=state,
             decisions=decisions,

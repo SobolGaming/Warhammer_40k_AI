@@ -61,6 +61,14 @@ def required_charge_target_unit_instance_ids(
             unit_instance_id=requested_unit_id,
         )
     )
+    phase = state.charge_phase_state
+    source = None if phase is None else phase.interruption
+    if (
+        source is not None
+        and source.unit_instance_id == requested_unit_id
+        and source.required_target_id is not None
+    ):
+        required_ids.add(source.required_target_id)
     for effect in state.persisting_effects_for_unit(requested_unit_id):
         payload = effect.effect_payload
         if not isinstance(payload, dict):

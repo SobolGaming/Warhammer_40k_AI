@@ -1585,6 +1585,9 @@ def _record_fights_first_effect_if_needed(
     turn_player_id = state.active_player_id
     if turn_player_id is None:
         raise GameLifecycleError("Charge bonus requires the current turn owner.")
+    phase = state.charge_phase_state
+    source = None if phase is None else phase.interruption
+    no_bonus = source is not None and not source.grants_charge_bonus
     effect = PersistingEffect(
         effect_id=f"{result.result_id}:charge:fights-first",
         source_rule_id="core-rules:charge:fights-first",
@@ -1598,6 +1601,7 @@ def _record_fights_first_effect_if_needed(
         ),
         effect_payload={
             "effect_kind": FIGHTS_FIRST_CHARGE_EFFECT_KIND,
+            **({"charge_bonus_suppressed": True} if no_bonus else {}),
             "proposal_request_id": proposal_request.request_id,
             "decision_result_id": result.result_id,
         },

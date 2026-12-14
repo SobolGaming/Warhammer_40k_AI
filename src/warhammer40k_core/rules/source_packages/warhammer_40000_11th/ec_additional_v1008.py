@@ -16,6 +16,23 @@ from warhammer40k_core.rules.faction_source_governance import (
     validate_faction_source_audit_bytes,
 )
 from warhammer40k_core.rules.faction_source_package import faction_source_package_from_audit
+from warhammer40k_core.rules.parsed_tokens import TextSpan
+from warhammer40k_core.rules.rule_ir import (
+    RuleClause,
+    RuleCondition,
+    RuleConditionKind,
+    RuleDuration,
+    RuleDurationKind,
+    RuleEffectKind,
+    RuleEffectSpec,
+    RuleIR,
+    RuleParameter,
+    RuleTargetKind,
+    RuleTargetSpec,
+    RuleTrigger,
+    RuleTriggerKind,
+)
+from warhammer40k_core.rules.rule_templates import GRANT_ABILITY_TEMPLATE_ID
 from warhammer40k_core.rules.source_evidence import RuleSourcePackage
 from warhammer40k_core.rules.source_packages.artifact_loader import package_artifact_bytes
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12 as december
@@ -69,8 +86,98 @@ CRUEL_BLADESMAN = Card(
     "Until the end of the phase, improve the Armour Penetration characteristic of melee "
     "weapons equipped by models in your unit by 1.",
 )
-PEERLESS_CARDS = (CRUEL_BLADESMAN, DEFT_PARRY)
+DEATH_ECSTASY = Card(
+    PEERLESS,
+    "DEATH ECSTASY",
+    DEFT_PARRY.target,
+    "Fight phase, just after an enemy unit has selected its targets.",
+    "Until the end of the phase, each time a model in your unit is destroyed, if that model "
+    "has not fought this phase, do not remove it from play. The destroyed model can fight "
+    "after the attacking unit has finished making its attacks, and is then removed from play.",
+    command_point_cost=2,
+)
+CUT_DOWN_THE_WEAK = Card(
+    PEERLESS,
+    "CUT DOWN THE WEAK",
+    "One EMPEROR\u2019S CHILDREN unit from your army (you can only select a VEHICLE if it is "
+    'a WALKER) that is within 6" of that enemy unit and would be eligible to declare a charge '
+    "against that enemy unit if it were your Charge phase.",
+    "Your opponent\u2019s Movement phase, just after an enemy unit Falls Back.",
+    "Your unit can declare a charge. When doing so, you must select that enemy unit as a "
+    "target of that charge, and your unit does not receive a Charge bonus this turn.",
+    command_point_cost=2,
+)
+INCESSANT_VIOLENCE = Card(
+    PEERLESS,
+    "INCESSANT VIOLENCE",
+    "That EMPEROR\u2019S CHILDREN unit.",
+    "Fight phase, just before an EMPEROR\u2019S CHILDREN unit from your army Consolidates.",
+    "Until the end of the phase, each time a model in your unit makes a Consolidation move, "
+    'it can move up to 6" instead of up to 3", provided your unit ends that Consolidation '
+    "move within Engagement Range of one or more enemy units.",
+)
+PEERLESS_CARDS = (CRUEL_BLADESMAN, CUT_DOWN_THE_WEAK, DEATH_ECSTASY, DEFT_PARRY, INCESSANT_VIOLENCE)
 RULES = {PEERLESS: "exquisite-swordsmanship", RAPID: "mechanised-murder"}
+
+
+BLINDING_SPEED_SOURCE_ID = f"{PREFIX}:{PEERLESS}:blinding-speed"
+PEERLESS_ENHANCEMENTS = ("blinding-speed", "distortion", "faultless-opportunist")
+
+
+def blinding_speed_rule_ir() -> RuleIR:
+    text = (
+        "EMPEROR\u2019S CHILDREN model only. Once per battle, at the start of the Fight phase, "
+        "the bearer can use this Enhancement. If it does, until the end of the phase, "
+        "models in the bearer\u2019s unit have the Fights First ability."
+    )
+    span = TextSpan(text=text, start=0, end=len(text))
+    return RuleIR(
+        rule_id=f"{BLINDING_SPEED_SOURCE_ID}:rule",
+        source_id=BLINDING_SPEED_SOURCE_ID,
+        normalized_text=text,
+        parser_version="v1008-reviewed",
+        clauses=(
+            RuleClause(
+                clause_id="blinding-speed-fight-start",
+                template_id=GRANT_ABILITY_TEMPLATE_ID,
+                source_span=span,
+                trigger=RuleTrigger(
+                    RuleTriggerKind.TIMING_WINDOW,
+                    span,
+                    (
+                        RuleParameter("edge", "start"),
+                        RuleParameter("phase", "fight"),
+                        RuleParameter("optional", True),
+                    ),
+                ),
+                target=RuleTargetSpec(RuleTargetKind.THIS_UNIT, span),
+                conditions=(
+                    RuleCondition(
+                        RuleConditionKind.FREQUENCY_LIMIT,
+                        span,
+                        (
+                            RuleParameter("activation_kind", "optional_ability_use"),
+                            RuleParameter("scope", "battle"),
+                            RuleParameter("max_uses", 1),
+                            RuleParameter("usage_subject", "bearer"),
+                        ),
+                    ),
+                ),
+                effects=(
+                    RuleEffectSpec(
+                        RuleEffectKind.GRANT_ABILITY,
+                        span,
+                        (RuleParameter("ability", "fights_first"),),
+                    ),
+                ),
+                duration=RuleDuration(
+                    RuleDurationKind.UNTIL_TIMING_ENDPOINT,
+                    span,
+                    (RuleParameter("endpoint", "phase"),),
+                ),
+            ),
+        ),
+    )
 
 
 def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
@@ -78,12 +185,12 @@ def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
     faction_package()
     faction = december.source_package().faction_by_id(FACTION)
     rows = tuple(row for row in faction.detachments if row.detachment_id in RULES)
-    (distortion,) = (
+    options = tuple(
         option
         for row in rows
         if row.detachment_id == PEERLESS
         for option in row.enhancements
-        if option.enhancement_id == "distortion"
+        if option.enhancement_id in PEERLESS_ENHANCEMENTS
     )
     return replace(
         base,
@@ -106,9 +213,7 @@ def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
                     else (),
                     detachment_point_cost=row.detachment_point_cost,
                     force_disposition_ids=row.allowed_force_disposition_ids,
-                    enhancement_ids=(distortion.enhancement_id,)
-                    if row.detachment_id == PEERLESS
-                    else (),
+                    enhancement_ids=PEERLESS_ENHANCEMENTS if row.detachment_id == PEERLESS else (),
                 )
                 for row in rows
             ),
@@ -120,19 +225,22 @@ def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
                     stratagem_id=card.key,
                     name=card.name,
                     source_id=card.source_id,
-                    command_point_cost=1,
+                    command_point_cost=card.command_point_cost,
                 )
                 for card in PEERLESS_CARDS
             ),
         ),
         enhancements=(
             *base.enhancements,
-            EnhancementDefinition(
-                enhancement_id=distortion.enhancement_id,
-                name=distortion.name,
-                points=distortion.points,
-                source_id=distortion.source_id,
-                target_required_faction_keywords=("EMPEROR'S CHILDREN",),
+            *(
+                EnhancementDefinition(
+                    enhancement_id=option.enhancement_id,
+                    name=option.name,
+                    points=option.points,
+                    source_id=option.source_id,
+                    target_required_faction_keywords=("EMPEROR'S CHILDREN",),
+                )
+                for option in options
             ),
         ),
     )

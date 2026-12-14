@@ -873,6 +873,7 @@ def _generic_rule_ir_stratagem_unavailable_reason(
             context=context,
             target_unit_id=target_unit_id,
             trigger_range=effect_payload[TRIGGER_RANGE],
+            metadata=effect_payload,
         )
     effect_selection_battle_shock_key = _optional_generic_metadata_identifier(
         effect_payload,

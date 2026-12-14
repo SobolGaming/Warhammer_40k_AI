@@ -407,6 +407,8 @@ class ChargeInterruption:
     suspended_phase: ChargePhaseState | None
     movement_source_player_id: str | None = None
     movement_source_event_id: str | None = None
+    required_target_id: str | None = None
+    grants_charge_bonus: bool = True
 
     @property
     def turn_player_id(self) -> str:
@@ -421,6 +423,15 @@ class ChargeInterruption:
     def __post_init__(self) -> None:
         for name in ("source_id", "source_request_id", "source_result_id", "unit_instance_id"):
             _validate_identifier(name, getattr(self, name))
+        if type(self.grants_charge_bonus) is not bool:
+            raise GameLifecycleError("Charge bonus permission must be a boolean.")
+        if self.required_target_id is not None:
+            _validate_identifier("required_target_id", self.required_target_id)
+            if (
+                self.allowed_target_ids is not None
+                and self.required_target_id not in self.allowed_target_ids
+            ):
+                raise GameLifecycleError("Required Charge target is outside its allowed pool.")
         if self.suspended_phase is None:
             _validate_identifier("movement_source_player_id", self.movement_source_player_id)
             _validate_identifier("movement_source_event_id", self.movement_source_event_id)
@@ -430,6 +441,8 @@ class ChargeInterruption:
             or not self.suspended_phase.phase_complete
             or self.movement_source_player_id is not None
             or self.movement_source_event_id is not None
+            or self.required_target_id is not None
+            or not self.grants_charge_bonus
         ):
             raise GameLifecycleError("Charge interruption requires a completed ordinary Charge.")
         if (
@@ -462,6 +475,12 @@ class ChargeInterruption:
                     if self.allowed_target_ids is None
                     else list(self.allowed_target_ids),
                     "target_range_inches": self.target_range_inches,
+                    **(
+                        {"required_target_id": self.required_target_id}
+                        if self.required_target_id is not None
+                        else {}
+                    ),
+                    **({"grants_charge_bonus": False} if not self.grants_charge_bonus else {}),
                     "roll_limit": msgspec.to_builtins(self.roll_limit),
                     "suspended_phase": (
                         None if self.suspended_phase is None else self.suspended_phase.to_payload()
@@ -499,6 +518,8 @@ class ChargeInterruption:
             ),
             parsed.movement_source_player_id,
             parsed.movement_source_event_id,
+            parsed.required_target_id,
+            parsed.grants_charge_bonus,
         )
         if result.to_payload() != payload:
             raise GameLifecycleError("Charge interruption payload shape drift.")
@@ -516,6 +537,8 @@ class _ChargeInterruptionPayload(msgspec.Struct, frozen=True, forbid_unknown_fie
     suspended_phase: dict[str, object] | None
     movement_source_player_id: str | None = None
     movement_source_event_id: str | None = None
+    required_target_id: str | None = None
+    grants_charge_bonus: bool = True
 
 
 def _validate_charge_distance_states(values: object) -> tuple[ChargeDistanceState, ...]:

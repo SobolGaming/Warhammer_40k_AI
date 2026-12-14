@@ -7353,7 +7353,7 @@ def _emperors_children_december_support_rows() -> dict[tuple[str, str], SupportS
             documentation="December v1008 opt-in",
             tests="Mandatory choice, melee scope and activation expiry",
             overall="Full",
-            notes="Includes Distortion, Cruel Bladesman and Deft Parry.",
+            notes="Rise to the Challenge and Terrifying Spectacle remain source-only.",
         ),
         (EMPERORS_CHILDREN_FACTION_ID, "rapid-evisceration"): SupportSectionRow(
             subject="Rapid Evisceration",

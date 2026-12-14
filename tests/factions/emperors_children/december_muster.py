@@ -167,7 +167,11 @@ RAPID_LAYOUT = "disruption-vs-disruption-layout-2"
 PEERLESS_LAYOUT = "priority-assets-vs-priority-assets-layout-1"
 
 
-def paired_config(layout: str = "disruption-vs-priority-assets-layout-1") -> GameConfig:
+def paired_config(
+    layout: str = "disruption-vs-priority-assets-layout-1",
+    *,
+    peerless_enhancement: str = "distortion",
+) -> GameConfig:
     base_catalog, geometries = december.roster_catalog("court-of-slaughter")
     catalog = additional.detachment_catalog(base_catalog)
     base = player_army_list_from_json_bytes(december.roster_bytes("court-of-slaughter"))
@@ -188,7 +192,7 @@ def paired_config(layout: str = "disruption-vs-priority-assets-layout-1") -> Gam
             "priority-assets",
             _bare_units(base, catalog),
             base.attachment_declarations,
-            (("lord-exultant", "distortion"),),
+            (("lord-exultant", peerless_enhancement),),
         ),
     )
     rapid, peerless = rosters

@@ -487,7 +487,7 @@ def _paid(
     state = table.state
     state.battle_phase_index = state.battle_phase_sequence.index(phase)
     if not state.command_point_total(owner):
-        _grant_cp(state, player_id=owner, amount=1)
+        _grant_cp(state, player_id=owner, amount=definition.command_point_cost)
     opponent = table.unit(enemy)
     context = StratagemEligibilityContext.from_state(
         state=state,
@@ -883,12 +883,20 @@ def test_additional_source_identity(paired: Table) -> None:
     for row in catalog.detachments:
         if row.detachment_id in additional.RULES:
             assert row.stratagem_ids == (
-                ("cruel-bladesman", "deft-parry")
+                (
+                    "cruel-bladesman",
+                    "cut-down-the-weak",
+                    "death-ecstasy",
+                    "deft-parry",
+                    "incessant-violence",
+                )
                 if row.detachment_id == additional.PEERLESS
                 else ()
             )
             assert row.enhancement_ids == (
-                ("distortion",) if row.detachment_id == additional.PEERLESS else ()
+                ("blinding-speed", "distortion", "faultless-opportunist")
+                if row.detachment_id == additional.PEERLESS
+                else ()
             )
 
 
@@ -1118,15 +1126,20 @@ def test_deft_parry_paid_target_and_expiry(paired: Table) -> None:
 
 @pytest.mark.parametrize("card", additional.PEERLESS_CARDS)
 def test_peerless_cost_and_operative_text(paired: Table, card: cards.Card) -> None:
-    assert paired.stratagem(card.key, BattlePhase.FIGHT).command_point_cost == 1
+    phase = BattlePhase.MOVEMENT if card.key == "cut-down-the-weak" else BattlePhase.FIGHT
+    assert paired.stratagem(card.key, phase).command_point_cost == card.command_point_cost
+    category = (
+        "STRATEGIC PLOY" if card.key in ("cut-down-the-weak", "death-ecstasy") else "BATTLE TACTIC"
+    )
     page = next(
         o
         for o in additional.source_audit().observations
         if o.source_id.endswith(":peerless-bladesmen")
     )
     assert (
-        f"{card.name}\nFIGHT PHASE - BATTLE TACTIC\nTARGET\n\n{card.target}\n\nWHEN\n\n"
-        f"{card.when}\n\nEFFECT\n\n{card.effect}\n\n1\n"
+        f"{card.name}\n{phase.value.upper()} PHASE - {category}\nTARGET\n\n"
+        f"{card.target}\n\nWHEN\n\n"
+        f"{card.when}\n\nEFFECT\n\n{card.effect}\n\n{card.command_point_cost}"
     ) in page.operative_text
 
 
@@ -1160,3 +1173,504 @@ def test_cruel_bladesman_requires_charge_before_selection(paired: Table) -> None
         )
     )
     assert modify(melee) == table.melee
+
+
+@pytest.mark.parametrize("choice", ["decline", "activate"])
+def test_blinding_speed_once_per_bearer_and_phase(choice: str) -> None:
+    from warhammer40k_core.engine.decision_request import DecisionRequest
+    from warhammer40k_core.engine.fight_phase_start_hooks import (
+        FightPhaseStartRequestContext,
+        FightPhaseStartResultContext,
+    )
+    from warhammer40k_core.engine.fights_first import fights_first_model_inventory
+
+    table = _from_config(paired_config(peerless_enhancement="blinding-speed"))
+    _board(table)
+    state = table.state
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
+    rule = additional.blinding_speed_rule_ir()
+    assert any(
+        rule.normalized_text in o.operative_text
+        for o in additional.source_audit().observations
+        if o.source_id.endswith(":peerless-bladesmen")
+    )
+    registry = table.bundle.fight_phase_start_hook_registry
+    decisions = DecisionController()
+    context = FightPhaseStartRequestContext(
+        state=state,
+        decisions=decisions,
+        ruleset_descriptor=table.config.ruleset_descriptor,
+        army_catalog=table.config.army_catalog,
+        runtime_modifier_registry=table.bundle.runtime_modifier_registry,
+    )
+
+    def choices() -> int:
+        return sum(
+            1
+            for c in registry.candidates_for(context)
+            if c.participant.source_rule_id == rule.source_id
+        )
+
+    assert choices() == 1
+    (grant,) = (
+        c
+        for c in registry.candidates_for(context)
+        if c.participant.source_rule_id == rule.source_id
+    )
+    request = grant.activate()
+    assert isinstance(request, DecisionRequest)
+    assert request.actor_id == PLAYERS[1]
+    assert isinstance(request.payload, dict)
+    assert request.payload["target_unit_instance_id"] == "attached-unit:ec-b:infractors"
+    assert request.payload["hook_id"] == rule.source_id
+    decisions.request_decision(request)
+    result = DecisionResult.for_request(
+        request=request, result_id=f"speed-{choice}", selected_option_id=choice
+    )
+    decisions.submit_result(result)
+    assert registry.apply_result(
+        FightPhaseStartResultContext(
+            state=state, decisions=decisions, request=request, result=result
+        )
+    )
+    assert choices() == 0
+    view = table.unit("attached-unit:ec-b:infractors")
+
+    def covered() -> set[str]:
+        return {
+            m
+            for effect, ids in fights_first_model_inventory(state=state, view=view)[1]
+            if effect.source_rule_id == rule.source_id
+            for m in ids
+        }
+
+    assert covered() == (
+        {m.model_instance_id for m in view.alive_models()} if choice == "activate" else set()
+    )
+    state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary(
+            expiration_kind=EffectExpirationKind.END_PHASE,
+            phase=BattlePhase.FIGHT,
+            battle_round=1,
+            player_id=PLAYERS[1],
+        )
+    )
+    assert not covered()
+    state.battle_round = 2
+    assert choices() == int(choice == "decline")
+
+
+def test_death_ecstasy_paid_grant_tracks_each_unfought_model(paired: Table) -> None:
+    from copy import deepcopy
+
+    from warhammer40k_core.engine.destruction_reaction_kind import DestructionReactionKind
+    from warhammer40k_core.engine.model_attack_history import MODELS_ATTACKED_EVENT_TYPE
+    from warhammer40k_core.engine.retained_attack_grants import persisted_retained_attack_sources
+    from warhammer40k_core.engine.retained_attack_permissions import (
+        retained_attack_options,
+        retained_attack_prior_action_condition_is_met,
+    )
+
+    table = replace(paired, state=deepcopy(paired.state))
+    state = table.state
+    _board(table)
+    uid = "attached-unit:ec-b:infractors"
+    enemy = "ec-a:tormentors"
+    models = table.unit(uid).alive_models()
+    first, last = models[0].model_instance_id, models[-1].model_instance_id
+    _grant_cp(state, player_id=PLAYERS[1], amount=1)
+    _paid(table, "death-ecstasy", uid, enemy, allowed=False, phase=BattlePhase.FIGHT)
+    _grant_cp(state, player_id=PLAYERS[1], amount=1)
+    _paid(table, "death-ecstasy", uid, enemy, phase=BattlePhase.FIGHT)
+    from warhammer40k_core.engine.damage_allocation import DestructionReactionSource
+
+    def grants(mid: str) -> tuple[DestructionReactionSource, ...]:
+        return persisted_retained_attack_sources(state=state, model_instance_id=mid)
+
+    assert not grants(table.unit("ec-b:tormentors").alive_models()[0].model_instance_id)
+    events = DecisionController().event_log
+    events.append(
+        MODELS_ATTACKED_EVENT_TYPE,
+        {
+            "game_id": state.game_id,
+            "battle_round": 1,
+            "phase": "fight",
+            "active_player_id": PLAYERS[1],
+            "sequence_id": "melee",
+            "attack_phase": "fight",
+            "attacking_unit_instance_id": uid,
+            "model_instance_ids": [first],
+        },
+    )
+    for mid in (first, last):
+        (source,) = grants(mid)
+        assert source.reaction_kind is DestructionReactionKind.FIGHT_ON_DEATH
+        assert source.source_rule_id == additional.DEATH_ECSTASY.source_id
+        assert isinstance(source.payload, dict)
+        assert "trigger_roll_threshold" not in source.payload
+        assert source.payload["requires_not_shot_or_fought_this_phase"] is True
+        assert len(retained_attack_options((source,))) == 2
+        assert retained_attack_prior_action_condition_is_met(
+            source=source,
+            event_records=events.records,
+            model_instance_id=mid,
+            battle_round=1,
+            active_player_id=PLAYERS[1],
+            phase="fight",
+        ) == (mid == last)
+    state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary(
+            expiration_kind=EffectExpirationKind.END_PHASE,
+            phase=BattlePhase.FIGHT,
+            battle_round=1,
+            player_id=PLAYERS[1],
+        )
+    )
+    assert not grants(last)
+
+
+def test_faultless_opportunist_attached_bearer_modes_and_phase_uses() -> None:
+    from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModificationResult
+    from warhammer40k_core.engine.stratagem_phase_use_exceptions import (
+        phase_use_exception_restriction_violation,
+    )
+    from warhammer40k_core.engine.stratagems import (
+        StratagemTargetBinding,
+        StratagemTargetKind,
+        StratagemUseRecord,
+    )
+    from warhammer40k_core.engine.stratagems_selection import _selected_command_point_cost_result
+
+    table = _from_config(paired_config(peerless_enhancement="faultless-opportunist"))
+    state = table.state
+    _board(table)
+    state.active_player_id = PLAYERS[0]
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.CHARGE)
+    index = table.bundle.stratagem_indexes_by_player_id[PLAYERS[1]]
+    (definition,) = (
+        r.definition
+        for r in index.all_records()
+        if r.definition.stratagem_id == "heroic-intervention"
+    )
+    context = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id=PLAYERS[1],
+        trigger_kind=TimingTriggerKind.END_PHASE,
+        timing_window_id="end-charge",
+    )
+
+    def target(uid: str) -> StratagemTargetBinding:
+        return StratagemTargetBinding(
+            target_kind=StratagemTargetKind.FRIENDLY_UNIT,
+            target_player_id=PLAYERS[1],
+            target_unit_instance_id=uid,
+        )
+
+    bearer = target("attached-unit:ec-b:infractors")
+    other = target("ec-b:tormentors")
+
+    def cost(
+        binding: StratagemTargetBinding, mode: str = "leap_to_defend"
+    ) -> StratagemCostModificationResult:
+        return _selected_command_point_cost_result(
+            state=state,
+            definition=definition,
+            context=context,
+            target_binding=binding,
+            effect_selection={"mode": mode},
+            stratagem_cost_modifier_registry=table.bundle.stratagem_cost_modifier_registry,
+        )
+
+    assert cost(bearer).command_point_cost == 0
+    assert cost(bearer, "into_the_fray").command_point_cost == 1
+    assert cost(other).command_point_cost == 1
+    assert cost(other, "into_the_fray").command_point_cost == 2
+    assert cost(target("ec-a:tormentors")).command_point_cost == 1
+    assert cost(bearer).source_ids == (
+        f"{additional.PREFIX}:peerless-bladesmen:faultless-opportunist",
+    )
+
+    def use(binding: StratagemTargetBinding) -> StratagemUseRecord:
+        charged = cost(binding)
+        uid = binding.target_unit_instance_id
+        assert uid is not None
+        return StratagemUseRecord(
+            use_id=f"use:{uid}",
+            player_id=PLAYERS[1],
+            stratagem_id=definition.stratagem_id,
+            source_id=definition.source_id,
+            battle_round=1,
+            phase=BattlePhase.CHARGE,
+            active_player_id=PLAYERS[0],
+            timing_window_id="end-charge",
+            request_id=f"request:{uid}",
+            result_id=f"result:{uid}",
+            selected_option_id="apply",
+            target_binding=binding,
+            targeted_unit_instance_ids=(uid,),
+            affected_unit_instance_ids=(uid,),
+            handler_id=definition.handler_id,
+            command_point_cost=charged.command_point_cost,
+            command_point_transaction_id="paid" if charged.command_point_cost else None,
+            command_point_modifier_ids=charged.modifier_ids,
+            command_point_modifier_source_ids=charged.source_ids,
+        )
+
+    def violation(binding: StratagemTargetBinding | None, *prior: StratagemUseRecord) -> str | None:
+        return phase_use_exception_restriction_violation(
+            state=state,
+            player_id=PLAYERS[1],
+            definition=definition,
+            context=context,
+            target_binding=binding,
+            previous_uses=prior,
+        )
+
+    normal, free = use(other), use(bearer)
+    assert violation(None, normal) is None
+    assert violation(bearer, normal) is None
+    assert violation(other, free) is None
+    assert violation(bearer, free) is not None
+    assert violation(other, normal, free) == "same_stratagem_per_phase"
+    assert violation(other, replace(normal, battle_round=2)) is None
+
+
+def test_cut_down_the_weak_requires_trigger_without_restricting_extra_targets(
+    paired: Table,
+) -> None:
+    from copy import deepcopy
+
+    from warhammer40k_core.engine.charge_phase_state import ChargeInterruption
+    from warhammer40k_core.engine.charge_required_targets import charge_target_constraints_satisfied
+    from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
+    from warhammer40k_core.engine.movement_charge_stratagem import fall_back_charge_trigger_payload
+    from warhammer40k_core.engine.stratagems import stratagem_use_options_from_index
+
+    table = replace(paired, state=deepcopy(paired.state))
+    _board(table)
+    state = table.state
+    state.active_player_id = PLAYERS[0]
+    uid, trigger, extra_enemy = "ec-b:tormentors", "ec-a:tormentors", "ec-a:fulgrim"
+    _place(table, trigger, 24, 15)
+    _place(table, uid, 24, 28)
+    _grant_cp(state, player_id=PLAYERS[1], amount=2)
+    decisions = DecisionController()
+    # Unit-level ledger boundary. The integration scenes exercise full movement paths.
+    move = DecisionRequest(
+        request_id="fall-back",
+        decision_type="select_movement_action",
+        actor_id=PLAYERS[0],
+        payload={"unit_instance_id": trigger},
+        options=(DecisionOption("fall_back:ordered_retreat", "Ordered Retreat", {}),),
+    )
+    decisions.request_decision(move)
+    decisions.submit_result(
+        DecisionResult.for_request(
+            request=move, result_id="retreated", selected_option_id="fall_back:ordered_retreat"
+        )
+    )
+    decisions.event_log.append(
+        "movement_activation_completed",
+        {
+            "movement_phase_action": "fall_back",
+            "request_id": move.request_id,
+            "result_id": "retreated",
+            "battle_round": 1,
+            "active_player_id": PLAYERS[0],
+            "phase": "movement",
+            "unit_instance_id": trigger,
+        },
+    )
+    event_id = decisions.event_log.records[-1].event_id
+    context = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id=PLAYERS[1],
+        trigger_kind=TimingTriggerKind.AFTER_ENEMY_UNIT_ENDS_FALL_BACK,
+        timing_window_id=f"enemy-fell-back:{event_id}",
+        trigger_payload=fall_back_charge_trigger_payload(
+            battle_round=1,
+            turn_player_id=PLAYERS[0],
+            source_event_id=event_id,
+            events=decisions.event_log.records,
+            records=decisions.records,
+        ),
+    )
+
+    def offers() -> tuple[DecisionOption, ...]:
+        return tuple(
+            o
+            for o in stratagem_use_options_from_index(
+                state=state,
+                index=table.bundle.stratagem_indexes_by_player_id[PLAYERS[1]],
+                context=context,
+                stratagem_cost_modifier_registry=table.bundle.stratagem_cost_modifier_registry,
+            )
+            if o.label == "CUT DOWN THE WEAK" and uid in o.option_id
+        )
+
+    assert not offers()
+    _place(table, uid, 24, 22)
+    (offer,) = offers()
+    request = create_stratagem_use_decision_request(
+        state=state, context=context, options=(offer, stratagem_decline_option())
+    )
+    decisions.request_decision(request)
+    result = DecisionResult.for_request(
+        request=request, result_id="cut-down", selected_option_id=offer.option_id
+    )
+    decisions.submit_result(result)
+    assert table.config.army_catalog is not None
+    use = apply_stratagem_decision(
+        state=state,
+        result=result,
+        decisions=decisions,
+        ruleset_descriptor=table.config.ruleset_descriptor,
+        army_catalog=table.config.army_catalog,
+        runtime_content_bundle=table.bundle,
+        stratagem_cost_modifier_registry=table.bundle.stratagem_cost_modifier_registry,
+    )
+    assert use.effects_resolved
+    assert state.command_point_total(PLAYERS[1]) == 0
+    assert state.charge_phase_state is not None
+    source = state.charge_phase_state.interruption
+    assert source is not None
+    assert not source.grants_charge_bonus
+    assert source.allowed_target_ids is None
+    assert source.required_target_id == trigger
+    assert ChargeInterruption.from_payload(source.to_payload()) == source
+    assert state.active_player_id == PLAYERS[0]
+    assert state.effective_active_player_id() == PLAYERS[1]
+
+    def valid(*ids: str) -> bool:
+        return charge_target_constraints_satisfied(
+            state=state, unit_instance_id=uid, candidate_target_unit_instance_ids=ids
+        )
+
+    assert valid(trigger)
+    assert valid(extra_enemy, trigger)
+    assert not valid(extra_enemy)
+    assert not valid()
+
+
+def test_no_charge_bonus_preserves_history_and_independent_grants(paired: Table) -> None:
+    from copy import deepcopy
+
+    from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
+        rules_unit_charged_this_turn,
+    )
+
+    table = replace(paired, state=deepcopy(paired.state))
+    state = table.state
+    uid = "ec-b:tormentors"
+    _mark_charged(state, uid)
+    charge = state.persisting_effects[-1]
+    state.persisting_effects[-1] = replace(
+        charge,
+        effect_payload={
+            "effect_kind": CHARGE_FIGHTS_FIRST_EFFECT_KIND,
+            "charge_bonus_suppressed": True,
+        },
+    )
+    registry = FightsFirstRegistry.from_state(state)
+    assert not registry.has_unit(uid)
+    assert uid in registry.charged_unit_ids()
+    assert rules_unit_charged_this_turn(state=state, unit_instance_id=uid)
+    state.record_persisting_effect(
+        replace(
+            charge,
+            effect_id="independent",
+            source_rule_id="independent",
+            effect_payload={"effect_kind": "fights_first"},
+        )
+    )
+    assert FightsFirstRegistry.from_state(state).has_unit(uid)
+
+
+def test_incessant_violence_window_and_engagement_budget(paired: Table) -> None:
+    from warhammer40k_core.engine.charge_move_start_stratagems import validate_move_start_options
+    from warhammer40k_core.engine.fight_rules_unit_movement import (
+        rules_unit_fight_movement_maximum_distance_inches,
+    )
+    from warhammer40k_core.engine.movement_proposals import ProposalKind
+    from warhammer40k_core.engine.phases.fight import (
+        FightPhaseHandler,
+        advance_fight_phase_body,
+        consolidation_start_context,
+    )
+
+    table, phase, activation = _peerless_fight(paired)
+    state = table.state
+    uid = activation.unit_instance_id
+    _board(table)
+    _place(table, uid, 24, 15)
+    enemy = "ec-a:tormentors"
+    _place(table, enemy, 24, 18.6)
+    descriptor = table.config.ruleset_descriptor
+    assert descriptor is not None
+    policy = descriptor.fight_policy
+    handler = FightPhaseHandler(
+        ruleset_descriptor=descriptor,
+        army_catalog=table.config.army_catalog,
+        stratagem_index=table.bundle.stratagem_indexes_by_player_id[PLAYERS[1]],
+        stratagem_cost_modifier_registry=table.bundle.stratagem_cost_modifier_registry,
+    )
+    state.fight_phase_state = phase.with_activation(activation)
+    assert consolidation_start_context(state) is None
+    state.fight_phase_state = state.fight_phase_state.with_current_step(
+        current_step=FightPhaseStepKind.CONSOLIDATE, policy=policy
+    )
+    _grant_cp(state, player_id=PLAYERS[1], amount=1)
+    decisions = DecisionController()
+    status = advance_fight_phase_body(
+        handler=handler, state=state, decisions=decisions, reaction_queue=None, policy=policy
+    )
+    assert status is not None
+    request = status.decision_request
+    assert request is not None
+    (offer,) = (o for o in request.options if o.label == "INCESSANT VIOLENCE")
+    assert uid in offer.option_id
+    validate_move_start_options(
+        state=state,
+        decisions=decisions,
+        request=request,
+        handler=handler,
+        context=consolidation_start_context(state),
+        label="Consolidation",
+    )
+    result = DecisionResult.for_request(
+        request=request, result_id="extend-consolidation", selected_option_id=offer.option_id
+    )
+    decisions.submit_result(result)
+    assert table.config.army_catalog is not None
+    use = apply_stratagem_decision(
+        state=state,
+        result=result,
+        decisions=decisions,
+        ruleset_descriptor=descriptor,
+        army_catalog=table.config.army_catalog,
+        runtime_content_bundle=table.bundle,
+        stratagem_cost_modifier_registry=handler.stratagem_cost_modifier_registry,
+    )
+    assert use.effects_resolved
+    assert state.command_point_total(PLAYERS[1]) == 0
+
+    def limit(kind: ProposalKind = ProposalKind.CONSOLIDATE) -> float:
+        return rules_unit_fight_movement_maximum_distance_inches(
+            state=state, unit_instance_id=uid, proposal_kind=kind
+        )
+
+    assert limit() == 6
+    assert limit(ProposalKind.PILE_IN) == 3
+    # When no enemy is close enough only an objective move could be legal.
+    _place(table, enemy, 24, 31)
+    assert limit() == 3
+    _place(table, enemy, 24, 18.6)
+    state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary(
+            expiration_kind=EffectExpirationKind.END_PHASE,
+            phase=BattlePhase.FIGHT,
+            battle_round=1,
+            player_id=PLAYERS[1],
+        )
+    )
+    assert limit() == 3

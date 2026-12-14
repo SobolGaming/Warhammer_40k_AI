@@ -25,6 +25,9 @@ if TYPE_CHECKING:
 
 ABILITY = "charge_after_enemy_fall_back"
 TRIGGER_RANGE = "charge_after_enemy_fall_back_trigger_range_inches"
+REQUIRE_TRIGGER = "fall_back_charge_requires_triggering_enemy"
+DENY_BONUS = "fall_back_charge_without_bonus"
+EXCLUDE_NON_WALKERS = "fall_back_charge_excludes_non_walker_vehicles"
 TRIGGER_EVENT = "fall_back_completion_event_id"
 TRIGGER_UNIT = "triggering_unit_instance_id"
 CHARGE_POOL = "enemy_units_that_fell_back_this_phase"
@@ -74,12 +77,22 @@ def fall_back_charge_trigger_payload(
     raise GameLifecycleError("Charge permission requires an accepted enemy Fall Back completion.")
 
 
+def _flag(metadata: JsonValue, key: str) -> bool:
+    if not isinstance(metadata, dict) or key not in metadata:
+        return False
+    value = metadata[key]
+    if type(value) is not bool:
+        raise GameLifecycleError("Fall Back Charge policy flags must be boolean.")
+    return value
+
+
 def fall_back_charge_target_error(
     *,
     state: GameState,
     context: StratagemEligibilityContext,
     target_unit_id: str | None,
     trigger_range: JsonValue,
+    metadata: JsonValue = None,
 ) -> str | None:
     if type(trigger_range) not in {int, float} or not isinstance(trigger_range, (int, float)):
         raise GameLifecycleError("Movement Charge permission requires a numeric trigger range.")
@@ -117,13 +130,29 @@ def fall_back_charge_target_error(
         > trigger_range
     ):
         return "charge_unit_outside_trigger_range"
+    keywords = present[target_unit_id].keywords
+    if _flag(metadata, EXCLUDE_NON_WALKERS) and "VEHICLE" in keywords and "WALKER" not in keywords:
+        return "charge_unit_vehicle_not_walker"
+    require_trigger = _flag(metadata, REQUIRE_TRIGGER)
+    if require_trigger:
+        from warhammer40k_core.engine.charge_targets import charge_target_candidates
+
+        if not any(
+            row.target_unit_instance_id == source_unit and row.is_legal
+            for row in charge_target_candidates(
+                state=state,
+                unit_instance_id=target_unit_id,
+                ruleset_descriptor=state.runtime_ruleset_descriptor(),
+            )
+        ):
+            return "charge_trigger_target_unavailable"
     return charge_unit_ineligibility_reason(
         state=state,
         unit_instance_id=target_unit_id,
         ruleset_descriptor=state.runtime_ruleset_descriptor(),
         charge_state=ChargePhaseState(state.battle_round, context.player_id),
         ignore_already_selected=False,
-        allowed_target_ids=_allowed_targets(payload),
+        allowed_target_ids=None if require_trigger else _allowed_targets(payload),
     )
 
 
@@ -154,12 +183,17 @@ def movement_charge_source(
         or context.player_id == turn_owner
     ):
         raise GameLifecycleError("Movement Charge source window or target pool drift.")
+    require_trigger = _flag(use.effect_payload, REQUIRE_TRIGGER)
     return ChargeInterruption(
         source_id=use.source_id,
         source_request_id=use.request_id,
         source_result_id=use.result_id,
         unit_instance_id=_identifier("charging unit", use.target_binding.target_unit_instance_id),
-        allowed_target_ids=_allowed_targets(expected),
+        allowed_target_ids=None if require_trigger else _allowed_targets(expected),
+        required_target_id=_identifier(TRIGGER_UNIT, expected[TRIGGER_UNIT])
+        if require_trigger
+        else None,
+        grants_charge_bonus=not _flag(use.effect_payload, DENY_BONUS),
         target_range_inches=state.runtime_ruleset_descriptor().charge_policy.max_declaration_range_inches,
         roll_limit=None,
         suspended_phase=None,

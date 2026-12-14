@@ -33,6 +33,7 @@ if TYPE_CHECKING:
 
 FIGHTS_FIRST_EFFECT_KIND = "fights_first"
 CHARGE_FIGHTS_FIRST_EFFECT_KIND = "charge_grants_fights_first"
+CHARGE_ONLY_EFFECT_KIND = "charged_without_bonus"
 FIGHTS_FIRST_SUPPRESSION_EFFECT_KIND = "suppress_fights_first"
 
 
@@ -109,9 +110,26 @@ class FightsFirstRegistry:
         )
         if not any(_is_fights_first_payload(effect.effect_payload) for effect in effects):
             return cls()
+        has_suppressed_charge = any(
+            _charge_without_bonus(effect.effect_payload) for effect in effects
+        )
         sources: list[FightsFirstSource] = []
         for identity in rules_unit_views_from_armies(armies=tuple(state.army_definitions)):
             view = rules_unit_view_by_id(state=state, unit_instance_id=identity.unit_instance_id)
+            # Keep charge history for eligibility and attack rules. It does not
+            # count towards every-model Fights First coverage when expressly denied.
+            if has_suppressed_charge:
+                for application in rules_unit_effect_applications(state, view.unit_instance_id):
+                    effect = application.effect
+                    if _charge_without_bonus(effect.effect_payload):
+                        sources.append(
+                            FightsFirstSource(
+                                view.unit_instance_id,
+                                effect.effect_id,
+                                effect.source_rule_id,
+                                CHARGE_ONLY_EFFECT_KIND,
+                            )
+                        )
             present, grants = fights_first_model_inventory(state=state, view=view)
             covered = {model_id for _, ids in grants for model_id in ids}
             if present and covered == set(present):
@@ -120,7 +138,11 @@ class FightsFirstRegistry:
 
     def has_unit(self, unit_instance_id: str) -> bool:
         requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
-        return any(source.unit_instance_id == requested_unit_id for source in self.sources)
+        return any(
+            source.unit_instance_id == requested_unit_id
+            and source.effect_kind != CHARGE_ONLY_EFFECT_KIND
+            for source in self.sources
+        )
 
     def has_unit_lineage(
         self,
@@ -137,7 +159,14 @@ class FightsFirstRegistry:
             None if effect_kind is None else _validate_identifier("effect_kind", effect_kind)
         )
         return any(
-            (requested_effect_kind is None or source.effect_kind == requested_effect_kind)
+            (
+                (requested_effect_kind is None and source.effect_kind != CHARGE_ONLY_EFFECT_KIND)
+                or source.effect_kind == requested_effect_kind
+                or (
+                    requested_effect_kind == CHARGE_FIGHTS_FIRST_EFFECT_KIND
+                    and source.effect_kind == CHARGE_ONLY_EFFECT_KIND
+                )
+            )
             and (
                 source.unit_instance_id == requested_rules_unit_id
                 or rules_unit_identities_share_lineage(
@@ -155,7 +184,8 @@ class FightsFirstRegistry:
                 {
                     source.unit_instance_id
                     for source in self.sources
-                    if source.effect_kind == CHARGE_FIGHTS_FIRST_EFFECT_KIND
+                    if source.effect_kind
+                    in (CHARGE_FIGHTS_FIRST_EFFECT_KIND, CHARGE_ONLY_EFFECT_KIND)
                 }
             )
         )
@@ -196,7 +226,7 @@ def fights_first_model_inventory(
         if not isinstance(payload, dict):
             continue
         kind = payload.get("effect_kind")
-        if not _is_fights_first_payload(payload):
+        if not _is_fights_first_payload(payload) or _charge_without_bonus(payload):
             continue
         descriptor = payload.get("descriptor_id")
         if (
@@ -246,6 +276,14 @@ def fights_first_model_inventory(
                 )
             )
     return present, tuple(grants)
+
+
+def _charge_without_bonus(payload: JsonValue) -> bool:
+    return (
+        isinstance(payload, dict)
+        and payload.get("effect_kind") == CHARGE_FIGHTS_FIRST_EFFECT_KIND
+        and payload.get("charge_bonus_suppressed") is True
+    )
 
 
 def _is_fights_first_payload(payload: JsonValue) -> bool:

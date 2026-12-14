@@ -3215,6 +3215,20 @@ The September 2026 faction pack (v1.2, p. 124) does not suppress the normal
 Core 11.04 Charge bonus: a successful Fool's Flight Charge grants Fights First
 until the end of the opponent's current turn.
 
+During the Fight phase the existing before-unit-starts-move window can
+offer a Stratagem immediately before the next eligible unit Consolidates.
+Its consolidating_unit_ids list contains only that unit. The movement proposal
+retains its normal witness, engagement and objective constraints.
+
+For Cut Down the Weak, the same Movement interruption receipt carries
+`required_target_id` for the triggering enemy and `grants_charge_bonus: false`.
+The normal `select_charge_targets` choice can include other reachable enemies.
+Every nonempty target set must include the triggering enemy. If the roll cannot
+reach that enemy, the charge fails. A successful charge still counts for
+charge-history effects. It grants no Fights First bonus and leaves independent
+Fights First sources intact. The existing Fall Back pool policy omits these
+optional receipt fields.
+
 
 Charge declarations and charge rolls are public table information in the current rules scope. Viewer-scoped projections and event deltas still must not leak hidden opponent information through option counts, target candidates, invalid diagnostics, roll metadata, or derived fields if future hidden deployment, reserve, or secret objective mechanics affect Charge eligibility.
 

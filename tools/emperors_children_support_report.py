@@ -658,7 +658,7 @@ def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[st
         dispositions = ", ".join(row.allowed_force_disposition_ids)
         status = {
             "peerless-bladesmen": (
-                "Exquisite Swordsmanship, Distortion, Cruel Bladesman and Deft Parry"
+                "Exquisite Swordsmanship, three Enhancements and five Stratagems"
             ),
             "rapid-evisceration": "Mechanised Murder. Native Rhino admission remains open.",
             "carnival-of-excess": "Source only. Requires allied mustering and Empowered effects.",
@@ -699,7 +699,7 @@ def december_card_counts() -> tuple[int, int, int]:
     ec_additional_v1008.faction_package()
     return (
         len(rows) + len(ec_additional_v1008.RULES),
-        len(EC_DECEMBER_ENHANCEMENTS) + 1,
+        len(EC_DECEMBER_ENHANCEMENTS) + len(ec_additional_v1008.PEERLESS_ENHANCEMENTS),
         len(EC_DECEMBER_STRATAGEMS) + len(ec_additional_v1008.PEERLESS_CARDS),
     )
 
@@ -972,16 +972,21 @@ def emperors_children_semantic_snapshot_markdown(
                 title for name, title, supported in rows if name == label and not supported
             ) != sorted(titles):
                 raise ValueError(f"Reconcile v1008 options for {label}.")
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_additional_v1008
+
+    peerless_options = {
+        key.replace("-", " ").title() for key in ec_additional_v1008.PEERLESS_ENHANCEMENTS
+    }
+    peerless_cards = {card.name for card in ec_additional_v1008.PEERLESS_CARDS}
     enhancement_rows = tuple(
-        (name, title, supported or (name, title) == ("Peerless Bladesmen", "Distortion"))
+        (name, title, supported or (name == "Peerless Bladesmen" and title in peerless_options))
         for name, title, supported in enhancement_rows
     )
     stratagem_rows = tuple(
         (
             name,
             title,
-            supported
-            or (name == "Peerless Bladesmen" and title in {"CRUEL BLADESMAN", "DEFT PARRY"}),
+            supported or (name == "Peerless Bladesmen" and title in peerless_cards),
         )
         for name, title, supported in stratagem_rows
     )

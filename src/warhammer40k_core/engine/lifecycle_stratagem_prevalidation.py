@@ -10,8 +10,9 @@ from warhammer40k_core.engine.attack_allocation_reaction import (
 )
 from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
 from warhammer40k_core.engine.charge_move_start_stratagems import (
-    is_charge_move_start_stratagem_request,
+    is_phase_move_start_stratagem_request,
     validate_charge_move_start_stratagem,
+    validate_move_start_options,
 )
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
@@ -19,7 +20,7 @@ from warhammer40k_core.engine.mortal_wound_stratagems import (
     is_mortal_wound_stratagem_request,
     validate_mortal_wound_stratagem_request,
 )
-from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.sequencing_submission_authority import (
     validate_loaded_timing_batch_authority,
 )
@@ -151,7 +152,19 @@ def _validate_committed_deep_strike_request(
 
 def validate_loaded_stratagem_request(lifecycle: GameLifecycle, request: DecisionRequest) -> None:
     _validate_committed_deep_strike_request(lifecycle, request)
-    if is_charge_move_start_stratagem_request(request):
+    if is_phase_move_start_stratagem_request(request, phase=BattlePhase.FIGHT):
+        from warhammer40k_core.engine.phases.fight import consolidation_start_context
+
+        state = lifecycle._require_state()
+        validate_move_start_options(
+            state=state,
+            decisions=lifecycle.decision_controller,
+            request=request,
+            handler=lifecycle._fight_phase_handler,
+            context=consolidation_start_context(state),
+            label="Consolidation",
+        )
+    if is_phase_move_start_stratagem_request(request):
         validate_charge_move_start_stratagem(
             state=lifecycle._require_state(),
             decisions=lifecycle.decision_controller,
@@ -201,7 +214,8 @@ def validate_restored_stratagem_timing(lifecycle: GameLifecycle) -> None:
             request=request,
         )
     if (
-        is_charge_move_start_stratagem_request(request)
+        is_phase_move_start_stratagem_request(request)
+        or is_phase_move_start_stratagem_request(request, phase=BattlePhase.FIGHT)
         or is_attack_allocation_stratagem_request(request)
         or is_mortal_wound_stratagem_request(request)
         or (isinstance(request.payload, dict) and SURGE_PARTICIPANT_KEY in request.payload)

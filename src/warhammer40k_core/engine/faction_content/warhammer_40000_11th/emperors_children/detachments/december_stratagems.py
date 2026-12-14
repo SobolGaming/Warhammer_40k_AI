@@ -41,7 +41,7 @@ def _rule(
     # retire at completion of the triggering sequence.
     duration = (
         None
-        if kind is RuleEffectKind.PLACEMENT_PERMISSION
+        if kind is RuleEffectKind.PLACEMENT_PERMISSION or endpoint == "instant"
         else RuleDuration(
             kind=RuleDurationKind.UNTIL_TIMING_ENDPOINT,
             source_span=effect,
@@ -92,7 +92,7 @@ def activation(
             stratagem_id=key,
             name=card.name,
             source_id=card.source_id,
-            command_point_cost=1,
+            command_point_cost=card.command_point_cost,
             category=category,
             when_descriptor=card.when,
             target_descriptor=card.target,

@@ -3,12 +3,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
+from warhammer40k_core.core.modifiers import ModifierOperation, ModifierTerm
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.phase import GameLifecycleError
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierContext
     from warhammer40k_core.engine.stratagems import (
         StratagemDefinition,
         StratagemEligibilityContext,
@@ -127,6 +129,78 @@ def stratagem_phase_use_exception(
     return StratagemPhaseUseException.from_payload(payload[PHASE_USE_EXCEPTION_PAYLOAD_KEY])
 
 
+BEARER_PHASE_DISCOUNT_KEY = "bearer_phase_use_discount"
+
+
+@dataclass(frozen=True, slots=True)
+class BearerStratagemDiscount:
+    """A discount tied to a living bearer in the current rules unit."""
+
+    detachment_id: str
+    enhancement_id: str
+    source_id: str
+    stratagem_id: str
+
+    def applies(self, state: GameState, player_id: str, unit_id: str | None) -> bool:
+        from warhammer40k_core.engine.enhancement_bearers import living_rules_unit_enhancement_ids
+        from warhammer40k_core.engine.rules_units import rules_unit_views_from_armies
+
+        army = state.army_definition_for_player(player_id)
+        if army is None or self.detachment_id not in army.detachment_selection.detachment_ids:
+            return False
+        return any(
+            (
+                unit_id is None
+                or unit_id == unit.unit_instance_id
+                or unit_id in unit.component_unit_instance_ids
+            )
+            and self.enhancement_id in living_rules_unit_enhancement_ids(state=state, unit=unit)
+            for unit in rules_unit_views_from_armies(armies=(army,))
+        )
+
+    def cost(self, context: StratagemCostModifierContext) -> ModifierTerm | None:
+        if context.definition.stratagem_id != self.stratagem_id:
+            return None
+        unit_id = _target_unit_id(context.target_binding)
+        if unit_id is None or not self.applies(
+            context.state, context.eligibility_context.player_id, unit_id
+        ):
+            return None
+        return ModifierTerm(ModifierOperation.SUBTRACT, 1)
+
+    def with_phase_exception(self, payload: JsonValue) -> JsonValue:
+        if not isinstance(payload, dict) or BEARER_PHASE_DISCOUNT_KEY in payload:
+            raise GameLifecycleError("Bearer phase exception requires a unique metadata object.")
+        return {
+            **payload,
+            BEARER_PHASE_DISCOUNT_KEY: {
+                "source_id": self.source_id,
+                "enhancement_id": self.enhancement_id,
+                "detachment_id": self.detachment_id,
+                "stratagem_id": self.stratagem_id,
+            },
+        }
+
+
+def _bearer_discount(definition: StratagemDefinition) -> BearerStratagemDiscount | None:
+    payload = definition.effect_payload
+    if not isinstance(payload, dict) or BEARER_PHASE_DISCOUNT_KEY not in payload:
+        return None
+    row = payload[BEARER_PHASE_DISCOUNT_KEY]
+    if (
+        not isinstance(row, dict)
+        or set(row) != {"detachment_id", "enhancement_id", "source_id", "stratagem_id"}
+        or row.get("stratagem_id") != definition.stratagem_id
+    ):
+        raise GameLifecycleError("Bearer phase exception identity drift.")
+    return BearerStratagemDiscount(
+        detachment_id=_validate_identifier("detachment_id", row["detachment_id"]),
+        enhancement_id=_validate_identifier("enhancement_id", row["enhancement_id"]),
+        source_id=_validate_identifier("source_id", row["source_id"]),
+        stratagem_id=definition.stratagem_id,
+    )
+
+
 def phase_use_exception_restriction_violation(
     *,
     state: GameState,
@@ -146,6 +220,31 @@ def phase_use_exception_restriction_violation(
     )
     if not same_phase_uses:
         return None
+    discount = _bearer_discount(definition)
+    if discount is not None:
+        # A use by the bearer does not consume an ordinary use, even if the bearer
+        # subsequently dies or detaches. Keep the original modifier provenance.
+        discounted_uses = tuple(
+            use
+            for use in same_phase_uses
+            if discount.source_id in use.command_point_modifier_source_ids
+        )
+        current_id = _target_unit_id(target_binding)
+        if current_id is not None and discount.applies(state, player_id, current_id):
+            if discounted_uses or any(
+                use.target_binding.target_unit_instance_id == current_id for use in same_phase_uses
+            ):
+                return PHASE_USE_EXCEPTION_FREQUENCY_VIOLATION
+            return None
+        if (
+            target_binding is None
+            and not discounted_uses
+            and discount.applies(state, player_id, None)
+        ):
+            return None
+        same_phase_uses = tuple(use for use in same_phase_uses if use not in discounted_uses)
+        if not same_phase_uses:
+            return None
     exception = stratagem_phase_use_exception(definition)
     if exception is None:
         return "same_stratagem_per_phase"
