@@ -2,7 +2,7 @@
   "policy": "rules-engine-performance-v3",
   "base": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0599d75a63df38be2ee53b4ac15d8e2c035d75137500717fa1a9072763fbf745",
-  "operation_map_sha256": "1c9a0a49feb616ef35d14ed4d4d81726e28b6515ceade851b687e1cb6111fb4d",
+  "operation_map_sha256": "fa86eb4a173d0273efac9c97d52ae6413c803c6ff1d04afd677a8162a31beca6",
   "changes": {
     "data/generated/ability_coverage/datasheet_support_rows.json": {
       "before_sha256": "02506ded898fac357ec7451788a82de24b843024b2942502526e125f7d2f4fb3",
@@ -54,13 +54,23 @@
         }
       }
     },
+    "docs/performance/current/queue9-ec-v1008-visibility.json": {
+      "before_sha256": null,
+      "after_sha256": "1e9b5bd013231516875459c2dc3eaa18c9d1f33582f048de87bfec71be0d81eb",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "1e9b5bd013231516875459c2dc3eaa18c9d1f33582f048de87bfec71be0d81eb"
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-      "after_sha256": "8eb525f237a0c00bfa52db49a48f4bddaf03d0eca0708c6e2842c70f594867dd",
+      "after_sha256": "ad3000ab358613f571b88b1091b96e3d35316310ac917b7cd0a8d8ac9589ef29",
       "owners": {
         "@document": {
           "before": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-          "after": "8eb525f237a0c00bfa52db49a48f4bddaf03d0eca0708c6e2842c70f594867dd"
+          "after": "ad3000ab358613f571b88b1091b96e3d35316310ac917b7cd0a8d8ac9589ef29"
         }
       }
     },
@@ -833,6 +843,16 @@
       "operations": [],
       "selected_families": [],
       "rationale": "Reconcile v1008 options and registered gameplay consumers for two additional December detachment rules.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "docs/performance/current/queue9-ec-v1008-visibility.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-visibility-evidence"
+      ],
+      "selected_families": [],
+      "rationale": "Retain all seven visibility cases and every serial sample against the exact base in the assessed workload.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
