@@ -1782,11 +1782,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -1819,11 +1821,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -1858,11 +1862,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -1896,11 +1902,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -1932,11 +1940,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -1975,11 +1985,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -2013,11 +2025,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -2052,11 +2066,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -2090,11 +2106,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -2130,11 +2148,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -2167,11 +2187,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -2203,11 +2225,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -2241,11 +2265,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Partial",
-    "notes": "Incomplete model geometry evidence: `000004085:sorcerer: unaccepted evidence`. Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Incomplete model geometry evidence: `000004085:sorcerer: unaccepted evidence`. Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Partial",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],
@@ -2279,11 +2305,13 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 4/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
       "court-of-the-phoenician",
+      "elegant-brutes",
+      "frenzied-host",
       "mercurial-host",
       "spectacle-of-slaughter"
     ],

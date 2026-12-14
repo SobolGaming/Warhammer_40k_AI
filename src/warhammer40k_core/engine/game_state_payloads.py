@@ -157,6 +157,7 @@ class OneShotWeaponUseRecordPayload(TypedDict):
 
 
 class RangedAttackHistoryRecordPayload(TypedDict):
+    preserves_hidden: NotRequired[bool]
     player_id: str
     unit_instance_id: str
     battle_round: int

@@ -74,6 +74,24 @@ COURT_OF_THE_PHOENICIAN_MODULE_PATH = (
     f"{BASE_IMPORT_PATH}.emperors_children.detachments.court_of_the_phoenician"
 )
 IMPLEMENTED_CONTRIBUTION_IDS_BY_MODULE_PATH = {
+    f"{BASE_IMPORT_PATH}.emperors_children.detachments.elegant_brutes.rule": (
+        "40k-app-v1008:emperors-children:elegant-brutes:eager-to-kill"
+    ),
+    f"{BASE_IMPORT_PATH}.emperors_children.detachments.elegant_brutes.enhancements": (
+        "40k-app-v1008:emperors-children:elegant-brutes:enhancements"
+    ),
+    f"{BASE_IMPORT_PATH}.emperors_children.detachments.elegant_brutes.stratagems": (
+        "40k-app-v1008:emperors-children:elegant-brutes:stratagems"
+    ),
+    f"{BASE_IMPORT_PATH}.emperors_children.detachments.frenzied_host.rule": (
+        "40k-app-v1008:emperors-children:frenzied-host:frantic-focus"
+    ),
+    f"{BASE_IMPORT_PATH}.emperors_children.detachments.frenzied_host.enhancements": (
+        "40k-app-v1008:emperors-children:frenzied-host:enhancements"
+    ),
+    f"{BASE_IMPORT_PATH}.emperors_children.detachments.frenzied_host.stratagems": (
+        "40k-app-v1008:emperors-children:frenzied-host:stratagems"
+    ),
     f"{BASE_IMPORT_PATH}.world_eaters.detachments.berzerker_warband.enhancements": (
         "warhammer_40000_11th:world_eaters:detachment:berzerker_warband:enhancements"
     ),

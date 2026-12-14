@@ -286,6 +286,7 @@ def _target_unit_ids_with_recent_ranged_attacks(
                 target_unit_ids,
             )
             if state.unit_made_ranged_attacks_current_or_previous_turn(
+                revealing_only=True,
                 unit_instance_id=target_unit_id,
             )
         )

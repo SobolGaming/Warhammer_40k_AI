@@ -205,13 +205,7 @@ def _apply_shooting_declaration_decision(
             phase=BattlePhase.SHOOTING,
             request_id=result.request_id,
             result_id=result.result_id,
-        )
-        apply_hidden_status_loss_after_ranged_attacks(
-            state=state,
             decisions=decisions,
-            unit_instance_id=proposal.unit_instance_id,
-            request_id=result.request_id,
-            result_id=result.result_id,
             ruleset_descriptor=ruleset_descriptor,
             event_type="unit_hidden_status_lost_after_shooting",
         )
@@ -307,13 +301,7 @@ def _apply_out_of_phase_shooting_declaration_decision(
             phase=out_of_phase_state.parent_phase,
             request_id=result.request_id,
             result_id=result.result_id,
-        )
-        apply_hidden_status_loss_after_ranged_attacks(
-            state=state,
             decisions=decisions,
-            unit_instance_id=proposal.unit_instance_id,
-            request_id=result.request_id,
-            result_id=result.result_id,
             ruleset_descriptor=ruleset_descriptor,
             event_type="unit_hidden_status_lost_after_out_of_phase_shooting",
         )
@@ -357,13 +345,20 @@ def _record_ranged_attack_history_for_declaration(
     phase: BattlePhase,
     request_id: str,
     result_id: str,
+    decisions: DecisionController,
+    ruleset_descriptor: RulesetDescriptor,
+    event_type: str,
 ) -> RangedAttackHistoryRecord:
     from warhammer40k_core.engine.game_state import RangedAttackHistoryRecord
 
     active_player_id = state.active_player_id
     if active_player_id is None:
         raise GameLifecycleError("Ranged attack history requires an active player turn.")
+    # Read once after declaration validation. Recording history only updates the
+    # history ledger, so Hidden still sees this declaration's pre-consumption grants.
+    effects = state.persisting_effects_for_unit(unit_instance_id)
     record = RangedAttackHistoryRecord(
+        preserves_hidden=ranged_attacks_keep_hidden_by_effects(effects),
         player_id=player_id,
         unit_instance_id=unit_instance_id,
         battle_round=state.battle_round,
@@ -373,6 +368,17 @@ def _record_ranged_attack_history_for_declaration(
         result_id=result_id,
     )
     state.record_ranged_attack_history(record)
+    if ruleset_descriptor.terrain_visibility_policy.hidden_lost_after_shooting:
+        _resolve_hidden_after_shooting(
+            state=state,
+            decisions=decisions,
+            unit_instance_id=unit_instance_id,
+            request_id=request_id,
+            result_id=result_id,
+            event_type=event_type,
+            effects=effects,
+            preserves_hidden=record.preserves_hidden,
+        )
     return record
 
 
@@ -418,13 +424,53 @@ def apply_hidden_status_loss_after_ranged_attacks(
     if not ruleset_descriptor.terrain_visibility_policy.hidden_lost_after_shooting:
         return
     effects = state.persisting_effects_for_unit(unit_instance_id)
+    _resolve_hidden_after_shooting(
+        state=state,
+        decisions=decisions,
+        unit_instance_id=unit_instance_id,
+        request_id=request_id,
+        result_id=result_id,
+        event_type=event_type,
+        effects=effects,
+        preserves_hidden=ranged_attacks_keep_hidden_by_effects(effects),
+    )
+
+
+def _resolve_hidden_after_shooting(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    unit_instance_id: str,
+    request_id: str,
+    result_id: str,
+    event_type: str,
+    effects: tuple[PersistingEffect, ...],
+    preserves_hidden: bool,
+) -> None:
+    from warhammer40k_core.engine.ranged_rule_effects import preserves_hidden_for_declaration
+
+    # Only the accepted declaration consumes a one-use grant. Keep permanent
+    # enhancement grants, and keep the full history of earlier revealing attacks.
+    consumed = tuple(e.effect_id for e in effects if preserves_hidden_for_declaration(e))
+    if consumed:
+        state.remove_persisting_effects_by_id(consumed)
+        decisions.event_log.append(
+            "ranged_hidden_protection_consumed",
+            {
+                "game_id": state.game_id,
+                "unit_instance_id": unit_instance_id,
+                "request_id": request_id,
+                "result_id": result_id,
+                "effect_ids": list(consumed),
+            },
+        )
     hidden_effect_ids = hidden_unit_effect_ids(effects)
     if not hidden_effect_ids:
         return
     current_phase = state.current_battle_phase
     if current_phase is None:
         raise GameLifecycleError("Hidden shooting status loss requires a battle phase.")
-    if ranged_attacks_keep_hidden_by_effects(effects):
+    if preserves_hidden:
         decisions.event_log.append(
             "unit_hidden_status_preserved_after_shooting",
             validate_json_value(

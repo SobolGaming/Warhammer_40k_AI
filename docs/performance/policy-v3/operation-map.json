@@ -48559,6 +48559,136 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "queue9-ec-december-report": {
+      "paths": [
+        "tools/emperors_children_support_report.py",
+        "tools/generate_ability_support_matrix.py"
+      ],
+      "owners": [
+        "_emperors_children_december_counts",
+        "_emperors_children_december_support_rows",
+        "december_card_counts",
+        "emperors_children_faction_pack_review_markdown",
+        "emperors_children_semantic_snapshot_markdown"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-ec-detachment-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/december_stratagems.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/elegant_brutes/enhancements.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/elegant_brutes/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/elegant_brutes/stratagems.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/frenzied_host/enhancements.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/frenzied_host/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/frenzied_host/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_rule",
+        "accompaniment",
+        "activation",
+        "deep_strike",
+        "eager_to_kill",
+        "ferocity",
+        "focused_attacks",
+        "frantic_focus",
+        "howling_plate",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-ec-ranged-attack-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/game_state.py",
+        "src/warhammer40k_core/engine/game_state_payloads.py",
+        "src/warhammer40k_core/engine/ranged_attack_history.py"
+      ],
+      "owners": [
+        "@module",
+        "GameState.unit_made_ranged_attacks_current_or_previous_turn",
+        "RangedAttackHistoryRecord",
+        "RangedAttackHistoryRecord.__post_init__",
+        "RangedAttackHistoryRecord.from_payload",
+        "RangedAttackHistoryRecord.to_payload",
+        "RangedAttackHistoryRecord.turn_key",
+        "RangedAttackHistoryRecordPayload",
+        "_validate_positive_int"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue9-ec-hidden-after-shooting": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_eligibility.py",
+        "src/warhammer40k_core/engine/ranged_rule_effects.py",
+        "src/warhammer40k_core/engine/terrain_hidden.py"
+      ],
+      "owners": [
+        "@module",
+        "_target_unit_ids_with_recent_ranged_attacks",
+        "preserves_hidden_for_declaration",
+        "ranged_attacks_keep_hidden_by_effects",
+        "terrain_hidden_model_ids"
+      ],
+      "families": [
+        "visibility"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue9-ec-muster-and-card-tests": {
+      "paths": [
+        "tests/factions/emperors_children/december_muster.py",
+        "tests/factions/emperors_children/integration/test_december_muster.py",
+        "tests/factions/emperors_children/unit/test_december_cards.py",
+        "tests/factions/emperors_children/unit/test_december_rosters.py"
+      ],
+      "owners": [
+        "@module",
+        "Table",
+        "Table.attack",
+        "Table.stratagem",
+        "Table.unit",
+        "_bare_units",
+        "_board",
+        "_candidate",
+        "_paid",
+        "_place",
+        "_pose",
+        "_table",
+        "elegant_brutes",
+        "frenzied_host",
+        "muster_config",
+        "roster",
+        "table",
+        "test_candidate_bearer_is_restricted",
+        "test_changed_capture_fails_closed",
+        "test_december_ec_muster_two_rounds_and_exact_replay",
+        "test_december_strike_force",
+        "test_delight_and_soulflame",
+        "test_eager_to_kill_turn_and_setup_scope",
+        "test_enhancement_scopes",
+        "test_exact_card_provenance",
+        "test_frantic_focus_selection_and_attached_model_exclusion",
+        "test_hidden_history",
+        "test_kakophonist_cannot_join_the_upgraded_squad",
+        "test_plate_includes_attached_bodyguard",
+        "test_possessive_mania_requires_objective_and_worsens_ap",
+        "test_visible_enemy_selection_and_detection_range",
+        "test_warp_plunge_opponent_fight_only"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

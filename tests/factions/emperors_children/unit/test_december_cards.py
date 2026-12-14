@@ -1,0 +1,821 @@
+"""Matched-play profiles, unit/model scopes and RuleIR effects for the December EC cards."""
+
+import hashlib
+import json
+from dataclasses import dataclass, replace
+from functools import partial
+from pathlib import Path
+
+import pytest
+
+from tests.factions.emperors_children.december_muster import PLAYERS, muster_config
+from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle import (
+    _grant_cp,
+    _replace_unit_poses,
+)
+from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind
+from warhammer40k_core.core.weapon_profiles import (
+    AbilityDescriptor,
+    RangeProfileKind,
+    WeaponKeyword,
+    WeaponProfile,
+)
+from warhammer40k_core.engine.advance_hooks import AdvanceMoveContext
+from warhammer40k_core.engine.army_mustering import muster_army
+from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
+from warhammer40k_core.engine.boundary_sequencing import resolve_boundary_candidates
+from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_request import DecisionError
+from warhammer40k_core.engine.decision_result import DecisionResult
+from warhammer40k_core.engine.effects import EffectExpirationBoundary, EffectExpirationKind
+from warhammer40k_core.engine.enhancement_effects import (
+    EnhancementEffectContext,
+    EnhancementUnitKeywordGrant,
+)
+from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
+from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
+from warhammer40k_core.engine.fight_order import FightPhaseState, FightsFirstRegistry
+from warhammer40k_core.engine.game_state import GameConfig, GameState, RangedAttackHistoryRecord
+from warhammer40k_core.engine.generic_rule_attack_completion import (
+    generic_attack_sequence_expiration_ids,
+)
+from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
+from warhammer40k_core.engine.phase import (
+    BattlePhase,
+    GameLifecycleError,
+    GameLifecycleStage,
+    LifecycleStatus,
+)
+from warhammer40k_core.engine.phase_movement_history import PhaseMovementRecord
+from warhammer40k_core.engine.phases.movement_action_decisions import (
+    _record_movement_action_grant_effects,
+)
+from warhammer40k_core.engine.phases.shooting_decisions import (
+    _record_ranged_attack_history_for_declaration,
+)
+from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
+from warhammer40k_core.engine.ranged_rule_effects import (
+    detection_range_bonus_inches_for_effects,
+    ranged_attacks_keep_hidden_by_effects,
+    ranged_attacks_keep_hidden_payload,
+    unit_hidden_payload,
+    unit_is_hidden_by_effects,
+)
+from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
+from warhammer40k_core.engine.runtime_modifiers import (
+    ChargeRollModifierContext,
+    WeaponProfileModifierContext,
+    WoundRollModifierContext,
+)
+from warhammer40k_core.engine.stratagems import (
+    apply_stratagem_decision,
+    create_stratagem_use_decision_request,
+    stratagem_decline_option,
+    stratagem_use_options_from_index,
+)
+from warhammer40k_core.engine.stratagems_model import (
+    StratagemDefinition,
+    StratagemEligibilityContext,
+)
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+from warhammer40k_core.engine.turn_end_hooks import TurnEndRequestContext
+from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.rules.faction_source_governance import FactionSourceError
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    ec_detachments_v1008 as cards,
+)
+
+
+@dataclass(frozen=True)
+class Table:
+    config: GameConfig
+    bundle: RuntimeContentBundle
+    state: GameState
+    melee: WeaponProfile
+    ranged: WeaponProfile
+
+    def unit(self, uid: str) -> RulesUnitView:
+        return rules_unit_view_by_id(state=self.state, unit_instance_id=uid)
+
+    def attack(
+        self, unit: RulesUnitView, index: int, profile: WeaponProfile
+    ) -> WeaponProfileModifierContext:
+        target = (
+            "ec-a:terminators-2"
+            if unit.owner_player_id == PLAYERS[1]
+            else "attached-unit:ec-b:infractors-2"
+        )
+        return WeaponProfileModifierContext(
+            state=self.state,
+            source_phase=BattlePhase.SHOOTING
+            if profile.range_profile.kind is RangeProfileKind.DISTANCE
+            else BattlePhase.FIGHT,
+            attacking_unit_instance_id=unit.unit_instance_id,
+            attacker_model_instance_id=unit.alive_models()[index].model_instance_id,
+            target_unit_instance_id=target,
+            weapon_profile=profile,
+        )
+
+    def stratagem(self, key: str, phase: BattlePhase = BattlePhase.SHOOTING) -> StratagemDefinition:
+        (definition,) = (
+            record.definition
+            for index in self.bundle.stratagem_indexes_by_player_id.values()
+            for record in index.all_records()
+            if record.definition.stratagem_id == key and record.definition.timing.phase is phase
+        )
+        return definition
+
+
+def _table(enhancement: str) -> Table:
+    config = muster_config(enhancement)
+    catalog = config.army_catalog
+    assert catalog is not None
+    state = GameState.from_config(config)
+    armies = tuple(
+        muster_army(catalog=catalog, request=r, model_geometries=config.model_geometries)
+        for r in config.army_muster_requests
+    )
+    for army in armies:
+        state.record_army_definition(army)
+    state.stage = GameLifecycleStage.BATTLE
+    state.setup_step_index = None
+    state.battle_round = 1
+    state.active_player_id = PLAYERS[1]
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.MOVEMENT)
+    bundle = build_runtime_content_bundle_for_armies(config=config, armies=armies)
+    profiles = [
+        p
+        for w in catalog.wargear
+        for p in w.weapon_profiles
+        if WeaponKeyword.SUSTAINED_HITS not in p.keywords
+        and WeaponKeyword.IGNORES_COVER not in p.keywords
+    ]
+    return Table(
+        config,
+        bundle,
+        state,
+        next(p for p in profiles if p.range_profile.kind is RangeProfileKind.MELEE),
+        next(
+            p
+            for p in profiles
+            if p.range_profile.kind is RangeProfileKind.DISTANCE and p.armor_penetration.final == -1
+        ),
+    )
+
+
+@pytest.fixture(scope="module")
+def roster() -> Table:
+    return _table("euphoric-crown")
+
+
+@pytest.fixture
+def table(roster: Table) -> Table:
+    from copy import deepcopy
+
+    state = deepcopy(roster.state)
+    state.phase_movement_history = []
+    state.persisting_effects = []
+    state.ranged_attack_history_records = []
+    return replace(roster, state=state)
+
+
+def test_exact_card_provenance(table: Table) -> None:
+    raw = (
+        Path(cards.__file__)
+        .with_name("december_2026")
+        .joinpath("ec-detachments-ax.json")
+        .read_bytes()
+    )
+    assert (
+        hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+        == "fae1cecfbef3f6afafd559031b2bcf032bea2e4135551d8203a26d846fa735ef"
+    )
+    ax = json.loads(raw)["observations"]
+    audit = cards.source_audit()
+    assert cards.faction_package().evidence_required_source_ids == tuple(
+        sorted(audit.selected_source_ids)
+    )
+    observations = json.loads(
+        Path(cards.__file__).with_name("december_2026").joinpath("ec-detachments.json").read_bytes()
+    )["observations"]
+    assert {o["source_url"] for o in observations} == {o["source_url"] for o in ax}
+    assert len(observations) == 2
+    catalog = table.config.army_catalog
+    assert catalog is not None
+    enhancements = {
+        "cacophonic-accompaniment": (
+            "LORD KAKOPHONIST model only.\n\nThis model has Deep Strike.\n"
+            "This unit\u2019s ranged attacks have [IGNORES COVER]."
+        ),
+        "frenzied-ferocity": (
+            "EMPEROR\u2019S CHILDREN TERMINATOR SQUAD unit only. "
+            "This unit\u2019s attacks have [SUSTAINED HITS 1]."
+        ),
+        "euphoric-crown": "LORD EXULTANT model only. This model\u2019s melee attacks have +1 S.",
+        "howling-plate": "LORD EXULTANT model only. This unit\u2019s ranged attacks have +1 AP.",
+    }
+    for key, rule in cards.RULES.items():
+        (d,) = (d for d in catalog.detachments if d.detachment_id == key)
+        url = f"https://www.40k.app/1008/factions/emperors-children/detachments/{key}"
+        (observed,) = (o["captured_text"] for o in observations if o["source_url"] == url)
+        assert d.rule_source_ids == (f"{cards.PREFIX}:{key}:{rule}",)
+        assert f"faction-app:emperors-children:detachment:{key}" in d.source_ids
+        assert rule.replace("-", " ").upper() in observed
+        if key == cards.HOST:
+            assert (
+                "When a friendly EMPEROR\u2019S CHILDREN BATTLELINE unit is selected to make an "
+                "advance/fall\u2011back move, that unit\u2019s BATTLELINE models' attacks have "
+                "[SUSTAINED HITS 1] until the end of the turn."
+            ) in observed
+        else:
+            assert (
+                "When a friendly EMPEROR\u2019S CHILDREN TERMINATOR unit is set up, that unit has "
+                "+1 to charge rolls until the end of the turn."
+            ) in observed
+        assert d.detachment_point_cost == 1
+        assert len(d.enhancement_ids) == 2
+        for enhancement_id in d.enhancement_ids:
+            (entry,) = (e for e in catalog.enhancements if e.enhancement_id == enhancement_id)
+            assert bool(entry.subtypes) == entry.name.upper().endswith(" (UPGRADE)")
+            assert (
+                f"{entry.name.upper()}\n{entry.points} pts\n\n{enhancements[enhancement_id]}"
+                in observed
+            )
+        assert len(d.stratagem_ids) == 3
+    for card in cards.CARDS:
+        url = f"https://www.40k.app/1008/factions/emperors-children/detachments/{card.detachment}"
+        (text,) = (o["captured_text"] for o in observations if o["source_url"] == url)
+        assert (
+            f"TARGET\n\n{card.target}\n\nWHEN\n\n{card.when}\n\nEFFECT\n\n{card.effect}\n\n1"
+            in text
+        )
+        (spoken,) = (o["captured_text"] for o in ax if o["source_url"] == url)
+        assert f"EFFECT:\n{card.effect}\n1\nCP" in spoken
+        phase = BattlePhase.FIGHT if card.key == "warp-plunge" else BattlePhase.SHOOTING
+        definition = table.stratagem(card.key, phase)
+        assert definition.source_id == card.source_id
+        assert definition.command_point_cost == 1
+        assert definition.target_spec.required_faction_keywords == ("EMPEROR'S CHILDREN",)
+        assert definition.effect_descriptor == card.effect
+    for key in ("psychedelic-soulflame", "possessive-mania", "delight-in-agony"):
+        assert table.stratagem(key, BattlePhase.FIGHT).source_id == table.stratagem(key).source_id
+
+
+def test_changed_capture_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
+    raw = (
+        Path(cards.__file__).with_name("december_2026").joinpath("ec-detachments.json").read_bytes()
+    )
+    changed = raw.replace(b"SUSTAINED HITS 1", b"SUSTAINED HITS 2")
+
+    def corrupted(package: str, relative_path: str) -> bytes:
+        assert package.endswith("warhammer_40000_11th")
+        assert relative_path == "december_2026/ec-detachments.json"
+        return changed
+
+    cards.source_audit.cache_clear()
+    with monkeypatch.context() as override:
+        override.setattr(cards, "package_artifact_bytes", corrupted)
+        with pytest.raises(FactionSourceError, match="bytes drifted"):
+            cards.source_audit()
+    assert len(cards.source_audit().observations) == 2
+
+
+@pytest.mark.parametrize("action", ["advance", "fall_back"])
+def test_frantic_focus_selection_and_attached_model_exclusion(table: Table, action: str) -> None:
+    state = table.state
+    unit = table.unit("ec-b:infractors-2")
+    registry = table.bundle.advance_move_hook_registry
+    context = AdvanceMoveContext(
+        state=state,
+        player_id=PLAYERS[1],
+        battle_round=1,
+        unit_instance_id=unit.unit_instance_id,
+        movement_phase_action=action,
+        movement_request_id="move",
+        movement_result_id="selected",
+    )
+    (grant,) = (g for g in registry.grants_for(context) if g.label == "Frantic Focus")
+    assert grant.automatic
+    assert not any(
+        g.label == grant.label
+        for g in registry.grants_for(replace(context, movement_phase_action="normal_move"))
+    )
+    assert not any(
+        g.label == grant.label
+        for g in registry.grants_for(
+            replace(
+                context,
+                player_id=PLAYERS[0],
+                unit_instance_id=table.unit("ec-a:infractors").unit_instance_id,
+            )
+        )
+    )
+    _record_movement_action_grant_effects(
+        state=state,
+        decisions=DecisionController(),
+        player_id=PLAYERS[1],
+        unit_instance_id=unit.unit_instance_id,
+        source_request_id="move",
+        source_result_id="selected",
+        grant=grant,
+    )
+    modify = table.bundle.runtime_modifier_registry.modified_weapon_profile
+    models = unit.alive_models()
+    assert sum("BATTLELINE" not in m.keywords for m in models) == 1
+    assert any("BATTLELINE" in m.keywords for m in models)
+    for profile in (table.ranged, table.melee):
+        for i, model in enumerate(models):
+            result = modify(table.attack(unit, i, profile))
+            battleline = "BATTLELINE" in model.keywords
+            assert (WeaponKeyword.SUSTAINED_HITS in result.keywords) == battleline
+            assert (AbilityDescriptor.sustained_hits(1) in result.abilities) == battleline
+            if battleline:
+                assert result.strength == profile.strength
+    state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary(
+            expiration_kind=EffectExpirationKind.END_TURN, battle_round=1, player_id=PLAYERS[1]
+        )
+    )
+    assert WeaponKeyword.SUSTAINED_HITS not in modify(table.attack(unit, 0, table.melee)).keywords
+
+
+def test_eager_to_kill_turn_and_setup_scope(table: Table) -> None:
+    state = table.state
+    state.active_player_id = PLAYERS[0]
+    unit = table.unit("ec-a:terminators-1")
+    charge = table.bundle.runtime_modifier_registry.charge_roll_modifiers
+    context = ChargeRollModifierContext(
+        state=state, unit_instance_id=unit.unit_instance_id, current_roll_modifiers=()
+    )
+    assert not charge(context)
+    state.phase_movement_history.append(
+        PhaseMovementRecord(
+            event_id="setup",
+            battle_round=1,
+            turn_player_id=PLAYERS[0],
+            phase=BattlePhase.MOVEMENT,
+            unit_instance_id=unit.unit_instance_id,
+            model_instance_ids=tuple(sorted(m.model_instance_id for m in unit.alive_models())),
+            is_surge=False,
+            is_ingress=False,
+            setup_kind=BattlefieldPlacementKind.DEEP_STRIKE,
+        )
+    )
+    assert [m.operand for m in charge(context)] == [1]
+    assert not charge(replace(context, unit_instance_id="ec-a:terminators-2"))
+    state.active_player_id = PLAYERS[1]
+    assert not charge(context)
+
+
+def test_enhancement_scopes(table: Table) -> None:
+    modify = table.bundle.runtime_modifier_registry.modified_weapon_profile
+    army = table.state.army_definitions[0]
+    (assignment,) = (
+        a for a in army.enhancement_assignments if a.enhancement_id == "cacophonic-accompaniment"
+    )
+    leader = army.unit_by_id("ec-a:lord-kakophonist-1")
+    (grant,) = table.bundle.enhancement_effect_registry.effects_for(
+        EnhancementEffectContext(
+            state=table.state, army=army, assignment=assignment, target_unit=leader
+        )
+    )
+    assert isinstance(grant, EnhancementUnitKeywordGrant)
+    assert grant.keyword == "DEEP STRIKE"
+    assert not grant.for_current_rules_unit
+    assert grant.target_unit_instance_id == leader.unit_instance_id
+    unit = table.unit("ec-a:terminators-1")
+    for i in (0, -1):
+        assert WeaponKeyword.IGNORES_COVER in modify(table.attack(unit, i, table.ranged)).keywords
+        assert (
+            WeaponKeyword.IGNORES_COVER not in modify(table.attack(unit, i, table.melee)).keywords
+        )
+    squad = table.unit("ec-a:terminators-2")
+    for p in (table.ranged, table.melee):
+        assert WeaponKeyword.SUSTAINED_HITS in modify(table.attack(squad, -1, p)).keywords
+    host = table.unit("ec-b:infractors-2")
+    assert modify(table.attack(host, 0, table.melee)).strength == table.melee.strength
+    assert modify(table.attack(host, -1, table.melee)).strength.final == 4
+    assert modify(table.attack(host, -1, table.ranged)).strength == table.ranged.strength
+
+
+def test_plate_includes_attached_bodyguard() -> None:
+    table = _table("howling-plate")
+    modify = table.bundle.runtime_modifier_registry.modified_weapon_profile
+    host = table.unit("ec-b:infractors-2")
+    for i in (0, -1):
+        assert modify(table.attack(host, i, table.ranged)).armor_penetration.final == -2
+        assert (
+            modify(table.attack(host, i, table.melee)).armor_penetration
+            == table.melee.armor_penetration
+        )
+
+
+def _place(table: Table, unit_id: str, x: float, y: float) -> None:
+    state = table.state
+    assert state.battlefield_state is not None
+    n = len(state.battlefield_state.unit_placement_by_id(unit_id).model_placements)
+    _replace_unit_poses(
+        state,
+        unit_instance_id=unit_id,
+        poses=tuple(Pose.at(x + 1.8 * (i % 3), y + 1.8 * (i // 3)) for i in range(n)),
+    )
+
+
+def _board(table: Table) -> None:
+    state = table.state
+    mission = state.mission_setup
+    assert mission is not None
+    field = create_deterministic_battlefield_scenario(
+        battlefield_id="ec-card-test", armies=tuple(state.army_definitions)
+    ).battlefield_state
+    state.battlefield_state = replace(
+        field,
+        battlefield_width_inches=mission.battlefield_width_inches,
+        battlefield_depth_inches=mission.battlefield_depth_inches,
+        terrain_features=mission.terrain_features,
+    )
+
+
+def _paid(
+    table: Table,
+    key: str,
+    uid: str,
+    enemy: str,
+    *,
+    allowed: bool = True,
+    phase: BattlePhase = BattlePhase.SHOOTING,
+) -> None:
+    if key == "warp-plunge":
+        phase = BattlePhase.FIGHT
+    definition = table.stratagem(key, phase)
+    unit = table.unit(uid)
+    owner = unit.owner_player_id
+    target = unit.unit_instance_id
+    state = table.state
+    state.battle_phase_index = state.battle_phase_sequence.index(phase)
+    if not state.command_point_total(owner):
+        _grant_cp(state, player_id=owner, amount=1)
+    opponent = table.unit(enemy)
+    context = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id=owner,
+        trigger_kind=definition.timing.trigger_kind,
+        timing_window_id=f"window:{key}",
+        trigger_payload={
+            "attack_sequence_id": "sequence",
+            "attacking_unit_instance_id": opponent.unit_instance_id,
+            "selected_target_unit_instance_ids": [target],
+            (
+                "selected_to_fight_unit_instance_id"
+                if phase is BattlePhase.FIGHT
+                else "selected_to_shoot_unit_instance_id"
+            ): target,
+        },
+    )
+    options = stratagem_use_options_from_index(
+        state=state,
+        index=table.bundle.stratagem_indexes_by_player_id[owner],
+        context=context,
+        stratagem_cost_modifier_registry=table.bundle.stratagem_cost_modifier_registry,
+    )
+    eligible = [
+        o
+        for o in options
+        if o.label == definition.name
+        and target in o.option_id
+        and (key != "agonised-cacophony" or opponent.unit_instance_id in o.option_id)
+    ]
+    if not allowed:
+        assert not eligible
+        assert state.command_point_total(owner) == 1
+        return
+    assert len(eligible) == 1, [o.option_id for o in options]
+    decisions = DecisionController()
+    request = create_stratagem_use_decision_request(
+        state=state, context=context, options=(*options, stratagem_decline_option())
+    )
+    decisions.request_decision(request)
+    result = DecisionResult.for_request(
+        result_id=f"result:{key}", request=request, selected_option_id=eligible[0].option_id
+    )
+    decisions.submit_result(result)
+    assert table.config.army_catalog is not None
+    record = apply_stratagem_decision(
+        state=state,
+        result=result,
+        decisions=decisions,
+        ruleset_descriptor=table.config.ruleset_descriptor,
+        army_catalog=table.config.army_catalog,
+        runtime_content_bundle=table.bundle,
+        stratagem_cost_modifier_registry=table.bundle.stratagem_cost_modifier_registry,
+    )
+    assert record.effects_resolved
+    assert record.targeted_unit_instance_ids == (target,)
+    assert state.command_point_total(owner) == 0
+
+
+def test_warp_plunge_opponent_fight_only(table: Table) -> None:
+    _board(table)
+    squad = "ec-a:terminators-2"
+    enemy = "ec-b:fulgrim"
+    _place(table, squad, 20, 30)
+    table.state.active_player_id = PLAYERS[0]
+    _paid(table, "warp-plunge", squad, enemy, allowed=False)
+    table.state.active_player_id = PLAYERS[1]
+    _place(table, enemy, 17, 30)
+    _paid(table, "warp-plunge", squad, enemy, allowed=False)
+    _place(table, enemy, 7, 30)
+    state = table.state
+    decisions = DecisionController()
+    descriptor = table.config.ruleset_descriptor
+    assert descriptor is not None
+    policy = descriptor.fight_policy
+    state.fight_phase_state = FightPhaseState.start(
+        battle_round=1,
+        active_player_id=PLAYERS[1],
+        policy=policy,
+        engaged_at_fight_step_start_unit_ids=(),
+        fights_first_registry=FightsFirstRegistry(),
+    ).with_current_step(current_step=FightPhaseStepKind.END, policy=policy)
+    assert table.config.army_catalog is not None
+    context = TurnEndRequestContext(
+        state=state,
+        decisions=decisions,
+        completed_phase=BattlePhase.FIGHT,
+        trigger_kind=TimingTriggerKind.END_PHASE,
+        ruleset_descriptor=descriptor,
+        army_catalog=table.config.army_catalog,
+    )
+    status = resolve_boundary_candidates(
+        state=state,
+        decisions=decisions,
+        trigger_kind=TimingTriggerKind.END_PHASE,
+        discover=partial(table.bundle.turn_end_hook_registry.candidates_for, context),
+    )
+    assert isinstance(status, LifecycleStatus)
+    request = status.decision_request
+    assert request is not None
+    (choice,) = (o for o in request.options if o.label == "WARP PLUNGE" and squad in o.option_id)
+    result = DecisionResult.for_request(
+        request=request, result_id="warp-plunge", selected_option_id=choice.option_id
+    )
+    with pytest.raises(DecisionError):
+        decisions.submit_result(replace(result, selected_option_id="forbidden"))
+    assert state.command_point_total(PLAYERS[0]) == 1
+    assert state.reserve_state_for_unit(squad) is None
+    decisions.submit_result(result)
+    record = apply_stratagem_decision(
+        state=state,
+        result=result,
+        decisions=decisions,
+        ruleset_descriptor=descriptor,
+        army_catalog=table.config.army_catalog,
+        runtime_content_bundle=table.bundle,
+        stratagem_cost_modifier_registry=table.bundle.stratagem_cost_modifier_registry,
+    )
+    assert record.effects_resolved
+    assert record.targeted_unit_instance_ids == (squad,)
+    assert state.command_point_total(PLAYERS[0]) == 0
+    assert state.reserve_state_for_unit(squad) is not None
+
+
+@pytest.mark.parametrize("phase", [BattlePhase.SHOOTING, BattlePhase.FIGHT])
+@pytest.mark.parametrize("key", ["delight-in-agony", "psychedelic-soulflame"])
+def test_delight_and_soulflame(table: Table, phase: BattlePhase, key: str) -> None:
+    """Core 01.02.02 gives unit effects without a duration the rest of this phase."""
+    # GW v1.7 https://40k-rules.warhammer-community.com/en/core-rules#01.02.02
+    # The 13 December 2026 English page matched core_december_errata_2026.json
+    # field core_rules_sha256. This default also applies to Agonised Cacophony.
+    _board(table)
+    state = table.state
+    modifiers = table.bundle.runtime_modifier_registry
+    host = table.unit("ec-b:infractors-2")
+    squad = table.unit("ec-a:terminators-2")
+    profile = table.ranged if phase is BattlePhase.SHOOTING else table.melee
+    attacking = key == "psychedelic-soulflame"
+    if attacking and phase is BattlePhase.SHOOTING:
+        _paid(table, key, squad.unit_instance_id, host.unit_instance_id, allowed=False)
+        state.active_player_id = PLAYERS[0]
+    _paid(table, key, squad.unit_instance_id, host.unit_instance_id, phase=phase)
+    active = state.active_player_id
+    assert active is not None
+
+    def check_attack(index: int, *, applies: bool) -> None:
+        if attacking:
+            # A later model in the same squad attacks another enemy. This does
+            # not authorize an extra activation.
+            attack = table.attack(squad, index, profile)
+            if index:
+                attack = replace(attack, target_unit_instance_id="ec-b:fulgrim")
+            strength = modifiers.modified_weapon_profile(attack).strength.final
+            assert strength == profile.strength.final + (2 if applies else 0)
+        else:
+            # The second attacking unit is distinct from the triggering unit.
+            attacker = table.unit("ec-b:fulgrim") if index else host
+            attack = table.attack(attacker, 0, profile)
+            wound = WoundRollModifierContext(
+                state=state,
+                source_phase=phase,
+                attacking_unit_instance_id=attack.attacking_unit_instance_id,
+                attacker_model_instance_id=attack.attacker_model_instance_id,
+                target_unit_instance_id=attack.target_unit_instance_id,
+                weapon_profile=attack.weapon_profile,
+                strength=7,
+                toughness=6,
+            )
+            assert modifiers.wound_roll_modifier(wound) == (-1 if applies else 0)
+            assert modifiers.wound_roll_modifier(replace(wound, strength=6)) == 0
+
+    for index, sequence in enumerate(("sequence", "second")):
+        check_attack(index, applies=True)
+        ids = generic_attack_sequence_expiration_ids(
+            effects=tuple(state.persisting_effects), sequence_id=sequence
+        )
+        assert not state.remove_persisting_effects_by_id(ids)
+    expired = state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary(
+            expiration_kind=EffectExpirationKind.END_PHASE,
+            battle_round=1,
+            phase=phase,
+            player_id=active,
+        )
+    )
+    assert expired
+    state.battle_phase_index = state.battle_phase_sequence.index(
+        BattlePhase.CHARGE if phase is BattlePhase.SHOOTING else BattlePhase.COMMAND
+    )
+    assert not state.persisting_effects_for_unit(squad.unit_instance_id)
+    check_attack(1, applies=False)
+
+
+def test_visible_enemy_selection_and_detection_range(table: Table) -> None:
+    state = table.state
+    unit = table.unit("ec-b:infractors-2").unit_instance_id
+    enemy = "ec-a:terminators-2"
+    _board(table)
+    _place(table, "ec-b:infractors-2", 9, 9)
+    _place(table, "ec-b:lord-exultant-2", 9, 13)
+    _place(table, enemy, 28, 9)
+    _paid(table, "agonised-cacophony", unit, enemy, allowed=False)
+    _place(table, enemy, 15, 9)
+    _paid(table, "agonised-cacophony", unit, enemy)
+    assert detection_range_bonus_inches_for_effects(state.persisting_effects_for_unit(enemy)) == 6
+    assert detection_range_bonus_inches_for_effects(state.persisting_effects_for_unit(unit)) == 0
+    # Completing a shooting sequence by the source does not consume the bonus.
+    ids = generic_attack_sequence_expiration_ids(
+        effects=tuple(state.persisting_effects), sequence_id="sequence"
+    )
+    assert not state.remove_persisting_effects_by_id(ids)
+    assert (
+        detection_range_bonus_inches_for_effects(
+            state.persisting_effects_for_unit(enemy),
+            source_unit_has_shot=True,
+            shot_source_unit_ids=(unit,),
+        )
+        == 6
+    )
+    state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary(
+            expiration_kind=EffectExpirationKind.END_PHASE,
+            battle_round=1,
+            phase=BattlePhase.SHOOTING,
+            player_id=PLAYERS[1],
+        )
+    )
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.CHARGE)
+    assert detection_range_bonus_inches_for_effects(state.persisting_effects_for_unit(enemy)) == 0
+
+
+def test_hidden_history(table: Table) -> None:
+    state = table.state
+    _board(table)
+    unit = table.unit("ec-b:infractors-2").unit_instance_id
+    enemy = "ec-a:terminators-2"
+    _paid(table, "absolute-sensory-overload", unit, enemy)
+    assert ranged_attacks_keep_hidden_by_effects(state.persisting_effects_for_unit(unit))
+    decisions = DecisionController()
+    (grant,) = (
+        effect
+        for effect in state.persisting_effects_for_unit(unit)
+        if ranged_attacks_keep_hidden_by_effects((effect,))
+    )
+    hidden = replace(
+        grant, effect_id="hidden", effect_payload=unit_hidden_payload(source_rule_kind="cover")
+    )
+    state.record_persisting_effect(hidden)
+
+    def declare(request_id: str) -> RangedAttackHistoryRecord:
+        return _record_ranged_attack_history_for_declaration(
+            state=state,
+            player_id=PLAYERS[1],
+            unit_instance_id=unit,
+            phase=BattlePhase.SHOOTING,
+            request_id=request_id,
+            result_id=f"{request_id}-result",
+            decisions=decisions,
+            ruleset_descriptor=table.config.ruleset_descriptor,
+            event_type="unit_hidden_status_lost_after_shooting",
+        )
+
+    before = state.persisting_effects_for_unit(unit)
+    with pytest.raises(GameLifecycleError, match="request_id"):
+        declare("")
+    assert state.persisting_effects_for_unit(unit) == before
+    assert not state.ranged_attack_history_records
+    assert not decisions.event_log.records
+
+    record = declare("shot")
+    assert unit_is_hidden_by_effects(state.persisting_effects_for_unit(unit))
+    assert [e.event_type for e in decisions.event_log.records] == [
+        "ranged_hidden_protection_consumed",
+        "unit_hidden_status_preserved_after_shooting",
+    ]
+    assert not ranged_attacks_keep_hidden_by_effects(state.persisting_effects_for_unit(unit))
+    assert record.preserves_hidden
+    assert RangedAttackHistoryRecord.from_payload(record.to_payload()) == record
+    with pytest.raises(GameLifecycleError, match="Hidden flag"):
+        replace(record, **json.loads('{"preserves_hidden":1}'))
+    assert state.unit_made_ranged_attacks_current_or_previous_turn(unit_instance_id=unit)
+    assert not state.unit_made_ranged_attacks_current_or_previous_turn(
+        unit_instance_id=unit, revealing_only=True
+    )
+    # A second declaration must reveal the unit even with an exempt one in history.
+    later = declare("later")
+    assert not unit_is_hidden_by_effects(state.persisting_effects_for_unit(unit))
+    assert not later.preserves_hidden
+    assert state.unit_made_ranged_attacks_current_or_previous_turn(
+        unit_instance_id=unit, revealing_only=True
+    )
+    state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary(
+            expiration_kind=EffectExpirationKind.END_PHASE,
+            battle_round=1,
+            phase=BattlePhase.SHOOTING,
+            player_id=PLAYERS[1],
+        )
+    )
+    assert not ranged_attacks_keep_hidden_by_effects(state.persisting_effects_for_unit(unit))
+    assert detection_range_bonus_inches_for_effects(state.persisting_effects_for_unit(enemy)) == 0
+
+    # Enhancement protection survives multiple declarations without erasing earlier exposure.
+    from warhammer40k_core.engine.effects import EffectExpiration
+
+    permanent = replace(
+        grant,
+        effect_id="enhancement",
+        expiration=EffectExpiration.end_of_battle(),
+        effect_payload=ranged_attacks_keep_hidden_payload(
+            enhancement_id="camouflaged-snipers", assignment_source_id="assignment"
+        ),
+    )
+    state.record_persisting_effect(permanent)
+    state.record_persisting_effect(
+        replace(hidden, effect_id="renewed-hidden", expiration=permanent.expiration)
+    )
+    assert declare("protected-1").preserves_hidden
+    assert declare("protected-2").preserves_hidden
+    assert permanent in state.persisting_effects_for_unit(unit)
+    assert unit_is_hidden_by_effects(state.persisting_effects_for_unit(unit))
+    assert state.unit_made_ranged_attacks_current_or_previous_turn(
+        unit_instance_id=unit, revealing_only=True
+    )
+    assert (
+        sum(
+            e.event_type == "ranged_hidden_protection_consumed" for e in decisions.event_log.records
+        )
+        == 1
+    )
+
+
+def test_possessive_mania_requires_objective_and_worsens_ap(table: Table) -> None:
+    table.state.active_player_id = PLAYERS[0]
+    unit = table.unit("ec-b:infractors-2").unit_instance_id
+    enemy = table.unit("ec-a:terminators-2")
+    _board(table)
+    _place(table, "ec-b:infractors-2", 1, 1)
+    _place(table, "ec-b:lord-exultant-2", 1, 5)
+    _paid(table, "possessive-mania", unit, enemy.unit_instance_id, allowed=False)
+    objective = mission_objective_geometries(table.state)[0]
+    if objective.marker is not None:
+        x, y = objective.marker.x_inches, objective.marker.y_inches
+    else:
+        x, y = objective.footprint_polygons[0][0]
+    _place(table, "ec-b:infractors-2", x, y)
+    _paid(table, "possessive-mania", unit, enemy.unit_instance_id)
+    assert (
+        table.bundle.runtime_modifier_registry.modified_weapon_profile(
+            table.attack(enemy, 0, table.ranged)
+        ).armor_penetration.final
+        == 0
+    )
+    effects = tuple(table.state.persisting_effects)
+    assert not generic_attack_sequence_expiration_ids(effects=effects, sequence_id="other")
+    ids = generic_attack_sequence_expiration_ids(effects=effects, sequence_id="sequence")
+    assert len(ids) == 1
+    table.state.remove_persisting_effects_by_id(ids)
+    assert (
+        table.bundle.runtime_modifier_registry.modified_weapon_profile(
+            table.attack(enemy, 0, table.ranged)
+        ).armor_penetration.final
+        == -1
+    )

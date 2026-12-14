@@ -8,11 +8,11 @@ This page separates source data from executable rules. An `Implemented` row has 
 
 | Content | Total source rows | Implemented / executable | Partial | Source-only |
 | --- | ---: | ---: | ---: | ---: |
-| Detachment rules | 10 | 4 | 0 | 6 |
-| Enhancements | 26 | 14 | 0 | 12 |
-| Stratagems | 39 | 21 | 0 | 18 |
+| Detachment rules | 10 | 6 | 0 | 4 |
+| Enhancements | 30 | 18 | 0 | 12 |
+| Stratagems | 45 | 27 | 0 | 18 |
 
-Across army, detachment, Enhancement, and Stratagem records, 40 exact source rows currently have engine consumers.
+Across army, detachment, Enhancement, and Stratagem records, 52 exact source rows currently have engine consumers. Counts include opt-in December v1008 support for Elegant Brutes and Frenzied Host.
 
 **This is not a full-game support claim.** Roster legality, selected units, model geometry, mission scoring, network safety, and replay certification are separate Phase 17O capabilities. Query the selected game's `capability_manifest` before presenting a roster or matchup as playable or certified.
 
@@ -36,7 +36,7 @@ The structured July delta ledger records the following first-page review items. 
 
 ## Faction Pack Review
 
-Faction Pack version 1.0 is legal for matched play from 20 June 2026. It is the authoritative source for the additions and changes summarized here; unchanged datasheets continue to use the pinned predecessor snapshot identified in the source review below.
+The PDF references, updates and FAQ below describe the historical June pack v1.0. The July ledger records later source changes. Elegant Brutes and Frenzied Host use the opt-in December v1008 rules and MFM v1.7 dispositions.
 
 ### Detachments in the Faction Pack
 
@@ -44,12 +44,12 @@ The 11th-edition source catalog marks Elegant Brutes, Frenzied Host, and Spectac
 
 | Detachment | New for 11th | PDF reference | Force Disposition | Detachment points | Rules | Enhancements | Stratagems | Semantic execution |
 | --- | --- | --- | --- | ---: | --- | --- | --- | --- |
-| Elegant Brutes | Yes | Physical PDF page 2 | `take-and-hold` | 1 | Eager to Kill | Cacophonic Accompaniment<br>Frenzied Ferocity Upgrade | Delight in Agony<br>Psychedelic Soulflame<br>Warp Plunge | Still needs semantic support |
-| Frenzied Host | Yes | Physical PDF page 3 | `disruption` | 1 | Frantic Focus | Euphoric Crown<br>Howling Plate | Possessive Mania<br>Agonised Cacophony<br>Absolute Sensory Overload | Still needs semantic support |
+| Elegant Brutes | Yes | Physical PDF page 2 | `take-and-hold` | 1 | Eager to Kill | Cacophonic Accompaniment<br>Frenzied Ferocity Upgrade | Delight in Agony<br>Psychedelic Soulflame<br>Warp Plunge | Implemented (v1008 opt-in) |
+| Frenzied Host | Yes | Physical PDF page 3 | `reconnaissance` | 1 | Frantic Focus | Euphoric Crown<br>Howling Plate | Possessive Mania<br>Agonised Cacophony<br>Absolute Sensory Overload | Implemented (v1008 opt-in) |
 | Spectacle of Slaughter | Yes | Physical PDF page 4 | `purge-the-foe` | 1 | Entitled to Victory | Eager Patrons Upgrade<br>Beguiling Grotesquerie Upgrade | Honour Is for Fools<br>Single-minded Strike<br>Intoxicated by Triumph | Implemented |
 | Court of the Phoenician | No - reprinted/updated | Physical PDF pages 5-6 | `purge-the-foe` | 2 | Sensational Performance<br>Master of the Pageant | Tears of the Phoenix<br>Exalted Patron<br>Soulstain Made Manifest<br>Spiritsliver | Contemptuous Disregard<br>Prideful Superiority<br>Sinuous Breach<br>Close-quarters Excruciation<br>Euphoric Inspiration<br>Catalytic Stimulus | Implemented |
 
-The generated exact-row counts and semantic tables below include Court of the Phoenician and Spectacle of Slaughter. Elegant Brutes and Frenzied Host are source-reviewed from the PDF above, but their Enhancement and Stratagem rows are not yet present in the structured Phase17E artifacts; listing them here makes no catalog-load or semantic-execution claim.
+The December v1.4 PDF retains a HOST restriction. The pinned Frenzied Host card omits it and the observed app does not enforce it. Pairing checks are unchanged.
 
 ### Rules Updates
 
@@ -85,13 +85,13 @@ Physical PDF page 10 records three interaction clarifications.
 
 ## Semantic Support Snapshot
 
-This generated snapshot separates source review from semantic execution. Detachment-rule support uses the gameplay support table below. Exact Enhancement and Stratagem support uses shared Phase17F execution evidence, including executable generic RuleIR. Datasheet source treatment and playability remain separate sections.
+Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements and Stratagems. Other card rows use Phase17F execution evidence.
 
 ### Detachments
 
 | Implemented detachment rules | Still needs semantic support |
 | --- | --- |
-| Coterie of the Conceited<br>Court of the Phoenician<br>Mercurial Host<br>Spectacle of Slaughter | Carnival of Excess<br>Elegant Brutes<br>Frenzied Host<br>Peerless Bladesmen<br>Rapid Evisceration<br>Slaanesh's Chosen |
+| Coterie of the Conceited<br>Court of the Phoenician<br>Elegant Brutes<br>Frenzied Host<br>Mercurial Host<br>Spectacle of Slaughter | Carnival of Excess<br>Peerless Bladesmen<br>Rapid Evisceration<br>Slaanesh's Chosen |
 
 ### Enhancements
 
@@ -100,6 +100,8 @@ This generated snapshot separates source review from semantic execution. Detachm
 | Carnival of Excess | None | Dark Blessings<br>Empyric Suffusion<br>Possessed Blade<br>Warp Walker |
 | Coterie of the Conceited | Pledge of Dark Glory<br>Pledge of Eternal Servitude<br>Pledge of Mortal Pain<br>Pledge of Unholy Fortune | None |
 | Court of the Phoenician | Exalted Patron<br>Soulstain Made Manifest<br>Spiritsliver<br>Tears of the Phoenix | None |
+| Elegant Brutes | Cacophonic Accompaniment<br>Frenzied Ferocity Upgrade | None |
+| Frenzied Host | Euphoric Crown<br>Howling Plate | None |
 | Mercurial Host | Intoxicating Musk<br>Loathsome Dexterity<br>Steeped in Suffering<br>Tactical Perfection | None |
 | Peerless Bladesmen | None | Blinding Speed<br>Distortion<br>Faultless Opportunist<br>Rise to the Challenge |
 | Rapid Evisceration | None | Accomplished Tactician<br>Heretek Adept<br>Spearhead Striker<br>Sublime Prescience |
@@ -112,6 +114,8 @@ This generated snapshot separates source review from semantic execution. Detachm
 | Carnival of Excess | None | DARK APPARITIONS<br>ECSTATIC SLAUGHTER<br>SUSTAINED BY AGONY<br>SYCOPHANTIC SURGE<br>UNCANNY REACTIONS<br>VIOLENT CRESCENDO |
 | Coterie of the Conceited | ARMOUR OF ABHORRENCE<br>EMBRACE THE PAIN<br>MARTIAL PERFECTION<br>PROTECTION OF THE DARK PRINCE<br>UNBOUND ARROGANCE<br>UNSHAKEABLE OPPONENTS | None |
 | Court of the Phoenician | CATALYTIC STIMULUS<br>CLOSE-QUARTERS EXCRUCIATION<br>CONTEMPTUOUS DISREGARD<br>EUPHORIC INSPIRATION<br>PRIDEFUL SUPERIORITY<br>SINUOUS BREACH | None |
+| Elegant Brutes | Delight in Agony<br>Psychedelic Soulflame<br>Warp Plunge | None |
+| Frenzied Host | Absolute Sensory Overload<br>Agonised Cacophony<br>Possessive Mania | None |
 | Mercurial Host | CAPRICIOUS REACTIONS<br>COMBAT STIMMS<br>CRUEL RAIDERS<br>DARK VIGOUR<br>HONOUR THE PRINCE<br>VIOLENT EXCESS | None |
 | Peerless Bladesmen | None | CRUEL BLADESMAN<br>CUT DOWN THE WEAK<br>DEATH ECSTASY<br>DEFT PARRY<br>INCESSANT VIOLENCE<br>TERRIFYING SPECTACLE |
 | Rapid Evisceration | None | ADVANCE AND CLAIM<br>CEASELESS ONSLAUGHT<br>DYNAMIC BREAKTHROUGH<br>ONTO THE NEXT<br>OUTFLANKING STRIKE<br>REACTIVE DISEMBARKATION |
@@ -126,8 +130,8 @@ This table reports rule execution, not whether an entire detachment or army can 
 | Carnival of Excess | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Legions of Excess mustering limits, reciprocal six-inch Empowered states, Sustained Hits 1 grants, and the upgraded Critical Hit threshold for weapons that already have Sustained Hits. |
 | Coterie of the Conceited | **Implemented** | Round-start pledge, end-of-round settlement, and Pact point bonuses | Pledge settlement, damage allocation, Fight targeting, and replay | The detachment rule, four Enhancements, and six Stratagems have runtime coverage. |
 | Court of the Phoenician | **Implemented** | Static RuleIR runtime bundle for two detachment rules, four enhancement bindings, and six Stratagem records | Lifecycle bundle, runtime-modifier, ability-hook, Stratagem lifecycle, replay, and runtime-boundary tests | Covers Sensational Performance target restrictions and melee Strength/AP bonuses, Master of the Pageant CP reduction, all four Enhancements, and all six Stratagems through the shared generic RuleIR runtime. |
-| Elegant Brutes | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: a setup-completion hook that gives the arriving Emperor's Children Terminator unit +1 to Charge rolls until the end of the turn. |
-| Frenzied Host | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Battleline Advance/Fall Back selection must grant +1 Strength to the unit's attacks until turn end, and mustering must enforce the exclusive HOST tag. |
+| Elegant Brutes | **Implemented** | Eager to Kill gives Terminators +1 to charge rolls after setup until turn end | Setup, expiry and replay | Opt-in only. Requires the December catalog. |
+| Frenzied Host | **Implemented** | Frantic Focus grants Sustained Hits 1 to Battleline models' attacks until turn end when their Battleline unit is selected to Advance or Fall Back | Both moves, attached model exclusion and expiry | Opt-in only. No new HOST restriction. |
 | Mercurial Host | **Implemented** | Quicksilver Grace uses the shared Advance-roll reroll | Movement, redeploy, Fight, shooting reactions, and replay | The detachment rule, four Enhancements, and six Stratagems have runtime coverage. |
 | Peerless Bladesmen | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: after charging, a unit selected to fight must choose between Lethal Hits and Sustained Hits 1 for its melee weapons while resolving those attacks. |
 | Rapid Evisceration | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Transport models and models that disembarked this turn must reroll Hit rolls of 1 and Wound rolls of 1, using the Faction Pack's updated Mechanised Murder text. |

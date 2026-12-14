@@ -38,7 +38,7 @@ def terrain_hidden_model_ids(
     required_keywords = policy.hidden_requires_keywords
     if policy.hidden_lost_after_shooting and (
         state.unit_made_ranged_attacks_current_or_previous_turn(
-            unit_instance_id=rules_unit.unit_instance_id
+            revealing_only=True, unit_instance_id=rules_unit.unit_instance_id
         )
     ):
         return ()
