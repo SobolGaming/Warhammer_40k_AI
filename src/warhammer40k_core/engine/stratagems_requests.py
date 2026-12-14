@@ -776,6 +776,7 @@ def _effect_selections_for_binding(
                 source_unit_instance_id=source_unit_id,
                 range_inches=range_inches,
                 require_unengaged=visible_enemy_requires_unengaged(payload),
+                canonical=payload.get("visible_enemy_rules_units") is True,
             )
         )
     if selection_kind == SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND:

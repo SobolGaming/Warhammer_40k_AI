@@ -122,9 +122,6 @@ from warhammer40k_core.engine.game_state_payloads import (
     OneShotWeaponUseRecordPayload as OneShotWeaponUseRecordPayload,
 )
 from warhammer40k_core.engine.game_state_payloads import (
-    RangedAttackHistoryRecordPayload as RangedAttackHistoryRecordPayload,
-)
-from warhammer40k_core.engine.game_state_payloads import (
     SecondaryMissionChoicePayload as SecondaryMissionChoicePayload,
 )
 from warhammer40k_core.engine.game_state_payloads import (
@@ -241,6 +238,9 @@ from warhammer40k_core.engine.private_randomness import (
     validate_tactical_draw_sequence,
 )
 from warhammer40k_core.engine.random_weapon_range import WeaponRangeEvaluation
+from warhammer40k_core.engine.ranged_attack_history import (
+    RangedAttackHistoryRecord as RangedAttackHistoryRecord,
+)
 from warhammer40k_core.engine.ranged_attack_history_lineage import (
     ranged_attack_history_source_unit_ids as _ranged_attack_history_source_unit_ids,
 )
@@ -1043,83 +1043,6 @@ class OneShotWeaponUseRecord:
             battle_round=payload["battle_round"],
             source_phase=battle_phase_kind_from_token(payload["source_phase"]),
             selection_id=payload["selection_id"],
-        )
-
-
-@dataclass(frozen=True, slots=True)
-class RangedAttackHistoryRecord:
-    player_id: str
-    unit_instance_id: str
-    battle_round: int
-    active_player_id: str
-    phase: BattlePhase
-    request_id: str
-    result_id: str
-
-    def __post_init__(self) -> None:
-        object.__setattr__(
-            self,
-            "player_id",
-            _validate_identifier("RangedAttackHistoryRecord player_id", self.player_id),
-        )
-        object.__setattr__(
-            self,
-            "unit_instance_id",
-            _validate_identifier(
-                "RangedAttackHistoryRecord unit_instance_id",
-                self.unit_instance_id,
-            ),
-        )
-        object.__setattr__(
-            self,
-            "battle_round",
-            _validate_positive_int("RangedAttackHistoryRecord battle_round", self.battle_round),
-        )
-        object.__setattr__(
-            self,
-            "active_player_id",
-            _validate_identifier(
-                "RangedAttackHistoryRecord active_player_id",
-                self.active_player_id,
-            ),
-        )
-        object.__setattr__(self, "phase", battle_phase_kind_from_token(self.phase))
-        object.__setattr__(
-            self,
-            "request_id",
-            _validate_identifier("RangedAttackHistoryRecord request_id", self.request_id),
-        )
-        object.__setattr__(
-            self,
-            "result_id",
-            _validate_identifier("RangedAttackHistoryRecord result_id", self.result_id),
-        )
-
-    @property
-    def turn_key(self) -> tuple[int, str]:
-        return (self.battle_round, self.active_player_id)
-
-    def to_payload(self) -> RangedAttackHistoryRecordPayload:
-        return {
-            "player_id": self.player_id,
-            "unit_instance_id": self.unit_instance_id,
-            "battle_round": self.battle_round,
-            "active_player_id": self.active_player_id,
-            "phase": self.phase.value,
-            "request_id": self.request_id,
-            "result_id": self.result_id,
-        }
-
-    @classmethod
-    def from_payload(cls, payload: RangedAttackHistoryRecordPayload) -> Self:
-        return cls(
-            player_id=payload["player_id"],
-            unit_instance_id=payload["unit_instance_id"],
-            battle_round=payload["battle_round"],
-            active_player_id=payload["active_player_id"],
-            phase=battle_phase_kind_from_token(payload["phase"]),
-            request_id=payload["request_id"],
-            result_id=payload["result_id"],
         )
 
 
@@ -1939,6 +1862,7 @@ class GameState:
         self,
         *,
         unit_instance_id: str,
+        revealing_only: bool = False,
     ) -> bool:
         requested_unit_id = _validate_identifier(
             "Ranged attack history unit_instance_id",
@@ -1961,6 +1885,7 @@ class GameState:
         return any(
             record.unit_instance_id in history_source_unit_ids
             and record.turn_key in relevant_turn_keys
+            and (not revealing_only or not record.preserves_hidden)
             for record in self.ranged_attack_history_records
         )
 

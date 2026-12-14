@@ -694,6 +694,13 @@ def _generic_rule_ir_stratagem_unavailable_reason(
     if turn_error is not None:
         return turn_error
     target_unit_id = target_binding.target_unit_instance_id if target_binding is not None else None
+    if target_unit_id is not None and _optional_generic_metadata_bool(
+        effect_payload, key="target_requires_objective_range"
+    ):
+        from warhammer40k_core.engine.stratagems_generic_metadata import target_in_objective_range
+
+        if not target_in_objective_range(state, target_unit_id):
+            return "target_outside_objective_range"
     exclusive_stratagem = _optional_generic_metadata_identifier(
         effect_payload, key=TARGET_EXCLUSIVE_WITH_STRATAGEM_KEY
     )
@@ -922,6 +929,7 @@ def _visible_enemy_selection_error(
         source_unit_instance_id=source_unit_id,
         range_inches=raw_range,
         require_unengaged=require_unengaged,
+        canonical=_optional_generic_metadata_bool(effect_payload, key="visible_enemy_rules_units"),
     )
     selected_unit_id = _visible_enemy_unit_id_or_none(effect_selection)
     if selected_unit_id is None:
@@ -1218,7 +1226,7 @@ def _enumerated_target_bindings(
         selected_unit_id = _selected_to_shoot_unit_id_or_none(context)
         if selected_unit_id is None:
             return ()
-        target_owner = _unit_owner(state=state, unit_instance_id=selected_unit_id)
+        target_owner = _rules_unit_owner(state=state, unit_instance_id=selected_unit_id)
         if target_owner is None:
             return ()
         binding = StratagemTargetBinding(
@@ -1441,6 +1449,7 @@ def _enumerated_target_bindings(
         )
     elif target_spec.target_policy_id in {
         CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
+        SELECTED_TARGET_UNIT_TARGET_POLICY_ID,
         CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID,
     }:
         unit_candidates = (

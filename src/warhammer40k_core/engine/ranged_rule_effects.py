@@ -5,7 +5,7 @@ from dataclasses import replace
 
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.core.weapon_profiles import WeaponProfile
-from warhammer40k_core.engine.effects import PersistingEffect
+from warhammer40k_core.engine.effects import GENERIC_RULE_EFFECT_KIND, PersistingEffect
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.profile_modifiers import profile_with_delta
@@ -156,11 +156,29 @@ def hidden_unit_effect_ids(effects: tuple[PersistingEffect, ...]) -> tuple[str, 
     return tuple(sorted(hidden_effect_ids))
 
 
+def preserves_hidden_for_declaration(effect: PersistingEffect) -> bool:
+    payload = effect.effect_payload
+    if not isinstance(payload, dict) or payload.get("effect_kind") != GENERIC_RULE_EFFECT_KIND:
+        return False
+    spec = payload.get("effect")
+    if not isinstance(spec, dict) or spec.get("kind") != "set_contextual_status":
+        return False
+    parameters = spec.get("parameters")
+    return isinstance(parameters, list) and any(
+        isinstance(p, dict)
+        and p.get("key") == "status"
+        and p.get("value") == RANGED_ATTACKS_KEEP_HIDDEN_EFFECT_KIND
+        for p in parameters
+    )
+
+
 def ranged_attacks_keep_hidden_by_effects(effects: tuple[PersistingEffect, ...]) -> bool:
     for effect in _validated_effects(effects, helper_name="ranged keep-hidden effect lookup"):
         payload = effect.effect_payload
         if not isinstance(payload, dict):
             continue
+        if preserves_hidden_for_declaration(effect):
+            return True
         if payload.get("effect_kind") != RANGED_ATTACKS_KEEP_HIDDEN_EFFECT_KIND:
             continue
         _validate_identifier("enhancement_id", payload.get("enhancement_id"))

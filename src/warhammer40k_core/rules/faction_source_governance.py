@@ -221,7 +221,13 @@ def authorize_faction_observation(
         if identity != (source_id, transcription_sha256, source_title, observed_at, app_version):
             raise FactionSourceError("Faction evidence does not match its retained observation.")
         return
-    if audit_id == "december-v1008-closed-faction-app-mirror-2026-12-12":
+    if audit_id == "december-v1008-ec-detachments-2026-12-13":
+        from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+            ec_detachments_v1008,
+        )
+
+        audit = ec_detachments_v1008.source_audit()
+    elif audit_id == "december-v1008-closed-faction-app-mirror-2026-12-12":
         from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
 
         audit = mfm_2026_12.source_audit()

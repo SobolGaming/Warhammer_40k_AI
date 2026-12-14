@@ -364,6 +364,9 @@ def _record_ranged_attack_history_for_declaration(
     if active_player_id is None:
         raise GameLifecycleError("Ranged attack history requires an active player turn.")
     record = RangedAttackHistoryRecord(
+        preserves_hidden=ranged_attacks_keep_hidden_by_effects(
+            state.persisting_effects_for_unit(unit_instance_id)
+        ),
         player_id=player_id,
         unit_instance_id=unit_instance_id,
         battle_round=state.battle_round,
@@ -418,6 +421,23 @@ def apply_hidden_status_loss_after_ranged_attacks(
     if not ruleset_descriptor.terrain_visibility_policy.hidden_lost_after_shooting:
         return
     effects = state.persisting_effects_for_unit(unit_instance_id)
+    from warhammer40k_core.engine.ranged_rule_effects import preserves_hidden_for_declaration
+
+    # Only the accepted declaration consumes a one-use grant. Keep permanent
+    # enhancement grants, and keep the full history of earlier revealing attacks.
+    consumed = tuple(e.effect_id for e in effects if preserves_hidden_for_declaration(e))
+    if consumed:
+        state.remove_persisting_effects_by_id(consumed)
+        decisions.event_log.append(
+            "ranged_hidden_protection_consumed",
+            {
+                "game_id": state.game_id,
+                "unit_instance_id": unit_instance_id,
+                "request_id": request_id,
+                "result_id": result_id,
+                "effect_ids": list(consumed),
+            },
+        )
     hidden_effect_ids = hidden_unit_effect_ids(effects)
     if not hidden_effect_ids:
         return

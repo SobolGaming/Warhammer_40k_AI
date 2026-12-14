@@ -1,0 +1,95 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-ec-detachments-2026-12-13",
+  "audit_schema": "core-v2-faction-source-audit-v2",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "9c3ddc9b38dfba3937259b6a1bd3c42f5ca0ee43c84b34ab05a8539ed16ee8d1",
+      "captured_text": "40K.APP\nFACTIONS\nEMPEROR\u2019S CHILDREN\nDETACHMENTS\nElegant Brutes\n1DP \u00b7 Take and Hold\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nEAGER TO KILL\n\nWhen a friendly EMPEROR\u2019S CHILDREN TERMINATOR unit is set up, that unit has +1 to charge rolls until the end of the turn.\n\nENHANCEMENTS\nCACOPHONIC ACCOMPANIMENT\n20 pts\n\nLORD KAKOPHONIST model only.\n\nThis model has Deep Strike.\nThis unit\u2019s ranged attacks have [IGNORES COVER].\nFRENZIED FEROCITY (UPGRADE)\n15 pts\n\nEMPEROR\u2019S CHILDREN TERMINATOR SQUAD unit only. This unit\u2019s attacks have [SUSTAINED HITS 1].\n\nBecome a supporter and remove ads\nSTRATAGEMS\nDELIGHT IN AGONY\nSHOOTING & FIGHT PHASE\nTARGET\n\nThat EMPEROR\u2019S CHILDREN TERMINATOR unit.\n\nWHEN\n\nYour opponent\u2019s Shooting phase or the Fight phase, when an enemy unit targets a friendly EMPEROR\u2019S CHILDREN TERMINATOR unit.\n\nEFFECT\n\nAttacks that target your unit with a S greater than your unit\u2019s T have -1 to wound rolls.\n\n1\nWARP PLUNGE\nFIGHT PHASE\nTARGET\n\nOne friendly unengaged EMPEROR\u2019S CHILDREN TERMINATOR unit.\n\nWHEN\n\nEnd of your opponent\u2019s Fight phase.\n\nEFFECT\n\nPlace your unit in strategic reserves.\n\n1\nPSYCHEDELIC SOULFLAME\nSHOOTING & FIGHT PHASE\nTARGET\n\nThat EMPEROR\u2019S CHILDREN TERMINATOR unit\n\nWHEN\n\nYour Shooting phase or the Fight phase, when a friendly EMPEROR\u2019S CHILDREN TERMINATOR unit is selected to attack.\n\nEFFECT\n\nYour unit\u2019s attacks have +2 S.\n\n1",
+      "completeness": "complete_page",
+      "content_kind": "detachment",
+      "geometry": [],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:emperors-children:detachment:elegant-brutes:app-data-1008",
+      "observed_at": "2026-12-13T20:27:47.649Z",
+      "official_source_ids": [
+        "gw-11e-emperors-children-faction-pack-2026-07"
+      ],
+      "operative_start": "Elegant Brutes",
+      "operative_text": "Elegant Brutes\n1DP \u00b7 Take and Hold\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nEAGER TO KILL\n\nWhen a friendly EMPEROR\u2019S CHILDREN TERMINATOR unit is set up, that unit has +1 to charge rolls until the end of the turn.\n\nENHANCEMENTS\nCACOPHONIC ACCOMPANIMENT\n20 pts\n\nLORD KAKOPHONIST model only.\n\nThis model has Deep Strike.\nThis unit\u2019s ranged attacks have [IGNORES COVER].\nFRENZIED FEROCITY (UPGRADE)\n15 pts\n\nEMPEROR\u2019S CHILDREN TERMINATOR SQUAD unit only. This unit\u2019s attacks have [SUSTAINED HITS 1].\n\nBecome a supporter and remove ads\nSTRATAGEMS\nDELIGHT IN AGONY\nSHOOTING & FIGHT PHASE\nTARGET\n\nThat EMPEROR\u2019S CHILDREN TERMINATOR unit.\n\nWHEN\n\nYour opponent\u2019s Shooting phase or the Fight phase, when an enemy unit targets a friendly EMPEROR\u2019S CHILDREN TERMINATOR unit.\n\nEFFECT\n\nAttacks that target your unit with a S greater than your unit\u2019s T have -1 to wound rolls.\n\n1\nWARP PLUNGE\nFIGHT PHASE\nTARGET\n\nOne friendly unengaged EMPEROR\u2019S CHILDREN TERMINATOR unit.\n\nWHEN\n\nEnd of your opponent\u2019s Fight phase.\n\nEFFECT\n\nPlace your unit in strategic reserves.\n\n1\nPSYCHEDELIC SOULFLAME\nSHOOTING & FIGHT PHASE\nTARGET\n\nThat EMPEROR\u2019S CHILDREN TERMINATOR unit\n\nWHEN\n\nYour Shooting phase or the Fight phase, when a friendly EMPEROR\u2019S CHILDREN TERMINATOR unit is selected to attack.\n\nEFFECT\n\nYour unit\u2019s attacks have +2 S.\n\n1",
+      "owning_faction_source_id": "faction-app:emperors-children",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "December matched-play Emperor\u2019s Children detachment. Exact English v1008 page reviewed, including DP, disposition, enhancements and stratagems.",
+      "source_id": "faction-app:emperors-children:detachment:elegant-brutes",
+      "source_observation_sha256": "13a5630e3cc3eef1b48631ae3a7bf826bf00bcbb0fa289c4b623fb4561fbd2a8",
+      "source_title": "Elegant Brutes | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/emperors-children/detachments/elegant-brutes",
+      "transcription_sha256": "83fbdde94d2d73a9c5d561e8a543391fa649a1b5816e527b912bc4f9c2c149f6"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "6b17cd06ae6157b32f0a653f17ea8f647b582367bd64ff547cef8c5a943cd2e4",
+      "captured_text": "40K.APP\nFACTIONS\nEMPEROR\u2019S CHILDREN\nDETACHMENTS\nFrenzied Host\n1DP \u00b7 Reconnaissance\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nFRANTIC FOCUS\n\nWhen a friendly EMPEROR\u2019S CHILDREN BATTLELINE unit is selected to make an advance/fall\u2011back move, that unit\u2019s BATTLELINE models' attacks have [SUSTAINED HITS 1] until the end of the turn.\n\nENHANCEMENTS\nEUPHORIC CROWN\n20 pts\n\nLORD EXULTANT model only. This model\u2019s melee attacks have +1 S.\n\nHOWLING PLATE\n20 pts\n\nLORD EXULTANT model only. This unit\u2019s ranged attacks have +1 AP.\n\nSTRATAGEMS\nABSOLUTE SENSORY OVERLOAD\nSHOOTING PHASE\nTARGET\n\nThat EMPEROR\u2019S CHILDREN BATTLELINE unit.\n\nWHEN\n\nYour Shooting phase, when a friendly EMPEROR\u2019S CHILDREN BATTLELINE unit is selected to shoot.\n\nEFFECT\n\nThose ranged attacks do not prevent your unit from being hidden.\n\n1\nAGONISED CACOPHONY\nSHOOTING PHASE\nTARGET\n\nOne friendly EMPEROR\u2019S CHILDREN BATTLELINE unit.\n\nWHEN\n\nStart of your Shooting phase.\n\nEFFECT\n\nSelect one visible enemy unit within 12\" of your unit. That enemy unit has +6\" detection range.\n\n1\nPOSSESSIVE MANIA\nSHOOTING & FIGHT PHASE\nTARGET\n\nThat EMPEROR\u2019S CHILDREN BATTLELINE unit.\n\nWHEN\n\nYour opponent\u2019s Shooting phase or the Fight phase, when an enemy unit targets a friendly EMPEROR\u2019S CHILDREN BATTLELINE unit within range of an objective.\n\nEFFECT\n\nAttacks that target your unit have -1 AP until that enemy unit has attacked.\n\n1",
+      "completeness": "complete_page",
+      "content_kind": "detachment",
+      "geometry": [],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:emperors-children:detachment:frenzied-host:app-data-1008",
+      "observed_at": "2026-12-13T20:27:52.563Z",
+      "official_source_ids": [
+        "gw-11e-emperors-children-faction-pack-2026-07"
+      ],
+      "operative_start": "Frenzied Host",
+      "operative_text": "Frenzied Host\n1DP \u00b7 Reconnaissance\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nFRANTIC FOCUS\n\nWhen a friendly EMPEROR\u2019S CHILDREN BATTLELINE unit is selected to make an advance/fall\u2011back move, that unit\u2019s BATTLELINE models' attacks have [SUSTAINED HITS 1] until the end of the turn.\n\nENHANCEMENTS\nEUPHORIC CROWN\n20 pts\n\nLORD EXULTANT model only. This model\u2019s melee attacks have +1 S.\n\nHOWLING PLATE\n20 pts\n\nLORD EXULTANT model only. This unit\u2019s ranged attacks have +1 AP.\n\nSTRATAGEMS\nABSOLUTE SENSORY OVERLOAD\nSHOOTING PHASE\nTARGET\n\nThat EMPEROR\u2019S CHILDREN BATTLELINE unit.\n\nWHEN\n\nYour Shooting phase, when a friendly EMPEROR\u2019S CHILDREN BATTLELINE unit is selected to shoot.\n\nEFFECT\n\nThose ranged attacks do not prevent your unit from being hidden.\n\n1\nAGONISED CACOPHONY\nSHOOTING PHASE\nTARGET\n\nOne friendly EMPEROR\u2019S CHILDREN BATTLELINE unit.\n\nWHEN\n\nStart of your Shooting phase.\n\nEFFECT\n\nSelect one visible enemy unit within 12\" of your unit. That enemy unit has +6\" detection range.\n\n1\nPOSSESSIVE MANIA\nSHOOTING & FIGHT PHASE\nTARGET\n\nThat EMPEROR\u2019S CHILDREN BATTLELINE unit.\n\nWHEN\n\nYour opponent\u2019s Shooting phase or the Fight phase, when an enemy unit targets a friendly EMPEROR\u2019S CHILDREN BATTLELINE unit within range of an objective.\n\nEFFECT\n\nAttacks that target your unit have -1 AP until that enemy unit has attacked.\n\n1",
+      "owning_faction_source_id": "faction-app:emperors-children",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "December matched-play Emperor\u2019s Children detachment. Exact English v1008 page reviewed, including DP, disposition, enhancements and stratagems.",
+      "source_id": "faction-app:emperors-children:detachment:frenzied-host",
+      "source_observation_sha256": "4615231577de811445148ebf785a9a5bc39288b7ff5d9316894b4afbe3da2f92",
+      "source_title": "Frenzied Host | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/emperors-children/detachments/frenzied-host",
+      "transcription_sha256": "c2cde75e7ec7c807b9466882cb8b1a893f14e8b1a1db15c63773beb728f3215b"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_emperor_s_children-srspmclqtm-i8ey7hgk2s.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "1808fabb911f7a3e917ae5f2f12a6a7436ed97e1e5382238566dfd5e4540aa3c",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-emperors-children-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_emperor_s_children-srspmclqtm-i8ey7hgk2s.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:emperors-children:detachment:elegant-brutes",
+    "faction-app:emperors-children:detachment:frenzied-host"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-12T17:13:22.738Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

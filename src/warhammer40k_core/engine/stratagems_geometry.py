@@ -577,12 +577,14 @@ def visible_enemy_unit_ids_for_source(
     source_unit_instance_id: str,
     range_inches: int,
     require_unengaged: bool = False,
+    canonical: bool = False,
 ) -> tuple[str, ...]:
     requested_player_id = _validate_identifier("player_id", player_id)
     requested_source_id = _validate_identifier("source_unit_instance_id", source_unit_instance_id)
     distance = _visible_enemy_range_inches(range_inches)
-    if require_unengaged:
-        return _visible_unengaged_enemy_unit_ids(
+    if require_unengaged or canonical:
+        return _visible_enemy_rules_unit_ids(
+            require_unengaged=require_unengaged,
             state=state,
             player_id=requested_player_id,
             source_unit_instance_id=requested_source_id,
@@ -605,8 +607,9 @@ def visible_enemy_unit_ids_for_source(
     return tuple(sorted(candidate_ids))
 
 
-def _visible_unengaged_enemy_unit_ids(
+def _visible_enemy_rules_unit_ids(
     *,
+    require_unengaged: bool,
     state: GameState,
     player_id: str,
     source_unit_instance_id: str,
@@ -656,7 +659,7 @@ def _visible_unengaged_enemy_unit_ids(
             range_inches=range_inches,
         ):
             continue
-        if _enemy_unit_is_within_friendly_engagement_range(
+        if require_unengaged and _enemy_unit_is_within_friendly_engagement_range(
             state=state, player_id=player_id, target_unit_instance_id=enemy_id
         ):
             continue

@@ -1,0 +1,187 @@
+"""Native single-detachment rosters using December MFM and the v1008 overlay."""
+
+from dataclasses import replace
+
+from warhammer40k_core.core.army_catalog import ArmyCatalog
+from warhammer40k_core.engine.army_mustering import EnhancementAssignment
+from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.list_validation import (
+    AttachmentDeclaration,
+    DetachmentSelection,
+    UnitMusterSelection,
+)
+from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.mission_state_validation import (
+    runtime_ruleset_descriptor_for_mission_setup,
+)
+from warhammer40k_core.engine.missions import current_tournament_mission_pack
+from warhammer40k_core.engine.player_army_list import (
+    PlayerArmyList,
+    PlayerArmyListUnit,
+    army_muster_request_from_player_army_list,
+    player_army_list_from_json_bytes,
+)
+from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12 as december
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.ec_detachments_v1008 import (
+    detachment_catalog,
+)
+
+FACTION = "emperors-children"
+BRUTES = "elegant-brutes"
+HOST = "frenzied-host"
+PLAYERS = ("player-a", "player-b")
+LAYOUT = "take-and-hold-vs-reconnaissance-layout-1"
+
+
+def _bare_units(base: PlayerArmyList, catalog: ArmyCatalog) -> dict[str, PlayerArmyListUnit]:
+    units = {u.selection.unit_selection_id: u for u in base.units}
+    costs = {e.enhancement_id: e.points for e in catalog.enhancements}
+    for assignment in base.enhancement_assignments:
+        key = assignment.target_unit_selection_id
+        cost = costs[assignment.enhancement_id]
+        assert cost is not None
+        units[key] = replace(units[key], declared_points=units[key].declared_points - cost)
+    assert sum(u.declared_points for u in units.values()) == 1915
+    return units
+
+
+def _candidate(
+    base: PlayerArmyList,
+    catalog: ArmyCatalog,
+    detachment_id: str,
+    disposition: str,
+    units: dict[str, PlayerArmyListUnit],
+    attachments: tuple[AttachmentDeclaration, ...],
+    choices: tuple[tuple[str, str], ...],
+) -> PlayerArmyList:
+    entries = {e.enhancement_id: e for e in catalog.enhancements}
+    assignments: list[EnhancementAssignment] = []
+    for target, key in choices:
+        entry = entries[key]
+        assert entry.points is not None
+        unit = units[target]
+        units[target] = replace(unit, declared_points=unit.declared_points + entry.points)
+        assignments.append(
+            EnhancementAssignment(
+                enhancement_id=key,
+                source_id=entry.source_id,
+                target_unit_selection_id=target,
+                model_profile_id=unit.selection.model_profile_selections[0].model_profile_id,
+                model_index=1,
+            )
+        )
+    assert base.warlord_selection is not None
+    return replace(
+        base,
+        army_list_id=f"{detachment_id}-december-{choices[0][1]}",
+        name=f"{detachment_id} December muster control",
+        detachment_selection=DetachmentSelection(
+            faction_id=FACTION,
+            detachment_ids=(detachment_id,),
+            enhancement_ids=tuple(a.enhancement_id for a in assignments),
+        ),
+        force_disposition_id=disposition,
+        units=tuple(units.values()),
+        attachment_declarations=attachments,
+        enhancement_assignments=tuple(assignments),
+        warlord_selection=replace(
+            base.warlord_selection, source_id=f"player-army-list:{detachment_id}:warlord"
+        ),
+    )
+
+
+def elegant_brutes(base: PlayerArmyList, catalog: ArmyCatalog) -> PlayerArmyList:
+    units = _bare_units(base, catalog)
+    del units["flawless-blades-2"], units["lord-kakophonist-2"]
+    # One enhancement per attached squad. The second squad carries the upgrade.
+    for key in ("terminators-1", "terminators-2"):
+        units[key] = PlayerArmyListUnit(
+            selection=UnitMusterSelection(
+                unit_selection_id=key,
+                datasheet_id="000004081",
+                model_profile_selections=(
+                    ModelProfileSelection("000004081:chaos-terminators", 4),
+                    ModelProfileSelection("000004081:terminator-champion", 1),
+                ),
+            ),
+            declared_points=155,
+        )
+    attachments = tuple(
+        replace(a, bodyguard_unit_selection_id="terminators-1")
+        if a.source_unit_selection_id == "lord-kakophonist-1"
+        else a
+        for a in base.attachment_declarations
+        if a.source_unit_selection_id in units
+    )
+    return _candidate(
+        base,
+        catalog,
+        BRUTES,
+        "take-and-hold",
+        units,
+        attachments,
+        (
+            ("lord-kakophonist-1", "cacophonic-accompaniment"),
+            ("terminators-2", "frenzied-ferocity"),
+        ),
+    )
+
+
+def frenzied_host(base: PlayerArmyList, catalog: ArmyCatalog, enhancement: str) -> PlayerArmyList:
+    units = _bare_units(base, catalog)
+    del units["maulerfiend"]
+    for original in ("lord-exultant", "infractors"):
+        unit = units[original]
+        key = f"{original}-2"
+        units[key] = replace(unit, selection=replace(unit.selection, unit_selection_id=key))
+    attachments = (
+        *base.attachment_declarations,
+        AttachmentDeclaration("lord-exultant-2", "infractors-2"),
+    )
+    return _candidate(
+        base,
+        catalog,
+        HOST,
+        "reconnaissance",
+        units,
+        attachments,
+        (("lord-exultant-2", enhancement),),
+    )
+
+
+def muster_config(host_enhancement: str = "euphoric-crown") -> GameConfig:
+    base_catalog, geometries = december.roster_catalog("court-of-slaughter")
+    catalog = detachment_catalog(base_catalog)
+    base = player_army_list_from_json_bytes(december.roster_bytes("court-of-slaughter"))
+    rosters = (elegant_brutes(base, catalog), frenzied_host(base, catalog, host_enhancement))
+    mission = MissionSetup.from_mission_pack(
+        mission_pack=current_tournament_mission_pack(),
+        mission_pool_entry_id=f"mission-{LAYOUT}",
+        attacker_player_id=PLAYERS[0],
+        defender_player_id=PLAYERS[1],
+        attacker_force_disposition_id=rosters[0].force_disposition_id,
+        defender_force_disposition_id=rosters[1].force_disposition_id,
+    )
+    return GameConfig(
+        game_id=f"december-ec-muster-{host_enhancement}",
+        private_rng_seed="c7" * 32,
+        ruleset_descriptor=runtime_ruleset_descriptor_for_mission_setup(
+            mission, rules_overlay_ids=()
+        ),
+        army_catalog=catalog,
+        army_muster_requests=tuple(
+            army_muster_request_from_player_army_list(
+                catalog=catalog,
+                army_list=roster,
+                army_id=f"ec-{player[-1]}",
+                player_id=player,
+            )
+            for player, roster in zip(PLAYERS, rosters, strict=True)
+        ),
+        player_ids=PLAYERS,
+        turn_order=PLAYERS,
+        fixed_secondary_mission_ids=("assassination", "bring_it_down", "cleanse"),
+        model_geometries=geometries,
+        mission_setup=mission,
+    )

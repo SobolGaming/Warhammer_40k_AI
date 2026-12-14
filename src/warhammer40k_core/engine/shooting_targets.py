@@ -595,7 +595,7 @@ def unit_has_line_of_sight_to_target(
     target_unit_ids_with_recent_ranged_attacks = (
         (target_rules_unit.unit_instance_id,)
         if state.unit_made_ranged_attacks_current_or_previous_turn(
-            unit_instance_id=target_rules_unit.unit_instance_id
+            revealing_only=True, unit_instance_id=target_rules_unit.unit_instance_id
         )
         else ()
     )

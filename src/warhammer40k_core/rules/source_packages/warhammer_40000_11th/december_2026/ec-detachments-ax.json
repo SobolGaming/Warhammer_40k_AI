@@ -1,0 +1,30 @@
+{
+  "app_version": "1008",
+  "locale": "en",
+  "capture_method": "Chrome accessibility Document text, public main section excluding advertising and object placeholders",
+  "historical_source_id": "gw-11e-emperors-children-faction-pack-2026-07",
+  "historical_sha256": "1808fabb911f7a3e917ae5f2f12a6a7436ed97e1e5382238566dfd5e4540aa3c",
+  "observations": [
+    {
+      "observed_at": "2026-12-13T19:09:32.373Z",
+      "source_url": "https://www.40k.app/1008/factions/emperors-children/detachments/elegant-brutes",
+      "captured_text": "40K.APP\nFACTIONS\nEMPEROR’S CHILDREN\nDETACHMENTS\nElegant Brutes\n1DP · Take and Hold\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nEAGER TO KILL\nWhen a friendly EMPEROR’S CHILDREN TERMINATOR unit is set up, that unit has +1 to charge rolls until the end of the turn.\nENHANCEMENTS\nCACOPHONIC ACCOMPANIMENT\n20 pts\nLORD KAKOPHONIST model only.\nThis model has Deep Strike.\nThis unit’s ranged attacks have [IGNORES COVER].\nFRENZIED FEROCITY (UPGRADE)\n15 pts\nEMPEROR’S CHILDREN TERMINATOR SQUAD unit only. This unit’s attacks have [SUSTAINED HITS 1].\nSTRATAGEMS\nDELIGHT IN AGONY\nSHOOTING & FIGHT PHASE\nTARGET:\nThat EMPEROR’S CHILDREN TERMINATOR unit.\nWHEN:\nYour opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly EMPEROR’S CHILDREN TERMINATOR unit.\nEFFECT:\nAttacks that target your unit with a S greater than your unit’s T have -1 to wound rolls.\n1\nCP\nWARP PLUNGE\nFIGHT PHASE\nTARGET:\nOne friendly unengagedEMPEROR’S CHILDREN TERMINATOR unit.\nWHEN:\nEnd of your opponent’s Fight phase.\nEFFECT:\nPlace your unit in strategic reserves.\n1\nCP\nPSYCHEDELIC SOULFLAME\nSHOOTING & FIGHT PHASE\nTARGET:\nThat EMPEROR’S CHILDREN TERMINATOR unit\nWHEN:\nYour Shooting phase or the Fight phase, when a friendly EMPEROR’S CHILDREN TERMINATOR unit is selected to attack.\nEFFECT:\nYour unit’s attacks have +2 S.\n1\nCP"
+    },
+    {
+      "observed_at": "2026-12-13T19:09:26.216Z",
+      "source_url": "https://www.40k.app/1008/factions/emperors-children/detachments/frenzied-host",
+      "captured_text": "40K.APP\nFACTIONS\nEMPEROR’S CHILDREN\nDETACHMENTS\nFrenzied Host\n1DP · Reconnaissance\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nFRANTIC FOCUS\nWhen a friendly EMPEROR’S CHILDREN BATTLELINE unit is selected to make an advance/fall‑back move, that unit’s BATTLELINEmodels' attacks have [SUSTAINED HITS 1] until the end of the turn.\nENHANCEMENTS\nEUPHORIC CROWN\n20 pts\nLORD EXULTANT model only. This model’s melee attacks have +1 S.\nHOWLING PLATE\n20 pts\nLORD EXULTANT model only. This unit’s ranged attacks have +1 AP.\nSTRATAGEMS\nABSOLUTE SENSORY OVERLOAD\nSHOOTING PHASE\nTARGET:\nThat EMPEROR’S CHILDREN BATTLELINE unit.\nWHEN:\nYour Shooting phase, when a friendly EMPEROR’S CHILDREN BATTLELINE unit is selected to shoot.\nEFFECT:\nThose ranged attacks do not prevent your unit from being hidden.\n1\nCP\nAGONISED CACOPHONY\nSHOOTING PHASE\nTARGET:\nOne friendly EMPEROR’S CHILDREN BATTLELINE unit.\nWHEN:\nStart of your Shooting phase.\nEFFECT:\nSelect one visible enemy unit within 12\" of your unit. That enemy unit has +6\" detection range.\n1\nCP\nPOSSESSIVE MANIA\nSHOOTING & FIGHT PHASE\nTARGET:\nThat EMPEROR’S CHILDREN BATTLELINE unit.\nWHEN:\nYour opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly EMPEROR’S CHILDREN BATTLELINE unit within range of an objective.\nEFFECT:\nAttacks that target your unit have -1 AP until that enemy unit has attacked.\n1\nCP"
+    }
+  ],
+  "corroboration": {
+    "url": "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf",
+    "version": "1.4",
+    "date": "2026-12-09",
+    "sha256": "9ccfd231bcdc6a3eab6d97a2cd7e25ab23e537da00daebc2c17effb67fa26e9e",
+    "pages": [
+      2,
+      3
+    ],
+    "pairing_discrepancy": "GW page 3 explicitly precludes another HOST. Rules Updates pp. 9–10 do not remove that clause. The v1008 card omits it. No pairing determination from omission or change to existing validation."
+  }
+}

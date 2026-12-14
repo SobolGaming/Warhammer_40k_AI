@@ -77,6 +77,26 @@ REQUIRED_NON_EMPTY_TRIGGER_CONTEXT_KEYS_KEY = "required_non_empty_trigger_contex
 _validate_identifier = IdentifierValidator(GameLifecycleError)
 
 
+def target_in_objective_range(state: GameState, unit_id: str) -> bool:
+    """Any objective, regardless of controller or this unit's OC."""
+    from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
+    from warhammer40k_core.engine.objective_geometry import measure_rules_unit_to_objective
+    from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+    if state.mission_setup is None or state.battlefield_state is None:
+        return False
+    unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+    scenario = battlefield_scenario_for_state(state=state)
+    return any(
+        measurement.within_control_range
+        for objective in mission_objective_geometries(state)
+        for measurement in measure_rules_unit_to_objective(
+            scenario=scenario, rules_unit=unit, objective=objective
+        )
+    )
+
+
 def stratagem_turn_unavailable_reason(
     *,
     definition: StratagemDefinition,
