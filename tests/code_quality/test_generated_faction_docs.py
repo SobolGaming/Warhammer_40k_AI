@@ -88,6 +88,31 @@ def test_generated_faction_documents_separate_component_evidence_from_game_suppo
     assert "A `blocked_structured_semantics` label means this audit cannot transfer" in document
     assert "source-local named runtime consumer can still provide execution evidence" in document
     assert "Supported detachments" not in document
+    if filename == "emperors-children.md":
+        _verify_december_ec_support(document)
+
+
+def _verify_december_ec_support(document: str) -> None:
+    matrix = (ROOT / "docs/ABILITY_SUPPORT_MATRIX_V2.md").read_text(encoding="utf-8")
+    assert "Emperor's Children | 10 | 6 | 0 | 4 | 52 |" in matrix
+    assert "| Detachment rules | 10 | 6 | 0 | 4 |" in document
+    assert "| Enhancements | 30 | 18 | 0 | 12 |" in document
+    assert "| Stratagems | 45 | 27 | 0 | 18 |" in document
+    assert "52 exact source rows" in document
+    assert "Frenzied Host | Yes | Physical PDF page 3 | `reconnaissance`" in document
+    assert "Sustained Hits 1 to Battleline models' attacks until turn end" in document
+    assert "selected to Advance or Fall Back" in document
+    assert "exclusive HOST" not in document
+    assert "No new HOST restriction" in document
+    assert "Eager to Kill gives Terminators +1 to charge rolls after setup" in document
+    assert document.count("Implemented (v1008 opt-in)") == 2
+    for name in ("Frenzied Host", "Elegant Brutes"):
+        assert f"| {name} | **Implemented**" in document
+        for title, count in (("Enhancements", 2), ("Stratagems", 3)):
+            section = document.split(f"### {title}\n", 1)[1].split("\n##", 1)[0]
+            (row,) = (line for line in section.splitlines() if line.startswith(f"| {name} |"))
+            assert row.count("<br>") == count - 1
+            assert row.endswith(" | None |")
 
 
 @pytest.mark.parametrize("filename", FACTION_DOCUMENT_FILENAMES)

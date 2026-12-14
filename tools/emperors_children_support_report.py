@@ -597,6 +597,45 @@ _DETACHMENT_CONTENT_BY_ID = {
     ),
 }
 
+# Phase17E has the two rule slots but none of the December option rows.
+_DECEMBER_DISPOSITIONS = {"elegant-brutes": "take-and-hold", "frenzied-host": "reconnaissance"}
+EC_DECEMBER_ENHANCEMENTS = tuple(
+    (key.replace("-", " ").title(), name, True)
+    for key in _DECEMBER_DISPOSITIONS
+    for name in _DETACHMENT_CONTENT_BY_ID[key][1]
+)
+EC_DECEMBER_STRATAGEMS = tuple(
+    (key.replace("-", " ").title(), name, True)
+    for key in _DECEMBER_DISPOSITIONS
+    for name in _DETACHMENT_CONTENT_BY_ID[key][2]
+)
+
+
+def december_card_counts() -> tuple[int, int, int]:
+    """Check the opt-in inventory before including its counts in either report."""
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        ec_detachments_v1008 as ec,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+    ec.source_audit()
+    faction = mfm_2026_12.source_package().faction_by_id(ec.FACTION)
+    rows = {d.detachment_id: d for d in faction.detachments if d.detachment_id in ec.RULES}
+    if rows.keys() != _DECEMBER_DISPOSITIONS.keys():
+        raise ValueError("December detachment inventory changed.")
+    for key, row in rows.items():
+        rules, enhancements, stratagems = _DETACHMENT_CONTENT_BY_ID[key]
+        if (
+            row.allowed_force_disposition_ids != (_DECEMBER_DISPOSITIONS[key],)
+            or tuple(name.lower().replace(" ", "-") for name in rules) != (ec.RULES[key],)
+            or set(enhancements)
+            != {e.name.replace("(Upgrade)", "Upgrade") for e in row.enhancements}
+            or {s.upper() for s in stratagems} != {c.name for c in ec.CARDS if c.detachment == key}
+        ):
+            raise ValueError(f"December support inventory changed for {key}.")
+    return len(rows), len(EC_DECEMBER_ENHANCEMENTS), len(EC_DECEMBER_STRATAGEMS)
+
+
 _DETACHMENT_SEMANTICS_NEEDED_BY_ID = {
     "carnival-of-excess": (
         "IR still needed: Legions of Excess mustering limits, reciprocal six-inch Empowered "
@@ -607,14 +646,6 @@ _DETACHMENT_SEMANTICS_NEEDED_BY_ID = {
         "IR still needed: battle-round pledge selection, a replay-safe Pact point ledger, failed-"
         "pledge mortal wounds, and the cumulative Hit, Wound, weapon-keyword, and Critical Hit "
         "threshold bonuses."
-    ),
-    "elegant-brutes": (
-        "IR still needed: a setup-completion hook that gives the arriving Emperor's Children "
-        "Terminator unit +1 to Charge rolls until the end of the turn."
-    ),
-    "frenzied-host": (
-        "IR still needed: Battleline Advance/Fall Back selection must grant +1 Strength to the "
-        "unit's attacks until turn end, and mustering must enforce the exclusive HOST tag."
     ),
     "peerless-bladesmen": (
         "IR still needed: after charging, a unit selected to fight must choose between Lethal Hits "
@@ -744,10 +775,9 @@ def emperors_children_faction_pack_review_markdown(
         "## Faction Pack Review",
         "",
         (
-            "Faction Pack version 1.0 is legal for matched play from 20 June 2026. It is the "
-            "authoritative source for the additions and changes summarized here; unchanged "
-            "datasheets continue to use the pinned predecessor snapshot identified in the source "
-            "review below."
+            "The PDF references, updates and FAQ below describe the historical June pack v1.0. "
+            "The July ledger records later source changes. Elegant Brutes and Frenzied Host "
+            "use the opt-in December v1008 rules and MFM v1.7 dispositions."
         ),
         "",
         "### Detachments in the Faction Pack",
@@ -773,6 +803,12 @@ def emperors_children_faction_pack_review_markdown(
             )
         _, name, force_disposition, points, is_new, supported = source_row
         rules, enhancements, stratagems = _DETACHMENT_CONTENT_BY_ID[detachment_id]
+        status = "Implemented" if supported else "Still needs semantic support"
+        if detachment_id in _DECEMBER_DISPOSITIONS:
+            if not supported:
+                raise ValueError("December detachment is missing runtime evidence.")
+            force_disposition = _DECEMBER_DISPOSITIONS[detachment_id]
+            status = "Implemented (v1008 opt-in)"
         lines.append(
             "| "
             + " | ".join(
@@ -785,7 +821,7 @@ def emperors_children_faction_pack_review_markdown(
                     _markdown_line_list(rules),
                     _markdown_line_list(enhancements),
                     _markdown_line_list(stratagems),
-                    "Implemented" if supported else "Still needs semantic support",
+                    status,
                 )
             )
             + " |"
@@ -794,11 +830,9 @@ def emperors_children_faction_pack_review_markdown(
         (
             "",
             (
-                "The generated exact-row counts and semantic tables below include Court of the "
-                "Phoenician and Spectacle of Slaughter. Elegant Brutes and Frenzied Host are "
-                "source-reviewed from the PDF above, but their Enhancement and Stratagem rows "
-                "are not yet present in the structured Phase17E artifacts; listing them here "
-                "makes no catalog-load or semantic-execution claim."
+                "The December v1.4 PDF retains a HOST restriction. The pinned Frenzied Host "
+                "card omits it and the observed app does not enforce it. "
+                "Pairing checks are unchanged."
             ),
         )
     )
@@ -843,15 +877,18 @@ def emperors_children_semantic_snapshot_markdown(
     enhancement_rows: tuple[tuple[str, str, bool], ...],
     stratagem_rows: tuple[tuple[str, str, bool], ...],
 ) -> list[str]:
+    december_names = {row[0] for row in EC_DECEMBER_ENHANCEMENTS}
+    if any(name in december_names for name, _, _ in (*enhancement_rows, *stratagem_rows)):
+        raise ValueError("The base inventory overlaps December opt-in cards.")
+    enhancement_rows += EC_DECEMBER_ENHANCEMENTS
+    stratagem_rows += EC_DECEMBER_STRATAGEMS
     lines = [
         "",
         "## Semantic Support Snapshot",
         "",
         (
-            "This generated snapshot separates source review from semantic execution. "
-            "Detachment-rule support uses the gameplay support table below. Exact Enhancement "
-            "and Stratagem support uses shared Phase17F execution evidence, including executable "
-            "generic RuleIR. Datasheet source treatment and playability remain separate sections."
+            "Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements and "
+            "Stratagems. Other card rows use Phase17F execution evidence."
         ),
         "",
         "### Detachments",

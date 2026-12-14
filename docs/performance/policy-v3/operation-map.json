@@ -48560,6 +48560,22 @@
       "mandatory": true,
       "sensitive": false
     },
+    "queue9-ec-december-report": {
+      "paths": [
+        "tools/emperors_children_support_report.py",
+        "tools/generate_ability_support_matrix.py"
+      ],
+      "owners": [
+        "_emperors_children_december_counts",
+        "_emperors_children_december_support_rows",
+        "december_card_counts",
+        "emperors_children_faction_pack_review_markdown",
+        "emperors_children_semantic_snapshot_markdown"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "queue9-ec-detachment-runtime": {
       "paths": [
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/december_stratagems.py",

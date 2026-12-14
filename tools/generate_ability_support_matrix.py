@@ -3873,6 +3873,19 @@ def _faction_support_markdown(
     source_only_detachment_count = sum(row.overall == "None" for row in detachment_support_rows)
     executable_enhancement_count = _engine_consumed_coverage_row_count(enhancement_rows)
     executable_stratagem_count = _engine_consumed_coverage_row_count(stratagem_rows)
+    enhancement_count = len(enhancement_rows)
+    stratagem_count = len(stratagem_rows)
+    scope = ""
+    if faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID:
+        december_counts = _emperors_children_december_counts()
+        enhancement_count += december_counts[1]
+        stratagem_count += december_counts[2]
+        executable_enhancement_count += december_counts[1]
+        executable_stratagem_count += december_counts[2]
+        engine_consumed_row_count += sum(december_counts)
+        scope = (
+            " Counts include opt-in December v1008 support for Elegant Brutes and Frenzied Host."
+        )
     lines = [
         f"# {faction_row.name} Support Matrix",
         "",
@@ -3898,17 +3911,17 @@ def _faction_support_markdown(
             f"{source_only_detachment_count} |"
         ),
         (
-            f"| Enhancements | {len(enhancement_rows)} | {executable_enhancement_count} | "
-            f"0 | {len(enhancement_rows) - executable_enhancement_count} |"
+            f"| Enhancements | {enhancement_count} | {executable_enhancement_count} | "
+            f"0 | {enhancement_count - executable_enhancement_count} |"
         ),
         (
-            f"| Stratagems | {len(stratagem_rows)} | {executable_stratagem_count} | "
-            f"0 | {len(stratagem_rows) - executable_stratagem_count} |"
+            f"| Stratagems | {stratagem_count} | {executable_stratagem_count} | "
+            f"0 | {stratagem_count - executable_stratagem_count} |"
         ),
         "",
         (
             f"Across army, detachment, Enhancement, and Stratagem records, "
-            f"{engine_consumed_row_count} exact source rows currently have engine consumers."
+            f"{engine_consumed_row_count} exact source rows currently have engine consumers.{scope}"
         ),
         "",
         (
@@ -7325,6 +7338,8 @@ def _faction_index_section_markdown() -> list[str]:
             if row.coverage_kind in _FACTION_INDEX_ENGINE_CONSUMED_KINDS
             and _coverage_row_is_engine_consumed(row)
         )
+        if faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID:
+            engine_consumed_row_count += sum(_emperors_children_december_counts())
         lines.append(
             "| "
             + " | ".join(
@@ -7468,6 +7483,39 @@ def _detachment_rules_section_markdown() -> list[str]:
     return lines
 
 
+def _emperors_children_december_counts() -> tuple[int, int, int]:
+    if TYPE_CHECKING or __package__:
+        from tools.emperors_children_support_report import december_card_counts
+    else:
+        from emperors_children_support_report import december_card_counts
+
+    return december_card_counts()
+
+
+def _emperors_children_december_support_rows() -> dict[tuple[str, str], SupportSectionRow]:
+    return {
+        (EMPERORS_CHILDREN_FACTION_ID, "elegant-brutes"): SupportSectionRow(
+            subject="Elegant Brutes",
+            engine="Eager to Kill gives Terminators +1 to charge rolls after setup until turn end",
+            documentation="December v1008 opt-in",
+            tests="Setup, expiry and replay",
+            overall="Full",
+            notes="Opt-in only. Requires the December catalog.",
+        ),
+        (EMPERORS_CHILDREN_FACTION_ID, "frenzied-host"): SupportSectionRow(
+            subject="Frenzied Host",
+            engine=(
+                "Frantic Focus grants Sustained Hits 1 to Battleline models' attacks until "
+                "turn end when their Battleline unit is selected to Advance or Fall Back"
+            ),
+            documentation="December v1008 opt-in",
+            tests="Both moves, attached model exclusion and expiry",
+            overall="Full",
+            notes="Opt-in only. No new HOST restriction.",
+        ),
+    }
+
+
 def _chaos_daemons_mono_god_support_rows() -> dict[tuple[str, str], SupportSectionRow]:
     return {
         (CHAOS_DAEMONS_FACTION_ID, "legion-of-excess"): SupportSectionRow(
@@ -7505,7 +7553,11 @@ def _chaos_daemons_mono_god_support_rows() -> dict[tuple[str, str], SupportSecti
 
 def _detachment_rule_support_rows() -> tuple[DetachmentRuleSupportRow, ...]:
     faction_names = {row.faction_id: row.name for row in faction_detachments_2026_27.faction_rows()}
-    overrides = _DETACHMENT_RULE_SUPPORT_OVERRIDES | _chaos_daemons_mono_god_support_rows()
+    overrides = (
+        _DETACHMENT_RULE_SUPPORT_OVERRIDES
+        | _chaos_daemons_mono_god_support_rows()
+        | _emperors_children_december_support_rows()
+    )
     rows: list[DetachmentRuleSupportRow] = []
     for source_row in faction_detachments_2026_27.detachment_rows():
         override = overrides.get((source_row.faction_id, source_row.detachment_id))
