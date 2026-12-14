@@ -83,6 +83,9 @@ IMPLEMENTED_CONTRIBUTION_IDS_BY_MODULE_PATH = {
     f"{BASE_IMPORT_PATH}.emperors_children.detachments.peerless_bladesmen.enhancements": (
         "40k-app-v1008:emperors-children:peerless-bladesmen:distortion"
     ),
+    f"{BASE_IMPORT_PATH}.emperors_children.detachments.rapid_evisceration.stratagems": (
+        "40k-app-v1008:emperors-children:rapid-evisceration:ceaseless-onslaught"
+    ),
     f"{BASE_IMPORT_PATH}.emperors_children.detachments.rapid_evisceration.rule": (
         "40k-app-v1008:emperors-children:rapid-evisceration:mechanised-murder"
     ),

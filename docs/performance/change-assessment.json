@@ -1362,11 +1362,11 @@
     },
     "tools/generate_faction_content_scaffold.py": {
       "before_sha256": "c1c193d5222af6d2918c9183b2ac181b407cb97bf3790108e91cbeebd2ce6f45",
-      "after_sha256": "3a23778f5631eede831708cfb027a15ca84248c1330e9aec3d0f449ad62dd0f3",
+      "after_sha256": "638beec213eba9dd98bbc584cccdae2e9f00e435932247fb36a76022b645ad7b",
       "owners": {
         "@module": {
           "before": "8be64b431ad9146fe6f90c6fdfa6094f78023437dbd6ab2e34615ca464ce74c8",
-          "after": "a93d0cfaa8fd938ca1cb443c4129de8f083840a2d92be675bc3842b5f05972a4"
+          "after": "fa9566a2a91c4538691f59747273bb04b8a649b8f090899e0426289e04b8cbf9"
         }
       }
     }
