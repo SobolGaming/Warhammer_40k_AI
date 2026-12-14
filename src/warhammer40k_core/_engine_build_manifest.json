@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fa745f1d3b44ac1bfb618894e98fd60577b09dfe288cc2ab60b8f8a5e3e694d9",
-  "fingerprint": "fa745f1d3b44ac1bfb618894e98fd60577b09dfe288cc2ab60b8f8a5e3e694d9",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ab1599e606821c5dfbe4a1460601bf7b2dc7b6380f3e1579be20bdd35feb2b3d",
+  "fingerprint": "ab1599e606821c5dfbe4a1460601bf7b2dc7b6380f3e1579be20bdd35feb2b3d",
   "resource_count": 3463,
   "resources": [
     {
@@ -16050,9 +16050,9 @@
       "sha256": "17673de56ef467e9ff69394a60c5831d2aab3d1a05c9d1b448e26231cf052e38"
     },
     {
-      "byte_length": 240272,
+      "byte_length": 248229,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/cavalcade-shadow-bloodthirster.json",
-      "sha256": "cc3d3239cc5b635702287869933385aa8511fac02c12ac7512f340adba3caaf9"
+      "sha256": "4b4a1002440dd0caaa279e350d2b8c01e4a286dbe10bc52efc64c94f1cd41c16"
     },
     {
       "byte_length": 867822,
@@ -16075,9 +16075,9 @@
       "sha256": "b5aad50a572784fe23bf6b455743fbdeddd2c730cf983ec885e286228d71ef53"
     },
     {
-      "byte_length": 395739,
+      "byte_length": 403696,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/monster-mash.json",
-      "sha256": "3746f94e356a2a01d87a9bd88baa21ec89ea9e0f5df055d00575090fb82023d7"
+      "sha256": "21ac9bc97244b99fbdb8da45c7cafd51c66624152eb61a09d67cd6908c6882b7"
     },
     {
       "byte_length": 320773,
@@ -17022,7 +17022,7 @@
     {
       "byte_length": 4781,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py",
-      "sha256": "68ac75438b8c3e3bee3969dc27cd0131df444098cabe4c717cb525c295ffa865"
+      "sha256": "f9da3ec69afb7a62076871cad45a5e30e0963e3849a221532729c62c1a5b73ca"
     },
     {
       "byte_length": 5416,

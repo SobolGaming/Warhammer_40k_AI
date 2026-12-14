@@ -40,9 +40,9 @@ _DIGESTS = {
     "berzerkers": "17673de56ef467e9ff69394a60c5831d2aab3d1a05c9d1b448e26231cf052e38",
     "court-of-slaughter": "dbaa0b579be26861536e023bf971130bacb4c52c286c422e6ac9bc66e5bdf51b",
     "cavalcade-shadow-bloodthirster": (
-        "cc3d3239cc5b635702287869933385aa8511fac02c12ac7512f340adba3caaf9"
+        "4b4a1002440dd0caaa279e350d2b8c01e4a286dbe10bc52efc64c94f1cd41c16"
     ),
-    "monster-mash": "3746f94e356a2a01d87a9bd88baa21ec89ea9e0f5df055d00575090fb82023d7",
+    "monster-mash": "21ac9bc97244b99fbdb8da45c7cafd51c66624152eb61a09d67cd6908c6882b7",
 }
 
 

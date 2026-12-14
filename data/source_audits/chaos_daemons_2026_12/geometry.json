@@ -1,0 +1,28 @@
+{
+  "schema": "chaos-daemons-december-geometry-v1",
+  "source": "Owner-relayed AI estimates, 14 December 2026, Pasted text(4).txt. Skullmaster and Daemonettes entries only.",
+  "method": "Representative assembled model from table surface at base centre to highest stock feature, including base. No separate Icon or instrument height. A profile describes one nominal envelope.",
+  "reviewer_status": "provisional_estimate",
+  "uncertainty": "Unmeasured. Poses, equipment and kit variants vary. No known error bound. The owner estimates raised Icons add 15-30 mm to their bearers.",
+  "replacement_policy": "Replace with better configuration-specific evidence, preserving the previous version in Git.",
+  "profiles": {
+    "000001456:skullmaster": {
+      "height_mm": 68,
+      "configuration": "Stock Skullmaster riding Juggernaut on 90 x 52.5 mm oval, including rider and mount.",
+      "source_id": "daemons:2026-12:height:000001456:skullmaster",
+      "evidence_kind": "user_supplied_estimate"
+    },
+    "000001142:daemonettes": {
+      "height_mm": 40,
+      "configuration": "Standard plastic Daemonette on 25 mm round.",
+      "source_id": "daemons:2026-12:height:000001142:daemonettes",
+      "evidence_kind": "user_supplied_estimate"
+    },
+    "000001142:alluress": {
+      "height_mm": 40,
+      "configuration": "Alluress champion from the same plastic Daemonettes kit on 25 mm round. Simulator uses the squad estimate, with no independent champion measurement.",
+      "source_id": "daemons:2026-12:height:000001142:alluress",
+      "evidence_kind": "unverified_estimate"
+    }
+  }
+}
