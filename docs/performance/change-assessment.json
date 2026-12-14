@@ -1,7 +1,7 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5c7e28febb9ad950fb432f18589260f5f117538f32ea37ee9333a0613ea421d8",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a4205dd0748a9666741036e2542e975d3a6908dc8cf7e4d803baf5305135e9b",
   "operation_map_sha256": "e4c9689c4f8b79d1d38fa4b64b9e29544ded56c0bb17db5103fb91aa305af6c1",
   "changes": {
     "data/generated/ability_coverage/datasheet_support_rows.json": {
@@ -146,11 +146,11 @@
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-      "after_sha256": "4599c69393144d54059abf1f0f052b1fcd1c895fbe7d5e5ae819a31c40737398",
+      "after_sha256": "757c0a5dafa40b23ab1ff272df929837a1c6a5e58bdf635f14093528d1a63548",
       "owners": {
         "@document": {
           "before": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-          "after": "4599c69393144d54059abf1f0f052b1fcd1c895fbe7d5e5ae819a31c40737398"
+          "after": "757c0a5dafa40b23ab1ff272df929837a1c6a5e58bdf635f14093528d1a63548"
         }
       }
     },
@@ -840,11 +840,15 @@
     },
     "src/warhammer40k_core/engine/stratagems_eligibility.py": {
       "before_sha256": "b0dd7bec1d88b9109ed072a3316cfa98f1891c1f96486569ce41efa9ece1e9a3",
-      "after_sha256": "45439612a1e97b2f1e1bf82281e071def12c2617138ab62831e781534949e94a",
+      "after_sha256": "d919a55cf8a8faeb5f1ceb97935277b9917b33a4fe1c02cac354c01fd83db7df",
       "owners": {
+        "@module": {
+          "before": "63abfaf2f41eba88a9692200bc7d639edc6650291629f02a19fdb407b78d3fe2",
+          "after": "56edcf835c5a966b0574d5a5ef6ef728a95c6dc296b2a3596c115634242d8f40"
+        },
         "_generic_rule_ir_stratagem_unavailable_reason": {
           "before": "022d05a240322b95ddefe088ef43da3876e85b9d4c52a5d303a864dfa7494468",
-          "after": "86cc0e81ef7d2b52c75d341f79cf669e43a270171210d6c2161b6640a4e8106c"
+          "after": "303caf1db2283a595449ee635cfb3a3ab6083bc3e77e486273666275dc301b82"
         },
         "_stratagem_affected_unit_ids": {
           "before": "f44123d9287ef610293f197392eccab1b9fae647122bc606380b83460550aa6a",
@@ -854,11 +858,15 @@
     },
     "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
       "before_sha256": "f904d5130193728087c33b5e405a3f5dcf0613031aae6c2fcb48ff0765d189e7",
-      "after_sha256": "9c66395a8d8086de641b76779485160bfc6e6883c8c53c279e1f653453147753",
+      "after_sha256": "7cb06bb5db431b5f2ab91d8bbf8403d5306d6d45de76a4e6e593f7c3ce7c4469",
       "owners": {
         "@module": {
           "before": "3235bd8fb7f9f6dd09e366c11f89b7532923c760778020c67093d6d7fbb4f2f4",
-          "after": "5155b0b30a9850446a5ae9577b3754edd7872f1ff8c006541d45b4de3c4345b4"
+          "after": "4614b8b065ca4798ad211a053b9cfd6e22ad442ebb08b61e67e52532272d6509"
+        },
+        "bound_target_unavailable_reason": {
+          "before": null,
+          "after": "1b95f46646e01d33ed1e3026d66f5cf7f02a44526b6b3f86dc6d6cb907b95d4c"
         },
         "command_engagement_stratagem": {
           "before": "50a47c6e5f3836c76524c4259eb571bd3303851db4597f51b916d391f9b8fb28",
@@ -1942,7 +1950,9 @@
     "src/warhammer40k_core/engine/stratagems_eligibility.py": {
       "category": "rule_semantics",
       "operations": [
+        "gore-hungry-onslaught-source-backed-terrain",
         "order135-visibility-hot-consumers",
+        "paid-fall-back-reaction-source",
         "queue9-charge-reaction-targets",
         "skulls-beget-blood-shooting-resolution"
       ],

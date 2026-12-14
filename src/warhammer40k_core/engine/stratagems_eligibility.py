@@ -33,6 +33,7 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY,
     TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
     COMPANION_EMBARK_WHOLLY_WITHIN_KEY,
+    bound_target_unavailable_reason,
     command_engagement_stratagem,
     command_engagement_target_ids,
     companion_embark_unavailable,
@@ -652,41 +653,12 @@ def _generic_rule_ir_stratagem_unavailable_reason(
     )
     if trigger_context_error is not None:
         return trigger_context_error
-    if command_engagement_stratagem(effect_payload) and target_binding is not None:
-        from warhammer40k_core.engine.physical_engagement import (
-            current_physically_engaged_enemy_rules_unit_ids,
-        )
-
-        source_id = target_binding.target_unit_instance_id
-        from warhammer40k_core.engine.command_shock_radius import RADIUS, radius_targets
-
-        if source_id is None:
-            return "command_engagement_source_missing"
-        actual = command_engagement_target_ids(context, source_id, effect_payload)
-        if actual is None:
-            return "command_engagement_target_snapshot_missing"
-        expected = (
-            radius_targets(state, source_id, effect_payload[RADIUS])
-            if RADIUS in effect_payload
-            else current_physically_engaged_enemy_rules_unit_ids(
-                state=state, unit_instance_id=source_id
-            )
-        )
-        if actual != expected:
-            return "command_engagement_target_snapshot_drift"
     if target_binding is not None:
-        from warhammer40k_core.engine.paid_transport_disembark import (
-            paid_disembark_unavailable_reason,
+        target_error = bound_target_unavailable_reason(
+            state, context, effect_payload, target_binding
         )
-
-        paid_error = paid_disembark_unavailable_reason(
-            state=state,
-            context=context,
-            effect_payload=effect_payload,
-            transport_id=target_binding.target_unit_instance_id,
-        )
-        if paid_error is not None:
-            return paid_error
+        if target_error is not None:
+            return target_error
     if _optional_generic_metadata_bool(effect_payload, key="requires_objective_marker"):
         from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
 
