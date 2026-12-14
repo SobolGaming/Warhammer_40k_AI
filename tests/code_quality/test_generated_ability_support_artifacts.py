@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from functools import cache, cached_property
 from pathlib import Path
 from typing import cast
@@ -42,6 +42,7 @@ from tools.maulerfiend_cross_faction_support import (
     maulerfiend_cross_faction_support,
 )
 
+from tests.support.cross_worker_fixture_cache import load_or_build_json_fixture
 from warhammer40k_core.engine.ability_coverage import (
     AbilityCoverageCategoryRow,
     AbilityCoverageRow,
@@ -49,8 +50,10 @@ from warhammer40k_core.engine.ability_coverage import (
     ability_coverage_category_rows_payload,
     ability_coverage_rows_payload,
 )
+from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.semantic_equivalence import (
     CrossSourceSemanticAudit,
+    CrossSourceSemanticAuditPayload,
     SemanticContentKind,
     SemanticEquivalenceBasis,
     SemanticEquivalenceError,
@@ -107,7 +110,7 @@ def _generated_artifact(relative_path: str, support_inputs: _GeneratedSupportInp
     if relative_path.endswith("maulerfiend_cross_faction_support.json"):
         return support_inputs.maulerfiend_payload
     if relative_path.endswith("cross_source_semantic_equivalence.json"):
-        return _semantic_audit().to_payload()
+        return support_inputs.semantic_audit.to_payload()
     if relative_path == "docs/ABILITY_SUPPORT_MATRIX_V2.md":
         return support_matrix_markdown(
             ability_coverage_category_rows_payload(support_inputs.category_rows),
@@ -116,11 +119,30 @@ def _generated_artifact(relative_path: str, support_inputs: _GeneratedSupportInp
             maulerfiend_support=support_inputs.maulerfiend_payload,
         )
     if relative_path == "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md":
-        return semantic_equivalence_markdown(_semantic_audit())
+        return semantic_equivalence_markdown(support_inputs.semantic_audit)
     raise AssertionError(f"Unknown generated support artifact: {relative_path}.")
 
 
+@dataclass
 class _GeneratedSupportInputs:
+    tmp_path_factory: pytest.TempPathFactory
+    pytestconfig: pytest.Config
+
+    @cached_property
+    def semantic_audit(self) -> CrossSourceSemanticAudit:
+        # Work stealing can place this module on every worker. Build from source
+        # once per run and validate the full payload on every consuming worker.
+        return load_or_build_json_fixture(
+            key="generated-cross-source-semantic-audit-v1",
+            source_files=(Path(__file__), ROOT / "tools/cross_source_semantic_equivalence.py"),
+            tmp_path_factory=self.tmp_path_factory,
+            pytestconfig=self.pytestconfig,
+            build_payload=lambda: cast(JsonValue, cross_source_semantic_audit().to_payload()),
+            restore_value=lambda raw: CrossSourceSemanticAudit.from_payload(
+                cast(CrossSourceSemanticAuditPayload, raw)
+            ),
+        )
+
     @cached_property
     def package(self) -> CanonicalCatalogPackage:
         return _ability_support_catalog_package()
@@ -143,13 +165,15 @@ class _GeneratedSupportInputs:
     def maulerfiend_payload(self) -> MaulerfiendCrossFactionSupportPayload:
         return maulerfiend_cross_faction_support(
             datasheet_support_rows=self.datasheet_rows,
-            semantic_audit=_semantic_audit(),
+            semantic_audit=self.semantic_audit,
         )
 
 
 @pytest.fixture(scope="session")
-def support_inputs() -> _GeneratedSupportInputs:
-    return _GeneratedSupportInputs()
+def support_inputs(
+    tmp_path_factory: pytest.TempPathFactory, pytestconfig: pytest.Config
+) -> _GeneratedSupportInputs:
+    return _GeneratedSupportInputs(tmp_path_factory, pytestconfig)
 
 
 @cache
@@ -160,11 +184,6 @@ def _mustering_support_rows() -> tuple[MusteringSupportRow, ...]:
 @cache
 def _runtime_semantic_payload() -> RuntimeContentSemanticCoveragePayload:
     return runtime_content_semantic_coverage_payload()
-
-
-@cache
-def _semantic_audit() -> CrossSourceSemanticAudit:
-    return cross_source_semantic_audit()
 
 
 def test_cross_source_semantic_audit_default_paths_are_platform_neutral() -> None:
@@ -183,8 +202,10 @@ def test_cross_source_semantic_audit_default_paths_are_platform_neutral() -> Non
         assert path.relative_to(ROOT).as_posix() == expected_relative_path
 
 
-def test_cross_source_semantic_audit_covers_every_supported_content_surface() -> None:
-    audit = _semantic_audit()
+def test_cross_source_semantic_audit_covers_every_supported_content_surface(
+    support_inputs: _GeneratedSupportInputs,
+) -> None:
+    audit = support_inputs.semantic_audit
     counts = {
         kind: sum(member.content_kind is kind for member in audit.members)
         for kind in SemanticContentKind
@@ -224,8 +245,10 @@ def test_cross_source_semantic_audit_covers_every_supported_content_surface() ->
         CrossSourceSemanticAudit.from_payload(stale_payload)
 
 
-def test_cross_source_semantic_audit_does_not_transfer_mismatched_consumer_evidence() -> None:
-    source_audit = _semantic_audit()
+def test_cross_source_semantic_audit_does_not_transfer_mismatched_consumer_evidence(
+    support_inputs: _GeneratedSupportInputs,
+) -> None:
+    source_audit = support_inputs.semantic_audit
     source_member = source_audit.member(
         content_kind=SemanticContentKind.DATASHEET_ABILITY,
         owner_id="000001648",
@@ -262,8 +285,10 @@ def test_cross_source_semantic_audit_does_not_transfer_mismatched_consumer_evide
     assert group.runtime_consumer_ids == ()
 
 
-def test_cross_source_semantic_audit_transfers_identical_consumer_evidence() -> None:
-    source_audit = _semantic_audit()
+def test_cross_source_semantic_audit_transfers_identical_consumer_evidence(
+    support_inputs: _GeneratedSupportInputs,
+) -> None:
+    source_audit = support_inputs.semantic_audit
     source_member = source_audit.member(
         content_kind=SemanticContentKind.DATASHEET_ABILITY,
         owner_id="000001648",
@@ -297,8 +322,10 @@ def test_cross_source_semantic_audit_transfers_identical_consumer_evidence() -> 
     assert group.runtime_consumer_ids == common_consumer_ids
 
 
-def test_cross_source_semantic_audit_reports_both_shalaxi_sources_as_engine_consumed() -> None:
-    audit = _semantic_audit()
+def test_cross_source_semantic_audit_reports_both_shalaxi_sources_as_engine_consumed(
+    support_inputs: _GeneratedSupportInputs,
+) -> None:
+    audit = support_inputs.semantic_audit
     expected_consumers = {
         "No Prey Can Evade": (
             "catalog-ir:advance-roll-reroll",
@@ -335,8 +362,10 @@ def test_cross_source_semantic_audit_reports_both_shalaxi_sources_as_engine_cons
         )
 
 
-def test_fortification_generated_support_keeps_both_source_occurrences() -> None:
-    audit = _semantic_audit()
+def test_fortification_generated_support_keeps_both_source_occurrences(
+    support_inputs: _GeneratedSupportInputs,
+) -> None:
+    audit = support_inputs.semantic_audit
     source_rows = ("000001470:5", "000001588:5")
     source_path = DEFAULT_SEMANTIC_EQUIVALENCE_SOURCE_JSON_DIR / "Datasheets_abilities.json"
     source = WahapediaJsonArtifact.from_payload(
@@ -377,8 +406,10 @@ def test_fortification_generated_support_keeps_both_source_occurrences() -> None
     assert cover.runtime_consumer_ids == ("catalog-ir:fortification-cover",)
 
 
-def test_cross_source_semantic_audit_uses_exact_non_materialization_static_rule_ir() -> None:
-    member = _semantic_audit().member(
+def test_cross_source_semantic_audit_uses_exact_non_materialization_static_rule_ir(
+    support_inputs: _GeneratedSupportInputs,
+) -> None:
+    member = support_inputs.semantic_audit.member(
         content_kind=SemanticContentKind.DATASHEET_ABILITY,
         owner_id="000004091",
         rule_name="Glutton for Punishment",
@@ -421,11 +452,12 @@ def test_cross_source_semantic_audit_uses_exact_non_materialization_static_rule_
     ],
 )
 def test_cross_source_semantic_audit_uses_exact_other_maulerfiend_static_rule_ir(
+    support_inputs: _GeneratedSupportInputs,
     owner_id: str,
     rule_name: str,
     runtime_consumer_ids: tuple[str, ...],
 ) -> None:
-    member = _semantic_audit().member(
+    member = support_inputs.semantic_audit.member(
         content_kind=SemanticContentKind.DATASHEET_ABILITY,
         owner_id=owner_id,
         rule_name=rule_name,
