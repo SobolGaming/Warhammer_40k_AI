@@ -883,7 +883,9 @@ def test_additional_source_identity(paired: Table) -> None:
     for row in catalog.detachments:
         if row.detachment_id in additional.RULES:
             assert row.stratagem_ids == (
-                ("deft-parry",) if row.detachment_id == additional.PEERLESS else ()
+                ("cruel-bladesman", "deft-parry")
+                if row.detachment_id == additional.PEERLESS
+                else ()
             )
             assert row.enhancement_ids == (
                 ("distortion",) if row.detachment_id == additional.PEERLESS else ()
@@ -973,10 +975,7 @@ def test_distortion_bearer_only(paired: Table) -> None:
         assert ranged.attack_profile == paired.ranged.attack_profile
 
 
-@pytest.mark.parametrize("keyword", [WeaponKeyword.LETHAL_HITS, WeaponKeyword.SUSTAINED_HITS])
-def test_peerless_requires_charge_and_scopes_choice_to_activation(
-    paired: Table, keyword: WeaponKeyword
-) -> None:
+def _peerless_fight(paired: Table) -> tuple[Table, FightPhaseState, FightActivationSelection]:
     from copy import deepcopy
 
     table = replace(paired, state=deepcopy(paired.state))
@@ -1003,19 +1002,10 @@ def test_peerless_requires_charge_and_scopes_choice_to_activation(
         engaged_at_fight_step_start_unit_ids=(),
         fights_first_registry=FightsFirstRegistry(),
     )
-    state.fight_phase_state = phase.with_active_activation(activation)
-    ctx = FightUnitSelectedContext(
-        state=state,
-        player_id=PLAYERS[1],
-        battle_round=1,
-        unit_instance_id=uid,
-        fight_type=activation.fight_type.value,
-        ordering_band=activation.ordering_band.value,
-        request_id=activation.request_id,
-        result_id=activation.result_id,
-    )
-    registry = table.bundle.fight_unit_selected_grant_hook_registry
-    assert not registry.grants_for(ctx)
+    return table, phase, activation
+
+
+def _mark_charged(state: GameState, uid: str) -> None:
     state.record_persisting_effect(
         PersistingEffect(
             effect_id="charge",
@@ -1029,6 +1019,30 @@ def test_peerless_requires_charge_and_scopes_choice_to_activation(
             effect_payload={"effect_kind": CHARGE_FIGHTS_FIRST_EFFECT_KIND},
         )
     )
+
+
+@pytest.mark.parametrize("keyword", [WeaponKeyword.LETHAL_HITS, WeaponKeyword.SUSTAINED_HITS])
+def test_peerless_requires_charge_and_scopes_choice_to_activation(
+    paired: Table, keyword: WeaponKeyword
+) -> None:
+    table, phase, activation = _peerless_fight(paired)
+    state = table.state
+    uid = activation.unit_instance_id
+    unit = table.unit(uid)
+    state.fight_phase_state = phase.with_active_activation(activation)
+    ctx = FightUnitSelectedContext(
+        state=state,
+        player_id=PLAYERS[1],
+        battle_round=1,
+        unit_instance_id=uid,
+        fight_type=activation.fight_type.value,
+        ordering_band=activation.ordering_band.value,
+        request_id=activation.request_id,
+        result_id=activation.result_id,
+    )
+    registry = table.bundle.fight_unit_selected_grant_hook_registry
+    assert not registry.grants_for(ctx)
+    _mark_charged(state, uid)
     grants = registry.grants_for(ctx)
     options = fight_unit_selected_grant_options(
         unit_instance_id=uid,
@@ -1075,15 +1089,6 @@ def test_deft_parry_paid_target_and_expiry(paired: Table) -> None:
     enemy = "ec-a:tormentors"
     phase = BattlePhase.FIGHT
     card = additional.DEFT_PARRY
-    page = next(
-        o
-        for o in additional.source_audit().observations
-        if o.source_id.endswith(":peerless-bladesmen")
-    )
-    assert (
-        f"{card.name}\nFIGHT PHASE - BATTLE TACTIC\nTARGET\n\n{card.target}\n\nWHEN\n\n"
-        f"{card.when}\n\nEFFECT\n\n{card.effect}\n\n1\n"
-    ) in page.operative_text
     _paid(table, card.key, target, enemy, phase=phase)
     modifier = table.bundle.runtime_modifier_registry.hit_roll_modifier
     contexts = tuple(
@@ -1109,3 +1114,49 @@ def test_deft_parry_paid_target_and_expiry(paired: Table) -> None:
         )
     )
     assert all(modifier(candidate) == 0 for candidate in contexts)
+
+
+@pytest.mark.parametrize("card", additional.PEERLESS_CARDS)
+def test_peerless_cost_and_operative_text(paired: Table, card: cards.Card) -> None:
+    assert paired.stratagem(card.key, BattlePhase.FIGHT).command_point_cost == 1
+    page = next(
+        o
+        for o in additional.source_audit().observations
+        if o.source_id.endswith(":peerless-bladesmen")
+    )
+    assert (
+        f"{card.name}\nFIGHT PHASE - BATTLE TACTIC\nTARGET\n\n{card.target}\n\nWHEN\n\n"
+        f"{card.when}\n\nEFFECT\n\n{card.effect}\n\n1\n"
+    ) in page.operative_text
+
+
+def test_cruel_bladesman_requires_charge_before_selection(paired: Table) -> None:
+    table, phase, activation = _peerless_fight(paired)
+    _board(table)
+    state = table.state
+    uid = activation.unit_instance_id
+    unit = table.unit(uid)
+    key = additional.CRUEL_BLADESMAN.key
+    enemy = "ec-a:tormentors"
+    state.fight_phase_state = phase
+    _paid(table, key, uid, enemy, allowed=False, phase=BattlePhase.FIGHT)
+    _mark_charged(state, uid)
+    state.fight_phase_state = phase.with_activation(activation)
+    assert uid in state.fight_phase_state.fight_order_state.selected_to_fight_unit_ids
+    _paid(table, key, uid, enemy, allowed=False, phase=BattlePhase.FIGHT)
+    state.fight_phase_state = phase
+    _paid(table, key, uid, enemy, phase=BattlePhase.FIGHT)
+    modify = table.bundle.runtime_modifier_registry.modified_weapon_profile
+    melee = table.attack(unit, 0, table.melee)
+    assert modify(melee).armor_penetration.final == table.melee.armor_penetration.final - 1
+    assert modify(table.attack(unit, 0, table.ranged)) == table.ranged
+    assert modify(table.attack(table.unit("ec-b:fulgrim"), 0, table.melee)) == table.melee
+    state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary(
+            expiration_kind=EffectExpirationKind.END_PHASE,
+            phase=BattlePhase.FIGHT,
+            battle_round=1,
+            player_id=PLAYERS[1],
+        )
+    )
+    assert modify(melee) == table.melee

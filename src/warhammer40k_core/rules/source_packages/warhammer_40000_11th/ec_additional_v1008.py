@@ -60,6 +60,16 @@ DEFT_PARRY = Card(
     "Until the end of the phase, each time an attack targets your unit, "
     "subtract 1 from the Hit roll.",
 )
+CRUEL_BLADESMAN = Card(
+    PEERLESS,
+    "CRUEL BLADESMAN",
+    "One EMPEROR\u2019S CHILDREN unit from your army that made a Charge move this turn "
+    "and has not been selected to fight this phase.",
+    "Fight phase.",
+    "Until the end of the phase, improve the Armour Penetration characteristic of melee "
+    "weapons equipped by models in your unit by 1.",
+)
+PEERLESS_CARDS = (CRUEL_BLADESMAN, DEFT_PARRY)
 RULES = {PEERLESS: "exquisite-swordsmanship", RAPID: "mechanised-murder"}
 
 
@@ -91,7 +101,9 @@ def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
                         f"faction-app:{FACTION}:detachment:{row.detachment_id}",
                     ),
                     rule_source_ids=(f"{PREFIX}:{row.detachment_id}:{RULES[row.detachment_id]}",),
-                    stratagem_ids=(DEFT_PARRY.key,) if row.detachment_id == PEERLESS else (),
+                    stratagem_ids=tuple(card.key for card in PEERLESS_CARDS)
+                    if row.detachment_id == PEERLESS
+                    else (),
                     detachment_point_cost=row.detachment_point_cost,
                     force_disposition_ids=row.allowed_force_disposition_ids,
                     enhancement_ids=(distortion.enhancement_id,)
@@ -103,11 +115,14 @@ def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
         ),
         stratagems=(
             *base.stratagems,
-            StratagemDefinition(
-                stratagem_id=DEFT_PARRY.key,
-                name=DEFT_PARRY.name,
-                source_id=DEFT_PARRY.source_id,
-                command_point_cost=1,
+            *(
+                StratagemDefinition(
+                    stratagem_id=card.key,
+                    name=card.name,
+                    source_id=card.source_id,
+                    command_point_cost=1,
+                )
+                for card in PEERLESS_CARDS
             ),
         ),
         enhancements=(

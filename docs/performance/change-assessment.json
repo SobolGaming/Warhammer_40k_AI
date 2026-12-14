@@ -1,8 +1,8 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0a357dcbe0846b5c7aa94090cf24748233ce92d4291e37adb6ab841639cb0934",
-  "operation_map_sha256": "b1286b3db858894e4ec36cead7acc98bd992386859ae9085c74bcda807ba9026",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:491df382eb6c5a01626946e62e18f4ad9258d5cedb57d5b172c7c3c77427031a",
+  "operation_map_sha256": "5b96110a34ef82fb5d415dcada127476ec62a71200aa5c73f9a514d31e817f64",
   "changes": {
     "data/generated/ability_coverage/datasheet_support_rows.json": {
       "before_sha256": "02506ded898fac357ec7451788a82de24b843024b2942502526e125f7d2f4fb3",
@@ -26,41 +26,41 @@
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
       "before_sha256": "c031c45d24894ee66d65188a0574ed46ad6c8cf17d5b0ee48bb8e3bf1d3355d6",
-      "after_sha256": "e6ff89963859017d27c8bd40b303e801b6f4b077192a01125c938367df588816",
+      "after_sha256": "ee51bcccb4cca5e888843ee5c850ae910a760993a51a25794281ed06e092f691",
       "owners": {
         "@document": {
           "before": "c031c45d24894ee66d65188a0574ed46ad6c8cf17d5b0ee48bb8e3bf1d3355d6",
-          "after": "e6ff89963859017d27c8bd40b303e801b6f4b077192a01125c938367df588816"
+          "after": "ee51bcccb4cca5e888843ee5c850ae910a760993a51a25794281ed06e092f691"
         }
       }
     },
     "docs/factions/emperors-children.md": {
       "before_sha256": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-      "after_sha256": "59b253f877b9451695198c124e14055fa725de015cb0cd68cae79d057aacf1cd",
+      "after_sha256": "4654a2f8cf85fe50e7320f1a3296b563231c087a61d6ac9f1b129c0f609192ea",
       "owners": {
         "@document": {
           "before": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-          "after": "59b253f877b9451695198c124e14055fa725de015cb0cd68cae79d057aacf1cd"
+          "after": "4654a2f8cf85fe50e7320f1a3296b563231c087a61d6ac9f1b129c0f609192ea"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-      "after_sha256": "96d2a54fcc9fa5bb01565c00771e93dd507f5e970a6d75f8b674fd73e1a4e5d8",
+      "after_sha256": "bdd9f6526aaa85bd9bb6766ef00d3e03168ccfd6e2663f508e22f4f5badacb96",
       "owners": {
         "@document": {
           "before": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-          "after": "96d2a54fcc9fa5bb01565c00771e93dd507f5e970a6d75f8b674fd73e1a4e5d8"
+          "after": "bdd9f6526aaa85bd9bb6766ef00d3e03168ccfd6e2663f508e22f4f5badacb96"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-      "after_sha256": "032a18920607daf909ae45e0159daf2c371b57de57b005b175d8d392243b7288",
+      "after_sha256": "54b1846c8915ccad125b24aa50c0064cd440f4a6097bd37e6b64b8b095c4fe72",
       "owners": {
         "@document": {
           "before": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-          "after": "032a18920607daf909ae45e0159daf2c371b57de57b005b175d8d392243b7288"
+          "after": "54b1846c8915ccad125b24aa50c0064cd440f4a6097bd37e6b64b8b095c4fe72"
         }
       }
     },
@@ -112,15 +112,15 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/stratagems.py": {
       "before_sha256": "dd81351542ee8ba6919aba530c36dfc8c893c6163aacfe8dd0f51f2b56933383",
-      "after_sha256": "bd83d5d6ba9e999a3ed4bdb890042362dcbfc31d3c8e36c244ad5397839abafa",
+      "after_sha256": "2fadba6d858b41c733dd20264e75895020f9215c7d4a273b15b7ecce87df61bc",
       "owners": {
         "@module": {
           "before": "24acdfe8e0af9398476bb2989610b545313e48a9d5a28c8cb7f58cb48d4b9ccd",
-          "after": "d2baefdff8fadf2bc16b399521dfa7468d0832edd12eb274415c17d160d5b092"
+          "after": "3a3ee167252b2b15b03100ae9152e485f521adad7730f94fb4a4a7cefe12f8a5"
         },
         "runtime_contribution": {
           "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
-          "after": "cb64e2c18d42eb0225d8e541fb4bb94a612037ee35ced4c161341ba31c618056"
+          "after": "793ac1e49307d26037fa32238276e7195f3c01f19a76cee4184b6d32a5d7573d"
         }
       }
     },
@@ -184,11 +184,11 @@
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_additional_v1008.py": {
       "before_sha256": null,
-      "after_sha256": "2ee841d2b1e255665efc1aa2329912a6fca74a083966ce69cb75e9b571b95ef0",
+      "after_sha256": "818cabf50d78bf5eecd256decb1a80b3a93d54f4b583248cca474c0c47ade9b7",
       "owners": {
         "@module": {
           "before": null,
-          "after": "7c6aecee5fd1f17c1432dea8407881085841eea2627c638a8a4fdc9a7501980a"
+          "after": "338ceaa726321a1eb797dbb6514115c5d131059e99d446ef3280e3acb30d8db6"
         },
         "_validated_capture": {
           "before": null,
@@ -196,7 +196,7 @@
         },
         "detachment_catalog": {
           "before": null,
-          "after": "efa11d677cf18f412f3553e77d015d3edf561f5335ab74358af0eed03f1ba509"
+          "after": "8e7ce49ecfb7231a2e0123c8c7bb31344d23144ad6ab5ca4af7368a674b21c17"
         },
         "faction_package": {
           "before": null,
@@ -210,7 +210,7 @@
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "before_sha256": "3fd49085d6c8b26ad45b009bfeba436da0f335ac2a4134c0f0ef5c14de88e6c1",
-      "after_sha256": "493e5f4ee777b78adc9455616c52f0d135b0b3d1dd6986b175be99602a41b574",
+      "after_sha256": "a22d4012185f42d4d84ab27807a6ffd6ae9f5829809880b93b1d0055045a8356",
       "owners": {
         "@module": {
           "before": "498cfb3757ee927602ef46eb57dea02198ed4daf2570fa0af92ba1a1c67377ed",
@@ -218,7 +218,7 @@
         },
         "_verify_december_ec_support": {
           "before": "f4075f46146b55028c8e615b56f2fda0cb0f918bd9626c4c3ac69946f52b3a97",
-          "after": "eb125710509d3b71ddbdd1d9eea8fd1455e10246f625218e23afe5218d837559"
+          "after": "bbca51de3f764057727ff151e2a9095fc623248c9af67f281e7c9ec847967e7b"
         },
         "test_december_carnival_owner_and_capture_drift": {
           "before": null,
@@ -292,7 +292,7 @@
     },
     "tests/factions/emperors_children/unit/test_december_cards.py": {
       "before_sha256": "803b9e620e6a87db9b555d6af8e0d5e9759da83507a848e1e22439811c899771",
-      "after_sha256": "b1bb61e1d8e2521bfad4f425f17c245c0ac11cb23115d82dde63ff7f8a974817",
+      "after_sha256": "1819f1bc1631c129d4644aa85a56bdebad8dd9dfd80208d9f98d0488b33a075a",
       "owners": {
         "@module": {
           "before": "dac26d8aa203cc61ae9d4d9167c426f76fc4a63bdddb6bb5cc067f43e24ac46c",
@@ -310,6 +310,14 @@
           "before": null,
           "after": "3e52c58172f8b67ba9f8425c0708796d72896e30a107edcbc62e0381036ec64c"
         },
+        "_mark_charged": {
+          "before": null,
+          "after": "ba078a225bfb6eaf103273bfb3119ed682444b18871d8290d951ce01a884ccc1"
+        },
+        "_peerless_fight": {
+          "before": null,
+          "after": "15e10c000e9a3ea93fbefd36de5c9f3450654baf48c3a8f3e12b7d8e689afc11"
+        },
         "_table": {
           "before": "0ec11e34dcbbdcf4f6163e9d791b0fe76c36d083a59ffa5bfb3a91e1fa32dc8b",
           "after": "46f9093e95edea26af64b923ff8723a9329673f4f069887d1023965e3284834d"
@@ -320,19 +328,27 @@
         },
         "test_additional_source_identity": {
           "before": null,
-          "after": "b76f1fdba4924faba8b3a446077645ebe45019950acce680e2c4b34107cab763"
+          "after": "960e00194cf2fe15c9c66571314e049aa87206754370a9610d3d5e6e78f1ff1c"
+        },
+        "test_cruel_bladesman_requires_charge_before_selection": {
+          "before": null,
+          "after": "f608c2408b2b886fd59a987533fc5e18d3fc30d3fe849b55c80e9e1c688e0dbb"
         },
         "test_deft_parry_paid_target_and_expiry": {
           "before": null,
-          "after": "4f330dd27a0bde26e3afa51c069481edcae54974f458dce7f6a60ee1a4d9915b"
+          "after": "6ab5774d999575884ee83d9a2486c013b3a91007e4866862260adb128534cfc6"
         },
         "test_distortion_bearer_only": {
           "before": null,
           "after": "aaef5e0594d0760a71489f1eae6c483d50d6069eb1acebd618a8154c851bd2e4"
         },
+        "test_peerless_cost_and_operative_text": {
+          "before": null,
+          "after": "4ab3acd11650fa0dc75cd8c7eda3f2269c97186f2e8483af33e90a14d5b2c9c8"
+        },
         "test_peerless_requires_charge_and_scopes_choice_to_activation": {
           "before": null,
-          "after": "78bec0cd6878eb1dcfb60b18dab8fe0a1c9afd92d1767554c8714f4823e6d2f3"
+          "after": "11432e3ecabecbfe10981f2c203eb8ba09d784d0adadbff8980787b3158255c5"
         },
         "test_rapid_disembark_scope": {
           "before": null,
@@ -390,7 +406,7 @@
     },
     "tools/emperors_children_support_report.py": {
       "before_sha256": "4a516e28b3f604f209b40bba66b70dc262afbea975ef96b3141010d4ebc088b5",
-      "after_sha256": "d6eb46026317475a4e9acaa9fef931d2a45650519b4bbe5ccc77c12bcf1591df",
+      "after_sha256": "f613f7e7607bb7a10d65c9da8b12bd1565af3c67e3501382f727b944f14b4869",
       "owners": {
         "@module": {
           "before": "b70a25e60f01c10d2b0bb0631d8ef10dcf43342f4ca8a4455f6fd22ec5a95cde",
@@ -402,25 +418,25 @@
         },
         "december_card_counts": {
           "before": "e178d607e1628c98d09bb07f76252dd83f079adf5419c983597ffabcf17c8ebf",
-          "after": "5c2b1c1d959022a60c5a7d5d52f58da1047334e4d62036c4c0795f4fbe40fcd0"
+          "after": "6684ee55867fbeb35235784a99ace53e43b4d280f874c9669d587d79a1f6d397"
         },
         "december_source_summary": {
           "before": null,
-          "after": "f2135bd355da87ec1ea4febba22b211d491b23264dcf60a57db8c2f3d834cfda"
+          "after": "cbbd6298b7bfd88eb1caf0de01e4c5e0c949a84bb278f30d81624efd1d3143be"
         },
         "emperors_children_semantic_snapshot_markdown": {
           "before": "bb8fb3c26e25f76d329d9ef1e750f764f87ad895526773668c2013fbc83b6c25",
-          "after": "fdc70603eedb0e1e54cdac11997c1dc8088003d8deb7648934bb72ac8702495c"
+          "after": "400bc80bbf20ad36d02ad0ebbd79f968203c6484a1acf92bd09df6e2df589111"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
       "before_sha256": "071593ef3bffcc7f8934ea75c31f910109e225df61bd038302888372dce62ca9",
-      "after_sha256": "a45a5b98de73c7515fc13500010e50321616504c345ea9848f4c75795bdf8e4d",
+      "after_sha256": "26b1259a39834c16556e4165fe58d893a21a2d9055c0a3b69914bcc04d87a2de",
       "owners": {
         "_emperors_children_december_support_rows": {
           "before": "ab45171f9eceeac21f4a6a7b7bd1c4d3612599d0bdd8c1ead740bb070b5cebf0",
-          "after": "1e54fc6e7fad8836bc63cb0e4957edea22a9f848f0472d5621681e611d73fd8f"
+          "after": "2140c90a6e2a66369317bd85fefa3197f1c58a8ffe5ee928251850612e7773df"
         },
         "_faction_support_markdown": {
           "before": "029ebfd61a480e985044d4a6ad9fc4d65decdc6226fe42be4e7e59b375735240",

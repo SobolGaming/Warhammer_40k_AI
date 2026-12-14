@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:26b0897282a92953f51772cf9f74a9fccab326d227a15a86ccb75dbdbbd7f09a",
-  "fingerprint": "26b0897282a92953f51772cf9f74a9fccab326d227a15a86ccb75dbdbbd7f09a",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:49cb5b06e371569779ff277b696e0b55822725b8887afb066f920dfb75f9af32",
+  "fingerprint": "49cb5b06e371569779ff277b696e0b55822725b8887afb066f920dfb75f9af32",
   "resource_count": 3470,
   "resources": [
     {
@@ -6970,9 +6970,9 @@
       "sha256": "7aca102508344a4dcbddb13fd48fe80f70c04ceccb488f8b8f48c9f53c66d61e"
     },
     {
-      "byte_length": 1545,
+      "byte_length": 2652,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/stratagems.py",
-      "sha256": "bd83d5d6ba9e999a3ed4bdb890042362dcbfc31d3c8e36c244ad5397839abafa"
+      "sha256": "2fadba6d858b41c733dd20264e75895020f9215c7d4a273b15b7ecce87df61bc"
     },
     {
       "byte_length": 172,
@@ -16125,9 +16125,9 @@
       "sha256": "156ed99eebc33ec3a6ade51ad3658f3f72e49bbcfa05c67282ecb2959fa1965c"
     },
     {
-      "byte_length": 4580,
+      "byte_length": 5139,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_additional_v1008.py",
-      "sha256": "2ee841d2b1e255665efc1aa2329912a6fca74a083966ce69cb75e9b571b95ef0"
+      "sha256": "818cabf50d78bf5eecd256decb1a80b3a93d54f4b583248cca474c0c47ade9b7"
     },
     {
       "byte_length": 6505,
