@@ -54,13 +54,63 @@
         }
       }
     },
-    "docs/performance/current/queue9-ec-v1008-visibility.json": {
+    "docs/performance/current/queue9-ec-v1008-dice.json": {
       "before_sha256": null,
-      "after_sha256": "06bf3e949a99010fc06c01c6c06de0ac6a4ab39f03ec7a5a2df8ad7c5acb36af",
+      "after_sha256": "2159dc7e1a06578a4ef9a56413066f9e7b00fcb3017c4993cb606027c2fb86f4",
       "owners": {
         "@document": {
           "before": null,
-          "after": "06bf3e949a99010fc06c01c6c06de0ac6a4ab39f03ec7a5a2df8ad7c5acb36af"
+          "after": "2159dc7e1a06578a4ef9a56413066f9e7b00fcb3017c4993cb606027c2fb86f4"
+        }
+      }
+    },
+    "docs/performance/current/queue9-ec-v1008-fight.json": {
+      "before_sha256": null,
+      "after_sha256": "95d539fc1944166420b1025aa4a0c84b95b5851122e7bae73c786e7425ea12d2",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "95d539fc1944166420b1025aa4a0c84b95b5851122e7bae73c786e7425ea12d2"
+        }
+      }
+    },
+    "docs/performance/current/queue9-ec-v1008-objective_control.json": {
+      "before_sha256": null,
+      "after_sha256": "ac1e39f0f57405a4f40ba94c280582187fe2a6fae7fde59e0a9a8c0fb583cc4a",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "ac1e39f0f57405a4f40ba94c280582187fe2a6fae7fde59e0a9a8c0fb583cc4a"
+        }
+      }
+    },
+    "docs/performance/current/queue9-ec-v1008-reconstruction.json": {
+      "before_sha256": null,
+      "after_sha256": "84cae6195ac26028163fed3956d5d8ce5f60f008b7e2e36354dd8b8446073d10",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "84cae6195ac26028163fed3956d5d8ce5f60f008b7e2e36354dd8b8446073d10"
+        }
+      }
+    },
+    "docs/performance/current/queue9-ec-v1008-shock_reconstruction.json": {
+      "before_sha256": null,
+      "after_sha256": "7bcbaa079b4c694e2cef42766e7c7ba6bdd89c1ea93a2472afaeb1a12a1a436b",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "7bcbaa079b4c694e2cef42766e7c7ba6bdd89c1ea93a2472afaeb1a12a1a436b"
+        }
+      }
+    },
+    "docs/performance/current/queue9-ec-v1008-visibility.json": {
+      "before_sha256": null,
+      "after_sha256": "1fa32950cab6bdadf15fe00c1e809d0ebd43e0b59b8b25587030e5977e2c2b08",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "1fa32950cab6bdadf15fe00c1e809d0ebd43e0b59b8b25587030e5977e2c2b08"
         }
       }
     },
@@ -981,6 +1031,56 @@
       "operations": [],
       "selected_families": [],
       "rationale": "Reconcile v1008 options and registered gameplay consumers for two additional December detachment rules.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "docs/performance/current/queue9-ec-v1008-dice.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-visibility-evidence"
+      ],
+      "selected_families": [],
+      "rationale": "Retain every serial case and sample in the selected family against the exact base with matched inputs.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "docs/performance/current/queue9-ec-v1008-fight.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-visibility-evidence"
+      ],
+      "selected_families": [],
+      "rationale": "Retain every serial case and sample in the selected family against the exact base with matched inputs.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "docs/performance/current/queue9-ec-v1008-objective_control.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-visibility-evidence"
+      ],
+      "selected_families": [],
+      "rationale": "Retain every serial case and sample in the selected family against the exact base with matched inputs.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "docs/performance/current/queue9-ec-v1008-reconstruction.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-visibility-evidence"
+      ],
+      "selected_families": [],
+      "rationale": "Retain every serial case and sample in the selected family against the exact base with matched inputs.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "docs/performance/current/queue9-ec-v1008-shock_reconstruction.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-visibility-evidence"
+      ],
+      "selected_families": [],
+      "rationale": "Retain every serial case and sample in the selected family against the exact base with matched inputs.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
