@@ -1,0 +1,74 @@
+{
+  "companion_sha256": "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c",
+  "confidence": "Low. Approximate plan projection only. No separate part heights or submillimetre fit certification.",
+  "configuration": "Stock Chaos Mk III, front bays, parallel and forward pointing, shut ramp. Local +X forward, +Y left, Z up from the tabletop, origin at hull centre. Symmetric mirrored sides. Accessories and bevels omitted.",
+  "height_evidence": "Owner approximate assembled heights in mm. Interpreted as tabletop to highest feature for these roster configurations. No component measurements or configuration-specific height corrections.",
+  "height_mm": {
+    "chaos-land-raider": 85,
+    "khorne-lord-of-skulls": 180,
+    "maulerfiend": 115
+  },
+  "horizontal_evidence": [
+    [
+      "https://www.miniwars.eu/2026/03/medidas-del-land-raider-de-warhammer.html",
+      "Standard kit, ruler photo near 170 mm. No width derived from article summary."
+    ],
+    [
+      "https://www.reddit.com/r/PrintedWarhammer/comments/176sdb8/",
+      "GW hull reported as 98 mm. Adopt 100 mm in conjunction with the 4 inch Chaos frame estimate."
+    ],
+    [
+      "https://www.reddit.com/r/Chaos40k/comments/1nbmhxp/how_wide_is_a_chaos_land_raider_exactly/",
+      "Approximate 4 inch chassis and 6 inch overall span. 152 is a rounded nominal estimate, not evidence of submillimetre clearance."
+    ],
+    [
+      "https://buildinstructions.com/pdf-downloads/Chaos-Land-Raider.pdf#page=6",
+      "Pages 6 and 8 show forward bay placement. Perspective illustration without scale."
+    ],
+    [
+      "https://www.totalwargame.com/58166-large_default/land-raider.jpg",
+      "799 x 800 side photograph, SHA-256 d3caa2b226cc6b2976c058fd4be1cdae0595b9712ec6bf970bd780cb5fb87ab1. Body x~58..759 px, visible mount x~257..425, forward tip x~143. Scale by 170/701. Assumed 12 mm forward projection width centred 14 mm outside the chassis."
+    ],
+    [
+      "https://www.reddit.com/r/Salamanders40k/comments/14q84uy/land_raider_redeemer_dimensions/",
+      "6.125 inch assembled Redeemer. Rounded 156 mm clearance stress case only."
+    ]
+  ],
+  "housing_x_mm": [
+    -4,
+    36
+  ],
+  "hull_mm": [
+    170,
+    100,
+    85
+  ],
+  "method": "One central prism at the owner's assembled height. Each side adds a 40 mm housing from 49 to 89 mm behind the front and a narrower 29 mm projection from 20 to 49 mm. Body span 152 mm nominal. The 156 mm stress case expands the outer edge of each housing by 2 mm. Front extensions and all other edges remain fixed.",
+  "model_profile_id": "000002634:chaos-land-raider",
+  "other_footprints": {
+    "khorne-lord-of-skulls": "data/source_audits/berzerkers_v995/lord-of-skulls-geometry.json",
+    "maulerfiend": "December 2026 Event Companion p.93, 120 x 92 mm oval"
+  },
+  "replacement": "Prefer direct measurements of this specific assembly. Preserve separate pose variants and source history.",
+  "roster_configurations": {
+    "chaos-land-raider": "Stock Chaos Mk III, front bays, parallel and forward pointing, shut ramp. Local +X forward, +Y left, Z up from the tabletop, origin at hull centre. Symmetric mirrored sides. Accessories and bevels omitted.",
+    "khorne-lord-of-skulls": "Unbased Lord of Skulls with Skullhurler, Gorestorm cannon and great cleaver.",
+    "maulerfiend": "Stock Maulerfiend with fists and lasher tendrils on its oval base."
+  },
+  "schema": "world-eaters-vehicle-geometry-v1",
+  "scope": "Provisional December model envelopes. The plan dimensions and clearance study below apply to the unbased Land Raider only.",
+  "span_mm": [
+    152,
+    156
+  ],
+  "status": "provisional_estimate",
+  "tip_x_mm": [
+    36,
+    65
+  ],
+  "tip_y_mm": [
+    58,
+    70
+  ],
+  "uncertainty": "No calibrated plan view or error bound. Mount pose, offsets, front widths, symmetry, vertical bands, corner cuts and decorations can change occupancy. The 0.4 mm nominal clearance is below the modelling uncertainty."
+}

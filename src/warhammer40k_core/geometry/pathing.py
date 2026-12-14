@@ -63,6 +63,8 @@ from warhammer40k_core.geometry.pathing_model_references import (
 from warhammer40k_core.geometry.physical_model import (
     base_crosses_physical_model,
     body_intersects_terrain_endpoint,
+    physical_prisms,
+    transit_model,
 )
 from warhammer40k_core.geometry.physical_model import (
     models_overlap_physically as _models_overlap_with_volume,
@@ -84,7 +86,11 @@ from warhammer40k_core.geometry.terrain import (
     classified_feature_transit_permission,
     terrain_volume_from_payload,
 )
-from warhammer40k_core.geometry.terrain_path_preparation import TerrainPathFootprints
+from warhammer40k_core.geometry.terrain_path_preparation import (
+    TerrainPathFootprints,
+    hull_contact_samples,
+    transit_intersects_terrain,
+)
 from warhammer40k_core.geometry.terrain_solid import solid_endpoint_intersection
 from warhammer40k_core.geometry.terrain_transit import (
     forbidden_dense_floor_crossing,
@@ -383,6 +389,22 @@ class PathValidationContext:
             return initial_result
         metrics = _PathValidationMetricCounts()
         sampled_path = _sampled_pose_path(path, sample_interval_inches=self.sample_interval_inches)
+        if (
+            self.moving_model.body_parts
+            or any(m.body_parts for m in self.friendly_models)
+            or any(m.body_parts for m in self.enemy_models)
+        ):
+            sampled_path = hull_contact_samples(
+                self.moving_model,
+                sampled_path,
+                self.terrain,
+                self.friendly_models + self.enemy_models,
+                battlefield=(self.battlefield_width_inches, self.battlefield_depth_inches),
+                engagement_enemies=self.enemy_models,
+                engagement_range=0
+                if self.may_transit_enemy_engagement
+                else self.enemy_engagement_horizontal_inches,
+            )
         metrics.sampled_pose_count = len(sampled_path)
         transit_poses = sampled_path[1:-1]
 
@@ -481,7 +503,7 @@ class PathValidationContext:
             sampled_model = _model_at_pose(self.moving_model, pose)
             for terrain in self.terrain:
                 metrics.terrain_collision_check_count += 1
-                if terrain.intersects_model(sampled_model):
+                if transit_intersects_terrain(sampled_model, terrain):
                     return _invalid_path_validation(
                         "terrain_collision",
                         "Path witness intersects terrain.",
@@ -1069,7 +1091,10 @@ class TerrainPathLegalityContext:
                 sampled_pose_count=len(sampled_path),
             )
         segments: list[TerrainPathSegment] = []
-        footprints = TerrainPathFootprints(self.moving_model.base, sampled_path)
+        sampled_path = hull_contact_samples(self.moving_model, sampled_path, all_terrain)
+        footprints = TerrainPathFootprints(
+            self.moving_model.base, sampled_path, self.moving_model.body_parts
+        )
         for terrain in self.terrain:
             violation = self._append_terrain_volume_segment(
                 terrain=terrain,
@@ -1774,12 +1799,18 @@ class PathQuery:
                 )
 
             sampled_path = self.movement_envelope.sampled_path(path)
+            sampled_path = hull_contact_samples(
+                current_model,
+                sampled_path,
+                self.collision_set.terrain_blockers,
+                self.collision_set.model_blockers,
+            )
             metrics.sampled_pose_count += len(sampled_path)
             for sampled_index, sampled_pose in enumerate(sampled_path):
                 sampled_model = _model_at_pose(current_model, sampled_pose)
                 collision_model = sampled_model
                 if sampled_index != len(sampled_path) - 1:
-                    collision_model = replace(sampled_model, body_parts=())
+                    collision_model = transit_model(sampled_model)
                 model_collision = self.collision_set.model_collision_query(collision_model)
                 metrics.model_collision_broadphase_check_count += (
                     model_collision.broadphase_check_count
@@ -2247,9 +2278,13 @@ def model_is_within_battlefield_footprint(
         raise GeometryError("Battlefield containment requires a geometry Model.")
     width = _validate_positive_number("battlefield_width_inches", battlefield_width_inches)
     depth = _validate_positive_number("battlefield_depth_inches", battlefield_depth_inches)
-    footprint_bounds = shapely_backend.footprint_for_base(model.base, model.pose).bounds
-    min_x, min_y, max_x, max_y = footprint_bounds
-    return min_x >= 0.0 and min_y >= 0.0 and max_x <= width and max_y <= depth
+    for piece in physical_prisms(transit_model(model)):
+        min_x, min_y, max_x, max_y = shapely_backend.footprint_for_base(
+            piece.base, piece.pose
+        ).bounds
+        if min_x < 0.0 or min_y < 0.0 or max_x > width or max_y > depth:
+            return False
+    return True
 
 
 def _models_are_in_enemy_engagement_range(

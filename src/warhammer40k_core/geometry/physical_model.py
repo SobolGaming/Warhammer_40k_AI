@@ -15,6 +15,8 @@ if TYPE_CHECKING:
 
 from warhammer40k_core.geometry.base import CircularBase, RectangularBase
 from warhammer40k_core.geometry.physical_predicates import (
+    hull_contact_fraction,
+    moving_footprint_crosses,
     physical_footprints_overlap,
     physical_footprints_within,
 )
@@ -98,9 +100,16 @@ def model_parts_distance(first: Model, second: Model) -> float:
     return min(a.range_to(b) for a in physical_prisms(first) for b in physical_prisms(second))
 
 
+def transit_model(model: Model) -> Model:
+    """Remove based overhangs while retaining separate hull projections."""
+    if not model.body_parts or all(p.is_hull_projection for p in model.body_parts):
+        return model
+    return replace(model, body_parts=tuple(p for p in model.body_parts if p.is_hull_projection))
+
+
 def base_crosses_physical_model(moving: Model, blocker: Model) -> bool:
     """Core movement uses the moving base in transit, and full models at the end."""
-    return models_overlap_physically(replace(moving, body_parts=()), blocker)
+    return models_overlap_physically(transit_model(moving), blocker)
 
 
 def body_intersects_terrain_endpoint(
@@ -142,6 +151,23 @@ def model_parts_within(first: Model, second: Model, distance_inches: float) -> b
 def base_crosses_physical_model_footprint(moving: Model, blocker: Model) -> bool:
     """Fall Back crossing inventory retains its projection onto the battlefield."""
     return any(
-        physical_footprints_overlap(moving.base, moving.pose, part.base, part.pose)
+        physical_footprints_overlap(mover.base, mover.pose, part.base, part.pose)
+        for mover in physical_prisms(transit_model(moving))
         for part in physical_prisms(blocker)
+    )
+
+
+def transit_footprint_crosses(moving: Model, start: Pose, end: Pose, blocker: Model) -> bool:
+    """Cross one stationary prism along the signed shortest turn of a move."""
+    if moving_footprint_crosses(moving.base, start, end, blocker.base, blocker.pose):
+        return True
+    if start.position == end.position and start.facing == end.facing:
+        return False
+    return any(
+        part.is_hull_projection
+        and hull_contact_fraction(
+            part.base, start, end, blocker.base, blocker.pose, part, shortest_turn=True
+        )
+        is not None
+        for part in moving.body_parts
     )

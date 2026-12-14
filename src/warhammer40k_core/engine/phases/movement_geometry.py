@@ -11,9 +11,9 @@ from warhammer40k_core.engine.unit_keyword_queries import unit_has_keyword
 from warhammer40k_core.geometry.physical_model import (
     base_crosses_physical_model_footprint,
     physical_prisms,
+    transit_footprint_crosses,
 )
 from warhammer40k_core.geometry.physical_predicates import (
-    moving_footprint_crosses,
     planar_motion_segments,
 )
 
@@ -326,7 +326,7 @@ def _enemy_model_ids_crossed_by_witness(
         for enemy in enemy_models:
             prisms = physical_prisms(enemy)
             if any(
-                moving_footprint_crosses(moving_model.base, start, end, part.base, part.pose)
+                transit_footprint_crosses(moving_model, start, end, part)
                 for start, end in segments
                 for part in prisms
             ):

@@ -91,7 +91,12 @@ def test_generated_faction_documents_separate_component_evidence_from_game_suppo
         assert "Source-only" in document
     assert "This is not a full-game support claim." in document
     assert "Phase 17O capabilities" in document
-    assert "## Datasheet component coverage" in document
+    heading = (
+        "<summary>Datasheet component coverage</summary>"
+        if filename == "world-eaters.md"
+        else "## Datasheet component coverage"
+    )
+    assert heading in document
     assert "A `blocked_structured_semantics` label means this audit cannot transfer" in document
     assert "source-local named runtime consumer can still provide execution evidence" in document
     assert "Supported detachments" not in document
@@ -131,7 +136,7 @@ def test_generated_faction_documents_share_one_section_structure(
         line.removeprefix("## ") for line in document.splitlines() if line.startswith("## ")
     )
 
-    if filename == "chaos-daemons.md":
+    if filename in {"chaos-daemons.md", "world-eaters.md"}:
         assert section_titles == (
             "At a glance",
             "Source",
@@ -236,7 +241,7 @@ def test_world_eaters_document_keeps_catalog_only_datasheets_missing() -> None:
         "Bloody Fury (compiled IR, execution unverified)",
         "Stock kit and printed swaps admitted with provisional geometry.",
     ]
-    snapshot = document.split("### Unit Datasheets\n", 1)[1].split("\n## ", 1)[0]
+    snapshot = document.split("## Unit datasheets\n", 1)[1].split("<details>", 1)[0]
     _, _, _, partial, missing = _table_rows(snapshot)[1]
     assert "Chaos Terminators" in _item_names([missing])
     assert "Chaos Terminators" not in _item_names([partial])
@@ -249,7 +254,9 @@ def test_world_eaters_document_uses_supplied_component_evidence(
     without_evidence = _world_eaters_report_without_local_abilities(())
 
     def catalog_rows(document: str) -> dict[str, list[str]]:
-        coverage = document.split("## Datasheet component coverage\n", 1)[1].split("\n## ", 1)[0]
+        coverage = document.split("<summary>Datasheet component coverage</summary>", 1)[1].split(
+            "</details>", 1
+        )[0]
         return {
             name: [source, readiness, supported, gaps, catalog]
             for name, source, readiness, supported, gaps, catalog in _table_rows(coverage)
@@ -337,14 +344,14 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     generated_faction_documents: dict[str, str],
 ) -> None:
     document = generated_faction_documents["world-eaters.md"]
-    snapshot = document.split("## Semantic Support Snapshot\n", 1)[1].split("\n## ", 1)[0]
-    sections = dict(section.split("\n", 1) for section in snapshot.split("\n### ")[1:])
+    snapshot = document.split("## Playing the December lists\n", 1)[1].split("<details>", 1)[0]
+    sections = dict(section.split("\n", 1) for section in snapshot.split("\n## ")[1:])
     assert tuple(sections) == (
         "Detachments",
         "Detachment rules",
         "Enhancements",
         "Stratagems",
-        "Unit Datasheets",
+        "Unit datasheets",
     )
 
     detachments = {
@@ -360,7 +367,7 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     assert overview[1][:2] == [
         "Berzerker Warband<br>Brazen Engines<br>Butchers of Khorne<br>Goretrack Onslaught"
         "<br>Possessed Slaughterband<br>Vessels of Wrath",
-        "None",
+        "Cult of Blood",
     ]
 
     def by_detachment(section: str) -> dict[str, list[str]]:
@@ -369,7 +376,11 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
         assert [row[0] for row in rows[1:]] == sorted(detachments.values())
         return {name: statuses for name, *statuses in rows[1:]}
 
+    assert "| [Detachments](#detachments) | 6 | 1 | 1 |" in document
+    assert "Vehicle Zerkers (1,990 points)" in document
+    assert "six-inch gap is too close to certify" in document
     rules = by_detachment("Detachment rules")
+    assert rules["Cult of Blood"] == ["None", "Keywords<br>Idols of Khorne", "None"]
     assert rules["Berzerker Warband"] == ["Relentless Rage", "None", "None"]
     assert rules["Brazen Engines"] == ["Rampaging Terrors", "None", "None"]
     assert rules["Butchers of Khorne"] == ["Adamantine Avalanche", "None", "None"]
@@ -435,7 +446,7 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
             is faction_coverage_2026_27.Phase17ECoverageKind.DETACHMENT_STRATAGEM
         }
 
-    datasheets = _table_rows(sections["Unit Datasheets"])
+    datasheets = _table_rows(sections["Unit datasheets"])
     assert datasheets[0] == [
         "Group",
         "All listed clauses consumed",
@@ -452,9 +463,13 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     assert len(_item_names([datasheets[1][2]])) == 11
     assert "Master of Executions" in _item_names([datasheets[1][3]])
     assert "Master of Executions" not in _item_names([datasheets[1][4]])
-    assert "Khorne Lord of Skulls" in _item_names([datasheets[1][3]])
+    assert {"Chaos Land Raider", "Khorne Lord of Skulls", "Maulerfiend"} <= set(
+        _item_names([datasheets[1][3]])
+    )
 
-    details = document.split("## Detachment Rule Support\n", 1)[1].split("\n## ", 1)[0]
+    details = document.split("<summary>Detachment rule evidence</summary>", 1)[1].split(
+        "</details>", 1
+    )[0]
     rule_rows = _table_rows(details)
     assert rule_rows[0] == [
         "Detachment",

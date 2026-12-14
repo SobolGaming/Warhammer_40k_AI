@@ -1,4 +1,4 @@
-"""Hash-bound December MFM and the five reviewed roster-specific catalogs."""
+"""Hash-bound December MFM and the reviewed roster-specific catalogs."""
 
 from __future__ import annotations
 
@@ -31,17 +31,20 @@ _ROSTER_DIGESTS = {
     "army-list-court-of-slaughter": (
         "c500628faf24d5178f74b3b8e491747839f9704d824f7439f28d28a12d46510c"
     ),
+    "army-list-vehicle-zerkers": "ef96ae62b226f609ff4c3495df4e51ec0064fa827791f7c8106477c350a12da1",
     "army-list-monster-mash": "644ebd1c6df29f1d8442a850f7b653f5e9a0a02599932cce74077d08497cafb7",
 }
 _DIGESTS = {
+    "we-vehicles": "8681231d0f5be43b5dda6d6d8f43a48474d774bc879a0551907c3d42969ba31a",
     "observations": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679",
     "mfm": "b5aad50a572784fe23bf6b455743fbdeddd2c730cf983ec885e286228d71ef53",
     "anvanth-11th": "016e2286ca7a12d7c60cd77f77e33e4080a487cf0eca167ace569d457c41c083",
-    "berzerkers": "17673de56ef467e9ff69394a60c5831d2aab3d1a05c9d1b448e26231cf052e38",
+    "berzerkers": "f997d472fb781cd8591b0a3ac9bf33575d746012f41a2458505ccab0a7fcb05e",
     "court-of-slaughter": "dbaa0b579be26861536e023bf971130bacb4c52c286c422e6ac9bc66e5bdf51b",
     "cavalcade-shadow-bloodthirster": (
         "4b4a1002440dd0caaa279e350d2b8c01e4a286dbe10bc52efc64c94f1cd41c16"
     ),
+    "vehicle-zerkers": "5924c5e0cfe963db607b9897939cf2811b91e15d96ddbecc4f2d1c96cf252605",
     "monster-mash": "21ac9bc97244b99fbdb8da45c7cafd51c66624152eb61a09d67cd6908c6882b7",
 }
 
@@ -63,9 +66,11 @@ def source_package() -> MfmSourcePackage:
 @cache
 def roster_catalog(name: str) -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]:
     """Only admitted geometry records are present. Mustering does not establish fieldability."""
-    if name in {"mfm", "observations"}:
+    if name in {"mfm", "observations", "we-vehicles"}:
         raise SourcePackageArtifactError("A roster catalog is required.")
     faction_package()
+    if name == "vehicle-zerkers":
+        vehicle_package()
     payload = json.loads(_read(name))
     return ArmyCatalog.from_payload(payload["catalog"]), tuple(
         ModelGeometryCatalogRecord.from_payload(g) for g in payload["geometries"]
@@ -82,6 +87,18 @@ def faction_package() -> RuleSourcePackage:
     """Resolve the exact 56 observations against the live authority registry."""
     audit = source_audit()
     return faction_source_package_from_audit(audit, package_name=FACTION_PACKAGE_NAME)
+
+
+@cache
+def vehicle_audit() -> FactionSourceAudit:
+    return validate_faction_source_audit_bytes(_read("we-vehicles"))
+
+
+@cache
+def vehicle_package() -> RuleSourcePackage:
+    return faction_source_package_from_audit(
+        vehicle_audit(), package_name="reviewed-december-v1008-we-vehicles"
+    )
 
 
 def registered_observations(previous: FactionSourceAudit) -> RuleSourcePackage:

@@ -15,9 +15,12 @@ from warhammer40k_core.engine.rules_unit_geometry import placed_alive_geometry_m
 from warhammer40k_core.engine.rules_units import rules_unit_views_for_state
 from warhammer40k_core.geometry.path_measurement import interpolate_pose
 from warhammer40k_core.geometry.pathing import PathWitness, PathWitnessPayload
-from warhammer40k_core.geometry.physical_model import physical_prisms, physical_top
+from warhammer40k_core.geometry.physical_model import (
+    physical_prisms,
+    physical_top,
+    transit_footprint_crosses,
+)
 from warhammer40k_core.geometry.physical_predicates import (
-    moving_footprint_crosses,
     planar_motion_segments,
 )
 from warhammer40k_core.geometry.pose import Facing, Pose
@@ -241,4 +244,4 @@ def moving_model_crosses_on_or_above(mover: Model, start: Pose, end: Pose, targe
             start = boundary
         else:
             end = boundary
-    return moving_footprint_crosses(mover.base, start, end, target.base, target.pose)
+    return transit_footprint_crosses(mover, start, end, target)
