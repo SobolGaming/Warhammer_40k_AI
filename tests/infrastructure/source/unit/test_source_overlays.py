@@ -616,6 +616,21 @@ def test_july_source_runtime_and_document_promotion_is_atomic() -> None:
         generated_current_documents=current_docs,
     )
 
+    daemons = next(record for record in source_records if record.faction_id == "chaos-daemons")
+    for field in (daemons.package_id, daemons.pdf_filename):
+        stale = current_docs["chaos-daemons.md"].replace(field, "stale")
+        with pytest.raises(
+            faction_source_promotion_2026_07.FactionSourcePromotionError,
+            match="stale source provenance",
+        ):
+            july_faction_packs_2026_07.audit_current_package_is_atomically_active(
+                current_source_package_ids=current_package_ids,
+                phase17_source_package_ids=phase17_package_ids,
+                runtime_source_package_ids=runtime_package_ids,
+                runtime_module_paths_by_faction=runtime_module_paths,
+                generated_current_documents={**current_docs, "chaos-daemons.md": stale},
+            )
+
     current_source_by_faction = {record.faction_id: record.package_id for record in source_records}
     executable_statuses = {
         faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_GENERIC_IR,

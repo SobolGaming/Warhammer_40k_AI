@@ -329,6 +329,7 @@ AELDARI_YRIEL_VYPERS_STARFANGS_DATASHEET_IDS = (
     "000004195",
 )
 CHAOS_DAEMONS_FACTION_ID = "chaos-daemons"
+# Original review inventory. Current execution status comes from the detachment rows.
 CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES = (
     "Blood Tainted",
     "Loci of Power",
@@ -3317,7 +3318,7 @@ def _world_eaters_support_markdown(
     detachment_names = {row.detachment_id: row.detachment for row in detachment_support_rows}
     if detachment_names.keys() != rule_evidence.keys():
         raise ValueError("World Eaters rule evidence does not cover the current detachments.")
-    detachment_snapshot = _world_eaters_status_table(
+    detachment_snapshot = _support_status_table(
         "",
         [("", name, rule_evidence[key][1]) for key, name in detachment_names.items()],
     )
@@ -3339,7 +3340,7 @@ def _world_eaters_support_markdown(
     sections = {
         "<!-- july-source-package -->": [f"Current source package: `{july_package_id}`."],
         "<!-- detachments -->": detachment_snapshot,
-        "<!-- detachment-rules -->": _world_eaters_status_table("Detachment", named_rules),
+        "<!-- detachment-rules -->": _support_status_table("Detachment", named_rules),
         "<!-- enhancements -->": enhancements,
         "<!-- stratagems -->": stratagems,
         "<!-- unit-datasheets -->": datasheets,
@@ -3367,7 +3368,7 @@ def _world_eaters_support_markdown(
     return "\n".join((*lines, ""))
 
 
-def _world_eaters_status_table(
+def _support_status_table(
     group_heading: str,
     entries: list[tuple[str, str, str]],
 ) -> list[str]:
@@ -3610,8 +3611,8 @@ def _world_eaters_detachment_options(
     if native_stratagems:
         raise ValueError("World Eaters native Stratagem evidence has no current inventory item.")
     return (
-        _world_eaters_status_table("Detachment", enhancements),
-        _world_eaters_status_table("Detachment", stratagems),
+        _support_status_table("Detachment", enhancements),
+        _support_status_table("Detachment", stratagems),
     )
 
 
@@ -3853,6 +3854,14 @@ def _faction_support_markdown(
         coverage_rows,
         Phase17ECoverageKind.DETACHMENT_STRATAGEM,
     )
+    if faction_row.faction_id == CHAOS_DAEMONS_FACTION_ID:
+        return _chaos_daemons_support_markdown(
+            pdf_record,
+            detachment_support_rows,
+            enhancement_rows,
+            stratagem_rows,
+            leader_attachment_evidence_datasheet_ids,
+        )
     if faction_row.faction_id == world_eaters_army_rule.WORLD_EATERS_FACTION_ID:
         return _world_eaters_support_markdown(
             faction_row,
@@ -3963,13 +3972,6 @@ def _faction_support_markdown(
                 )
             )
         )
-    elif faction_row.faction_id == CHAOS_DAEMONS_FACTION_ID:
-        lines.extend(
-            _chaos_daemons_faction_pack_review_markdown(
-                pdf_filename=pdf_record.pdf_filename,
-                package_id=pdf_record.package_id,
-            )
-        )
     else:
         lines.extend(
             _generic_faction_pack_review_markdown(
@@ -4003,8 +4005,6 @@ def _faction_support_markdown(
                 ),
             )
         )
-    elif faction_row.faction_id == CHAOS_DAEMONS_FACTION_ID:
-        lines.extend(_chaos_daemons_semantic_snapshot_markdown())
     elif faction_row.faction_id == AELDARI_FACTION_ID:
         lines.extend(
             aeldari_semantic_snapshot_markdown(
@@ -4044,12 +4044,6 @@ def _faction_support_markdown(
     if faction_row.faction_id in reviewed_faction_ids():
         lines.extend(("", "## Datasheet Source Review", ""))
         lines.extend(faction_pack_datasheet_review_markdown(faction_row.faction_id))
-    elif faction_row.faction_id == CHAOS_DAEMONS_FACTION_ID:
-        lines.extend(
-            _chaos_daemons_datasheet_source_review_markdown(
-                pdf_filename=pdf_record.pdf_filename,
-            )
-        )
     else:
         lines.extend(
             _datasheet_source_review_unavailable_markdown(
@@ -4070,8 +4064,6 @@ def _faction_support_markdown(
                 )
             )
         )
-    elif faction_row.faction_id == CHAOS_DAEMONS_FACTION_ID:
-        lines.extend(_chaos_daemons_secondary_reference_audit_markdown())
     else:
         lines.extend(_secondary_reference_audit_unavailable_markdown())
     lines.extend(
@@ -4079,7 +4071,6 @@ def _faction_support_markdown(
             faction_row=faction_row,
             rows=datasheet_support_rows,
             ability_rows_by_id=ability_rows_by_id,
-            leader_attachment_evidence_datasheet_ids=(leader_attachment_evidence_datasheet_ids),
         )
     )
     runtime_only = _POST_SHOOT_RUNTIME_ONLY.get(faction_row.faction_id)
@@ -4196,42 +4187,6 @@ def _generic_faction_pack_review_markdown(
     return lines
 
 
-def _chaos_daemons_faction_pack_review_markdown(
-    *,
-    pdf_filename: str,
-    package_id: str,
-) -> list[str]:
-    return [
-        "",
-        "## Faction Pack Review",
-        "",
-        (
-            f"The official `{pdf_filename}` source is recorded in structured package "
-            f"`{package_id}`. A fail-closed reconciliation artifact covers only the five "
-            "datasheets selected by the checked-in roster: Bloodcrushers, Bloodthirster, "
-            "Lord of Change, Plaguebearers, and Be'lakor. It records the exact official "
-            "pages and reviewed field families, pins every historical generator input by "
-            "hash, and hashes each resulting gameplay payload. The offline migration "
-            "generator validates the historical input package identity; the runtime-safe "
-            "artifact does not carry that retired identity. "
-            "Other rows on this page are documentation review observations, not claims that "
-            "their production catalog rows were generated from this PDF."
-        ),
-        "",
-        "### Unit Datasheet Source Treatments",
-        "",
-        (
-            "The exact-five roster reconciliation is committed at "
-            "`src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
-            "chaos_daemons_roster_2026_07/artifacts/official-pdf-reconciliation.json`. "
-            "It is intentionally not an exhaustive faction partition. Datasheets outside "
-            "those five still need a complete input-versus-Faction-Pack treatment "
-            "artifact before their source review can be promoted to the same production "
-            "guarantee."
-        ),
-    ]
-
-
 def _generic_semantic_snapshot_markdown(
     *,
     detachment_support_rows: tuple[DetachmentRuleSupportRow, ...],
@@ -4267,19 +4222,19 @@ def _generic_semantic_snapshot_markdown(
         ),
     ]
     lines.extend(
-        _chaos_daemons_exact_source_rows_snapshot_markdown(
+        _exact_source_rows_snapshot_markdown(
             title="Detachment rules",
             rows=detachment_rule_rows,
         )
     )
     lines.extend(
-        _chaos_daemons_exact_source_rows_snapshot_markdown(
+        _exact_source_rows_snapshot_markdown(
             title="Enhancements",
             rows=enhancement_rows,
         )
     )
     lines.extend(
-        _chaos_daemons_exact_source_rows_snapshot_markdown(
+        _exact_source_rows_snapshot_markdown(
             title="Stratagems",
             rows=stratagem_rows,
         )
@@ -4332,41 +4287,6 @@ def _datasheet_source_review_unavailable_markdown(
             f"in the component tables derived from `{pdf_filename}`. A separate exhaustive "
             "predecessor/overlay partition artifact is not currently published, so this section "
             "does not claim that independent source-review gate."
-        ),
-    ]
-
-
-def _chaos_daemons_datasheet_source_review_markdown(*, pdf_filename: str) -> list[str]:
-    return [
-        "",
-        "## Datasheet Source Review",
-        "",
-        "### Source scope, provenance, and exclusions",
-        "",
-        (
-            "The five roster datasheets have a versioned, typed reconciliation from the "
-            f"recorded generator inputs to `{pdf_filename}`. The runtime artifact pins the "
-            "exact input hashes but carries only current source identity; historical package "
-            "identity validation remains confined to the offline migration generator. The "
-            "rest of the component table records "
-            "human-readable PDF page observations only. Because no exhaustive whole-faction "
-            "input/overlay partition is published, this section makes no whole-faction "
-            "source-review claim."
-        ),
-    ]
-
-
-def _chaos_daemons_secondary_reference_audit_markdown() -> list[str]:
-    return [
-        "",
-        "## Secondary-reference Audit",
-        "",
-        (
-            "The exact-five reconciliation records every consumed input artifact hash, then "
-            "promotes only reviewed current-PDF rows into the runtime catalog. Historical "
-            "input package identity is validated only by the offline generator. This is not "
-            "an independent "
-            "secondary-provider semantic audit and does not cover the rest of the faction."
         ),
     ]
 
@@ -4469,111 +4389,163 @@ def _faction_detachment_rule_support_markdown(
     return lines
 
 
-def _chaos_daemons_semantic_snapshot_markdown() -> list[str]:
-    lines = [
-        "",
-        "## Semantic Support Snapshot",
-        "",
-        (
-            "This generated snapshot answers the support question directly. Detachment-rule "
-            "support uses the semantic support table below. Exact Enhancement and Stratagem "
-            "support uses the shared Phase17F semantic execution evidence, including explicit "
-            "runtime consumers and executable generic IR records. Datasheet support is fully "
-            "supported only for source-review rows whose IR coverage is `All consumed`."
-        ),
-        "",
-        (
-            "The checked-in v995 app roster "
-            "[`cavalcade-shadow-bloodthirster.json`]"
-            "(../../data/army_lists/cavalcade-shadow-bloodthirster.json) declares 2,000 points "
-            "in nine units and 39 models, including Nurglings and Seekers. It selects Malice "
-            "Made Manifest on the Bloodthirster and Soul-shattering Charge on all three "
-            "Bloodcrusher units. Its declared unit prices match the October MFM, including "
-            "220, 220, and 260 points for the upgraded Bloodcrusher units. The versioned "
-            "`chaos_daemons_cavalcade_2026_11` catalog reconciles Nurglings and Seekers "
-            "against the retained official PDF and links all selected Enhancements to October "
-            "points authority. It preserves the accepted Bloodcrushers, Bloodhunter, and "
-            "Be'lakor geometry records and explicitly admits seven provisional height "
-            "estimates under the geometry source policy. These estimates remain "
-            "`provisional_estimate` in catalog, persistence, and replay; they are not verified "
-            "measurements. The authenticated July catalog remains unchanged. A strict "
-            "mirror regression deploys all 78 models on the source Purge the Foe layout "
-            "through the normal session API, restores its checkpoint, and replays setup. "
-            "Cavalcade of Chaos and Shadow Legion runtime bundles and the selected "
-            "Enhancements have component semantic support. This setup and selected-component "
-            "evidence does not claim "
-            "`FULL_GAME_SUPPORTED` or `REPLAY_VERIFIED`; those remain blocked until Phase 20 "
-            "certification evidence exists."
-        ),
-    ]
-    lines.extend(_chaos_daemons_detachment_snapshot_markdown())
-    lines.extend(_chaos_daemons_exact_enhancement_snapshot_markdown())
-    lines.extend(_chaos_daemons_exact_stratagem_snapshot_markdown())
-    lines.extend(_chaos_daemons_datasheet_snapshot_markdown())
-    return lines
+def _chaos_daemons_support_markdown(
+    pdf_record: faction_coverage_2026_27.Phase17EFactionPdfRecord,
+    detachments: tuple[DetachmentRuleSupportRow, ...],
+    enhancements: tuple[Phase17ECoverageRow, ...],
+    stratagems: tuple[Phase17ECoverageRow, ...],
+    leader_ids: frozenset[str],
+) -> str:
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
 
-
-def _chaos_daemons_detachment_snapshot_markdown() -> list[str]:
-    promoted_names = {
-        "Beguiling Aura": "Beguiling Aura",
-        "Fates In Flux": "Fates in Flux",
-        "Melancholic Miasma": "Melancholic Miasma",
-        "Seductive Gambit": "Seductive Gambit",
+    names = {
+        "blood-legion": ("Murdercall", "Blood Tainted"),
+        "cavalcade-of-chaos": ("Unholy Avalanche",),
+        "daemonic-incursion": ("Warp Rifts",),
+        "legion-of-excess": ("Beguiling Aura", "Seductive Gambit"),
+        "lords-of-the-warp": ("Loci of Power",),
+        "plague-legion": ("Melancholic Miasma",),
+        "scintillating-legion": ("Fates in Flux",),
+        "shadow-legion": ("Shadow Legion",),
+        "warptide": ("Shudderblink",),
     }
-    supported_names = sorted(
-        (*CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES, *promoted_names.values())
+    reviewed_names = (
+        *CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES,
+        *CHAOS_DAEMONS_UNSUPPORTED_DETACHMENT_RULE_NAMES,
     )
-    blocked_names = (
-        name
-        for name in CHAOS_DAEMONS_UNSUPPORTED_DETACHMENT_RULE_NAMES
-        if name not in promoted_names
-    )
-    rows = _detachment_rule_support_rows_for_faction(CHAOS_DAEMONS_FACTION_ID)
-    fully_supported = tuple(row.detachment for row in rows if _detachment_rule_is_supported(row))
-    needs_support = tuple(row.detachment for row in rows if not _detachment_rule_is_supported(row))
-    return [
-        "",
-        "### Detachments",
-        "",
-        "| Implemented detachment rules | Still needs semantic support |",
-        "| --- | --- |",
-        f"| {_markdown_line_list(fully_supported)} | {_markdown_line_list(needs_support)} |",
-        "",
-        "### Detachment rules",
-        "",
-        "| Runtime supported / executable | Still source-only / blocked |",
-        "| --- | --- |",
-        (f"| {_markdown_line_list(supported_names)} | {_markdown_line_list(blocked_names)} |"),
+    if sorted(n.casefold() for n in reviewed_names) != sorted(
+        n.casefold() for d in detachments for n in names[d.detachment_id]
+    ):
+        raise ValueError("Chaos Daemons detachment rules differ from the reviewed inventory.")
+    status = {"Full": "Supported", "Partial": "Partial", "None": "Missing"}
+    detachments_by_status: list[tuple[str, str, str]] = []
+    rules: list[tuple[str, str, str]] = []
+    for d in detachments:
+        supported = status[d.overall]
+        if d.detachment_id == "shadow-legion":
+            # The earlier inventory grouped three headings under the detachment name.
+            # Only an opt-in overlay implements December Penumbral Puppetry.
+            rules.append((d.detachment, "Thralls of the First Prince", supported))
+            rules.append((d.detachment, "Keywords", supported))
+            if supported == "Supported":
+                supported = "Partial"
+            rules.append((d.detachment, "First Prince of Chaos", supported))
+        else:
+            rules.extend((d.detachment, name, supported) for name in names[d.detachment_id])
+        detachments_by_status.append(("", d.detachment, supported))
+
+    def options(rows: tuple[Phase17ECoverageRow, ...]) -> list[tuple[str, str, str]]:
+        return sorted(
+            (
+                _required_text(r.detachment_name),
+                r.rule_name,
+                "Supported" if _coverage_row_is_engine_consumed(r) else "Missing",
+            )
+            for r in rows
+        )
+
+    # An older clause review cannot clear an unsupported ability in a current catalog.
+    catalog, _ = mfm_2026_12.roster_catalog("monster-mash")
+    gaps = {
+        d.datasheet_id: [
+            a.name for a in d.abilities if a.support is CatalogAbilitySupport.UNSUPPORTED
+        ]
+        for d in catalog.datasheets
+    }
+    for sheet in catalog.datasheets:
+        if sheet.attachment_eligibilities and sheet.datasheet_id not in leader_ids:
+            gaps[sheet.datasheet_id].append("Leader attachment")
+    # The v1008 foot Prince is outside the two roster catalogs. Its earlier
+    # Stealth aura does not establish the new shooter-selection window.
+    gaps["000001149"] = ["Prince of Darkness"]
+    coverage = {
+        "All consumed": "Supported",
+        "IR parsed; host needed": "Partial",
+        _CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS: "Partial",
+        "Unsupported IR": "Partial",
+        "Bridge/catalog blocked": "Missing",
+    }
+    units = [
+        (
+            group.allegiance,
+            row.datasheet,
+            "Partial" if gaps.get(row.datasheet_id) else coverage[row.ir_coverage],
+        )
+        for group in _chaos_daemons_datasheet_review_groups()
+        for row in sorted(group.rows, key=lambda r: r.datasheet)
     ]
-
-
-def _chaos_daemons_exact_enhancement_snapshot_markdown() -> list[str]:
-    rows = tuple(
-        row
-        for row in faction_coverage_2026_27.coverage_rows()
-        if row.faction_id == CHAOS_DAEMONS_FACTION_ID
-        and row.coverage_kind is Phase17ECoverageKind.DETACHMENT_ENHANCEMENT
+    sections = (
+        ("Detachments", "", detachments_by_status),
+        ("Detachment rules", "Detachment", rules),
+        ("Enhancements", "Detachment", options(enhancements)),
+        ("Stratagems", "Detachment", options(stratagems)),
+        ("Unit datasheets", "Allegiance", units),
     )
-    return _chaos_daemons_exact_source_rows_snapshot_markdown(
-        title="Enhancements",
-        rows=rows,
+    lines = [
+        "# Chaos Daemons support",
+        "",
+        f"Generated by `{GENERATED_BY_COMMAND}`.",
+        (
+            f"<!-- Phase 17E coverage | Current source package: `{pdf_record.package_id}` "
+            f"| PDF: `{pdf_record.pdf_filename}` -->"
+        ),
+        "",
+        "## At a glance",
+        "",
+        "| Content | Supported | Partial | Missing |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for title, _, entries in sections:
+        counts = [
+            sum(s == label for _, _, s in entries) for label in ("Supported", "Partial", "Missing")
+        ]
+        lines.append(
+            f"| [{title}](#{title.lower().replace(' ', '-')}) | "
+            f"{counts[0]} | {counts[1]} | {counts[2]} |"
+        )
+    lines.extend(
+        (
+            "",
+            "**Supported** covers the reviewed rules. **Partial** marks a gap or a limited test. "
+            "**Missing** means no execution evidence. Detachment status covers its rules. "
+            "Unit status covers abilities, with roster and geometry limits below.",
+            "",
+            "## Source",
+            "",
+            "[Chaos Daemons faction pack v1.3, 9 December 2026]"
+            "(https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_"
+            "chaos_daemons-rvibmnb3g1-t9nu1ouxda.pdf). "
+            "The simulator uses App data v1008 and December MFM v1.7. "
+            "Earlier rule tests have not all been repeated against this pack.",
+            "",
+            "## Playing the December lists",
+            "",
+            "- Cavalcade Shadow Bloodthirster (1,995 points) and Monster Mash (1,990 points) "
+            "can muster and deploy on Take and Hold vs Purge the Foe, layout 1. "
+            "Full-game support remains unverified. Check the session's `capability_manifest`.",
+            "- Shadow Legion needs `candidate:40k-app:v1008:shadow-legion` for December "
+            "Penumbral Puppetry. The foot Daemon Prince still lacks the updated "
+            "Prince of Darkness trigger when an enemy is selected to shoot.",
+            "- Heights are representative. Skullmaster uses 68 mm and both Daemonette profiles "
+            "use 40 mm. Raised Icons have no separate height adjustment.",
+            "- Exalted Flamer and Feculent Gnarlmaw need their opt-in catalogs. "
+            "The Gnarlmaw uses a 120 \u00d7 90 mm oval and a 4-inch height.",
+            "",
+            "**Ability gaps in the December catalogs**",
+            "",
+            *(
+                f"- {d.name} \u2014 {', '.join(gaps[d.datasheet_id])}"
+                for d in catalog.datasheets
+                if gaps[d.datasheet_id]
+            ),
+        )
     )
+    for title, heading, entries in sections:
+        lines.extend(("", f"## {title}", "", *_support_status_table(heading, entries)))
+    return "\n".join((*lines, ""))
 
 
-def _chaos_daemons_exact_stratagem_snapshot_markdown() -> list[str]:
-    rows = tuple(
-        row
-        for row in faction_coverage_2026_27.coverage_rows()
-        if row.faction_id == CHAOS_DAEMONS_FACTION_ID
-        and row.coverage_kind is Phase17ECoverageKind.DETACHMENT_STRATAGEM
-    )
-    return _chaos_daemons_exact_source_rows_snapshot_markdown(
-        title="Stratagems",
-        rows=rows,
-    )
-
-
-def _chaos_daemons_exact_source_rows_snapshot_markdown(
+def _exact_source_rows_snapshot_markdown(
     *,
     title: str,
     rows: tuple[Phase17ECoverageRow, ...],
@@ -4625,53 +4597,11 @@ def _chaos_daemons_exact_source_rows_snapshot_markdown(
 _CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS = "IR parsed; provisional native execution"
 
 
-def _chaos_daemons_datasheet_snapshot_markdown() -> list[str]:
-    columns = (
-        ("All listed clauses consumed", "All consumed"),
-        ("IR parsed; host needed", "IR parsed; host needed"),
-        ("Provisional native execution", _CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS),
-        ("Unsupported IR", "Unsupported IR"),
-        ("Bridge/catalog blocked", "Bridge/catalog blocked"),
-    )
-    lines = [
-        "",
-        "### Unit Datasheets",
-        "",
-        "| Allegiance | " + " | ".join(heading for heading, _ in columns) + " |",
-        "| --- |" + " --- |" * len(columns),
-    ]
-    for group in _chaos_daemons_datasheet_review_groups():
-        cells = (
-            _markdown_text(group.allegiance),
-            *(
-                _chaos_daemons_datasheet_names_for_status(group.rows, status)
-                for _, status in columns
-            ),
-        )
-        lines.append("| " + " | ".join(cells) + " |")
-    return lines
-
-
-def _chaos_daemons_datasheet_names_for_status(
-    rows: tuple[DatasheetGroupReviewRow, ...],
-    ir_coverage: str,
-) -> str:
-    return _markdown_line_list(
-        f"{row.datasheet} (`{row.datasheet_id}`)"
-        for row in sorted(
-            rows,
-            key=lambda review_row: (review_row.datasheet.lower(), review_row.datasheet_id),
-        )
-        if row.ir_coverage == ir_coverage
-    )
-
-
 def _faction_datasheet_support_markdown(
     *,
     faction_row: faction_detachments_2026_27.SourceFactionRow,
     rows: tuple[DatasheetSupportRow, ...],
     ability_rows_by_id: Mapping[str, AbilityCoverageRow],
-    leader_attachment_evidence_datasheet_ids: frozenset[str],
 ) -> list[str]:
     sorted_rows = tuple(
         sorted(rows, key=lambda row: (row.datasheet_name.lower(), row.datasheet_id))
@@ -4680,12 +4610,6 @@ def _faction_datasheet_support_markdown(
         "This table reports component evidence generated from exact source text and "
         "structured catalog rows; it does not certify a unit or roster as playable."
     )
-    if faction_row.faction_id == CHAOS_DAEMONS_FACTION_ID:
-        component_evidence_intro = (
-            "This table reports component review and runtime-consumer evidence; it does not "
-            "by itself certify a unit or roster as playable. Only the five selected roster "
-            "datasheets have the fail-closed production reconciliation described above."
-        )
     lines = [
         "",
         "## Datasheet component coverage",
@@ -4708,13 +4632,6 @@ def _faction_datasheet_support_markdown(
         ),
         "",
     ]
-    if faction_row.faction_id == "chaos-daemons":
-        lines.extend(
-            _chaos_daemons_datasheet_review_markdown(
-                leader_attachment_evidence_datasheet_ids=(leader_attachment_evidence_datasheet_ids)
-            )
-        )
-        return lines
     if faction_row.faction_id == AELDARI_FACTION_ID:
         lines.extend(
             aeldari_datasheet_support_markdown(
@@ -4845,76 +4762,6 @@ def _faction_datasheet_support_markdown(
     return lines
 
 
-def _chaos_daemons_datasheet_review_markdown(
-    *,
-    leader_attachment_evidence_datasheet_ids: frozenset[str],
-) -> list[str]:
-    lines: list[str] = []
-    lines.extend(
-        _chaos_daemons_khorne_review_markdown(
-            leader_attachment_evidence_datasheet_ids=(leader_attachment_evidence_datasheet_ids)
-        )
-    )
-    lines.extend(
-        _chaos_daemons_allegiance_review_markdown(
-            heading="Tzeentch",
-            intro=(
-                "This source-review table covers Chaos Daemons datasheets in the "
-                "11th edition Chaos Daemons Faction Pack pages 38-63. Those PDF pages "
-                "are authoritative for Tzeentch datasheets in this review and supersede "
-                "Wahapedia rows where both sources have a unit. Wahapedia-only Tzeentch "
-                "rows absent from the PDF are excluded from this review."
-            ),
-            rows=_chaos_daemons_tzeentch_review_rows(),
-            leader_attachment_evidence_datasheet_ids=(leader_attachment_evidence_datasheet_ids),
-        )
-    )
-    lines.extend(
-        _chaos_daemons_allegiance_review_markdown(
-            heading="Nurgle",
-            intro=(
-                "This source-review table covers Chaos Daemons datasheets in the "
-                "11th edition Chaos Daemons Faction Pack pages 64-87. Those PDF pages "
-                "are authoritative for Nurgle datasheets in this review and supersede "
-                "Wahapedia rows where both sources have a unit. Wahapedia-only Nurgle "
-                "rows absent from the PDF are excluded from this review."
-            ),
-            rows=_chaos_daemons_nurgle_review_rows(),
-            leader_attachment_evidence_datasheet_ids=(leader_attachment_evidence_datasheet_ids),
-        )
-    )
-    lines.extend(
-        _chaos_daemons_allegiance_review_markdown(
-            heading="Slaanesh",
-            intro=(
-                "This source-review table covers Chaos Daemons datasheets in the "
-                "11th edition Chaos Daemons Faction Pack pages 88-111. Those PDF pages "
-                "are authoritative for Slaanesh datasheets in this review and supersede "
-                "Wahapedia rows where both sources have a unit. Wahapedia-only Slaanesh "
-                "rows absent from the PDF are excluded from this review."
-            ),
-            rows=_chaos_daemons_slaanesh_review_rows(),
-            leader_attachment_evidence_datasheet_ids=(leader_attachment_evidence_datasheet_ids),
-        )
-    )
-    lines.extend(
-        _chaos_daemons_allegiance_review_markdown(
-            heading="Undivided",
-            intro=(
-                "This source-review table covers Chaos Daemons datasheets in the "
-                "11th edition Chaos Daemons Faction Pack pages 112-119 that do not belong "
-                "to a formal Khorne, Tzeentch, Nurgle, or Slaanesh allegiance section. "
-                "The PDF does not use an `Undivided` keyword for these rows, but Shadow "
-                "Legion rules refer to them as Undivided. Wahapedia-only no-god rows absent "
-                "from the PDF are excluded from this review."
-            ),
-            rows=_chaos_daemons_undivided_review_rows(),
-            leader_attachment_evidence_datasheet_ids=(leader_attachment_evidence_datasheet_ids),
-        )
-    )
-    return lines
-
-
 def _chaos_daemons_datasheet_review_groups() -> tuple[ChaosDaemonsDatasheetReviewGroup, ...]:
     return (
         ChaosDaemonsDatasheetReviewGroup("Khorne", _chaos_daemons_khorne_review_rows()),
@@ -4922,116 +4769,6 @@ def _chaos_daemons_datasheet_review_groups() -> tuple[ChaosDaemonsDatasheetRevie
         ChaosDaemonsDatasheetReviewGroup("Nurgle", _chaos_daemons_nurgle_review_rows()),
         ChaosDaemonsDatasheetReviewGroup("Slaanesh", _chaos_daemons_slaanesh_review_rows()),
         ChaosDaemonsDatasheetReviewGroup("Undivided", _chaos_daemons_undivided_review_rows()),
-    )
-
-
-def _chaos_daemons_allegiance_review_markdown(
-    *,
-    heading: str,
-    intro: str,
-    rows: tuple[DatasheetGroupReviewRow, ...],
-    leader_attachment_evidence_datasheet_ids: frozenset[str],
-) -> list[str]:
-    lines = [
-        f"### {heading}",
-        "",
-        (
-            f"{intro} `All consumed` means every known non-core datasheet or wargear "
-            "ability is currently consumed by an engine runtime host. `IR parsed; host needed` "
-            "means the rule text compiles to supported structured IR but at least one compiled "
-            "semantic still has no phase/query consumer. `Unsupported IR` means at least one "
-            "known ability still compiles with unsupported diagnostics. `Bridge/catalog blocked` "
-            "means a source-shape or catalog-normalization gap blocks safe generated catalog use "
-            "even when some ability text can be reviewed."
-        ),
-        "",
-        (
-            "| Datasheet | Source basis | IR coverage | Supported semantics | "
-            "IR semantics still needed | Bridge / catalog blockers |"
-        ),
-        "| --- | --- | --- | --- | --- | --- |",
-    ]
-    for row in sorted(
-        rows, key=lambda review_row: (review_row.datasheet.lower(), review_row.datasheet_id)
-    ):
-        lines.append(
-            _chaos_daemons_review_row_markdown(
-                row,
-                leader_attachment_evidence_datasheet_ids=(leader_attachment_evidence_datasheet_ids),
-            )
-        )
-    lines.append("")
-    return lines
-
-
-def _chaos_daemons_khorne_review_markdown(
-    *,
-    leader_attachment_evidence_datasheet_ids: frozenset[str],
-) -> list[str]:
-    lines = [
-        "### Khorne",
-        "",
-        (
-            "This source-review table covers Chaos Daemons datasheets that carry the "
-            "`Khorne` keyword. The 11th edition Chaos Daemons Faction Pack pages 14-37 "
-            "are authoritative for this 11th edition review. Wahapedia-only discontinued "
-            "Khorne-labeled rows, including An'ggrath the Unbound and Chaos Lord On "
-            "Juggernaut, are excluded. The PDF Karanak datasheet supersedes the duplicate "
-            "Wahapedia Karanak row, so it is not counted separately. "
-            "`All consumed` means every known non-core datasheet or wargear ability is "
-            "currently consumed by an engine runtime host. `IR parsed; host needed` means "
-            "the rule text compiles to supported structured IR but at least one compiled "
-            "semantic still has no phase/query consumer. `Unsupported IR` means at least "
-            "one known ability still compiles with unsupported diagnostics. "
-            "`Bridge/catalog blocked` means a source-shape or catalog-normalization gap "
-            "blocks safe generated catalog use even when some ability text can be reviewed."
-        ),
-        "",
-        (
-            "| Datasheet | Source basis | IR coverage | Supported semantics | "
-            "IR semantics still needed | Bridge / catalog blockers |"
-        ),
-        "| --- | --- | --- | --- | --- | --- |",
-    ]
-    for row in sorted(
-        _chaos_daemons_khorne_review_rows(),
-        key=lambda review_row: (review_row.datasheet.lower(), review_row.datasheet_id),
-    ):
-        lines.append(
-            _chaos_daemons_review_row_markdown(
-                row,
-                leader_attachment_evidence_datasheet_ids=(leader_attachment_evidence_datasheet_ids),
-            )
-        )
-    lines.append("")
-    return lines
-
-
-def _chaos_daemons_review_row_markdown(
-    row: DatasheetGroupReviewRow,
-    *,
-    leader_attachment_evidence_datasheet_ids: frozenset[str],
-) -> str:
-    supported_semantics = row.supported_semantics
-    if row.datasheet_id in leader_attachment_evidence_datasheet_ids:
-        supported_semantics = (
-            supported_semantics.rstrip(".")
-            + ". Source-backed Leader attachment targets are consumed by generic army "
-            "mustering."
-        )
-    return (
-        "| "
-        + " | ".join(
-            (
-                f"{_markdown_text(row.datasheet)} (`{_markdown_text(row.datasheet_id)}`)",
-                _markdown_text(row.source_basis),
-                _markdown_text(row.ir_coverage),
-                _markdown_text(supported_semantics),
-                _markdown_text(row.semantics_needed),
-                _markdown_text(row.catalog_blockers),
-            )
-        )
-        + " |"
     )
 
 
@@ -5634,12 +5371,11 @@ def _chaos_daemons_slaanesh_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
                 "only below half strength."
             ),
             semantics_needed=(
-                "Stock roster, geometry, wargear, and the remaining abilities require "
-                "separate playability evidence."
+                "Wargear and the remaining abilities require separate playability evidence."
             ),
             catalog_blockers=(
-                "The fixture supplies unverified test-only heights and the official "
-                "ability descriptor. Stock admission remains pending."
+                "The ability fixture uses test-only heights. Monster Mash uses "
+                "provisional profile heights for December deployment."
             ),
         ),
         DatasheetGroupReviewRow(

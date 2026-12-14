@@ -19,6 +19,7 @@ from tools.generate_ability_support_matrix import (
     DATASHEET_SUPPORT_CATALOG_ONLY,
     FACTION_SUPPORT_SECTION_TITLES,
     DatasheetSupportRow,
+    _chaos_daemons_datasheet_review_groups,  # pyright: ignore[reportPrivateUsage]
     _faction_support_markdown,  # pyright: ignore[reportPrivateUsage]
     _world_eaters_detachment_options,  # pyright: ignore[reportPrivateUsage]
     datasheet_support_rows,
@@ -36,6 +37,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_coverage_2026_27,
     faction_detachments_2026_27,
     mfm_2026_10,
+    mfm_2026_12,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -76,6 +78,11 @@ def test_generated_faction_documents_separate_component_evidence_from_game_suppo
 
     assert "## At a glance" in document
     assert "Partial" in document
+    if filename == "chaos-daemons.md":
+        assert "| Content | Supported | Partial | Missing |" in document
+        assert "Full-game support remains unverified" in document
+        assert "capability_manifest" in document
+        return
     if filename == "world-eaters.md":
         assert "**Supported**" in document
         assert "**Missing**" in document
@@ -124,34 +131,72 @@ def test_generated_faction_documents_share_one_section_structure(
         line.removeprefix("## ") for line in document.splitlines() if line.startswith("## ")
     )
 
-    assert section_titles == FACTION_SUPPORT_SECTION_TITLES
+    if filename == "chaos-daemons.md":
+        assert section_titles == (
+            "At a glance",
+            "Source",
+            "Playing the December lists",
+            "Detachments",
+            "Detachment rules",
+            "Enhancements",
+            "Stratagems",
+            "Unit datasheets",
+        )
+    else:
+        assert section_titles == FACTION_SUPPORT_SECTION_TITLES
 
 
 def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     generated_faction_documents: dict[str, str],
 ) -> None:
     document = generated_faction_documents["chaos-daemons.md"]
+    visible = re.sub(r"<!--.*?-->", "", document, flags=re.DOTALL)
+    assert "Current source package:" not in visible
 
-    assert "declares 2,000 points in nine units and 39 models" in document
-    assert "declared unit prices match the October MFM" in document
-    assert "220, 220, and 260 points for the upgraded Bloodcrusher units" in document
-    assert "catalog reconciles Nurglings and Seekers" in document
-    assert "seven provisional height estimates" in document
-    assert "strict mirror regression deploys all 78 models" in document
-    assert "Cavalcade of Chaos and Shadow Legion runtime bundles" in document
-    assert "does not claim `FULL_GAME_SUPPORTED` or `REPLAY_VERIFIED`" in document
-
-    summary = document.split("### Unit Datasheets\n", 1)[1].split("\n### ", 1)[0]
-    nurgle = next(line for line in summary.splitlines() if line.startswith("| Nurgle |"))
-    (_, _, all_consumed, *_) = nurgle.split("|")
-    assert "Beasts of Nurgle (`000001134`)" in all_consumed
-    detailed_row = next(
-        line
-        for line in document.splitlines()
-        if line.startswith("| Beasts of Nurgle (`000001134`)")
+    assert (
+        "## Source\n\n[Chaos Daemons faction pack v1.3, 9 December 2026]"
+        "(https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_"
+        "chaos_daemons-rvibmnb3g1-t9nu1ouxda.pdf)" in visible
     )
-    assert "Grotesque Regeneration restores" in detailed_row
-    assert "Representative height remains unreviewed" in detailed_row
+    assert "App data v1008 and December MFM v1.7" in document
+    assert "1,995 points" in document
+    assert "1,990 points" in document
+    assert "Skullmaster uses 68 mm" in document
+    assert "40 mm" in document
+    assert "Raised Icons have no separate height adjustment" in document
+    assert "July" not in document
+    assert "Unit Datasheet Source Treatments" not in document
+    assert "Earlier rule tests" in document
+    assert "Infected Outbreak" in document
+    assert "candidate:40k-app:v1008:shadow-legion" in document
+    assert "Thralls of the First Prince<br>Keywords | First Prince of Chaos | None" in document
+    assert "Prince of Darkness trigger" in document
+    assert " | Daemon Prince of Chaos | None |" in document
+    assert "| [Detachments](#detachments) | 8 | 1 | 0 |" in document
+    assert "| [Detachment rules](#detachment-rules) | 12 | 1 | 0 |" in document
+    assert "| [Enhancements](#enhancements) | 29 | 0 | 0 |" in document
+    assert "| [Stratagems](#stratagems) | 46 | 0 | 0 |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 31 | 22 | 0 |" in document
+    reviews = {r.datasheet_id: r for g in _chaos_daemons_datasheet_review_groups() for r in g.rows}
+    beast = reviews["000001134"]
+    assert "Grotesque Regeneration restores" in beast.supported_semantics
+    assert "Representative height remains unreviewed" in beast.catalog_blockers
+    snapshot = document.split("## Unit datasheets\n", 1)[1]
+    groups = [row.split("|")[1:-1] for row in snapshot.splitlines() if row.startswith("| ")][2:]
+    (nurgle,) = (row for row in groups if row[0].strip() == "Nurgle")
+    assert "Beasts of Nurgle" in nurgle[1]
+    assert "Plaguebearers" in nurgle[2]
+    names = [
+        name.upper()
+        for row in groups
+        for cell in row[1:]
+        if cell.strip() != "None"
+        for name in cell.strip().split("<br>")
+    ]
+    (faction,) = (
+        f for f in mfm_2026_12.source_package().factions if f.faction_id == "chaos-daemons"
+    )
+    assert sorted(names) == sorted(unit.name for unit in faction.units)
 
 
 def test_world_eaters_document_rejects_missing_ability_references() -> None:
