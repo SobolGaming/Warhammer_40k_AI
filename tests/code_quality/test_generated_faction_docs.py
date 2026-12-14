@@ -112,7 +112,7 @@ def test_generated_faction_documents_separate_component_evidence_from_game_suppo
         _verify_december_ec_support(document)
 
 
-def test_december_exact_inventory_and_costs() -> None:
+def _verify_december_exact_inventory_and_costs() -> None:
     cards = observed_cards()
     assert len(cards) == 4
     assert sum(len(c.enhancement_names) for c in cards.values()) == 16
@@ -128,7 +128,7 @@ def test_december_exact_inventory_and_costs() -> None:
     assert "ONTO THE NEXT" not in costs
 
 
-def test_december_carnival_owner_and_capture_drift() -> None:
+def _verify_december_carnival_owner_and_capture_drift() -> None:
     raw = json.loads((ROOT / CAPTURE).read_bytes())
     (page,) = (
         msgspec.convert(entry, type=Observation)
@@ -155,6 +155,8 @@ def test_december_carnival_owner_and_capture_drift() -> None:
 
 
 def _verify_december_ec_support(document: str) -> None:
+    _verify_december_exact_inventory_and_costs()
+    _verify_december_carnival_owner_and_capture_drift()
     matrix = (ROOT / "docs/ABILITY_SUPPORT_MATRIX_V2.md").read_text(encoding="utf-8")
     assert "Emperor's Children | 10 | 8 | 0 | 2 | 65 |" in matrix
     assert "| Detachment rules | 10 | 8 | 0 | 2 |" in document
