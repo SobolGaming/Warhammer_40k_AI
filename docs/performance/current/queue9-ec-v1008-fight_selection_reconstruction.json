@@ -2,18 +2,18 @@
   "policy": "rules-engine-performance-v3",
   "family": "fight_selection_reconstruction",
   "workload_id": "order102-fight-selection-reconstruction-v1",
-  "base_revision": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a4205dd0748a9666741036e2542e975d3a6908dc8cf7e4d803baf5305135e9b",
-  "head_input_digest": "bf2899ca255519ae5533703a7891c456f839b8aba39b36137a8ea32312408a8c",
+  "base_revision": "1c2fe49bfb3147e0b7e27bb92b2d2ff86988270b",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d5fdb780ab7bab84a5e631e472b3574c8061113552c5127119714a46d296ec8e",
+  "head_input_digest": "d8a4987e812ed69097a2c20af2e8b0f2ac718eb8b2bf43c2a522dac2b194878a",
   "budget_profile": "current-change-relative-v1",
   "base": {
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
     "workload_sha256": "5a4a12bf2ad847791a6c97e36748239760efb50bd7468f5c5efef5a5060abf62",
-    "fixture_sha256": "0ef1a33d12ccb93a6dda70ee57f3f893a27fe7aecd12a81f3b52e447046de03c",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:05cece33a0f627a3cae6756db9c9fa72559bde0441b25cf9cce5c0ff9ad2a440",
+    "fixture_sha256": "539ca7ce83c36a23443eb825d4b2f755632cf277f0394f7e31295e9eab759d1d",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:62e1465762e748471605abad1a1c4ade19de001bcebde2ce7883dc7a08ddbf26",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
-      "memory_bytes": 67359363072,
+      "memory_bytes": 67359367168,
       "logical_cpus": 64,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
@@ -24,55 +24,55 @@
     "coverage": false,
     "samples": {
       "ordinary_empty/restore": [
-        0.3827470070000345,
-        0.2885518680000132,
-        0.28528222699998196
+        0.39871171400000094,
+        0.304100452000057,
+        0.3035023590000492
       ],
       "ordinary_empty/replay": [
-        0.09771850900000345,
-        0.09713768599999639,
-        0.09768447999999808
+        0.10169356999995216,
+        0.10132620499996392,
+        0.10105215199996564
       ],
       "retained_empty_completed/restore": [
-        0.6498531259999822,
-        0.6563278549999723,
-        0.6505111010000064
+        0.6807050989999652,
+        0.6842204059998949,
+        0.6913536680000334
       ],
       "retained_empty_completed/replay": [
-        0.2574495499999898,
-        0.25870835200004194,
-        0.2576813990000346
+        0.2744283050000149,
+        0.2740051749999566,
+        0.26887486999999055
       ],
       "engaging_resumed/restore": [
-        0.5719693780000057,
-        0.5739549379999858,
-        0.5906210250000186
+        0.6162630460000855,
+        0.609217521000005,
+        0.614391873000045
       ],
       "engaging_resumed/replay": [
-        0.18364331800000855,
-        0.18600773899999012,
-        0.17444862799999328
+        0.18721594200007985,
+        0.18472767700006898,
+        0.19113512400008403
       ],
       "retained_armed_pending/replay": [
-        0.4223307770000133,
-        0.4248482400000171,
-        0.4211606459999757
+        0.4389319859999432,
+        0.44283810199999607,
+        0.44340883999996095
       ],
       "retained_armed_completed/restore": [
-        1.0554116320000162,
-        0.9579265419999956,
-        1.02042478300001
+        1.0708830480000415,
+        0.9653420989999404,
+        1.088060415999962
       ]
     }
   },
   "head": {
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
     "workload_sha256": "5a4a12bf2ad847791a6c97e36748239760efb50bd7468f5c5efef5a5060abf62",
-    "fixture_sha256": "0ef1a33d12ccb93a6dda70ee57f3f893a27fe7aecd12a81f3b52e447046de03c",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a4205dd0748a9666741036e2542e975d3a6908dc8cf7e4d803baf5305135e9b",
+    "fixture_sha256": "539ca7ce83c36a23443eb825d4b2f755632cf277f0394f7e31295e9eab759d1d",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d5fdb780ab7bab84a5e631e472b3574c8061113552c5127119714a46d296ec8e",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
-      "memory_bytes": 67359363072,
+      "memory_bytes": 67359367168,
       "logical_cpus": 64,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
@@ -83,44 +83,44 @@
     "coverage": false,
     "samples": {
       "ordinary_empty/restore": [
-        0.38245440800000097,
-        0.2859626040000194,
-        0.2851774300000329
+        0.4164646660000244,
+        0.3085332450000351,
+        0.3024233840000079
       ],
       "ordinary_empty/replay": [
-        0.10024873200001139,
-        0.09830223099999102,
-        0.09727487900005372
+        0.10525278499994783,
+        0.10602454799993666,
+        0.10688827499996023
       ],
       "retained_empty_completed/restore": [
-        0.684435021000013,
-        0.6540998899999977,
-        0.6537725349999732
+        0.6884591619999583,
+        0.6924475629999733,
+        0.6892034510000258
       ],
       "retained_empty_completed/replay": [
-        0.2581072700000391,
-        0.2592318970000065,
-        0.2595890720000398
+        0.27467320599998857,
+        0.27334357600000203,
+        0.2698062980000486
       ],
       "engaging_resumed/restore": [
-        0.6034170490000292,
-        0.5860470930000474,
-        0.5740357839999888
+        0.6045567040000606,
+        0.5912011259999872,
+        0.5898500790000298
       ],
       "engaging_resumed/replay": [
-        0.17492599600001313,
-        0.17547074099996962,
-        0.17523851200002127
+        0.17773027600003388,
+        0.1804332599999725,
+        0.17840148799996314
       ],
       "retained_armed_pending/replay": [
-        0.42303696299995863,
-        0.4284620149999796,
-        0.42235480499999767
+        0.43363171199996486,
+        0.43981513899996116,
+        0.43659266700001353
       ],
       "retained_armed_completed/restore": [
-        1.0159114560000262,
-        0.9079286749999937,
-        1.0270194240000023
+        1.0532490969999344,
+        0.9319330179999952,
+        1.0519520049999755
       ]
     }
   },
