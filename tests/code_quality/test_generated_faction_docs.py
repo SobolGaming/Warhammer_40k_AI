@@ -174,8 +174,20 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Earlier rule tests" in document
     assert "Infected Outbreak" in document
     assert "applies Penumbral Puppetry automatically" in document
-    assert "Historical source package" in document
-    assert "Current source package" not in document
+    assert "Earlier rule tests are historical evidence" in visible
+    # Phase 17E still audits the promoted package independently of the gameplay baseline.
+    (source,) = (
+        row
+        for row in faction_coverage_2026_27.faction_pdf_records()
+        if row.faction_id == "chaos-daemons"
+    )
+    marker = (
+        f"<!-- Phase 17E coverage | Current source package: `{source.package_id}` "
+        f"| PDF: `{source.pdf_filename}` -->"
+    )
+    assert document.count(marker) == 1
+    assert source.package_id not in visible
+    assert source.pdf_filename not in visible
     assert "Out-of-phase shooting remains unverified" in document
     assert "Rotigus can select" in document
     assert "Rotigus \u2014 Virulent Blessing" not in document
