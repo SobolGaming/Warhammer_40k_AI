@@ -329,6 +329,22 @@ AELDARI_YRIEL_VYPERS_STARFANGS_DATASHEET_IDS = (
     "000004195",
 )
 CHAOS_DAEMONS_FACTION_ID = "chaos-daemons"
+# Original review inventory. Current execution status comes from the detachment rows.
+CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES = (
+    "Blood Tainted",
+    "Loci of Power",
+    "Murdercall",
+    "Shadow Legion",
+    "Shudderblink",
+    "Unholy Avalanche",
+    "Warp Rifts",
+)
+CHAOS_DAEMONS_UNSUPPORTED_DETACHMENT_RULE_NAMES = (
+    "Beguiling Aura",
+    "Fates In Flux",
+    "Melancholic Miasma",
+    "Seductive Gambit",
+)
 CHAOS_DAEMONS_SPLIT_SUPPORTED_SEMANTICS = (
     "Source-backed, faction-agnostic Split materialization and Pink-to-Blue datasheet "
     "handoff are consumed through catalog RuleIR. Attack destruction and Hazardous "
@@ -4391,6 +4407,14 @@ def _chaos_daemons_support_markdown(
         "shadow-legion": ("Shadow Legion",),
         "warptide": ("Shudderblink",),
     }
+    reviewed_names = (
+        *CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES,
+        *CHAOS_DAEMONS_UNSUPPORTED_DETACHMENT_RULE_NAMES,
+    )
+    if sorted(n.casefold() for n in reviewed_names) != sorted(
+        n.casefold() for d in detachments for n in names[d.detachment_id]
+    ):
+        raise ValueError("Chaos Daemons detachment rules differ from the reviewed inventory.")
     status = {"Full": "Supported", "Partial": "Partial", "None": "Missing"}
     rules = [
         (d.detachment, name, status[d.overall])

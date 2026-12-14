@@ -1,6 +1,7 @@
 """December Daemons use explicit provisional heights on the official bases."""
 
 import json
+from math import isclose
 from pathlib import Path
 
 import pytest
@@ -45,7 +46,7 @@ def test_december_daemons_geometry(name: str) -> None:
         assert evidence["height_mm"] == height
         assert evidence["source_id"] == estimate.source_id
         assert evidence["evidence_kind"] == kind.value
-        assert record.height.height_inches == pytest.approx(height / 25.4)
+        assert isclose(record.height.height_inches, height / 25.4)
     oval = ModelGeometry.from_catalog_record(records["000001456:skullmaster"]).base_shape()
     circle = ModelGeometry.from_catalog_record(records["000001142:alluress"]).base_shape()
     for gap, overlap in ((-0.1, True), (0.1, False)):
