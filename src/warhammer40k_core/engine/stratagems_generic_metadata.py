@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.keyword_membership import keyword_inventory_contains
 from warhammer40k_core.core.validation import IdentifierValidator
+from warhammer40k_core.engine.command_shock_radius import RADIUS
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.reserves import ReserveStatus
@@ -147,18 +148,23 @@ def visible_enemy_requires_unengaged(effect_payload: dict[str, JsonValue]) -> bo
 
 
 def command_engagement_stratagem(effect_payload: JsonValue) -> bool:
-    return (
-        isinstance(effect_payload, dict)
-        and effect_payload.get(FORCES_ENGAGED_ENEMY_BATTLE_SHOCK_KEY) is True
+    return isinstance(effect_payload, dict) and (
+        effect_payload.get(FORCES_ENGAGED_ENEMY_BATTLE_SHOCK_KEY) is True
+        or RADIUS in effect_payload
     )
 
 
 def command_engagement_target_ids(
-    context: StratagemEligibilityContext, source_unit_id: str
+    context: StratagemEligibilityContext, source_unit_id: str, effect_payload: JsonValue = None
 ) -> tuple[str, ...] | None:
     payload = context.trigger_payload
     if not isinstance(payload, dict) or not isinstance(
-        targets := payload.get(COMMAND_ENGAGEMENT_TARGETS_CONTEXT_KEY), dict
+        targets := payload.get(
+            RADIUS
+            if isinstance(effect_payload, dict) and RADIUS in effect_payload
+            else COMMAND_ENGAGEMENT_TARGETS_CONTEXT_KEY
+        ),
+        dict,
     ):
         return None
     ids = targets.get(source_unit_id)

@@ -999,6 +999,7 @@ def resolve_generic_rule_ir_battle_shock_target(
         use_record=use_record,
         effect_payload=effect_payload,
         target_unit_id=canonical_target_id,
+        state=state,
     )
     active_player_id = state.active_player_id
     if active_player_id is None:
@@ -1030,12 +1031,29 @@ def resolve_generic_rule_ir_battle_shock_target(
 
 def _generic_battle_shock_modifiers(
     *,
+    state: GameState,
     context: StratagemEligibilityContext,
     use_record: StratagemUseRecord,
     effect_payload: dict[str, JsonValue],
     target_unit_id: str,
 ) -> tuple[RollModifier, ...]:
+    from warhammer40k_core.engine.command_shock_radius import PENALTY
+    from warhammer40k_core.engine.unit_state import BelowHalfStrengthContext
+
     modifier = _optional_rule_effect_int_parameter(effect_payload, "battle_shock_delta")
+    if (
+        modifier is None
+        and (penalty := _optional_rule_effect_int_parameter(effect_payload, PENALTY)) is not None
+    ):
+        unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_id)
+        strength = BelowHalfStrengthContext.from_rules_unit(
+            rules_unit=unit,
+            starting_strength=state.starting_strength_record_for_unit(target_unit_id),
+            current_model_ids=tuple(sorted(m.model_instance_id for m in unit.alive_models())),
+        )
+        if not strength.is_below_half_strength:
+            return ()
+        modifier = penalty
     if modifier is None:
         modifier = _optional_rule_effect_int_parameter(
             effect_payload, "modifier_if_destroyed_target"

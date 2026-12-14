@@ -40,6 +40,7 @@ class CommandBattleShockEligibilityReason(StrEnum):
     CURRENTLY_BATTLE_SHOCKED = "currently_battle_shocked"
     AT_OR_BELOW_HALF_STRENGTH = "at_or_below_half_strength"
     BELOW_STARTING_STRENGTH_FORCED = "below_starting_strength_forced"
+    TEST_REPLACED = "test_replaced"
 
 
 _ELIGIBILITY_REASON_ORDER = {
@@ -85,6 +86,11 @@ class CommandBattleShockCandidate:
             context=context,
             forced_test_applications=applications,
         )
+        if CommandBattleShockEligibilityReason.TEST_REPLACED in reasons:
+            expected_reasons = (
+                *expected_reasons,
+                CommandBattleShockEligibilityReason.TEST_REPLACED,
+            )
         if reasons != expected_reasons:
             raise GameLifecycleError("Command Battle-shock candidate eligibility drifted.")
         object.__setattr__(self, "unit_instance_id", unit_id)
@@ -94,6 +100,8 @@ class CommandBattleShockCandidate:
 
     @property
     def test_reason(self) -> BattleShockTestReason | None:
+        if CommandBattleShockEligibilityReason.TEST_REPLACED in self.eligibility_reasons:
+            return None
         if (
             CommandBattleShockEligibilityReason.BELOW_STARTING_STRENGTH_FORCED
             in self.eligibility_reasons
@@ -154,6 +162,9 @@ def command_battle_shock_candidate_inventory(
     applications = _validate_forced_test_applications(forced_test_applications)
     forced_by_unit_id = _forced_test_applications_by_unit_id(applications)
     forced_ids = set(forced_by_unit_id)
+    from warhammer40k_core.engine.command_shock_radius import replaced_tests
+
+    replaced = replaced_tests(state, state.battle_round, active_player_id)
     candidates: list[CommandBattleShockCandidate] = []
     for rules_unit in rules_unit_views_from_armies(armies=tuple(state.army_definitions)):
         if rules_unit.owner_player_id != player_id:
@@ -181,6 +192,11 @@ def command_battle_shock_candidate_inventory(
                     is_battle_shocked=is_battle_shocked,
                     context=context,
                     forced_test_applications=applications_for_unit,
+                )
+                + (
+                    (CommandBattleShockEligibilityReason.TEST_REPLACED,)
+                    if rules_unit.unit_instance_id in replaced
+                    else ()
                 ),
                 forced_test_applications=applications_for_unit,
             )

@@ -889,6 +889,7 @@ def test_additional_source_identity(paired: Table) -> None:
                     "death-ecstasy",
                     "deft-parry",
                     "incessant-violence",
+                    "terrifying-spectacle",
                 )
                 if row.detachment_id == additional.PEERLESS
                 else ()
@@ -1126,10 +1127,15 @@ def test_deft_parry_paid_target_and_expiry(paired: Table) -> None:
 
 @pytest.mark.parametrize("card", additional.PEERLESS_CARDS)
 def test_peerless_cost_and_operative_text(paired: Table, card: cards.Card) -> None:
-    phase = BattlePhase.MOVEMENT if card.key == "cut-down-the-weak" else BattlePhase.FIGHT
+    phase = {
+        "cut-down-the-weak": BattlePhase.MOVEMENT,
+        "terrifying-spectacle": BattlePhase.COMMAND,
+    }.get(card.key, BattlePhase.FIGHT)
     assert paired.stratagem(card.key, phase).command_point_cost == card.command_point_cost
     category = (
-        "STRATEGIC PLOY" if card.key in ("cut-down-the-weak", "death-ecstasy") else "BATTLE TACTIC"
+        "STRATEGIC PLOY"
+        if card.key in ("cut-down-the-weak", "death-ecstasy", "terrifying-spectacle")
+        else "BATTLE TACTIC"
     )
     page = next(
         o
@@ -1674,3 +1680,212 @@ def test_incessant_violence_window_and_engagement_budget(paired: Table) -> None:
         )
     )
     assert limit() == 3
+
+
+@pytest.mark.parametrize("below_half", [False, True])
+def test_terrifying_spectacle_previous_turn_range_and_serial_tests(
+    paired: Table, below_half: bool
+) -> None:
+    from copy import deepcopy
+
+    from warhammer40k_core.engine.battle_shock_test_service import BattleShockTestRuntime
+    from warhammer40k_core.engine.command_battle_shock_candidates import (
+        CommandBattleShockEligibilityReason,
+        command_battle_shock_candidate_inventory,
+    )
+    from warhammer40k_core.engine.command_engagement_stratagems import (
+        advance_command_engagement_stratagems,
+    )
+    from warhammer40k_core.engine.command_shock_radius import previous_turn_sources, radius_targets
+    from warhammer40k_core.engine.destruction_provenance import (
+        DestructionAttackKind,
+        DestructionProvenance,
+        DestructionSourceKind,
+        ModelDestructionAttribution,
+    )
+    from warhammer40k_core.engine.primary_destruction_evidence import (
+        RulesUnitObjectiveProximityWitness,
+    )
+    from warhammer40k_core.engine.scoring import PrimaryUnitDestructionState
+
+    paired = replace(paired, state=deepcopy(paired.state))
+    _board(paired)
+    state = paired.state
+    owner, active = PLAYERS[1], PLAYERS[0]
+    state.battle_round = 2
+    state.active_player_id = active
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.COMMAND)
+    source = "ec-b:tormentors"
+    enemy = "ec-a:tormentors"
+    far = "ec-a:fulgrim"
+    _place(paired, source, 32, 28)
+    _place(paired, enemy, 32, 34)
+    _place(paired, far, 10, 10)
+    assert paired.unit(far).unit_instance_id not in radius_targets(state, source, 6)
+    _place(paired, far, 26, 28)
+    (character,) = paired.unit(far).alive_models()
+    health = character.initial_wounds // 2 - int(below_half)
+    state.replace_army_definitions(
+        [
+            replace(
+                army,
+                units=tuple(
+                    replace(row, own_models=(replace(character, wounds_remaining=health),))
+                    if row.unit_instance_id == far
+                    else row
+                    for row in army.units
+                ),
+            )
+            for army in state.army_definitions
+        ]
+    )
+    targets = radius_targets(state, source, 6)
+    assert paired.unit(enemy).unit_instance_id in targets
+    assert paired.unit(far).unit_instance_id in targets
+    uid = paired.unit(source).unit_instance_id
+    model = paired.unit(source).alive_models()[0].model_instance_id
+    _grant_cp(state, player_id=owner, amount=1)
+    decisions = DecisionController()
+    bundle = paired.bundle
+
+    def advance() -> LifecycleStatus | None:
+        return advance_command_engagement_stratagems(
+            state=state,
+            decisions=decisions,
+            index=bundle.stratagem_indexes_by_player_id[owner],
+            cost_modifiers=bundle.stratagem_cost_modifier_registry,
+            battle_shock_runtime=BattleShockTestRuntime(
+                ability_indexes_by_player_id=bundle.ability_indexes_by_player_id,
+                runtime_modifier_registry=bundle.runtime_modifier_registry,
+                battle_shock_hook_registry=bundle.battle_shock_hook_registry,
+            ),
+        )
+
+    assert advance() is None
+    destruction = PrimaryUnitDestructionState(
+        destruction_id="destroyed",
+        game_id=state.game_id,
+        destroying_player_id=owner,
+        destruction_attribution=ModelDestructionAttribution(
+            owner,
+            uid,
+            model,
+            uid,
+            model,
+            DestructionProvenance(
+                DestructionSourceKind.ATTACK, DestructionAttackKind.MELEE, paired.melee, "attack"
+            ),
+        ),
+        source_model_destroyed_event_id="model-removed",
+        source_rules_unit_objective_proximity_witness=RulesUnitObjectiveProximityWitness(
+            uid, paired.unit(source).component_unit_instance_ids, ()
+        ),
+        source_battlefield_departure_ids=("departed",),
+        unattributed_cause=None,
+        source_mutation_id=None,
+        destroyed_player_id=active,
+        active_player_id=owner,
+        battle_round=1,
+        phase="fight",
+        destroyed_unit_instance_id="previous-enemy",
+        started_turn_terrain_feature_ids=(),
+        started_turn_objective_marker_ids=(),
+        source_id="attack",
+    )
+    state.primary_unit_destruction_states.append(destruction)
+    assert advance() is None
+    from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
+
+    move = DecisionRequest(
+        request_id="charge",
+        decision_type="submit_movement_proposal",
+        actor_id=owner,
+        payload={"unit_instance_id": uid},
+        options=(DecisionOption("complete", "Complete", {}),),
+    )
+    decisions.request_decision(move)
+    decisions.submit_result(
+        DecisionResult.for_request(request=move, result_id="charged", selected_option_id="complete")
+    )
+    decisions.event_log.append(
+        "charge_move_completed",
+        {
+            "game_id": state.game_id,
+            "phase": "charge",
+            "request_id": "charge",
+            "result_id": "charged",
+            "battle_round": 1,
+            "active_player_id": owner,
+            "unit_instance_id": uid,
+        },
+    )
+    state.primary_unit_destruction_states[0] = replace(destruction, phase="shooting")
+    assert advance() is None
+    state.primary_unit_destruction_states[0] = destruction
+    assert previous_turn_sources(state, owner, decisions.event_log.records, decisions.records) == (
+        uid,
+    )
+    status = advance()
+    assert status is not None
+    assert status.decision_request is not None
+    request = status.decision_request
+    from warhammer40k_core.engine.command_shock_radius import (
+        is_radius_window,
+        validate_radius_window,
+    )
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    assert is_radius_window(request)
+    validate_radius_window(state, request, decisions.event_log.records, decisions.records, 6)
+    state.primary_unit_destruction_states.clear()
+    with pytest.raises(GameLifecycleError, match="trigger snapshot drift"):
+        validate_radius_window(state, request, decisions.event_log.records, decisions.records, 6)
+    state.primary_unit_destruction_states.append(destruction)
+    (option,) = [o for o in request.options if o.label == "TERRIFYING SPECTACLE"]
+    result = DecisionResult.for_request(
+        request=request, result_id="spectacle", selected_option_id=option.option_id
+    )
+    decisions.submit_result(result)
+    assert paired.config.army_catalog is not None
+    use = apply_stratagem_decision(
+        state=state,
+        result=result,
+        decisions=decisions,
+        ruleset_descriptor=paired.config.ruleset_descriptor,
+        army_catalog=paired.config.army_catalog,
+        runtime_content_bundle=bundle,
+        stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
+    )
+    assert use.effects_resolved
+    assert state.command_point_total(owner) == 0
+    assert set(use.affected_unit_instance_ids) == {uid, *targets}
+    assert advance() is None
+    assert advance() is None
+    completed = [
+        ev for ev in decisions.event_log.records if ev.event_type == "battle_shock_test_resolved"
+    ]
+    assert len(completed) == len(targets)
+    for ev in completed:
+        assert isinstance(ev.payload, dict)
+        shock_result = ev.payload["battle_shock_result"]
+        assert isinstance(shock_result, dict)
+        test_request = shock_result["request"]
+        roll = shock_result["modified_roll"]
+        assert isinstance(test_request, dict)
+        assert isinstance(roll, dict)
+        modifiers = roll["modifiers"]
+        assert isinstance(modifiers, list)
+        expected = below_half and test_request["unit_instance_id"] == far
+        assert [
+            m["operand"]
+            for m in modifiers
+            if isinstance(m, dict) and m.get("source_id") == use.source_id
+        ] == ([-1] if expected else [])
+    inventory = command_battle_shock_candidate_inventory(state, active, ())
+    replaced = {
+        c.unit_instance_id
+        for c in inventory
+        if CommandBattleShockEligibilityReason.TEST_REPLACED in c.eligibility_reasons
+        and c.test_reason is None
+    }
+    assert replaced == set(targets)

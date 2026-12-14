@@ -232,7 +232,11 @@ def _generic_additional_modifier_applications(
     request: BattleShockTestRequest,
     effect_payload: dict[str, JsonValue],
 ) -> tuple[BattleShockModifierApplication, ...]:
+    from warhammer40k_core.engine.command_shock_radius import PENALTY
+
     operand = _optional_int_parameter(effect_payload, "battle_shock_delta")
+    if operand is None and request.below_half_strength_context.is_below_half_strength:
+        operand = _optional_int_parameter(effect_payload, PENALTY)
     if operand is None:
         operand = _optional_int_parameter(effect_payload, "modifier_if_destroyed_target")
         if (

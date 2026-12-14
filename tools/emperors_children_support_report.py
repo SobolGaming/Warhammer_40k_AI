@@ -658,7 +658,7 @@ def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[st
         dispositions = ", ".join(row.allowed_force_disposition_ids)
         status = {
             "peerless-bladesmen": (
-                "Exquisite Swordsmanship, three Enhancements and five Stratagems"
+                "Exquisite Swordsmanship, three Enhancements and all six Stratagems"
             ),
             "rapid-evisceration": "Mechanised Murder. Native Rhino admission remains open.",
             "carnival-of-excess": "Source only. Requires allied mustering and Empowered effects.",

@@ -527,7 +527,7 @@ def _stratagem_affected_unit_ids(
         and target_binding is not None
         and (source_id := target_binding.target_unit_instance_id) is not None
     ):
-        engaged_ids = command_engagement_target_ids(context, source_id)
+        engaged_ids = command_engagement_target_ids(context, source_id, definition.effect_payload)
         if engaged_ids is None:
             raise GameLifecycleError("Command engagement affected units lack a target snapshot.")
         raw_unit_ids.extend(engaged_ids)
@@ -658,11 +658,21 @@ def _generic_rule_ir_stratagem_unavailable_reason(
         )
 
         source_id = target_binding.target_unit_instance_id
-        if source_id is None or command_engagement_target_ids(
-            context, source_id
-        ) != current_physically_engaged_enemy_rules_unit_ids(
-            state=state, unit_instance_id=source_id
-        ):
+        from warhammer40k_core.engine.command_shock_radius import RADIUS, radius_targets
+
+        if source_id is None:
+            return "command_engagement_source_missing"
+        actual = command_engagement_target_ids(context, source_id, effect_payload)
+        if actual is None:
+            return "command_engagement_target_snapshot_missing"
+        expected = (
+            radius_targets(state, source_id, effect_payload[RADIUS])
+            if RADIUS in effect_payload
+            else current_physically_engaged_enemy_rules_unit_ids(
+                state=state, unit_instance_id=source_id
+            )
+        )
+        if actual != expected:
             return "command_engagement_target_snapshot_drift"
     if target_binding is not None:
         from warhammer40k_core.engine.paid_transport_disembark import (

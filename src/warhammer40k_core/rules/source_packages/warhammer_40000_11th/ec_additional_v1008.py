@@ -116,7 +116,24 @@ INCESSANT_VIOLENCE = Card(
     'it can move up to 6" instead of up to 3", provided your unit ends that Consolidation '
     "move within Engagement Range of one or more enemy units.",
 )
-PEERLESS_CARDS = (CRUEL_BLADESMAN, CUT_DOWN_THE_WEAK, DEATH_ECSTASY, DEFT_PARRY, INCESSANT_VIOLENCE)
+TERRIFYING_SPECTACLE = Card(
+    PEERLESS,
+    "TERRIFYING SPECTACLE",
+    "One EMPEROR\u2019S CHILDREN unit from your army that made a Charge move in the "
+    "previous turn and destroyed one or more enemy units in the previous Fight phase.",
+    "Your opponent\u2019s Command phase.",
+    'Each enemy unit within 6" of your unit must take a Battle-shock test, subtracting 1 '
+    "from that test if they are Below Half-strength. Enemy units affected by this "
+    "Stratagem do not need to take any other Battle-shock tests in the same phase.",
+)
+PEERLESS_CARDS = (
+    CRUEL_BLADESMAN,
+    CUT_DOWN_THE_WEAK,
+    DEATH_ECSTASY,
+    DEFT_PARRY,
+    INCESSANT_VIOLENCE,
+    TERRIFYING_SPECTACLE,
+)
 RULES = {PEERLESS: "exquisite-swordsmanship", RAPID: "mechanised-murder"}
 
 

@@ -48723,6 +48723,7 @@
         "test_possessive_mania_requires_objective_and_worsens_ap",
         "test_rapid_disembark_scope",
         "test_rapid_two_round_restore_and_replay",
+        "test_terrifying_spectacle_previous_turn_range_and_serial_tests",
         "test_visible_enemy_selection_and_detection_range",
         "test_warp_plunge_opponent_fight_only"
       ],
@@ -49101,10 +49102,49 @@
     },
     "queue9-ec-visibility-evidence": {
       "paths": [
+        "docs/performance/current/queue9-ec-v1008-dice.json",
+        "docs/performance/current/queue9-ec-v1008-fight.json",
+        "docs/performance/current/queue9-ec-v1008-objective_control.json",
+        "docs/performance/current/queue9-ec-v1008-reconstruction.json",
+        "docs/performance/current/queue9-ec-v1008-shock_reconstruction.json",
         "docs/performance/current/queue9-ec-v1008-visibility.json"
       ],
       "owners": [
         "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-command-replacement": {
+      "paths": [
+        "src/warhammer40k_core/engine/command_battle_shock_candidates.py",
+        "src/warhammer40k_core/engine/command_battle_shock_runtime_authority.py"
+      ],
+      "owners": [
+        "CommandBattleShockCandidate.__post_init__",
+        "CommandBattleShockCandidate.test_reason",
+        "CommandBattleShockEligibilityReason",
+        "_candidate_from_historical_rows",
+        "_historical_command_candidate_inventory",
+        "command_battle_shock_candidate_inventory",
+        "validate_historical_command_candidate_inventory"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-command-radius": {
+      "paths": [
+        "src/warhammer40k_core/engine/command_shock_radius.py"
+      ],
+      "owners": [
+        "@module",
+        "is_radius_window",
+        "previous_turn_sources",
+        "radius_targets",
+        "replaced_tests",
+        "validate_radius_window"
       ],
       "families": [],
       "sensitive": false,

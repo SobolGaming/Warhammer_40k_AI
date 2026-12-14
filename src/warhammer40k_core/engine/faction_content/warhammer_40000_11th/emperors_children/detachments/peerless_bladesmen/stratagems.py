@@ -1,5 +1,6 @@
 """Peerless Bladesmen uses selected-target and charge-history checks with phase RuleIR."""
 
+from warhammer40k_core.engine import command_shock_radius as shock
 from warhammer40k_core.engine import movement_charge_stratagem as charge
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.phase import BattlePhase
@@ -22,6 +23,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th.ec_additional_
     DEFT_PARRY,
     INCESSANT_VIOLENCE,
     PEERLESS_CARDS,
+    TERRIFYING_SPECTACLE,
 )
 
 from ..december_stratagems import activation
@@ -33,6 +35,27 @@ def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
         stratagem_records=(
+            activation(
+                TERRIFYING_SPECTACLE.key,
+                cards=PEERLESS_CARDS,
+                phase=BattlePhase.COMMAND,
+                trigger=TimingTriggerKind.DURING_PHASE,
+                policy=CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
+                keyword=None,
+                kind=RuleEffectKind.SET_CONTEXTUAL_STATUS,
+                parameters=(
+                    RuleParameter("status", "force_battle_shock_test"),
+                    RuleParameter(shock.RADIUS, 6),
+                    RuleParameter(shock.PENALTY, -1),
+                ),
+                metadata={
+                    "requires_opponent_turn": True,
+                    shock.RADIUS: 6,
+                    shock.REPLACES: True,
+                    TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY: shock.SOURCES,
+                },
+                endpoint="instant",
+            ),
             activation(
                 INCESSANT_VIOLENCE.key,
                 cards=PEERLESS_CARDS,
