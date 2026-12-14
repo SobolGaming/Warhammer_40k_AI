@@ -150,10 +150,13 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     generated_faction_documents: dict[str, str],
 ) -> None:
     document = generated_faction_documents["chaos-daemons.md"]
+    visible = re.sub(r"<!--.*?-->", "", document, flags=re.DOTALL)
+    assert "Current source package:" not in visible
 
     assert (
-        "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_"
-        "chaos_daemons-rvibmnb3g1-t9nu1ouxda.pdf" in document
+        "## Source\n\n[Chaos Daemons faction pack v1.3, 9 December 2026]"
+        "(https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_"
+        "chaos_daemons-rvibmnb3g1-t9nu1ouxda.pdf)" in visible
     )
     assert "App data v1008 and December MFM v1.7" in document
     assert "1,995 points" in document
