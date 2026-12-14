@@ -52,12 +52,14 @@ from warhammer40k_core.engine.phases.movement_action_decisions import (
 )
 from warhammer40k_core.engine.phases.shooting_decisions import (
     _record_ranged_attack_history_for_declaration,
-    apply_hidden_status_loss_after_ranged_attacks,
 )
 from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
 from warhammer40k_core.engine.ranged_rule_effects import (
     detection_range_bonus_inches_for_effects,
     ranged_attacks_keep_hidden_by_effects,
+    ranged_attacks_keep_hidden_payload,
+    unit_hidden_payload,
+    unit_is_hidden_by_effects,
 )
 from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
@@ -691,23 +693,43 @@ def test_hidden_history(table: Table) -> None:
     enemy = "ec-a:terminators-2"
     _paid(table, "absolute-sensory-overload", unit, enemy)
     assert ranged_attacks_keep_hidden_by_effects(state.persisting_effects_for_unit(unit))
-    record = _record_ranged_attack_history_for_declaration(
-        state=state,
-        player_id=PLAYERS[1],
-        unit_instance_id=unit,
-        phase=BattlePhase.SHOOTING,
-        request_id="shot",
-        result_id="shot-result",
+    decisions = DecisionController()
+    (grant,) = (
+        effect
+        for effect in state.persisting_effects_for_unit(unit)
+        if ranged_attacks_keep_hidden_by_effects((effect,))
     )
-    apply_hidden_status_loss_after_ranged_attacks(
-        state=state,
-        decisions=DecisionController(),
-        unit_instance_id=unit,
-        request_id="shot",
-        result_id="shot-result",
-        ruleset_descriptor=table.config.ruleset_descriptor,
-        event_type="unit_hidden_status_lost_after_shooting",
+    hidden = replace(
+        grant, effect_id="hidden", effect_payload=unit_hidden_payload(source_rule_kind="cover")
     )
+    state.record_persisting_effect(hidden)
+
+    def declare(request_id: str) -> RangedAttackHistoryRecord:
+        return _record_ranged_attack_history_for_declaration(
+            state=state,
+            player_id=PLAYERS[1],
+            unit_instance_id=unit,
+            phase=BattlePhase.SHOOTING,
+            request_id=request_id,
+            result_id=f"{request_id}-result",
+            decisions=decisions,
+            ruleset_descriptor=table.config.ruleset_descriptor,
+            event_type="unit_hidden_status_lost_after_shooting",
+        )
+
+    before = state.persisting_effects_for_unit(unit)
+    with pytest.raises(GameLifecycleError, match="request_id"):
+        declare("")
+    assert state.persisting_effects_for_unit(unit) == before
+    assert not state.ranged_attack_history_records
+    assert not decisions.event_log.records
+
+    record = declare("shot")
+    assert unit_is_hidden_by_effects(state.persisting_effects_for_unit(unit))
+    assert [e.event_type for e in decisions.event_log.records] == [
+        "ranged_hidden_protection_consumed",
+        "unit_hidden_status_preserved_after_shooting",
+    ]
     assert not ranged_attacks_keep_hidden_by_effects(state.persisting_effects_for_unit(unit))
     assert record.preserves_hidden
     assert RangedAttackHistoryRecord.from_payload(record.to_payload()) == record
@@ -718,14 +740,8 @@ def test_hidden_history(table: Table) -> None:
         unit_instance_id=unit, revealing_only=True
     )
     # A second declaration must reveal the unit even with an exempt one in history.
-    later = _record_ranged_attack_history_for_declaration(
-        state=state,
-        player_id=PLAYERS[1],
-        unit_instance_id=unit,
-        phase=BattlePhase.SHOOTING,
-        request_id="later",
-        result_id="later-result",
-    )
+    later = declare("later")
+    assert not unit_is_hidden_by_effects(state.persisting_effects_for_unit(unit))
     assert not later.preserves_hidden
     assert state.unit_made_ranged_attacks_current_or_previous_turn(
         unit_instance_id=unit, revealing_only=True
@@ -740,6 +756,35 @@ def test_hidden_history(table: Table) -> None:
     )
     assert not ranged_attacks_keep_hidden_by_effects(state.persisting_effects_for_unit(unit))
     assert detection_range_bonus_inches_for_effects(state.persisting_effects_for_unit(enemy)) == 0
+
+    # Enhancement protection survives multiple declarations without erasing earlier exposure.
+    from warhammer40k_core.engine.effects import EffectExpiration
+
+    permanent = replace(
+        grant,
+        effect_id="enhancement",
+        expiration=EffectExpiration.end_of_battle(),
+        effect_payload=ranged_attacks_keep_hidden_payload(
+            enhancement_id="camouflaged-snipers", assignment_source_id="assignment"
+        ),
+    )
+    state.record_persisting_effect(permanent)
+    state.record_persisting_effect(
+        replace(hidden, effect_id="renewed-hidden", expiration=permanent.expiration)
+    )
+    assert declare("protected-1").preserves_hidden
+    assert declare("protected-2").preserves_hidden
+    assert permanent in state.persisting_effects_for_unit(unit)
+    assert unit_is_hidden_by_effects(state.persisting_effects_for_unit(unit))
+    assert state.unit_made_ranged_attacks_current_or_previous_turn(
+        unit_instance_id=unit, revealing_only=True
+    )
+    assert (
+        sum(
+            e.event_type == "ranged_hidden_protection_consumed" for e in decisions.event_log.records
+        )
+        == 1
+    )
 
 
 def test_possessive_mania_requires_objective_and_worsens_ap(table: Table) -> None:

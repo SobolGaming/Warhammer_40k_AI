@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:78e9b96e13f2f19db8c939828a082d7f90ceea30d93118fe7ee4255dc3317c8d",
-  "fingerprint": "78e9b96e13f2f19db8c939828a082d7f90ceea30d93118fe7ee4255dc3317c8d",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fa745f1d3b44ac1bfb618894e98fd60577b09dfe288cc2ab60b8f8a5e3e694d9",
+  "fingerprint": "fa745f1d3b44ac1bfb618894e98fd60577b09dfe288cc2ab60b8f8a5e3e694d9",
   "resource_count": 3463,
   "resources": [
     {
@@ -12270,9 +12270,9 @@
       "sha256": "29f7cde597563417c0b41ca6a0fd484f2175233cd807a54a0f8a754224752c1f"
     },
     {
-      "byte_length": 36073,
+      "byte_length": 36871,
       "path": "warhammer40k_core/engine/phases/shooting_decisions.py",
-      "sha256": "c08b8e1a22aee111049626db410753f9f0d82e0a66d76b946541f04fadcdaf5c"
+      "sha256": "f50a4d7aedbbcd622b17604fc9d5ad3abd76d3d62b4deeabffb780a1f1e7f3f2"
     },
     {
       "byte_length": 55598,
@@ -13775,9 +13775,9 @@
       "sha256": "1a7115ec1131b04a9d52dcb89585d3af35992798020079ad64105cb813469306"
     },
     {
-      "byte_length": 68938,
+      "byte_length": 68852,
       "path": "warhammer40k_core/engine/stratagems_eligibility.py",
-      "sha256": "1231a3d79c7e45130398b977fe015ccd79ad4ce82756351e1d62ca742680f08f"
+      "sha256": "b0dd7bec1d88b9109ed072a3316cfa98f1891c1f96486569ce41efa9ece1e9a3"
     },
     {
       "byte_length": 3659,

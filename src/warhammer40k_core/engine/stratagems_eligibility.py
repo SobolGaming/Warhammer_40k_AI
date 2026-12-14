@@ -41,6 +41,7 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     companion_unit_id_or_none,
     objective_selection_error,
     stratagem_turn_unavailable_reason,
+    target_in_objective_range,
     unit_arrived_from_reserves_this_turn,
     unit_has_contextual_status,
     visible_enemy_requires_unengaged,
@@ -687,20 +688,16 @@ def _generic_rule_ir_stratagem_unavailable_reason(
             )
         ):
             return "stratagem_requires_objective_marker"
-    turn_error = stratagem_turn_unavailable_reason(
-        definition=definition,
-        context=context,
-    )
+    turn_error = stratagem_turn_unavailable_reason(definition=definition, context=context)
     if turn_error is not None:
         return turn_error
     target_unit_id = target_binding.target_unit_instance_id if target_binding is not None else None
-    if target_unit_id is not None and _optional_generic_metadata_bool(
-        effect_payload, key="target_requires_objective_range"
+    if (
+        target_unit_id is not None
+        and _optional_generic_metadata_bool(effect_payload, key="target_requires_objective_range")
+        and not target_in_objective_range(state, target_unit_id)
     ):
-        from warhammer40k_core.engine.stratagems_generic_metadata import target_in_objective_range
-
-        if not target_in_objective_range(state, target_unit_id):
-            return "target_outside_objective_range"
+        return "target_outside_objective_range"
     exclusive_stratagem = _optional_generic_metadata_identifier(
         effect_payload, key=TARGET_EXCLUSIVE_WITH_STRATAGEM_KEY
     )
