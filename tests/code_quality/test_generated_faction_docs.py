@@ -186,7 +186,7 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "| [Detachment rules](#detachment-rules) | 12 | 1 | 0 |" in document
     assert "| [Enhancements](#enhancements) | 29 | 0 | 0 |" in document
     assert "| [Stratagems](#stratagems) | 46 | 0 | 0 |" in document
-    assert "| [Unit datasheets](#unit-datasheets) | 35 | 18 | 0 |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 36 | 17 | 0 |" in document
     reviews = {r.datasheet_id: r for g in _chaos_daemons_datasheet_review_groups() for r in g.rows}
     beast = reviews["000001134"]
     assert "Grotesque Regeneration restores" in beast.supported_semantics
@@ -195,10 +195,12 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     groups = [row.split("|")[1:-1] for row in snapshot.splitlines() if row.startswith("| ")][2:]
     (nurgle,) = (row for row in groups if row[0].strip() == "Nurgle")
     assert "Beasts of Nurgle" in nurgle[1]
-    assert "Plaguebearers" in nurgle[2]
+    assert "Plaguebearers" in nurgle[1]
     assert "Rotigus" in nurgle[1]
     assert "Nurglings" in nurgle[1]
-    assert "Pack page 78 specifies turn start or end" in visible
+    assert "follows v1008 over pack page 78" in visible
+    assert "greater control at the end of a phase" in visible
+    assert "catalog warning remains open" not in visible
     for allegiance, name in (("Khorne", "Bloodthirster"), ("Tzeentch", "Lord of Change")):
         (group,) = (row for row in groups if row[0].strip() == allegiance)
         assert name in group[1]

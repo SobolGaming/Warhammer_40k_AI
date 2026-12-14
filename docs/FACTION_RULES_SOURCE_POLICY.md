@@ -32,6 +32,13 @@ audit version must match. This URL form supplies provenance for a review
 candidate. Admission still requires complete reviewed page evidence, the
 immutable audit digest and the existing authority registry and catalog pin.
 
+For the December 2026 baseline, the reviewed 40k.app v1008 faction text takes
+precedence where a faction pack PDF differs. Retain both sources and document
+the difference. For example, [Infected Outbreak](https://www.40k.app/1008/factions/chaos-daemons/units/plaguebearers)
+checks for strictly greater opposing control at the end of each phase. The
+turn boundaries printed on page 78 of the Chaos Daemons pack do not govern
+this baseline.
+
 40k.app is a non-affiliated maintained mirror, not a Games Workshop website.
 Its authority is `project_authoritative_app_mirror`, never `official_primary`.
 Game Datamissions retains its approved Core Rules scope; adding a faction

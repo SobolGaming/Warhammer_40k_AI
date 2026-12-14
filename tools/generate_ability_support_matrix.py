@@ -4511,10 +4511,11 @@ def _chaos_daemons_support_markdown(
     )
 
     # Native December coverage in test_december_deployment and test_december_handlers.
-    # Do not infer coverage from descriptor registration alone. Infected Outbreak
-    # is registered but its pack and app disagree on the expiry window.
+    # Do not infer coverage from descriptor registration alone. The December
+    # Plaguebearer test exercises the v1008 phase boundary and strict comparison.
     checked_handlers = {
         "000001120:daemon-lord-of-tzeentch-aura",
+        "000001132:infected-outbreak",
         "000001133:mischief-makers",
         "000002582:relentless-carnage",
     }
@@ -4606,8 +4607,10 @@ def _chaos_daemons_support_markdown(
             "at fight selection and the optional Relentless Carnage roll at Fight end. "
             "These use registered handlers outside the parser.",
             "",
-            "The following catalog warning remains open. The app and engine check loss of "
-            "objective control at phase end. Pack page 78 specifies turn start or end.",
+            "[Infected Outbreak](https://www.40k.app/1008/factions/chaos-daemons/units/"
+            "plaguebearers) follows v1008 over pack page 78. Plaguebearers secure a controlled "
+            "marker in range at the end of their Command phase. They retain it on a tie and "
+            "lose it only when the opponent has greater control at the end of a phase.",
             "",
             *(
                 f"- {d.name} \u2014 {', '.join(gaps[d.datasheet_id])}"
@@ -5349,8 +5352,8 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
             ir_coverage="All consumed",
             supported_semantics=(
                 "Deep Strike, The Shadow of Chaos, Daemonic Icon Leadership, and "
-                "Instrument of Chaos charge modifier semantics, and Infected Outbreak "
-                "sticky-objective control are consumed."
+                "Instrument of Chaos charge modifier semantics are consumed. Infected Outbreak "
+                "uses the v1008 strict comparison at phase end, including after moving away."
             ),
             semantics_needed="None.",
             catalog_blockers=(

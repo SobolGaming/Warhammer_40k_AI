@@ -6,16 +6,21 @@ import pytest
 
 from tests.factions.chaos_daemons.december import december_definitions
 from tests.fight_completion_helpers import submit_completion_request
-from tests.support.faction_batch01 import anchor, events, locate, scene, selection
+from tests.support.faction_batch01 import anchor, events, locate, scene, selection, translate
 from tests.support.section11_fixtures import begin, choose
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.engine.effects import EffectExpirationBoundary, EffectExpirationKind
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import datasheets
 from warhammer40k_core.engine.fight_unit_selected_hooks import FightUnitSelectedContext
 from warhammer40k_core.engine.game_state import GameState
-from warhammer40k_core.engine.phase import BattlePhase
+from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
+from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.runtime_modifiers import HitRollModifierContext
+from warhammer40k_core.engine.sticky_objective_control import (
+    sticky_objective_control_state_is_expired,
+)
+from warhammer40k_core.engine.stratagems import stratagem_decline_payload
 from warhammer40k_core.geometry.pose import Pose
 
 DETACHMENT = {"chaos-daemons": "daemonic-incursion"}
@@ -76,12 +81,15 @@ def test_bloodthirster_carnage(accept: bool) -> None:
     )
 
 
-@pytest.mark.parametrize("active", ["owner", "opponent"])
-def test_plaguebearer_control(active: str) -> None:
+@pytest.mark.parametrize(
+    ("active", "contested"), [("owner", False), ("owner", True), ("opponent", False)]
+)
+def test_plaguebearer_control(active: str, contested: bool) -> None:
+    """App v1008 checks strictly greater control at phase end, including Movement."""
     d = december_definitions()
     s = scene(
         d,
-        (selection(d, "000001132", "pb"),),
+        (selection(d, "000001132", "pb"), selection(d, "000002582", "spare")),
         (selection(d, "000001117", "caster"),),
         phase=BattlePhase.COMMAND,
         active=active,
@@ -94,7 +102,8 @@ def test_plaguebearer_control(active: str) -> None:
     locate(
         s, "own:pb", tuple(Pose.at(x - 2.5 + 1.4 * (i % 2), y + 1.4 * (i // 2)) for i in range(10))
     )
-    locate(s, "foe:caster", (Pose.at(x + 12, y),))
+    locate(s, "foe:caster", (Pose.at(x + (4 if contested else 12), y),))
+    locate(s, "own:spare", (Pose.at(45, 35),))
     anchor(s)
     session = s.session
     for i in range(10):
@@ -110,6 +119,46 @@ def test_plaguebearer_control(active: str) -> None:
         (control,) = sticky
         assert control.source_rule_id == "000001132:infected-outbreak"
         assert control.objective_id == marker.objective_marker_id
+        # Leave the objective via a real move. Before Movement ends, neither
+        # a tie nor greater physical control should remove Infected Outbreak.
+        next_unit = translate(s, "own:pb", -4.0).decision_request
+        assert next_unit is not None
+        assert next_unit.decision_type == "select_movement_unit", next_unit.decision_type
+        phase_before_last_move = s.state.current_battle_phase
+        assert phase_before_last_move is BattlePhase.MOVEMENT
+        assert s.state.sticky_objective_control_states == [control]
+        choose(session, "own:spare", result_id="outbreak:spare")
+        reaction = choose(session, "remain_stationary", result_id="outbreak:stationary")
+        assert reaction.decision_type == "submit_stratagem_target_proposal", reaction.decision_type
+        status = session.submit_parameterized_payload(
+            request_id=reaction.request_id,
+            payload=stratagem_decline_payload(),
+            result_id="outbreak:decline",
+        )
+        assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+        assert s.state.current_battle_phase is BattlePhase.SHOOTING
+        end = next(
+            r
+            for r in s.state.objective_control_records
+            if r.phase == BattlePhase.MOVEMENT.value
+            and r.timing is ObjectiveControlTiming.PHASE_END
+        )
+        objective = end.result_by_objective_id(control.objective_id)
+        scores = {score.player_id: score.score for score in objective.scores}
+        assert scores.get("owner", 0) == 0
+        assert (scores.get("opponent", 0) > 0) is contested
+        assert objective.controlled_by_player_id == ("opponent" if contested else "owner")
+        assert s.state.sticky_objective_control_states == ([] if contested else [control])
+        for timing in (
+            ObjectiveControlTiming.PHASE_START,
+            ObjectiveControlTiming.TURN_START,
+            ObjectiveControlTiming.TURN_END,
+        ):
+            assert not sticky_objective_control_state_is_expired(
+                state=control,
+                record=replace(end, timing=timing),
+                player_ids=tuple(s.state.player_ids),
+            )
     else:
         assert not sticky
     saved = session.to_persistence_payload()
