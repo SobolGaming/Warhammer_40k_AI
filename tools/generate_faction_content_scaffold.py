@@ -74,6 +74,9 @@ COURT_OF_THE_PHOENICIAN_MODULE_PATH = (
     f"{BASE_IMPORT_PATH}.emperors_children.detachments.court_of_the_phoenician"
 )
 IMPLEMENTED_CONTRIBUTION_IDS_BY_MODULE_PATH = {
+    f"{BASE_IMPORT_PATH}.emperors_children.detachments.peerless_bladesmen.stratagems": (
+        "40k-app-v1008:emperors-children:peerless-bladesmen:deft-parry"
+    ),
     f"{BASE_IMPORT_PATH}.emperors_children.detachments.peerless_bladesmen.rule": (
         "40k-app-v1008:emperors-children:peerless-bladesmen:exquisite-swordsmanship"
     ),

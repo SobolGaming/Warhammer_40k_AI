@@ -84,7 +84,7 @@ def _profile(context: WeaponProfileModifierContext) -> WeaponProfile:
         return profile
     activation = phase.active_activation
     # A second selection of the same unit has its own choice, even within this phase.
-    selected = []
+    selected: WeaponKeyword | None = None
     for effect in context.state.persisting_effects_for_unit(activation.unit_instance_id):
         if effect.source_rule_id != SOURCE or effect.owner_player_id != activation.player_id:
             continue
@@ -95,12 +95,13 @@ def _profile(context: WeaponProfileModifierContext) -> WeaponProfile:
             activation.request_id,
             activation.result_id,
         ):
-            selected.append(payload.get("keyword"))
-    if not selected:
+            key = payload.get("keyword")
+            if selected is not None or key not in tuple(k.value for k in _ABILITIES):
+                raise GameLifecycleError("Expected one Exquisite Swordsmanship choice.")
+            selected = next(k for k in _ABILITIES if k.value == key)
+    if selected is None:
         return profile
-    if len(selected) != 1 or selected[0] not in tuple(k.value for k in _ABILITIES):
-        raise GameLifecycleError("Expected one Exquisite Swordsmanship choice.")
-    keyword = next(k for k in _ABILITIES if k.value == selected[0])
+    keyword = selected
     return grant_weapon_ability(
         profile,
         keyword=keyword,

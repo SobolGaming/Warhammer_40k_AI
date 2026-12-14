@@ -48592,6 +48592,7 @@
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/frenzied_host/stratagems.py",
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/enhancements.py",
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/stratagems.py",
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/rapid_evisceration/rule.py"
       ],
       "owners": [
@@ -48693,6 +48694,7 @@
         "test_december_ec_second_layout_restore_and_replay",
         "test_december_prices_do_not_authorize_rule_execution",
         "test_december_strike_force",
+        "test_deft_parry_paid_target_and_expiry",
         "test_delight_and_soulflame",
         "test_distortion_bearer_only",
         "test_eager_to_kill_turn_and_setup_scope",

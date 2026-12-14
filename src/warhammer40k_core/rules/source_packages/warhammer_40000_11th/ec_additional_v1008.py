@@ -5,7 +5,11 @@ from dataclasses import replace
 from functools import cache
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
-from warhammer40k_core.core.detachment import DetachmentDefinition, EnhancementDefinition
+from warhammer40k_core.core.detachment import (
+    DetachmentDefinition,
+    EnhancementDefinition,
+    StratagemDefinition,
+)
 from warhammer40k_core.rules.faction_source_governance import (
     FactionSourceAudit,
     FactionSourceError,
@@ -18,6 +22,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_202
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.ec_detachments_v1008 import (
     FACTION,
     PREFIX,
+    Card,
 )
 
 _AUDIT_SHA256 = "24866731bb9754c2d35325a18a240a8deb8071b51e2f77414e3ffc281cba6348"
@@ -46,6 +51,15 @@ def faction_package() -> RuleSourcePackage:
 
 PEERLESS = "peerless-bladesmen"
 RAPID = "rapid-evisceration"
+DEFT_PARRY = Card(
+    PEERLESS,
+    "DEFT PARRY",
+    "One EMPEROR\u2019S CHILDREN unit from your army that was selected as "
+    "the target of one or more of the attacking unit\u2019s attacks.",
+    "Fight phase just after an enemy unit has selected its targets.",
+    "Until the end of the phase, each time an attack targets your unit, "
+    "subtract 1 from the Hit roll.",
+)
 RULES = {PEERLESS: "exquisite-swordsmanship", RAPID: "mechanised-murder"}
 
 
@@ -77,7 +91,7 @@ def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
                         f"faction-app:{FACTION}:detachment:{row.detachment_id}",
                     ),
                     rule_source_ids=(f"{PREFIX}:{row.detachment_id}:{RULES[row.detachment_id]}",),
-                    stratagem_ids=(),
+                    stratagem_ids=(DEFT_PARRY.key,) if row.detachment_id == PEERLESS else (),
                     detachment_point_cost=row.detachment_point_cost,
                     force_disposition_ids=row.allowed_force_disposition_ids,
                     enhancement_ids=(distortion.enhancement_id,)
@@ -85,6 +99,15 @@ def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
                     else (),
                 )
                 for row in rows
+            ),
+        ),
+        stratagems=(
+            *base.stratagems,
+            StratagemDefinition(
+                stratagem_id=DEFT_PARRY.key,
+                name=DEFT_PARRY.name,
+                source_id=DEFT_PARRY.source_id,
+                command_point_cost=1,
             ),
         ),
         enhancements=(

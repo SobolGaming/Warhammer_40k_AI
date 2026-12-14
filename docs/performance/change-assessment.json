@@ -1,8 +1,8 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b37d99f5bc5496506f7d12c75b12a00305be42128936089bdfefb3ee028710dc",
-  "operation_map_sha256": "47c3c739531144bcf2d17fc436d61c5d64ea4e06875963d0943f13a4d1eec68c",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0a357dcbe0846b5c7aa94090cf24748233ce92d4291e37adb6ab841639cb0934",
+  "operation_map_sha256": "b1286b3db858894e4ec36cead7acc98bd992386859ae9085c74bcda807ba9026",
   "changes": {
     "data/generated/ability_coverage/datasheet_support_rows.json": {
       "before_sha256": "02506ded898fac357ec7451788a82de24b843024b2942502526e125f7d2f4fb3",
@@ -26,41 +26,51 @@
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
       "before_sha256": "c031c45d24894ee66d65188a0574ed46ad6c8cf17d5b0ee48bb8e3bf1d3355d6",
-      "after_sha256": "64ae1ea4ca1eaf9c630fde1cf9bce96cd9adc0e5dda4fc85d7d1ca711f6135fd",
+      "after_sha256": "e6ff89963859017d27c8bd40b303e801b6f4b077192a01125c938367df588816",
       "owners": {
         "@document": {
           "before": "c031c45d24894ee66d65188a0574ed46ad6c8cf17d5b0ee48bb8e3bf1d3355d6",
-          "after": "64ae1ea4ca1eaf9c630fde1cf9bce96cd9adc0e5dda4fc85d7d1ca711f6135fd"
+          "after": "e6ff89963859017d27c8bd40b303e801b6f4b077192a01125c938367df588816"
         }
       }
     },
     "docs/factions/emperors-children.md": {
       "before_sha256": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-      "after_sha256": "912c4cc54cad90cdef2a720fbcf361e5e1f65874a749395fa0604aa81650c9e5",
+      "after_sha256": "59b253f877b9451695198c124e14055fa725de015cb0cd68cae79d057aacf1cd",
       "owners": {
         "@document": {
           "before": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-          "after": "912c4cc54cad90cdef2a720fbcf361e5e1f65874a749395fa0604aa81650c9e5"
+          "after": "59b253f877b9451695198c124e14055fa725de015cb0cd68cae79d057aacf1cd"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-      "after_sha256": "b0a4bf6694f2e7864ad42bc8a92bc73ee3869318c0c2104ce5aac9d26e6a7ddd",
+      "after_sha256": "96d2a54fcc9fa5bb01565c00771e93dd507f5e970a6d75f8b674fd73e1a4e5d8",
       "owners": {
         "@document": {
           "before": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-          "after": "b0a4bf6694f2e7864ad42bc8a92bc73ee3869318c0c2104ce5aac9d26e6a7ddd"
+          "after": "96d2a54fcc9fa5bb01565c00771e93dd507f5e970a6d75f8b674fd73e1a4e5d8"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-      "after_sha256": "2db5509f5b38503e51da2566f7a49f132de750630b38acd964e81db6eec20134",
+      "after_sha256": "032a18920607daf909ae45e0159daf2c371b57de57b005b175d8d392243b7288",
       "owners": {
         "@document": {
           "before": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-          "after": "2db5509f5b38503e51da2566f7a49f132de750630b38acd964e81db6eec20134"
+          "after": "032a18920607daf909ae45e0159daf2c371b57de57b005b175d8d392243b7288"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/december_stratagems.py": {
+      "before_sha256": "52d230c3ac42ff2c0c7b625462c2501d1cd5c4c1586593b6a241f4fb463eb0b2",
+      "after_sha256": "72b811e38b07f4922325c448782e76affbb9b913b66df2ef6f0b60b048c60e30",
+      "owners": {
+        "activation": {
+          "before": "cff4c95126503ceac5bc93931ec506311475641e1c0ef4f6e48ef60cc2a7e46f",
+          "after": "3fd9d202c532d68ec5ac080171104f7f71dc3fc381f3d7d5cb9d0d52fa367e12"
         }
       }
     },
@@ -80,7 +90,7 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/rule.py": {
       "before_sha256": "b4329997d91d874db053ee9c751e95654a26d511f7f1f30cac71bd457d21d740",
-      "after_sha256": "e63168596e8f6ebbd838e6415e23fbe8342ebd3da6a0ac1b2bc8dff64be19941",
+      "after_sha256": "7aca102508344a4dcbddb13fd48fe80f70c04ceccb488f8b8f48c9f53c66d61e",
       "owners": {
         "@module": {
           "before": "6e1529b02c7b2e6881156b97d8d77b88db096366ed8c219122c7fb27d705268b",
@@ -92,11 +102,25 @@
         },
         "_profile": {
           "before": null,
-          "after": "6f01107a23883dd1c04437b384503b2d73b7a62b03a6c096ff593de30c9d52c0"
+          "after": "7bad962b278e6df80da442f3945fc36a5f9dfc85f30a5cdfaae2a242759f1eb1"
         },
         "runtime_contribution": {
           "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
           "after": "11cd4f486a1317865c3e78cf822f2656308514af4435c95dcf8ba8525713a9f3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/stratagems.py": {
+      "before_sha256": "dd81351542ee8ba6919aba530c36dfc8c893c6163aacfe8dd0f51f2b56933383",
+      "after_sha256": "bd83d5d6ba9e999a3ed4bdb890042362dcbfc31d3c8e36c244ad5397839abafa",
+      "owners": {
+        "@module": {
+          "before": "24acdfe8e0af9398476bb2989610b545313e48a9d5a28c8cb7f58cb48d4b9ccd",
+          "after": "d2baefdff8fadf2bc16b399521dfa7468d0832edd12eb274415c17d160d5b092"
+        },
+        "runtime_contribution": {
+          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
+          "after": "cb64e2c18d42eb0225d8e541fb4bb94a612037ee35ced4c161341ba31c618056"
         }
       }
     },
@@ -160,11 +184,11 @@
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_additional_v1008.py": {
       "before_sha256": null,
-      "after_sha256": "466d9d45e32d92aa6245436f0bcdab6e83be5be022159eef2341419d3f6947b1",
+      "after_sha256": "2ee841d2b1e255665efc1aa2329912a6fca74a083966ce69cb75e9b571b95ef0",
       "owners": {
         "@module": {
           "before": null,
-          "after": "c05a8227de6590aa3709581785bb95b74d73a875b4994de6f4a40eff65c16c26"
+          "after": "7c6aecee5fd1f17c1432dea8407881085841eea2627c638a8a4fdc9a7501980a"
         },
         "_validated_capture": {
           "before": null,
@@ -172,7 +196,7 @@
         },
         "detachment_catalog": {
           "before": null,
-          "after": "8dc1b05e66d4761ab5f4bdcf2ec8ab1762e289e53f635e91611dad4f5217949f"
+          "after": "efa11d677cf18f412f3553e77d015d3edf561f5335ab74358af0eed03f1ba509"
         },
         "faction_package": {
           "before": null,
@@ -186,7 +210,7 @@
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "before_sha256": "3fd49085d6c8b26ad45b009bfeba436da0f335ac2a4134c0f0ef5c14de88e6c1",
-      "after_sha256": "c17862279df9db20eaff3328cf2a1a9493081585e166e044a32fde16e8108500",
+      "after_sha256": "493e5f4ee777b78adc9455616c52f0d135b0b3d1dd6986b175be99602a41b574",
       "owners": {
         "@module": {
           "before": "498cfb3757ee927602ef46eb57dea02198ed4daf2570fa0af92ba1a1c67377ed",
@@ -194,7 +218,7 @@
         },
         "_verify_december_ec_support": {
           "before": "f4075f46146b55028c8e615b56f2fda0cb0f918bd9626c4c3ac69946f52b3a97",
-          "after": "e5946ffd736722c5b14b31de1a0a67e45110d232361b582e2f0bf8ebec2d7ce7"
+          "after": "eb125710509d3b71ddbdd1d9eea8fd1455e10246f625218e23afe5218d837559"
         },
         "test_december_carnival_owner_and_capture_drift": {
           "before": null,
@@ -268,11 +292,11 @@
     },
     "tests/factions/emperors_children/unit/test_december_cards.py": {
       "before_sha256": "803b9e620e6a87db9b555d6af8e0d5e9759da83507a848e1e22439811c899771",
-      "after_sha256": "14b17540efad0d704fb4f359feab654f7fc114d4b340ed3a64badce89d4637ee",
+      "after_sha256": "b1bb61e1d8e2521bfad4f425f17c245c0ac11cb23115d82dde63ff7f8a974817",
       "owners": {
         "@module": {
           "before": "dac26d8aa203cc61ae9d4d9167c426f76fc4a63bdddb6bb5cc067f43e24ac46c",
-          "after": "75dc0be58fc929132e738491e7ab3cedf0d3ac479d98b14043122380219a1e08"
+          "after": "9d0961d94182a4d35ecb49f7c57c38fbf8adada35ab1e074b2d59a91f7a0f542"
         },
         "Table": {
           "before": "461d238718fb9a616a2fb5e5ad4d0d542cba400a287190b3a00d2dc7f5c8a84a",
@@ -296,7 +320,11 @@
         },
         "test_additional_source_identity": {
           "before": null,
-          "after": "a999c85da5cf84406058f94fbcc261ee3f3508feb0aef371e6a22b4217b22dee"
+          "after": "b76f1fdba4924faba8b3a446077645ebe45019950acce680e2c4b34107cab763"
+        },
+        "test_deft_parry_paid_target_and_expiry": {
+          "before": null,
+          "after": "4f330dd27a0bde26e3afa51c069481edcae54974f458dce7f6a60ee1a4d9915b"
         },
         "test_distortion_bearer_only": {
           "before": null,
@@ -362,7 +390,7 @@
     },
     "tools/emperors_children_support_report.py": {
       "before_sha256": "4a516e28b3f604f209b40bba66b70dc262afbea975ef96b3141010d4ebc088b5",
-      "after_sha256": "955e4e29faa5c2cdac50ccdf9af01938945d27061208b64f604febc02ee3849c",
+      "after_sha256": "d6eb46026317475a4e9acaa9fef931d2a45650519b4bbe5ccc77c12bcf1591df",
       "owners": {
         "@module": {
           "before": "b70a25e60f01c10d2b0bb0631d8ef10dcf43342f4ca8a4455f6fd22ec5a95cde",
@@ -374,39 +402,39 @@
         },
         "december_card_counts": {
           "before": "e178d607e1628c98d09bb07f76252dd83f079adf5419c983597ffabcf17c8ebf",
-          "after": "0e46f94c986082e1974b6f372ec44da9f2c9c3f0422369983905c2ee9f2f9f1e"
+          "after": "5c2b1c1d959022a60c5a7d5d52f58da1047334e4d62036c4c0795f4fbe40fcd0"
         },
         "december_source_summary": {
           "before": null,
-          "after": "cbdb44afe879acb93f3276837f588cacaf1baeb0b33d80fa4352509b7ba8e5a3"
+          "after": "f2135bd355da87ec1ea4febba22b211d491b23264dcf60a57db8c2f3d834cfda"
         },
         "emperors_children_semantic_snapshot_markdown": {
           "before": "bb8fb3c26e25f76d329d9ef1e750f764f87ad895526773668c2013fbc83b6c25",
-          "after": "6d38b3a825dfb804675db3d1cd0c1ac1cc2299104e2f0c1d70e68522018d98ff"
+          "after": "fdc70603eedb0e1e54cdac11997c1dc8088003d8deb7648934bb72ac8702495c"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
       "before_sha256": "071593ef3bffcc7f8934ea75c31f910109e225df61bd038302888372dce62ca9",
-      "after_sha256": "46f776544920649e0003dace1fc14dced433ae4c799ab81697090a7f7b19f52b",
+      "after_sha256": "a45a5b98de73c7515fc13500010e50321616504c345ea9848f4c75795bdf8e4d",
       "owners": {
         "_emperors_children_december_support_rows": {
           "before": "ab45171f9eceeac21f4a6a7b7bd1c4d3612599d0bdd8c1ead740bb070b5cebf0",
-          "after": "e8cf2f8f081b6a444b7760bfa0befbd8fb2132e483dda17232d9d1667edb063c"
+          "after": "1e54fc6e7fad8836bc63cb0e4957edea22a9f848f0472d5621681e611d73fd8f"
         },
         "_faction_support_markdown": {
           "before": "029ebfd61a480e985044d4a6ad9fc4d65decdc6226fe42be4e7e59b375735240",
-          "after": "e2dd7d3acf51b47758cb2b1f390ceed1669e4000422fd6febf4175854a4ab385"
+          "after": "ef721e8705bf90efe06cb6d84fef0d3ea9c2df16218020b9569baeeb3d7c22ae"
         }
       }
     },
     "tools/generate_faction_content_scaffold.py": {
       "before_sha256": "c1c193d5222af6d2918c9183b2ac181b407cb97bf3790108e91cbeebd2ce6f45",
-      "after_sha256": "77e67475e334020a5914167ca6a9fd0b9e5cd688d1e3d9da6b8a8cb5714ed75f",
+      "after_sha256": "3a23778f5631eede831708cfb027a15ca84248c1330e9aec3d0f449ad62dd0f3",
       "owners": {
         "@module": {
           "before": "8be64b431ad9146fe6f90c6fdfa6094f78023437dbd6ab2e34615ca464ce74c8",
-          "after": "c0db211e7ee42552f24722d2214c8ae2ead233c0744a3a486d614d73c8288caf"
+          "after": "a93d0cfaa8fd938ca1cb443c4129de8f083840a2d92be675bc3842b5f05972a4"
         }
       }
     }
@@ -477,13 +505,23 @@
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/december_stratagems.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-detachment-runtime"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the selected rule or bearer through existing grant, modifier, conditional reroll and RuleIR Stratagem registries.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/enhancements.py": {
       "category": "rule_semantics",
       "operations": [
         "queue9-ec-detachment-runtime"
       ],
       "selected_families": [],
-      "rationale": "Resolve the selected rule or bearer through existing grant, weapon modifier and conditional reroll registries.",
+      "rationale": "Resolve the selected rule or bearer through existing grant, modifier, conditional reroll and RuleIR Stratagem registries.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
@@ -493,7 +531,17 @@
         "queue9-ec-detachment-runtime"
       ],
       "selected_families": [],
-      "rationale": "Resolve the selected rule or bearer through existing grant, weapon modifier and conditional reroll registries.",
+      "rationale": "Resolve the selected rule or bearer through existing grant, modifier, conditional reroll and RuleIR Stratagem registries.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/stratagems.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-detachment-runtime"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the selected rule or bearer through existing grant, modifier, conditional reroll and RuleIR Stratagem registries.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
@@ -503,7 +551,7 @@
         "queue9-ec-detachment-runtime"
       ],
       "selected_families": [],
-      "rationale": "Resolve the selected rule or bearer through existing grant, weapon modifier and conditional reroll registries.",
+      "rationale": "Resolve the selected rule or bearer through existing grant, modifier, conditional reroll and RuleIR Stratagem registries.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },

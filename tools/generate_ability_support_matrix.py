@@ -3961,7 +3961,7 @@ def _faction_support_markdown(
             tuple((row.detachment_id, row.detachment) for row in detachment_support_rows)
         )
         enhancement_count += len(ec_report.EC_DECEMBER_ENHANCEMENTS) + len(chosen_enhancements)
-        stratagem_count += december_counts[2] + len(chosen_stratagems)
+        stratagem_count += len(ec_report.EC_DECEMBER_STRATAGEMS) + len(chosen_stratagems)
         executable_enhancement_count += december_counts[1]
         executable_stratagem_count += december_counts[2]
         engine_consumed_row_count += sum(december_counts)
@@ -7353,7 +7353,7 @@ def _emperors_children_december_support_rows() -> dict[tuple[str, str], SupportS
             documentation="December v1008 opt-in",
             tests="Mandatory choice, melee scope and activation expiry",
             overall="Full",
-            notes="Only Distortion is available among the options.",
+            notes="Includes Distortion and Deft Parry.",
         ),
         (EMPERORS_CHILDREN_FACTION_ID, "rapid-evisceration"): SupportSectionRow(
             subject="Rapid Evisceration",

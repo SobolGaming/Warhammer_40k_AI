@@ -657,7 +657,7 @@ def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[st
         url = inventory[key].source_url
         dispositions = ", ".join(row.allowed_force_disposition_ids)
         status = {
-            "peerless-bladesmen": "Exquisite Swordsmanship and Distortion",
+            "peerless-bladesmen": "Exquisite Swordsmanship, Distortion and Deft Parry",
             "rapid-evisceration": "Mechanised Murder. Native Rhino admission remains open.",
             "carnival-of-excess": "Source only. Requires allied mustering and Empowered effects.",
             "slaaneshs-chosen": (
@@ -698,7 +698,7 @@ def december_card_counts() -> tuple[int, int, int]:
     return (
         len(rows) + len(ec_additional_v1008.RULES),
         len(EC_DECEMBER_ENHANCEMENTS) + 1,
-        len(EC_DECEMBER_STRATAGEMS),
+        len(EC_DECEMBER_STRATAGEMS) + 1,
     )
 
 
@@ -973,6 +973,10 @@ def emperors_children_semantic_snapshot_markdown(
     enhancement_rows = tuple(
         (name, title, supported or (name, title) == ("Peerless Bladesmen", "Distortion"))
         for name, title, supported in enhancement_rows
+    )
+    stratagem_rows = tuple(
+        (name, title, supported or (name, title) == ("Peerless Bladesmen", "DEFT PARRY"))
+        for name, title, supported in stratagem_rows
     )
     lines = [
         "",

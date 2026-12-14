@@ -88,6 +88,7 @@ from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_
 from warhammer40k_core.engine.runtime_modifiers import (
     AttackRerollPermissionContext,
     ChargeRollModifierContext,
+    HitRollModifierContext,
     WeaponProfileModifierContext,
     WoundRollModifierContext,
 )
@@ -881,7 +882,9 @@ def test_additional_source_identity(paired: Table) -> None:
     )
     for row in catalog.detachments:
         if row.detachment_id in additional.RULES:
-            assert not row.stratagem_ids
+            assert row.stratagem_ids == (
+                ("deft-parry",) if row.detachment_id == additional.PEERLESS else ()
+            )
             assert row.enhancement_ids == (
                 ("distortion",) if row.detachment_id == additional.PEERLESS else ()
             )
@@ -1060,3 +1063,49 @@ def test_peerless_requires_charge_and_scopes_choice_to_activation(
         replace(activation, result_id="another-selection")
     )
     assert modify(melee) == table.melee
+
+
+def test_deft_parry_paid_target_and_expiry(paired: Table) -> None:
+    from copy import deepcopy
+
+    table = replace(paired, state=deepcopy(paired.state))
+    state = table.state
+    _board(table)
+    target = "ec-b:tormentors"
+    enemy = "ec-a:tormentors"
+    phase = BattlePhase.FIGHT
+    card = additional.DEFT_PARRY
+    page = next(
+        o
+        for o in additional.source_audit().observations
+        if o.source_id.endswith(":peerless-bladesmen")
+    )
+    assert (
+        f"{card.name}\nFIGHT PHASE - BATTLE TACTIC\nTARGET\n\n{card.target}\n\nWHEN\n\n"
+        f"{card.when}\n\nEFFECT\n\n{card.effect}\n\n1\n"
+    ) in page.operative_text
+    _paid(table, card.key, target, enemy, phase=phase)
+    modifier = table.bundle.runtime_modifier_registry.hit_roll_modifier
+    contexts = tuple(
+        HitRollModifierContext(
+            state=state,
+            attacking_unit_instance_id=attacker,
+            attacker_model_instance_id=table.unit(attacker).alive_models()[0].model_instance_id,
+            target_unit_instance_id=target,
+            weapon_profile=table.melee,
+            source_phase=phase,
+        )
+        for attacker in (enemy, "ec-a:fulgrim")
+    )
+    for context in contexts:
+        assert modifier(context) == -1
+        assert modifier(replace(context, target_unit_instance_id="ec-b:fulgrim")) == 0
+    state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary(
+            expiration_kind=EffectExpirationKind.END_PHASE,
+            phase=phase,
+            battle_round=1,
+            player_id=PLAYERS[1],
+        )
+    )
+    assert all(modifier(candidate) == 0 for candidate in contexts)

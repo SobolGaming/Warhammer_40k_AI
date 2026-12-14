@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c00a1ba1ac0c6f7fcc21be35299e8b553c32c0d1a1961ca1139082e811f57122",
-  "fingerprint": "c00a1ba1ac0c6f7fcc21be35299e8b553c32c0d1a1961ca1139082e811f57122",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:26b0897282a92953f51772cf9f74a9fccab326d227a15a86ccb75dbdbbd7f09a",
+  "fingerprint": "26b0897282a92953f51772cf9f74a9fccab326d227a15a86ccb75dbdbbd7f09a",
   "resource_count": 3470,
   "resources": [
     {
@@ -6870,9 +6870,9 @@
       "sha256": "da8351a26dfc65dfdffa6c9cf0e9ce3d5c2f316dedd45e0f2e6671f927099de2"
     },
     {
-      "byte_length": 3967,
+      "byte_length": 4082,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/december_stratagems.py",
-      "sha256": "52d230c3ac42ff2c0c7b625462c2501d1cd5c4c1586593b6a241f4fb463eb0b2"
+      "sha256": "72b811e38b07f4922325c448782e76affbb9b913b66df2ef6f0b60b048c60e30"
     },
     {
       "byte_length": 172,
@@ -6965,14 +6965,14 @@
       "sha256": "efb8a841ad8bc6b7e910ff4adff5f383a71fab3aefc9515f356f14479cde49d3"
     },
     {
-      "byte_length": 5034,
+      "byte_length": 5085,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/rule.py",
-      "sha256": "e63168596e8f6ebbd838e6415e23fbe8342ebd3da6a0ac1b2bc8dff64be19941"
+      "sha256": "7aca102508344a4dcbddb13fd48fe80f70c04ceccb488f8b8f48c9f53c66d61e"
     },
     {
-      "byte_length": 896,
+      "byte_length": 1545,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/stratagems.py",
-      "sha256": "dd81351542ee8ba6919aba530c36dfc8c893c6163aacfe8dd0f51f2b56933383"
+      "sha256": "bd83d5d6ba9e999a3ed4bdb890042362dcbfc31d3c8e36c244ad5397839abafa"
     },
     {
       "byte_length": 172,
@@ -16125,9 +16125,9 @@
       "sha256": "156ed99eebc33ec3a6ade51ad3658f3f72e49bbcfa05c67282ecb2959fa1965c"
     },
     {
-      "byte_length": 3816,
+      "byte_length": 4580,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_additional_v1008.py",
-      "sha256": "466d9d45e32d92aa6245436f0bcdab6e83be5be022159eef2341419d3f6947b1"
+      "sha256": "2ee841d2b1e255665efc1aa2329912a6fca74a083966ce69cb75e9b571b95ef0"
     },
     {
       "byte_length": 6505,
