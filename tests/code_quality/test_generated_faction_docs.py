@@ -360,7 +360,7 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     assert overview[1][:2] == [
         "Berzerker Warband<br>Brazen Engines<br>Butchers of Khorne<br>Goretrack Onslaught"
         "<br>Possessed Slaughterband<br>Vessels of Wrath",
-        "None",
+        "Cult of Blood",
     ]
 
     def by_detachment(section: str) -> dict[str, list[str]]:
@@ -369,7 +369,11 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
         assert [row[0] for row in rows[1:]] == sorted(detachments.values())
         return {name: statuses for name, *statuses in rows[1:]}
 
+    assert "| [Detachments](#detachments) | 6 | 1 | 1 |" in document
+    assert "Vehicle Zerkers (1,990 points)" in document
+    assert "six-inch gap is too close to certify" in document
     rules = by_detachment("Detachment rules")
+    assert rules["Cult of Blood"] == ["None", "Keywords<br>Idols of Khorne", "None"]
     assert rules["Berzerker Warband"] == ["Relentless Rage", "None", "None"]
     assert rules["Brazen Engines"] == ["Rampaging Terrors", "None", "None"]
     assert rules["Butchers of Khorne"] == ["Adamantine Avalanche", "None", "None"]
@@ -452,7 +456,9 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     assert len(_item_names([datasheets[1][2]])) == 11
     assert "Master of Executions" in _item_names([datasheets[1][3]])
     assert "Master of Executions" not in _item_names([datasheets[1][4]])
-    assert "Khorne Lord of Skulls" in _item_names([datasheets[1][3]])
+    assert {"Chaos Land Raider", "Khorne Lord of Skulls", "Maulerfiend"} <= set(
+        _item_names([datasheets[1][3]])
+    )
 
     details = document.split("## Detachment Rule Support\n", 1)[1].split("\n## ", 1)[0]
     rule_rows = _table_rows(details)

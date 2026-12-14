@@ -1,0 +1,382 @@
+{
+  "artifact_schema": "core-v2-player-army-list-v2-model-bearers",
+  "army_list_id": "vehicle-zerkers-v1008-december-candidate",
+  "name": "Vehicle Zerkers",
+  "faction_id": "world-eaters",
+  "detachment_selection": {
+    "faction_id": "world-eaters",
+    "detachment_ids": [
+      "berzerker-warband",
+      "brazen-engines"
+    ],
+    "enhancement_ids": [
+      "murder-forged-entity",
+      "talons-of-butchery"
+    ],
+    "stratagem_ids": []
+  },
+  "force_disposition_id": "purge-the-foe",
+  "battle_size": "strike_force",
+  "declared_total_points": 1990,
+  "units": [
+    {
+      "selection": {
+        "unit_selection_id": "kharn-the-betrayer",
+        "datasheet_id": "000002622",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002622:kharn-the-betrayer-epic-hero",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 115
+    },
+    {
+      "selection": {
+        "unit_selection_id": "khorne-berzerkers-1",
+        "datasheet_id": "000002627",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002627:khorne-berzerker-champion",
+            "model_count": 1
+          },
+          {
+            "model_profile_id": "000002627:khorne-berzerkers",
+            "model_count": 9
+          }
+        ],
+        "wargear_selections": [
+          {
+            "option_id": "000002627:bolt-pistol-plasma-pistol:option-2",
+            "model_profile_id": "000002627:khorne-berzerkers",
+            "wargear_ids": [
+              "000002627:plasma-pistol"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000002627:plasma-pistol",
+                "model_ordinal": 1,
+                "selection_count": 1
+              },
+              {
+                "wargear_id": "000002627:plasma-pistol",
+                "model_ordinal": 2,
+                "selection_count": 1
+              }
+            ]
+          },
+          {
+            "option_id": "000002627:chainblade-khornate-eviscerator:option-3",
+            "model_profile_id": "000002627:khorne-berzerkers",
+            "wargear_ids": [
+              "000002627:khornate-eviscerator"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000002627:khornate-eviscerator",
+                "model_ordinal": 1,
+                "selection_count": 1
+              },
+              {
+                "wargear_id": "000002627:khornate-eviscerator",
+                "model_ordinal": 2,
+                "selection_count": 1
+              }
+            ]
+          },
+          {
+            "option_id": "000002627:icon-of-khorne-khorne-berzerkers:option-4",
+            "model_profile_id": "000002627:khorne-berzerkers",
+            "wargear_ids": [
+              "000002627:icon-of-khorne"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000002627:icon-of-khorne",
+                "model_ordinal": 3,
+                "selection_count": 1
+              }
+            ]
+          }
+        ],
+        "mustering_option_selections": []
+      },
+      "declared_points": 180
+    },
+    {
+      "selection": {
+        "unit_selection_id": "angron",
+        "datasheet_id": "000002621",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002621:angron-epic-hero",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 350
+    },
+    {
+      "selection": {
+        "unit_selection_id": "chaos-land-raider",
+        "datasheet_id": "000002634",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002634:chaos-land-raider",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 215
+    },
+    {
+      "selection": {
+        "unit_selection_id": "forgefiend-1",
+        "datasheet_id": "000002638",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002638:forgefiend",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [
+          {
+            "option_id": "000002638:ectoplasma-cannons:option-1",
+            "model_profile_id": "000002638:forgefiend",
+            "wargear_ids": [
+              "000002638:ectoplasma-cannon"
+            ]
+          },
+          {
+            "option_id": "000002638:ectoplasma-cannon-forgefiend-claws:option-2",
+            "model_profile_id": "000002638:forgefiend",
+            "wargear_ids": [
+              "000002638:ectoplasma-cannon",
+              "000002638:forgefiend-claws"
+            ]
+          }
+        ],
+        "mustering_option_selections": []
+      },
+      "declared_points": 165
+    },
+    {
+      "selection": {
+        "unit_selection_id": "forgefiend-2",
+        "datasheet_id": "000002638",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002638:forgefiend",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [
+          {
+            "option_id": "000002638:ectoplasma-cannons:option-1",
+            "model_profile_id": "000002638:forgefiend",
+            "wargear_ids": [
+              "000002638:ectoplasma-cannon"
+            ]
+          },
+          {
+            "option_id": "000002638:ectoplasma-cannon-forgefiend-claws:option-2",
+            "model_profile_id": "000002638:forgefiend",
+            "wargear_ids": [
+              "000002638:ectoplasma-cannon",
+              "000002638:forgefiend-claws"
+            ]
+          }
+        ],
+        "mustering_option_selections": []
+      },
+      "declared_points": 165
+    },
+    {
+      "selection": {
+        "unit_selection_id": "goremongers",
+        "datasheet_id": "000004076",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000004076:blood-herald",
+            "model_count": 1
+          },
+          {
+            "model_profile_id": "000004076:goremongers",
+            "model_count": 7
+          }
+        ],
+        "wargear_selections": [
+          {
+            "option_id": "000004076:goremonger-autopistol:option-1",
+            "model_profile_id": "000004076:goremongers",
+            "wargear_ids": [
+              "000004076:autopistol"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000004076:autopistol",
+                "model_ordinal": 1,
+                "selection_count": 1
+              }
+            ]
+          },
+          {
+            "option_id": "000004076:goremonger-blood-harpoon:option-2",
+            "model_profile_id": "000004076:goremongers",
+            "wargear_ids": [
+              "000004076:blood-harpoon"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000004076:blood-harpoon",
+                "model_ordinal": 2,
+                "selection_count": 1
+              }
+            ]
+          }
+        ],
+        "mustering_option_selections": []
+      },
+      "declared_points": 70
+    },
+    {
+      "selection": {
+        "unit_selection_id": "jakhals",
+        "datasheet_id": "000002628",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002628:jakhal-pack-leader",
+            "model_count": 1
+          },
+          {
+            "model_profile_id": "000002628:dishonoured",
+            "model_count": 1
+          },
+          {
+            "model_profile_id": "000002628:jakhals",
+            "model_count": 8
+          }
+        ],
+        "wargear_selections": [
+          {
+            "option_id": "000002628:chainblades-mauler-chainblade:option-1",
+            "model_profile_id": "000002628:jakhals",
+            "wargear_ids": [
+              "000002628:mauler-chainblade"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000002628:mauler-chainblade",
+                "model_ordinal": 1,
+                "selection_count": 1
+              }
+            ]
+          },
+          {
+            "option_id": "000002628:icon-of-khorne:option-3",
+            "model_profile_id": "000002628:jakhals",
+            "wargear_ids": [
+              "000002628:icon-of-khorne"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000002628:icon-of-khorne",
+                "model_ordinal": 2,
+                "selection_count": 1
+              }
+            ]
+          }
+        ],
+        "mustering_option_selections": []
+      },
+      "declared_points": 65
+    },
+    {
+      "selection": {
+        "unit_selection_id": "khorne-lord-of-skulls",
+        "datasheet_id": "000002642",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002642:khorne-lord-of-skulls",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [
+          {
+            "option_id": "000002642:skullhurler:option-2",
+            "model_profile_id": "000002642:khorne-lord-of-skulls",
+            "wargear_ids": [
+              "000002642:skullhurler"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000002642:skullhurler",
+                "model_ordinal": 1,
+                "selection_count": 1
+              }
+            ]
+          }
+        ],
+        "mustering_option_selections": []
+      },
+      "declared_points": 505
+    },
+    {
+      "selection": {
+        "unit_selection_id": "maulerfiend-1",
+        "datasheet_id": "000002639",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002639:maulerfiend",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 160
+    }
+  ],
+  "attachment_declarations": [
+    {
+      "source_unit_selection_id": "kharn-the-betrayer",
+      "bodyguard_unit_selection_id": "khorne-berzerkers-1"
+    }
+  ],
+  "enhancement_assignments": [
+    {
+      "model_profile_id": "000002634:chaos-land-raider",
+      "model_index": 1,
+      "enhancement_id": "murder-forged-entity",
+      "target_unit_selection_id": "chaos-land-raider",
+      "source_id": "gw-11e-mfm-2026-12:faction:world-eaters:detachment:brazen-engines:enhancement:murder-forged-entity"
+    },
+    {
+      "model_profile_id": "000002639:maulerfiend",
+      "model_index": 1,
+      "enhancement_id": "talons-of-butchery",
+      "target_unit_selection_id": "maulerfiend-1",
+      "source_id": "gw-11e-mfm-2026-12:faction:world-eaters:detachment:brazen-engines:enhancement:talons-of-butchery"
+    }
+  ],
+  "warlord_selection": {
+    "model_profile_id": "000002621:angron-epic-hero",
+    "model_index": 1,
+    "unit_selection_id": "angron",
+    "source_id": "player-army-list:vehicle-zerkers-v1008:warlord"
+  },
+  "dedicated_transport_manifests": [],
+  "provenance": {
+    "source_format": "constructed-from-owner-wh40k-app-text-export",
+    "app_version": "v2.9.0 (7)",
+    "data_version": "v1008",
+    "points_source_package_id": "gw-11e-mfm-2026-12"
+  }
+}

@@ -12,6 +12,7 @@ from warhammer40k_core.geometry.base import BaseShape, CircularBase, OvalBase, R
 from warhammer40k_core.geometry.exact_contact import ExactDisk
 from warhammer40k_core.geometry.exact_coordinate import rational_coordinate
 from warhammer40k_core.geometry.exact_path import ExactDiskSweep
+from warhammer40k_core.geometry.model_body import ModelBodyPart
 from warhammer40k_core.geometry.placement_predicates import Footprint, PlacementPredicates, rational
 from warhammer40k_core.geometry.pose import GeometryError, Pose
 from warhammer40k_core.geometry.visibility_algebra import Formula, both, decide, term
@@ -122,32 +123,84 @@ def moving_footprint_crosses(
     if isinstance(first, CircularBase) and isinstance(second, CircularBase):
         return _disk_path_crosses(start, end, obstacle, limit)
 
+    return (
+        _motion_overlap_fraction(first, start, end, second, obstacle, radius, turn, limit, None)
+        is not None
+    )
+
+
+def hull_contact_fraction(
+    base: BaseShape,
+    start: Pose,
+    end: Pose,
+    obstacle: BaseShape,
+    obstacle_pose: Pose,
+    projection: ModelBodyPart | None,
+    *,
+    shortest_turn: bool = False,
+) -> float | None:
+    """Witness a terrain crossing under the path validator's linear yaw.
+
+    Offset projections orbit the model origin. Their centres do not travel
+    along the chord connecting their endpoint poses during rotation.
+    """
+    radius = base.max_radius()
+    if projection is not None:
+        radius += math.hypot(projection.offset_x_inches, projection.offset_y_inches)
+    limit = rational(radius) + rational(obstacle.max_radius()) - _OVERLAP_TOLERANCE
+    return _motion_overlap_fraction(
+        base,
+        start,
+        end,
+        obstacle,
+        obstacle_pose,
+        radius,
+        _shortest_turn(start, end) if shortest_turn else end.facing.degrees - start.facing.degrees,
+        limit,
+        projection,
+    )
+
+
+def _motion_overlap_fraction(
+    first: BaseShape,
+    start: Pose,
+    end: Pose,
+    second: BaseShape,
+    obstacle: Pose,
+    radius: float,
+    turn: float,
+    limit: Fraction,
+    projection: ModelBodyPart | None,
+) -> float | None:
     # Circumscribed disks enclose every orientation and provide a planar
     # broad phase even when the model's height changes.
     if not _disk_path_crosses(start, end, obstacle, limit + rational(_ROUNDING_PAD_INCHES)):
-        return False
+        return None
     blocker = _FootprintSupport.at(second, obstacle)
-    first_pose, last_pose = _FootprintSupport.at(first, start), _FootprintSupport.at(first, end)
-    if (
-        _separating_direction(first_pose, blocker) is None
-        or _separating_direction(last_pose, blocker) is None
-    ):
-        return True
+
+    def support(pose: Pose) -> _FootprintSupport:
+        return _FootprintSupport.at(first, projection.pose_at(pose) if projection else pose)
+
+    if _separating_direction(support(start), blocker) is None:
+        return 0.0
+    if _separating_direction(support(end), blocker) is None:
+        return 1.0
 
     # Reserve at most the 52 binary64 fractional bits for a segment.
     # Native movement reaches the spatial resolution well before this limit.
-    intervals = [(start, end, turn, 52)]
+    intervals = [(start, end, turn, 52, 0.0, 1.0)]
     while intervals:
-        left, right, angle, remaining = intervals.pop()
+        left, right, angle, remaining, low, high = intervals.pop()
+        t = (low + high) / 2
         radians = abs(math.radians(angle))
         middle = Pose.at(
             left.position.x + (right.position.x - left.position.x) / 2,
             left.position.y + (right.position.y - left.position.y) / 2,
             facing_degrees=left.facing.degrees + angle / 2,
         )
-        normal = _separating_direction(_FootprintSupport.at(first, middle), blocker)
+        normal = _separating_direction(support(middle), blocker)
         if normal is None:
-            return True
+            return t
 
         # A material point follows a circular arc around its translating
         # center. Its deviation from the endpoint chord is at most max |p''|/8.
@@ -158,8 +211,8 @@ def moving_footprint_crosses(
         sag = radius * radians**2 / 8
         if (
             max(
-                _gap(_FootprintSupport.at(first, left), blocker, normal),
-                _gap(_FootprintSupport.at(first, right), blocker, normal),
+                _gap(support(left), blocker, normal),
+                _gap(support(right), blocker, normal),
             )
             + sag
             + _ROUNDING_PAD_INCHES
@@ -171,9 +224,12 @@ def moving_footprint_crosses(
         if remaining and motion > _MOTION_RESOLUTION_INCHES - _DIRECTION_RESOLUTION_INCHES:
             half = angle / 2
             intervals.extend(
-                ((middle, right, half, remaining - 1), (left, middle, half, remaining - 1))
+                (
+                    (middle, right, half, remaining - 1, t, high),
+                    (left, middle, half, remaining - 1, low, t),
+                )
             )
-    return False
+    return None
 
 
 def _disk_path_crosses(start: Pose, end: Pose, obstacle: Pose, limit: Fraction) -> bool:

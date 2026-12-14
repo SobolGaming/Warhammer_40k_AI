@@ -1,0 +1,152 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-we-vehicles-2026-12-14",
+  "audit_schema": "core-v2-faction-source-audit-v2",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "c4105c4d299e7136137f65d4543c2d0a78a95e457dc04b70ae32a33861193b91",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nChaos Land Raider\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Land Raider Hull\n10\"\n12\n2+\n16\n6+\n5\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHavoc launcher\nBLAST\n48\"\nD6\n4+\n5\n0\n1\nSoulshatter lascannon\nRAPID FIRE 2\n48\"\n2\n4+\n12\n-3\nD6+1\nTwin heavy bolter\nRAPID FIRE 2\nSUSTAINED HITS 1\nTWIN-LINKED\n36\"\n3\n4+\n5\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nArmoured tracks\n9\n3+\n8\n0\n1\nKEYWORDS\nCHAOS\nFRAME\nKHORNE\nLAND RAIDER\nSMOKE\nTRANSPORT\nVEHICLE\nCOSTS\n1 model\n200 pts\n3rd+ in your army\n+20 pts\nUNIT COMPOSITION\n1 Chaos Land Raider\n\nThis model is equipped with: 2 soulshatter lascannons; twin heavy bolter; armoured tracks.\n\nBecome a supporter and remove ads\nWARGEAR OPTIONS\nThis model can be equipped with one of the following: \u25e6 1 combi-bolter \u25e6 1 combi-weapon\nThis model can be equipped with 1 havoc launcher.\nCORE ABILITIES\nDEADLY DEMISE D6\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nAssault Ramp\n\nEach time a unit disembarks from this model after it has made a Normal move, that unit is still eligible to declare a charge this turn.\n\nTRANSPORT\n\nThis model has a transport capacity of 14 WORLD EATERS INFANTRY models. Each POSSESSED and TERMINATOR model takes up the space of 2 models.\n\nDAMAGED: 1-5 WOUNDS REMAINING\n\nWhile this model has 1-5 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n8%\nof World Eaters lists\n#21\nmost-taken in faction\n9%\nfrom 6% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nGORETRACK ONSLAUGHT\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nMASTER OF EXECUTIONS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Chaos Land Raider Hull",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chaos Land Raider",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:chaos-land-raider:app-data-1008",
+      "observed_at": "2026-12-14T08:14:06.290480+00:00",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Land Raider Hull\n10\"\n12\n2+\n16\n6+\n5\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHavoc launcher\nBLAST\n48\"\nD6\n4+\n5\n0\n1\nSoulshatter lascannon\nRAPID FIRE 2\n48\"\n2\n4+\n12\n-3\nD6+1\nTwin heavy bolter\nRAPID FIRE 2\nSUSTAINED HITS 1\nTWIN-LINKED\n36\"\n3\n4+\n5\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nArmoured tracks\n9\n3+\n8\n0\n1\nKEYWORDS\nCHAOS\nFRAME\nKHORNE\nLAND RAIDER\nSMOKE\nTRANSPORT\nVEHICLE\nCOSTS\n1 model\n200 pts\n3rd+ in your army\n+20 pts\nUNIT COMPOSITION\n1 Chaos Land Raider\n\nThis model is equipped with: 2 soulshatter lascannons; twin heavy bolter; armoured tracks.\n\nBecome a supporter and remove ads\nWARGEAR OPTIONS\nThis model can be equipped with one of the following: \u25e6 1 combi-bolter \u25e6 1 combi-weapon\nThis model can be equipped with 1 havoc launcher.\nCORE ABILITIES\nDEADLY DEMISE D6\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nAssault Ramp\n\nEach time a unit disembarks from this model after it has made a Normal move, that unit is still eligible to declare a charge this turn.\n\nTRANSPORT\n\nThis model has a transport capacity of 14 WORLD EATERS INFANTRY models. Each POSSESSED and TERMINATOR model takes up the space of 2 models.\n\nDAMAGED: 1-5 WOUNDS REMAINING\n\nWhile this model has 1-5 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n8%\nof World Eaters lists\n#21\nmost-taken in faction\n9%\nfrom 6% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nGORETRACK ONSLAUGHT\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nMASTER OF EXECUTIONS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "December matched-play World Eaters datasheet. Complete English v1008 page. Gameplay support assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:chaos-land-raider",
+      "source_observation_sha256": "a00c29981fb845d24163c5deec232ebf05f6af0816c49fd66bd88676cc4a7951",
+      "source_title": "Chaos Land Raider Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/chaos-land-raider",
+      "transcription_sha256": "d9537d5649fa51d07795145ce92303942091e25b5033e26cddf288376540c737"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "be1b7c6e0b043d62691d0bb53908525110df10c3013af9016adb2e4ff1fe090f",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nMaulerfiend\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nMaulerfiend 120x92mm Oval Base\n\nInvulnerable save: 5+\n\n12\"\n10\n3+\n12\n6+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nMagma cutter\nMELTA 2\nRAPID FIRE 1\n6\"\n2\n4+\n9\n-4\nD6\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nLasher tendrils\nEXTRA ATTACKS\n6\n3+\n7\n-1\n1\nMaulerfiend fists\n8\n3+\n14\n-2\nD6+1\nKEYWORDS\nCHAOS\nDAEMON\nKHORNE\nMAULERFIEND\nVEHICLE\nWALKER\nCOSTS\n1 model\n140 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Maulerfiend\n\nThis model is equipped with: lasher tendrils; Maulerfiend fists.\n\nBecome a supporter and remove ads\nWARGEAR OPTIONS\nThis model\u2019s lasher tendrils can be replaced with 2 magma cutters.\nCORE ABILITIES\nDEADLY DEMISE D3\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nThe Scent of Blood\n\nIn the Charge phase, when this unit declares a charge:\n\nIf an enemy unit below starting strength is within 9\" of this unit, this unit has +1 to charge rolls.\nOr: If an enemy unit below half strength is within 9\" of this unit, this unit has +2 to charge rolls.\nSavage Exaltation\n\nEach time this model makes a melee attack that targets an enemy unit that is below its Starting Strength, add 1 to the Hit roll and, if that attack targets an enemy unit that is Below Half-strength, add 1 to the Wound roll as well.\n\nDAMAGED: 1-4 WOUNDS REMAINING\n\nWhile this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n14%\nof World Eaters lists, 1.3 per list\n#19\nmost-taken in faction\n10%\nfrom 10% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nBRAZEN ENGINES\nVESSELS OF WRATH\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nSLAUGHTERBOUND\nANGRON",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Maulerfiend 120x92mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Maulerfiend",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:maulerfiend:app-data-1008",
+      "observed_at": "2026-12-14T08:14:08.396605+00:00",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nMaulerfiend 120x92mm Oval Base\n\nInvulnerable save: 5+\n\n12\"\n10\n3+\n12\n6+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nMagma cutter\nMELTA 2\nRAPID FIRE 1\n6\"\n2\n4+\n9\n-4\nD6\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nLasher tendrils\nEXTRA ATTACKS\n6\n3+\n7\n-1\n1\nMaulerfiend fists\n8\n3+\n14\n-2\nD6+1\nKEYWORDS\nCHAOS\nDAEMON\nKHORNE\nMAULERFIEND\nVEHICLE\nWALKER\nCOSTS\n1 model\n140 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Maulerfiend\n\nThis model is equipped with: lasher tendrils; Maulerfiend fists.\n\nBecome a supporter and remove ads\nWARGEAR OPTIONS\nThis model\u2019s lasher tendrils can be replaced with 2 magma cutters.\nCORE ABILITIES\nDEADLY DEMISE D3\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nThe Scent of Blood\n\nIn the Charge phase, when this unit declares a charge:\n\nIf an enemy unit below starting strength is within 9\" of this unit, this unit has +1 to charge rolls.\nOr: If an enemy unit below half strength is within 9\" of this unit, this unit has +2 to charge rolls.\nSavage Exaltation\n\nEach time this model makes a melee attack that targets an enemy unit that is below its Starting Strength, add 1 to the Hit roll and, if that attack targets an enemy unit that is Below Half-strength, add 1 to the Wound roll as well.\n\nDAMAGED: 1-4 WOUNDS REMAINING\n\nWhile this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n14%\nof World Eaters lists, 1.3 per list\n#19\nmost-taken in faction\n10%\nfrom 10% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nBRAZEN ENGINES\nVESSELS OF WRATH\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nSLAUGHTERBOUND\nANGRON",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "December matched-play World Eaters datasheet. Complete English v1008 page. Gameplay support assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:maulerfiend",
+      "source_observation_sha256": "850f84e83597bb7ab0f6aa23b5976e86608fd0b1792e05bccb755756ed15a2ee",
+      "source_title": "Maulerfiend Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/maulerfiend",
+      "transcription_sha256": "5aaffdf7230a63ef1d003d38023fe2fd1a94e3323ebbc7ed375bfd350775a221"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "c073298e03be463c4b3cc7fe3fb9e65f4169cb247747ca28c49b5332786977de",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nKhorne Lord of Skulls\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nKhorne Lord of Skulls Hull\n\nInvulnerable save: 5+\n\n12\"\n13\n3+\n24\n6+\n8\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nDaemongore cannon\nBLAST\nRAPID FIRE 3\n18\"\nD6\n4+\n14\n-4\nD6+2\nGorestorm cannon\nBLAST\nRAPID FIRE 3\n24\"\nD6+3\n4+\n10\n-2\n3\nHades gatling cannon\nRAPID FIRE 6\nSUSTAINED HITS 1\n48\"\n12\n4+\n8\n-2\n2\nIchor cannon\nBLAST\nRAPID FIRE 4\n48\"\n2D6\n4+\n7\n-2\n2\nSkullhurler\nRAPID FIRE 3\n60\"\n2D6\n4+\n14\n-3\n3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\n\u27a4 Great cleaver of Khorne (strike)\n6\n3+\n16\n-4\n8\n\u27a4 Great cleaver of Khorne (sweep)\n18\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nDAEMON\nFRAME\nKHORNE\nLORD OF SKULLS\nTITANIC\nTOWERING\nVEHICLE\nCOSTS\n1 model\n505 pts\n2nd+ in your army\n+30 pts\nUNIT COMPOSITION\n1 Khorne Lord of Skulls\n\nThis model is equipped with: gorestorm cannon; Hades gatling cannon; great cleaver of Khorne.\n\nDiscover more\nWarhammer 40k rules\nGames Workshop products\nWarhammer 40k detachments\nWARGEAR OPTIONS\nThis model\u2019s gorestorm cannon can be replaced with one of the following: \u25e6 1 daemongore cannon \u25e6 1 ichor cannon\nThis model\u2019s Hades gatling cannon can be replaced with 1 skullhurler.\nCORE ABILITIES\nDEADLY DEMISE D6+2\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nIdol of Blessed Blood\n\nAt the start of the battle round, if this model is on the battlefield, when you make a Blessings of Khorne roll, roll one additional D6.\n\nSuper-heavy War Engine\n\nEach time this model makes a Normal, Advance or Fall Back move, it can move through models (excluding TITANIC models) and sections of terrain features that are 4\" or less in height. When doing so it can move within Engagement Range of enemy models, but cannot end that move within Engagement Range of them. It can also move through sections of terrain features that are more than 4\" in height, but if it does, after it has moved, roll one D6: on a roll of 1, this model is Battle-shocked.\n\nDAMAGED: 1-8 WOUNDS REMAINING\n\nWhile this model has 1-8 wounds remaining, subtract 4 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n6%\nof World Eaters lists\n#22\nmost-taken in faction\n3%\nfrom 6% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nBRAZEN ENGINES\nVESSELS OF WRATH\nOften taken with\nJAKHALS\nKHORNE BERZERKERS\nANGRON\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Khorne Lord of Skulls Hull",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Khorne Lord of Skulls",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:khorne-lord-of-skulls:app-data-1008",
+      "observed_at": "2026-12-14T08:14:10.506957+00:00",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nKhorne Lord of Skulls Hull\n\nInvulnerable save: 5+\n\n12\"\n13\n3+\n24\n6+\n8\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nDaemongore cannon\nBLAST\nRAPID FIRE 3\n18\"\nD6\n4+\n14\n-4\nD6+2\nGorestorm cannon\nBLAST\nRAPID FIRE 3\n24\"\nD6+3\n4+\n10\n-2\n3\nHades gatling cannon\nRAPID FIRE 6\nSUSTAINED HITS 1\n48\"\n12\n4+\n8\n-2\n2\nIchor cannon\nBLAST\nRAPID FIRE 4\n48\"\n2D6\n4+\n7\n-2\n2\nSkullhurler\nRAPID FIRE 3\n60\"\n2D6\n4+\n14\n-3\n3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\n\u27a4 Great cleaver of Khorne (strike)\n6\n3+\n16\n-4\n8\n\u27a4 Great cleaver of Khorne (sweep)\n18\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nDAEMON\nFRAME\nKHORNE\nLORD OF SKULLS\nTITANIC\nTOWERING\nVEHICLE\nCOSTS\n1 model\n505 pts\n2nd+ in your army\n+30 pts\nUNIT COMPOSITION\n1 Khorne Lord of Skulls\n\nThis model is equipped with: gorestorm cannon; Hades gatling cannon; great cleaver of Khorne.\n\nDiscover more\nWarhammer 40k rules\nGames Workshop products\nWarhammer 40k detachments\nWARGEAR OPTIONS\nThis model\u2019s gorestorm cannon can be replaced with one of the following: \u25e6 1 daemongore cannon \u25e6 1 ichor cannon\nThis model\u2019s Hades gatling cannon can be replaced with 1 skullhurler.\nCORE ABILITIES\nDEADLY DEMISE D6+2\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nIdol of Blessed Blood\n\nAt the start of the battle round, if this model is on the battlefield, when you make a Blessings of Khorne roll, roll one additional D6.\n\nSuper-heavy War Engine\n\nEach time this model makes a Normal, Advance or Fall Back move, it can move through models (excluding TITANIC models) and sections of terrain features that are 4\" or less in height. When doing so it can move within Engagement Range of enemy models, but cannot end that move within Engagement Range of them. It can also move through sections of terrain features that are more than 4\" in height, but if it does, after it has moved, roll one D6: on a roll of 1, this model is Battle-shocked.\n\nDAMAGED: 1-8 WOUNDS REMAINING\n\nWhile this model has 1-8 wounds remaining, subtract 4 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n6%\nof World Eaters lists\n#22\nmost-taken in faction\n3%\nfrom 6% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nBRAZEN ENGINES\nVESSELS OF WRATH\nOften taken with\nJAKHALS\nKHORNE BERZERKERS\nANGRON\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "December matched-play World Eaters datasheet. Complete English v1008 page. Gameplay support assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:khorne-lord-of-skulls",
+      "source_observation_sha256": "7c2e899b49b8d7ecb2d8f900d603d16b69592ec15d15b97fad133041e352ee63",
+      "source_title": "Khorne Lord of Skulls Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/khorne-lord-of-skulls",
+      "transcription_sha256": "7459ba5394d117ca40912dbdf47ff12b64d778be295884fb42cfcc47a6e662f5"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "42d9344798c0f359f2a3fb8338d7a0adf9ad0a12751450a929b64045eff8b239",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-world-eaters-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:world-eaters:datasheet:chaos-land-raider",
+    "faction-app:world-eaters:datasheet:maulerfiend",
+    "faction-app:world-eaters:datasheet:khorne-lord-of-skulls"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-12T17:13:22.738Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

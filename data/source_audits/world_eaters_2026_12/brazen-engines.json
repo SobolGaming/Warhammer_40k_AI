@@ -1,0 +1,65 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-we-brazen-review-2026-12-14",
+  "audit_schema": "core-v2-faction-source-audit-v2",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "0028d5c260684bd83a3085289d0b7c22e9c9e62c8efbad705082c536e8fdc1a6",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nDETACHMENTS\nBrazen Engines\n1DP \u00b7 Disruption\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nRAMPAGING TERRORS\n\nFriendly DAEMON VEHICLE units have the following ability:\n\n\u0007Terror of Khorne: At the start of the Fight phase, you can select one enemy unit engaged with this unit. That enemy unit makes a battle\u2011shock roll, with -1 to that battle\u2011shock roll. You cannot select the same enemy unit for this effect more than once per phase.\n\nThis detachment has the ONSLAUGHT tag and cannot be taken with another ONSLAUGHT detachment.\n\nENHANCEMENTS\nMURDER-FORGED ENTITY (UPGRADE)\n15 pts\n\nWORLD EATERS VEHICLE unit only. This unit has DAEMON.\n\nTALONS OF BUTCHERY (UPGRADE)\n20 pts\n\nMAULERFIEND unit only. This unit\u2019s Maulerfiend Fists have [CLEAVE 2].\n\nDiscover more\nWarhammer 40k rules\nGames Workshop products\nWarhammer 40k detachments\nShop Miniatures\ngame\nTry New Games\nSTRATAGEMS\nAPOPLECTIC CLARITY\nSHOOTING & FIGHT PHASE\nTARGET\n\nThat DAEMON VEHICLE unit.\n\nWHEN\n\nYour Shooting phase or the Fight phase, when a friendly DAEMON VEHICLE unit is selected to attack.\n\nEFFECT\n\nYour unit\u2019s attacks can ignore modifiers to:\n\nBS.\nWS.\nHit rolls and wound rolls.\n1\nGOADED TO FURY\nSHOOTING PHASE\nTARGET\n\nThat DAEMON VEHICLE unit.\n\nWHEN\n\nYour opponent\u2019s Shooting phase, when an enemy unit that targeted a friendly unengaged DAEMON VEHICLE unit (excluding TITANIC units) has shot.\n\nEFFECT\n\nYour unit can make a surge move of up to D6\".\n\n1\nTRAIL OF DESTRUCTION\nMOVEMENT & CHARGE PHASE\nTARGET\n\nThat DAEMON VEHICLE unit.\n\nWHEN\n\nYour Movement phase, when a friendly DAEMON VEHICLE unit is selected to move.\n\nEFFECT\n\nYour unit has MOBILE.\n\n1",
+      "completeness": "complete_page",
+      "content_kind": "detachment",
+      "geometry": [],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:detachment:brazen-engines:app-data-1008",
+      "observed_at": "2026-12-14T08:14:04.151713+00:00",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "Brazen Engines",
+      "operative_text": "Brazen Engines\n1DP \u00b7 Disruption\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nRAMPAGING TERRORS\n\nFriendly DAEMON VEHICLE units have the following ability:\n\n\u0007Terror of Khorne: At the start of the Fight phase, you can select one enemy unit engaged with this unit. That enemy unit makes a battle\u2011shock roll, with -1 to that battle\u2011shock roll. You cannot select the same enemy unit for this effect more than once per phase.\n\nThis detachment has the ONSLAUGHT tag and cannot be taken with another ONSLAUGHT detachment.\n\nENHANCEMENTS\nMURDER-FORGED ENTITY (UPGRADE)\n15 pts\n\nWORLD EATERS VEHICLE unit only. This unit has DAEMON.\n\nTALONS OF BUTCHERY (UPGRADE)\n20 pts\n\nMAULERFIEND unit only. This unit\u2019s Maulerfiend Fists have [CLEAVE 2].\n\nDiscover more\nWarhammer 40k rules\nGames Workshop products\nWarhammer 40k detachments\nShop Miniatures\ngame\nTry New Games\nSTRATAGEMS\nAPOPLECTIC CLARITY\nSHOOTING & FIGHT PHASE\nTARGET\n\nThat DAEMON VEHICLE unit.\n\nWHEN\n\nYour Shooting phase or the Fight phase, when a friendly DAEMON VEHICLE unit is selected to attack.\n\nEFFECT\n\nYour unit\u2019s attacks can ignore modifiers to:\n\nBS.\nWS.\nHit rolls and wound rolls.\n1\nGOADED TO FURY\nSHOOTING PHASE\nTARGET\n\nThat DAEMON VEHICLE unit.\n\nWHEN\n\nYour opponent\u2019s Shooting phase, when an enemy unit that targeted a friendly unengaged DAEMON VEHICLE unit (excluding TITANIC units) has shot.\n\nEFFECT\n\nYour unit can make a surge move of up to D6\".\n\n1\nTRAIL OF DESTRUCTION\nMOVEMENT & CHARGE PHASE\nTARGET\n\nThat DAEMON VEHICLE unit.\n\nWHEN\n\nYour Movement phase, when a friendly DAEMON VEHICLE unit is selected to move.\n\nEFFECT\n\nYour unit has MOBILE.\n\n1",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "December matched-play World Eaters detachment. Complete English v1008 page. Gameplay support assessed separately.",
+      "source_id": "faction-app:world-eaters:detachment:brazen-engines",
+      "source_observation_sha256": "1c088c07c89815cac97593b8381ad5ac57cba8c8155ff19c1a65b6b9b9f05151",
+      "source_title": "Brazen Engines \u2013 World Eaters Detachment Rules & Stratagems | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/detachments/brazen-engines",
+      "transcription_sha256": "d7a9389b0991452ef928fbc273daa138e977c58b441b72b0ca76a48512ecc634"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "42d9344798c0f359f2a3fb8338d7a0adf9ad0a12751450a929b64045eff8b239",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-world-eaters-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:world-eaters:detachment:brazen-engines"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-12T17:13:22.738Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

@@ -15,7 +15,7 @@ from warhammer40k_core.geometry.base import (
 from warhammer40k_core.geometry.pose import GeometryError, Pose, validate_finite_number
 
 
-class ModelBodyPartPayload(TypedDict):
+class _BodyFields(TypedDict):
     part_id: str
     base: BaseShapePayload
     offset_x_inches: float
@@ -23,6 +23,10 @@ class ModelBodyPartPayload(TypedDict):
     bottom_inches: float
     height_inches: float
     evidence_id: str
+
+
+class ModelBodyPartPayload(_BodyFields, total=False):
+    is_hull_projection: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,7 +39,13 @@ class ModelBodyPart:
     height_inches: float
     evidence_id: str
 
+    # Additional baseless hull prisms take part in transit. Ordinary based
+    # overhangs (including FRAME) remain endpoint-only for collision.
+    is_hull_projection: bool = False
+
     def __post_init__(self) -> None:
+        if type(self.is_hull_projection) is not bool:
+            raise GeometryError("Hull projection marker must be boolean.")
         for value in (self.part_id, self.evidence_id):
             if type(value) is not str or not value.strip():
                 raise GeometryError("Model body requires part and evidence identities.")
@@ -56,7 +66,7 @@ class ModelBodyPart:
         )
 
     def to_payload(self) -> ModelBodyPartPayload:
-        return {
+        payload: ModelBodyPartPayload = {
             "part_id": self.part_id,
             "base": self.base.to_payload(),
             "offset_x_inches": self.offset_x_inches,
@@ -66,9 +76,13 @@ class ModelBodyPart:
             "evidence_id": self.evidence_id,
         }
 
+        if self.is_hull_projection:
+            payload["is_hull_projection"] = True
+        return payload
+
     @classmethod
     def from_payload(cls, payload: ModelBodyPartPayload) -> Self:
-        if set(payload) != set(ModelBodyPartPayload.__required_keys__):
+        if set(payload) - {"is_hull_projection"} != set(_BodyFields.__required_keys__):
             raise GeometryError("Model body payload fields differ from the closed schema.")
         return cls(
             part_id=payload["part_id"],
@@ -78,6 +92,7 @@ class ModelBodyPart:
             bottom_inches=payload["bottom_inches"],
             height_inches=payload["height_inches"],
             evidence_id=payload["evidence_id"],
+            is_hull_projection=payload.get("is_hull_projection", False),
         )
 
 

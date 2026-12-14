@@ -8,6 +8,7 @@ from warhammer40k_core.core.datasheet import BaseSizeDefinition, BaseSizeKind
 from warhammer40k_core.core.model_geometry_catalog import (
     GeometryRulesFootprintPolicy,
     ModelFootprintKind,
+    ModelFootprintPartDefinition,
     ModelGeometryCatalogError,
     ModelGeometryCatalogRecord,
 )
@@ -200,6 +201,33 @@ class ModelGeometry:
             height_source_kind,
         )
         object.__setattr__(self, "height_source_id", height_source_id)
+        if len(parts) > 1 or any(part.is_hull_projection for part in self.body_parts):
+            self._validate_hull_projections()
+
+    def _validate_hull_projections(self) -> None:
+        # The first footprint supplies the pivot. The remaining footprints
+        # and their collision prisms must survive serialization together.
+        primary, *projections = self.parts
+        if (
+            primary.offset_x_inches
+            or primary.offset_y_inches
+            or not projections
+            or len(projections) != len(self.body_parts)
+        ):
+            raise GeometryError("Compound hull requires its pivot and every projection.")
+        for part, body in zip(projections, self.body_parts, strict=True):
+            if (
+                not body.is_hull_projection
+                or not (part.offset_x_inches or part.offset_y_inches)
+                or part.part_id != body.part_id
+                or part.offset_x_inches != body.offset_x_inches
+                or part.offset_y_inches != body.offset_y_inches
+                or body.bottom_inches != 0
+                or body.height_inches != self.height_inches
+                or body.base
+                != _part_base_shape(part.footprint_kind, part.radius_x_inches, part.radius_y_inches)
+            ):
+                raise GeometryError("Compound hull projection disagrees with the footprint.")
 
     @classmethod
     def from_base_size(
@@ -232,6 +260,21 @@ class ModelGeometry:
             raise GeometryError("catalog record must be a ModelGeometryCatalogRecord.")
         try:
             footprint = record.rules_footprint()
+            hull = record.rules_footprint_policy is GeometryRulesFootprintPolicy.USE_HULL
+            primary = footprint.parts[0]
+            physical_parts: tuple[ModelFootprintPartDefinition, ...] = ()
+            if hull and len(footprint.parts) > 1:
+                # Catalog order is lexical. Use the unique model origin for
+                # the pivot and preserve every other part as a separate prism.
+                centers = tuple(
+                    p for p in footprint.parts if p.offset_x_inches == 0 and p.offset_y_inches == 0
+                )
+                if len(centers) != 1 or record.z_offset is not None:
+                    raise GeometryError("Compound hull requires one centred part and no z-offset.")
+                primary = centers[0]
+                physical_parts = tuple(p for p in footprint.parts if p != primary)
+            elif record.rules_footprint_policy is GeometryRulesFootprintPolicy.USE_SUPPORT_BASE:
+                physical_parts = record.footprint.parts
             parts = tuple(
                 FootprintPart(
                     part_id=part.part_id,
@@ -241,7 +284,7 @@ class ModelGeometry:
                     offset_x_inches=part.offset_x_inches,
                     offset_y_inches=part.offset_y_inches,
                 )
-                for part in footprint.parts
+                for part in ((primary, *physical_parts) if hull else footprint.parts)
             )
             return cls(
                 footprint_kind=_base_footprint_kind_from_catalog_kind(footprint.footprint_kind),
@@ -266,11 +309,10 @@ class ModelGeometry:
                         else record.z_offset.z_offset_inches,
                         height_inches=record.height.height_inches,
                         evidence_id=part.evidence_id,
+                        is_hull_projection=hull,
                     )
-                    for part in record.footprint.parts
-                )
-                if record.rules_footprint_policy is GeometryRulesFootprintPolicy.USE_SUPPORT_BASE
-                else (),
+                    for part in physical_parts
+                ),
             )
         except ModelGeometryCatalogError as exc:
             raise GeometryError("catalog model geometry record is invalid.") from exc

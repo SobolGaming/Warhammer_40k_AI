@@ -1,0 +1,121 @@
+{
+  "schema": "world-eaters-december-geometry-v1",
+  "source": "Owner-supplied World Eaters model estimates, 14 December 2026. Approximate simulation geometry only.",
+  "method": "Nominal assembled model height in millimeters from table surface at footprint center to highest feature, including any base and mount. Each entry describes the stated stock configuration. No additional height for a raised icon is included.",
+  "reviewer_status": "provisional_estimate",
+  "evidence_kind": "user_supplied_estimate",
+  "uncertainty": "No measured error bound. Poses, equipment and assembly vary.",
+  "replacement_policy": "Prefer measured or explicit configuration-specific evidence. Retain earlier estimates in Git.",
+  "profiles": {
+    "000002622:kharn-the-betrayer-epic-hero": {
+      "unit_id": "kh-rn-the-betrayer",
+      "height_mm": 48,
+      "source_id": "world-eaters:2026-12:height:000002622:kharn-the-betrayer-epic-hero"
+    },
+    "000002623:lord-invocatus-epic-hero": {
+      "unit_id": "lord-invocatus",
+      "height_mm": 90,
+      "source_id": "world-eaters:2026-12:height:000002623:lord-invocatus-epic-hero"
+    },
+    "000002627:khorne-berzerkers": {
+      "unit_id": "khorne-berzerkers",
+      "height_mm": 40,
+      "source_id": "world-eaters:2026-12:height:000002627:khorne-berzerkers"
+    },
+    "000002628:dishonoured": {
+      "unit_id": "jakhals",
+      "height_mm": 45,
+      "source_id": "world-eaters:2026-12:height:000002628:dishonoured"
+    },
+    "000002628:jakhal-pack-leader": {
+      "unit_id": "jakhals",
+      "height_mm": 32,
+      "source_id": "world-eaters:2026-12:height:000002628:jakhal-pack-leader"
+    },
+    "000002628:jakhals": {
+      "unit_id": "jakhals",
+      "height_mm": 32,
+      "source_id": "world-eaters:2026-12:height:000002628:jakhals"
+    },
+    "000002630:eightbound": {
+      "unit_id": "eightbound",
+      "height_mm": 52,
+      "source_id": "world-eaters:2026-12:height:000002630:eightbound"
+    },
+    "000002631:exalted-eightbound": {
+      "unit_id": "exalted-eightbound",
+      "height_mm": 55,
+      "source_id": "world-eaters:2026-12:height:000002631:exalted-eightbound"
+    },
+    "000002640:chaos-rhino": {
+      "unit_id": "chaos-rhino",
+      "height_mm": 75,
+      "source_id": "world-eaters:2026-12:height:000002640:chaos-rhino"
+    },
+    "000004076:blood-herald": {
+      "unit_id": "goremongers",
+      "height_mm": 44,
+      "source_id": "world-eaters:2026-12:height:000004076:blood-herald"
+    },
+    "000004076:goremongers": {
+      "unit_id": "goremongers",
+      "height_mm": 38,
+      "source_id": "world-eaters:2026-12:height:000004076:goremongers"
+    },
+    "000004103:slaughterbound": {
+      "unit_id": "slaughterbound",
+      "height_mm": 58,
+      "source_id": "world-eaters:2026-12:height:000004103:slaughterbound"
+    }
+  },
+  "retained_measurements": {
+    "angron": {
+      "model_profile_id": "000002621:angron-epic-hero",
+      "supplied_height_mm": 155,
+      "retained_height_mm": 175
+    },
+    "forgefiend": {
+      "model_profile_id": "000002638:forgefiend",
+      "supplied_height_mm": 105,
+      "retained_height_mm": 95
+    }
+  },
+  "height_only_mm": {
+    "chaos-land-raider": 85,
+    "chaos-predator-annihilator": 78,
+    "chaos-predator-destructor": 78,
+    "chaos-spawn": 60,
+    "chaos-terminators": 48,
+    "daemon-prince-of-khorne": 80,
+    "daemon-prince-of-khorne-with-wings": 127,
+    "defiler": 120,
+    "helbrute": 80,
+    "heldrake": 130,
+    "khorne-lord-of-skulls": 180,
+    "lord-on-juggernaut": 85,
+    "master-of-executions": 48,
+    "maulerfiend": 115
+  },
+  "blood_legions": {
+    "bloodcrushers": {
+      "geometry_owner": "chaos-daemons",
+      "supplied_height_mm": 65
+    },
+    "bloodletters": {
+      "geometry_owner": "chaos-daemons",
+      "supplied_height_mm": 42
+    },
+    "bloodthirster": {
+      "geometry_owner": "chaos-daemons",
+      "supplied_height_mm": 210
+    },
+    "flesh-hounds": {
+      "geometry_owner": "chaos-daemons",
+      "supplied_height_mm": 40
+    },
+    "skarbrand": {
+      "geometry_owner": "chaos-daemons",
+      "supplied_height_mm": 145
+    }
+  }
+}
