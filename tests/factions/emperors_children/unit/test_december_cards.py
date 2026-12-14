@@ -1973,7 +1973,12 @@ def test_rise_bearer_only_after_ordinary_activation(use: bool) -> None:
     assert active is not None
     assert active.additional_model_instance_id == bearer.model_instance_id
     assert FightPhaseState.from_payload(current.to_payload()) == current
-    validate_additional_fights(state, decisions.event_log.records, decisions.records)
+    validate_additional_fights(
+        state,
+        decisions.event_log.records,
+        decisions.records,
+        registry=table.bundle.fight_phase_end_hook_registry,
+    )
     with pytest.raises(GameLifecycleError, match="standard activation"):
         phase.with_activation(active)
     assert [
@@ -2012,8 +2017,18 @@ def test_rise_bearer_only_after_ordinary_activation(use: bool) -> None:
         current.with_active_activation(replace(active, additional_model_instance_id="bodyguard"))
     )
     with pytest.raises(GameLifecycleError, match="activation drift"):
-        validate_additional_fights(state, decisions.event_log.records, decisions.records)
+        validate_additional_fights(
+            state,
+            decisions.event_log.records,
+            decisions.records,
+            registry=table.bundle.fight_phase_end_hook_registry,
+        )
     state.replace_fight_phase_state(current.with_active_activation(None))
     decisions.event_log.append("fight_activation_completed", active.to_payload())
-    validate_additional_fights(state, decisions.event_log.records, decisions.records)
+    validate_additional_fights(
+        state,
+        decisions.event_log.records,
+        decisions.records,
+        registry=table.bundle.fight_phase_end_hook_registry,
+    )
     assert not provider.templates(context)

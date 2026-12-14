@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:3fc4624cdc5409ad23a6917beb86e5cf03eff813f83846013e2deea9dd03438e",
-  "fingerprint": "3fc4624cdc5409ad23a6917beb86e5cf03eff813f83846013e2deea9dd03438e",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:aabe27b3bb41b5b1bf54ba01c2fa013e4c22f3ce30dca0f2b98b503f8703c12b",
+  "fingerprint": "aabe27b3bb41b5b1bf54ba01c2fa013e4c22f3ce30dca0f2b98b503f8703c12b",
   "resource_count": 3476,
   "resources": [
     {
@@ -1015,9 +1015,9 @@
       "sha256": "4b70812a5b2d557c58402122312a57a6d778808f03a0ed1a3d99f309da931851"
     },
     {
-      "byte_length": 15701,
+      "byte_length": 15091,
       "path": "warhammer40k_core/engine/additional_model_fight.py",
-      "sha256": "992a941ed7ddfdd3e4c6dabffff280cc9d4fedafd6547ff7e380939173e0fa0a"
+      "sha256": "2984ae8b176dd115ae5299528116016aea3bea020571953ba3d9a38ac2c7e5f1"
     },
     {
       "byte_length": 6553,
@@ -11315,9 +11315,9 @@
       "sha256": "cfcdf98b8b1f49bd4b075afbe9b45bb8d2a83ef5a05787b2f508f565187e8d59"
     },
     {
-      "byte_length": 163712,
+      "byte_length": 164350,
       "path": "warhammer40k_core/engine/lifecycle.py",
-      "sha256": "c2606f1df24beea4ffb53f685c5b418372dc43c749009d96fc5e0bb7ec63347c"
+      "sha256": "b504589b9abfdc821390eaefcf59e5869d3ab97c0d458bdd48143becefa7795c"
     },
     {
       "byte_length": 5880,
@@ -11400,9 +11400,9 @@
       "sha256": "e000a276813e2e44121d3b399f6a27cc4861afeb41a021aeeda161a02b1f3bb2"
     },
     {
-      "byte_length": 39632,
+      "byte_length": 39470,
       "path": "warhammer40k_core/engine/lifecycle_state_validation.py",
-      "sha256": "9d487a69249b941df7c3c6a972150998049586631776b2fcf8c8358ca32ab174"
+      "sha256": "ca333ae5f8daf2f85b4e390af6cffd7b4f7050c0f781141540c3e89c52838b3d"
     },
     {
       "byte_length": 10634,
@@ -11435,9 +11435,9 @@
       "sha256": "660c2824bfa79d74d1c9b7861a57aad23a39c32f19483d70b06aa376d083004c"
     },
     {
-      "byte_length": 17520,
+      "byte_length": 17218,
       "path": "warhammer40k_core/engine/melee_commitment_history.py",
-      "sha256": "5b0e35e240f94bfb4e22b01831b266c12a6077b10eb0ee77aba2aee6bcae2e84"
+      "sha256": "f9e53307ba1edee9431019d50482328bda1f5fd7c2e50bd62eebea6b18a4be63"
     },
     {
       "byte_length": 1299,

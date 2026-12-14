@@ -70,11 +70,6 @@ def _inventory(rows: tuple[JsonValue, ...], host: GameLifecycle) -> None:
 
 
 def validate_melee_commitment_history(host: GameLifecycle) -> None:
-    from warhammer40k_core.engine.additional_model_fight import validate_additional_fight_sources
-
-    # The Fight-end registry has been refreshed here. A saved activation can
-    # precede the first weapon commitment, so authenticate it before early exits.
-    validate_additional_fight_sources(host)
     decisions = host.decision_controller
     pending_requests = decisions.queue.pending_requests
     event_records = decisions.event_log.records

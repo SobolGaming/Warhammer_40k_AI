@@ -1070,10 +1070,22 @@ class GameLifecycle:
         lifecycle._refresh_runtime_content_bundle_if_armies_mustered(
             preserve_existing_bundle=runtime_content_bundle is not None,
         )
+        from warhammer40k_core.engine.additional_model_fight import validate_additional_fights
         from warhammer40k_core.engine.melee_commitment_history import (
             validate_melee_commitment_history,
         )
 
+        # A late replay origin may precede the first melee commitment. Resolve
+        # the physical bearer against the newly restored Fight-end registry.
+        restored_bundle = lifecycle._runtime_content_bundle
+        validate_additional_fights(
+            lifecycle._require_state(),
+            lifecycle.decision_controller.event_log.records,
+            lifecycle.decision_controller.records,
+            registry=None
+            if restored_bundle is None
+            else restored_bundle.fight_phase_end_hook_registry,
+        )
         validate_melee_commitment_history(lifecycle)
         from warhammer40k_core.engine.shooting_target_replacement_authority import (
             validate_restored_replacements,

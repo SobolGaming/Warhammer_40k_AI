@@ -49127,6 +49127,7 @@
     "queue9-ec-visibility-evidence": {
       "paths": [
         "docs/performance/current/queue9-ec-v1008-dice.json",
+        "docs/performance/current/queue9-ec-v1008-dice_sustained.json",
         "docs/performance/current/queue9-ec-v1008-fight.json",
         "docs/performance/current/queue9-ec-v1008-fight_selection_reconstruction.json",
         "docs/performance/current/queue9-ec-v1008-objective_control.json",
