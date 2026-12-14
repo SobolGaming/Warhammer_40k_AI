@@ -13,6 +13,7 @@ from warhammer40k_core.engine.catalog_selected_hit_threshold import (
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.rules.rule_ir import (
+    APPLY_ON_ATTACK_ALLOCATION_PARAMETER,
     RuleClause,
     RuleCondition,
     RuleConditionKind,
@@ -1030,6 +1031,25 @@ def _resolved_effect_attack_role(
 def _characteristic_modifier_is_supported(
     parameters: dict[str, RuleParameterValue],
 ) -> bool:
+    if APPLY_ON_ATTACK_ALLOCATION_PARAMETER in parameters:
+        required = parameters.get("required_attacker_model_keywords")
+        return (
+            parameters.keys()
+            == {
+                "characteristic",
+                "delta",
+                "attack_role",
+                APPLY_ON_ATTACK_ALLOCATION_PARAMETER,
+                "required_attacker_model_keywords",
+            }
+            and parameters[APPLY_ON_ATTACK_ALLOCATION_PARAMETER] is True
+            and parameters["characteristic"] == Characteristic.DAMAGE.value
+            and parameters["attack_role"] == "target"
+            and type(parameters["delta"]) is int
+            and type(required) is tuple
+            and bool(required)
+            and all(_non_empty_string(keyword) for keyword in required)
+        )
     allowed_keys = _WEAPON_SELECTOR_KEYS | {"characteristic", "delta"}
     return (
         not frozenset(parameters) - allowed_keys

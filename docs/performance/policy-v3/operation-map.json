@@ -47336,7 +47336,8 @@
         "_grant_stealth",
         "_model_ids",
         "resolve_rule_ir",
-        "runtime_contribution"
+        "runtime_contribution",
+        "applies"
       ],
       "families": [
         "visibility",
@@ -48789,6 +48790,131 @@
         "_chaos_daemons_support_markdown",
         "_faction_support_markdown",
         "_source_comment"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-daemons-selected-shooter-stealth": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/selected_shooter_stealth.py"
+      ],
+      "owners": [
+        "@module",
+        "SelectedShooterStealth",
+        "SelectedShooterStealth.contribution",
+        "SelectedShooterStealth.grant",
+        "SelectedShooterStealth.hook_id",
+        "SelectedShooterStealth.model_ids",
+        "prince_contribution"
+      ],
+      "families": [
+        "visibility",
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-daemons-allocated-damage-shape": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py"
+      ],
+      "owners": [
+        "@module",
+        "_characteristic_modifier_is_supported"
+      ],
+      "families": [
+        "fight",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-allocated-attacker-model-keywords": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_gates.py"
+      ],
+      "owners": [
+        "generic_effect_attacker_model_keywords_apply"
+      ],
+      "families": [
+        "fight",
+        "dice"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-daemons-december": {
+      "paths": [
+        "tests/factions/chaos_daemons/december.py"
+      ],
+      "owners": [
+        "@module",
+        "december_definitions"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-daemons-test-december-deployment": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_december_deployment.py"
+      ],
+      "owners": [
+        "@module",
+        "_check_first_prince",
+        "test_december_daemons_deployment_and_replay"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-daemons-test-december-handlers": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_december_handlers.py"
+      ],
+      "owners": [
+        "@module",
+        "test_bloodthirster_carnage",
+        "test_nurglings_snapshot",
+        "test_plaguebearer_control"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-daemons-test-kairos-december": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_kairos_december.py"
+      ],
+      "owners": [
+        "@module",
+        "test_kairos_opposing_cost_choice"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-daemons-test-prince-of-darkness": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_prince_of_darkness.py"
+      ],
+      "owners": [
+        "@module",
+        "test_prince_of_darkness_snapshots_aura_on_enemy_selection"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-daemons-test-virulent-blessing-december": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_virulent_blessing_december.py"
+      ],
+      "owners": [
+        "@module",
+        "test_december_virulent_blessing_allocation"
       ],
       "families": [],
       "sensitive": false,

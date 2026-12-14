@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import cast
 
+import pytest
+
 from tests.support.faction_batch01 import Scene, anchor, events, locate, scene, selection
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section04_fixtures import body, pending, weapon_rows
@@ -28,6 +30,7 @@ from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_cavalcade_2026_11,
     faction_detachments_2026_27,
+    mfm_2026_12,
 )
 
 LOC = "000001120"
@@ -39,9 +42,14 @@ BOUNDARY = "own:boundary"
 NON_TZEENTCH = "own:khorne"
 
 
-def _case(*, overlay: bool = True, targetless: bool = False, setup: bool = False) -> Scene:
+def _case(
+    *, overlay: bool = True, targetless: bool = False, setup: bool = False, current: bool = False
+) -> Scene:
     package = chaos_daemons_cavalcade_2026_11.catalog_package()
     catalog = package.army_catalog
+    if current:
+        catalog, geometry = mfm_2026_12.roster_catalog("cavalcade-shadow-bloodthirster")
+        package = replace(package, army_catalog=catalog, model_geometries=geometry)
     definition = next(d for d in catalog.detachments if d.detachment_id == "cavalcade-of-chaos")
     shadow = next(
         row
@@ -212,8 +220,11 @@ def test_formation_materializes_melee_and_retires_ranged_only_for_overlay() -> N
         )
 
 
-def test_declare_and_shoot_far_target_through_native_cover_with_exact_restore_and_replay() -> None:
-    s = _case()
+@pytest.mark.parametrize(("current", "overlay"), [(False, True), (True, False), (True, True)])
+def test_declare_and_shoot_far_target_through_native_cover_with_exact_restore_and_replay(
+    current: bool, overlay: bool
+) -> None:
+    s = _case(current=current, overlay=overlay)
     session = s.session
     _advance_to_shooter(session, "start")
     assert _stealth(session, FAR) is None

@@ -174,6 +174,31 @@ def generic_effect_required_keyword_sequence_applies(
     )
 
 
+def generic_effect_attacker_model_keywords_apply(
+    *,
+    state: object,
+    effect: GenericAttackEffect,
+    attacking_unit_instance_id: str,
+    attacker_model_instance_id: str,
+) -> bool:
+    """A physical model does not inherit the other members' keywords."""
+    required = _keyword_sequence_parameter(
+        effect.parameters.get("required_attacker_model_keywords"),
+        field="required_attacker_model_keywords",
+    )
+    if not required:
+        return True
+    from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+    if type(state) is not GameState:
+        raise GameLifecycleError("Generic RuleIR attacker model requires GameState.")
+    attacker = rules_unit_view_by_id(
+        state=state, unit_instance_id=attacking_unit_instance_id
+    ).model_by_id(attacker_model_instance_id)
+    return set(required).issubset((*attacker.keywords, *attacker.faction_keywords))
+
+
 def generic_effect_living_source_model_applies(
     *, state: object, effect: GenericAttackEffect, unit_id: str | None
 ) -> bool:

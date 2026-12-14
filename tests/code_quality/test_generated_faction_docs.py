@@ -173,7 +173,12 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Unit Datasheet Source Treatments" not in document
     assert "Earlier rule tests" in document
     assert "Infected Outbreak" in document
-    assert "candidate:40k-app:v1008:shadow-legion" in document
+    assert "applies Penumbral Puppetry automatically" in document
+    assert "Historical source package" in document
+    assert "Current source package" not in document
+    assert "Out-of-phase shooting remains unverified" in document
+    assert "Rotigus can select" in document
+    assert "Rotigus \u2014 Virulent Blessing" not in document
     assert "Thralls of the First Prince<br>Keywords | First Prince of Chaos | None" in document
     assert "Prince of Darkness trigger" in document
     assert " | Daemon Prince of Chaos | None |" in document
@@ -181,7 +186,7 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "| [Detachment rules](#detachment-rules) | 12 | 1 | 0 |" in document
     assert "| [Enhancements](#enhancements) | 29 | 0 | 0 |" in document
     assert "| [Stratagems](#stratagems) | 46 | 0 | 0 |" in document
-    assert "| [Unit datasheets](#unit-datasheets) | 31 | 22 | 0 |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 35 | 18 | 0 |" in document
     reviews = {r.datasheet_id: r for g in _chaos_daemons_datasheet_review_groups() for r in g.rows}
     beast = reviews["000001134"]
     assert "Grotesque Regeneration restores" in beast.supported_semantics
@@ -191,6 +196,12 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     (nurgle,) = (row for row in groups if row[0].strip() == "Nurgle")
     assert "Beasts of Nurgle" in nurgle[1]
     assert "Plaguebearers" in nurgle[2]
+    assert "Rotigus" in nurgle[1]
+    assert "Nurglings" in nurgle[1]
+    assert "Pack page 78 specifies turn start or end" in visible
+    for allegiance, name in (("Khorne", "Bloodthirster"), ("Tzeentch", "Lord of Change")):
+        (group,) = (row for row in groups if row[0].strip() == allegiance)
+        assert name in group[1]
     names = [
         name.upper()
         for row in groups
