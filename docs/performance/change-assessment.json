@@ -1,7 +1,7 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "3e3052e59e0ca75671091b82e17ecd0989bbd4fd",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:78e9b96e13f2f19db8c939828a082d7f90ceea30d93118fe7ee4255dc3317c8d",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fa745f1d3b44ac1bfb618894e98fd60577b09dfe288cc2ab60b8f8a5e3e694d9",
   "operation_map_sha256": "1dcd4c0e19d9795074ec882dca368e17a370844a65000800240c051b1654a801",
   "changes": {
     "data/generated/ability_coverage/datasheet_support_rows.json": {
@@ -36,51 +36,51 @@
     },
     "docs/performance/current/q9-ec-3e3052e5-7cd13-dice.json": {
       "before_sha256": null,
-      "after_sha256": "a538754e1f82650c04b0e48ef08c5616786f998935b9bd8745154da46673c7b3",
+      "after_sha256": "614139b967ee3319cf8070162065eb3a58defa6a3b32403983396065e2c13747",
       "owners": {
         "@document": {
           "before": null,
-          "after": "a538754e1f82650c04b0e48ef08c5616786f998935b9bd8745154da46673c7b3"
+          "after": "614139b967ee3319cf8070162065eb3a58defa6a3b32403983396065e2c13747"
         }
       }
     },
     "docs/performance/current/q9-ec-3e3052e5-7cd13-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "b7ec82492786a55e31efd1b837c4eb3f4f5e6eb4a6457be899c0c15fef4fbd84",
+      "after_sha256": "706130c3060b3fa4ba9699cd7555f3982764efe57ad4b9a2bf1f2bbec9fbcf00",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b7ec82492786a55e31efd1b837c4eb3f4f5e6eb4a6457be899c0c15fef4fbd84"
+          "after": "706130c3060b3fa4ba9699cd7555f3982764efe57ad4b9a2bf1f2bbec9fbcf00"
         }
       }
     },
     "docs/performance/current/q9-ec-3e3052e5-7cd13-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "07b50ac0ecc49962e84b2d24c983379fb0518b95630b64c77e9a55bb646ada88",
+      "after_sha256": "ca69c37c32b7b3b55ecbb383e54e4d8a5813ccce97f5a61a76e6020631b28ed3",
       "owners": {
         "@document": {
           "before": null,
-          "after": "07b50ac0ecc49962e84b2d24c983379fb0518b95630b64c77e9a55bb646ada88"
+          "after": "ca69c37c32b7b3b55ecbb383e54e4d8a5813ccce97f5a61a76e6020631b28ed3"
         }
       }
     },
     "docs/performance/current/q9-ec-3e3052e5-7cd13-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "81562f9f32832400a13cab6c2e6d965a8eb9d62508ecf4432de039b7aef0c73f",
+      "after_sha256": "89d9c1afadd6a2ddadab50ab9671a95d29d633f27ae3a0bb280dbd62a9877d0a",
       "owners": {
         "@document": {
           "before": null,
-          "after": "81562f9f32832400a13cab6c2e6d965a8eb9d62508ecf4432de039b7aef0c73f"
+          "after": "89d9c1afadd6a2ddadab50ab9671a95d29d633f27ae3a0bb280dbd62a9877d0a"
         }
       }
     },
     "docs/performance/current/q9-ec-3e3052e5-7cd13-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "3d36863fdb240eec5ef62e445da670524a8917b53a88630b2464b48dc22d7c05",
+      "after_sha256": "f042271766f9247ac697b27945e5ec6802fc3900ea6d931122bd35a6e9397bda",
       "owners": {
         "@document": {
           "before": null,
-          "after": "3d36863fdb240eec5ef62e445da670524a8917b53a88630b2464b48dc22d7c05"
+          "after": "f042271766f9247ac697b27945e5ec6802fc3900ea6d931122bd35a6e9397bda"
         }
       }
     },
@@ -96,11 +96,11 @@
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "62cc20bdd4e0e6469ee1fa6a6ecefccd009896215e5fb667b9f89e432f9dc0f2",
-      "after_sha256": "d88f63fecdee3456a6fc3c3df6adb4e5fc26defe10e7d358ef444a40233bbb90",
+      "after_sha256": "543e9ab05ee4e36e2bddb74f8cc45a280b5c9e46b042146a00aee764bb8bcd20",
       "owners": {
         "@document": {
           "before": "62cc20bdd4e0e6469ee1fa6a6ecefccd009896215e5fb667b9f89e432f9dc0f2",
-          "after": "d88f63fecdee3456a6fc3c3df6adb4e5fc26defe10e7d358ef444a40233bbb90"
+          "after": "543e9ab05ee4e36e2bddb74f8cc45a280b5c9e46b042146a00aee764bb8bcd20"
         }
       }
     },
@@ -280,15 +280,27 @@
     },
     "src/warhammer40k_core/engine/phases/shooting_decisions.py": {
       "before_sha256": "e333280143ab862b1435dc94ac8422b9dc31824e500840e89972e216b4d26450",
-      "after_sha256": "c08b8e1a22aee111049626db410753f9f0d82e0a66d76b946541f04fadcdaf5c",
+      "after_sha256": "f50a4d7aedbbcd622b17604fc9d5ad3abd76d3d62b4deeabffb780a1f1e7f3f2",
       "owners": {
+        "_apply_out_of_phase_shooting_declaration_decision": {
+          "before": "584aefef586b61d2530dae127079c6844de906bb951d0b3a438803246f5ed487",
+          "after": "d31523eb33c722d7264c493dd511e64351f9015904a2ebb6d4cffcd9adade262"
+        },
+        "_apply_shooting_declaration_decision": {
+          "before": "b5c0d326e88003c804fd2abce36619c760ad07ae2782ef5001a2dc75ee3c7b7d",
+          "after": "d9f6e1e7485de51d9611fb077432e82078e6cbc2b80c50af5547e6ff7f203ebf"
+        },
         "_record_ranged_attack_history_for_declaration": {
           "before": "0e1300246e3dffe5fc71683a644e288e444dc55d91f4001f6a0933093a802261",
-          "after": "f22063a5cc2f6f9d780ec20d1c390a6ea05ad994edbe49a36ae50401988e641a"
+          "after": "56927d97774eb3042391958a926892c4d1447bae9e956b3e1fa47220ca1d2bdd"
+        },
+        "_resolve_hidden_after_shooting": {
+          "before": null,
+          "after": "fd82fb2d3cb30b84d4649d30e36d15f0488a9da29f5fb5e6d30eca328bc4fbde"
         },
         "apply_hidden_status_loss_after_ranged_attacks": {
           "before": "a89a85da26eef4d58ea863f5359df21a4b282fa6d29f5276d83e238ae173f760",
-          "after": "fe92074ebd2c21985a64585db6db85ea5aca1e7a5922c785ec481ad3082ff621"
+          "after": "f59eefbcc20f93047b4ecce1ec0f0d1028511ccbddbce384e92155a9fd16ce54"
         }
       }
     },
@@ -366,15 +378,19 @@
     },
     "src/warhammer40k_core/engine/stratagems_eligibility.py": {
       "before_sha256": "22222c08588a116b1aa486760b6d42fa6b6b44908aaae3080354685710d08747",
-      "after_sha256": "1231a3d79c7e45130398b977fe015ccd79ad4ce82756351e1d62ca742680f08f",
+      "after_sha256": "b0dd7bec1d88b9109ed072a3316cfa98f1891c1f96486569ce41efa9ece1e9a3",
       "owners": {
+        "@module": {
+          "before": "86d87937e0a6ee1110478ee43a4d6221721d63114223ac2af74fdc07645a8659",
+          "after": "63abfaf2f41eba88a9692200bc7d639edc6650291629f02a19fdb407b78d3fe2"
+        },
         "_enumerated_target_bindings": {
           "before": "30773b555f38a11afd1d56df32e12aae0e1409b42ad6f5968d88a93341d41577",
           "after": "9e151b3ffd7a8933cabcb00662a0966376097bc1f98258d9c51c907925881537"
         },
         "_generic_rule_ir_stratagem_unavailable_reason": {
           "before": "16ceefd8d6f8c7336040803939561e8df53256b4d4ed580bc1d084aa3e6c564c",
-          "after": "9e5c92e9a2ff9e804b5ae3c24f869a64965cc545c78285a6b8bd2821e2ea0d3c"
+          "after": "022d05a240322b95ddefe088ef43da3876e85b9d4c52a5d303a864dfa7494468"
         },
         "_visible_enemy_selection_error": {
           "before": "c95280e434b3f3d868f5a72eadfeffe9c65cbb418638e2a780e26dc1e3ae1c36",
@@ -582,11 +598,11 @@
     },
     "tests/factions/emperors_children/unit/test_december_cards.py": {
       "before_sha256": null,
-      "after_sha256": "725fbf1af6bdd1d4c1eabd3f4c02bbf9f058f3cc14b79c8bf77799077fa500a7",
+      "after_sha256": "803b9e620e6a87db9b555d6af8e0d5e9759da83507a848e1e22439811c899771",
       "owners": {
         "@module": {
           "before": null,
-          "after": "cfc96f6a0a26bbf42f1d5ab4f7230728475468c6464838789c13524e56e5cafe"
+          "after": "dac26d8aa203cc61ae9d4d9167c426f76fc4a63bdddb6bb5cc067f43e24ac46c"
         },
         "Table": {
           "before": null,
@@ -654,7 +670,7 @@
         },
         "test_hidden_history": {
           "before": null,
-          "after": "6802de3f283b8d5c23f7ca4ca075402f985d45f17bfec07295b44528ba390ab9"
+          "after": "da87aaaa977a8169f353f85e04a209e9759a87093d24e33ca0d6dc2eda24a135"
         },
         "test_plate_includes_attached_bodyguard": {
           "before": null,
@@ -958,9 +974,9 @@
         "dice",
         "dice_sustained"
       ],
-      "rationale": "Exclude only protected attacks from the reveal check and retain their history for other consumers.",
+      "rationale": "Use one effect snapshot per accepted shooting declaration to record Hidden protection and consume only the matching one-use grants.",
       "source_obligation": "Absolute Sensory Overload protects those attacks, including terrain Hidden, without granting Hidden to the unit.",
-      "unchanged_work": "Keep the existing declaration, line of sight and detection algorithms. The predicate checks the recorded grant for the current shooter."
+      "unchanged_work": "The snapshot is limited to this declaration after validation. Earlier history, permanent grants, physical visibility and rejection behavior remain authoritative."
     },
     "src/warhammer40k_core/engine/phases/shooting_eligibility.py": {
       "category": "rule_semantics",
@@ -1170,7 +1186,7 @@
       ],
       "selected_families": [],
       "rationale": "Qualify the two native rosters, paid decisions, gameplay effects and exact replay with deterministic tests.",
-      "source_obligation": "Exercise the December source and cost gates, including the distinction between Battleline models and their attached leader.",
+      "source_obligation": "Verify December card scope including Battleline-only attacks and the one-use protection, failed declaration, later revelation and enduring enhancement cases.",
       "unchanged_work": "Only focused faction tests change. No registered comparison driver, workload fixture or case count changes."
     },
     "tests/factions/emperors_children/unit/test_december_rosters.py": {
