@@ -3,13 +3,13 @@
   "family": "fight",
   "workload_id": "order72-engaging-full-fight-restore-replay-v1",
   "base_revision": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fe620f330bed15f133a06565c637c7f61eb89ad49246d04ae36e6b91663949a3",
-  "head_input_digest": "2e067931947a61836d0cd567cbfe8bef4d076f4b4fa6258858c3fe0890d968d9",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a4205dd0748a9666741036e2542e975d3a6908dc8cf7e4d803baf5305135e9b",
+  "head_input_digest": "bf2899ca255519ae5533703a7891c456f839b8aba39b36137a8ea32312408a8c",
   "budget_profile": "current-change-relative-v1",
   "base": {
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
     "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6",
-    "fixture_sha256": "2f80908d67142417517a5a92661edbe421779a2cabb2e10e99fa51bf9d4ef061",
+    "fixture_sha256": "0ef1a33d12ccb93a6dda70ee57f3f893a27fe7aecd12a81f3b52e447046de03c",
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:05cece33a0f627a3cae6756db9c9fa72559bde0441b25cf9cce5c0ff9ad2a440",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
@@ -24,17 +24,17 @@
     "coverage": false,
     "samples": {
       "complete-fight-phase": [
-        16.57618250099995,
-        16.617394430000104,
-        16.709093122000013
+        16.867241209999975,
+        16.72647924499995,
+        16.676226316999987
       ]
     }
   },
   "head": {
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
     "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6",
-    "fixture_sha256": "2f80908d67142417517a5a92661edbe421779a2cabb2e10e99fa51bf9d4ef061",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fe620f330bed15f133a06565c637c7f61eb89ad49246d04ae36e6b91663949a3",
+    "fixture_sha256": "0ef1a33d12ccb93a6dda70ee57f3f893a27fe7aecd12a81f3b52e447046de03c",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a4205dd0748a9666741036e2542e975d3a6908dc8cf7e4d803baf5305135e9b",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
       "memory_bytes": 67359363072,
@@ -48,9 +48,9 @@
     "coverage": false,
     "samples": {
       "complete-fight-phase": [
-        16.764574607999975,
-        16.701883984999995,
-        16.730921325000054
+        16.963935922999895,
+        17.101280438999993,
+        16.808849991999978
       ]
     }
   },

@@ -56,81 +56,91 @@
     },
     "docs/performance/current/queue9-ec-v1008-dice.json": {
       "before_sha256": null,
-      "after_sha256": "ccfe105e00a11141f4c5f57ffb435b7974af228d03e09f4bae421dc22247be51",
+      "after_sha256": "89570fa017e631fb9a75a466a210f3ce9571246e5ed3b8937832d8d4425f0a71",
       "owners": {
         "@document": {
           "before": null,
-          "after": "ccfe105e00a11141f4c5f57ffb435b7974af228d03e09f4bae421dc22247be51"
+          "after": "89570fa017e631fb9a75a466a210f3ce9571246e5ed3b8937832d8d4425f0a71"
+        }
+      }
+    },
+    "docs/performance/current/queue9-ec-v1008-dice_sustained.json": {
+      "before_sha256": null,
+      "after_sha256": "42d3ceded5c6c3ebafbf4124bd0b466772e5dd3476b8dc0aa7da061422761dda",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "42d3ceded5c6c3ebafbf4124bd0b466772e5dd3476b8dc0aa7da061422761dda"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-fight.json": {
       "before_sha256": null,
-      "after_sha256": "a8d0ab929a2849fec76c5a57dc48a8a4081f34b825bdd033464a938161e6f3de",
+      "after_sha256": "fc39d6706e825a010a72e2f330cea42a6ccd0684b4236bf4288a5d4b0d2ed0aa",
       "owners": {
         "@document": {
           "before": null,
-          "after": "a8d0ab929a2849fec76c5a57dc48a8a4081f34b825bdd033464a938161e6f3de"
+          "after": "fc39d6706e825a010a72e2f330cea42a6ccd0684b4236bf4288a5d4b0d2ed0aa"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-fight_selection_reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "e8968e078d48d02cb7eda1a3d795689eee5c1449972ba5c0e8fe8fd4c7428248",
+      "after_sha256": "1a46ef58ef041f79effc208a66fcac8c1681e08934ad322fce6f7cf2463c0f4e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "e8968e078d48d02cb7eda1a3d795689eee5c1449972ba5c0e8fe8fd4c7428248"
+          "after": "1a46ef58ef041f79effc208a66fcac8c1681e08934ad322fce6f7cf2463c0f4e"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "37826d12a1c49221762ed3b515507e84dc101b4616e1d2e6031d93287594747e",
+      "after_sha256": "22c7ad1f397047851fcca2a1408b6e24790a4a1c2a31a96b3062c6eff2a501ce",
       "owners": {
         "@document": {
           "before": null,
-          "after": "37826d12a1c49221762ed3b515507e84dc101b4616e1d2e6031d93287594747e"
+          "after": "22c7ad1f397047851fcca2a1408b6e24790a4a1c2a31a96b3062c6eff2a501ce"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "0eeeb8ab3aa113a0603c65839ca94e54c6b56048f1f6d88b82d73a2c18fc26b1",
+      "after_sha256": "915947a0e89a2a4a5db7fd5950f0627251c25ef843c41d96e5443e268044d8aa",
       "owners": {
         "@document": {
           "before": null,
-          "after": "0eeeb8ab3aa113a0603c65839ca94e54c6b56048f1f6d88b82d73a2c18fc26b1"
+          "after": "915947a0e89a2a4a5db7fd5950f0627251c25ef843c41d96e5443e268044d8aa"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-setup.json": {
       "before_sha256": null,
-      "after_sha256": "bdcdcaf0b4a4288b7c7de01a5ec506fe219e0dd3a6aebccf2b1e697388b68a65",
+      "after_sha256": "fa7313fbe0136667b5d2ae1c305da49729aa5ecc48ae758439c7e90166894e7f",
       "owners": {
         "@document": {
           "before": null,
-          "after": "bdcdcaf0b4a4288b7c7de01a5ec506fe219e0dd3a6aebccf2b1e697388b68a65"
+          "after": "fa7313fbe0136667b5d2ae1c305da49729aa5ecc48ae758439c7e90166894e7f"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-shock_reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "2b3ac74decde68379c686f447f71c2c3190aac068801964a8ab9e8f782a128fe",
+      "after_sha256": "fff39beebc2d8b4224afa27db4d629125ef6df90eb44ab1a1fb77141a40ee17d",
       "owners": {
         "@document": {
           "before": null,
-          "after": "2b3ac74decde68379c686f447f71c2c3190aac068801964a8ab9e8f782a128fe"
+          "after": "fff39beebc2d8b4224afa27db4d629125ef6df90eb44ab1a1fb77141a40ee17d"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "ca169f6ff3d0bfdee68158f7a2e68b04597230477553e6599d46a36a6389d6ca",
+      "after_sha256": "a44301a27edc5cae8b805be344d52237bd28548f5a6908aa3735c5b4db025620",
       "owners": {
         "@document": {
           "before": null,
-          "after": "ca169f6ff3d0bfdee68158f7a2e68b04597230477553e6599d46a36a6389d6ca"
+          "after": "a44301a27edc5cae8b805be344d52237bd28548f5a6908aa3735c5b4db025620"
         }
       }
     },
@@ -1459,6 +1469,16 @@
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
     "docs/performance/current/queue9-ec-v1008-dice.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-visibility-evidence"
+      ],
+      "selected_families": [],
+      "rationale": "Retain every serial case and sample in the selected family against the exact base with matched inputs.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "docs/performance/current/queue9-ec-v1008-dice_sustained.json": {
       "category": "rule_semantics",
       "operations": [
         "queue9-ec-visibility-evidence"
