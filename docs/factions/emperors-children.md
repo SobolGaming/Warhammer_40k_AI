@@ -9,10 +9,10 @@ This page separates source data from executable rules. An `Implemented` row has 
 | Content | Total source rows | Implemented / executable | Partial | Source-only |
 | --- | ---: | ---: | ---: | ---: |
 | Detachment rules | 10 | 8 | 0 | 2 |
-| Enhancements | 34 | 21 | 0 | 13 |
-| Stratagems | 51 | 33 | 0 | 18 |
+| Enhancements | 34 | 22 | 0 | 12 |
+| Stratagems | 51 | 34 | 0 | 17 |
 
-Across army, detachment, Enhancement, and Stratagem records, 63 exact source rows currently have engine consumers. Counts include the four opt-in December v1008 detachment rules.
+Across army, detachment, Enhancement, and Stratagem records, 65 exact source rows currently have engine consumers. Counts include the four opt-in December v1008 detachment rules.
 
 **This is not a full-game support claim.** Roster legality, selected units, model geometry, mission scoring, network safety, and replay certification are separate Phase 17O capabilities. Query the selected game's `capability_manifest` before presenting a roster or matchup as playable or certified.
 
@@ -25,8 +25,8 @@ The [four rendered cards](../../src/warhammer40k_core/rules/source_packages/warh
 | December detachment | DP | Force dispositions | Executable here |
 | --- | ---: | --- | --- |
 | [Carnival of Excess](https://www.40k.app/1008/factions/legions-of-excess/detachments/carnival-of-excess) | 3 | disruption, priority-assets | Source only. Requires allied mustering and Empowered effects. |
-| [Peerless Bladesmen](https://www.40k.app/1008/factions/emperors-children/detachments/peerless-bladesmen) | 2 | priority-assets | Exquisite Swordsmanship, three Enhancements and all six Stratagems |
-| [Rapid Evisceration](https://www.40k.app/1008/factions/emperors-children/detachments/rapid-evisceration) | 2 | disruption | Mechanised Murder. Native Rhino admission remains open. |
+| [Peerless Bladesmen](https://www.40k.app/1008/factions/emperors-children/detachments/peerless-bladesmen) | 2 | priority-assets | Exquisite Swordsmanship, all four Enhancements and all six Stratagems |
+| [Rapid Evisceration](https://www.40k.app/1008/factions/emperors-children/detachments/rapid-evisceration) | 2 | disruption | Mechanised Murder and Ceaseless Onslaught. [Chaos Rhino](https://www.40k.app/1008/factions/emperors-children/units/chaos-rhino) uses provisional kit geometry. |
 | [Slaanesh's Chosen](https://www.40k.app/1008/factions/emperors-children/detachments/slaaneshs-chosen) | 1 | purge-the-foe | Source only. Requires modifier choices and Favoured Champions transfers. |
 
 <details><summary>Historical source packages and rule changes</summary>
@@ -118,7 +118,7 @@ Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements an
 | Elegant Brutes | Cacophonic Accompaniment<br>Frenzied Ferocity Upgrade | None |
 | Frenzied Host | Euphoric Crown<br>Howling Plate | None |
 | Mercurial Host | Intoxicating Musk<br>Loathsome Dexterity<br>Steeped in Suffering<br>Tactical Perfection | None |
-| Peerless Bladesmen | Blinding Speed<br>Distortion<br>Faultless Opportunist | Rise to the Challenge |
+| Peerless Bladesmen | Blinding Speed<br>Distortion<br>Faultless Opportunist<br>Rise to the Challenge | None |
 | Rapid Evisceration | None | Accomplished Tactician<br>Heretek Adept<br>Spearhead Striker<br>Sublime Prescience |
 | Slaanesh's Chosen | None | Eager to Prove<br>Proud and Vainglorious<br>Repulsed by Weakness<br>Slayer of Champions |
 | Spectacle of Slaughter | Beguiling Grotesquerie (Upgrade)<br>Eager Patrons (Upgrade) | None |
@@ -134,7 +134,7 @@ Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements an
 | Frenzied Host | Absolute Sensory Overload<br>Agonised Cacophony<br>Possessive Mania | None |
 | Mercurial Host | CAPRICIOUS REACTIONS<br>COMBAT STIMMS<br>CRUEL RAIDERS<br>DARK VIGOUR<br>HONOUR THE PRINCE<br>VIOLENT EXCESS | None |
 | Peerless Bladesmen | CRUEL BLADESMAN<br>CUT DOWN THE WEAK<br>DEATH ECSTASY<br>DEFT PARRY<br>INCESSANT VIOLENCE<br>TERRIFYING SPECTACLE | None |
-| Rapid Evisceration | None | ADVANCE AND CLAIM<br>CEASELESS ONSLAUGHT<br>DYNAMIC BREAKTHROUGH<br>ON TO THE NEXT<br>OUTFLANKING STRIKE<br>REACTIVE DISEMBARKATION |
+| Rapid Evisceration | CEASELESS ONSLAUGHT | ADVANCE AND CLAIM<br>DYNAMIC BREAKTHROUGH<br>ON TO THE NEXT<br>OUTFLANKING STRIKE<br>REACTIVE DISEMBARKATION |
 | Slaanesh's Chosen | None | BEAUTIFUL DEATH<br>DEVOTED DUELLISTS<br>DIABOLIC MAJESTY<br>HEIGHTENED JEALOUSY<br>REFUSAL TO BE OUTDONE<br>VENGEFUL SURGE |
 | Spectacle of Slaughter | HONOUR IS FOR FOOLS<br>INTOXICATED BY TRIUMPH<br>SINGLE-MINDED STRIKE | None |
 
@@ -152,8 +152,8 @@ This table reports rule execution, not whether an entire detachment or army can 
 | Elegant Brutes | **Implemented** | Eager to Kill gives Terminators +1 to charge rolls after setup until turn end | Setup, expiry and replay | Opt-in only. Requires the December catalog. |
 | Frenzied Host | **Implemented** | Frantic Focus grants Sustained Hits 1 to Battleline models' attacks until turn end when their Battleline unit is selected to Advance or Fall Back | Both moves, attached model exclusion and expiry | Opt-in only. No new HOST restriction. |
 | Mercurial Host | **Implemented** | Quicksilver Grace uses the shared Advance-roll reroll | Movement, redeploy, Fight, shooting reactions, and replay | The detachment rule, four Enhancements, and six Stratagems have runtime coverage. |
-| Peerless Bladesmen | **Implemented** | After a charge, select Lethal Hits or Sustained Hits 1 for that fight. | Mandatory choice, melee scope and activation expiry | Rise to the Challenge remains source-only. |
-| Rapid Evisceration | **Implemented** | Transport models and models that disembarked this turn reroll Hit and Wound rolls of 1. | Model and turn scope for Hit and Wound rerolls | Rule only. No native Rhino qualification. |
+| Peerless Bladesmen | **Implemented** | After a charge, select Lethal Hits or Sustained Hits 1 for that fight. | Mandatory choice, melee scope and activation expiry | Rise to the Challenge allows one optional bearer-only fight at phase end. |
+| Rapid Evisceration | **Implemented** | Transport models and models that disembarked this turn reroll Hit and Wound rolls of 1. | Model and turn scope for Hit and Wound rerolls | Ceaseless Onslaught requires a Normal move by the transport. |
 | Slaanesh's Chosen | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Character movement-modifier immunity, deterministic Favoured Champions ownership transfers after destruction, and Favoured Champions Wound-roll rerolls. |
 | Spectacle of Slaughter | **Implemented** | Static RuleIR runtime bundle for the detachment rule, two enhancement bindings, and three Stratagem records | Lifecycle bundle, enhancement hook, Stratagem lifecycle, and runtime boundary tests | Covers Entitled to Victory Fights First grants, Beguiling Grotesquerie Snap Shooting target restriction, Eager Patrons Move modifier, Honour Is for Fools Precision, Single-minded Strike charge transit permission, and Intoxicated by Triumph triggered movement. |
 
@@ -289,7 +289,7 @@ This table covers the Emperor's Children transports, vehicles, daemon engines, a
 | Datasheet | Source basis | IR coverage | Supported semantics | IR semantics still needed | Bridge / catalog blockers |
 | --- | --- | --- | --- | --- | --- |
 | Chaos Land Raider (`000004082`) | Pinned predecessor row plus PDF Rules Updates, physical page 9. | Bridge/catalog blocked | Deadly Demise D6 and the Thrill Seekers army-rule handler are implemented paths; the source overlay adds the Frame keyword. | Assault Ramp post-Normal-move disembark and Charge eligibility. | No generated DatasheetSupportRow; active catalog, model, wargear, geometry, and playability evidence is not yet proven. |
-| Chaos Rhino (`000004093`) | Pinned predecessor row plus PDF Rules Updates, physical page 9. | Bridge/catalog blocked | Deadly Demise D3, Firing Deck 2, and the Thrill Seekers army-rule handler are implemented paths; the source overlay adds the Frame keyword. | Assault Vehicle post-Advance disembark, Normal-move treatment, Charge denial, and remaining action eligibility. | No generated DatasheetSupportRow; active catalog, model, wargear, geometry, and playability evidence is not yet proven. |
+| Chaos Rhino (`000004093`) | Pinned predecessor row plus PDF Rules Updates, physical page 9. | December opt-in | Deadly Demise D3, Firing Deck 2, and the Thrill Seekers army-rule handler are implemented paths; the source overlay adds the Frame keyword. | Assault Vehicle allows post-Advance Rapid Disembark without charge permission. The accepted placement counts as a Normal move for the passenger. | The December opt-in uses provisional raised-launcher geometry. |
 | Chaos Spawn (`000004090`) | Pinned predecessor row plus PDF Rules Updates, physical page 9. | All consumed | Feel No Pain 5+, the fixed 6-inch PathWitness-backed Scuttling Horrors Normal move after an enemy move ends within 8 inches, and the Thrill Seekers army-rule handler are implemented source-backed paths; the source overlay applies the official updated trigger text. | None in the exact source ability rows. | No known Chaos Spawn blocker; catalog, model geometry, wargear, weapon-keyword, datasheet-ability, and Thrill Seekers component evidence is complete. |
 | Defiler (`000004208`) | PDF pages 7-8; supersedes the pinned predecessor row. | All consumed | Deadly Demise D6, Revel in Desecration hit modifier, Scuttling Walker movement transit, and the exact Thrill Seekers source ability row are implemented and engine-consumed. | None in the exact source ability rows. | No known Defiler blocker; catalog, model geometry, wargear, weapon-keyword, datasheet-ability, and Thrill Seekers component evidence is complete. The historical rollup token is `Playable`, but selected-game capabilities remain separate while detachment coverage is partial. |
 | Heldrake (`000004092`) | Pinned predecessor row plus PDF Rules Updates, physical page 9. | Bridge/catalog blocked | Deadly Demise D3, Hover, and the Thrill Seekers army-rule handler are implemented paths; the overlay applies Movement, Save, Objective Control, and Aircraft-removal updates. | Airborne Predator moved-over target detection with PathWitness evidence and its Fly-sensitive mortal-wound rolls. | No generated DatasheetSupportRow; active catalog, model, wargear, geometry, and playability evidence is not yet proven. |

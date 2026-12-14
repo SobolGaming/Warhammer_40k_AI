@@ -66,6 +66,7 @@ def validate_fight_phase_state_consistency(
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
 ) -> None:
+    from warhammer40k_core.engine.additional_model_fight import validate_additional_fights
     from warhammer40k_core.engine.consolidation_fight_history import (
         validate_consolidation_fight_history,
     )
@@ -73,6 +74,7 @@ def validate_fight_phase_state_consistency(
         validate_fight_selection_completion_history,
     )
 
+    validate_additional_fights(state, event_records, decision_records)
     validate_fight_selection_completion_history(events=event_records, records=decision_records)
     validate_consolidation_fight_history(
         state=state,

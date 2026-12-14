@@ -126,6 +126,16 @@ TERRIFYING_SPECTACLE = Card(
     "from that test if they are Below Half-strength. Enemy units affected by this "
     "Stratagem do not need to take any other Battle-shock tests in the same phase.",
 )
+CEASELESS_ONSLAUGHT = Card(
+    RAPID,
+    "CEASELESS ONSLAUGHT",
+    "One EMPEROR\u2019S CHILDREN unit from your army that disembarked from a TRANSPORT "
+    "that made a Normal move this turn.",
+    "Your Charge phase.",
+    "Until the end of the phase, your EMPEROR\u2019S CHILDREN unit is eligible "
+    "to declare a charge.",
+)
+RAPID_CARDS = (CEASELESS_ONSLAUGHT,)
 PEERLESS_CARDS = (
     CRUEL_BLADESMAN,
     CUT_DOWN_THE_WEAK,
@@ -139,7 +149,9 @@ RULES = {PEERLESS: "exquisite-swordsmanship", RAPID: "mechanised-murder"}
 
 FAULTLESS_OPPORTUNIST_SOURCE_ID = f"{PREFIX}:{PEERLESS}:faultless-opportunist"
 BLINDING_SPEED_SOURCE_ID = f"{PREFIX}:{PEERLESS}:blinding-speed"
-PEERLESS_ENHANCEMENTS = ("blinding-speed", "distortion", "faultless-opportunist")
+RISE = "rise-to-the-challenge"
+RISE_SOURCE_ID = f"{PREFIX}:{PEERLESS}:{RISE}"
+PEERLESS_ENHANCEMENTS = ("blinding-speed", "distortion", "faultless-opportunist", RISE)
 
 
 def blinding_speed_rule_ir() -> RuleIR:
@@ -228,7 +240,7 @@ def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
                     rule_source_ids=(f"{PREFIX}:{row.detachment_id}:{RULES[row.detachment_id]}",),
                     stratagem_ids=tuple(card.key for card in PEERLESS_CARDS)
                     if row.detachment_id == PEERLESS
-                    else (),
+                    else tuple(card.key for card in RAPID_CARDS),
                     detachment_point_cost=row.detachment_point_cost,
                     force_disposition_ids=row.allowed_force_disposition_ids,
                     enhancement_ids=PEERLESS_ENHANCEMENTS if row.detachment_id == PEERLESS else (),
@@ -245,7 +257,7 @@ def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
                     source_id=card.source_id,
                     command_point_cost=card.command_point_cost,
                 )
-                for card in PEERLESS_CARDS
+                for card in (*PEERLESS_CARDS, *RAPID_CARDS)
             ),
         ),
         enhancements=(
@@ -256,6 +268,7 @@ def detachment_catalog(base: ArmyCatalog) -> ArmyCatalog:
                     name=option.name,
                     points=option.points,
                     source_id=option.source_id,
+                    target_required_keywords=("INFANTRY",) if option.enhancement_id == RISE else (),
                     target_required_faction_keywords=("EMPEROR'S CHILDREN",),
                 )
                 for option in options

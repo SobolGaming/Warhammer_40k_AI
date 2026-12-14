@@ -156,10 +156,10 @@ def test_december_carnival_owner_and_capture_drift() -> None:
 
 def _verify_december_ec_support(document: str) -> None:
     matrix = (ROOT / "docs/ABILITY_SUPPORT_MATRIX_V2.md").read_text(encoding="utf-8")
-    assert "Emperor's Children | 10 | 8 | 0 | 2 | 63 |" in matrix
+    assert "Emperor's Children | 10 | 8 | 0 | 2 | 65 |" in matrix
     assert "| Detachment rules | 10 | 8 | 0 | 2 |" in document
-    assert "| Enhancements | 34 | 21 | 0 | 13 |" in document
-    assert "| Stratagems | 51 | 33 | 0 | 18 |" in document
+    assert "| Enhancements | 34 | 22 | 0 | 12 |" in document
+    assert "| Stratagems | 51 | 34 | 0 | 17 |" in document
     assert "emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf" in document
     assert "MFM v1.7" in document
     assert document.count("<details>") == document.count("</details>") == 3
@@ -175,15 +175,16 @@ def _verify_december_ec_support(document: str) -> None:
     assert "ON TO THE NEXT<br>" in document
     assert "ec-additional-detachments.json" in document
     assert (
-        "| Peerless Bladesmen | Blinding Speed<br>Distortion<br>Faultless Opportunist | "
-        "Rise to the Challenge |"
+        "| Peerless Bladesmen | Blinding Speed<br>Distortion<br>Faultless Opportunist<br>"
+        "Rise to the Challenge | None |"
     ) in document
     assert (
         "| Peerless Bladesmen | CRUEL BLADESMAN<br>CUT DOWN THE WEAK<br>DEATH ECSTASY<br>"
         "DEFT PARRY<br>INCESSANT VIOLENCE<br>TERRIFYING SPECTACLE | None |"
     ) in document
     assert "| Rapid Evisceration | **Implemented**" in document
-    assert "No native Rhino qualification" in document
+    assert "| Rapid Evisceration | CEASELESS ONSLAUGHT |" in document
+    assert "provisional kit geometry" in document
     assert "ec_detachments_v1008_2026_12_14.ax.json" in document
     assert "slaaneshs-chosen) | 1 | purge-the-foe |" in document
     for title, count in (("Enhancements", 4), ("Stratagems", 6)):
@@ -192,7 +193,7 @@ def _verify_december_ec_support(document: str) -> None:
         (chosen,) = rows
         assert chosen.startswith("| Slaanesh's Chosen | None |")
         assert chosen.count("<br>") == count - 1
-    assert "63 exact source rows" in document
+    assert "65 exact source rows" in document
     assert "Frenzied Host | Yes | Physical PDF page 3 | `reconnaissance`" in document
     assert "Sustained Hits 1 to Battleline models' attacks until turn end" in document
     assert "selected to Advance or Fall Back" in document

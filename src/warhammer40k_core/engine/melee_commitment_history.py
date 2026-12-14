@@ -117,7 +117,11 @@ def validate_melee_commitment_history(host: GameLifecycle) -> None:
         body = event.payload
         if not isinstance(body, dict):
             continue
-        if event.event_type in {"fight_activation_selected", "fight_interrupt_activation_selected"}:
+        if event.event_type in {
+            "fight_activation_selected",
+            "fight_interrupt_activation_selected",
+            "additional_model_fight_selected",
+        }:
             activation = FightActivationSelection.from_payload(
                 cast(FightActivationSelectionPayload, object_payload(body["activation_selection"]))
             )
@@ -139,6 +143,13 @@ def validate_melee_commitment_history(host: GameLifecycle) -> None:
                 raise GameLifecycleError("Melee commitment inventory is malformed.")
             rows = tuple(rows_value)
             if activation_id not in inventories:
+                bearer = activations[activation_id].additional_model_instance_id
+                if bearer is not None and any(
+                    object_payload(row).get("model_instance_id") != bearer for row in rows
+                ):
+                    raise GameLifecycleError(
+                        "Additional fight melee inventory includes another model."
+                    )
                 _inventory(rows, host)
                 inventories[activation_id] = rows
             if rows != inventories[activation_id]:

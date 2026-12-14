@@ -275,16 +275,16 @@ _DATASHEET_REVIEW_ROWS = (
         group=_VEHICLES_GROUP,
         datasheet="Chaos Rhino",
         datasheet_id="000004093",
-        ir_coverage="Bridge/catalog blocked",
+        ir_coverage="December opt-in",
         supported_semantics=(
             "Deadly Demise D3, Firing Deck 2, and the Thrill Seekers army-rule handler are "
             "implemented paths; the source overlay adds the Frame keyword."
         ),
         semantics_needed=(
-            "Assault Vehicle post-Advance disembark, Normal-move treatment, Charge denial, and "
-            "remaining action eligibility."
+            "Assault Vehicle allows post-Advance Rapid Disembark without charge permission. "
+            "The accepted placement counts as a Normal move for the passenger."
         ),
-        catalog_blockers=_NO_GENERATED_SUPPORT_ROW,
+        catalog_blockers="The December opt-in uses provisional raised-launcher geometry.",
     ),
     EmperorsChildrenDatasheetReviewRow(
         group=_VEHICLES_GROUP,
@@ -658,9 +658,14 @@ def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[st
         dispositions = ", ".join(row.allowed_force_disposition_ids)
         status = {
             "peerless-bladesmen": (
-                "Exquisite Swordsmanship, three Enhancements and all six Stratagems"
+                "Exquisite Swordsmanship, all four Enhancements and all six Stratagems"
             ),
-            "rapid-evisceration": "Mechanised Murder. Native Rhino admission remains open.",
+            "rapid-evisceration": (
+                "Mechanised Murder and Ceaseless Onslaught. "
+                "[Chaos Rhino](https://www.40k.app/1008/"
+                "factions/emperors-children/units/chaos-rhino) "
+                "uses provisional kit geometry."
+            ),
             "carnival-of-excess": "Source only. Requires allied mustering and Empowered effects.",
             "slaaneshs-chosen": (
                 "Source only. Requires modifier choices and Favoured Champions transfers."
@@ -700,7 +705,9 @@ def december_card_counts() -> tuple[int, int, int]:
     return (
         len(rows) + len(ec_additional_v1008.RULES),
         len(EC_DECEMBER_ENHANCEMENTS) + len(ec_additional_v1008.PEERLESS_ENHANCEMENTS),
-        len(EC_DECEMBER_STRATAGEMS) + len(ec_additional_v1008.PEERLESS_CARDS),
+        len(EC_DECEMBER_STRATAGEMS)
+        + len(ec_additional_v1008.PEERLESS_CARDS)
+        + len(ec_additional_v1008.RAPID_CARDS),
     )
 
 
@@ -974,19 +981,24 @@ def emperors_children_semantic_snapshot_markdown(
                 raise ValueError(f"Reconcile v1008 options for {label}.")
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_additional_v1008
 
-    peerless_options = {
-        key.replace("-", " ").title() for key in ec_additional_v1008.PEERLESS_ENHANCEMENTS
-    }
+    peerless_options = {key.replace("-", " ") for key in ec_additional_v1008.PEERLESS_ENHANCEMENTS}
     peerless_cards = {card.name for card in ec_additional_v1008.PEERLESS_CARDS}
+    rapid_cards = {card.name for card in ec_additional_v1008.RAPID_CARDS}
     enhancement_rows = tuple(
-        (name, title, supported or (name == "Peerless Bladesmen" and title in peerless_options))
+        (
+            name,
+            title,
+            supported or (name == "Peerless Bladesmen" and title.lower() in peerless_options),
+        )
         for name, title, supported in enhancement_rows
     )
     stratagem_rows = tuple(
         (
             name,
             title,
-            supported or (name == "Peerless Bladesmen" and title in peerless_cards),
+            supported
+            or (name == "Peerless Bladesmen" and title in peerless_cards)
+            or (name == "Rapid Evisceration" and title in rapid_cards),
         )
         for name, title, supported in stratagem_rows
     )

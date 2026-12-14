@@ -41,11 +41,23 @@ def _binding(keyword: WeaponKeyword) -> FightUnitSelectedGrantBinding:
         if army is None or "peerless-bladesmen" not in army.detachment_selection.detachment_ids:
             return None
         unit = rules_unit_view_by_id(state=state, unit_instance_id=context.unit_instance_id)
+        phase = state.fight_phase_state
+        active = None if phase is None else phase.active_activation
+        extra = (
+            active is not None
+            and active.additional_model_instance_id is not None
+            and active.request_id == context.request_id
+            and active.result_id == context.result_id
+            and active.unit_instance_id == context.unit_instance_id
+        )
         if (
             unit.owner_player_id != context.player_id
             or "EMPEROR'S CHILDREN" not in unit.faction_keywords
-            or not rules_unit_charged_this_turn(
-                state=state, unit_instance_id=context.unit_instance_id
+            or (
+                not extra
+                and not rules_unit_charged_this_turn(
+                    state=state, unit_instance_id=context.unit_instance_id
+                )
             )
         ):
             return None
@@ -63,7 +75,7 @@ def _binding(keyword: WeaponKeyword) -> FightUnitSelectedGrantBinding:
             hook_id=hook_id,
             source_id=SOURCE,
             label=_ABILITIES[keyword][1],
-            decline_allowed=False,
+            decline_allowed=extra,
             replay_payload=effect.effect_payload,
             timed_effects=(effect,),
         )
@@ -83,6 +95,11 @@ def _profile(context: WeaponProfileModifierContext) -> WeaponProfile:
     ):
         return profile
     activation = phase.active_activation
+    if (
+        activation.additional_model_instance_id is not None
+        and activation.additional_model_instance_id != context.attacker_model_instance_id
+    ):
+        return profile
     # A second selection of the same unit has its own choice, even within this phase.
     selected: WeaponKeyword | None = None
     for effect in context.state.persisting_effects_for_unit(activation.unit_instance_id):

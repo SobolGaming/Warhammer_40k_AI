@@ -4,6 +4,7 @@ from dataclasses import replace
 
 from warhammer40k_core.core.attributes import Characteristic
 from warhammer40k_core.core.weapon_profiles import RangeProfileKind
+from warhammer40k_core.engine.additional_model_fight import AdditionalModelFight
 from warhammer40k_core.engine.enhancement_weapon_characteristic import (
     enhancement_weapon_characteristic_binding,
 )
@@ -52,6 +53,11 @@ def runtime_contribution() -> RuntimeContentContribution:
             ),
         ),
         contribution_id=CONTRIBUTION_ID,
+        fight_phase_end_hook_bindings=(
+            AdditionalModelFight(
+                source.RISE_SOURCE_ID, source.PEERLESS, source.RISE, "Rise to the Challenge", 3
+            ).binding(),
+        ),
         fight_phase_start_hook_bindings=(
             FightStartBearerGrant(
                 detachment_id=source.PEERLESS,

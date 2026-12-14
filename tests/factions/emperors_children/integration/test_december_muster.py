@@ -2,6 +2,8 @@
 
 from functools import partial
 
+import pytest
+
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.factions.emperors_children.court_spectacle_v995 import submit_standard_smoke_decision
 from tests.factions.emperors_children.december_muster import (
@@ -11,12 +13,15 @@ from tests.factions.emperors_children.december_muster import (
     RAPID_LAYOUT,
     muster_config,
     paired_config,
+    rapid_transport_config,
 )
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
 from warhammer40k_core.engine.fight_phase_start_hooks import (
     SELECT_FACTION_RULE_FIGHT_PHASE_START_OPTION_DECISION_TYPE,
 )
+from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage, LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.sequencing import is_select_next_sequencing_participant_request
@@ -59,6 +64,7 @@ _SECOND_FORMATIONS = {
 
 
 _PAIRED_FORMATIONS = {
+    "chaos-rhino": (32.5, 57.45, 1),
     "fulgrim": (40.6, 56.6, 1),
     "maulerfiend": (40.5, 50.8, 1),
     "daemon-prince-of-slaanesh": (2.2, 52.8, 1),
@@ -104,7 +110,13 @@ def test_peerless_two_round_restore_and_replay() -> None:
 
 def _play_two_rounds(layout: str) -> None:
     paired = layout in (RAPID_LAYOUT, PEERLESS_LAYOUT)
-    config = paired_config(layout) if paired else muster_config(layout=layout)
+    config = (
+        rapid_transport_config()
+        if layout == RAPID_LAYOUT
+        else paired_config(layout)
+        if paired
+        else muster_config(layout=layout)
+    )
     assert config.mission_setup is not None
     assert config.mission_setup.source_version == "1.4"
     assert config.mission_setup.source_id == "gw-11e-warhammer-event-companion-v1-4-2026-12"
@@ -219,3 +231,378 @@ def _play_two_rounds(layout: str) -> None:
     ).run()
     assert replay.reproduced_exactly, replay.diagnostics
     assert replay.final_event_log_hash == checkpoint["event_log_hash"]
+
+
+def _staged_positions(initial: GameState) -> dict[str, tuple[tuple[float, float], ...]]:
+    positions: dict[str, tuple[tuple[float, float], ...]] = {}
+    offsets = {
+        "lucius": ("flawless-blades-lucius", 6),
+        "lord-exultant": ("infractors", 5),
+        "lord-kakophonist-1": ("noise-marines-1", 6),
+        "lord-kakophonist-2": ("noise-marines-2", 6),
+    }
+    for army in initial.army_definitions:
+        for component in army.units:
+            name = component.unit_instance_id.split(":")[-1]
+            formation, start = offsets.get(name, (name, 0))
+            shift = 0 if army.player_id == PLAYERS[0] else 72
+            positions[component.unit_instance_id] = tuple(
+                (pos.x + shift, pos.y)
+                for i, model in enumerate(component.own_models, start)
+                for pos in (
+                    _pose(
+                        PEERLESS_LAYOUT, formation, i, army.player_id, model.model_instance_id
+                    ).position,
+                )
+            )
+    return positions
+
+
+def test_rise_native_bearer_melee_restore() -> None:
+    from tests.factions.world_eaters.berzerkers_v995_fixtures import (
+        staged_mirror_fight,
+    )
+    from tests.factions.world_eaters.gameplay_helpers import submit_gameplay_request
+    from tests.psychic_modifier_helpers import pending_request
+    from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind
+    from warhammer40k_core.engine.event_log import JsonValue
+    from warhammer40k_core.engine.fight_order import FightPhaseState
+    from warhammer40k_core.engine.fight_resolution import MeleeDeclarationProposalRequest
+    from warhammer40k_core.engine.fights_first import FightsFirstRegistry
+
+    config = paired_config(PEERLESS_LAYOUT, peerless_enhancement="rise-to-the-challenge")
+    opening = LocalGameSession()
+    opening.start(config)
+    pending_request(opening)
+    initial = opening.lifecycle.state
+    assert initial is not None
+    enemy = "ec-a:tormentors"
+    leader = "ec-b:lord-exultant"
+    squad = "ec-b:infractors"
+    (bearer,) = initial.army_definitions[1].unit_by_id(leader).own_models
+    n = len(initial.army_definitions[0].unit_by_id(enemy).own_models)
+    size = len(initial.army_definitions[1].unit_by_id(squad).own_models)
+    positions = _staged_positions(initial)
+    session = staged_mirror_fight(
+        opening,
+        fixture_id="december-rise",
+        command_points={},
+        positions={
+            **positions,
+            leader: ((52.0, 30.0),),
+            squad: tuple((50.3 - 1.5 * (i // 3), 28.5 + 1.5 * (i % 3)) for i in range(size)),
+            enemy: (
+                (52.0, 31.8),
+                (53.8, 30.0),
+                (52.0, 28.2),
+                *((53.8 + 1.5 * (i // 2), 28.3 + 3.4 * (i % 2)) for i in range(n - 3)),
+            ),
+        },
+    )
+    state = session.lifecycle.state
+    assert state is not None
+    policy = config.ruleset_descriptor.fight_policy
+    fight = FightPhaseState.start(
+        battle_round=1,
+        active_player_id=PLAYERS[0],
+        policy=policy,
+        engaged_at_fight_step_start_unit_ids=(),
+        fights_first_registry=FightsFirstRegistry(),
+    ).with_current_step(current_step=FightPhaseStepKind.END, policy=policy)
+    state.replace_fight_phase_state(fight)
+    choices = 0
+    declarations = 0
+    for _ in range(90):
+        request = pending_request(session)
+        current = session.lifecycle.state
+        assert current is not None
+        if (
+            current.current_battle_phase is not BattlePhase.FIGHT
+            or current.active_player_id != PLAYERS[0]
+        ):
+            break
+        wanted = next(
+            (
+                o
+                for o in request.options
+                if o.label in ("Use Rise to the Challenge", "Sustained Hits 1")
+            ),
+            None,
+        )
+        if wanted is not None:
+            choices += 1
+            status = session.submit_option(
+                request_id=request.request_id,
+                result_id=request.request_id + ":choose",
+                option_id=wanted.option_id,
+            )
+            assert status.status_kind is not LifecycleStatusKind.INVALID, status
+        elif request.decision_type == "submit_melee_declaration":
+            declarations += 1
+            saved = session.to_persistence_payload()
+            session = LocalGameSession.from_persistence_payload(saved)
+            assert pending_request(session) == request
+            proposal = MeleeDeclarationProposalRequest.from_decision_request(request)
+            assert proposal.available_weapons
+            attacks: list[JsonValue] = []
+            primary = False
+            for row in proposal.available_weapons:
+                assert isinstance(row, dict)
+                assert row["model_instance_id"] == bearer.model_instance_id
+                targets = row["engaged_target_unit_instance_ids"]
+                assert isinstance(targets, list)
+                if not targets or (primary and not row["is_extra_attacks"]):
+                    continue
+                if not row["is_extra_attacks"]:
+                    primary = True
+                attacks.append(
+                    {
+                        "attacker_model_instance_id": row["model_instance_id"],
+                        "weapon_instance_id": row["weapon_instance_id"],
+                        "wargear_id": row["wargear_id"],
+                        "weapon_profile_id": row["weapon_profile_id"],
+                        "target_allocations": [{"target_unit_instance_id": targets[0]}],
+                    }
+                )
+            payload: dict[str, JsonValue] = {
+                "proposal_request_id": proposal.request_id,
+                "proposal_kind": proposal.proposal_kind,
+                "player_id": proposal.actor_id,
+                "battle_round": proposal.battle_round,
+                "unit_instance_id": proposal.unit_instance_id,
+                "source_decision_request_id": proposal.source_decision_request_id,
+                "source_decision_result_id": proposal.source_decision_result_id,
+                "declarations": attacks,
+            }
+            assert primary
+            assert isinstance(attacks[0], dict)
+            impostor = initial.army_definitions[1].unit_by_id(squad).own_model_ids()[0]
+            denied = session.fork().submit_parameterized_payload(
+                request_id=request.request_id,
+                result_id="rise-forged",
+                payload={
+                    **payload,
+                    "declarations": [
+                        {**attacks[0], "attacker_model_instance_id": impostor},
+                        *attacks[1:],
+                    ],
+                },
+            )
+            assert denied.status_kind is LifecycleStatusKind.INVALID
+            assert "additional_fight_attacker_drift" in str(denied.payload), denied
+            status = session.submit_parameterized_payload(
+                request_id=request.request_id,
+                result_id="rise-melee",
+                payload=payload,
+            )
+            assert status.status_kind is not LifecycleStatusKind.INVALID, status
+        else:
+            submit_gameplay_request(session, request)
+        events = session.lifecycle.decision_controller.event_log.records
+        if any(e.event_type == "fight_activation_completed" for e in events):
+            break
+    assert choices == 2
+    assert declarations == 1
+    events = session.lifecycle.decision_controller.event_log.records
+    assert sum(e.event_type == "additional_model_fight_selected" for e in events) == 1
+    assert sum(e.event_type == "fight_activation_completed" for e in events) == 1
+    assert len([e for e in events if e.event_type == "unit_has_fought"]) == 1
+    assert not any(e.event_type == "fight_activation_selected" for e in events)
+    assert (
+        LocalGameSession.from_persistence_payload(
+            session.to_persistence_payload()
+        ).to_persistence_payload()
+        == session.to_persistence_payload()
+    )
+
+
+@pytest.mark.parametrize("advance", [False, True])
+def test_native_rapid_transport(advance: bool) -> None:
+    from tests.factions.world_eaters.berzerkers_v995_fixtures import staged_mirror_fight
+    from tests.psychic_modifier_helpers import pending_request
+
+    opening = LocalGameSession()
+    opening.start(rapid_transport_config(focused=True))
+    pending_request(opening)
+    initial = opening.lifecycle.state
+    assert initial is not None
+    rhino = "ec-a:chaos-rhino"
+    passenger = "ec-a:tormentors"
+    assert len(initial.embarked_model_ids()) == 10
+    session = staged_mirror_fight(
+        opening,
+        fixture_id="rapid-advance" if advance else "rapid-normal",
+        positions={
+            **_staged_positions(initial),
+            rhino: ((38.0, 27.0),),
+            "ec-a:fulgrim": ((5.0, 5.0),),
+            "ec-a:maulerfiend": ((6.0, 53.0),),
+            "ec-b:chaos-rhino": ((106.0, 6.0),),
+            "ec-b:fulgrim": ((105.0, 52.0),),
+            "ec-b:maulerfiend": ((38.0, 37.0),),
+        },
+        command_points={PLAYERS[0]: 1},
+        phase=BattlePhase.MOVEMENT,
+    )
+    for _ in range(20):
+        status = session.advance_until_decision_or_terminal()
+        req = status.decision_request
+        assert req is not None, status
+        choice = None
+        if req.decision_type == "select_movement_unit":
+            choice = next(
+                uid for uid in (rhino, passenger) if any(o.option_id == uid for o in req.options)
+            )
+        elif req.decision_type == "select_movement_action":
+            choice = next(
+                o.option_id
+                for o in req.options
+                if o.option_id == ("advance" if advance else "normal_move")
+                or o.option_id.startswith("disembark")
+            )
+        elif req.decision_type == "submit_placement_proposal":
+            _complete_rapid_disembark(session, req, passenger, rhino, advance)
+            break
+        if choice is not None:
+            result = session.submit_option(
+                request_id=req.request_id, result_id=f"rapid:{req.request_id}", option_id=choice
+            )
+        else:
+            result = submit_standard_smoke_decision(session, status, req)
+        assert result.status_kind is not LifecycleStatusKind.INVALID, result
+    else:
+        raise AssertionError("No disembark decision.")
+
+
+def _complete_rapid_disembark(
+    session: LocalGameSession, req: DecisionRequest, passenger: str, rhino: str, advance: bool
+) -> None:
+    from warhammer40k_core.engine.battlefield_state import (
+        BattlefieldPlacementKind,
+        ModelPlacement,
+        UnitPlacement,
+    )
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.movement_proposals import (
+        MovementProposalRequest,
+        PlacementProposalPayload,
+        ProposalKind,
+    )
+    from warhammer40k_core.engine.transport_disembark_state import (
+        DisembarkModeKind,
+        TransportMovementStatus,
+        TransportRestrictionOverride,
+        TransportRestrictionOverrideKind,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008
+
+    restored = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
+    assert restored.advance_until_decision_or_terminal().decision_request == req
+    state = restored.lifecycle.state
+    assert state is not None
+    army = state.army_definitions[0]
+    offer = MovementProposalRequest.from_decision_request_payload(req.payload)
+    assert offer.context is not None
+    permit = TransportRestrictionOverride(
+        override_kind=TransportRestrictionOverrideKind.ALLOW_RAPID_AFTER_ADVANCE,
+        source_rule_id=ec_rhino_v1008.SOURCE,
+    )
+    assert offer.context.get("restriction_overrides", []) == (
+        [permit.to_payload()] if advance else []
+    )
+    assert offer.context["transport_movement_status"] == ("advance" if advance else "normal_move")
+    placements = UnitPlacement(
+        army.army_id,
+        army.player_id,
+        passenger,
+        tuple(
+            ModelPlacement(
+                army.army_id,
+                army.player_id,
+                passenger,
+                m.model_instance_id,
+                Pose.at(34.6, 23.95 + i * 1.4),
+            )
+            for i, m in enumerate(army.unit_by_id(passenger).own_models)
+        ),
+    )
+    proposal = PlacementProposalPayload(
+        proposal_request_id=req.request_id,
+        proposal_kind=ProposalKind.DISEMBARK,
+        unit_instance_id=passenger,
+        placement_kind=BattlefieldPlacementKind.DISEMBARK,
+        attempted_placement=placements,
+        transport_unit_instance_id=rhino,
+        disembark_mode=DisembarkModeKind.RAPID_DISEMBARK,
+        transport_movement_status=TransportMovementStatus.ADVANCE
+        if advance
+        else TransportMovementStatus.NORMAL_MOVE,
+        restriction_overrides=(permit,) if advance else (),
+    )
+    status = restored.submit_parameterized_payload(
+        request_id=req.request_id,
+        result_id="advance-disembark",
+        payload=validate_json_value(proposal.to_payload()),
+    )
+    assert status.status_kind not in {
+        LifecycleStatusKind.INVALID,
+        LifecycleStatusKind.UNSUPPORTED,
+    }, status
+    state = restored.lifecycle.state
+    assert state is not None
+    cargo = state.disembarked_unit_state_for_unit(
+        player_id=army.player_id, battle_round=1, unit_instance_id=passenger
+    )
+    assert cargo is not None
+    assert not cargo.can_declare_charge
+    assert not cargo.can_move_further
+    assert len(state.embarked_model_ids()) == 5
+    counted = state.normal_move_states_for_unit_phase(
+        player_id=army.player_id,
+        battle_round=1,
+        phase=BattlePhase.MOVEMENT,
+        unit_instance_id=passenger,
+    )
+    assert [m.source_rule_id for m in counted] == ([ec_rhino_v1008.SOURCE] if advance else [])
+    checkpoint = restored.to_persistence_payload()
+    assert (
+        LocalGameSession.from_persistence_payload(checkpoint).to_persistence_payload() == checkpoint
+    )
+
+    used = False
+    for _ in range(80):
+        status = restored.advance_until_decision_or_terminal()
+        choice = status.decision_request
+        assert choice is not None, status
+        if choice.decision_type == "select_charging_unit":
+            assert used is not advance
+            assert any(o.option_id == passenger for o in choice.options) is not advance
+            resume = LocalGameSession.from_persistence_payload(restored.to_persistence_payload())
+            assert resume.advance_until_decision_or_terminal().decision_request == choice
+            break
+        if choice.decision_type == "use_stratagem" and any(
+            o.label == "CEASELESS ONSLAUGHT" for o in choice.options
+        ):
+            assert not advance
+            assert not used
+            used = True
+            (card,) = (o for o in choice.options if o.label == "CEASELESS ONSLAUGHT")
+            assert passenger in str(card.payload)
+            declined = restored.fork()
+            declined.submit_option(
+                request_id=choice.request_id,
+                result_id="decline-ceaseless",
+                option_id="decline_stratagem_window",
+            )
+            no_grant = declined.advance_until_decision_or_terminal().decision_request
+            assert no_grant is not None
+            assert no_grant.decision_type == "select_charging_unit"
+            assert all(o.option_id != passenger for o in no_grant.options)
+            outcome = restored.submit_option(
+                request_id=choice.request_id, result_id="use-ceaseless", option_id=card.option_id
+            )
+        else:
+            outcome = submit_standard_smoke_decision(restored, status, choice)
+        assert outcome.status_kind is not LifecycleStatusKind.INVALID, outcome
+    else:
+        raise AssertionError("No Charge selection")

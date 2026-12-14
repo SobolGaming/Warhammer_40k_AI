@@ -240,3 +240,71 @@ def _mission_config(
         model_geometries=geometries,
         mission_setup=mission,
     )
+
+
+def rapid_transport_config(
+    *, focused: bool = False, cargo: tuple[str, ...] = ("tormentors",)
+) -> GameConfig:
+    """Dedicated Rapid mirror with a single same-kit launcher Rhino per side."""
+    from warhammer40k_core.engine.army_mustering import (
+        DedicatedTransportCapacityProfile,
+        DedicatedTransportManifest,
+    )
+    from warhammer40k_core.engine.wargear_selections import WargearSelection
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008 as rhino
+
+    base_catalog, geometries = december.roster_catalog("court-of-slaughter")
+    catalog, hull = rhino.with_rhino(additional.detachment_catalog(base_catalog))
+    base = player_army_list_from_json_bytes(december.roster_bytes("court-of-slaughter"))
+    units = _bare_units(base, catalog)
+    units["chaos-rhino"] = PlayerArmyListUnit(
+        selection=UnitMusterSelection(
+            unit_selection_id="chaos-rhino",
+            datasheet_id=rhino.RHINO,
+            model_profile_selections=(ModelProfileSelection(rhino.MODEL, 1),),
+            wargear_selections=(
+                WargearSelection(
+                    option_id=f"{rhino.RHINO}:equipment-choice:option-1",
+                    model_profile_id=rhino.MODEL,
+                    wargear_ids=(f"{rhino.RHINO}:combi-weapon",),
+                ),
+                WargearSelection(
+                    option_id=f"{rhino.RHINO}:havoc-launcher:option-2",
+                    model_profile_id=rhino.MODEL,
+                    wargear_ids=(f"{rhino.RHINO}:havoc-launcher",),
+                ),
+            ),
+        ),
+        declared_points=75,
+    )
+    manifest = DedicatedTransportManifest(
+        transport_unit_selection_id="chaos-rhino",
+        embarked_unit_selection_ids=cargo,
+        capacity_profile=DedicatedTransportCapacityProfile(
+            transport_datasheet_id=rhino.RHINO,
+            max_model_count=12,
+            required_keywords=("INFANTRY", "EMPEROR'S CHILDREN"),
+            excluded_keywords=("TERMINATOR", "FLAWLESS BLADE", "FLAWLESS BLADES"),
+            source_id=rhino.SOURCE,
+        ),
+        source_id="player-army-list:rapid-evisceration:starting-transport",
+    )
+    if focused:
+        units = {k: units[k] for k in ("fulgrim", "chaos-rhino", "tormentors", "maulerfiend")}
+    roster = replace(
+        _candidate(
+            base,
+            catalog,
+            additional.RAPID,
+            "disruption",
+            units,
+            () if focused else base.attachment_declarations,
+            (),
+        ),
+        dedicated_transport_manifests=(manifest,),
+    )
+    if not focused:
+        assert roster.declared_total_points == 1990
+    return _mission_config(
+        RAPID_LAYOUT, catalog, (*geometries, hull), (roster, roster), "rapid-transport"
+    )

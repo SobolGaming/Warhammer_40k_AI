@@ -156,7 +156,7 @@ def _disembark_candidates_for_movement_unit(
         ordinary_mode = DisembarkModeKind.RAPID_DISEMBARK
     else:
         ordinary_mode = None
-    assault, rapid_charge_permission = (
+    assault, rapid_overrides = (
         assault_disembark_restriction_overrides(
             state=state,
             player_id=movement_state.active_player_id,
@@ -168,6 +168,24 @@ def _disembark_candidates_for_movement_unit(
         if assault_disembark_transport_movement_is_eligible(movement_status)
         else ((), ())
     )
+    if movement_status is TransportMovementStatus.ADVANCE:
+        from warhammer40k_core.engine.transport_reaction_policy import advance_disembark_source
+        from warhammer40k_core.engine.transport_disembark_state import (
+            TransportRestrictionOverrideKind,
+        )
+
+        transport = rules_unit_view_from_armies(
+            armies=tuple(state.army_definitions), unit_instance_id=transport_id
+        )
+        source = advance_disembark_source(transport)
+        if source is not None:
+            ordinary_mode = DisembarkModeKind.RAPID_DISEMBARK
+            rapid_overrides = (
+                TransportRestrictionOverride(
+                    override_kind=TransportRestrictionOverrideKind.ALLOW_RAPID_AFTER_ADVANCE,
+                    source_rule_id=source,
+                ),
+            )
     if ordinary_mode is not None:
         candidates.append(
             DisembarkCandidate(
@@ -178,9 +196,7 @@ def _disembark_candidates_for_movement_unit(
                 disembark_mode=ordinary_mode,
                 transport_movement_status=movement_status,
                 restriction_overrides=(
-                    rapid_charge_permission
-                    if ordinary_mode is DisembarkModeKind.RAPID_DISEMBARK
-                    else ()
+                    rapid_overrides if ordinary_mode is DisembarkModeKind.RAPID_DISEMBARK else ()
                 ),
             )
         )

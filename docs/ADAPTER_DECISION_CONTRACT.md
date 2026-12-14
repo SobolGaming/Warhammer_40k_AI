@@ -2095,7 +2095,16 @@ unit selection and before `select_shooting_type` is emitted, the Shooting engine
 may emit an optional active-player request with trigger kind
 `just_after_friendly_unit_selected_to_shoot`. The trigger payload includes
 `selected_to_shoot_unit_instance_id`, `selected_unit_instance_id`, and the
-engine-owned shooting-unit selection payload. After `select_fight_activation`
+engine-owned shooting-unit selection payload.
+
+At the end of the Fight phase, a bearer-only additional fight uses
+`select_faction_rule_fight_phase_end_option`. Acceptance records
+`additional_model_fight_selected` with `additional_model_instance_id` on the
+activation. Only that model can declare attacks. This leaves ordinary selection
+history unchanged. Adapters must resume the pending grant or melee request on
+restore without issuing another ordinary activation.
+
+After `select_fight_activation`
 records a unit selection and before melee declaration, the Fight engine may emit
 an optional active-player request with trigger kind
 `just_after_friendly_unit_selected_to_fight`. The trigger payload includes

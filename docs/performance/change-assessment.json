@@ -1,8 +1,8 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:27e297a75496b5a8f04841e959e1c2182df9e455b26c1dd0faaa07586587c496",
-  "operation_map_sha256": "0420c575ed5f718ea9d4e270253f027596ecc7fd274f9dc9b083bf9e723ae8eb",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fe620f330bed15f133a06565c637c7f61eb89ad49246d04ae36e6b91663949a3",
+  "operation_map_sha256": "2bf1a29dccf18ddca5a827c0df628185062841089e1c7c0ebb37ac33055441db",
   "changes": {
     "data/generated/ability_coverage/datasheet_support_rows.json": {
       "before_sha256": "02506ded898fac357ec7451788a82de24b843024b2942502526e125f7d2f4fb3",
@@ -26,31 +26,31 @@
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
       "before_sha256": "c031c45d24894ee66d65188a0574ed46ad6c8cf17d5b0ee48bb8e3bf1d3355d6",
-      "after_sha256": "7c69985082de839407bb6ee112a72b433ce8a39762de6b78cd6d62ab71ffc95b",
+      "after_sha256": "406f0956606a40b1545efb36131ce8ff3d9362f9891951460e679bacf05b9af8",
       "owners": {
         "@document": {
           "before": "c031c45d24894ee66d65188a0574ed46ad6c8cf17d5b0ee48bb8e3bf1d3355d6",
-          "after": "7c69985082de839407bb6ee112a72b433ce8a39762de6b78cd6d62ab71ffc95b"
+          "after": "406f0956606a40b1545efb36131ce8ff3d9362f9891951460e679bacf05b9af8"
         }
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "before_sha256": "012578fb071151fff8f4399070ee89f71e0fcc56384c09dd2a5a662a22f2b5eb",
-      "after_sha256": "54d17563cd25a64ad52018479a4d7fa77f77465975d0fe0e5d86d05c2db246d6",
+      "after_sha256": "c5330ddfc181cb6db200556f9f4054477c376ff8b6fc589b94fc02466718ce80",
       "owners": {
         "@document": {
           "before": "012578fb071151fff8f4399070ee89f71e0fcc56384c09dd2a5a662a22f2b5eb",
-          "after": "54d17563cd25a64ad52018479a4d7fa77f77465975d0fe0e5d86d05c2db246d6"
+          "after": "c5330ddfc181cb6db200556f9f4054477c376ff8b6fc589b94fc02466718ce80"
         }
       }
     },
     "docs/factions/emperors-children.md": {
       "before_sha256": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-      "after_sha256": "aaab2f5745a6a1f7e15abd0a7f6bf35bc9c39294638ff45bd1bbcb2ff4c3b240",
+      "after_sha256": "91689731fabac8667333704e5fba0744e0fa178df395ab474cebb34aeb46cfdb",
       "owners": {
         "@document": {
           "before": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-          "after": "aaab2f5745a6a1f7e15abd0a7f6bf35bc9c39294638ff45bd1bbcb2ff4c3b240"
+          "after": "91689731fabac8667333704e5fba0744e0fa178df395ab474cebb34aeb46cfdb"
         }
       }
     },
@@ -116,21 +116,77 @@
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-      "after_sha256": "0053f43c17aaeb012bf00aed10c61cfb6e6173578953bd1302d5563fa617a01a",
+      "after_sha256": "58daef19a4b8a77d14cc4579e224ab1ce7f1769b1a833b71fcd48a587bebdf60",
       "owners": {
         "@document": {
           "before": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-          "after": "0053f43c17aaeb012bf00aed10c61cfb6e6173578953bd1302d5563fa617a01a"
+          "after": "58daef19a4b8a77d14cc4579e224ab1ce7f1769b1a833b71fcd48a587bebdf60"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-      "after_sha256": "767af4a3282381fdb346f72df9c2c3ca75b6ca3420fe2f77fd5b91e7f1101d60",
+      "after_sha256": "eb30695ff31b7a2765acfe8bc0d3cda48ab97805b1054fc1d88917160202c979",
       "owners": {
         "@document": {
           "before": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-          "after": "767af4a3282381fdb346f72df9c2c3ca75b6ca3420fe2f77fd5b91e7f1101d60"
+          "after": "eb30695ff31b7a2765acfe8bc0d3cda48ab97805b1054fc1d88917160202c979"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/active_player_boundary_history.py": {
+      "before_sha256": "91a378e54ccd4adf9e336a30deb6ab9e5ec1d598820896d667bb9dd7392ad931",
+      "after_sha256": "b4790895d3af53aaa8de85a851d9810af7289b3780db5fe66b381f013c2b0439",
+      "owners": {
+        "_fold_scopes": {
+          "before": "e7bd25f04638211c8b4ae341a1b26d6b3a63942d63a23268ec5bde100eaa0e31",
+          "after": "a4c623200c41c62282af2c7f8cc1247a716132f1a76262fb0226197020df04a7"
+        },
+        "active_player_authority_before_event": {
+          "before": "593073811c1ab5775c6ab0640377df8995dd344540109cefac72c46afa35a8f0",
+          "after": "a2d64a0630972785daeaa088a192f9e9f7f7553481d31414de8f3a24e3aeb96d"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/additional_model_fight.py": {
+      "before_sha256": null,
+      "after_sha256": "1eb73441670245e09563def4b6fcf7d6159d171c5527150615205a4040d883e3",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "d739ea1604c98bfc570e7fc23ed9caa6ad7825981215c83ec7e24ba4fd8bb34d"
+        },
+        "AdditionalModelFight": {
+          "before": null,
+          "after": "bc8d0d37b876bba6c5385267bb8a36062459ac888b3fedfddbffc5cceb57f171"
+        },
+        "AdditionalModelFight.binding": {
+          "before": null,
+          "after": "499eb400519505724d7245b7c13b0a64faa9edf0f535e847eae4aa4c0d61738f"
+        },
+        "AdditionalModelFight.candidates": {
+          "before": null,
+          "after": "9fa8663b35073b89aeffa5fd1f5f5c850636145967e0b0ccaa3581dfd39f67eb"
+        },
+        "AdditionalModelFight.resolve": {
+          "before": null,
+          "after": "b7ef722ff8aed10f136fd1501be7ba12be699e4713afbee42a18f773140cc4bb"
+        },
+        "AdditionalModelFight.templates": {
+          "before": null,
+          "after": "5eda5569e31432a42e6f78202261e6d736c35165834cd4c1142628081dab4f4c"
+        },
+        "additional_selection": {
+          "before": null,
+          "after": "33fecdc3329dbfdbbf203f07c330a36c59225c23f904af878bdf21e71e3aa28e"
+        },
+        "engaged_enemies": {
+          "before": null,
+          "after": "4ca6846795bbe0c96c8771dabe2b376bd61251ffc7f1c06f5752abde426b3501"
+        },
+        "validate_additional_fights": {
+          "before": null,
+          "after": "fd584255baca7169a1087e2a3f0dcab31b8b5bf80ca957b538adc83a2760b3a1"
         }
       }
     },
@@ -141,6 +197,38 @@
         "_generic_additional_modifier_applications": {
           "before": "c45c80aed4f23f26aff08006270050d1b5caf9ba4735d315dc374d0a3979c7b6",
           "after": "b78b233e533713729abf0e09aa3898dea0fe752160886cc4714d204db86b9acf"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/charge_effects.py": {
+      "before_sha256": "9b678110bd97b9a738e7c54a12c491da68e98512a61199ef4a97f306e9713f06",
+      "after_sha256": "deea488e65928267a783dd3a791c0492ce5720bab3aec604057e323c14bef086",
+      "owners": {
+        "@module": {
+          "before": "a19175d2ba4d8ed2a396463c27157fc8fb77bd341e746ef355190c8612b05651",
+          "after": "feba0ee5666e930efa441c42caa107c0fee9ffd93d392a68639644189efadcbc"
+        },
+        "charge_after_disembark_allowed": {
+          "before": null,
+          "after": "9d7c1cea9e60c342c6c362fb10ea0ad9eeeddb389aa18ed49c6cc1eb816f2a00"
+        },
+        "disembarked_from_normal_move_transport": {
+          "before": null,
+          "after": "ac9d4301e9fc2dfbfb6e62012aac6a1e28d2a25832309d91ffa4194390c06b5b"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/charge_eligibility.py": {
+      "before_sha256": "749a7a8ca005dd728c062f5726c048e4f8560ea05f0b7aa75d5a567555d7c814",
+      "after_sha256": "2d46c79e6ced962b18e1b0687de5f6ef1b0ac9d02a04b6eb382739352f4346f1",
+      "owners": {
+        "@module": {
+          "before": "7d5c77139b2d63d3192c8429f13cd08f80524b201dd92d4107a8f4bd1d29161c",
+          "after": "bb341667967a9da4cd3059b6665cb9e9c2d4864f2cfe767091b8bd0a0ea8e4b9"
+        },
+        "charge_unit_ineligibility_reason": {
+          "before": "1902d91d8b4bff2a85fc7e08e20745d79c91547f378e7d46116278a60a4a9232",
+          "after": "6c1719ff8b9f1ab2c017ea04bf4326a72dcd1a127d7f22f3030e7d8461a147af"
         }
       }
     },
@@ -336,21 +424,21 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/enhancements.py": {
       "before_sha256": "f507641465af8469656956553e508f278833e438346d1ef77b9434031a8281bd",
-      "after_sha256": "6d6baf6a3e0c3ef9db73ca4f8e997c6027f97c09d9776854d9d72fd8c282891b",
+      "after_sha256": "7a1d9d390ce12a0d42cf0a35e6a0f62e7c1c7f989d9fd8162f03024559538bfb",
       "owners": {
         "@module": {
           "before": "b73afc5d9c514f0626d4f51c708bad9719368e90f2c3116ee8cd367bb971d276",
-          "after": "b0524cd79d98a6cde54fec7d259848298264275f95d82483639f8bfc987b5ba5"
+          "after": "654f653eb22e53ef1c4fae0e396f427092344a890eb386ead71d7457ef055cb1"
         },
         "runtime_contribution": {
           "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
-          "after": "f84c63038a4808727e819862efb9e4cca940daea1c16b9f4203a51627a3d0187"
+          "after": "74a631060d39f44bda4c599666300b4573781f559eec90ad0a89a4a40bb6e6d4"
         }
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/rule.py": {
       "before_sha256": "b4329997d91d874db053ee9c751e95654a26d511f7f1f30cac71bd457d21d740",
-      "after_sha256": "7aca102508344a4dcbddb13fd48fe80f70c04ceccb488f8b8f48c9f53c66d61e",
+      "after_sha256": "918819a4f5a29c8026e928b6edcd2135bac547b2794bcbdfd32d8c4f38972677",
       "owners": {
         "@module": {
           "before": "6e1529b02c7b2e6881156b97d8d77b88db096366ed8c219122c7fb27d705268b",
@@ -358,11 +446,11 @@
         },
         "_binding": {
           "before": null,
-          "after": "41d7541a7010fd382d2559f3a8ceebd84ed114edc10109ae2ffb3db5087e4740"
+          "after": "916fefe1475d4884b1f96df85489d0fb21f1991121016b88f138fbd9d036abf6"
         },
         "_profile": {
           "before": null,
-          "after": "7bad962b278e6df80da442f3945fc36a5f9dfc85f30a5cdfaae2a242759f1eb1"
+          "after": "fe969dd775d828d49b4fb3d73b7104670866d379cd2ddf4ed800a321f5f79927"
         },
         "runtime_contribution": {
           "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
@@ -402,6 +490,20 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/rapid_evisceration/stratagems.py": {
+      "before_sha256": "cb4d1cb2072bb9c93e49f8bd5997293e5e6178c787b29cefc185934ebf307927",
+      "after_sha256": "92dea66b5e05ae4db22c9db597a839331452dfdeef9bbfc0b610379a4b1ce9a0",
+      "owners": {
+        "@module": {
+          "before": "50e10cae307c4ea8fb7a144c7351450003760d8c9f5e1f312d6170e3948d9080",
+          "after": "8faf2ca93900d672cb97152d91ab24acad9c6b5497c0240f517213adf05f7206"
+        },
+        "runtime_contribution": {
+          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
+          "after": "d7c3453bfbb19407795dba8e90db5916ed964fa8c10adeb61e9a52a3a64e8c74"
+        }
+      }
+    },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/goretrack_onslaught/infernal_infusion.py": {
       "before_sha256": "2555d571b3d126127796ce7b2f786a83fa1054c538bf85ff95ca00c14fc7e714",
       "after_sha256": "711f0c9e1850d5cc45ec63b9db8de98c8b26c69f2a2c40b7e72917a1ee9f550b",
@@ -421,6 +523,84 @@
         "infernal_infusion_binding": {
           "before": "aefde23c259c82a0da745bd767b6b5e12c15d0bc94c2654df92d0555713db5b7",
           "after": "31d172d265b1deeb44dcd767178ca92cfd7567a980de33f0f20ce19355768ac0"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/fight_activation_completion.py": {
+      "before_sha256": "280ef09867592a8825f3ad1dac5cdd313a98471fc4126a32d56bc920763f619b",
+      "after_sha256": "422ccdec8d17b6e6e68df40ee0992735d1f6530c53c08111dcb5db36d2d7f8ad",
+      "owners": {
+        "complete_active_fight_activation": {
+          "before": "4dea9b2347f5ffc1740a6265b7d892a5d32849a41c563473727fa1c8dc4bdc1c",
+          "after": "dbda0b9d98a4bcc1c48f99e09d9044a4e0602311089e53f5f87cd6ae06f4fa49"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/fight_activation_history_integrity.py": {
+      "before_sha256": "6a1fdec179bc815e0a4088d8a642db8bec60c4a024af94199713fbb9eb78862f",
+      "after_sha256": "9e82354f5ddc474334aca496a8c9b6ab9b05ca40b219b73e6c52aa5bd1c1f4f4",
+      "owners": {
+        "_validate_activation_history": {
+          "before": "7332ffc2b4f2810d3d4944325a86ff4fcfc78a1a54899f8c0f54ed83cf71c4a6",
+          "after": "207911b016913c7e3f14de609b6edcbca9fcd2994d3ae5f096f99f7a0cea6cdf"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/fight_on_death.py": {
+      "before_sha256": "9c3cd89a8d14721a8731550a91b771da9700de3428c47907eb04f90a662cfbd4",
+      "after_sha256": "1b308c74582ef71653642f205836929ab165a129e1153ddf2b21581813ae3b3c",
+      "owners": {
+        "model_has_fight_action_authority": {
+          "before": "0a08c78c5ecf4e6e2145317e2ec7972a224b6b2a048313f0c5f00252cbc1d2f4",
+          "after": "6ba347951c1e543a5b8ea9f16028bc3e715f7648b9e074653f08b0d22c8c700d"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/fight_order_records.py": {
+      "before_sha256": "3f76779e11e3233dab2bbda189bc1e43f8d4934da65590a67a5620da95d9e2cb",
+      "after_sha256": "41d33de1809c5e67789b892abbc2ec531486a14c3c1ae521f1ea2bd33152e67d",
+      "owners": {
+        "@module": {
+          "before": "78ec77db05a43866a7c4540040b59b7be9594d38bd074436309a3528b30e21a4",
+          "after": "00ccda2f2f55fb2a72576c06ccbf5265c50faf8c2f44f0fd9b03bc1819b176d7"
+        },
+        "FightActivationSelection": {
+          "before": "e1c8a26c6a918ff7308016e1bd5f2747e1eff89659a814087e2fced588b5d45c",
+          "after": "36ed0a72aaf860a91af4afaf0f58d9132f9df55c04e6dda65b4ace220b97a7f1"
+        },
+        "FightActivationSelection.__post_init__": {
+          "before": "fe6c34537335512efafa59ea0a6d4be652be553c220b10f1cd5dc684e1936a7d",
+          "after": "e6eb200627360e416e0717d3e0c2b6775f62f84f5f9a5b3d27e759d8bf522f6a"
+        },
+        "FightActivationSelection.from_payload": {
+          "before": "7a8ad6c38d6da1dcda2097d98c3bab5cf2d6b3b33316e9a8b2587e72a22e4b52",
+          "after": "d9075c2f6121d1b99e74f2cfb95039b7827a27f936500fd271698065d29285d2"
+        },
+        "FightActivationSelection.to_payload": {
+          "before": "bcd24f4a92d499150fe4b29f550b2f3d15dbefebf859aa7b0ab0b1fdaabeaf4e",
+          "after": "8b963118c25ea2dcba22b130e64cd10e23cc0e80ba36a200a170cbea3e6d3172"
+        },
+        "FightActivationSelectionPayload": {
+          "before": "dcb70806aaa4d2d18fb25a4b4d46db23ffd306f59ac2594b078a0925de5543fc",
+          "after": "3d0c3bb397cfa480378c5ed0f9a5e8a5167bfc293c92ece454bb6549e13b6b1d"
+        },
+        "FightOrderState.__post_init__": {
+          "before": "0528780142f7ed02ea059dc5376791134dfe94e0d38614e1ec2523eca2da576f",
+          "after": "636084095cd8bad1fa0885833815872e5d1c3c2ca51ddd8b7a3792cca0ed1a38"
+        },
+        "FightOrderState.with_activation": {
+          "before": "9a09fdd96d5cfa7c9eef939286720a8e496fc1a46d3b80da8d2a80654843d745",
+          "after": "31439b0c64079a68b0b92a022411eb3cb19deaffaaa78cf09bf5ea5d206f9fef"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/fight_rules_unit_melee.py": {
+      "before_sha256": "24611fcca8e160d011eadb53863a34b2d13e84400e244a260b86ccc6201b1689",
+      "after_sha256": "a50f7ee522a9eb81b8a2cf471ccd571b335ae815c60e2716df9c06063a1c9cba",
+      "owners": {
+        "validate_rules_unit_melee_declaration": {
+          "before": "9b238c48b4249e10a3e2a81a0728adb4b8238e791b5f495f1ce5bfaa139b42b8",
+          "after": "74302eb3d3b3a202b5633161f147f2ea40199a7580dfe7619dcd758ed97f594e"
         }
       }
     },
@@ -458,6 +638,16 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/lifecycle_state_validation.py": {
+      "before_sha256": "ca333ae5f8daf2f85b4e390af6cffd7b4f7050c0f781141540c3e89c52838b3d",
+      "after_sha256": "9d487a69249b941df7c3c6a972150998049586631776b2fcf8c8358ca32ab174",
+      "owners": {
+        "validate_fight_phase_state_consistency": {
+          "before": "dc9a4542d3a237f7a821bdbab600420d7eb468073d02433ab806c126151a42c9",
+          "after": "7ba169a58234b93bd7c2b12ce23751ac4d803f162c72e7e1d8c3cdfdde32b4b7"
+        }
+      }
+    },
     "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py": {
       "before_sha256": "5f9253974967f51748ab7162a4928542a6e4571f5dd5f98c00b875e547b51deb",
       "after_sha256": "1774577452ac98a69d25914f67dd1afe371e2cb7cd00cdba14e5f0edfc0d2673",
@@ -473,6 +663,16 @@
         "validate_restored_stratagem_timing": {
           "before": "7773e38a0ce66c14c4e5375739fae540ba87943b6afe82d29b46aa847bbc052f",
           "after": "d58dbb74874412807bc2af7a572ccaaf1fa472347a620f09e029526666a820ec"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/melee_commitment_history.py": {
+      "before_sha256": "5a23fe021ac85253007057de96e92cd41bee3fa64f95ff5bb47068d5c38faaad",
+      "after_sha256": "f9e53307ba1edee9431019d50482328bda1f5fd7c2e50bd62eebea6b18a4be63",
+      "owners": {
+        "validate_melee_commitment_history": {
+          "before": "308a248d3802bdb6fe5ac4347a096589852b39aace346be1d0fcc42f642001b4",
+          "after": "5ec629f17b3bbfb391a7fc75fb6b9079262cce0641eed12d095e25e91ef9a935"
         }
       }
     },
@@ -512,6 +712,24 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/normal_move_history.py": {
+      "before_sha256": "fa0ca4f925d84710129b1a3cfd0486d26a81198c79c9a2e95cf48db196440136",
+      "after_sha256": "b13c1a5090962c0b4842cd4366803663d20d9ab9df291dbbc16f1300c4482db9",
+      "owners": {
+        "NormalMoveSourceKind": {
+          "before": "3f8fd960efcb9eabcc363e7c17a2eaf2dae633546816854b53ddbb6656b4091c",
+          "after": "f84c85faf9e10ba53474591ca5d998435714d6d83d0359c8f99202d1168863d8"
+        },
+        "normal_move_from_completion": {
+          "before": "e41d61eac54d43f6245bfe66a057eb220f34f9fee3be67b297607a065137991d",
+          "after": "b2dd04359d47888a0e60a66ad38a78dc7265c6f4af13b6156c9f03dc9ca8c686"
+        },
+        "validate_normal_move_state_consistency": {
+          "before": "f2ca1c7733405b5e87e5cdf79e136a73bd92996d6af8117be270a2f39917d104",
+          "after": "bfbf269598e47a374d5186d6e22f6af17529abf28a6ab00412f11840ba4e9255"
+        }
+      }
+    },
     "src/warhammer40k_core/engine/phases/charge.py": {
       "before_sha256": "d57da1a97cd58b858ac30a1062ff7549dc0cfea98a93a729bbf2f9ef029082a5",
       "after_sha256": "3c8a8eb0175c0b0cbf9620484d3c7e007f95fbd983d534d8667bb691e59adb2e",
@@ -524,8 +742,16 @@
     },
     "src/warhammer40k_core/engine/phases/fight.py": {
       "before_sha256": "29db039ce449306f6e07da2148af822fa8e72eec8d7b56d5724dcc3733f5add8",
-      "after_sha256": "355508c77053188f98e6f97286755f33f2a037c9774207e4f4f08d9356f5ecc4",
+      "after_sha256": "079605f07af88f1790a2a557bab718124360e2aa3523953f7aa566a268d618cb",
       "owners": {
+        "FightPhaseHandler.advance_forced_fight_activations_if_needed": {
+          "before": "ff0b072258e5cae7b0e00b00168102c24718b7808db209459c2abf0417584277",
+          "after": "368c56703dd5a1773e1bb0a86cfe15804b4b811ca94a89615116db95bc21320a"
+        },
+        "FightPhaseHandler.apply_decision": {
+          "before": "1b6cfa2aafc61f930c1c6d8d94a9e3503292e5943bcda8f36b8fb39cf0953ed5",
+          "after": "0eb1a8dae00d4005231752dab7bd378f2529001488bce1b537f09e18fe9d6f42"
+        },
         "_advance_fight_movement_step": {
           "before": "37a2398720350887e56215380f6493c07f232fc28a3e35d35130979ce5a135af",
           "after": "88a09f244bd0c657c214dc09451b530a46e4d98cef9bd85eef24643070ad53d0"
@@ -541,6 +767,16 @@
         "consolidation_start_context": {
           "before": null,
           "after": "77c1555ca1f6cfbf0ecd732225808ae324b5e6ecf2d7e2234b4772070e7651f7"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/movement_transports.py": {
+      "before_sha256": "315654725599e77a51fa60f9831170d28b4b2bf4be6b7c9204bee16d86c37f76",
+      "after_sha256": "d61136bdf4066de241e14229627ec54df8edb9cc39adddfe368d7cb3c468f459",
+      "owners": {
+        "_disembark_candidates_for_movement_unit": {
+          "before": "7443fdeda0f21ac48f4f51594299eadf6b2689b5472b550ae91e01477519efbc",
+          "after": "db47c507078b1eafaeb2b53074f009aa1100f3cefe3829638b585198b88ef359"
         }
       }
     },
@@ -580,11 +816,11 @@
     },
     "src/warhammer40k_core/engine/stratagems_eligibility.py": {
       "before_sha256": "b0dd7bec1d88b9109ed072a3316cfa98f1891c1f96486569ce41efa9ece1e9a3",
-      "after_sha256": "6e9a87025468995681ae21d5e12250f40990863e092c0e0b0afc5e00dd94ce6c",
+      "after_sha256": "45439612a1e97b2f1e1bf82281e071def12c2617138ab62831e781534949e94a",
       "owners": {
         "_generic_rule_ir_stratagem_unavailable_reason": {
           "before": "022d05a240322b95ddefe088ef43da3876e85b9d4c52a5d303a864dfa7494468",
-          "after": "192aca49806218a54037dc64f40e430e0e44bd73825fa7d2621ec4758a4685e6"
+          "after": "86cc0e81ef7d2b52c75d341f79cf669e43a270171210d6c2161b6640a4e8106c"
         },
         "_stratagem_affected_unit_ids": {
           "before": "f44123d9287ef610293f197392eccab1b9fae647122bc606380b83460550aa6a",
@@ -610,6 +846,42 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/stratagems_generic_persisted.py": {
+      "before_sha256": "e7522d3eec08f65c209f3c8b276e374fe02bd4d74ee58e9272ca8d1dfcb6c579",
+      "after_sha256": "3d78c0be05d9c32567c5169b8a683ea3f7dd833c01e2bf33e29a67bcff031d33",
+      "owners": {
+        "@module": {
+          "before": "65e50f69a66b71766d71b54acb4da8157e4038bda414304b406d55df0d059542",
+          "after": "1ddae0aadd23a8832ca0a1739e72aaa05820ed49aa00de4def32de57f78b1b5f"
+        },
+        "_record_generic_charge_permission": {
+          "before": null,
+          "after": "ad73109e1bd0a2a222e7a3da66cc58248c7b4b492378fdca309624fdec9d66b4"
+        },
+        "record_generic_charge_after_advance_effect": {
+          "before": "77d9e4904995d70671403f4f3267604ad467fe61ba32d2690cd493cde0297b5f",
+          "after": "094413e540cc52c98979f8e07d8670d82dcae916e99e94da201103361f9aeb10"
+        },
+        "record_generic_charge_after_disembark_effect": {
+          "before": null,
+          "after": "8a31945a93145d1d28b409ce256533604ab277e977e46c3fa4298aec228a86e5"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_generic_rule_ir.py": {
+      "before_sha256": "263b75f639694e79a56e31d7e0931bdc7c4a4a78beb844acc9d98a9a48748c90",
+      "after_sha256": "75c2fcc2da4937639f0a2c850a6d048d838a36da7fe8d0ae5670d9d6f1d4ced5",
+      "owners": {
+        "@module": {
+          "before": "a6fb9fe9c709533b7ff7633ba76c94539063dc29455ae9392bc6c8df0715fd06",
+          "after": "3254646a7c00c6193ea114fac1b2699f6a8efbc69a10093ea6c4eff73da2e746"
+        },
+        "_record_generic_rule_ir_stratagem_runtime_effects": {
+          "before": "771026a7a2087a31d27d27cbf967a49c56fc2bfbb831004a75f1442f6f7e7877",
+          "after": "5f3986a473e6b8b3f8c6eab008cc6abd99864c2f523c97132007e96c906379ce"
+        }
+      }
+    },
     "src/warhammer40k_core/engine/stratagems_generic_rule_ir_runtime.py": {
       "before_sha256": "25ba009ffe812123ae37b34211b0a1ded9155209c40eecdcf52e629452ce193a",
       "after_sha256": "d33ca359bc2235c0162477d28ba2ed8df01c546420f9a66c587f8a809b313003",
@@ -624,33 +896,71 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/transport_disembark_state.py": {
+      "before_sha256": "18ebf4017daed657bc4ab6dbc39292791b2fa5a2aefff6bb7a7bf294157f41a5",
+      "after_sha256": "df59094ef1885a8838a295ce82f6dca33fc43a5ab725957624a1e076208c14be",
+      "owners": {
+        "TransportRestrictionOverrideKind": {
+          "before": "68d03372b52c6d2522993a4638b636eff5bf11238cb17dec5bfde8f7f2455de9",
+          "after": "66c8234d8fe6222d47c120159042270cdb7ee7a8fc1054973995105fa6b8f48e"
+        },
+        "validate_disembark_mode_status": {
+          "before": "adce72f6c4235ed9baa61a224a0a3df896fc39669f8e4d40aad18f45fee96987",
+          "after": "4af8f3e7bced1ea7768ff3f9f89d4d6f32887de1fbb1b28dcd7444e56e429586"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/transport_disembark_validation.py": {
+      "before_sha256": "4a650c7f7209b1a9b013c614dedae011fb99e2351f7fc3dca0529fc4742b0bfe",
+      "after_sha256": "0714d004c3c8339b58bf7f4fc24d579004c09f2c5b80f79ecb4813dce51752e1",
+      "owners": {
+        "append_disembark_eligibility_violations": {
+          "before": "06af5659b842fbf966afaa77b579aa680acf78bda62b2202e7901e053956dd90",
+          "after": "04aa6e600faa3fe3348b7da3abb9fa38c3fdd152055aecc76c580577c96ebda4"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/transport_reaction_policy.py": {
+      "before_sha256": "51686f0199e1336705392038e3969ff1fe2cc89b798394e598b61d5736b79a20",
+      "after_sha256": "51b8109354f854ad6a12d4c70f57ba0df8892521e2bcbd732f9ecb6111f6240f",
+      "owners": {
+        "admits_advance_disembark": {
+          "before": null,
+          "after": "49c216bcae298b8bd66fdab630ecbb932a244fa6ce510b56d61cad97586b90d1"
+        },
+        "advance_disembark_source": {
+          "before": null,
+          "after": "6e950268e6180907f04657d00412217ec7db3522822e183e26c093499f2485dd"
+        }
+      }
+    },
     "src/warhammer40k_core/rules/faction_source_governance.py": {
       "before_sha256": "6bb1eb9c43eac17e5743ed975dac92fa9c56ee8f59c826727446d204dd7ba119",
-      "after_sha256": "72d86f108b4357d112cbbbca5c7de64a179c975affa51a52bbd1405a9c4056ca",
+      "after_sha256": "26e61ed632e91b9de3a6055cf5950a8fd8d95d53fded38a033f4e843b9f65eab",
       "owners": {
         "authorize_faction_observation": {
           "before": "ffa6bde2e8dbe96e70782011f2027fd32f535efd6ebeb66bf96df03227d2790c",
-          "after": "1cd6e28104e6489d8ba8a87271c65222aa49c1c2f24f77d14dcc070cf510501b"
+          "after": "8951d2a5a8986aba6cd12f38560355d60751eb8451d3ee2baab2cf8765727de5"
         }
       }
     },
     "src/warhammer40k_core/rules/source_authority_registry.json": {
       "before_sha256": "b54e62e38e4684b7ed0a60d331378e901f10458602f9957c481dc56eef481194",
-      "after_sha256": "74f7d4e8765dc7da2ae6e6e8c6bffa2717d37d6c0aff6a2b859d6c7c47c90a0b",
+      "after_sha256": "05c439523186a4725b7f119a2854861393b4c328eac8143c9964ef71ab485982",
       "owners": {
         "@document": {
           "before": "b54e62e38e4684b7ed0a60d331378e901f10458602f9957c481dc56eef481194",
-          "after": "74f7d4e8765dc7da2ae6e6e8c6bffa2717d37d6c0aff6a2b859d6c7c47c90a0b"
+          "after": "05c439523186a4725b7f119a2854861393b4c328eac8143c9964ef71ab485982"
         }
       }
     },
     "src/warhammer40k_core/rules/source_authority_registry.py": {
       "before_sha256": "e7002b0252db4551618c308e9211bcecbf720083ec1687aec6b51877a21084e4",
-      "after_sha256": "9a321453bfabf5bc4cc8cab78f04d1de5da4587f273a266339a1897798f4d311",
+      "after_sha256": "505c74cf1827b081157b4c10e6c6d628e40fdb181e3dd48b6c6385ea34eea52c",
       "owners": {
         "@module": {
           "before": "b950bdc1fac0ca2b1b9e35cf9afbd5b7ca8c4584d4a3565d71a8ecc0e2873f9c",
-          "after": "ed41d5461f2f0eaf0ab2b876c9b3a8d51f3571a7ec10db497e5c2307d6713bc6"
+          "after": "6d1812ce2d34de3c1cd7bf5c7e71f9c11213dcec4fc7082c6762eb65cd28e155"
         }
       }
     },
@@ -664,13 +974,33 @@
         }
       }
     },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-rhino-catalog.json": {
+      "before_sha256": null,
+      "after_sha256": "e9fd3e098e7a036df3d52a19b6ce45aef46a944cab82b8446ece1786bd4611b7",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "e9fd3e098e7a036df3d52a19b6ce45aef46a944cab82b8446ece1786bd4611b7"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-rhino.json": {
+      "before_sha256": null,
+      "after_sha256": "380214bd63fe7c66d727a399e8864966fcca622fa516d4d337a9fcca4c62f89e",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "380214bd63fe7c66d727a399e8864966fcca622fa516d4d337a9fcca4c62f89e"
+        }
+      }
+    },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_additional_v1008.py": {
       "before_sha256": null,
-      "after_sha256": "ea88434722defc8b3a8dad294fcc3a98046894b46a2a9c39d5d577a7d716da0c",
+      "after_sha256": "0c435eda7f4c51209653280a6f6547dcf15478e8cb2c72a158d91ace3c5b215e",
       "owners": {
         "@module": {
           "before": null,
-          "after": "b1988f7a677ad9e120619b50ac4789f3190a4c76aa2ae036cf92643f488a82a3"
+          "after": "52028b2fb8779fcb33fedf6cca385c5acfda440c2070560c2e74bc3f40021e46"
         },
         "_validated_capture": {
           "before": null,
@@ -682,7 +1012,7 @@
         },
         "detachment_catalog": {
           "before": null,
-          "after": "05fe4fbea3eb355b19d45e77d6b4efb7d0f28b0a549fa1f3548ea7fbcd1a966d"
+          "after": "a31c946373d6390c82a8cebdb10b64c6456c49731db837fb929ea0697f0d7695"
         },
         "faction_package": {
           "before": null,
@@ -704,9 +1034,35 @@
         }
       }
     },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_rhino_v1008.py": {
+      "before_sha256": null,
+      "after_sha256": "64559ac7a05cb298f4e43addfeb2f94b8058210714f41dddca2932f44e874f73",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "397966405083540eee255f2f2aa447ef339edc85a4db65ba2c11adcda9459db7"
+        },
+        "_artifact": {
+          "before": null,
+          "after": "edcad705c935589899111c0cdac1d6dfbbbd0d7a314030365b8e63b2ba8661bb"
+        },
+        "advance_disembark_grant": {
+          "before": null,
+          "after": "9ae8bebc63a8e268191731ee1fcee6137fc0e5dd8d123e754daff9256e904475"
+        },
+        "source_audit": {
+          "before": null,
+          "after": "5ccf5cdeda5928a12c860ad8d829d45d16f1f8a0a8fb1a5d2d3208bd07ac3f50"
+        },
+        "with_rhino": {
+          "before": null,
+          "after": "b864ceee59fbd1f21176b19ff9f6b8dc9c9119698dd7e17907cd3756ea94b2f0"
+        }
+      }
+    },
     "tests/code_quality/test_generated_faction_docs.py": {
       "before_sha256": "3fd49085d6c8b26ad45b009bfeba436da0f335ac2a4134c0f0ef5c14de88e6c1",
-      "after_sha256": "07cd72687e7c34763b78b27c528e1d6018a7bc9040678522d68245ed98447a0f",
+      "after_sha256": "857e9e183481d6468a908ecad27619c78014a48fef06dea44879f4c0f4cfef4a",
       "owners": {
         "@module": {
           "before": "498cfb3757ee927602ef46eb57dea02198ed4daf2570fa0af92ba1a1c67377ed",
@@ -714,7 +1070,7 @@
         },
         "_verify_december_ec_support": {
           "before": "f4075f46146b55028c8e615b56f2fda0cb0f918bd9626c4c3ac69946f52b3a97",
-          "after": "f19425d030018f95636976caed01bf04aac226626036060db8b182c34a90e3b6"
+          "after": "b8e554b4f2ab20957633fe366a050177d255842e97300e9d1bf166e055ded1c8"
         },
         "test_december_carnival_owner_and_capture_drift": {
           "before": null,
@@ -728,7 +1084,7 @@
     },
     "tests/factions/emperors_children/december_muster.py": {
       "before_sha256": "cef1603dc49019c0537b6985a3102f3893b16313d61a404d3a2df440ea117bd4",
-      "after_sha256": "a93a0d018c525ae9fa91385039ba9eae55d6a3afc8539ca6b2e943e01d8b8410",
+      "after_sha256": "6d0766c3e3c9283dae80731128f4e6d101f5a61f34469ab4b3b9302d1e0a4941",
       "owners": {
         "@module": {
           "before": "887a067fe1683b694da6e55f8894542c828aeaa6fdbb0b3907ee93c764c2f8a8",
@@ -749,24 +1105,36 @@
         "paired_config": {
           "before": null,
           "after": "82ca7f43471b516d55f03666eae05098aff9c887e83fc344e2f1f73c5a881e2b"
+        },
+        "rapid_transport_config": {
+          "before": null,
+          "after": "c9924994ff8f6ae5950f665fa49a4d0e299c9522c3d907bb5f522a129b7b303e"
         }
       }
     },
     "tests/factions/emperors_children/integration/test_december_muster.py": {
       "before_sha256": "4ea94bd56ea5fd702da45a875bc95b1524bda1f0f34ab02043f33df25aaf9fb1",
-      "after_sha256": "388b4132955337a436c7ca98009f31d14728c6eb37ed7916f4616812e694a040",
+      "after_sha256": "0e41dd68ab66f544da92af6465df785afcf0f07185824fb76c95f9349833148c",
       "owners": {
         "@module": {
           "before": "22644e6bc74066c1dc9d2a84c791d88c67d3599cf248b4bf8691020c313d62bb",
-          "after": "0430344f98c1069d825a3b6be5b67ad4991fe56dd63f256f800a4df9f8990129"
+          "after": "1c9c63f21bdd7333fb88c9516092d8a8486d5e82b7a0b60ea7828b7ad3b37ba7"
+        },
+        "_complete_rapid_disembark": {
+          "before": null,
+          "after": "f04e316dbd758b5cddccb42bee2ea8f3421af60e99481588ce742dec037fde50"
         },
         "_play_two_rounds": {
           "before": null,
-          "after": "fa17e028664ca13b108ca7214a2974519a7f7e5eec4fd77c4ef27a094391053b"
+          "after": "ccf66a9327384916ea07adee2665c8fc0e95b62b25d26f097e0362c997537b16"
         },
         "_pose": {
           "before": "bf716cb7eed4247b259449da1c5b667072094fffa80e76d9e80de173143f4dd5",
           "after": "daf32176c28946e9807e65a312fa9b2e41de967d6c474ebb8355eab47ad0ce2b"
+        },
+        "_staged_positions": {
+          "before": null,
+          "after": "adfeed63bc30cb925dc08b12e2ded55068ca34e1fbdc3bfb66f3a556e0e5a2d7"
         },
         "test_december_ec_muster_two_rounds_and_exact_replay": {
           "before": "e874ee8d1fad109a59c386887c0cd9ba9a020657f1e2145e503d9086c1d5c76b",
@@ -776,6 +1144,10 @@
           "before": null,
           "after": "3591be35dabd8a7d675a27e118aabd4797b709f94e9c0496665a61159d131046"
         },
+        "test_native_rapid_transport": {
+          "before": null,
+          "after": "753c93f4b7f2bc5dfcd02701534c73ee5955f2c54a27dc759679306f77e7c643"
+        },
         "test_peerless_two_round_restore_and_replay": {
           "before": null,
           "after": "0c23c80effa412c1a27d4b3a7b185ef599147c4d20dfa1b404e1440c15d1c1ad"
@@ -783,12 +1155,16 @@
         "test_rapid_two_round_restore_and_replay": {
           "before": null,
           "after": "759738ad310743f825b7135c41cf2490d740c5b15aa0f5266e6b50af4d0568d2"
+        },
+        "test_rise_native_bearer_melee_restore": {
+          "before": null,
+          "after": "a7a1e1c4ad18b47c694cd5c7dda0d18a480ca8bf441d64d47cb8354dbeb68e71"
         }
       }
     },
     "tests/factions/emperors_children/unit/test_december_cards.py": {
       "before_sha256": "803b9e620e6a87db9b555d6af8e0d5e9759da83507a848e1e22439811c899771",
-      "after_sha256": "3d04e29fb2c6b5a8fab20eb934f8757d8cf403d6a915e7a11e786c2a30d5e7f5",
+      "after_sha256": "f6c7f1503199b0364911b88ac418f5b376cadad6dbb47bd5cf70802b443fda9a",
       "owners": {
         "@module": {
           "before": "dac26d8aa203cc61ae9d4d9167c426f76fc4a63bdddb6bb5cc067f43e24ac46c",
@@ -826,9 +1202,13 @@
           "before": null,
           "after": "b2712cae0dd3ed4e95ee7088c1d66086b7955a4a6034f6dad4680f74a21a4252"
         },
+        "test_additional_cost_and_operative_text": {
+          "before": null,
+          "after": "893d02b653d9b794d2e8246896180d2fb21dde690c6b0fee573f2a064f1fb8c6"
+        },
         "test_additional_source_identity": {
           "before": null,
-          "after": "36e7bf3873f72a600573509bd837863d8be5b7a6e90d4f62c00a21cbf75bdfaa"
+          "after": "5ddf898e7d355f62ff0e72c2b11ace04fbe05568893e9a14b23561372ff66efd"
         },
         "test_blinding_speed_once_per_bearer_and_phase": {
           "before": null,
@@ -866,10 +1246,6 @@
           "before": null,
           "after": "296f641749aa9cc8bf6849b3347705fa20471ce0def2cbba76466c68e5f8d4f1"
         },
-        "test_peerless_cost_and_operative_text": {
-          "before": null,
-          "after": "e3ac60cb58b7f054a6251a7d19711009af639d745ab816bfc53e312f3eac591a"
-        },
         "test_peerless_requires_charge_and_scopes_choice_to_activation": {
           "before": null,
           "after": "11432e3ecabecbfe10981f2c203eb8ba09d784d0adadbff8980787b3158255c5"
@@ -877,6 +1253,10 @@
         "test_rapid_disembark_scope": {
           "before": null,
           "after": "a6a4c04560aeb7e3612db3232f212a94c37326c04a4df2f7156e68dd9ba7c97f"
+        },
+        "test_rise_bearer_only_after_ordinary_activation": {
+          "before": null,
+          "after": "40f5848d27674af24112d39ae0df1aa728c0220d75e844ef7ebce3371858f66b"
         },
         "test_terrifying_spectacle_previous_turn_range_and_serial_tests": {
           "before": null,
@@ -886,7 +1266,7 @@
     },
     "tests/factions/emperors_children/unit/test_december_rosters.py": {
       "before_sha256": "0517eeb53a99509df7ca4a2575d2051105a8e7027d072c853455185363b55fc1",
-      "after_sha256": "3da19e85eca05170cac9cbb41e3ab746fa7e941806094569b6ffbe3e473cb1e2",
+      "after_sha256": "6887173ab950a3a89d8d8bf1b140dc160903e028970cc6bbbbcaaaf8df8f2854",
       "owners": {
         "@module": {
           "before": "4160992c9068426c37ae7361f435af9e693f039346e2726ff6e4c604129d4288",
@@ -895,6 +1275,14 @@
         "test_december_prices_do_not_authorize_rule_execution": {
           "before": null,
           "after": "437ca3346f31833c51dbf7632d12187a83761ec29ea2b8fc6a9b3185993320d6"
+        },
+        "test_post_advance_disembark_rejects_fall_back_and_forged_source": {
+          "before": null,
+          "after": "da9402c8c88e7fe7745a2fbf10d5e7be93e4a43fd7ec2dbccf08bbff8e421935"
+        },
+        "test_rapid_rhino_manifest_and_price": {
+          "before": null,
+          "after": "c4662a9d4defb2bc4a99528cdaa9ae92d022ef194ea0ae0163847588e84b8e12"
         }
       }
     },
@@ -934,11 +1322,11 @@
     },
     "tools/emperors_children_support_report.py": {
       "before_sha256": "4a516e28b3f604f209b40bba66b70dc262afbea975ef96b3141010d4ebc088b5",
-      "after_sha256": "78378897baafe3081fee43a74bbfca54296628a49ff1b0fb1d140c8caa4cd65f",
+      "after_sha256": "189ac0538aaf6e0ccc521026548597ae8297678ebb34826917ce6cde88543f20",
       "owners": {
         "@module": {
           "before": "b70a25e60f01c10d2b0bb0631d8ef10dcf43342f4ca8a4455f6fd22ec5a95cde",
-          "after": "c9e9e09421d2e3f2f476c125b4870f258c644304497abb17dbebfc3700e74375"
+          "after": "e20998d4ef304d3c455c0762d788547ec5be034b98df42247f2e24467c9741c9"
         },
         "chosen_source_options": {
           "before": null,
@@ -946,25 +1334,25 @@
         },
         "december_card_counts": {
           "before": "e178d607e1628c98d09bb07f76252dd83f079adf5419c983597ffabcf17c8ebf",
-          "after": "953da5c0afabd06ba5ab97b6e3434fe7d38229ecc787f6e29617d578237e272d"
+          "after": "17be9651787e3e194775a4d35fa5a76630d6a3e7a7772f9a3449014b924aef43"
         },
         "december_source_summary": {
           "before": null,
-          "after": "b2e22e263bdb99ae85a2cfb88e3d2a5064e9cce104c18991fef0a5e58a11c204"
+          "after": "6951edb12d1feabc27600267d7155f4a273b91bdb9a85a41f03c28354ec2181f"
         },
         "emperors_children_semantic_snapshot_markdown": {
           "before": "bb8fb3c26e25f76d329d9ef1e750f764f87ad895526773668c2013fbc83b6c25",
-          "after": "fce26127018525b1e45aaddfe8f81c668c0b8a1a1466c5018e007ce24ea1e2db"
+          "after": "122388663c01f046476a66cae59af7e85dfaa897d46591b04a049139d6487ce2"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
       "before_sha256": "071593ef3bffcc7f8934ea75c31f910109e225df61bd038302888372dce62ca9",
-      "after_sha256": "fe0de1a6ea449f8c0ae79570729cf92e6152c0a660424d68f20d12c86ee5501e",
+      "after_sha256": "574d870bf87b6cbb7f62a39832004cb85aca84c7f0860069df68bf75fc70a418",
       "owners": {
         "_emperors_children_december_support_rows": {
           "before": "ab45171f9eceeac21f4a6a7b7bd1c4d3612599d0bdd8c1ead740bb070b5cebf0",
-          "after": "5941f97d532e803819902b4acdd37816960445d8955d134c43774c236e62c02f"
+          "after": "a8ebc451ff158bcdd90f0fdda7f8d22e00346c57325fc1ccf36db8eea675595f"
         },
         "_faction_support_markdown": {
           "before": "029ebfd61a480e985044d4a6ad9fc4d65decdc6226fe42be4e7e59b375735240",
@@ -1120,6 +1508,28 @@
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
+    "src/warhammer40k_core/engine/active_player_boundary_history.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "order102-active-player-boundary-history"
+      ],
+      "selected_families": [
+        "fight_selection_reconstruction"
+      ],
+      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/additional_model_fight.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-rule-branch"
+      ],
+      "selected_families": [],
+      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
     "src/warhammer40k_core/engine/battle_shock_stratagem_authority.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1129,6 +1539,26 @@
         "shock_reconstruction"
       ],
       "rationale": "Verify prior Charge and Fight attribution, capture the enemy radius and apply source-specific shock modifiers and test replacement during play and reconstruction.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/charge_effects.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "movement-rule-branch"
+      ],
+      "selected_families": [],
+      "rationale": "Authorize the disembarked unit only after checking the source transport movement and the scoped charge-phase permission.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/charge_eligibility.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "movement-rule-branch"
+      ],
+      "selected_families": [],
+      "rationale": "Authorize the disembarked unit only after checking the source transport movement and the scoped charge-phase permission.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1265,6 +1695,16 @@
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/rapid_evisceration/stratagems.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-detachment-runtime"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the selected rule or bearer through existing grant, modifier, conditional reroll and RuleIR Stratagem registries.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/goretrack_onslaught/infernal_infusion.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1272,6 +1712,59 @@
       ],
       "selected_families": [],
       "rationale": "Bind source-specific charge restrictions, consolidation ranges, optional bearer abilities and recorded cost exceptions to existing phase and eligibility authorities.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/fight_activation_completion.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-rule-branch",
+        "order102-fight-activation-completion"
+      ],
+      "selected_families": [
+        "fight_selection_reconstruction"
+      ],
+      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/fight_activation_history_integrity.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-rule-branch"
+      ],
+      "selected_families": [],
+      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/fight_on_death.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-rule-branch"
+      ],
+      "selected_families": [],
+      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/fight_order_records.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-rule-branch"
+      ],
+      "selected_families": [],
+      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/fight_rules_unit_melee.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-rule-branch"
+      ],
+      "selected_families": [],
+      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1285,6 +1778,19 @@
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
+    "src/warhammer40k_core/engine/lifecycle_state_validation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "order102-lifecycle-state-validation",
+        "phase-rule-branch"
+      ],
+      "selected_families": [
+        "fight_selection_reconstruction"
+      ],
+      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
     "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1294,6 +1800,16 @@
       ],
       "selected_families": [],
       "rationale": "Bind source-specific charge restrictions, consolidation ranges, optional bearer abilities and recorded cost exceptions to existing phase and eligibility authorities.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/melee_commitment_history.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage2-melee-reaction-restore"
+      ],
+      "selected_families": [],
+      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1317,6 +1833,16 @@
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
+    "src/warhammer40k_core/engine/normal_move_history.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "terminal-normal-move-restore"
+      ],
+      "selected_families": [],
+      "rationale": "Limit post-Advance Rapid Disembark to the matching Transport descriptor and authenticate its placement without granting charge permission.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
     "src/warhammer40k_core/engine/phases/charge.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1330,10 +1856,26 @@
     "src/warhammer40k_core/engine/phases/fight.py": {
       "category": "rule_semantics",
       "operations": [
+        "d12-melee-completion-reaction-forwarding",
+        "dark-pact-timing-scope-042",
         "fight-rule-branch"
       ],
       "selected_families": [],
-      "rationale": "Bind source-specific charge restrictions, consolidation ranges, optional bearer abilities and recorded cost exceptions to existing phase and eligibility authorities.",
+      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/phases/movement_transports.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "order135-tactical-exclusion",
+        "transport-rule-branch"
+      ],
+      "selected_families": [
+        "reconstruction",
+        "setup"
+      ],
+      "rationale": "Limit post-Advance Rapid Disembark to the matching Transport descriptor and authenticate its placement without granting charge permission.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1351,12 +1893,13 @@
       "category": "rule_semantics",
       "operations": [
         "order135-visibility-hot-consumers",
+        "queue9-charge-reaction-targets",
         "skulls-beget-blood-shooting-resolution"
       ],
       "selected_families": [
         "visibility"
       ],
-      "rationale": "Bind source-specific charge restrictions, consolidation ranges, optional bearer abilities and recorded cost exceptions to existing phase and eligibility authorities.",
+      "rationale": "Authorize the disembarked unit only after checking the source transport movement and the scoped charge-phase permission.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1377,6 +1920,35 @@
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
+    "src/warhammer40k_core/engine/stratagems_generic_persisted.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-destruction-occurrence",
+        "queue9-charge-reaction-targets",
+        "scorn-the-witch-grant-history"
+      ],
+      "selected_families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "rationale": "Authorize the disembarked unit only after checking the source transport movement and the scoped charge-phase permission.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/stratagems_generic_rule_ir.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-charge-reaction-targets",
+        "scorn-the-witch-grant-history"
+      ],
+      "selected_families": [
+        "reconstruction"
+      ],
+      "rationale": "Authorize the disembarked unit only after checking the source transport movement and the scoped charge-phase permission.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
     "src/warhammer40k_core/engine/stratagems_generic_rule_ir_runtime.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1386,6 +1958,39 @@
         "shock_reconstruction"
       ],
       "rationale": "Verify prior Charge and Fight attribution, capture the enemy radius and apply source-specific shock modifiers and test replacement during play and reconstruction.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/transport_disembark_state.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "d04-combat-direct-status",
+        "transport-rule-branch"
+      ],
+      "selected_families": [
+        "reconstruction"
+      ],
+      "rationale": "Limit post-Advance Rapid Disembark to the matching Transport descriptor and authenticate its placement without granting charge permission.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/transport_disembark_validation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "transport-rule-branch"
+      ],
+      "selected_families": [],
+      "rationale": "Limit post-Advance Rapid Disembark to the matching Transport descriptor and authenticate its placement without granting charge permission.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/engine/transport_reaction_policy.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "transport-rule-branch"
+      ],
+      "selected_families": [],
+      "rationale": "Limit post-Advance Rapid Disembark to the matching Transport descriptor and authenticate its placement without granting charge permission.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1429,6 +2034,26 @@
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-rhino-catalog.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "selected_families": [],
+      "rationale": "Register December v1008 observations under page-specific immutable identities and link the matched MFM records.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-rhino.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "selected_families": [],
+      "rationale": "Register December v1008 observations under page-specific immutable identities and link the matched MFM records.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_additional_v1008.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1440,6 +2065,16 @@
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_detachments_v1008.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "selected_families": [],
+      "rationale": "Register December v1008 observations under page-specific immutable identities and link the matched MFM records.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_rhino_v1008.py": {
       "category": "rule_semantics",
       "operations": [
         "source-record"
@@ -1552,7 +2187,9 @@
     "shock_reconstruction": "docs/performance/current/queue9-ec-v1008-shock_reconstruction.json",
     "fight": "docs/performance/current/queue9-ec-v1008-fight.json",
     "objective_control": "docs/performance/current/queue9-ec-v1008-objective_control.json",
-    "reconstruction": "docs/performance/current/queue9-ec-v1008-reconstruction.json"
+    "reconstruction": "docs/performance/current/queue9-ec-v1008-reconstruction.json",
+    "setup": "docs/performance/current/queue9-ec-v1008-setup.json",
+    "fight_selection_reconstruction": "docs/performance/current/queue9-ec-v1008-fight_selection_reconstruction.json"
   },
   "full_game": null
 }

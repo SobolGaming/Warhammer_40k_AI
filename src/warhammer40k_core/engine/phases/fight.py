@@ -544,6 +544,29 @@ class FightPhaseHandler:
     ) -> LifecycleStatus | None:
         from warhammer40k_core.engine.forced_fight_queue import advance_forced_fight_activations
 
+        for _ in range(64):
+            fight = state.fight_phase_state
+            if (
+                fight is None
+                or fight.active_activation is None
+                or fight.active_activation.additional_model_instance_id is None
+            ):
+                break
+            if fight.current_step is not FightPhaseStepKind.END or fight.phase_complete:
+                raise GameLifecycleError(
+                    "Additional model fight requires a pending Fight boundary."
+                )
+            status = advance_fight_phase_body(
+                handler=self,
+                state=state,
+                decisions=decisions,
+                reaction_queue=reaction_queue,
+                policy=fight_policy_for_handler(self),
+            )
+            if status is not None:
+                return status
+        else:
+            raise GameLifecycleError("Additional model fight did not complete.")
         return advance_forced_fight_activations(
             handler=self,
             state=state,
@@ -650,12 +673,23 @@ class FightPhaseHandler:
                 ),
             )
         if result.decision_type == SELECT_FACTION_RULE_FIGHT_PHASE_END_OPTION_DECISION_TYPE:
-            return apply_fight_phase_end_result(
+            status = apply_fight_phase_end_result(
                 registry=self.fight_phase_end_hooks,
                 state=state,
                 decisions=decisions,
                 result=result,
             )
+            activation = require_fight_state(state).active_activation
+            if (
+                status is None
+                and activation is not None
+                and activation.additional_model_instance_id is not None
+                and activation.result_id == result.result_id
+            ):
+                return self.apply_fight_unit_selected_hooks(
+                    state=state, decisions=decisions, activation=activation
+                )
+            return status
         if result.decision_type == SELECT_CATALOG_POST_FIGHT_HIT_TARGET_EFFECT_DECISION_TYPE:
             return apply_catalog_post_fight_hit_target_effect_result(
                 state=state,

@@ -165,6 +165,17 @@ def validate_rules_unit_melee_declaration(
     state: GameState,
     committed_budgets: dict[str, MeleeAttackBudget] | None = None,
 ) -> ProposalValidationResult:
+    fight = state.fight_phase_state
+    active = None if fight is None else fight.active_activation
+    if (
+        active is not None
+        and active.additional_model_instance_id is not None
+        and any(
+            row.attacker_model_instance_id != active.additional_model_instance_id
+            for row in proposal.declarations
+        )
+    ):
+        return _invalid(request=request, code="additional_fight_attacker_drift")
     rules_unit = _canonical_rules_unit(
         state=state,
         unit_instance_id=proposal.unit_instance_id,

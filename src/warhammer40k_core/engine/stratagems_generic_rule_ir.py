@@ -2,6 +2,8 @@
 # pyright: reportUnusedImport=false
 from __future__ import annotations
 
+from warhammer40k_core.engine.charge_effects import CHARGE_AFTER_DISEMBARK
+
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 
 from typing import TYPE_CHECKING
@@ -323,8 +325,13 @@ def _record_generic_rule_ir_stratagem_runtime_effects(
                     use_record=use_record,
                     effect_payload=effect_payload,
                 )
-            elif ability == "can_advance_and_charge":
-                _persisted.record_generic_charge_after_advance_effect(
+            elif ability in ("can_advance_and_charge", CHARGE_AFTER_DISEMBARK):
+                persist_charge = (
+                    _persisted.record_generic_charge_after_disembark_effect
+                    if ability == CHARGE_AFTER_DISEMBARK
+                    else _persisted.record_generic_charge_after_advance_effect
+                )
+                persist_charge(
                     state=state,
                     decisions=decisions,
                     context=context,

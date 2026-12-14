@@ -59,3 +59,22 @@ def admits_reactive_rapid(source_id: str) -> bool:
         policy.source_id == source_id and policy.modes == (DisembarkModeKind.RAPID_DISEMBARK,)
         for policy in _REACTIONS
     )
+
+
+def advance_disembark_source(transport: RulesUnitView) -> str | None:
+    """Resolve an exact datasheet grant, including the physical Transport owner."""
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008 as ec
+
+    for component in transport.living_components:
+        if (
+            component.unit.datasheet_id == ec.RHINO
+            and ec.advance_disembark_grant() in component.unit.datasheet_abilities
+        ):
+            return ec.SOURCE
+    return None
+
+
+def admits_advance_disembark(source_id: str) -> bool:
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008 as ec
+
+    return source_id == ec.SOURCE

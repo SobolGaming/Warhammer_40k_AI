@@ -56,6 +56,19 @@ def append_disembark_eligibility_violations(
                 source_rule_id=_CORE_TRANSPORT_RULE_ID,
             )
         )
+    advance_allowed = False
+    if (
+        selection.transport_movement_status is TransportMovementStatus.ADVANCE
+        and selection.has_override(TransportRestrictionOverrideKind.ALLOW_RAPID_AFTER_ADVANCE)
+    ):
+        from warhammer40k_core.engine.transport_reaction_policy import advance_disembark_source
+
+        transport = rules_unit_view_from_armies(
+            armies=scenario.armies, unit_instance_id=transport_placement.unit_instance_id
+        )
+        advance_allowed = (
+            advance_disembark_source(transport) == selection.restriction_overrides[0].source_rule_id
+        )
     shock_is_permitted = (
         selection.disembark_mode is DisembarkModeKind.SHOCK_DISEMBARK
         and selection.has_override(TransportRestrictionOverrideKind.ALLOW_SHOCK_DISEMBARK)
@@ -69,6 +82,7 @@ def append_disembark_eligibility_violations(
         and not selection.has_override(
             TransportRestrictionOverrideKind.ALLOW_DISEMBARK_AFTER_ADVANCE_OR_FALL_BACK
         )
+        and not advance_allowed
         and not shock_is_permitted
     ):
         violations.append(

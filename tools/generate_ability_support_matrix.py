@@ -7353,7 +7353,7 @@ def _emperors_children_december_support_rows() -> dict[tuple[str, str], SupportS
             documentation="December v1008 opt-in",
             tests="Mandatory choice, melee scope and activation expiry",
             overall="Full",
-            notes="Rise to the Challenge remains source-only.",
+            notes="Rise to the Challenge allows one optional bearer-only fight at phase end.",
         ),
         (EMPERORS_CHILDREN_FACTION_ID, "rapid-evisceration"): SupportSectionRow(
             subject="Rapid Evisceration",
@@ -7364,7 +7364,7 @@ def _emperors_children_december_support_rows() -> dict[tuple[str, str], SupportS
             documentation="December v1008 opt-in",
             tests="Model and turn scope for Hit and Wound rerolls",
             overall="Full",
-            notes="Rule only. No native Rhino qualification.",
+            notes="Ceaseless Onslaught requires a Normal move by the transport.",
         ),
         (EMPERORS_CHILDREN_FACTION_ID, "elegant-brutes"): SupportSectionRow(
             subject="Elegant Brutes",

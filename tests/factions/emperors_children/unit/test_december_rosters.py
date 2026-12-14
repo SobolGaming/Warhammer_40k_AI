@@ -165,3 +165,57 @@ def test_december_prices_do_not_authorize_rule_execution(
     assert {e.enhancement_id for e in row.enhancements}.isdisjoint(
         e.enhancement_id for e in catalog.enhancements
     )
+
+
+@pytest.mark.parametrize("cargo", ["tormentors", "flawless-blades-2"])
+def test_rapid_rhino_manifest_and_price(cargo: str) -> None:
+    from tests.factions.emperors_children.december_muster import rapid_transport_config
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008 as rhino
+
+    config = rapid_transport_config(cargo=(cargo,))
+    catalog = config.army_catalog
+    assert catalog is not None
+    sheet = catalog.datasheet_by_id(rhino.RHINO)
+    assert rhino.advance_disembark_grant() in sheet.abilities
+    assert sheet.keywords.faction_keywords == ("EMPEROR'S CHILDREN",)
+    (obs,) = rhino.source_audit().observations
+    assert obs.app_version == "1008"
+    assert rhino.advance_disembark_grant().effect_description in obs.operative_text
+    request = config.army_muster_requests[0]
+    report = validate_roster_legality(
+        catalog=catalog, request=request, model_geometries=config.model_geometries
+    )
+    if cargo == "tormentors":
+        assert report.is_legal, report.violations
+        assert calculate_mfm_army_points(catalog=catalog, request=request).total_points == 1990
+    else:
+        assert {(v.violation_code, v.unit_selection_id) for v in report.violations} == {
+            ("transport_manifest_cargo_ineligible", cargo)
+        }
+
+
+def test_post_advance_disembark_rejects_fall_back_and_forged_source() -> None:
+    from warhammer40k_core.engine.phase import GameLifecycleError
+    from warhammer40k_core.engine.transport_disembark_state import (
+        DisembarkModeKind,
+        TransportMovementStatus,
+        TransportRestrictionOverride,
+        TransportRestrictionOverrideKind,
+        validate_disembark_mode_status,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008 as rhino
+
+    permission = TransportRestrictionOverride(
+        TransportRestrictionOverrideKind.ALLOW_RAPID_AFTER_ADVANCE, rhino.SOURCE
+    )
+    for status, override in (
+        (TransportMovementStatus.FALL_BACK, permission),
+        (TransportMovementStatus.NORMAL_MOVE, permission),
+        (TransportMovementStatus.ADVANCE, replace(permission, source_rule_id="wrong-source")),
+    ):
+        with pytest.raises(GameLifecycleError, match="Invalid post-Advance"):
+            validate_disembark_mode_status(
+                disembark_mode=DisembarkModeKind.RAPID_DISEMBARK,
+                transport_movement_status=status,
+                restriction_overrides=(override,),
+            )

@@ -20,6 +20,14 @@ def model_has_fight_action_authority(*, state: GameState, model_instance_id: str
     from warhammer40k_core.engine.damage_allocation import model_by_id
     from warhammer40k_core.engine.retained_model_presence import model_is_present_on_battlefield
 
+    fight = state.fight_phase_state
+    activation = None if fight is None else fight.active_activation
+    if (
+        activation is not None
+        and activation.additional_model_instance_id is not None
+        and activation.additional_model_instance_id != model_instance_id
+    ):
+        return False
     if not model_is_present_on_battlefield(state=state, model_instance_id=model_instance_id):
         return False
     model = model_by_id(state=state, model_instance_id=model_instance_id)

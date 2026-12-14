@@ -798,6 +798,17 @@ def _generic_rule_ir_stratagem_unavailable_reason(
         and not unit_arrived_from_reserves_this_turn(state=state, unit_instance_id=target_unit_id)
     ):
         return "target_unit_not_arrived_from_reserves_this_turn"
+    from warhammer40k_core.engine.charge_effects import (
+        REQUIRES_NORMAL_TRANSPORT,
+        disembarked_from_normal_move_transport,
+    )
+
+    if (
+        target_unit_id is not None
+        and _optional_generic_metadata_bool(effect_payload, key=REQUIRES_NORMAL_TRANSPORT)
+        and not disembarked_from_normal_move_transport(state, context.player_id, target_unit_id)
+    ):
+        return "target_not_disembarked_from_normal_move_transport"
     if target_unit_id is not None and _optional_generic_metadata_bool(
         effect_payload, key=TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY
     ):

@@ -3,7 +3,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.validation import IdentifierValidator
-from warhammer40k_core.engine.charge_effects import CHARGE_AFTER_ADVANCE_EFFECT_KIND
+from warhammer40k_core.engine.charge_effects import (
+    CHARGE_AFTER_ADVANCE_EFFECT_KIND,
+    CHARGE_AFTER_DISEMBARK,
+)
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
@@ -250,13 +253,55 @@ def record_generic_charge_after_advance_effect(
     rule_result: RuleExecutionResult,
     effect_payload: dict[str, JsonValue],
 ) -> None:
+    _record_generic_charge_permission(
+        after_disembark=False,
+        state=state,
+        decisions=decisions,
+        context=context,
+        use_record=use_record,
+        rule_result=rule_result,
+        effect_payload=effect_payload,
+    )
+
+
+def record_generic_charge_after_disembark_effect(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    context: StratagemEligibilityContext,
+    use_record: StratagemUseRecord,
+    rule_result: RuleExecutionResult,
+    effect_payload: dict[str, JsonValue],
+) -> None:
+    _record_generic_charge_permission(
+        after_disembark=True,
+        state=state,
+        decisions=decisions,
+        context=context,
+        use_record=use_record,
+        rule_result=rule_result,
+        effect_payload=effect_payload,
+    )
+
+
+def _record_generic_charge_permission(
+    *,
+    after_disembark: bool,
+    state: GameState,
+    decisions: DecisionController,
+    context: StratagemEligibilityContext,
+    use_record: StratagemUseRecord,
+    rule_result: RuleExecutionResult,
+    effect_payload: dict[str, JsonValue],
+) -> None:
     unit_id = _single_target_unit_id(use_record)
     source_effect_kind = _optional_rule_effect_string_parameter(
         effect_payload,
         "source_effect_kind",
     )
+    subject = "disembark" if after_disembark else "advance"
     effect = PersistingEffect(
-        effect_id=f"{use_record.use_id}:charge-after-advance:{unit_id}",
+        effect_id=f"{use_record.use_id}:charge-after-{subject}:{unit_id}",
         source_rule_id=_rule_effect_source_id(effect_payload),
         owner_player_id=use_record.player_id,
         target_unit_instance_ids=(unit_id,),
@@ -268,7 +313,9 @@ def record_generic_charge_after_advance_effect(
             use_record=use_record,
         ),
         effect_payload={
-            "effect_kind": CHARGE_AFTER_ADVANCE_EFFECT_KIND,
+            "effect_kind": CHARGE_AFTER_DISEMBARK
+            if after_disembark
+            else CHARGE_AFTER_ADVANCE_EFFECT_KIND,
             "source_effect_kind": source_effect_kind,
             "stratagem_id": use_record.stratagem_id,
             "stratagem_use_id": use_record.use_id,
@@ -278,7 +325,7 @@ def record_generic_charge_after_advance_effect(
     )
     state.record_persisting_effect(effect)
     decisions.event_log.append(
-        "generic_stratagem_charge_after_advance_registered",
+        f"generic_stratagem_charge_after_{subject}_registered",
         _runtime_effect_event_payload(
             state=state,
             context=context,

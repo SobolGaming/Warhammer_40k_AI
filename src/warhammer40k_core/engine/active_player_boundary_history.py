@@ -94,6 +94,7 @@ def active_player_authority_before_event(
         if event.event_type in {
             "out_of_phase_shooting_started",
             "fight_activation_selected",
+            "additional_model_fight_selected",
             "fight_interrupt_activation_selected",
             "fight_activation_completed",
         }:
@@ -107,7 +108,8 @@ def active_player_authority_before_event(
             )
             family = (
                 "fight_activation_selected"
-                if event.event_type == "fight_interrupt_activation_selected"
+                if event.event_type
+                in {"fight_interrupt_activation_selected", "additional_model_fight_selected"}
                 else event.event_type
             )
             key = (family, _identifier(request_id))
@@ -165,27 +167,36 @@ def _fold_scopes(
         if not scopes or scopes[-1] != scope:
             raise GameLifecycleError("Active-player historical movement order drift.")
         scopes.pop()
-    elif kind in {"fight_activation_selected", "fight_interrupt_activation_selected"}:
+    elif kind in {
+        "fight_activation_selected",
+        "fight_interrupt_activation_selected",
+        "additional_model_fight_selected",
+    }:
         payload = _object(event.payload)
         selected = _object(payload["activation_selection"])
         record = _record(records, _identifier(selected["request_id"]))
-        expected_type = (
-            FIGHT_INTERRUPT_DECISION_TYPE
-            if kind == "fight_interrupt_activation_selected"
-            else FIGHT_ACTIVATION_DECISION_TYPE
-        )
-        if record.request.decision_type != expected_type:
-            raise GameLifecycleError("Active-player Fight source decision type drift.")
-        selection = current_fight_activation_selection_from_payload(
-            result_payload=record.result.payload,
-            request_id=record.request.request_id,
-            result_id=record.result.result_id,
-            interrupt_id=(
-                fight_interrupt_request_from_payload(record.result.payload).interrupt_id
+        if kind == "additional_model_fight_selected":
+            from warhammer40k_core.engine.additional_model_fight import additional_selection
+
+            selection = additional_selection(record)
+        else:
+            expected_type = (
+                FIGHT_INTERRUPT_DECISION_TYPE
                 if kind == "fight_interrupt_activation_selected"
-                else None
-            ),
-        )
+                else FIGHT_ACTIVATION_DECISION_TYPE
+            )
+            if record.request.decision_type != expected_type:
+                raise GameLifecycleError("Active-player Fight source decision type drift.")
+            selection = current_fight_activation_selection_from_payload(
+                result_payload=record.result.payload,
+                request_id=record.request.request_id,
+                result_id=record.result.result_id,
+                interrupt_id=(
+                    fight_interrupt_request_from_payload(record.result.payload).interrupt_id
+                    if kind == "fight_interrupt_activation_selected"
+                    else None
+                ),
+            )
         if selection.to_payload() != selected:
             raise GameLifecycleError("Active-player Fight selection history drift.")
         forced = payload.get("forced_activation_context")

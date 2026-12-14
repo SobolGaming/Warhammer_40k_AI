@@ -892,10 +892,10 @@ def test_additional_source_identity(paired: Table) -> None:
                     "terrifying-spectacle",
                 )
                 if row.detachment_id == additional.PEERLESS
-                else ()
+                else ("ceaseless-onslaught",)
             )
             assert row.enhancement_ids == (
-                ("blinding-speed", "distortion", "faultless-opportunist")
+                ("blinding-speed", "distortion", "faultless-opportunist", "rise-to-the-challenge")
                 if row.detachment_id == additional.PEERLESS
                 else ()
             )
@@ -1125,22 +1125,24 @@ def test_deft_parry_paid_target_and_expiry(paired: Table) -> None:
     assert all(modifier(candidate) == 0 for candidate in contexts)
 
 
-@pytest.mark.parametrize("card", additional.PEERLESS_CARDS)
-def test_peerless_cost_and_operative_text(paired: Table, card: cards.Card) -> None:
+@pytest.mark.parametrize("card", [*additional.PEERLESS_CARDS, *additional.RAPID_CARDS])
+def test_additional_cost_and_operative_text(paired: Table, card: cards.Card) -> None:
     phase = {
+        "ceaseless-onslaught": BattlePhase.CHARGE,
         "cut-down-the-weak": BattlePhase.MOVEMENT,
         "terrifying-spectacle": BattlePhase.COMMAND,
     }.get(card.key, BattlePhase.FIGHT)
     assert paired.stratagem(card.key, phase).command_point_cost == card.command_point_cost
     category = (
         "STRATEGIC PLOY"
-        if card.key in ("cut-down-the-weak", "death-ecstasy", "terrifying-spectacle")
+        if card.key
+        in ("cut-down-the-weak", "death-ecstasy", "terrifying-spectacle", "ceaseless-onslaught")
         else "BATTLE TACTIC"
     )
     page = next(
         o
         for o in additional.source_audit().observations
-        if o.source_id.endswith(":peerless-bladesmen")
+        if o.source_id.endswith(f":{card.detachment}")
     )
     assert (
         f"{card.name}\n{phase.value.upper()} PHASE - {category}\nTARGET\n\n"
@@ -1887,3 +1889,131 @@ def test_terrifying_spectacle_previous_turn_range_and_serial_tests(
         and c.test_reason is None
     }
     assert replaced == set(targets)
+
+
+@pytest.mark.parametrize("use", [False, True])
+def test_rise_bearer_only_after_ordinary_activation(use: bool) -> None:
+    from warhammer40k_core.engine.additional_model_fight import (
+        AdditionalModelFight,
+        engaged_enemies,
+        validate_additional_fights,
+    )
+    from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
+    from warhammer40k_core.engine.fight_on_death import model_has_fight_action_authority
+    from warhammer40k_core.engine.fight_phase_end_hooks import (
+        FightPhaseEndRequestContext,
+        apply_fight_phase_end_result,
+    )
+    from warhammer40k_core.engine.fight_rules_unit_melee import (
+        rules_unit_available_melee_weapons_payloads,
+    )
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    table, phase, prior = _peerless_fight(
+        _from_config(paired_config(peerless_enhancement=additional.RISE))
+    )
+    _board(table)
+    state = table.state
+    army = state.army_definitions[1]
+    (bearer,) = army.unit_by_id("ec-b:lord-exultant").own_models
+    unit = table.unit("attached-unit:ec-b:infractors")
+    uid = unit.unit_instance_id
+    prior = replace(prior, unit_instance_id=uid)
+    policy = table.config.ruleset_descriptor.fight_policy
+    phase = phase.with_activation(prior).with_current_step(
+        current_step=FightPhaseStepKind.END, policy=policy
+    )
+    state.replace_fight_phase_state(phase)
+    _place(table, "ec-b:lord-exultant", 20, 20)
+    _place(table, "ec-b:infractors", 15, 18)
+    enemy = "ec-a:tormentors"
+    _place(table, enemy, 27, 22)
+    decisions = DecisionController()
+    context = FightPhaseEndRequestContext(state, decisions)
+    provider = AdditionalModelFight(
+        additional.RISE_SOURCE_ID, additional.PEERLESS, additional.RISE, "Rise to the Challenge", 3
+    )
+    assert not provider.templates(context)
+
+    def enemies(n: int) -> None:
+        positions = [(20, 21.8), (21.8, 20), (20, 18.2)]
+        size = len(table.unit(enemy).alive_models())
+        _replace_unit_poses(
+            state,
+            unit_instance_id=enemy,
+            poses=tuple(Pose.at(*p) for p in positions[:n])
+            + tuple(Pose.at(24 + 1.8 * (i % 3), 21 + 1.8 * (i // 3)) for i in range(size - n)),
+        )
+        assert len(engaged_enemies(state, PLAYERS[1], bearer)) == n
+
+    enemies(2)
+    assert not provider.templates(context)
+    enemies(3)
+    (request,) = provider.templates(context)
+    decisions.request_decision(request)
+    result = DecisionResult.for_request(
+        request=request, result_id="challenge", selected_option_id="fight" if use else "decline"
+    )
+    decisions.submit_result(result)
+    apply_fight_phase_end_result(
+        registry=table.bundle.fight_phase_end_hook_registry,
+        state=state,
+        decisions=decisions,
+        result=result,
+    )
+    assert not provider.templates(context)
+    current = state.fight_phase_state
+    assert current is not None
+    assert current.fight_order_state == phase.fight_order_state
+    assert current.fight_order_state.selected_to_fight_unit_ids == (uid,)
+    if not use:
+        assert current.active_activation is None
+        return
+    active = current.active_activation
+    assert active is not None
+    assert active.additional_model_instance_id == bearer.model_instance_id
+    assert FightPhaseState.from_payload(current.to_payload()) == current
+    validate_additional_fights(state, decisions.event_log.records, decisions.records)
+    with pytest.raises(GameLifecycleError, match="standard activation"):
+        phase.with_activation(active)
+    assert [
+        m.model_instance_id
+        for m in unit.alive_models()
+        if model_has_fight_action_authority(state=state, model_instance_id=m.model_instance_id)
+    ] == [bearer.model_instance_id]
+    assert table.config.army_catalog is not None
+    rows = rules_unit_available_melee_weapons_payloads(
+        scenario=battlefield_scenario_for_state(state=state),
+        ruleset_descriptor=table.config.ruleset_descriptor,
+        rules_unit=unit,
+        army_catalog=table.config.army_catalog,
+        state=state,
+        runtime_modifier_registry=table.bundle.runtime_modifier_registry,
+        source_decision_result_id=active.result_id,
+    )
+    assert rows
+    for row in rows:
+        assert isinstance(row, dict)
+        assert row["model_instance_id"] == bearer.model_instance_id
+    ctx = FightUnitSelectedContext(
+        state=state,
+        player_id=PLAYERS[1],
+        battle_round=1,
+        unit_instance_id=uid,
+        fight_type=active.fight_type.value,
+        ordering_band=active.ordering_band.value,
+        request_id=active.request_id,
+        result_id=active.result_id,
+    )
+    grants = table.bundle.fight_unit_selected_grant_hook_registry.grants_for(ctx)
+    assert {g.label for g in grants} == {"Lethal Hits", "Sustained Hits 1"}
+    assert all(g.decline_allowed for g in grants)
+    state.replace_fight_phase_state(
+        current.with_active_activation(replace(active, additional_model_instance_id="bodyguard"))
+    )
+    with pytest.raises(GameLifecycleError, match="activation drift"):
+        validate_additional_fights(state, decisions.event_log.records, decisions.records)
+    state.replace_fight_phase_state(current.with_active_activation(None))
+    decisions.event_log.append("fight_activation_completed", active.to_payload())
+    validate_additional_fights(state, decisions.event_log.records, decisions.records)
+    assert not provider.templates(context)

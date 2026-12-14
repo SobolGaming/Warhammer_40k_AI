@@ -2721,6 +2721,16 @@
           "row_id": "faction-app:emperors-children:detachment:slaaneshs-chosen:app-data-1008",
           "source_observation_sha256": "adf7093bb39a39f9140d6e39f2218db8e0b6588b88af174ebcb171907be2f757",
           "source_url": "https://www.40k.app/1008/factions/emperors-children/detachments/slaaneshs-chosen"
+        },
+        {
+          "audit_id": "december-v1008-ec-rhino-2026-12-14",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-14T15:00:29.137Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:emperors-children:datasheet:chaos-rhino:app-data-1008",
+          "source_observation_sha256": "c782f538d82960e41b69f0e1809183c7d9875141f46dfaf9f300ce9e04fd93a7",
+          "source_url": "https://www.40k.app/1008/factions/emperors-children/units/chaos-rhino"
         }
       ],
       "corpus": "matched_play_factions_detachments_datasheets",
@@ -2849,6 +2859,15 @@
           "catalog_sha256": "cec3a95d46db44d06593bb5ead950dcf37b78ddabac25b0d23705874e1bdc0bd",
           "namespace": "core-v2-reviewed-app-mirror",
           "package_name": "reviewed-december-v1008-ec-additional-detachments",
+          "version": "app-data-1008-observed-2026-12-14"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:emperors-children:datasheet:chaos-rhino"
+          ],
+          "catalog_sha256": "fe6c10c9969bfb848d7f7464f3fa5f10eeeeb6aa1b64f6b9dba1f27175f45efb",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "reviewed-december-v1008-ec-rhino",
           "version": "app-data-1008-observed-2026-12-14"
         }
       ]

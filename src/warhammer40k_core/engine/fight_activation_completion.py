@@ -109,7 +109,10 @@ def complete_active_fight_activation(
     state.replace_fight_phase_state(require_fight_state(state).with_active_activation(None))
     decisions.event_log.append("fight_activation_completed", activation.to_payload())
     validate_attached_rules_unit_after_fight_activation(state=state, rules_unit_instance_id=unit_id)
-    if fight_state.forced_activation_context is not None:
+    if (
+        activation.additional_model_instance_id is not None
+        or fight_state.forced_activation_context is not None
+    ):
         return None
     fought_events = tuple(
         record

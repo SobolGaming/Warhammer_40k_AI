@@ -35,6 +35,7 @@ class TransportRestrictionOverrideKind(StrEnum):
     ALLOW_DISEMBARK_AFTER_ADVANCE_OR_FALL_BACK = "allow_disembark_after_advance_or_fall_back"
     ALLOW_ASSAULT_DISEMBARK = "allow_assault_disembark"
     ALLOW_SHOCK_DISEMBARK = "allow_shock_disembark"
+    ALLOW_RAPID_AFTER_ADVANCE = "allow_rapid_after_advance"
     ALLOW_REACTIVE_RAPID = "allow_reactive_rapid"
     ALLOW_ENGAGED_DISEMBARK_PLACEMENT = "allow_engaged_disembark_placement"
 
@@ -535,6 +536,20 @@ def validate_disembark_mode_status(
         overrides = validate_transport_override_tuple(
             "Disembark restrictions", restriction_overrides
         )
+        if any(
+            o.override_kind is TransportRestrictionOverrideKind.ALLOW_RAPID_AFTER_ADVANCE
+            for o in overrides
+        ):
+            from warhammer40k_core.engine.transport_reaction_policy import admits_advance_disembark
+
+            if (
+                len(overrides) != 1
+                or mode is not DisembarkModeKind.RAPID_DISEMBARK
+                or status is not TransportMovementStatus.ADVANCE
+                or not admits_advance_disembark(overrides[0].source_rule_id)
+            ):
+                raise GameLifecycleError("Invalid post-Advance disembark permission.")
+            return
         if any(
             o.override_kind is TransportRestrictionOverrideKind.ALLOW_REACTIVE_RAPID
             for o in overrides
