@@ -4,6 +4,8 @@
 
 Snapshot: 5 September 2026, 40k.app current view (latest published App-data version 946). Repository baseline: `52673fa1`.
 
+The [December Cult of Blood qualification](../../CULT_OF_BLOOD_DECEMBER.md) covers an opt-in Priority Assets mirror and its remaining gaps. The September inventory below retains its original scope.
+
 ## What can I use?
 
 The current listing contains **25 in-scope datasheet references** and **7 detachment references**. 2 listed units have matching historical component-report rows. Shared source URLs are counted once in the audit, even when several faction views list them.

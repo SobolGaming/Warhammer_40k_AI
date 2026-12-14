@@ -353,7 +353,7 @@ def consumer_ids_for_clause(clause: RuleClause) -> tuple[str, ...]:
         consumer_ids.add(CATALOG_IR_FIGHT_SELECTED_CRITICAL_WOUND_CONSUMER_ID)
     if clause_is_fight_end_failed_activation_model_destruction(clause):
         consumer_ids.add(CATALOG_IR_FIGHT_END_FAILED_ACTIVATION_MODEL_DESTRUCTION_CONSUMER_ID)
-    if clause_is_charge_end_leading_unit_weapon_ability_grant(clause):
+    if clause_is_charge_end_weapon_ability_grant(clause):
         consumer_ids.add(CATALOG_IR_WEAPON_KEYWORD_GRANT_CONSUMER_ID)
         for effect in clause.effects:
             ability = weapon_keyword_from_token(
@@ -905,6 +905,45 @@ def clause_is_consolidation_move_distance_modifier(clause: RuleClause) -> bool:
         and _is_positive_number(distance)
         and _is_positive_number(replaced)
     )
+
+
+def clause_is_charge_end_weapon_ability_grant(clause: RuleClause) -> bool:
+    if clause.template_id != "charge-end:model-weapon-ability":
+        return clause_is_charge_end_leading_unit_weapon_ability_grant(clause)
+    if (
+        not clause.is_supported
+        or clause.conditions
+        or clause.target is None
+        or clause.target.kind is not RuleTargetKind.THIS_MODEL
+        or clause.target.parameters
+        or clause.trigger is None
+        or clause.trigger.kind is not RuleTriggerKind.TIMING_WINDOW
+        or parameter_payload(clause.trigger.parameters)
+        != {"edge": "after", "subject": "this_model", "timing_window": "charge_move_end"}
+        or clause.duration is None
+        or clause.duration.kind is not RuleDurationKind.UNTIL_TIMING_ENDPOINT
+        or parameter_payload(clause.duration.parameters) != {"boundary": "end", "endpoint": "turn"}
+        or len(clause.effects) != 1
+        or clause.effects[0].kind is not RuleEffectKind.GRANT_WEAPON_ABILITY
+    ):
+        return False
+    parameters = parameter_payload(clause.effects[0].parameters)
+    ids = parameters.get("weapon_profile_ids")
+    ability = parameters.get("weapon_ability")
+    if (
+        set(parameters) != {"weapon_profile_ids", "weapon_ability"}
+        or not isinstance(ids, tuple)
+        or not ids
+        or not all(type(key) is str and key.strip() for key in ids)
+        or len(set(ids)) != len(ids)
+        or type(ability) is not str
+    ):
+        return False
+    try:
+        weapon_keyword_from_token(ability)
+    except WeaponProfileError:
+        return False
+    return True
 
 
 def clause_is_charge_end_leading_unit_weapon_ability_grant(clause: RuleClause) -> bool:

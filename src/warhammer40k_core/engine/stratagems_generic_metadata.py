@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, cast
 from warhammer40k_core.core.keyword_membership import keyword_inventory_contains
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.event_log import JsonValue
-from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.reserves import ReserveStatus
 from warhammer40k_core.engine.rules_units import (
     RulesUnitView,
@@ -86,6 +86,25 @@ def stratagem_turn_unavailable_reason(
     payload = definition.effect_payload
     if not isinstance(payload, dict):
         return None
+    phases = payload.get("allowed_phases")
+    if phases is not None:
+        if (
+            not isinstance(phases, list)
+            or not phases
+            or any(p not in tuple(x.value for x in BattlePhase) for p in phases)
+        ):
+            raise GameLifecycleError("Invalid stratagem phases.")
+        if context.phase.value not in phases:
+            return "stratagem_requires_another_phase"
+    opponent_phase = payload.get("requires_opponent_turn_in_phase")
+    if opponent_phase is not None and opponent_phase not in tuple(x.value for x in BattlePhase):
+        raise GameLifecycleError("Invalid stratagem opponent phase.")
+    if (
+        opponent_phase is not None
+        and opponent_phase == context.phase.value
+        and context.active_player_id == context.player_id
+    ):
+        return "stratagem_requires_opponent_turn"
     for key, own_turn, reason in (
         ("requires_own_turn", True, "stratagem_requires_own_turn"),
         ("requires_opponent_turn", False, "stratagem_requires_opponent_turn"),

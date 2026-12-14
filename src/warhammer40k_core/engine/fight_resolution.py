@@ -31,7 +31,6 @@ from warhammer40k_core.engine.decision_request import (
 )
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.fight_activation_abilities import (
-    FIGHT_ACTIVATION_MELEE_TARGETING_EFFECT_KIND,
     FIGHT_ACTIVATION_MOVEMENT_DISTANCE_EFFECT_KIND,
 )
 from warhammer40k_core.engine.fight_geometry import (
@@ -86,6 +85,7 @@ from warhammer40k_core.engine.fight_movement_witness import (
     validate_fight_witness_shape,
 )
 from warhammer40k_core.engine.fight_on_death import model_has_fight_action_authority
+from warhammer40k_core.engine.melee_distance_effects import melee_distance_applies
 from warhammer40k_core.engine.movement_budget_modifiers import rule_move_distance_maxima
 from warhammer40k_core.engine.movement_proposals import (
     MOVEMENT_PROPOSAL_DECISION_TYPE,
@@ -2046,9 +2046,7 @@ def _fight_activation_melee_targeting_effects(
         payload = effect.effect_payload
         if not isinstance(payload, dict):
             continue
-        if payload.get("effect_kind") != FIGHT_ACTIVATION_MELEE_TARGETING_EFFECT_KIND:
-            continue
-        if payload.get("activation_result_id") != requested_activation_result_id:
+        if not melee_distance_applies(state, effect, requested_activation_result_id):
             continue
         if payload.get("source_id") != effect.source_rule_id:
             raise GameLifecycleError("Fight activation melee targeting source_id drift.")

@@ -265,6 +265,21 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 
 | Hook / consumer | Abilities / rules |
 | --- | --- |
+| `40k.app:1008:world-eaters:cult-of-blood:bloodthirsty-horde` | Bloodthirsty Horde |
+| `40k.app:1008:world-eaters:cult-of-blood:bloody-vengeance` | Bloody Vengeance |
+| `40k.app:1008:world-eaters:cult-of-blood:brazen-form:bearer` | Brazen Form |
+| `40k.app:1008:world-eaters:cult-of-blood:brazen-idol` | Brazen Idol |
+| `40k.app:1008:world-eaters:cult-of-blood:butcher-lord:infiltrators` | Butcher Lord |
+| `40k.app:1008:world-eaters:cult-of-blood:drawn-to-the-slaughter` | Drawn to the Slaughter |
+| `40k.app:1008:world-eaters:cult-of-blood:fail-not-the-blood-god` | Fail Not the Blood God |
+| `40k.app:1008:world-eaters:cult-of-blood:idols-of-khorne` | Idols Of Khorne |
+| `40k.app:1008:world-eaters:cult-of-blood:idols-of-khorne:charge` | Charge |
+| `40k.app:1008:world-eaters:cult-of-blood:idols-of-khorne:hit` | Hit |
+| `40k.app:1008:world-eaters:cult-of-blood:idols-of-khorne:move` | Move |
+| `40k.app:1008:world-eaters:cult-of-blood:idols-of-khorne:save` | Save |
+| `40k.app:1008:world-eaters:cult-of-blood:idols-of-khorne:wound` | Wound |
+| `40k.app:1008:world-eaters:cult-of-blood:in-the-shadow-of-brass-idols` | In the Shadow of Brass Idols |
+| `40k.app:1008:world-eaters:cult-of-blood:strategic-slaughter:redeploy` | Strategic Slaughter |
 | `40k.app:995:world-eaters:berzerker-warband:battle-lust:charge` | Charge |
 | `40k.app:995:world-eaters:berzerker-warband:berzerker-glaive:weapon-profile` | Weapon Profile |
 | `40k.app:995:world-eaters:berzerker-warband:blood-offering` | Blood Offering |

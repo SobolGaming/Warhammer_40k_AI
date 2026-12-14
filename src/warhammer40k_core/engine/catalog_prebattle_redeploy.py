@@ -223,7 +223,9 @@ def available_catalog_redeploy_permissions(
                     rule_ir=rule_ir,
                     source_unit=unit,
                 )
-                use_count = _permission_use_count(state=state, permission=permission)
+                use_count = _permission_use_count(
+                    state=state, permission=permission, player_id=requested_player_id
+                )
                 source_is_available = _source_unit_is_available(state=state, unit=unit)
                 # The source gate is checked when the sequential "up to" choice begins.
                 # Once the permission has produced an action, keep that activation live
@@ -458,11 +460,13 @@ def _permission_use_count(
     *,
     state: GameState,
     permission: CatalogPrebattleRedeployPermission,
+    player_id: str,
 ) -> int:
     return sum(
         1
         for record in state.prebattle_action_records
-        if record.setup_step is SetupStep.REDEPLOY_UNITS
+        if record.player_id == player_id
+        and record.setup_step is SetupStep.REDEPLOY_UNITS
         and record.source_rule_id == permission.source_rule_id
         and record.action_kind
         in {

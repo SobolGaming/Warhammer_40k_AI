@@ -96,6 +96,16 @@ def validate_mustered_army_consistency(
         decision_records=decision_records,
         event_records=event_records,
     )
+    if state.stratagem_use_records:
+        from warhammer40k_core.engine.replacement_integrity import authenticated_replacement_armies
+
+        split_armies = authenticated_replacement_armies(
+            state=state,
+            config=config,
+            armies=split_armies,
+            event_records=event_records,
+            decision_records=decision_records,
+        )
     setup_casualty_model_ids: frozenset[str] = frozenset()
     if state.stage is GameLifecycleStage.SETUP:
         setup_casualty_model_ids = authenticated_empty_dedicated_transport_casualty_model_ids(

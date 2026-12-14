@@ -355,14 +355,18 @@ def _handler_unavailable_reason(
         )
     if definition.handler_id == GENERIC_RULE_IR_STRATAGEM_HANDLER_ID:
         _rule_ir_from_stratagem_definition(definition)
-        return _generic_rule_ir_stratagem_unavailable_reason(
-            state=state,
-            definition=definition,
-            context=context,
-            target_binding=target_binding,
-            effect_selection=effect_selection,
-        )
-    return None
+    elif not (
+        isinstance(definition.effect_payload, dict)
+        and definition.effect_payload.get("use_target_constraints") is True
+    ):
+        return None
+    return _generic_rule_ir_stratagem_unavailable_reason(
+        state=state,
+        definition=definition,
+        context=context,
+        target_binding=target_binding,
+        effect_selection=effect_selection,
+    )
 
 
 def _restriction_violation(

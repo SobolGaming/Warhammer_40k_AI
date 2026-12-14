@@ -46,17 +46,18 @@ from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
     CatalogDatasheetClauseSource as _CatalogClauseSource,
 )
 from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
-    current_effect_target_model_ids as _current_effect_target_model_ids,
-)
-from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
-    current_source_model_ids as _current_source_model_ids,
-)
-from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
+    charge_end_weapon_ability_handler,
     defensive_strength_toughness_gathering_handler,
     defensive_strength_toughness_wound_handler,
     half_range_weapon_ability_handler,
     passive_self_defensive_hit_handler,
     rules_unit_charged_this_turn,
+)
+from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
+    current_effect_target_model_ids as _current_effect_target_model_ids,
+)
+from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
+    current_source_model_ids as _current_source_model_ids,
 )
 from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
     rules_units_within as _rules_units_within,
@@ -100,7 +101,7 @@ from warhammer40k_core.engine.catalog_datasheet_rule_support import (
     CATALOG_IR_FIGHT_SELECTED_WEAPON_ABILITY_CHOICE_CONSUMER_ID,
     CATALOG_IR_PASSIVE_SELF_DEFENSIVE_HIT_MODIFIER_CONSUMER_ID,
     attack_target_keyword_weapon_damage_keywords,
-    clause_is_charge_end_leading_unit_weapon_ability_grant,
+    clause_is_charge_end_weapon_ability_grant,
     clause_is_completed_charge_weapon_characteristic_modifier,
     clause_is_conditional_lone_operative,
     clause_is_consolidation_move_distance_modifier,
@@ -166,8 +167,6 @@ from warhammer40k_core.engine.rule_execution import (
 )
 from warhammer40k_core.engine.rule_ir_weapon_modifiers import (
     rule_ir_modified_weapon_profile,
-    rule_ir_weapon_ability_granted_profile,
-    rule_ir_weapon_selector_applies,
 )
 from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
@@ -206,7 +205,6 @@ from warhammer40k_core.engine.unit_proximity import (
 from warhammer40k_core.rules.rule_ir import (
     RuleClause,
     RuleConditionKind,
-    RuleEffectKind,
     RuleEffectSpec,
     parameter_payload,
 )
@@ -508,9 +506,9 @@ class CatalogDatasheetRuleRuntime:
             WeaponProfileModifierBinding(
                 modifier_id=source.binding_id,
                 source_id=source.rule_ir.source_id,
-                handler=self._charge_end_weapon_ability_handler(source),
+                handler=charge_end_weapon_ability_handler(source, _source_keyword_gate_applies),
             )
-            for source in self._sources(clause_is_charge_end_leading_unit_weapon_ability_grant)
+            for source in self._sources(clause_is_charge_end_weapon_ability_grant)
         )
         bindings.extend(
             WeaponProfileModifierBinding(
@@ -1085,45 +1083,6 @@ class CatalogDatasheetRuleRuntime:
                 profile=context.weapon_profile,
                 source_id=source.rule_ir.source_id,
                 modifier_id=f"{source.binding_id}:skill",
-            )
-
-        return handler
-
-    def _charge_end_weapon_ability_handler(
-        self, source: _CatalogClauseSource
-    ) -> Callable[[WeaponProfileModifierContext], WeaponProfile]:
-        def handler(context: WeaponProfileModifierContext) -> WeaponProfile:
-            if (
-                not _source_applies_to_rules_unit(
-                    source=source,
-                    context_unit_id=context.attacking_unit_instance_id,
-                    state=context.state,
-                )
-                or not _source_currently_leading_rules_unit(
-                    source=source,
-                    context_unit_id=context.attacking_unit_instance_id,
-                    state=context.state,
-                )
-                or not _source_keyword_gate_applies(source)
-                or not rules_unit_charged_this_turn(
-                    state=context.state,
-                    unit_instance_id=context.attacking_unit_instance_id,
-                )
-            ):
-                return context.weapon_profile
-            effect = source.clause.effects[0]
-            if effect.kind is not RuleEffectKind.GRANT_WEAPON_ABILITY:
-                raise GameLifecycleError("Catalog datasheet weapon grant effect is malformed.")
-            parameters = parameter_payload(effect.parameters)
-            if not rule_ir_weapon_selector_applies(
-                parameters=parameters, profile=context.weapon_profile
-            ):
-                return context.weapon_profile
-            return rule_ir_weapon_ability_granted_profile(
-                parameters=parameters,
-                profile=context.weapon_profile,
-                source_id=source.rule_ir.source_id,
-                source_instance_id=f"{source.unit.unit_instance_id}:{source.clause.clause_id}",
             )
 
         return handler

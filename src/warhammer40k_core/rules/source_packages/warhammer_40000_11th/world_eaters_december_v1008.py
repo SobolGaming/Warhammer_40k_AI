@@ -18,8 +18,23 @@ from warhammer40k_core.core.datasheet import (
     DatasheetDefinition,
 )
 from warhammer40k_core.rules.objective_terminology import ObjectiveRuleScope
+from warhammer40k_core.rules.parsed_tokens import TextSpan
 from warhammer40k_core.rules.rule_compiler import compile_rule_source_text
-from warhammer40k_core.rules.rule_ir import RuleEffectKind, RuleIR
+from warhammer40k_core.rules.rule_ir import (
+    RuleClause,
+    RuleCondition,
+    RuleConditionKind,
+    RuleDuration,
+    RuleDurationKind,
+    RuleEffectKind,
+    RuleEffectSpec,
+    RuleIR,
+    RuleParameter,
+    RuleTargetKind,
+    RuleTargetSpec,
+    RuleTrigger,
+    RuleTriggerKind,
+)
 from warhammer40k_core.rules.source_data import RuleSourceText
 from warhammer40k_core.rules.source_evidence import RuleSourcePackage
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -50,6 +65,8 @@ class WorldEatersDecemberBindings:
     unleash_wrath: DatasheetAbilityDescriptor
     strategic_commander: DatasheetAbilityDescriptor
     tactical_leader: DatasheetAbilityDescriptor
+    lord_of_murder: DatasheetAbilityDescriptor
+    devastating_assault: DatasheetAbilityDescriptor
 
     def bind_catalog(self, catalog: ArmyCatalog) -> ArmyCatalog:
         """Apply the reviewed ability deltas to the owning sheets in this catalog."""
@@ -64,6 +81,8 @@ class WorldEatersDecemberBindings:
         if sheet.datasheet_id == WORLD_EATERS_DEFILER_ID:
             return _replace_ability(sheet, _SETUP_REACTION_ABILITY_ID, (self.unleash_wrath,))
         if sheet.datasheet_id == WORLD_EATERS_FOOT_PRINCE_ID:
+            for replacement in (self.lord_of_murder, self.devastating_assault):
+                sheet = _replace_ability(sheet, replacement.ability_id, (replacement,))
             return _replace_ability(
                 sheet, _OLD_PRINCE_DISCOUNT_ID, (self.strategic_commander, self.tactical_leader)
             )
@@ -97,6 +116,16 @@ def bindings_from_source_package(package: RuleSourcePackage) -> WorldEatersDecem
     leader_text = _clause(prince, leader_heading, following="STATS")
 
     return WorldEatersDecemberBindings(
+        lord_of_murder=_prince_ability(
+            "lord-of-murder",
+            "Lord of Murder",
+            _clause(prince, "Lord of Murder", following="Devastating Assault"),
+        ),
+        devastating_assault=_prince_ability(
+            "devastating-assault",
+            "Devastating Assault",
+            _clause(prince, "Devastating Assault", following=leader_heading),
+        ),
         meet_any_challenge=reaction,
         unleash_wrath=_descriptor(
             _SETUP_REACTION_ABILITY_ID,
@@ -118,6 +147,106 @@ def bindings_from_source_package(package: RuleSourcePackage) -> WorldEatersDecem
             _FOOT_PRINCE_SOURCE,
             leader_text,
         ),
+    )
+
+
+def _prince_ability(slug: str, name: str, text: str) -> DatasheetAbilityDescriptor:
+    span = TextSpan(text=text, start=0, end=len(text))
+    target = RuleTargetSpec(RuleTargetKind.THIS_MODEL, span)
+    ability_id = f"{WORLD_EATERS_FOOT_PRINCE_ID}:{slug}"
+    if slug == "lord-of-murder" and text == (
+        'While this model is within 3" of one or more friendly WORLD EATERS INFANTRY '
+        "units, this model has the Lone Operative ability."
+    ):
+        clause = RuleClause(
+            clause_id=ability_id,
+            template_id="phase17c:conditional-ability-grant",
+            source_span=span,
+            target=target,
+            conditions=(
+                RuleCondition(
+                    RuleConditionKind.DISTANCE_PREDICATE,
+                    span,
+                    (
+                        RuleParameter("allegiance", "friendly"),
+                        RuleParameter("distance_inches", 3),
+                        RuleParameter("predicate", "within"),
+                        RuleParameter("object_kind", "unit"),
+                        RuleParameter("required_keyword_sequence", ("WORLD EATERS", "INFANTRY")),
+                    ),
+                ),
+            ),
+            effects=(
+                RuleEffectSpec(
+                    RuleEffectKind.GRANT_ABILITY,
+                    span,
+                    (
+                        RuleParameter("ability", "lone_operative"),
+                        RuleParameter("target_scope", "this_model"),
+                    ),
+                ),
+            ),
+            duration=RuleDuration(RuleDurationKind.WHILE_CONDITION_TRUE, span),
+        )
+    elif slug == "devastating-assault" and text == (
+        "Each time this model makes a Charge move, until the end of the turn, "
+        "its hellforged weapons have the [Devastating Wounds] ability."
+    ):
+        clause = RuleClause(
+            clause_id=ability_id,
+            template_id="charge-end:model-weapon-ability",
+            source_span=span,
+            target=target,
+            trigger=RuleTrigger(
+                RuleTriggerKind.TIMING_WINDOW,
+                span,
+                (
+                    RuleParameter("edge", "after"),
+                    RuleParameter("subject", "this_model"),
+                    RuleParameter("timing_window", "charge_move_end"),
+                ),
+            ),
+            effects=(
+                RuleEffectSpec(
+                    RuleEffectKind.GRANT_WEAPON_ABILITY,
+                    span,
+                    (
+                        RuleParameter(
+                            "weapon_profile_ids",
+                            (
+                                f"{WORLD_EATERS_FOOT_PRINCE_ID}:hellforged-weapons:strike",
+                                f"{WORLD_EATERS_FOOT_PRINCE_ID}:hellforged-weapons:sweep",
+                            ),
+                        ),
+                        RuleParameter("weapon_ability", "Devastating Wounds"),
+                    ),
+                ),
+            ),
+            duration=RuleDuration(
+                RuleDurationKind.UNTIL_TIMING_ENDPOINT,
+                span,
+                (
+                    RuleParameter("endpoint", "turn"),
+                    RuleParameter("boundary", "end"),
+                ),
+            ),
+        )
+    else:
+        raise WorldEatersDecemberBindingError(f"Unreviewed December clause for {name}.")
+    rule = RuleIR(
+        rule_id=f"{_FOOT_PRINCE_SOURCE}:{slug}",
+        source_id=_FOOT_PRINCE_SOURCE,
+        normalized_text=text,
+        parser_version="reviewed-v1008",
+        clauses=(clause,),
+    )
+    return _descriptor(
+        ability_id,
+        name,
+        _FOOT_PRINCE_SOURCE,
+        text,
+        rule,
+        support=CatalogAbilitySupport.GENERIC_RULE_IR,
     )
 
 
