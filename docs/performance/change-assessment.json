@@ -1,8 +1,8 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a4205dd0748a9666741036e2542e975d3a6908dc8cf7e4d803baf5305135e9b",
-  "operation_map_sha256": "e4c9689c4f8b79d1d38fa4b64b9e29544ded56c0bb17db5103fb91aa305af6c1",
+  "base": "1c2fe49bfb3147e0b7e27bb92b2d2ff86988270b",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d5fdb780ab7bab84a5e631e472b3574c8061113552c5127119714a46d296ec8e",
+  "operation_map_sha256": "27a4e86a60130d352f83be1afcdee14b37f553befeef6678c97e28d04cc0aede",
   "changes": {
     "data/generated/ability_coverage/datasheet_support_rows.json": {
       "before_sha256": "02506ded898fac357ec7451788a82de24b843024b2942502526e125f7d2f4fb3",
@@ -145,22 +145,22 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "before_sha256": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-      "after_sha256": "7e0e92a2aeaef2f2868b1f5c16d5b2bdffa250c9bbb7257a9697a87e4b102cc5",
+      "before_sha256": "7c9d9c6f4db190bb5648e00b410922d1af753466024c707e2bb6c14ae45a07b9",
+      "after_sha256": "3a4af3e7536c33958f61e240b1c64d8e0301b72d8b2e67153e29ac410186dee3",
       "owners": {
         "@document": {
-          "before": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-          "after": "7e0e92a2aeaef2f2868b1f5c16d5b2bdffa250c9bbb7257a9697a87e4b102cc5"
+          "before": "7c9d9c6f4db190bb5648e00b410922d1af753466024c707e2bb6c14ae45a07b9",
+          "after": "3a4af3e7536c33958f61e240b1c64d8e0301b72d8b2e67153e29ac410186dee3"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "before_sha256": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-      "after_sha256": "757c0a5dafa40b23ab1ff272df929837a1c6a5e58bdf635f14093528d1a63548",
+      "before_sha256": "e556091cdeaee127da5031d89a31f7529bc197779e6da333c4e5f6ba8f2ca443",
+      "after_sha256": "e9fc3e073a9efb1b601e71596dcca56fda35c6561615ba1ef8f6800f03c143e8",
       "owners": {
         "@document": {
-          "before": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-          "after": "757c0a5dafa40b23ab1ff272df929837a1c6a5e58bdf635f14093528d1a63548"
+          "before": "e556091cdeaee127da5031d89a31f7529bc197779e6da333c4e5f6ba8f2ca443",
+          "after": "e9fc3e073a9efb1b601e71596dcca56fda35c6561615ba1ef8f6800f03c143e8"
         }
       }
     },
@@ -1103,8 +1103,8 @@
       }
     },
     "tests/code_quality/test_generated_faction_docs.py": {
-      "before_sha256": "3fd49085d6c8b26ad45b009bfeba436da0f335ac2a4134c0f0ef5c14de88e6c1",
-      "after_sha256": "857e9e183481d6468a908ecad27619c78014a48fef06dea44879f4c0f4cfef4a",
+      "before_sha256": "05a9efedd8d475656ed7f33a06ff234a3c9d8d6d2d3dd57323f82fdf12b5a3de",
+      "after_sha256": "3868aa004bfeeb9ae391b0d099c1f06d68b7ff8cc1535d4529e40a9a9ecff242",
       "owners": {
         "@module": {
           "before": "498cfb3757ee927602ef46eb57dea02198ed4daf2570fa0af92ba1a1c67377ed",
@@ -1393,8 +1393,8 @@
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "before_sha256": "071593ef3bffcc7f8934ea75c31f910109e225df61bd038302888372dce62ca9",
-      "after_sha256": "574d870bf87b6cbb7f62a39832004cb85aca84c7f0860069df68bf75fc70a418",
+      "before_sha256": "407927665ca39fa3ad40e6cbfa182a7d0fd6e33a4b6cd8e90b41fa1b20f15b55",
+      "after_sha256": "45e366c225cb473d44ebeed3a2a6d2d4ac95f37edbb8acf78e8d7eb031830d82",
       "owners": {
         "_emperors_children_december_support_rows": {
           "before": "ab45171f9eceeac21f4a6a7b7bd1c4d3612599d0bdd8c1ead740bb070b5cebf0",
