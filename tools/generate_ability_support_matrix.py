@@ -3947,10 +3947,25 @@ def _faction_support_markdown(
     enhancement_count = len(enhancement_rows)
     stratagem_count = len(stratagem_rows)
     scope = ""
-    if faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID:
-        december_counts = _emperors_children_december_counts()
-        enhancement_count += december_counts[1]
-        stratagem_count += december_counts[2]
+    ec_sources: list[str] = []
+    is_ec = faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID
+    if is_ec:
+        if TYPE_CHECKING or __package__:
+            from tools import emperors_children_support_report as ec_report
+        else:
+            import emperors_children_support_report as ec_report
+
+        december_counts = ec_report.december_card_counts()
+        chosen_enhancements, chosen_stratagems = ec_report.chosen_source_options()
+        ec_sources = ec_report.december_source_summary(
+            tuple(
+                (row.detachment_id, row.detachment)
+                for row in detachment_support_rows
+                if row.overall == "None"
+            )
+        )
+        enhancement_count += december_counts[1] + len(chosen_enhancements)
+        stratagem_count += december_counts[2] + len(chosen_stratagems)
         executable_enhancement_count += december_counts[1]
         executable_stratagem_count += december_counts[2]
         engine_consumed_row_count += sum(december_counts)
@@ -4004,14 +4019,25 @@ def _faction_support_markdown(
         "",
         "## Source",
         "",
-        (
-            "Official source PDF: "
-            f"[{_markdown_text(pdf_record.pdf_filename)}]"
-            f"(<../../data/raw/faction_packs/{pdf_record.pdf_filename}>)"
-        ),
-        "",
-        f"Current generated source package: `{pdf_record.package_id}`",
     ]
+    if is_ec:
+        lines += [
+            *ec_sources,
+            "",
+            "<details><summary>Historical source packages and rule changes</summary>",
+            "",
+            _source_comment(pdf_record),
+        ]
+    else:
+        lines += [
+            (
+                "Official source PDF: "
+                f"[{_markdown_text(pdf_record.pdf_filename)}]"
+                f"(<../../data/raw/faction_packs/{pdf_record.pdf_filename}>)"
+            ),
+            "",
+            f"Current generated source package: `{pdf_record.package_id}`",
+        ]
     lines.extend(_july_source_update_markdown(faction_row.faction_id))
     if faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID:
         source_detachment_rows = {
@@ -4043,6 +4069,7 @@ def _faction_support_markdown(
             )
         )
     if faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID:
+        lines.extend(("", "</details>", "", "<details><summary>Option inventories</summary>"))
         lines.extend(
             emperors_children_semantic_snapshot_markdown(
                 detachment_rows=tuple(
@@ -4102,7 +4129,11 @@ def _faction_support_markdown(
                 datasheet_support_rows=datasheet_support_rows,
             )
         )
+    if is_ec:
+        lines.extend(("", "</details>"))
     lines.extend(_faction_detachment_rule_support_markdown(detachment_support_rows))
+    if is_ec:
+        lines.extend(("", "<details><summary>Datasheets and historical audits</summary>"))
     if faction_row.faction_id in reviewed_faction_ids():
         lines.extend(("", "## Datasheet Source Review", ""))
         lines.extend(faction_pack_datasheet_review_markdown(faction_row.faction_id))
@@ -4160,6 +4191,8 @@ def _faction_support_markdown(
             faction_id=faction_row.faction_id,
         )
     )
+    if is_ec:
+        lines.extend(("", "</details>"))
     lines.append("")
     return "\n".join(lines)
 

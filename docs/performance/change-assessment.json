@@ -1,620 +1,130 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:62e1465762e748471605abad1a1c4ade19de001bcebde2ce7883dc7a08ddbf26",
-  "operation_map_sha256": "c73d301f53b67b33e10083f23cee1a7e6bc850cc626753f3b8b3c3bdec2e8ca1",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:05cece33a0f627a3cae6756db9c9fa72559bde0441b25cf9cce5c0ff9ad2a440",
+  "operation_map_sha256": "2a80689638f433fcbf7c22333e0b2b3f92519c7f40ea413cf81774fa84fdb48d",
   "changes": {
-    "docs/FACTION_RULES_SOURCE_POLICY.md": {
-      "before_sha256": "f8138098fedf3312161f86b30b6ab2c848df6617a56a7abdd176b62be5c99297",
-      "after_sha256": "f2ececa9d9fcc96938351e99b0d459c4a2ff31bf62d4eeb9ede78f45945cb4b4",
+    "docs/factions/emperors-children.md": {
+      "before_sha256": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
+      "after_sha256": "c42d51baf0b7c0e590dc0ae64898b97b7f070f0d38833677112caba9ad1c81fb",
       "owners": {
         "@document": {
-          "before": "f8138098fedf3312161f86b30b6ab2c848df6617a56a7abdd176b62be5c99297",
-          "after": "f2ececa9d9fcc96938351e99b0d459c4a2ff31bf62d4eeb9ede78f45945cb4b4"
-        }
-      }
-    },
-    "docs/factions/chaos-daemons.md": {
-      "before_sha256": "ff75f82206dae28a6aa349f751372e54e6856471cbbd690fa293d923ee5a480c",
-      "after_sha256": "f1265069d9e63bf0cf704bd4837e8bb616a76a5d7da79c7db81701321183706f",
-      "owners": {
-        "@document": {
-          "before": "ff75f82206dae28a6aa349f751372e54e6856471cbbd690fa293d923ee5a480c",
-          "after": "f1265069d9e63bf0cf704bd4837e8bb616a76a5d7da79c7db81701321183706f"
-        }
-      }
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-dice.json": {
-      "before_sha256": null,
-      "after_sha256": "00639c148de718204378e1d50ea43b336a3f18bab447b6bdbda8e8c78e3b60fc",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "00639c148de718204378e1d50ea43b336a3f18bab447b6bdbda8e8c78e3b60fc"
-        }
-      }
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-fight.json": {
-      "before_sha256": null,
-      "after_sha256": "8157f335a183fc0ba2a2c36d00ba7206e320f2167c6dc1352d7f5a2a93d083f1",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "8157f335a183fc0ba2a2c36d00ba7206e320f2167c6dc1352d7f5a2a93d083f1"
-        }
-      }
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-movement.json": {
-      "before_sha256": null,
-      "after_sha256": "0be924f9b59e25f729e70e621d6d8cd07bea52381a7993e4727e901405b394b8",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "0be924f9b59e25f729e70e621d6d8cd07bea52381a7993e4727e901405b394b8"
-        }
-      }
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-reconstruction.json": {
-      "before_sha256": null,
-      "after_sha256": "d20bb125ea94827d0e36a4f7a4cbacc529447c771ec706b65ed14f3748fbb65b",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "d20bb125ea94827d0e36a4f7a4cbacc529447c771ec706b65ed14f3748fbb65b"
-        }
-      }
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-setup.json": {
-      "before_sha256": null,
-      "after_sha256": "e95c23b4c59055228b41efcbe8f0f3ee5fe0d74fd6f33b40a81b154802bddd5d",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "e95c23b4c59055228b41efcbe8f0f3ee5fe0d74fd6f33b40a81b154802bddd5d"
-        }
-      }
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-visibility.json": {
-      "before_sha256": null,
-      "after_sha256": "e0d7d9ab7cd22547e2c96071c6b88495c094431613c619f8c6a4ddd9c44459a9",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "e0d7d9ab7cd22547e2c96071c6b88495c094431613c619f8c6a4ddd9c44459a9"
+          "before": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
+          "after": "c42d51baf0b7c0e590dc0ae64898b97b7f070f0d38833677112caba9ad1c81fb"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-      "after_sha256": "7c9d9c6f4db190bb5648e00b410922d1af753466024c707e2bb6c14ae45a07b9",
+      "after_sha256": "001272f4176c31396833fb4052e31714407c4b6c232deedec5021ee7c8c46204",
       "owners": {
         "@document": {
           "before": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-          "after": "7c9d9c6f4db190bb5648e00b410922d1af753466024c707e2bb6c14ae45a07b9"
-        }
-      }
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "before_sha256": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-      "after_sha256": "e556091cdeaee127da5031d89a31f7529bc197779e6da333c4e5f6ba8f2ca443",
-      "owners": {
-        "@document": {
-          "before": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-          "after": "e556091cdeaee127da5031d89a31f7529bc197779e6da333c4e5f6ba8f2ca443"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/ability_catalog.py": {
-      "before_sha256": "b70595bf0f51578d99da1262632f3b067bd8e65f3efa85e264a4f75b5ce7a6ed",
-      "after_sha256": "5cf545046312a48b1116ed7cc54ba11876d98bc67fdf286eee11634e7fb4f4c4",
-      "owners": {
-        "@module": {
-          "before": "612f49ccadbe97bc870f5441f1efe0e589c0e6409fc149911f72c00c52aaa017",
-          "after": "7040e08159a0e405e0ae965ca2b3641f1ff45c0f5218a585e24c8a5984509000"
-        },
-        "_is_passive_leading_assault": {
-          "before": null,
-          "after": "aad2e8e17c371bd0fc0bf76866ba634db18c630cd495c06b8ae76ea53c9d68af"
-        },
-        "leading_ranged_assault_grants": {
-          "before": null,
-          "after": "944f005755a9e557325ba2b36fe366d2efafda1a69516c76858d3c3c213f47ef"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/attack_damage_modifier_selection.py": {
-      "before_sha256": "0cc8aab0280889c0e5c04255641337ff6c14416bc13e7156c34434def4862e50",
-      "after_sha256": "054d7cd750267d78f5bb43458abe58ed8e816950afab557b7fe2510817171ac2",
-      "owners": {
-        "generic_allocated_damage_characteristic_operations": {
-          "before": "0ac8841ddc2b2546d40ccc85d5d1ce2ed1e7f6cc6d2041f56af948114588faed",
-          "after": "3ea5f5c0f6c354f7d48097c039afda9b155024bdcdcc6fe38fca03a65c9abbf4"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/catalog_datasheet_rule_extensions.py": {
-      "before_sha256": "9821d45f786b2f3f7d007052ba89ae4ebced6059debec60594be093e19b0636d",
-      "after_sha256": "bc436711476d8aec579fc50cf1297c457e093cc59650099eda42d66273eaef8e",
-      "owners": {
-        "clause_is_leading_move_with_advance_reroll": {
-          "before": null,
-          "after": "2f2bee84b6ffa8d8cc6700fe0d77eb9af12bde3e16b95704e6fe30870aeba8bc"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py": {
-      "before_sha256": "8e4c0241a9c95bf0a26808b9940f246f6fd0cebe892855bc109861fb794bf350",
-      "after_sha256": "b12f8bd39e996bc25f7d64c801f6919761012c6913ef76bb49306bc67d196aff",
-      "owners": {
-        "@module": {
-          "before": "cbf2056a93f3947af12935a56e2eccd9974cd2ea2fcc54be57804b6478e38e7a",
-          "after": "e4fc1cb9def30b26d9e8327fcdb9cce3b9e36303524b56b924f455196828ff16"
-        },
-        "CatalogDatasheetRuleRuntime._movement_handler": {
-          "before": "01ad2fd8128cd0ea612952b5152bca99aa1606ac893639554e0d20880c5f5cd0",
-          "after": "15debc49e0b5d42795c76cf9cc67915daa2cadd54ad05e80b02c1f6088bf9cce"
-        },
-        "CatalogDatasheetRuleRuntime.movement_budget_modifier_bindings": {
-          "before": "667d803e4e0913e60ac8a4547c2a7f25cdd42db2505fe4ac0022e24bc5efc32e",
-          "after": "cb12ecd28e5f17034304b85b625ed4905cc4d0f9dedf3b1ca6555a098aed21d6"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py": {
-      "before_sha256": "4fad0f97568f5c7462af5444032a64c48207776062bb0ef56e17484a0144bd98",
-      "after_sha256": "0c5b522943d3742cf83f8ac99a5b0cf9c01ee24004b39ff228920ff78afc65c1",
-      "owners": {
-        "@module": {
-          "before": "20f4874bedd6bf869671e7ca0764a3abb8a859b644e73000eab112157fa76c1b",
-          "after": "6b14d698638fea5d9b71f0ffda13e29b72d595c537afe7c538db29c081ada71a"
-        },
-        "_characteristic_modifier_is_supported": {
-          "before": "f235fb7ca13adb99b68a2976283ea24c132e29611debc2cf66d6ef2699204ca7",
-          "after": "7a1789add5869f75ba55cb1c6404644fbb99a61e5899cbcb4a213334581fbcb5"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/runtime.py": {
-      "before_sha256": "b75c4560c20942c0deb48cdd7e1c3b2fd46d5b4ed498c0425f6d72617e6cbcc5",
-      "after_sha256": "53fc1cb964c47c80ce7faa2d247216d06ed04c090d03c25551cc4db1cf62d8c9",
-      "owners": {
-        "build_runtime_content_bundle_for_armies": {
-          "before": "5c6ca1b2642256b1bd67c4e44cb9ab46d312ece7b3793d193cca852e742b5338",
-          "after": "ce9d811e822d6c87deb1d26f2d699070e2241c118d3d628b3c86270314c84cad"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/penumbral_puppetry_v1008.py": {
-      "before_sha256": "9f02afc4ebc5156ffbd6bdcad7b2ee580ac02910971d1e8adfe198b74089126d",
-      "after_sha256": "543b51918b75338d391fd909ef25fb95b46d51ef9cb2b4e6784b53e0ce222604",
-      "owners": {
-        "@module": {
-          "before": "ef65375056a1469efa57482618606c7d02894a19384d4dfde3ed35e694d767cf",
-          "after": "12a6bc7b1a2512b6e9f60c30803ab0778249f7d2429e581491b9873f3441aac6"
-        },
-        "_grant_stealth": {
-          "before": "fcd45cb8ea5cb63d90123c95575cc93f211e17ddc7774b090d74be2bdf2a77d9",
-          "after": null
-        },
-        "_model_ids": {
-          "before": "a9fc51a9a44acdefeef3e5ca2806714828d9bc9944426b9df98fd55fc146d74c",
-          "after": null
-        },
-        "applies": {
-          "before": null,
-          "after": "c0d7c2eb5805afdadc33b62ac7326e9a57477584c1d846d99fbef377a2372e66"
-        },
-        "runtime_contribution": {
-          "before": "3a36ec347a4ce7497821680f13c9a4c92d7f786adbc75ace1767152d562df0d2",
-          "after": "9393a351aa7949b595f886f4aedbc381ceded8efe2032cf0774f0c30ac328058"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/selected_shooter_stealth.py": {
-      "before_sha256": null,
-      "after_sha256": "7481a870b30c3b55871ef0e19b500980989bf37d531a367a3f6adfe4396fde3f",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "8a91dd5b8c96e42481a43ca2f1ac42f415ba96bbb2c51510d3fe3c9874bbc0d1"
-        },
-        "SelectedShooterStealth": {
-          "before": null,
-          "after": "f1a0bc464b6724c8db9cb86ea52eaf7f1902128742ff53e5b6338db786b0b708"
-        },
-        "SelectedShooterStealth.contribution": {
-          "before": null,
-          "after": "8f7991f2182079b9250cc67c04c4bac54bf6d454a3dadff3782c9a2b755f95fc"
-        },
-        "SelectedShooterStealth.grant": {
-          "before": null,
-          "after": "d6b2dd76fdb39e6a091eb6c9c3c58a4dff50d94d03f6aca787d9d38dd361f3f9"
-        },
-        "SelectedShooterStealth.hook_id": {
-          "before": null,
-          "after": "873647d61888bcd74dd29936b7f50d12273a681d90cbe502e3adc95309a93681"
-        },
-        "SelectedShooterStealth.model_ids": {
-          "before": null,
-          "after": "d7eaee489f95d5841c2fe27bca4923db2ed886195beb810a64661c818ea858cd"
-        },
-        "prince_contribution": {
-          "before": null,
-          "after": "e3f9a9221f8e6dbb186e5c0513b04af43bc15675f66fa76f5719c18d18e603d8"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py": {
-      "before_sha256": "b398b61592e927deaa8c15ae6b051bbe2f7110cce8680637c65f670c8e814456",
-      "after_sha256": "5adac01376d2676ceffa836cdf19fd2a9b8863edf0580a491e5e961d82a33b20",
-      "owners": {
-        "candidate_runtime_content": {
-          "before": "73451fc3cdf2c7aa51f9a1d62f34da77d8f77e52cf7ba4962ee62302cdca13b2",
-          "after": "c5c9b6beee51461b2ef819aa5dfd85edc0c8d16f6538687dd4b9e1fa0dad1150"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/generic_rule_attack_gates.py": {
-      "before_sha256": "7318d46b07f9726cf8451bd5391d757984febb1f4c66a44213621a0a9a2f4db7",
-      "after_sha256": "151aeec8cefa0d5737b19def79a920965ff509612196c0da19ea4af7e6e8b379",
-      "owners": {
-        "generic_effect_attacker_model_keywords_apply": {
-          "before": null,
-          "after": "9a9b350a1dd21111b652bb0aa1526310bec28409fc8e4200d4531aee7d13e1d9"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/shooting_firing_deck.py": {
-      "before_sha256": "c396e65fb091618b31279eaa828624bf8a8d85611b81d773ae143fc866ae075d",
-      "after_sha256": "d0e6dc2cced07166d54c0fc9b4a45f4482e20bee754dbeff19ec190ef99eb702",
-      "owners": {
-        "_available_own_weapons_for_model": {
-          "before": "7dd0994f4c7171fdecfa68919cf810f3b9c8d88bd27f1c960cf591b93362683f",
-          "after": "4765c60d01f565c7ddb63d64924f24053742aa512a9727111122bba137fcf97b"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_december.py": {
-      "before_sha256": null,
-      "after_sha256": "f2d6135b93d2bddc538676265adbbc0df39624ec8f9721cfcf008817ef16ee06",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "8497b5f87a14f8aca11490013d2324706aabba49ac2b399b7a42951ea25c67d8"
-        },
-        "prince_catalog": {
-          "before": null,
-          "after": "6d16a3547a4d3f634d8de6a0db650924cc4cb0251c39f4c03f7bf39a384aebdf"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/monster-mash.json": {
-      "before_sha256": "21ac9bc97244b99fbdb8da45c7cafd51c66624152eb61a09d67cd6908c6882b7",
-      "after_sha256": "18a2dfe2fbb94138cf470f9c585927cc5831b28da9d5eaf4f3031ab479057848",
-      "owners": {
-        "@document": {
-          "before": "21ac9bc97244b99fbdb8da45c7cafd51c66624152eb61a09d67cd6908c6882b7",
-          "after": "18a2dfe2fbb94138cf470f9c585927cc5831b28da9d5eaf4f3031ab479057848"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
-      "before_sha256": "ae71cc23a1e88357754f2bc27be6eb97cf0b0ff87d29c385fc28d386f263e18c",
-      "after_sha256": "0fed869d99b34ebf07ef036d06173c17ba2987ad98b3a71bcd7062627decec60",
-      "owners": {
-        "@module": {
-          "before": "a7d09774e7e093b21723236d3ca570105c22a95483b9a5e6c5d2191535963f15",
-          "after": "e5df071ded8b1a07917c0863730188b1d1ade415a2f1069798b85339463c9775"
+          "after": "001272f4176c31396833fb4052e31714407c4b6c232deedec5021ee7c8c46204"
         }
       }
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "before_sha256": "3fd49085d6c8b26ad45b009bfeba436da0f335ac2a4134c0f0ef5c14de88e6c1",
-      "after_sha256": "05a9efedd8d475656ed7f33a06ff234a3c9d8d6d2d3dd57323f82fdf12b5a3de",
+      "after_sha256": "f60534f8ff4bcaada90a679ae3d916438fa1ed607c28a0d7a680eb7516334544",
       "owners": {
-        "test_chaos_daemons_document_scopes_checked_in_roster_evidence": {
-          "before": "30b552e6dc4268a6c6c50b36265179d7658ffb51e33a1e294466d62fc5641de6",
-          "after": "38487ebece85e5a4022677ce2454847947854d5d7479ca3f12f767ec0fe0814f"
+        "_verify_december_ec_support": {
+          "before": "f4075f46146b55028c8e615b56f2fda0cb0f918bd9626c4c3ac69946f52b3a97",
+          "after": "fa11d69dd8a523103000c8351b0e2b77d20be303d6744898bdce13e8c01b790a"
         }
       }
     },
-    "tests/factions/chaos_daemons/december.py": {
-      "before_sha256": null,
-      "after_sha256": "a57d989009bb163564658bd2ac977bc3039cc03336cda34af58f07e748f0d8f0",
+    "tests/factions/emperors_children/december_muster.py": {
+      "before_sha256": "cef1603dc49019c0537b6985a3102f3893b16313d61a404d3a2df440ea117bd4",
+      "after_sha256": "99e9680874819175570a8471f3c0e9524012a3eaad77818844ffd8315e83cac7",
       "owners": {
-        "@module": {
-          "before": null,
-          "after": "7129dcd6dcd52c0b383f0fbe05d4e1014696014a3c31c5121833233114c3a0cd"
-        },
-        "december_definitions": {
-          "before": null,
-          "after": "77acda93a5668abe34dc83e1995d04d874ce9076b5637e8fbd0d609366c28d67"
+        "muster_config": {
+          "before": "43343a856949ff5ac3a9332ddfc0f8d8fc17e9ab398929d56997b3b75f2e32bf",
+          "after": "31261a316653f4a6b8d693b27fc1a3d1dd53d2c710889988fa77e397f8d56595"
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_daemonettes_december.py": {
-      "before_sha256": null,
-      "after_sha256": "5e93647805407bbbb970aeba3ea6e5b319f90dfd3f1497212bf9280855004898",
+    "tests/factions/emperors_children/integration/test_december_muster.py": {
+      "before_sha256": "4ea94bd56ea5fd702da45a875bc95b1524bda1f0f34ab02043f33df25aaf9fb1",
+      "after_sha256": "527fd38ecfc41abd046bcebd7af4f2face8139558b9e13ab49bf286ffeb81fac",
       "owners": {
         "@module": {
-          "before": null,
-          "after": "b389283fc2edc13f187bdf5023401dce342bcac9d9f71606c4ec818568ffffe9"
+          "before": "22644e6bc74066c1dc9d2a84c791d88c67d3599cf248b4bf8691020c313d62bb",
+          "after": "659a9daeb9f4b53ebfada46d393927d1e583fce46d8674b362b8557126bc7c58"
         },
-        "_resume": {
+        "_play_two_rounds": {
           "before": null,
-          "after": "f723a2ff3100bc9f3e6f02d63d38d3f27315a9d3c4fc07d20567ae19832c384c"
+          "after": "042be43cd26056c11eca3bfe2d4e4d7a51c4352430f66ddea3989a385976820c"
         },
-        "_session": {
-          "before": null,
-          "after": "b865aa2775bdd0f4b65bfb376fcc521bb812e3864eacd75464dc2e5bc3040c95"
+        "_pose": {
+          "before": "bf716cb7eed4247b259449da1c5b667072094fffa80e76d9e80de173143f4dd5",
+          "after": "ab141475817e8ccef1328dcfb8764a4fd2a1f93b6f9c042f07bd9de85c0dcf11"
         },
-        "test_horrifying_beauty_precedes_native_fights_first_activation": {
-          "before": null,
-          "after": "ce65a5519c1f4bdc2470dea51463378b58d6dded5f665059a83072779b5ec1af"
+        "test_december_ec_muster_two_rounds_and_exact_replay": {
+          "before": "e874ee8d1fad109a59c386887c0cd9ba9a020657f1e2145e503d9086c1d5c76b",
+          "after": "3a2e96afb0cc11231692d936476145d8aab7da70618667e48aea6df006a51711"
         },
-        "test_only_the_surviving_bearer_grants_its_bonus": {
+        "test_december_ec_second_layout_restore_and_replay": {
           "before": null,
-          "after": "b454741b149b6a970391dc5c2fadb99a26c1ee4cfa5b963e3f77134c40024369"
+          "after": "3591be35dabd8a7d675a27e118aabd4797b709f94e9c0496665a61159d131046"
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_december_deployment.py": {
-      "before_sha256": "a0bdfcf2b52ea9001375b47313b8d716b4572d48ef7b7e2a0332705b9b34f6c6",
-      "after_sha256": "5e4abe86d473afb036512c19480d10d53ed7bc4be24927a01e83213afb4efe7e",
+    "tests/factions/emperors_children/unit/test_december_rosters.py": {
+      "before_sha256": "0517eeb53a99509df7ca4a2575d2051105a8e7027d072c853455185363b55fc1",
+      "after_sha256": "1554c0d7221e24d71437ab2adad09895ec18cdbe74236ac6a2d90bce527a8e86",
       "owners": {
         "@module": {
-          "before": "923025652cd34f16d7b67b4e0464d140daa85c7cff0a4ce984e201f22d253e61",
-          "after": "1c7799c2907eb88cb89894e99a3e2535b4ef6c3b3a7b1c5b8824f0b48fc21747"
+          "before": "4160992c9068426c37ae7361f435af9e693f039346e2726ff6e4c604129d4288",
+          "after": "c6d0b306dc3418581df9ff2fe9643a9f08f69838f683c18818c5767c510d33aa"
         },
-        "_check_first_prince": {
+        "test_december_prices_do_not_authorize_rule_execution": {
           "before": null,
-          "after": "ec59994a5c61a2d98d86d6a008d95b6265db7e4951c2c5cb83c201da548d4feb"
-        },
-        "_deploy": {
-          "before": null,
-          "after": "a6b8607015142b631a928ba7de016a7a53fcf3a21154d5f1209736a4d084d3b5"
-        },
-        "_exalted_config": {
-          "before": null,
-          "after": "31fef68e63a5310e01a81cead052515b4255dfb58c4268f521f5528aa2a6fddc"
-        },
-        "test_december_daemons_deployment_and_replay": {
-          "before": "cfca00d1a79dca9eaf00a52625896e9e7be3e84a29e71425e1ea7762a30db6d0",
-          "after": "8bb3974ae817ce13cffc81b748fab9c4b63c9efc20cca561ae8ad970b88cf56b"
-        },
-        "test_december_exalted_formation": {
-          "before": null,
-          "after": "2fe1f6e955aeadf77b2816ea767cb16fd645b2688e040524506271055d783afe"
+          "after": "8396971480525585f96e2bbf77be26d9b569807bdff3bf77eb8fed33e87d1f77"
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_december_handlers.py": {
-      "before_sha256": null,
-      "after_sha256": "91a33adc4f0edad11844d0726786af6289bc7897423baa612a3e10802c5a5960",
+    "tools/emperors_children_support_report.py": {
+      "before_sha256": "4a516e28b3f604f209b40bba66b70dc262afbea975ef96b3141010d4ebc088b5",
+      "after_sha256": "2a9ef77ba393740822dc5f1cc0c3e6573324f556d3eb4daa80cc83ad62b0e116",
       "owners": {
         "@module": {
-          "before": null,
-          "after": "5a4a620f201d27073312dd029920eb3e3d09bf747767e1ddd951e1d4670daea1"
+          "before": "b70a25e60f01c10d2b0bb0631d8ef10dcf43342f4ca8a4455f6fd22ec5a95cde",
+          "after": "26c2aa209073de3e4bb5977d071f365978f87cee00d8c1ddb8d0e01e7f2e06e3"
         },
-        "test_bloodthirster_carnage": {
+        "chosen_source_options": {
           "before": null,
-          "after": "cee4c75e2d9b579117220b34ded26015f9f18632bad3f106230ba4c8f69d2b56"
+          "after": "bf09af98fe911a545cbe321bd44ff59aabfe54b940d42c9d0b78add0bfc4a93d"
         },
-        "test_nurglings_snapshot": {
+        "december_source_summary": {
           "before": null,
-          "after": "816bd0abe1247cffe42564f190e9f9559eb519332ffd827b8c0d3e5b55597e26"
+          "after": "3310a763df529058381daec134e8d5d4870c596fb2c9238ad3c6ea7d961b760a"
         },
-        "test_plaguebearer_control": {
-          "before": null,
-          "after": "91e0b457aaa3b1a634f5d433deeb8befa57491cf9b26efa14d5c9dce1e82ae8c"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
-      "before_sha256": "6a98f9ea8540f2e118751b6b8bfa1ac41774ec861e4b9f4d380ff89dfc405f9d",
-      "after_sha256": "762f40fe0095544b739ef6c53ed8812d8f5f5f1445e5c6d70e385d0d1bbd70e0",
-      "owners": {
-        "@module": {
-          "before": "bd5c064c2350b23f7d1c8e25980c19e5e60e03aeb8af7e9558d3b0fc407cdb4c",
-          "after": "85c49cee6b5ca392e1c869729a82e4143d7e2ff81878240c5953ca13114bbf2b"
-        },
-        "_gutpipes_scene": {
-          "before": null,
-          "after": "2698e4eb732f4dba54f744f6564497270def3229fa6992d4e752a440719d2c71"
-        },
-        "test_jolly_gutpipes_requires_a_led_unit": {
-          "before": null,
-          "after": "c05352db199f6b866aa8f7a9aaac1daef8b366a076d979af93daa1f3da46ccf2"
-        },
-        "test_jolly_gutpipes_six_inch_normal_move": {
-          "before": null,
-          "after": "439f7d5d4428cc760a6a74d528246a0ec270b7cc5b2a2e316fb54381f80bbefc"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_kairos_december.py": {
-      "before_sha256": null,
-      "after_sha256": "ee487a6f058aa9146bc15d70e20d0a252b812795e9f1087dcc9bc7d049ab746c",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "b2cf3f7015cc30c9382b0558ace441024fb8562437957c0601e3842a0c529ea0"
-        },
-        "test_kairos_opposing_cost_choice": {
-          "before": null,
-          "after": "0fc499c93ae04c0f5d6a9ef5ffdb59f3fc5da7c65df8f57c0881ec3f9e5b9a8c"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_penumbral_puppetry_v1008.py": {
-      "before_sha256": "14ada6be84a8580e7bb00a17191bb45325b00700723f13d9bceaf0742fc03f2c",
-      "after_sha256": "4b9deb336378c7a5e0f85734fb5c097775532ef44cb3bfd45ccc5622a7b63edc",
-      "owners": {
-        "@module": {
-          "before": "8d1aed44ad7c337d37578ff7e04e8ae15fa526adb42e6be33a3dcec287b8c070",
-          "after": "27b3e7d01d6b2dd0a785bb29a0a965f9277d6b17606ffcbba3d8e40c423af11f"
-        },
-        "_case": {
-          "before": "d37c28e2198d15a56e583bd12dc45ab6210f827fe4b05204cded1e8f38e3a2e7",
-          "after": "20d506b10c3e10bcfd753c78c79939e01e07a0dacc43d74f18ac192f6872c198"
-        },
-        "test_declare_and_shoot_far_target_through_native_cover_with_exact_restore_and_replay": {
-          "before": "ae74823d6c1f3b96c6e63b274e1851aeb46bdf389a1c21b20a3007ac588bca01",
-          "after": "5f4b643815aff5a96337dcbcf98f9ae00e6f30fc191fdc33044ced9a7d798254"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": {
-      "before_sha256": "3ef66f7fc37ba05092f20d0815dd60cb10d634e50ee87971af168da74ba9e593",
-      "after_sha256": "d6c24ddd05f6baa03c44ae6874aaaddec80fbbc97f0b5a81a03d76e4ff82efba",
-      "owners": {
-        "@module": {
-          "before": "de72e8e6d7a7817bc78155f0faa94e2425011234dd11bf20106ce80d0f0ee268",
-          "after": "5b222d4bcf2d2cbf6be7d00e2b4350372f785db826267e3cc6e40f68e34484f0"
-        },
-        "_post_shoot_choice": {
-          "before": null,
-          "after": "015364128c5047a40b44030a80dc882a083d951f54490a373c24299db197c5ed"
-        },
-        "_resolve_shots": {
-          "before": "46e6060a35d9e84dc3c03dec8fbc58b83f18b4dbf963e803117e4368a1a1ae06",
-          "after": "bb8d5b0c31fd4f958ac92eb4a3068a087887aea27a532e3150d252c76adb33ac"
-        },
-        "test_blazing_warpfire_after_advancing": {
-          "before": null,
-          "after": "af4236ef01b61f379569445fbb8c356acd3e4016b1c87d79cb953aed83324c3c"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_prince_of_darkness.py": {
-      "before_sha256": null,
-      "after_sha256": "9ce1f6b15c97bfdddc951aeb915bb4f00f5ae25af17bf2e37d93de0a7c10dac8",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "7a795bed327ca9a37eff9c7e9458a4fbacd2c2ba2bb5d7887c2932da815938ab"
-        },
-        "test_prince_of_darkness_snapshots_aura_on_enemy_selection": {
-          "before": null,
-          "after": "cea1df7263cecd344c2ecd7fb8ad35f03282b00c42f060f8b305c73c2250c0b4"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_virulent_blessing_december.py": {
-      "before_sha256": null,
-      "after_sha256": "d355d36ad110dad461a3815684c0d7f3dab1793fc79555d0234693574d64a1bb",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "6a78094457236e8fe969d23f810f7991682762d4e9a9604f08e07dea944c053e"
-        },
-        "test_december_virulent_blessing_allocation": {
-          "before": null,
-          "after": "48cfd27ab915123cdfbf428fffb603d0326806fe2fd62458d38a0e96a88626a4"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/movement.py": {
-      "before_sha256": null,
-      "after_sha256": "f1691cae1d192a6317f3d1c92cd6120a2537b6814cfc8230c1ff3e31c4a74ed7",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "ddd52e62ee97b8bf2e6b25316db1f73f967000c26bbecc7829c436359cff11f3"
-        },
-        "move_formation": {
-          "before": null,
-          "after": "52f05e9a3cbd5992562c35201b240f7103af1899eb089a3d7af591e0ede2e36a"
+        "emperors_children_semantic_snapshot_markdown": {
+          "before": "bb8fb3c26e25f76d329d9ef1e750f764f87ad895526773668c2013fbc83b6c25",
+          "after": "f8e95050d69fd2749cb6b505798e4633b20c27dbc45a01bff05525d6bc8dad33"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
       "before_sha256": "071593ef3bffcc7f8934ea75c31f910109e225df61bd038302888372dce62ca9",
-      "after_sha256": "407927665ca39fa3ad40e6cbfa182a7d0fd6e33a4b6cd8e90b41fa1b20f15b55",
+      "after_sha256": "eb758a0be5439b7dc9652e766fa6ea0564da7982c1a8fa38066ab2cb4c62b295",
       "owners": {
-        "_chaos_daemons_nurgle_review_rows": {
-          "before": "891cc60e151e9c37945096a47f80eeac5ea95329ede56848b807cb285883ea02",
-          "after": "8cd8815601fab3649e84f8740ee4bf770d5c8d2a8995cae452a5b2287998a689"
-        },
-        "_chaos_daemons_slaanesh_review_rows": {
-          "before": "8d5624ae9a7a9c6bde91b266e134e1208e5ca6dc08ef2b6ec08a2f43abd50ce4",
-          "after": "b2f5664be99e501ef11ccaf6a51ac4095f9940947129a47aa0f5a410cda97774"
-        },
-        "_chaos_daemons_support_markdown": {
-          "before": "d8262c4a3efc7638e6551414f1bc7363d5b7ec0d9fa6e2f13c1d8a131299451c",
-          "after": "8c5543b29951821a16a316048b5c403e2e2d52ffe119c7f52f4a1845b4d75459"
-        },
-        "_chaos_daemons_tzeentch_review_rows": {
-          "before": "bf7ded7ddce10ec05da9e82315b4b2a9b256ca8cf68c1b85b8354a050ca978db",
-          "after": "0ac5332d1f9a0eecfdb07c1565e928da49951717bf8c0fb00d76940c79c38cec"
+        "_faction_support_markdown": {
+          "before": "029ebfd61a480e985044d4a6ad9fc4d65decdc6226fe42be4e7e59b375735240",
+          "after": "faf1d274560b3f9581d3a4c53cce36db4191f1ee2f8d45ee274fe4b54ccad8c4"
         }
       }
     }
   },
   "rows": {
-    "docs/FACTION_RULES_SOURCE_POLICY.md": {
+    "docs/factions/emperors-children.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in FACTION_RULES_SOURCE_POLICY.md.",
-      "source_obligation": "Document the bounded support and measurements for this revision.",
-      "unchanged_work": "The report adds no runtime branches or altered budgets."
-    },
-    "docs/factions/chaos-daemons.md": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in chaos-daemons.md.",
-      "source_obligation": "Document the bounded support and measurements for this revision.",
-      "unchanged_work": "The report adds no runtime branches or altered budgets."
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-dice.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-dice.json.",
-      "source_obligation": "Document the bounded support and measurements for this revision.",
-      "unchanged_work": "The report adds no runtime branches or altered budgets."
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-fight.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-fight.json.",
-      "source_obligation": "Document the bounded support and measurements for this revision.",
-      "unchanged_work": "The report adds no runtime branches or altered budgets."
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-movement.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-movement.json.",
-      "source_obligation": "Document the bounded support and measurements for this revision.",
-      "unchanged_work": "The report adds no runtime branches or altered budgets."
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-reconstruction.json.",
-      "source_obligation": "Document the bounded support and measurements for this revision.",
-      "unchanged_work": "The report adds no runtime branches or altered budgets."
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-setup.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-setup.json.",
-      "source_obligation": "Document the bounded support and measurements for this revision.",
-      "unchanged_work": "The report adds no runtime branches or altered budgets."
-    },
-    "docs/performance/current/daemons-d0e42f3-af300b32-visibility.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-visibility.json.",
-      "source_obligation": "Document the bounded support and measurements for this revision.",
-      "unchanged_work": "The report adds no runtime branches or altered budgets."
+      "rationale": "Report December MFM dispositions separately from executable cards and retain historical option provenance.",
+      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -626,201 +136,9 @@
         "world-eaters-fight-qualification"
       ],
       "selected_families": [],
-      "rationale": "Bind the December unit descriptors, source pins and runtime build identity in operation-map.json.",
-      "source_obligation": "Preserve the approved base sizes and roster data while admitting the selected December effects.",
-      "unchanged_work": "The source is read through the existing package loaders. No cache or persistence algorithm changes."
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "cavalcade-authority-admission",
-        "paid-fall-back-reaction-source",
-        "phase-end-healing-source-and-report",
-        "source-record"
-      ],
-      "selected_families": [],
-      "rationale": "Bind the December unit descriptors, source pins and runtime build identity in _engine_build_manifest.json.",
-      "source_obligation": "Preserve the approved base sizes and roster data while admitting the selected December effects.",
-      "unchanged_work": "The source is read through the existing package loaders. No cache or persistence algorithm changes."
-    },
-    "src/warhammer40k_core/engine/ability_catalog.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "led-unit-assault-source",
-        "order123-datasheet-identity"
-      ],
-      "selected_families": [
-        "dice",
-        "reconstruction",
-        "visibility"
-      ],
-      "rationale": "Check passive Assault grants during advanced shooter selection in ability_catalog.py.",
-      "source_obligation": "The Exalted Flamer grants Assault while leading under v1008 and pack pages 58 and 59. An eligible unit must be selectable before it can declare a target.",
-      "unchanged_work": "Module imports support the existing datasheet and grant identity checks. The led-unit query keeps all three sensitive families. Target declaration, profile validation and reaction timing stay unchanged."
-    },
-    "src/warhammer40k_core/engine/attack_damage_modifier_selection.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "world-eaters-fight-allocated-damage"
-      ],
-      "selected_families": [
-        "fight"
-      ],
-      "rationale": "Admit model-specific allocation predicates and evaluate them on the actual attacker in attack_damage_modifier_selection.py.",
-      "source_obligation": "Pack page 64 applies Virulent Blessing only at allocation and only to Nurgle Legiones Daemonica models.",
-      "unchanged_work": "The existing target choice and damage operation pipeline remain in use. The additional check resolves model keywords only for qualifying allocated effects."
-    },
-    "src/warhammer40k_core/engine/catalog_datasheet_rule_extensions.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "led-unit-move-clause"
-      ],
-      "selected_families": [
-        "movement",
-        "setup"
-      ],
-      "rationale": "Bind the typed Move modifier for the led unit in catalog_datasheet_rule_extensions.py.",
-      "source_obligation": "Jolly Gutpipes on v1008 and pack pages 74 and 75 increases Move by one while leading. The separate Advance reroll gives no Charge bonus.",
-      "unchanged_work": "Use existing model characteristic resolution. Path validation, roll decisions and replay continue to use the same operations."
-    },
-    "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "led-unit-move-budget",
-        "queue7-cult-charge-binding"
-      ],
-      "selected_families": [
-        "fight",
-        "movement",
-        "reconstruction",
-        "setup"
-      ],
-      "rationale": "Bind the typed Move modifier for the led unit in catalog_datasheet_rule_runtime.py.",
-      "source_obligation": "Jolly Gutpipes on v1008 and pack pages 74 and 75 increases Move by one while leading. The separate Advance reroll gives no Charge bonus.",
-      "unchanged_work": "Use existing model characteristic resolution. Path validation, roll decisions and replay continue to use the same operations."
-    },
-    "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-daemons-allocated-damage-shape"
-      ],
-      "selected_families": [
-        "fight",
-        "setup"
-      ],
-      "rationale": "Admit model-specific allocation predicates and evaluate them on the actual attacker in catalog_selected_target_pair_support.py.",
-      "source_obligation": "Pack page 64 applies Virulent Blessing only at allocation and only to Nurgle Legiones Daemonica models.",
-      "unchanged_work": "The existing target choice and damage operation pipeline remain in use. The additional check resolves model keywords only for qualifying allocated effects."
-    },
-    "src/warhammer40k_core/engine/faction_content/runtime.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "runtime-manifest-build-reuse"
-      ],
-      "selected_families": [
-        "reconstruction"
-      ],
-      "rationale": "Bind stealth to the selected shooter for the December package through runtime.py.",
-      "source_obligation": "Apply the distinct phase and range conditions on pack pages 5 and 116 and preserve the earlier package.",
-      "unchanged_work": "Existing activation and ability registries retain their ordering and state format. Only the selected December contribution inspects the additional source radius."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/penumbral_puppetry_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-penumbral-stealth"
-      ],
-      "selected_families": [
-        "dice",
-        "reconstruction",
-        "visibility"
-      ],
-      "rationale": "Bind stealth to the selected shooter for the December package through penumbral_puppetry_v1008.py.",
-      "source_obligation": "Apply the distinct phase and range conditions on pack pages 5 and 116 and preserve the earlier package.",
-      "unchanged_work": "Existing activation and ability registries retain their ordering and state format. Only the selected December contribution inspects the additional source radius."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/selected_shooter_stealth.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-daemons-selected-shooter-stealth"
-      ],
-      "selected_families": [
-        "dice",
-        "reconstruction",
-        "visibility"
-      ],
-      "rationale": "Bind stealth to the selected shooter for the December package through selected_shooter_stealth.py.",
-      "source_obligation": "Apply the distinct phase and range conditions on pack pages 5 and 116 and preserve the earlier package.",
-      "unchanged_work": "Existing activation and ability registries retain their ordering and state format. Only the selected December contribution inspects the additional source radius."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-faction-runtime-assembly"
-      ],
-      "selected_families": [
-        "reconstruction",
-        "setup"
-      ],
-      "rationale": "Bind stealth to the selected shooter for the December package through index.py.",
-      "source_obligation": "Apply the distinct phase and range conditions on pack pages 5 and 116 and preserve the earlier package.",
-      "unchanged_work": "Existing activation and ability registries retain their ordering and state format. Only the selected December contribution inspects the additional source radius."
-    },
-    "src/warhammer40k_core/engine/generic_rule_attack_gates.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-allocated-attacker-model-keywords"
-      ],
-      "selected_families": [
-        "dice",
-        "fight"
-      ],
-      "rationale": "Admit model-specific allocation predicates and evaluate them on the actual attacker in generic_rule_attack_gates.py.",
-      "source_obligation": "Pack page 64 applies Virulent Blessing only at allocation and only to Nurgle Legiones Daemonica models.",
-      "unchanged_work": "The existing target choice and damage operation pipeline remain in use. The additional check resolves model keywords only for qualifying allocated effects."
-    },
-    "src/warhammer40k_core/engine/phases/shooting_firing_deck.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "led-unit-assault-eligibility"
-      ],
-      "selected_families": [
-        "dice",
-        "reconstruction",
-        "visibility"
-      ],
-      "rationale": "Check passive Assault grants during advanced shooter selection in shooting_firing_deck.py.",
-      "source_obligation": "The Exalted Flamer grants Assault while leading under v1008 and pack pages 58 and 59. An eligible unit must be selectable before it can declare a target.",
-      "unchanged_work": "Module imports support the existing datasheet and grant identity checks. The led-unit query keeps all three sensitive families. Target declaration, profile validation and reaction timing stay unchanged."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_december.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "selected_families": [],
-      "rationale": "Bind the December unit descriptors, source pins and runtime build identity in chaos_daemons_december.py.",
-      "source_obligation": "Preserve the approved base sizes and roster data while admitting the selected December effects.",
-      "unchanged_work": "The source is read through the existing package loaders. No cache or persistence algorithm changes."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/monster-mash.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "selected_families": [],
-      "rationale": "Bind the December unit descriptors, source pins and runtime build identity in monster-mash.json.",
-      "source_obligation": "Preserve the approved base sizes and roster data while admitting the selected December effects.",
-      "unchanged_work": "The source is read through the existing package loaders. No cache or persistence algorithm changes."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "selected_families": [],
-      "rationale": "Bind the December unit descriptors, source pins and runtime build identity in mfm_2026_12.py.",
-      "source_obligation": "Preserve the approved base sizes and roster data while admitting the selected December effects.",
-      "unchanged_work": "The source is read through the existing package loaders. No cache or persistence algorithm changes."
+      "rationale": "Register only the added EC inventory and native replay test functions in their existing operations.",
+      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "category": "rule_semantics",
@@ -829,142 +147,64 @@
         "speedup-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Preserve exact promoted Phase 17E provenance in the generated comment and keep the December source visible in test_generated_faction_docs.py.",
-      "source_obligation": "The July activation audit binds the promoted package ID and PDF filename while the gameplay baseline remains v1008 and MFM v1.7.",
-      "unchanged_work": "Only generated descriptions and assertions changed. No runtime code, benchmark driver, or measured scenario uses the label."
+      "rationale": "Check exact source links, missing options and unchanged executable totals for the generated EC page.",
+      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
-    "tests/factions/chaos_daemons/december.py": {
+    "tests/factions/emperors_children/december_muster.py": {
       "category": "rule_semantics",
       "operations": [
-        "december-daemons-december"
+        "queue9-ec-muster-and-card-tests"
       ],
       "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in december.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
+      "rationale": "Select distinct December terrain layouts for the existing legal native control lists.",
+      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
-    "tests/factions/chaos_daemons/integration/test_daemonettes_december.py": {
+    "tests/factions/emperors_children/integration/test_december_muster.py": {
       "category": "rule_semantics",
       "operations": [
-        "december-daemons-bearer-tests"
+        "queue9-ec-muster-and-card-tests"
       ],
       "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in test_daemonettes_december.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
+      "rationale": "Resume from the pending second-round decision on two layouts and require exact event-log replay.",
+      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
-    "tests/factions/chaos_daemons/integration/test_december_deployment.py": {
+    "tests/factions/emperors_children/unit/test_december_rosters.py": {
       "category": "rule_semantics",
       "operations": [
-        "december-daemons-test-december-deployment"
+        "queue9-ec-muster-and-card-tests"
       ],
       "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in test_december_deployment.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
+      "rationale": "Verify four MFM identities and prices without admitting unreviewed cards into the December catalog.",
+      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
-    "tests/factions/chaos_daemons/integration/test_december_handlers.py": {
+    "tools/emperors_children_support_report.py": {
       "category": "rule_semantics",
       "operations": [
-        "december-daemons-test-december-handlers"
+        "ec-current-source-exact-07",
+        "queue9-ec-december-report"
       ],
       "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in test_december_handlers.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
-    },
-    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "disease-of-mirth-test-admission"
-      ],
-      "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in test_disease_of_mirth.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
-    },
-    "tests/factions/chaos_daemons/integration/test_kairos_december.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-daemons-test-kairos-december"
-      ],
-      "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in test_kairos_december.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
-    },
-    "tests/factions/chaos_daemons/integration/test_penumbral_puppetry_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-penumbral-puppetry-v1008-regression"
-      ],
-      "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in test_penumbral_puppetry_v1008.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
-    },
-    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-test-post-shoot-movement-status"
-      ],
-      "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in test_post_shoot_movement_status.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
-    },
-    "tests/factions/chaos_daemons/integration/test_prince_of_darkness.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-daemons-test-prince-of-darkness"
-      ],
-      "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in test_prince_of_darkness.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
-    },
-    "tests/factions/chaos_daemons/integration/test_virulent_blessing_december.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-daemons-test-virulent-blessing-december"
-      ],
-      "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in test_virulent_blessing_december.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
-    },
-    "tests/factions/chaos_daemons/movement.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-daemons-formation-movement"
-      ],
-      "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in movement.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
+      "rationale": "Reconcile missing Chosen options and source-only December detachment metadata in the offline report.",
+      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
-        "faction-support-summary",
-        "horrifying-beauty-generate-ability-support-matrix",
-        "phase-end-healing-guide-summary",
-        "slashing-dive-generate-ability-support-matrix"
+        "exalted-flamer-generate-ability-support-matrix",
+        "faction-support-summary"
       ],
       "selected_families": [],
-      "rationale": "Preserve exact promoted Phase 17E provenance in the generated comment and keep the December source visible in generate_ability_support_matrix.py.",
-      "source_obligation": "The July activation audit binds the promoted package ID and PDF filename while the gameplay baseline remains v1008 and MFM v1.7.",
-      "unchanged_work": "Only generated descriptions and assertions changed. No runtime code, benchmark driver, or measured scenario uses the label."
+      "rationale": "Present source inventories and historical evidence separately from the six executable detachment rules.",
+      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     }
   },
   "milestone": "ordinary",
-  "comparisons": {
-    "fight": "docs/performance/current/daemons-d0e42f3-af300b32-fight.json",
-    "setup": "docs/performance/current/daemons-d0e42f3-af300b32-setup.json",
-    "dice": "docs/performance/current/daemons-d0e42f3-af300b32-dice.json",
-    "reconstruction": "docs/performance/current/daemons-d0e42f3-af300b32-reconstruction.json",
-    "visibility": "docs/performance/current/daemons-d0e42f3-af300b32-visibility.json",
-    "movement": "docs/performance/current/daemons-d0e42f3-af300b32-movement.json"
-  },
+  "comparisons": {},
   "full_game": null
 }

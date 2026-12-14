@@ -150,21 +150,21 @@ def frenzied_host(base: PlayerArmyList, catalog: ArmyCatalog, enhancement: str) 
     )
 
 
-def muster_config(host_enhancement: str = "euphoric-crown") -> GameConfig:
+def muster_config(host_enhancement: str = "euphoric-crown", *, layout: str = LAYOUT) -> GameConfig:
     base_catalog, geometries = december.roster_catalog("court-of-slaughter")
     catalog = detachment_catalog(base_catalog)
     base = player_army_list_from_json_bytes(december.roster_bytes("court-of-slaughter"))
     rosters = (elegant_brutes(base, catalog), frenzied_host(base, catalog, host_enhancement))
     mission = MissionSetup.from_mission_pack(
         mission_pack=current_tournament_mission_pack(),
-        mission_pool_entry_id=f"mission-{LAYOUT}",
+        mission_pool_entry_id=f"mission-{layout}",
         attacker_player_id=PLAYERS[0],
         defender_player_id=PLAYERS[1],
         attacker_force_disposition_id=rosters[0].force_disposition_id,
         defender_force_disposition_id=rosters[1].force_disposition_id,
     )
     return GameConfig(
-        game_id=f"december-ec-muster-{host_enhancement}",
+        game_id=f"december-ec-muster-{host_enhancement}-{layout}",
         private_rng_seed="c7" * 32,
         ruleset_descriptor=runtime_ruleset_descriptor_for_mission_setup(
             mission, rules_overlay_ids=()

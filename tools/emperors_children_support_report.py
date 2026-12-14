@@ -611,6 +611,59 @@ EC_DECEMBER_STRATAGEMS = tuple(
 )
 
 
+# The historical import skipped these options under "slaanesh-s-chosen".
+# The September audit supplies names only. Never infer a runtime binding from it.
+_CHOSEN = "Slaanesh's Chosen"
+_CHOSEN_STRATAGEMS = (
+    "Beautiful Death",
+    "Devoted Duellists",
+    "Diabolic Majesty",
+    "Heightened Jealousy",
+    "Refusal to be Outdone",
+    "Vengeful Surge",
+)
+
+
+def chosen_source_options() -> tuple[tuple[str, ...], tuple[str, ...]]:
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+    faction = mfm_2026_12.source_package().faction_by_id(EMPERORS_CHILDREN_FACTION_ID)
+    (chosen,) = (d for d in faction.detachments if d.detachment_id == "slaaneshs-chosen")
+    return tuple(e.name for e in chosen.enhancements), _CHOSEN_STRATAGEMS
+
+
+def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[str]:
+    """Only list unimplemented selections. Prices and dispositions come from the MFM."""
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+    package = mfm_2026_12.source_package()
+    faction = package.faction_by_id(EMPERORS_CHILDREN_FACTION_ID)
+    rows = {d.detachment_id: d for d in faction.detachments}
+    lines = [
+        "[Emperor\u2019s Children faction pack v1.4, 9 December 2026]"
+        "(https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_"
+        "emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf) · "
+        f"[MFM {package.source_version}]({package.source_url}) · "
+        "[Retained v1008 cards](../../src/warhammer40k_core/rules/source_packages/"
+        "warhammer_40000_11th/december_2026/ec-detachments.json)",
+        "",
+        "The December catalog has prices for these four detachments. Their complete v1008 "
+        "cards are absent from the retained audit. The updates on page 9 and FAQ on page 10 "
+        "do not establish the full rules. The links below point to the cards requiring review.",
+        "",
+        "| Source-only detachment | DP | Force dispositions |",
+        "| --- | ---: | --- |",
+    ]
+    for key, name in detachments:
+        row = rows[key]
+        if row.name != name.upper() or row.detachment_point_cost is None:
+            raise ValueError(f"December identity or price mismatch for {key}.")
+        url = f"https://www.40k.app/1008/factions/emperors-children/detachments/{key}"
+        dispositions = ", ".join(row.allowed_force_disposition_ids)
+        lines.append(f"| [{name}]({url}) | {row.detachment_point_cost} | {dispositions} |")
+    return lines
+
+
 def december_card_counts() -> tuple[int, int, int]:
     """Check the opt-in inventory before including its counts in either report."""
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -880,15 +933,22 @@ def emperors_children_semantic_snapshot_markdown(
     december_names = {row[0] for row in EC_DECEMBER_ENHANCEMENTS}
     if any(name in december_names for name, _, _ in (*enhancement_rows, *stratagem_rows)):
         raise ValueError("The base inventory overlaps December opt-in cards.")
-    enhancement_rows += EC_DECEMBER_ENHANCEMENTS
-    stratagem_rows += EC_DECEMBER_STRATAGEMS
+    if any(name == _CHOSEN for name, _, _ in (*enhancement_rows, *stratagem_rows)):
+        raise ValueError("Reconcile newly imported Chosen options before counting them.")
+    enhancements, stratagems = chosen_source_options()
+    enhancement_rows += EC_DECEMBER_ENHANCEMENTS + tuple(
+        (_CHOSEN, name, False) for name in enhancements
+    )
+    stratagem_rows += EC_DECEMBER_STRATAGEMS + tuple((_CHOSEN, name, False) for name in stratagems)
     lines = [
         "",
         "## Semantic Support Snapshot",
         "",
         (
             "Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements and "
-            "Stratagems. Other card rows use Phase17F execution evidence."
+            "Stratagems. Slaanesh's Chosen uses December MFM Enhancement names and "
+            "[September Stratagem names](audit/emperors-children.md) for inventory only. "
+            "The remaining rows retain their earlier execution evidence."
         ),
         "",
         "### Detachments",

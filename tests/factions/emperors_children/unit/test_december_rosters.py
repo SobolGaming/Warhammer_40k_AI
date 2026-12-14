@@ -11,6 +11,17 @@ from warhammer40k_core.engine.army_mustering import (
     validate_roster_legality,
 )
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points
+from warhammer40k_core.engine.list_validation import (
+    DetachmentSelection,
+    validate_detachment_selection,
+)
+from warhammer40k_core.engine.list_validation_errors import ListValidationError
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    ec_detachments_v1008 as cards,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    mfm_2026_12 as december,
+)
 
 
 @pytest.mark.parametrize(
@@ -120,3 +131,38 @@ def test_candidate_bearer_is_restricted(
     assert {(v.violation_code, v.unit_selection_id) for v in report.violations} == {
         (code, wrong_unit)
     }
+
+
+@pytest.mark.parametrize(
+    ("key", "dp", "dispositions", "prices"),
+    [
+        ("carnival-of-excess", 3, ("disruption", "priority-assets"), (10, 15, 35, 35)),
+        ("peerless-bladesmen", 2, ("priority-assets",), (25, 25, 15, 30)),
+        ("rapid-evisceration", 2, ("disruption",), (35, 35, 20, 25)),
+        ("slaaneshs-chosen", 1, ("purge-the-foe",), (15, 20, 25, 15)),
+    ],
+)
+def test_december_prices_do_not_authorize_rule_execution(
+    key: str, dp: int, dispositions: tuple[str, ...], prices: tuple[int, ...]
+) -> None:
+    package = december.source_package()
+    assert package.source_version == "v1.7"
+    faction = package.faction_by_id(cards.FACTION)
+    (row,) = (d for d in faction.detachments if d.detachment_id == key)
+    assert row.source_id == f"gw-11e-mfm-2026-12:faction:emperors-children:detachment:{key}"
+    assert row.detachment_point_cost == dp
+    assert row.allowed_force_disposition_ids == dispositions
+    assert tuple(e.points for e in row.enhancements) == prices
+    assert f"faction-app:emperors-children:detachment:{key}" not in (
+        cards.source_audit().selected_source_ids
+    )
+
+    base, _ = december.roster_catalog("court-of-slaughter")
+    catalog = cards.detachment_catalog(base)
+    with pytest.raises(ListValidationError, match="detachment_id was not found"):
+        validate_detachment_selection(
+            catalog=catalog, selection=DetachmentSelection(cards.FACTION, (key,))
+        )
+    assert {e.enhancement_id for e in row.enhancements}.isdisjoint(
+        e.enhancement_id for e in catalog.enhancements
+    )

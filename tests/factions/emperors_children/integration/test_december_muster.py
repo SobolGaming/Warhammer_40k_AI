@@ -33,8 +33,26 @@ _FORMATIONS = {
 }
 
 
-def _pose(unit: str, index: int, player: str, _model: str) -> Pose:
-    x, y, columns = _FORMATIONS[unit]
+_SECOND_LAYOUT = "take-and-hold-vs-reconnaissance-layout-2"
+_SECOND_FORMATIONS = {
+    "fulgrim": (3.4, 56.6, 1),
+    "maulerfiend": (2.5, 50.4, 1),
+    "daemon-prince-of-slaanesh": (3.0, 32.2, 1),
+    "flawless-blades-lucius": (7.4, 56.9, 4),
+    "noise-marines-1": (15.0, 56.9, 4),
+    "noise-marines-2": (14.8, 52.9, 4),
+    "infractors": (15.0, 48.5, 3),
+    "tormentors": (1.2, 42.4, 2),
+    "terminators-1": (1.2, 36.5, 2),
+    "terminators-2": (15.0, 39.7, 3),
+    "flawless-blades-2": (1.2, 36.5, 2),
+    "infractors-2": (15.0, 39.7, 3),
+    "flawless-blades-3": (7.5, 54.5, 3),
+}
+
+
+def _pose(layout: str, unit: str, index: int, player: str, _model: str) -> Pose:
+    x, y, columns = {LAYOUT: _FORMATIONS, _SECOND_LAYOUT: _SECOND_FORMATIONS}[layout][unit]
     x += 1.9 * (index % columns)
     y += 1.9 * (index // columns)
     if player == PLAYERS[0]:
@@ -43,11 +61,22 @@ def _pose(unit: str, index: int, player: str, _model: str) -> Pose:
 
 
 def test_december_ec_muster_two_rounds_and_exact_replay() -> None:
-    config = muster_config()
+    _play_two_rounds(LAYOUT)
+
+
+def test_december_ec_second_layout_restore_and_replay() -> None:
+    _play_two_rounds(_SECOND_LAYOUT)
+
+
+def _play_two_rounds(layout: str) -> None:
+    config = muster_config(layout=layout)
     assert config.mission_setup is not None
-    assert config.mission_setup.terrain_layout_id == LAYOUT
+    assert config.mission_setup.source_version == "1.4"
+    assert config.mission_setup.source_id == "gw-11e-warhammer-event-companion-v1-4-2026-12"
+    assert config.mission_setup.terrain_layout_id == layout
     session = LocalGameSession()
     session.start(config)
+    restored = False
     warp_windows: set[int] = set()
     for _ in range(800):
         status = session.advance_until_decision_or_terminal()
@@ -58,6 +87,12 @@ def test_december_ec_muster_two_rounds_and_exact_replay() -> None:
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
         request = status.decision_request
         assert request is not None
+        if state.stage is GameLifecycleStage.BATTLE and state.battle_round == 2 and not restored:
+            snapshot = session.to_persistence_payload()
+            session = LocalGameSession.from_persistence_payload(snapshot)
+            assert session.to_persistence_payload() == snapshot
+            assert session.advance_until_decision_or_terminal().decision_request == request
+            restored = True
         if any(opt.label == "WARP PLUNGE" for opt in request.options):
             assert request.decision_type == "use_stratagem"
             assert request.actor_id == PLAYERS[0]
@@ -71,7 +106,7 @@ def test_december_ec_muster_two_rounds_and_exact_replay() -> None:
                 request_id=request.request_id,
                 result_id=result_id,
                 payload=deployment_placement_payload_for_request(
-                    session.lifecycle, request=request, pose_factory=partial(_pose, unit)
+                    session.lifecycle, request=request, pose_factory=partial(_pose, layout, unit)
                 ),
             )
         elif is_select_next_sequencing_participant_request(request):
@@ -98,6 +133,7 @@ def test_december_ec_muster_two_rounds_and_exact_replay() -> None:
     else:
         raise AssertionError("Two-round control exceeded its decision budget.")
 
+    assert restored
     assert warp_windows == {1, 2}
     events = session.lifecycle.decision_controller.event_log.records
     # The general boundary event carries the next active player after Fight.

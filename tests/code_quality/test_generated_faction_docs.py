@@ -108,8 +108,25 @@ def _verify_december_ec_support(document: str) -> None:
     matrix = (ROOT / "docs/ABILITY_SUPPORT_MATRIX_V2.md").read_text(encoding="utf-8")
     assert "Emperor's Children | 10 | 6 | 0 | 4 | 52 |" in matrix
     assert "| Detachment rules | 10 | 6 | 0 | 4 |" in document
-    assert "| Enhancements | 30 | 18 | 0 | 12 |" in document
-    assert "| Stratagems | 45 | 27 | 0 | 18 |" in document
+    assert "| Enhancements | 34 | 18 | 0 | 16 |" in document
+    assert "| Stratagems | 51 | 27 | 0 | 24 |" in document
+    assert "emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf" in document
+    assert "MFM v1.7" in document
+    assert document.count("<details>") == document.count("</details>") == 3
+    for key in (
+        "carnival-of-excess",
+        "peerless-bladesmen",
+        "rapid-evisceration",
+        "slaaneshs-chosen",
+    ):
+        assert f"https://www.40k.app/1008/factions/emperors-children/detachments/{key})" in document
+    assert "slaaneshs-chosen) | 1 | purge-the-foe |" in document
+    for title, count in (("Enhancements", 4), ("Stratagems", 6)):
+        section = document.split(f"### {title}\n", 1)[1].split("\n##", 1)[0]
+        rows = [line for line in section.splitlines() if line.startswith("| Slaanesh's Chosen |")]
+        (chosen,) = rows
+        assert chosen.startswith("| Slaanesh's Chosen | None |")
+        assert chosen.count("<br>") == count - 1
     assert "52 exact source rows" in document
     assert "Frenzied Host | Yes | Physical PDF page 3 | `reconnaissance`" in document
     assert "Sustained Hits 1 to Battleline models' attacks until turn end" in document
