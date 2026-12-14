@@ -16,71 +16,71 @@
     },
     "docs/factions/chaos-daemons.md": {
       "before_sha256": "ff75f82206dae28a6aa349f751372e54e6856471cbbd690fa293d923ee5a480c",
-      "after_sha256": "8b93275626318811672071e94c02081462aea1b5824984ac6303088d91596604",
+      "after_sha256": "f1265069d9e63bf0cf704bd4837e8bb616a76a5d7da79c7db81701321183706f",
       "owners": {
         "@document": {
           "before": "ff75f82206dae28a6aa349f751372e54e6856471cbbd690fa293d923ee5a480c",
-          "after": "8b93275626318811672071e94c02081462aea1b5824984ac6303088d91596604"
+          "after": "f1265069d9e63bf0cf704bd4837e8bb616a76a5d7da79c7db81701321183706f"
         }
       }
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-dice.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-dice.json": {
       "before_sha256": null,
-      "after_sha256": "48da32563d258dc8c7416868813ee738855bbecef330e64ceb05294629be6926",
+      "after_sha256": "00639c148de718204378e1d50ea43b336a3f18bab447b6bdbda8e8c78e3b60fc",
       "owners": {
         "@document": {
           "before": null,
-          "after": "48da32563d258dc8c7416868813ee738855bbecef330e64ceb05294629be6926"
+          "after": "00639c148de718204378e1d50ea43b336a3f18bab447b6bdbda8e8c78e3b60fc"
         }
       }
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-fight.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-fight.json": {
       "before_sha256": null,
-      "after_sha256": "291dda48126d94a099ec21d653d68a38cdcccff7d1902a0c8c4025db696dedb5",
+      "after_sha256": "8157f335a183fc0ba2a2c36d00ba7206e320f2167c6dc1352d7f5a2a93d083f1",
       "owners": {
         "@document": {
           "before": null,
-          "after": "291dda48126d94a099ec21d653d68a38cdcccff7d1902a0c8c4025db696dedb5"
+          "after": "8157f335a183fc0ba2a2c36d00ba7206e320f2167c6dc1352d7f5a2a93d083f1"
         }
       }
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-movement.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-movement.json": {
       "before_sha256": null,
-      "after_sha256": "613f4ac922a4886e01891f3c63e904d12941fee64b1eb3fd68f878e82fe13656",
+      "after_sha256": "0be924f9b59e25f729e70e621d6d8cd07bea52381a7993e4727e901405b394b8",
       "owners": {
         "@document": {
           "before": null,
-          "after": "613f4ac922a4886e01891f3c63e904d12941fee64b1eb3fd68f878e82fe13656"
+          "after": "0be924f9b59e25f729e70e621d6d8cd07bea52381a7993e4727e901405b394b8"
         }
       }
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-reconstruction.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "82e3a6e66a120007bc4f1d7c110eacdae41a4144b7bb047a3c6dd0f40945ee8b",
+      "after_sha256": "d20bb125ea94827d0e36a4f7a4cbacc529447c771ec706b65ed14f3748fbb65b",
       "owners": {
         "@document": {
           "before": null,
-          "after": "82e3a6e66a120007bc4f1d7c110eacdae41a4144b7bb047a3c6dd0f40945ee8b"
+          "after": "d20bb125ea94827d0e36a4f7a4cbacc529447c771ec706b65ed14f3748fbb65b"
         }
       }
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-setup.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-setup.json": {
       "before_sha256": null,
-      "after_sha256": "06fee77fb06ddfdff134cb27aad9565dc8ea4c1e41dfdec0cc23cc31d755469e",
+      "after_sha256": "e95c23b4c59055228b41efcbe8f0f3ee5fe0d74fd6f33b40a81b154802bddd5d",
       "owners": {
         "@document": {
           "before": null,
-          "after": "06fee77fb06ddfdff134cb27aad9565dc8ea4c1e41dfdec0cc23cc31d755469e"
+          "after": "e95c23b4c59055228b41efcbe8f0f3ee5fe0d74fd6f33b40a81b154802bddd5d"
         }
       }
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-visibility.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "b1ed9ebc24c8e09277f60322f735eb5b8122bbe6439739e42f1b87beb033b4d7",
+      "after_sha256": "e0d7d9ab7cd22547e2c96071c6b88495c094431613c619f8c6a4ddd9c44459a9",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b1ed9ebc24c8e09277f60322f735eb5b8122bbe6439739e42f1b87beb033b4d7"
+          "after": "e0d7d9ab7cd22547e2c96071c6b88495c094431613c619f8c6a4ddd9c44459a9"
         }
       }
     },
@@ -310,11 +310,11 @@
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "before_sha256": "3fd49085d6c8b26ad45b009bfeba436da0f335ac2a4134c0f0ef5c14de88e6c1",
-      "after_sha256": "75817b23736cf6ccc59a883657806b6bc9b86f125487db1b390db8b71220c9ea",
+      "after_sha256": "05a9efedd8d475656ed7f33a06ff234a3c9d8d6d2d3dd57323f82fdf12b5a3de",
       "owners": {
         "test_chaos_daemons_document_scopes_checked_in_roster_evidence": {
           "before": "30b552e6dc4268a6c6c50b36265179d7658ffb51e33a1e294466d62fc5641de6",
-          "after": "a60af63518b48c1a8cdd6d69885f1170cab023ab781c95e9ebf6cdcebac6037a"
+          "after": "38487ebece85e5a4022677ce2454847947854d5d7479ca3f12f767ec0fe0814f"
         }
       }
     },
@@ -530,7 +530,7 @@
     },
     "tools/generate_ability_support_matrix.py": {
       "before_sha256": "071593ef3bffcc7f8934ea75c31f910109e225df61bd038302888372dce62ca9",
-      "after_sha256": "3ec21b1a4a6d4e1e3f59b0441e356fe35e616c31d37f3c1d8a9c8fde9be5c43e",
+      "after_sha256": "407927665ca39fa3ad40e6cbfa182a7d0fd6e33a4b6cd8e90b41fa1b20f15b55",
       "owners": {
         "_chaos_daemons_nurgle_review_rows": {
           "before": "891cc60e151e9c37945096a47f80eeac5ea95329ede56848b807cb285883ea02",
@@ -542,7 +542,7 @@
         },
         "_chaos_daemons_support_markdown": {
           "before": "d8262c4a3efc7638e6551414f1bc7363d5b7ec0d9fa6e2f13c1d8a131299451c",
-          "after": "5e548e13b493223c98ff9d20e5a67c149febb602caaa5bfb316c49a748c7fb40"
+          "after": "8c5543b29951821a16a316048b5c403e2e2d52ffe119c7f52f4a1845b4d75459"
         },
         "_chaos_daemons_tzeentch_review_rows": {
           "before": "bf7ded7ddce10ec05da9e82315b4b2a9b256ca8cf68c1b85b8354a050ca978db",
@@ -568,51 +568,51 @@
       "source_obligation": "Document the bounded support and measurements for this revision.",
       "unchanged_work": "The report adds no runtime branches or altered budgets."
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-dice.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-dice.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-e2e4b618-dice.json.",
+      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-dice.json.",
       "source_obligation": "Document the bounded support and measurements for this revision.",
       "unchanged_work": "The report adds no runtime branches or altered budgets."
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-fight.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-fight.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-e2e4b618-fight.json.",
+      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-fight.json.",
       "source_obligation": "Document the bounded support and measurements for this revision.",
       "unchanged_work": "The report adds no runtime branches or altered budgets."
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-movement.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-movement.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-e2e4b618-movement.json.",
+      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-movement.json.",
       "source_obligation": "Document the bounded support and measurements for this revision.",
       "unchanged_work": "The report adds no runtime branches or altered budgets."
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-reconstruction.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-reconstruction.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-e2e4b618-reconstruction.json.",
+      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-reconstruction.json.",
       "source_obligation": "Document the bounded support and measurements for this revision.",
       "unchanged_work": "The report adds no runtime branches or altered budgets."
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-setup.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-setup.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-e2e4b618-setup.json.",
+      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-setup.json.",
       "source_obligation": "Document the bounded support and measurements for this revision.",
       "unchanged_work": "The report adds no runtime branches or altered budgets."
     },
-    "docs/performance/current/daemons-d0e42f3-e2e4b618-visibility.json": {
+    "docs/performance/current/daemons-d0e42f3-af300b32-visibility.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-e2e4b618-visibility.json.",
+      "rationale": "Record the current December coverage, changed operation ownership or exact comparison evidence in daemons-d0e42f3-af300b32-visibility.json.",
       "source_obligation": "Document the bounded support and measurements for this revision.",
       "unchanged_work": "The report adds no runtime branches or altered budgets."
     },
@@ -829,9 +829,9 @@
         "speedup-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in test_generated_faction_docs.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
+      "rationale": "Preserve exact promoted Phase 17E provenance in the generated comment and keep the December source visible in test_generated_faction_docs.py.",
+      "source_obligation": "The July activation audit binds the promoted package ID and PDF filename while the gameplay baseline remains v1008 and MFM v1.7.",
+      "unchanged_work": "Only generated descriptions and assertions changed. No runtime code, benchmark driver, or measured scenario uses the label."
     },
     "tests/factions/chaos_daemons/december.py": {
       "category": "rule_semantics",
@@ -952,19 +952,19 @@
         "slashing-dive-generate-ability-support-matrix"
       ],
       "selected_families": [],
-      "rationale": "Check or report December deployment, movement, selection, control, allocation and replay evidence in generate_ability_support_matrix.py.",
-      "source_obligation": "Keep historical claims distinct from exercised December rules and active source conflicts.",
-      "unchanged_work": "No changes to runtime selectors, benchmark cases, fixtures used for timings, or sample counts."
+      "rationale": "Preserve exact promoted Phase 17E provenance in the generated comment and keep the December source visible in generate_ability_support_matrix.py.",
+      "source_obligation": "The July activation audit binds the promoted package ID and PDF filename while the gameplay baseline remains v1008 and MFM v1.7.",
+      "unchanged_work": "Only generated descriptions and assertions changed. No runtime code, benchmark driver, or measured scenario uses the label."
     }
   },
   "milestone": "ordinary",
   "comparisons": {
-    "fight": "docs/performance/current/daemons-d0e42f3-e2e4b618-fight.json",
-    "setup": "docs/performance/current/daemons-d0e42f3-e2e4b618-setup.json",
-    "dice": "docs/performance/current/daemons-d0e42f3-e2e4b618-dice.json",
-    "reconstruction": "docs/performance/current/daemons-d0e42f3-e2e4b618-reconstruction.json",
-    "visibility": "docs/performance/current/daemons-d0e42f3-e2e4b618-visibility.json",
-    "movement": "docs/performance/current/daemons-d0e42f3-e2e4b618-movement.json"
+    "fight": "docs/performance/current/daemons-d0e42f3-af300b32-fight.json",
+    "setup": "docs/performance/current/daemons-d0e42f3-af300b32-setup.json",
+    "dice": "docs/performance/current/daemons-d0e42f3-af300b32-dice.json",
+    "reconstruction": "docs/performance/current/daemons-d0e42f3-af300b32-reconstruction.json",
+    "visibility": "docs/performance/current/daemons-d0e42f3-af300b32-visibility.json",
+    "movement": "docs/performance/current/daemons-d0e42f3-af300b32-movement.json"
   },
   "full_game": null
 }
