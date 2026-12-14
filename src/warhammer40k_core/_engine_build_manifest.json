@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ddbf0cccc7ceaaa489e818d5dba2dadd327c74afd7e5bfe6c6b0d9f5f875dcdd",
-  "fingerprint": "ddbf0cccc7ceaaa489e818d5dba2dadd327c74afd7e5bfe6c6b0d9f5f875dcdd",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:3fc4624cdc5409ad23a6917beb86e5cf03eff813f83846013e2deea9dd03438e",
+  "fingerprint": "3fc4624cdc5409ad23a6917beb86e5cf03eff813f83846013e2deea9dd03438e",
   "resource_count": 3476,
   "resources": [
     {
@@ -1015,9 +1015,9 @@
       "sha256": "4b70812a5b2d557c58402122312a57a6d778808f03a0ed1a3d99f309da931851"
     },
     {
-      "byte_length": 13006,
+      "byte_length": 15701,
       "path": "warhammer40k_core/engine/additional_model_fight.py",
-      "sha256": "1eb73441670245e09563def4b6fcf7d6159d171c5527150615205a4040d883e3"
+      "sha256": "992a941ed7ddfdd3e4c6dabffff280cc9d4fedafd6547ff7e380939173e0fa0a"
     },
     {
       "byte_length": 6553,
@@ -11435,9 +11435,9 @@
       "sha256": "660c2824bfa79d74d1c9b7861a57aad23a39c32f19483d70b06aa376d083004c"
     },
     {
-      "byte_length": 17218,
+      "byte_length": 17520,
       "path": "warhammer40k_core/engine/melee_commitment_history.py",
-      "sha256": "f9e53307ba1edee9431019d50482328bda1f5fd7c2e50bd62eebea6b18a4be63"
+      "sha256": "5b0e35e240f94bfb4e22b01831b266c12a6077b10eb0ee77aba2aee6bcae2e84"
     },
     {
       "byte_length": 1299,

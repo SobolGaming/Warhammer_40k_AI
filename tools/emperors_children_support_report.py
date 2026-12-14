@@ -277,13 +277,11 @@ _DATASHEET_REVIEW_ROWS = (
         datasheet_id="000004093",
         ir_coverage="December opt-in",
         supported_semantics=(
-            "Deadly Demise D3, Firing Deck 2, and the Thrill Seekers army-rule handler are "
-            "implemented paths; the source overlay adds the Frame keyword."
-        ),
-        semantics_needed=(
+            "Deadly Demise D3, Firing Deck 2, Thrill Seekers and the Frame keyword. "
             "Assault Vehicle allows post-Advance Rapid Disembark without charge permission. "
             "The accepted placement counts as a Normal move for the passenger."
         ),
+        semantics_needed="None for the tested December Assault Vehicle rule.",
         catalog_blockers="The December opt-in uses provisional raised-launcher geometry.",
     ),
     EmperorsChildrenDatasheetReviewRow(

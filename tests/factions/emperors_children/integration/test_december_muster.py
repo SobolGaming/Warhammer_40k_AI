@@ -258,6 +258,45 @@ def _staged_positions(initial: GameState) -> dict[str, tuple[tuple[float, float]
     return positions
 
 
+def _check_rise_origin(session: LocalGameSession, bearer_id: str, impostor_id: str) -> None:
+    import json
+
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.phase import GameLifecycleError
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        ec_additional_v1008 as source,
+    )
+
+    # A late replay origin has no preceding replay to re-evaluate the offer.
+    origin = session.lifecycle.to_payload()
+    assert GameLifecycle.from_payload(origin).to_payload() == origin
+    unknown = session.lifecycle.to_payload()
+    decisions = json.dumps(unknown["decisions"])
+    assert source.RISE_SOURCE_ID in decisions
+    unknown["decisions"] = json.loads(
+        decisions.replace(source.RISE_SOURCE_ID, "unregistered:additional-fight")
+    )
+    with pytest.raises(GameLifecycleError, match="Additional fight requires a registered source"):
+        GameLifecycle.from_payload(unknown)
+
+    def substitute_bearer(row: dict[str, object]) -> dict[str, object]:
+        for key in ("source_model_instance_id", "additional_model_instance_id"):
+            if row.get(key) == bearer_id:
+                row[key] = impostor_id
+        return row
+
+    wrong = session.lifecycle.to_payload()
+    wrong["decisions"] = json.loads(decisions, object_hook=substitute_bearer)
+    fight = wrong["state"]["fight_phase_state"]
+    assert fight is not None
+    activation = fight["active_activation"]
+    assert activation is not None
+    assert activation.get("additional_model_instance_id") == bearer_id
+    activation["additional_model_instance_id"] = impostor_id
+    with pytest.raises(GameLifecycleError, match="Additional fight enhancement bearer drift"):
+        GameLifecycle.from_payload(wrong)
+
+
 def test_rise_native_bearer_melee_restore() -> None:
     from tests.factions.world_eaters.berzerkers_v995_fixtures import (
         staged_mirror_fight,
@@ -337,6 +376,12 @@ def test_rise_native_bearer_melee_restore() -> None:
                 option_id=wanted.option_id,
             )
             assert status.status_kind is not LifecycleStatusKind.INVALID, status
+            if wanted.label == "Use Rise to the Challenge":
+                _check_rise_origin(
+                    session,
+                    bearer.model_instance_id,
+                    initial.army_definitions[1].unit_by_id(squad).own_model_ids()[0],
+                )
         elif request.decision_type == "submit_melee_declaration":
             declarations += 1
             saved = session.to_persistence_payload()

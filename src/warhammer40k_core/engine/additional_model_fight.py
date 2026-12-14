@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.decision_record import DecisionRecord
     from warhammer40k_core.engine.event_log import EventRecord
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
     from warhammer40k_core.engine.unit_factory import ModelInstance
 
 _SELECTED = "additional_model_fight_selected"
@@ -91,7 +92,7 @@ class AdditionalModelFight:
             hook_id=self.source_id,
             source_id=self.source_id,
             candidate_handler=self.candidates,
-            result_handler=self.resolve,
+            result_handler=self,
         )
 
     def templates(self, context: FightPhaseEndRequestContext) -> tuple[DecisionRequest, ...]:
@@ -177,7 +178,7 @@ class AdditionalModelFight:
             for r in self.templates(context)
         )
 
-    def resolve(self, context: FightPhaseEndResultContext) -> bool:
+    def __call__(self, context: FightPhaseEndResultContext) -> bool:
         req = context.request
         if not isinstance(req.payload, dict) or req.payload.get("hook_id") != self.source_id:
             return False
@@ -302,3 +303,53 @@ def validate_additional_fights(
         or pending in fight.fight_order_state.activation_selections
     ):
         raise GameLifecycleError("Additional fight activation drift.")
+
+
+def validate_additional_fight_sources(host: GameLifecycle) -> None:
+    """Check closed selections against the restored registry, including late replay origins."""
+    from warhammer40k_core.engine.rules_units import (
+        current_rules_unit_views_for_canonical_identity,
+    )
+
+    for event in host.decision_controller.event_log.records:
+        if event.event_type != _SELECTED:
+            continue
+        body = event.payload
+        bundle = host._runtime_content_bundle
+        if not isinstance(body, dict) or bundle is None:
+            raise GameLifecycleError("Additional fight requires a registered source.")
+        grants = [
+            binding.result_handler
+            for binding in bundle.fight_phase_end_hook_registry.all_bindings()
+            if isinstance(binding.result_handler, AdditionalModelFight)
+            and binding.hook_id == binding.source_id == binding.result_handler.source_id
+            and binding.source_id == body.get("source_rule_id")
+        ]
+        if len(grants) != 1:
+            raise GameLifecycleError("Additional fight requires a registered source.")
+        (grant,) = grants
+        state = host._require_state()
+        player = body.get("player_id")
+        uid = body.get("source_unit_instance_id")
+        if not isinstance(player, str) or not isinstance(uid, str):
+            raise GameLifecycleError("Additional fight origin lacks an army or unit.")
+        army = state.army_definition_for_player(player)
+        if army is None or grant.detachment_id not in army.detachment_selection.detachment_ids:
+            raise GameLifecycleError("Additional fight detachment drift.")
+        assignments = [
+            a for a in army.enhancement_assignments if a.enhancement_id == grant.enhancement_id
+        ]
+        if len(assignments) != 1:
+            raise GameLifecycleError("Additional fight enhancement assignment drift.")
+        (assignment,) = assignments
+        # Ownership survives casualties and attached-unit splits. Do not reconstruct
+        # historical engagement from the current positions of surviving models.
+        bearer = enhancement_bearer_model(army, assignment=assignment)
+        component = enhancement_bearer_unit(army, assignment=assignment)
+        if bearer.model_instance_id != body.get("source_model_instance_id") or not any(
+            component.unit_instance_id in view.component_unit_instance_ids
+            for view in current_rules_unit_views_for_canonical_identity(
+                state=state, unit_instance_id=uid
+            )
+        ):
+            raise GameLifecycleError("Additional fight enhancement bearer drift.")

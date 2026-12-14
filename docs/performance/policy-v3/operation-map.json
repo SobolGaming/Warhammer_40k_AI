@@ -4384,15 +4384,11 @@
     "movement-rule-branch": {
       "paths": [
         "src/warhammer40k_core/engine/*movement*",
-        "src/warhammer40k_core/engine/charge_effects.py",
-        "src/warhammer40k_core/engine/charge_eligibility.py",
-        "src/warhammer40k_core/engine/phases/movement*"
+        "src/warhammer40k_core/engine/phases/movement*",
+        "src/warhammer40k_core/engine/charge_eligibility.py"
       ],
       "owners": [
-        "*",
-        "@module",
-        "charge_after_disembark_allowed",
-        "disembarked_from_normal_move_transport"
+        "*"
       ],
       "families": [
         "movement",
@@ -48685,6 +48681,7 @@
         "_bare_units",
         "_board",
         "_candidate",
+        "_check_rise_origin",
         "_complete_rapid_disembark",
         "_from_config",
         "_mark_charged",
@@ -49178,6 +49175,22 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "queue9-ec-charge-after-disembark": {
+      "paths": [
+        "src/warhammer40k_core/engine/charge_effects.py"
+      ],
+      "owners": [
+        "@module",
+        "charge_after_disembark_allowed",
+        "disembarked_from_normal_move_transport"
+      ],
+      "families": [
+        "movement",
+        "setup"
+      ],
+      "sensitive": false,
+      "mandatory": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

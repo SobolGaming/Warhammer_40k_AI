@@ -1,8 +1,8 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fe620f330bed15f133a06565c637c7f61eb89ad49246d04ae36e6b91663949a3",
-  "operation_map_sha256": "2bf1a29dccf18ddca5a827c0df628185062841089e1c7c0ebb37ac33055441db",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0c7295bfdddb3a34b62f2bbf6042ae6acc3cefc9ce93a3161abb0354e8bfc852",
+  "operation_map_sha256": "b1125c8da924e35de26b17c5bb685c1d3de939dea2c6b5733b8756189041c666",
   "changes": {
     "data/generated/ability_coverage/datasheet_support_rows.json": {
       "before_sha256": "02506ded898fac357ec7451788a82de24b843024b2942502526e125f7d2f4fb3",
@@ -46,11 +46,11 @@
     },
     "docs/factions/emperors-children.md": {
       "before_sha256": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-      "after_sha256": "91689731fabac8667333704e5fba0744e0fa178df395ab474cebb34aeb46cfdb",
+      "after_sha256": "5109d2e339c1a60e36d609e68ed387cb26b2a0210be9d7ddb20b5e539dc9cde6",
       "owners": {
         "@document": {
           "before": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-          "after": "91689731fabac8667333704e5fba0744e0fa178df395ab474cebb34aeb46cfdb"
+          "after": "5109d2e339c1a60e36d609e68ed387cb26b2a0210be9d7ddb20b5e539dc9cde6"
         }
       }
     },
@@ -136,21 +136,21 @@
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-      "after_sha256": "58daef19a4b8a77d14cc4579e224ab1ce7f1769b1a833b71fcd48a587bebdf60",
+      "after_sha256": "8cb37d0086fa5d5dd0fcdcc2770c6d57bf55e734597fbe2fc264b5acc4ca8447",
       "owners": {
         "@document": {
           "before": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-          "after": "58daef19a4b8a77d14cc4579e224ab1ce7f1769b1a833b71fcd48a587bebdf60"
+          "after": "8cb37d0086fa5d5dd0fcdcc2770c6d57bf55e734597fbe2fc264b5acc4ca8447"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-      "after_sha256": "eb30695ff31b7a2765acfe8bc0d3cda48ab97805b1054fc1d88917160202c979",
+      "after_sha256": "397b49cbf5f0b5fc05d3050b86656109e446159c69663e040e74aa0618b40285",
       "owners": {
         "@document": {
           "before": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
-          "after": "eb30695ff31b7a2765acfe8bc0d3cda48ab97805b1054fc1d88917160202c979"
+          "after": "397b49cbf5f0b5fc05d3050b86656109e446159c69663e040e74aa0618b40285"
         }
       }
     },
@@ -170,27 +170,27 @@
     },
     "src/warhammer40k_core/engine/additional_model_fight.py": {
       "before_sha256": null,
-      "after_sha256": "1eb73441670245e09563def4b6fcf7d6159d171c5527150615205a4040d883e3",
+      "after_sha256": "992a941ed7ddfdd3e4c6dabffff280cc9d4fedafd6547ff7e380939173e0fa0a",
       "owners": {
         "@module": {
           "before": null,
-          "after": "d739ea1604c98bfc570e7fc23ed9caa6ad7825981215c83ec7e24ba4fd8bb34d"
+          "after": "c2c77aaead0913d0c8817c67cdd35a398e5027da73b242994cfd209d2aaec16d"
         },
         "AdditionalModelFight": {
           "before": null,
           "after": "bc8d0d37b876bba6c5385267bb8a36062459ac888b3fedfddbffc5cceb57f171"
         },
+        "AdditionalModelFight.__call__": {
+          "before": null,
+          "after": "eef2deddfcbd1d575d7a76fad6f1874519531dd511c672aab2cbec341d59ebbd"
+        },
         "AdditionalModelFight.binding": {
           "before": null,
-          "after": "499eb400519505724d7245b7c13b0a64faa9edf0f535e847eae4aa4c0d61738f"
+          "after": "1315eb49f848a386ec42be952334ace77c60346ff02b6bdfc8590b84df236c67"
         },
         "AdditionalModelFight.candidates": {
           "before": null,
           "after": "9fa8663b35073b89aeffa5fd1f5f5c850636145967e0b0ccaa3581dfd39f67eb"
-        },
-        "AdditionalModelFight.resolve": {
-          "before": null,
-          "after": "b7ef722ff8aed10f136fd1501be7ba12be699e4713afbee42a18f773140cc4bb"
         },
         "AdditionalModelFight.templates": {
           "before": null,
@@ -203,6 +203,10 @@
         "engaged_enemies": {
           "before": null,
           "after": "4ca6846795bbe0c96c8771dabe2b376bd61251ffc7f1c06f5752abde426b3501"
+        },
+        "validate_additional_fight_sources": {
+          "before": null,
+          "after": "84e00cd35aa23ef6052a51d775f70cc2379320c9c19160db07f42a3e81ce93de"
         },
         "validate_additional_fights": {
           "before": null,
@@ -688,11 +692,11 @@
     },
     "src/warhammer40k_core/engine/melee_commitment_history.py": {
       "before_sha256": "5a23fe021ac85253007057de96e92cd41bee3fa64f95ff5bb47068d5c38faaad",
-      "after_sha256": "f9e53307ba1edee9431019d50482328bda1f5fd7c2e50bd62eebea6b18a4be63",
+      "after_sha256": "5b0e35e240f94bfb4e22b01831b266c12a6077b10eb0ee77aba2aee6bcae2e84",
       "owners": {
         "validate_melee_commitment_history": {
           "before": "308a248d3802bdb6fe5ac4347a096589852b39aace346be1d0fcc42f642001b4",
-          "after": "5ec629f17b3bbfb391a7fc75fb6b9079262cce0641eed12d095e25e91ef9a935"
+          "after": "7fe1400f0b556b2eea2b307eae59fbd99864e594d0afb638f3130b470c206d8e"
         }
       }
     },
@@ -1134,11 +1138,15 @@
     },
     "tests/factions/emperors_children/integration/test_december_muster.py": {
       "before_sha256": "4ea94bd56ea5fd702da45a875bc95b1524bda1f0f34ab02043f33df25aaf9fb1",
-      "after_sha256": "0e41dd68ab66f544da92af6465df785afcf0f07185824fb76c95f9349833148c",
+      "after_sha256": "8a72f67122db204b5dd7ef8622c161b2f11faee5f2d4d226d6d4ede013a990a9",
       "owners": {
         "@module": {
           "before": "22644e6bc74066c1dc9d2a84c791d88c67d3599cf248b4bf8691020c313d62bb",
           "after": "1c9c63f21bdd7333fb88c9516092d8a8486d5e82b7a0b60ea7828b7ad3b37ba7"
+        },
+        "_check_rise_origin": {
+          "before": null,
+          "after": "c53785e01b6739de9cc640448c9786bef6c32739e257939a904665353e091404"
         },
         "_complete_rapid_disembark": {
           "before": null,
@@ -1178,7 +1186,7 @@
         },
         "test_rise_native_bearer_melee_restore": {
           "before": null,
-          "after": "a7a1e1c4ad18b47c694cd5c7dda0d18a480ca8bf441d64d47cb8354dbeb68e71"
+          "after": "fd307d499eec0f61bad9864e2db512e1ed63efecfeab4aeae41277e065a8b64e"
         }
       }
     },
@@ -1342,11 +1350,11 @@
     },
     "tools/emperors_children_support_report.py": {
       "before_sha256": "4a516e28b3f604f209b40bba66b70dc262afbea975ef96b3141010d4ebc088b5",
-      "after_sha256": "189ac0538aaf6e0ccc521026548597ae8297678ebb34826917ce6cde88543f20",
+      "after_sha256": "fa5b0b462e9c44ca0f4cfc59fb5c17abb099c147d641ffe190d6184515ec1ac4",
       "owners": {
         "@module": {
           "before": "b70a25e60f01c10d2b0bb0631d8ef10dcf43342f4ca8a4455f6fd22ec5a95cde",
-          "after": "e20998d4ef304d3c455c0762d788547ec5be034b98df42247f2e24467c9741c9"
+          "after": "36bac6f15368078668e3ae6bdc4278f4e7d1b1b9081fb089faacdccdc1a64fbd"
         },
         "chosen_source_options": {
           "before": null,
@@ -1556,7 +1564,7 @@
       "selected_families": [
         "fight_selection_reconstruction"
       ],
-      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "rationale": "Preserve ordinary selection and check the Fight-end source, detachment, assigned bearer and unit lineage at standalone restore before weapon selection.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1566,7 +1574,7 @@
         "fight-rule-branch"
       ],
       "selected_families": [],
-      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "rationale": "Preserve ordinary selection and check the Fight-end source, detachment, assigned bearer and unit lineage at standalone restore before weapon selection.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1585,7 +1593,7 @@
     "src/warhammer40k_core/engine/charge_effects.py": {
       "category": "rule_semantics",
       "operations": [
-        "movement-rule-branch"
+        "queue9-ec-charge-after-disembark"
       ],
       "selected_families": [],
       "rationale": "Authorize the disembarked unit only after checking the source transport movement and the scoped charge-phase permission.",
@@ -1764,7 +1772,7 @@
       "selected_families": [
         "fight_selection_reconstruction"
       ],
-      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "rationale": "Preserve ordinary selection and check the Fight-end source, detachment, assigned bearer and unit lineage at standalone restore before weapon selection.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1774,7 +1782,7 @@
         "fight-rule-branch"
       ],
       "selected_families": [],
-      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "rationale": "Preserve ordinary selection and check the Fight-end source, detachment, assigned bearer and unit lineage at standalone restore before weapon selection.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1784,7 +1792,7 @@
         "fight-rule-branch"
       ],
       "selected_families": [],
-      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "rationale": "Preserve ordinary selection and check the Fight-end source, detachment, assigned bearer and unit lineage at standalone restore before weapon selection.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1794,7 +1802,7 @@
         "fight-rule-branch"
       ],
       "selected_families": [],
-      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "rationale": "Preserve ordinary selection and check the Fight-end source, detachment, assigned bearer and unit lineage at standalone restore before weapon selection.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1804,7 +1812,7 @@
         "fight-rule-branch"
       ],
       "selected_families": [],
-      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "rationale": "Preserve ordinary selection and check the Fight-end source, detachment, assigned bearer and unit lineage at standalone restore before weapon selection.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1827,7 +1835,7 @@
       "selected_families": [
         "fight_selection_reconstruction"
       ],
-      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "rationale": "Preserve ordinary selection and check the Fight-end source, detachment, assigned bearer and unit lineage at standalone restore before weapon selection.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1849,7 +1857,7 @@
         "stage2-melee-reaction-restore"
       ],
       "selected_families": [],
-      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "rationale": "Preserve ordinary selection and check the Fight-end source, detachment, assigned bearer and unit lineage at standalone restore before weapon selection.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
@@ -1901,7 +1909,7 @@
         "fight-rule-branch"
       ],
       "selected_families": [],
-      "rationale": "Preserve the unique ordinary selection ledger and bind additional end-step attacks to a separately authorized physical model through completion and restore.",
+      "rationale": "Preserve ordinary selection and check the Fight-end source, detachment, assigned bearer and unit lineage at standalone restore before weapon selection.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
