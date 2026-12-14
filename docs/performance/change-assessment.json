@@ -56,61 +56,81 @@
     },
     "docs/performance/current/queue9-ec-v1008-dice.json": {
       "before_sha256": null,
-      "after_sha256": "1389f873a30495ac4da77438240eb6eaaba3e5dc23cd4382379173b674c2475b",
+      "after_sha256": "ccfe105e00a11141f4c5f57ffb435b7974af228d03e09f4bae421dc22247be51",
       "owners": {
         "@document": {
           "before": null,
-          "after": "1389f873a30495ac4da77438240eb6eaaba3e5dc23cd4382379173b674c2475b"
+          "after": "ccfe105e00a11141f4c5f57ffb435b7974af228d03e09f4bae421dc22247be51"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-fight.json": {
       "before_sha256": null,
-      "after_sha256": "b6236466396fe86bdf16ae0b8c9d08a5e803a9ccc4f7615b87fd55d47bead414",
+      "after_sha256": "a8d0ab929a2849fec76c5a57dc48a8a4081f34b825bdd033464a938161e6f3de",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b6236466396fe86bdf16ae0b8c9d08a5e803a9ccc4f7615b87fd55d47bead414"
+          "after": "a8d0ab929a2849fec76c5a57dc48a8a4081f34b825bdd033464a938161e6f3de"
+        }
+      }
+    },
+    "docs/performance/current/queue9-ec-v1008-fight_selection_reconstruction.json": {
+      "before_sha256": null,
+      "after_sha256": "e8968e078d48d02cb7eda1a3d795689eee5c1449972ba5c0e8fe8fd4c7428248",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "e8968e078d48d02cb7eda1a3d795689eee5c1449972ba5c0e8fe8fd4c7428248"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "16ab67a42399e74fab77c951f64dec82786a2693eae23543cd29918d8ad6f290",
+      "after_sha256": "37826d12a1c49221762ed3b515507e84dc101b4616e1d2e6031d93287594747e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "16ab67a42399e74fab77c951f64dec82786a2693eae23543cd29918d8ad6f290"
+          "after": "37826d12a1c49221762ed3b515507e84dc101b4616e1d2e6031d93287594747e"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "eb53affd6405cc4ce0ae247a6d4d6ae78ece70ad21653ab1e7a3e28a32d6d71a",
+      "after_sha256": "0eeeb8ab3aa113a0603c65839ca94e54c6b56048f1f6d88b82d73a2c18fc26b1",
       "owners": {
         "@document": {
           "before": null,
-          "after": "eb53affd6405cc4ce0ae247a6d4d6ae78ece70ad21653ab1e7a3e28a32d6d71a"
+          "after": "0eeeb8ab3aa113a0603c65839ca94e54c6b56048f1f6d88b82d73a2c18fc26b1"
+        }
+      }
+    },
+    "docs/performance/current/queue9-ec-v1008-setup.json": {
+      "before_sha256": null,
+      "after_sha256": "bdcdcaf0b4a4288b7c7de01a5ec506fe219e0dd3a6aebccf2b1e697388b68a65",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "bdcdcaf0b4a4288b7c7de01a5ec506fe219e0dd3a6aebccf2b1e697388b68a65"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-shock_reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "1f0984a568f7dd44456157ccb8e8e87f9d8a23eec113027064a21b9f1beb6bc1",
+      "after_sha256": "2b3ac74decde68379c686f447f71c2c3190aac068801964a8ab9e8f782a128fe",
       "owners": {
         "@document": {
           "before": null,
-          "after": "1f0984a568f7dd44456157ccb8e8e87f9d8a23eec113027064a21b9f1beb6bc1"
+          "after": "2b3ac74decde68379c686f447f71c2c3190aac068801964a8ab9e8f782a128fe"
         }
       }
     },
     "docs/performance/current/queue9-ec-v1008-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "9fc075ba5247317d9f7dc4778ae139d740d89bce4afc861de77f3da33d7101a0",
+      "after_sha256": "ca169f6ff3d0bfdee68158f7a2e68b04597230477553e6599d46a36a6389d6ca",
       "owners": {
         "@document": {
           "before": null,
-          "after": "9fc075ba5247317d9f7dc4778ae139d740d89bce4afc861de77f3da33d7101a0"
+          "after": "ca169f6ff3d0bfdee68158f7a2e68b04597230477553e6599d46a36a6389d6ca"
         }
       }
     },
@@ -1442,6 +1462,16 @@
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
+    "docs/performance/current/queue9-ec-v1008-fight_selection_reconstruction.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-visibility-evidence"
+      ],
+      "selected_families": [],
+      "rationale": "Retain every serial case and sample in the selected family against the exact base with matched inputs.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
     "docs/performance/current/queue9-ec-v1008-objective_control.json": {
       "category": "rule_semantics",
       "operations": [
@@ -1453,6 +1483,16 @@
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
     },
     "docs/performance/current/queue9-ec-v1008-reconstruction.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-visibility-evidence"
+      ],
+      "selected_families": [],
+      "rationale": "Retain every serial case and sample in the selected family against the exact base with matched inputs.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "docs/performance/current/queue9-ec-v1008-setup.json": {
       "category": "rule_semantics",
       "operations": [
         "queue9-ec-visibility-evidence"
