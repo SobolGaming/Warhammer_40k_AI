@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e20e26d5a108a6f78cefe952e5febe79d7583ea4234ad7d23a14ad83d169d257",
-  "fingerprint": "e20e26d5a108a6f78cefe952e5febe79d7583ea4234ad7d23a14ad83d169d257",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:62e1465762e748471605abad1a1c4ade19de001bcebde2ce7883dc7a08ddbf26",
+  "fingerprint": "62e1465762e748471605abad1a1c4ade19de001bcebde2ce7883dc7a08ddbf26",
   "resource_count": 3468,
   "resources": [
     {
@@ -935,9 +935,9 @@
       "sha256": "d65667efa58c3878114d96a8d89e42758164c0ae96081aeea35e41712ecea2d6"
     },
     {
-      "byte_length": 33609,
+      "byte_length": 37220,
       "path": "warhammer40k_core/engine/ability_catalog.py",
-      "sha256": "b70595bf0f51578d99da1262632f3b067bd8e65f3efa85e264a4f75b5ce7a6ed"
+      "sha256": "5cf545046312a48b1116ed7cc54ba11876d98bc67fdf286eee11634e7fb4f4c4"
     },
     {
       "byte_length": 53280,
@@ -1640,14 +1640,14 @@
       "sha256": "901e10270c0ad5c20e21f4e7070e337098b3481fe7c86fef5dbe247cf5cb2196"
     },
     {
-      "byte_length": 15776,
+      "byte_length": 17160,
       "path": "warhammer40k_core/engine/catalog_datasheet_rule_extensions.py",
-      "sha256": "9821d45f786b2f3f7d007052ba89ae4ebced6059debec60594be093e19b0636d"
+      "sha256": "bc436711476d8aec579fc50cf1297c457e093cc59650099eda42d66273eaef8e"
     },
     {
-      "byte_length": 64340,
+      "byte_length": 65106,
       "path": "warhammer40k_core/engine/catalog_datasheet_rule_runtime.py",
-      "sha256": "8e4c0241a9c95bf0a26808b9940f246f6fd0cebe892855bc109861fb794bf350"
+      "sha256": "b12f8bd39e996bc25f7d64c801f6919761012c6913ef76bb49306bc67d196aff"
     },
     {
       "byte_length": 47518,
@@ -12290,9 +12290,9 @@
       "sha256": "53846aa05cf8f61c4b647d090e44d82a0f966b4ead586c5ecb9ab76d719b87c4"
     },
     {
-      "byte_length": 33867,
+      "byte_length": 34877,
       "path": "warhammer40k_core/engine/phases/shooting_firing_deck.py",
-      "sha256": "c396e65fb091618b31279eaa828624bf8a8d85611b81d773ae143fc866ae075d"
+      "sha256": "d0e6dc2cced07166d54c0fc9b4a45f4482e20bee754dbeff19ec190ef99eb702"
     },
     {
       "byte_length": 65330,

@@ -186,7 +186,7 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "| [Detachment rules](#detachment-rules) | 12 | 1 | 0 |" in document
     assert "| [Enhancements](#enhancements) | 29 | 0 | 0 |" in document
     assert "| [Stratagems](#stratagems) | 46 | 0 | 0 |" in document
-    assert "| [Unit datasheets](#unit-datasheets) | 36 | 17 | 0 |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 39 | 14 | 0 |" in document
     reviews = {r.datasheet_id: r for g in _chaos_daemons_datasheet_review_groups() for r in g.rows}
     beast = reviews["000001134"]
     assert "Grotesque Regeneration restores" in beast.supported_semantics
@@ -198,6 +198,11 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Plaguebearers" in nurgle[1]
     assert "Rotigus" in nurgle[1]
     assert "Nurglings" in nurgle[1]
+    assert "Sloppity Bilepiper" in nurgle[1]
+    (slaanesh,) = (row for row in groups if row[0].strip() == "Slaanesh")
+    assert "Daemonettes" in slaanesh[1]
+    (tzeentch,) = (row for row in groups if row[0].strip() == "Tzeentch")
+    assert "Exalted Flamer" in tzeentch[1]
     assert "follows v1008 over pack page 78" in visible
     assert "greater control at the end of a phase" in visible
     assert "catalog warning remains open" not in visible

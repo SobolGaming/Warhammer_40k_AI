@@ -606,6 +606,22 @@ def _available_own_weapons_for_model(
         else player_id
     )
     effects = state.persisting_effects_for_unit(unit.unit_instance_id)
+    # An advanced formation needs the keyword before targets are declared.
+    from warhammer40k_core.engine.ability_catalog import leading_ranged_assault_grants
+    from warhammer40k_core.engine.catalog_tracked_target_weapon_grants import (
+        CatalogWeaponKeywordGrant,
+        profile_with_catalog_weapon_keyword_grant,
+    )
+
+    assault_grants: tuple[CatalogWeaponKeywordGrant, ...] = ()
+    if state.advanced_unit_states:
+        view = rules_unit_view_by_id(state=state, unit_instance_id=unit.unit_instance_id)
+        if view.is_attached_rules_unit and _rules_unit_advanced_is_restricted_to_assault_weapons(
+            state=state, rules_unit=view, player_id=owner_player_id
+        ):
+            assault_grants = leading_ranged_assault_grants(
+                state=state, catalog=army_catalog, view=view
+            )
     weapons: list[_AvailableWeapon] = []
     for weapon in _available_weapons_for_model(
         model=model,
@@ -616,6 +632,10 @@ def _available_own_weapons_for_model(
             effects,
             owner_player_id=owner_player_id,
         )
+        for grant in assault_grants:
+            weapon_profile = profile_with_catalog_weapon_keyword_grant(
+                profile=weapon_profile, grant=grant
+            )
         if (
             not include_spent_one_shot
             and has_weapon_keyword(weapon_profile, WeaponKeyword.ONE_SHOT)

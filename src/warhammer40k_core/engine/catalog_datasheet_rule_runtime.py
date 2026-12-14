@@ -94,6 +94,9 @@ from warhammer40k_core.engine.catalog_datasheet_rule_descriptors import (
     passive_hit_reroll_descriptor_for_clause,
     random_movement_attack_boost_descriptor_for_clause,
 )
+from warhammer40k_core.engine.catalog_datasheet_rule_extensions import (
+    clause_is_leading_move_with_advance_reroll,
+)
 from warhammer40k_core.engine.catalog_datasheet_rule_support import (
     CATALOG_IR_CONDITIONAL_LONE_OPERATIVE_CONSUMER_ID,
     CATALOG_IR_FIGHT_ACTIVATION_MOVEMENT_DISTANCE_CONSUMER_ID,
@@ -346,7 +349,12 @@ class CatalogDatasheetRuleRuntime:
                 source_id=source.rule_ir.source_id,
                 handler=self._movement_handler(source),
             )
-            for source in self._sources(clause_is_passive_characteristic_modifier)
+            for source in self._sources(
+                lambda clause: (
+                    clause_is_passive_characteristic_modifier(clause)
+                    or clause_is_leading_move_with_advance_reroll(clause)
+                )
+            )
             if _source_characteristic(source) is Characteristic.MOVEMENT
         )
         grants = tuple(
@@ -747,12 +755,21 @@ class CatalogDatasheetRuleRuntime:
     def _movement_handler(
         self, source: _CatalogClauseSource
     ) -> Callable[[MovementBudgetModifierContext], tuple[ModifierTerm, ...]]:
+        leading = clause_is_leading_move_with_advance_reroll(source.clause)
+
         def handler(context: MovementBudgetModifierContext) -> tuple[ModifierTerm, ...]:
             if not _source_applies_to_rules_unit(
                 source=source, context_unit_id=context.unit_instance_id, state=context.state
             ):
                 return ()
-            if context.model_instance_id not in _current_effect_target_model_ids(
+            if leading:
+                if not _source_currently_leading_rules_unit(
+                    source=source, context_unit_id=context.unit_instance_id, state=context.state
+                ) or context.model_instance_id not in _alive_rules_unit_model_ids(
+                    state=context.state, unit_instance_id=context.unit_instance_id
+                ):
+                    return ()
+            elif context.model_instance_id not in _current_effect_target_model_ids(
                 state=context.state, source=source
             ) or not _source_keyword_gate_applies(source):
                 return ()

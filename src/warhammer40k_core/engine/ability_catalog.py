@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.datasheet import (
@@ -31,6 +31,7 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.rules.rule_ir import (
     RuleClause,
+    RuleConditionKind,
     RuleDurationKind,
     RuleEffectKind,
     RuleEffectSpec,
@@ -44,6 +45,13 @@ from warhammer40k_core.rules.rule_ir import (
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     core_abilities as source_data,
 )
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.catalog_tracked_target_weapon_grants import (
+        CatalogWeaponKeywordGrant,
+    )
+    from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.rules_units import RulesUnitView
 
 ELEVENTH_EDITION_CORE_ABILITY_SOURCE_PACKAGE_ID = source_data.SOURCE_PACKAGE_ID
 
@@ -80,6 +88,90 @@ def catalog_ability_records_from_catalog(catalog: ArmyCatalog) -> tuple[AbilityC
                 )
             )
     return tuple(sorted(records, key=lambda record: record.record_id))
+
+
+def leading_ranged_assault_grants(
+    *, state: GameState, catalog: ArmyCatalog, view: RulesUnitView
+) -> tuple[CatalogWeaponKeywordGrant, ...]:
+    """Expose unconditional led-unit Assault before an attack target exists.
+
+    Resolve the same catalog records as attack resolution so both queries use
+    the same grant identity. Conditional or target-dependent grants cannot
+    qualify a unit to shoot here.
+    """
+    from warhammer40k_core.engine.ability_presence import active_ability_model_ids_for_unit
+    from warhammer40k_core.engine.catalog_rule_consumption import (
+        catalog_weapon_keyword_grants_for_unit,
+    )
+
+    if not view.is_attached_rules_unit or not any(
+        c.role == "bodyguard" for c in view.living_components
+    ):
+        return ()
+    grants: list[CatalogWeaponKeywordGrant] = []
+    for component in view.living_components:
+        if component.role != "leader":
+            continue
+        unit = component.unit
+        records: list[AbilityCatalogRecord] = []
+        for descriptor in unit.datasheet_abilities:
+            if (
+                descriptor.source_kind is not CatalogAbilitySourceKind.DATASHEET
+                or descriptor.support is not CatalogAbilitySupport.GENERIC_RULE_IR
+                or descriptor.rule_ir_payload is None
+            ):
+                continue
+            rule = RuleIR.from_payload(cast(RuleIRPayload, descriptor.rule_ir_payload))
+            if len(rule.clauses) == 1 and _is_passive_leading_assault(rule.clauses[0]):
+                records.append(
+                    _catalog_record_from_rule_ir(
+                        catalog=catalog,
+                        datasheet_id=unit.datasheet_id,
+                        descriptor=descriptor,
+                        rule_ir=rule,
+                        clause=None,
+                    )
+                )
+        if not records:
+            continue
+        current = active_ability_model_ids_for_unit(state=state, unit=unit)
+        if current:
+            grants.extend(
+                catalog_weapon_keyword_grants_for_unit(
+                    ability_index=AbilityCatalogIndex.from_records(tuple(records)),
+                    unit=unit,
+                    current_model_instance_ids=current,
+                )
+            )
+    return tuple(grants)
+
+
+def _is_passive_leading_assault(clause: RuleClause) -> bool:
+    if (
+        not clause.is_supported
+        or clause.template_id != "phase17c:weapon-ability-grant"
+        or clause.trigger is not None
+        or clause.duration is not None
+        or clause.target is None
+        or clause.target.kind is not RuleTargetKind.SELECTED_UNIT
+        or clause.target.parameters
+        or len(clause.conditions) != 1
+        or len(clause.effects) != 1
+    ):
+        return False
+    (condition,) = clause.conditions
+    (effect,) = clause.effects
+    return (
+        condition.kind is RuleConditionKind.TARGET_CONSTRAINT
+        and parameter_payload(condition.parameters) == {"relationship": "this_model_leading_unit"}
+        and effect.kind is RuleEffectKind.GRANT_WEAPON_ABILITY
+        and parameter_payload(effect.parameters)
+        == {
+            "target_scope": "models_in_selected_unit",
+            "weapon_scope": "ranged",
+            "weapon_ability": "Assault",
+        }
+    )
 
 
 def build_player_ability_index(

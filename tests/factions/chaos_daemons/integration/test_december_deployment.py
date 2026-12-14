@@ -17,9 +17,11 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons
 )
 from warhammer40k_core.engine.fight_unit_selected_hooks import FightUnitSelectedContext
 from warhammer40k_core.engine.game_state import GameConfig, GameState
+from warhammer40k_core.engine.list_validation import AttachmentDeclaration, UnitMusterSelection
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
 from warhammer40k_core.engine.player_army_list import (
+    PlayerArmyListUnit,
     army_muster_request_from_player_army_list,
     player_army_list_from_json_bytes,
 )
@@ -38,8 +40,12 @@ from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModif
 from warhammer40k_core.engine.stratagems import StratagemEligibilityContext, StratagemTargetBinding
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionContext
 from warhammer40k_core.engine.tournament import current_tournament_muster
+from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.geometry.pose import Point3, Pose
 from warhammer40k_core.geometry.terrain import ObstacleVolume
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    chaos_daemons_monster_mash_exalted_2026_11 as stock,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12 as prices
 
 LAYOUT = "take-and-hold-vs-purge-the-foe-layout-1"
@@ -113,9 +119,18 @@ def _pose(index: int, player: str, model: str) -> Pose:
     return Pose.at(x + dx * (index % cols), y + dy * (index // cols))
 
 
-def test_december_daemons_deployment_and_replay() -> None:
+def _deploy(config: GameConfig) -> LocalGameSession:
     session = LocalGameSession()
-    session.start(_config())
+    session.start(config)
+    offered = False
+
+    def pose(index: int, player: str, model: str) -> Pose:
+        if config.game_id == "december-exalted" and model.startswith(
+            ("mash:exalted-flamer:", "mash:flamers:")
+        ):
+            return Pose.at(28 + 2.3 * (index % 2), 56 + 2.3 * (index // 2))
+        return _pose(index, player, model)
+
     status = session.advance_until_decision_or_terminal()
     state = session.lifecycle.state
     assert state is not None
@@ -126,10 +141,15 @@ def test_december_daemons_deployment_and_replay() -> None:
         request = status.decision_request
         assert request is not None
         family = request.decision_type
+        if family == "select_reserve_declaration" and request.actor_id == "player-a":
+            offered = True
+            assert "declare_deep_strike:mash:daemonettes" in {
+                option.option_id for option in request.options
+            }
         result_id = f"daemons:{i}"
         if family == "submit_deployment_placement":
             payload = deployment_placement_payload_for_request(
-                session.lifecycle, request=request, pose_factory=_pose
+                session.lifecycle, request=request, pose_factory=pose
             )
             status = session.submit_parameterized_payload(
                 request_id=request.request_id, result_id=result_id, payload=payload
@@ -148,6 +168,14 @@ def test_december_daemons_deployment_and_replay() -> None:
                 request_id=request.request_id, result_id=result_id, option_id=option
             )
     assert state.battle_round == 1
+    assert offered
+    return session
+
+
+def test_december_daemons_deployment_and_replay() -> None:
+    session = _deploy(_config())
+    state = session.lifecycle.state
+    assert state is not None
     battlefield = state.battlefield_state
     assert battlefield is not None
     assert {
@@ -172,6 +200,106 @@ def test_december_daemons_deployment_and_replay() -> None:
     ).run()
     assert replay.reproduced_exactly
     assert replay.reproduced_decision_count == session.decision_record_count()
+
+
+def _exalted_config() -> GameConfig:
+    """December MFM fixture with the retained, separately pinned v995 stock component.
+
+    The app v1008 unit page and pack pp. 58-59 agree with the retained card.
+    Replace the Bloodletters only in this fixture. Keep both original exports intact.
+    """
+    config = _config()
+    assert config.model_geometries is not None
+    retained = stock.catalog_package()
+    sheet = retained.army_catalog.datasheet_by_id(stock.EXALTED_FLAMER_ID)
+    (profile,) = sheet.model_profiles
+    (geometry,) = (
+        g for g in retained.model_geometries if g.model_profile_id == profile.model_profile_id
+    )
+    base = config.army_catalog
+    catalog = replace(
+        base,
+        catalog_id=f"{base.catalog_id}:test-exalted-v995",
+        datasheets=(*base.datasheets, sheet),
+        wargear=(
+            *base.wargear,
+            *(
+                w
+                for w in retained.army_catalog.wargear
+                if w.wargear_id.startswith(f"{sheet.datasheet_id}:")
+            ),
+        ),
+        detachments=tuple(
+            replace(det, unit_datasheet_ids=(*det.unit_datasheet_ids, sheet.datasheet_id))
+            if det.detachment_id == "daemonic-incursion"
+            else det
+            for det in base.detachments
+        ),
+        source_ids=tuple(sorted({*base.source_ids, *sheet.source_ids})),
+    )
+    export = player_army_list_from_json_bytes(prices.roster_bytes("monster-mash"))
+    leader = PlayerArmyListUnit(
+        selection=UnitMusterSelection(
+            unit_selection_id="exalted-flamer",
+            datasheet_id=sheet.datasheet_id,
+            model_profile_selections=(ModelProfileSelection(profile.model_profile_id, 1),),
+        ),
+        declared_points=65,
+    )
+    fixture = replace(
+        export,
+        army_list_id="december-exalted-fixture",
+        name="Exalted Flamer deployment fixture",
+        provenance=replace(export.provenance, source_format="focused-test-fixture"),
+        declared_total_points=1955,
+        units=tuple(
+            leader if u.selection.unit_selection_id == "bloodletters" else u for u in export.units
+        ),
+        attachment_declarations=(AttachmentDeclaration("exalted-flamer", "flamers"),),
+    )
+    own = army_muster_request_from_player_army_list(
+        catalog=catalog, army_list=fixture, army_id="mash", player_id="player-a"
+    )
+    other = replace(config.army_muster_requests[1], catalog_id=catalog.catalog_id)
+    return replace(
+        config,
+        game_id="december-exalted",
+        army_catalog=catalog,
+        army_muster_requests=(own, other),
+        model_geometries=(*config.model_geometries, geometry),
+    )
+
+
+def test_december_exalted_formation() -> None:
+    session = _deploy(_exalted_config())
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.battlefield_state is not None
+    army = state.army_definitions[0]
+    assert army.roster_legality_report.is_legal
+    assert sum(row.points for row in army.unit_points) == 1955
+    assert army.warlord_selection is not None
+    assert army.warlord_selection.unit_selection_id == "belakor"
+    (formation,) = army.attached_units
+    assert formation.leader_unit_instance_ids == ("mash:exalted-flamer",)
+    assert formation.bodyguard_unit_instance_id == "mash:flamers"
+    (model,) = army.unit_by_id("mash:exalted-flamer").own_models
+    assert set(model.wargear_ids) == {"000001126:fire-of-tzeentch", "000001126:flamer-mouths"}
+    assert (
+        sum(
+            len(state.battlefield_state.unit_placement_by_id(uid).model_placements)
+            for uid in formation.component_unit_instance_ids
+        )
+        == 4
+    )
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    assert (
+        ReplayRunner.from_payload(restored.replay_artifact(artifact_id="december-exalted"))
+        .run()
+        .reproduced_exactly
+    )
 
 
 def _check_sight(session: LocalGameSession) -> None:

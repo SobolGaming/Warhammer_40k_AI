@@ -43302,7 +43302,9 @@
         "test_night_spinner_preserves_weapon_and_source_turn_boundary",
         "test_source_mustering_applies_both_manifestation_of_destruction_restrictions",
         "test_stock_exalted_flame_formation_deploys_and_replays",
-        "test_stock_exalted_flamer_requires_catalog_geometry_before_native_muster"
+        "test_stock_exalted_flamer_requires_catalog_geometry_before_native_muster",
+        "_post_shoot_choice",
+        "test_blazing_warpfire_after_advancing"
       ],
       "paths": [
         "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py"
@@ -48864,7 +48866,10 @@
       "owners": [
         "@module",
         "_check_first_prince",
-        "test_december_daemons_deployment_and_replay"
+        "test_december_daemons_deployment_and_replay",
+        "_deploy",
+        "_exalted_config",
+        "test_december_exalted_formation"
       ],
       "families": [],
       "sensitive": false,
@@ -48915,6 +48920,94 @@
       "owners": [
         "@module",
         "test_december_virulent_blessing_allocation"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "led-unit-move-clause": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_extensions.py"
+      ],
+      "owners": [
+        "clause_is_leading_move_with_advance_reroll"
+      ],
+      "families": [
+        "movement",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "led-unit-move-budget": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py"
+      ],
+      "owners": [
+        "CatalogDatasheetRuleRuntime.movement_budget_modifier_bindings",
+        "CatalogDatasheetRuleRuntime._movement_handler"
+      ],
+      "families": [
+        "movement",
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "led-unit-assault-source": {
+      "paths": [
+        "src/warhammer40k_core/engine/ability_catalog.py"
+      ],
+      "owners": [
+        "_is_passive_leading_assault",
+        "leading_ranged_assault_grants"
+      ],
+      "families": [
+        "visibility",
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "led-unit-assault-eligibility": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_firing_deck.py"
+      ],
+      "owners": [
+        "_available_own_weapons_for_model"
+      ],
+      "families": [
+        "visibility",
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-daemons-bearer-tests": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_daemonettes_december.py"
+      ],
+      "owners": [
+        "@module",
+        "_resume",
+        "_session",
+        "test_horrifying_beauty_precedes_native_fights_first_activation",
+        "test_only_the_surviving_bearer_grants_its_bonus"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-daemons-formation-movement": {
+      "paths": [
+        "tests/factions/chaos_daemons/movement.py"
+      ],
+      "owners": [
+        "@module",
+        "move_formation"
       ],
       "families": [],
       "sensitive": false,

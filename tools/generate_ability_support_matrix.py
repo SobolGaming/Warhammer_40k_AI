@@ -4598,14 +4598,23 @@ def _chaos_daemons_support_markdown(
             "Blessing adds Damage at allocation for Nurgle Legiones Daemonica attackers.",
             "- Heights are representative. Skullmaster uses 68 mm and both Daemonette profiles "
             "use 40 mm. Raised Icons have no separate height adjustment.",
-            "- Exalted Flamer and Feculent Gnarlmaw need their opt-in catalogs. "
-            "The Gnarlmaw uses a 120 \u00d7 90 mm oval and a 4-inch height.",
+            "- A separate 1,955-point test replaces the Bloodletters with an "
+            "[Exalted Flamer](https://www.40k.app/1008/factions/chaos-daemons/units/"
+            "exalted-flamer) leading Flamers. It uses the retained v995 component, "
+            "a 75 x 42 mm oval and a provisional 50 mm height. "
+            "Feculent Gnarlmaw uses a 120 \u00d7 90 mm oval and a 4-inch height.",
             "",
             "**December ability checks**",
             "",
             "Native tests exercise the Lord of Change ranged Strength bonus, Mischief Makers "
             "at fight selection and the optional Relentless Carnage roll at Fight end. "
             "These use registered handlers outside the parser.",
+            "",
+            "[Daemonettes](https://www.40k.app/1008/factions/chaos-daemons/units/daemonettes) "
+            "lose Leadership 6+ or the Charge bonus when the corresponding bearer dies. "
+            "[Sloppity Bilepiper](https://www.40k.app/1008/factions/chaos-daemons/units/"
+            "sloppity-bilepiper) grants +1 Move and an optional Advance reroll while leading "
+            "Plaguebearers. This focused test uses provisional heights outside the owner lists.",
             "",
             "[Infected Outbreak](https://www.40k.app/1008/factions/chaos-daemons/units/"
             "plaguebearers) follows v1008 over pack page 78. Plaguebearers secure a controlled "
@@ -5080,13 +5089,15 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Exalted Flamer",
             datasheet_id="000001126",
-            source_basis="PDF pages 58-59; supersedes Wahapedia.",
-            ir_coverage=_CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS,
+            source_basis="App v1008 and December pack pages 58-59.",
+            ir_coverage="All consumed",
             supported_semantics=(
                 "Flames of Change chooses a qualifying bearer-hit target in ordinary Shooting, "
                 "rolls on a 4+, and applies the aflame Move, Advance and Charge penalties. "
                 "Manifestation of Destruction enforces both Warlord and Enhancement restrictions. "
-                "Deep Strike, The Shadow of Chaos and Blazing Warpfire Assault are structured."
+                "Blazing Warpfire allows the advanced attached formation to shoot using "
+                "Assault. The unled source cannot do so. Deep Strike and The Shadow of Chaos "
+                "are structured."
             ),
             semantics_needed="None for the listed datasheet clauses.",
             catalog_blockers=(
@@ -5392,16 +5403,16 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
         DatasheetGroupReviewRow(
             datasheet="Sloppity Bilepiper",
             datasheet_id="000001468",
-            source_basis="PDF pages 74-75; supersedes Wahapedia.",
-            ir_coverage="IR parsed; provisional native execution",
+            source_basis="App v1008 and December pack pages 74-75.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, The Shadow of Chaos, led-unit Move modifier, and Advance "
-                "reroll semantics are structured paths. A native Charge-to-Fight fixture "
+                "Jolly Gutpipes grants the attached formation +1 Move and an optional Advance "
+                "reroll. Nearby unled units get neither. A native Charge-to-Fight fixture "
                 "exercises Disease of Mirth on either turn with an attached bearer. Each enemy "
                 "rules unit within 6 inches of a living bearer takes one test per Aura, excluding "
                 "Monster and Vehicle units."
             ),
-            semantics_needed="None for the scoped Fight-start Aura.",
+            semantics_needed="None for the reviewed abilities.",
             catalog_blockers=(
                 "Representative height and generated stock roster admission require separate "
                 "evidence. The native fixture uses test-only heights."
@@ -5442,16 +5453,16 @@ def _chaos_daemons_slaanesh_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Daemonettes",
             datasheet_id="000001142",
-            source_basis="PDF pages 106-107; supersedes Wahapedia.",
-            ir_coverage=_CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS,
+            source_basis="App v1008 and December pack pages 106-107.",
+            ir_coverage="All consumed",
             supported_semantics=(
                 "A focused Charge-to-Fight fixture exercises Horrifying Beauty on either turn. "
                 "Each distinct engaged enemy takes one Battle-shock test, with -1 to the roll "
-                "only below half strength."
+                "only below half strength. December setup offers Deep Strike. Fights First "
+                "follows the test. Distinct surviving Icon and Instrument bearers grant "
+                "Leadership 6+ and +1 to Charge rolls respectively."
             ),
-            semantics_needed=(
-                "Wargear and the remaining abilities require separate playability evidence."
-            ),
+            semantics_needed="None for the reviewed abilities.",
             catalog_blockers=(
                 "The ability fixture uses test-only heights. Monster Mash uses "
                 "provisional profile heights for December deployment."
