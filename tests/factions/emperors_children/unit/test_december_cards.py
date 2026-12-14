@@ -1392,9 +1392,7 @@ def test_faultless_opportunist_attached_bearer_modes_and_phase_uses() -> None:
     assert cost(other).command_point_cost == 1
     assert cost(other, "into_the_fray").command_point_cost == 2
     assert cost(target("ec-a:tormentors")).command_point_cost == 1
-    assert cost(bearer).source_ids == (
-        f"{additional.PREFIX}:peerless-bladesmen:faultless-opportunist",
-    )
+    assert cost(bearer).source_ids == (f"{cards.PREFIX}:peerless-bladesmen:faultless-opportunist",)
 
     def use(binding: StratagemTargetBinding) -> StratagemUseRecord:
         charged = cost(binding)

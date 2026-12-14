@@ -1,4 +1,4 @@
-"""Command-phase Stratagem windows and their serial Engagement Range tests."""
+"""Command-phase Stratagem windows and their serial proximity tests."""
 
 from __future__ import annotations
 
@@ -84,18 +84,32 @@ def advance_command_engagement_stratagems(
         if status is not None:
             return status
 
-    radii = {
-        radius
-        for record in records
-        if isinstance(payload := record.definition.effect_payload, dict)
-        and type(radius := payload.get(RADIUS)) is int
-    }
-    if len(radii) > 1:
-        raise GameLifecycleError("Command windows require a single radius per target snapshot.")
-    scoped_index = StratagemCatalogIndex.from_records(records)
     for player_id in state.player_ids:
         if player_id == active:
             continue
+        # The phase handler combines the catalogs of both players. Only attach
+        # source evidence to a window for the army that can actually use it.
+        army = state.army_definition_for_player(player_id)
+        own = tuple(
+            record
+            for record in records
+            if record.detachment_id is None
+            or (
+                army is not None
+                and record.detachment_id in army.detachment_selection.detachment_ids
+            )
+        )
+        if not own:
+            continue
+        radii = {
+            radius
+            for record in own
+            if isinstance(payload := record.definition.effect_payload, dict)
+            and type(radius := payload.get(RADIUS)) is int
+        }
+        if len(radii) > 1:
+            raise GameLifecycleError("Command windows require a single radius per target snapshot.")
+        scoped_index = StratagemCatalogIndex.from_records(own)
         context = StratagemEligibilityContext.from_state(
             state=state,
             player_id=player_id,
@@ -114,7 +128,7 @@ def advance_command_engagement_stratagems(
             sources = previous_turn_sources(
                 state, player_id, decisions.event_log.records, decisions.records
             )
-            if not sources and len(records) == 1:
+            if not sources and len(own) == 1:
                 continue
             extra[SOURCES] = list(sources)
             extra[RADIUS] = {

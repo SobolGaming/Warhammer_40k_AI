@@ -25,7 +25,7 @@ def runtime_contribution() -> RuntimeContentContribution:
     discount = BearerStratagemDiscount(
         detachment_id=source.PEERLESS,
         enhancement_id="faultless-opportunist",
-        source_id=f"{source.PREFIX}:{source.PEERLESS}:faultless-opportunist",
+        source_id=source.FAULTLESS_OPPORTUNIST_SOURCE_ID,
         stratagem_id="heroic-intervention",
     )
     (intervention,) = (

@@ -137,6 +137,7 @@ PEERLESS_CARDS = (
 RULES = {PEERLESS: "exquisite-swordsmanship", RAPID: "mechanised-murder"}
 
 
+FAULTLESS_OPPORTUNIST_SOURCE_ID = f"{PREFIX}:{PEERLESS}:faultless-opportunist"
 BLINDING_SPEED_SOURCE_ID = f"{PREFIX}:{PEERLESS}:blinding-speed"
 PEERLESS_ENHANCEMENTS = ("blinding-speed", "distortion", "faultless-opportunist")
 
