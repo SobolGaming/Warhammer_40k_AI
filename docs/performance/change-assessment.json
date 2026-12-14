@@ -399,6 +399,16 @@
           "after": "e2dd7d3acf51b47758cb2b1f390ceed1669e4000422fd6febf4175854a4ab385"
         }
       }
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "before_sha256": "c1c193d5222af6d2918c9183b2ac181b407cb97bf3790108e91cbeebd2ce6f45",
+      "after_sha256": "77e67475e334020a5914167ca6a9fd0b9e5cd688d1e3d9da6b8a8cb5714ed75f",
+      "owners": {
+        "@module": {
+          "before": "8be64b431ad9146fe6f90c6fdfa6094f78023437dbd6ab2e34615ca464ce74c8",
+          "after": "c0db211e7ee42552f24722d2214c8ae2ead233c0744a3a486d614d73c8288caf"
+        }
+      }
     }
   },
   "rows": {
@@ -626,6 +636,16 @@
         "exalted-flamer-generate-ability-support-matrix",
         "faction-support-summary",
         "queue9-ec-december-report"
+      ],
+      "selected_families": [],
+      "rationale": "Reconcile v1008 options and registered gameplay consumers for two additional December detachment rules.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-audit-generate-faction-content-scaffold"
       ],
       "selected_families": [],
       "rationale": "Reconcile v1008 options and registered gameplay consumers for two additional December detachment rules.",
