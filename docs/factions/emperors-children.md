@@ -20,11 +20,11 @@ Across army, detachment, Enhancement, and Stratagem records, 52 exact source row
 
 [Emperor’s Children faction pack v1.4, 9 December 2026](https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf) · [MFM v1.7](https://mfm.warhammer-community.com/en/) · [Retained v1008 cards](../../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-detachments.json)
 
-The December catalog has prices for these four detachments. Their complete v1008 cards are absent from the retained audit. The updates on page 9 and FAQ on page 10 do not establish the full rules. The links below point to the cards requiring review.
+The [v1008 Chrome accessibility captures](../../data/source_audits/maintained_app_mirrors/ec_detachments_v1008_2026_12_14.ax.json) match the MFM on dispositions, DP and all 16 Enhancement costs. The [source policy](../FACTION_RULES_SOURCE_POLICY.md) requires rendered `main.innerText` for runtime admission. The page 9 amendments and page 10 FAQ corroborate individual clauses.
 
 | Source-only detachment | DP | Force dispositions |
 | --- | ---: | --- |
-| [Carnival of Excess](https://www.40k.app/1008/factions/emperors-children/detachments/carnival-of-excess) | 3 | disruption, priority-assets |
+| [Carnival of Excess](https://www.40k.app/1008/factions/legions-of-excess/detachments/carnival-of-excess) | 3 | disruption, priority-assets |
 | [Peerless Bladesmen](https://www.40k.app/1008/factions/emperors-children/detachments/peerless-bladesmen) | 2 | priority-assets |
 | [Rapid Evisceration](https://www.40k.app/1008/factions/emperors-children/detachments/rapid-evisceration) | 2 | disruption |
 | [Slaanesh's Chosen](https://www.40k.app/1008/factions/emperors-children/detachments/slaaneshs-chosen) | 1 | purge-the-foe |
@@ -100,7 +100,7 @@ Physical PDF page 10 records three interaction clarifications.
 
 ## Semantic Support Snapshot
 
-Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements and Stratagems. Slaanesh's Chosen uses December MFM Enhancement names and [September Stratagem names](audit/emperors-children.md) for inventory only. The remaining rows retain their earlier execution evidence.
+Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements and Stratagems. Source-only options use the v1008 inventory. Rapid Evisceration's On to the Next appears as ONTO THE NEXT in the historical import.
 
 ### Detachments
 
@@ -134,8 +134,8 @@ Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements an
 | Frenzied Host | Absolute Sensory Overload<br>Agonised Cacophony<br>Possessive Mania | None |
 | Mercurial Host | CAPRICIOUS REACTIONS<br>COMBAT STIMMS<br>CRUEL RAIDERS<br>DARK VIGOUR<br>HONOUR THE PRINCE<br>VIOLENT EXCESS | None |
 | Peerless Bladesmen | None | CRUEL BLADESMAN<br>CUT DOWN THE WEAK<br>DEATH ECSTASY<br>DEFT PARRY<br>INCESSANT VIOLENCE<br>TERRIFYING SPECTACLE |
-| Rapid Evisceration | None | ADVANCE AND CLAIM<br>CEASELESS ONSLAUGHT<br>DYNAMIC BREAKTHROUGH<br>ONTO THE NEXT<br>OUTFLANKING STRIKE<br>REACTIVE DISEMBARKATION |
-| Slaanesh's Chosen | None | Beautiful Death<br>Devoted Duellists<br>Diabolic Majesty<br>Heightened Jealousy<br>Refusal to be Outdone<br>Vengeful Surge |
+| Rapid Evisceration | None | ADVANCE AND CLAIM<br>CEASELESS ONSLAUGHT<br>DYNAMIC BREAKTHROUGH<br>ON TO THE NEXT<br>OUTFLANKING STRIKE<br>REACTIVE DISEMBARKATION |
+| Slaanesh's Chosen | None | BEAUTIFUL DEATH<br>DEVOTED DUELLISTS<br>DIABOLIC MAJESTY<br>HEIGHTENED JEALOUSY<br>REFUSAL TO BE OUTDONE<br>VENGEFUL SURGE |
 | Spectacle of Slaughter | HONOUR IS FOR FOOLS<br>INTOXICATED BY TRIUMPH<br>SINGLE-MINDED STRIKE | None |
 
 </details>

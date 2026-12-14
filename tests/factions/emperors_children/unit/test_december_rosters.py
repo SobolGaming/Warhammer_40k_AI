@@ -153,9 +153,8 @@ def test_december_prices_do_not_authorize_rule_execution(
     assert row.detachment_point_cost == dp
     assert row.allowed_force_disposition_ids == dispositions
     assert tuple(e.points for e in row.enhancements) == prices
-    assert f"faction-app:emperors-children:detachment:{key}" not in (
-        cards.source_audit().selected_source_ids
-    )
+    owner = "legions-of-excess" if key == "carnival-of-excess" else "emperors-children"
+    assert f"faction-app:{owner}:detachment:{key}" not in cards.source_audit().selected_source_ids
 
     base, _ = december.roster_catalog("court-of-slaughter")
     catalog = cards.detachment_catalog(base)

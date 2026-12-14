@@ -8,8 +8,10 @@ if TYPE_CHECKING or __package__:
     from tools.emperors_children_39k_pro_audit import (
         emperors_children_thirty_nine_k_pro_audit,
     )
+    from tools.emperors_children_december_inventory import CAPTURE, observed_cards
 else:
     from emperors_children_39k_pro_audit import emperors_children_thirty_nine_k_pro_audit
+    from emperors_children_december_inventory import CAPTURE, observed_cards
 
 EMPERORS_CHILDREN_FACTION_ID = "emperors-children"
 
@@ -612,24 +614,12 @@ EC_DECEMBER_STRATAGEMS = tuple(
 
 
 # The historical import skipped these options under "slaanesh-s-chosen".
-# The September audit supplies names only. Never infer a runtime binding from it.
 _CHOSEN = "Slaanesh's Chosen"
-_CHOSEN_STRATAGEMS = (
-    "Beautiful Death",
-    "Devoted Duellists",
-    "Diabolic Majesty",
-    "Heightened Jealousy",
-    "Refusal to be Outdone",
-    "Vengeful Surge",
-)
 
 
 def chosen_source_options() -> tuple[tuple[str, ...], tuple[str, ...]]:
-    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
-
-    faction = mfm_2026_12.source_package().faction_by_id(EMPERORS_CHILDREN_FACTION_ID)
-    (chosen,) = (d for d in faction.detachments if d.detachment_id == "slaaneshs-chosen")
-    return tuple(e.name for e in chosen.enhancements), _CHOSEN_STRATAGEMS
+    chosen = observed_cards()["slaaneshs-chosen"]
+    return chosen.enhancement_names, tuple(name for name, _ in chosen.stratagem_costs)
 
 
 def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[str]:
@@ -647,9 +637,10 @@ def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[st
         "[Retained v1008 cards](../../src/warhammer40k_core/rules/source_packages/"
         "warhammer_40000_11th/december_2026/ec-detachments.json)",
         "",
-        "The December catalog has prices for these four detachments. Their complete v1008 "
-        "cards are absent from the retained audit. The updates on page 9 and FAQ on page 10 "
-        "do not establish the full rules. The links below point to the cards requiring review.",
+        f"The [v1008 Chrome accessibility captures](../../{CAPTURE}) match the MFM on "
+        "dispositions, DP and all 16 Enhancement costs. The [source policy]"
+        "(../FACTION_RULES_SOURCE_POLICY.md) requires rendered `main.innerText` for runtime "
+        "admission. The page 9 amendments and page 10 FAQ corroborate individual clauses.",
         "",
         "| Source-only detachment | DP | Force dispositions |",
         "| --- | ---: | --- |",
@@ -658,7 +649,7 @@ def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[st
         row = rows[key]
         if row.name != name.upper() or row.detachment_point_cost is None:
             raise ValueError(f"December identity or price mismatch for {key}.")
-        url = f"https://www.40k.app/1008/factions/emperors-children/detachments/{key}"
+        url = observed_cards()[key].source_url
         dispositions = ", ".join(row.allowed_force_disposition_ids)
         lines.append(f"| [{name}]({url}) | {row.detachment_point_cost} | {dispositions} |")
     return lines
@@ -940,15 +931,31 @@ def emperors_children_semantic_snapshot_markdown(
         (_CHOSEN, name, False) for name in enhancements
     )
     stratagem_rows += EC_DECEMBER_STRATAGEMS + tuple((_CHOSEN, name, False) for name in stratagems)
+    # The previous import joined the first two words of this title.
+    stratagem_rows = tuple(
+        (name, "ON TO THE NEXT", supported)
+        if (name, title) == ("Rapid Evisceration", "ONTO THE NEXT")
+        else (name, title, supported)
+        for name, title, supported in stratagem_rows
+    )
+    for card in observed_cards().values():
+        label = card.label
+        for rows, titles in (
+            (enhancement_rows, card.enhancement_names),
+            (stratagem_rows, tuple(title for title, _ in card.stratagem_costs)),
+        ):
+            if sorted(
+                title for name, title, supported in rows if name == label and not supported
+            ) != sorted(titles):
+                raise ValueError(f"Reconcile v1008 options for {label}.")
     lines = [
         "",
         "## Semantic Support Snapshot",
         "",
         (
             "Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements and "
-            "Stratagems. Slaanesh's Chosen uses December MFM Enhancement names and "
-            "[September Stratagem names](audit/emperors-children.md) for inventory only. "
-            "The remaining rows retain their earlier execution evidence."
+            "Stratagems. Source-only options use the v1008 inventory. Rapid Evisceration's "
+            "On to the Next appears as ONTO THE NEXT in the historical import."
         ),
         "",
         "### Detachments",

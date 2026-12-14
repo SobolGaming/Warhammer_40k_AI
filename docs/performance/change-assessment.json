@@ -2,35 +2,57 @@
   "policy": "rules-engine-performance-v3",
   "base": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:05cece33a0f627a3cae6756db9c9fa72559bde0441b25cf9cce5c0ff9ad2a440",
-  "operation_map_sha256": "2a80689638f433fcbf7c22333e0b2b3f92519c7f40ea413cf81774fa84fdb48d",
+  "operation_map_sha256": "f1bc54f1b6fcd3d631ed39ebdb699e9821a4451430d83b2477afdd80811d212b",
   "changes": {
+    "data/source_audits/maintained_app_mirrors/ec_detachments_v1008_2026_12_14.ax.json": {
+      "before_sha256": null,
+      "after_sha256": "0fa27d3a2edff4e59c8b3d28cff962d451c253b6471ec82bce15d1e9dc757892",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "0fa27d3a2edff4e59c8b3d28cff962d451c253b6471ec82bce15d1e9dc757892"
+        }
+      }
+    },
     "docs/factions/emperors-children.md": {
       "before_sha256": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-      "after_sha256": "c42d51baf0b7c0e590dc0ae64898b97b7f070f0d38833677112caba9ad1c81fb",
+      "after_sha256": "a661d0b8a458b69d56692f640f3f0d940d918ad76ad8c5fd8fab20b429459909",
       "owners": {
         "@document": {
           "before": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-          "after": "c42d51baf0b7c0e590dc0ae64898b97b7f070f0d38833677112caba9ad1c81fb"
+          "after": "a661d0b8a458b69d56692f640f3f0d940d918ad76ad8c5fd8fab20b429459909"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-      "after_sha256": "001272f4176c31396833fb4052e31714407c4b6c232deedec5021ee7c8c46204",
+      "after_sha256": "7eee3088e3e5b5549fd1f4f4f4e31bda044373f21f37b1123110345773ea3978",
       "owners": {
         "@document": {
           "before": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-          "after": "001272f4176c31396833fb4052e31714407c4b6c232deedec5021ee7c8c46204"
+          "after": "7eee3088e3e5b5549fd1f4f4f4e31bda044373f21f37b1123110345773ea3978"
         }
       }
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "before_sha256": "3fd49085d6c8b26ad45b009bfeba436da0f335ac2a4134c0f0ef5c14de88e6c1",
-      "after_sha256": "f60534f8ff4bcaada90a679ae3d916438fa1ed607c28a0d7a680eb7516334544",
+      "after_sha256": "37954a1b7c0f6c31eda0245b49f558dd198393b9e80619575f05978f5e81a1ba",
       "owners": {
+        "@module": {
+          "before": "498cfb3757ee927602ef46eb57dea02198ed4daf2570fa0af92ba1a1c67377ed",
+          "after": "2a0d021fcf618db280a6fd6a88211cad42a1637305c38b14b8bc3909483009b4"
+        },
         "_verify_december_ec_support": {
           "before": "f4075f46146b55028c8e615b56f2fda0cb0f918bd9626c4c3ac69946f52b3a97",
-          "after": "fa11d69dd8a523103000c8351b0e2b77d20be303d6744898bdce13e8c01b790a"
+          "after": "90a9159e4291d167c00b9477d5627f570fd53da8178d5c8c68bac459ab330529"
+        },
+        "test_december_carnival_owner_and_capture_drift": {
+          "before": null,
+          "after": "ebfad4be8621fdb97443eb9515d1283bd0dff440af5627667b1fede1b251e9d4"
+        },
+        "test_december_exact_inventory_and_costs": {
+          "before": null,
+          "after": "014bbf7e62f10a624c2b1835e6a7f1e50660dde2c331dfcae8167200726be113"
         }
       }
     },
@@ -72,7 +94,7 @@
     },
     "tests/factions/emperors_children/unit/test_december_rosters.py": {
       "before_sha256": "0517eeb53a99509df7ca4a2575d2051105a8e7027d072c853455185363b55fc1",
-      "after_sha256": "1554c0d7221e24d71437ab2adad09895ec18cdbe74236ac6a2d90bce527a8e86",
+      "after_sha256": "3da19e85eca05170cac9cbb41e3ab746fa7e941806094569b6ffbe3e473cb1e2",
       "owners": {
         "@module": {
           "before": "4160992c9068426c37ae7361f435af9e693f039346e2726ff6e4c604129d4288",
@@ -80,29 +102,63 @@
         },
         "test_december_prices_do_not_authorize_rule_execution": {
           "before": null,
-          "after": "8396971480525585f96e2bbf77be26d9b569807bdff3bf77eb8fed33e87d1f77"
+          "after": "437ca3346f31833c51dbf7632d12187a83761ec29ea2b8fc6a9b3185993320d6"
+        }
+      }
+    },
+    "tools/emperors_children_december_inventory.py": {
+      "before_sha256": null,
+      "after_sha256": "be1868a521cbf060e94c5e846bacba2c89f5beb113195d0de29babc31ffa4a9d",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "a04628320ed536fc931025296c03d7beb2c5a6b78f8cfdee38034e5f1deb1531"
+        },
+        "Inventory": {
+          "before": null,
+          "after": "7c99627076bdff8b06a755264ac9a3d1e1993413fd36ca5f79d2984982afbaec"
+        },
+        "Observation": {
+          "before": null,
+          "after": "fcfa9e31e2a98b97f2a176085fe9fbaa9a87f37ff89b929b704016aadab9a398"
+        },
+        "_Bundle": {
+          "before": null,
+          "after": "45ce3f8b3a1a0478029532e7ac22e280e44cb553ebabf1a9792a6723d6ef85f2"
+        },
+        "_hash": {
+          "before": null,
+          "after": "79a18b0d180ed966db4f27d8342fe210108b42b09c1b90526bcc53e643dc9098"
+        },
+        "compare_card": {
+          "before": null,
+          "after": "600218e85a256f0a9baea57b36c0f3e76d863e5b74bfdc6361963b39276dddbc"
+        },
+        "observed_cards": {
+          "before": null,
+          "after": "8f40bcf9f85ddb41c28e48aff784fecf8aa1494b116c227c6b7417f1420763dc"
         }
       }
     },
     "tools/emperors_children_support_report.py": {
       "before_sha256": "4a516e28b3f604f209b40bba66b70dc262afbea975ef96b3141010d4ebc088b5",
-      "after_sha256": "2a9ef77ba393740822dc5f1cc0c3e6573324f556d3eb4daa80cc83ad62b0e116",
+      "after_sha256": "9748f05bb6ad3a975fd6215a7e8ec592e129b61e3e265038028d2f9001fc3833",
       "owners": {
         "@module": {
           "before": "b70a25e60f01c10d2b0bb0631d8ef10dcf43342f4ca8a4455f6fd22ec5a95cde",
-          "after": "26c2aa209073de3e4bb5977d071f365978f87cee00d8c1ddb8d0e01e7f2e06e3"
+          "after": "c9e9e09421d2e3f2f476c125b4870f258c644304497abb17dbebfc3700e74375"
         },
         "chosen_source_options": {
           "before": null,
-          "after": "bf09af98fe911a545cbe321bd44ff59aabfe54b940d42c9d0b78add0bfc4a93d"
+          "after": "4dc54635e139214012ac27bd25a0f3a0e34a1b127ffbe8d72e3fdbfaae5140b2"
         },
         "december_source_summary": {
           "before": null,
-          "after": "3310a763df529058381daec134e8d5d4870c596fb2c9238ad3c6ea7d961b760a"
+          "after": "cc4ee612ebac702ab3385882a1c6767bf13d43db3f38d9ef9d1e62b54e8b509f"
         },
         "emperors_children_semantic_snapshot_markdown": {
           "before": "bb8fb3c26e25f76d329d9ef1e750f764f87ad895526773668c2013fbc83b6c25",
-          "after": "f8e95050d69fd2749cb6b505798e4633b20c27dbc45a01bff05525d6bc8dad33"
+          "after": "7fe510cdb46e90cca1d765403c7261d27f77e9f5ec85256e97c9c7ecbee01a2d"
         }
       }
     },
@@ -118,12 +174,22 @@
     }
   },
   "rows": {
+    "data/source_audits/maintained_app_mirrors/ec_detachments_v1008_2026_12_14.ax.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-december-inventory"
+      ],
+      "selected_families": [],
+      "rationale": "Retain the complete Chrome accessibility observations separately from F00 runtime authority.",
+      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
+      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+    },
     "docs/factions/emperors-children.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
       "rationale": "Report December MFM dispositions separately from executable cards and retain historical option provenance.",
-      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
       "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
     "docs/performance/policy-v3/operation-map.json": {
@@ -136,19 +202,20 @@
         "world-eaters-fight-qualification"
       ],
       "selected_families": [],
-      "rationale": "Register only the added EC inventory and native replay test functions in their existing operations.",
-      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "rationale": "Map the offline EC inventory, capture, and affected report and native replay checks only.",
+      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
       "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "category": "rule_semantics",
       "operations": [
         "skulls-exact-source-and-native-qualification",
-        "speedup-test-admission"
+        "speedup-test-admission",
+        "world-eaters-fight-source-and-audit"
       ],
       "selected_families": [],
       "rationale": "Check exact source links, missing options and unchanged executable totals for the generated EC page.",
-      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
       "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
     "tests/factions/emperors_children/december_muster.py": {
@@ -158,7 +225,7 @@
       ],
       "selected_families": [],
       "rationale": "Select distinct December terrain layouts for the existing legal native control lists.",
-      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
       "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
     "tests/factions/emperors_children/integration/test_december_muster.py": {
@@ -168,7 +235,7 @@
       ],
       "selected_families": [],
       "rationale": "Resume from the pending second-round decision on two layouts and require exact event-log replay.",
-      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
       "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
     "tests/factions/emperors_children/unit/test_december_rosters.py": {
@@ -178,7 +245,17 @@
       ],
       "selected_families": [],
       "rationale": "Verify four MFM identities and prices without admitting unreviewed cards into the December catalog.",
-      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
+      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+    },
+    "tools/emperors_children_december_inventory.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-december-inventory"
+      ],
+      "selected_families": [],
+      "rationale": "Match v1008 identities, points, dispositions, and option inventory to the December MFM and report.",
+      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
       "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
     "tools/emperors_children_support_report.py": {
@@ -189,7 +266,7 @@
       ],
       "selected_families": [],
       "rationale": "Reconcile missing Chosen options and source-only December detachment metadata in the offline report.",
-      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
       "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     },
     "tools/generate_ability_support_matrix.py": {
@@ -200,7 +277,7 @@
       ],
       "selected_families": [],
       "rationale": "Present source inventories and historical evidence separately from the six executable detachment rules.",
-      "source_obligation": "Keep MFM prices, historical option names and reviewed v1008 execution evidence distinct.",
+      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
       "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
     }
   },
