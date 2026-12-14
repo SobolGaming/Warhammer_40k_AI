@@ -8,16 +8,19 @@ from tools.ability_support_sources import load_ability_support_sources
 from tools.generate_ability_support_matrix import DEFAULT_SOURCE_JSON_DIR
 from tools.run_monster_mash_exalted_deployment import run_scenario, verify_missing_geometry_rejected
 
+from tests.factions.chaos_daemons.movement import move_formation
 from tests.support.faction_batch01 import Scene, anchor, events, locate, scene, selection
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section04_fixtures import (
     choose,
     declare_shooting,
     pending,
+    shooting_payload,
     shooting_request,
     weapon_rows,
 )
 from tests.support.section11_fixtures import begin
+from tests.support.section11_fixtures import choose as select_option
 from tests.support.wahapedia_source_fixtures import (
     bridge_package_id,
     catalog_package_id,
@@ -55,7 +58,7 @@ from warhammer40k_core.engine.movement_budget_modifiers import (
     MovementBudgetModifierContext,
     model_movement_characteristic,
 )
-from warhammer40k_core.engine.phase import BattlePhase
+from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
 from warhammer40k_core.engine.phases.shooting_requests import (
     request_out_of_phase_shooting_declaration,
 )
@@ -288,6 +291,10 @@ def _resolve_shots(
         row for row in rows if cast(str, row["weapon_profile_id"]).endswith(weapon_suffixes)
     ]
     declare_shooting(battle.session, request, selected, [TARGET_UNIT] * len(selected))
+    return _post_shoot_choice(battle, out_of_phase=out_of_phase)
+
+
+def _post_shoot_choice(battle: Scene, *, out_of_phase: bool = False) -> DecisionRequest | None:
     for _ in range(120):
         request = pending(battle.session)
         if request.decision_type == SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_DECISION_TYPE:
@@ -679,3 +686,89 @@ def test_night_spinner_preserves_weapon_and_source_turn_boundary(
         EffectExpirationBoundary.turn_start(battle_round=2, player_id="owner")
     )
     assert _modifiers(battle) == baseline
+
+
+@pytest.mark.parametrize("attached", [True, False])
+def test_blazing_warpfire_after_advancing(
+    status_definitions: Section02Definitions, attached: bool
+) -> None:
+    """Pack pp. 58-59 and v1008. Only a led unit gains Assault."""
+    d = status_definitions
+    battle = scene(
+        d,
+        (selection(d, EXALTED, "source"), selection(d, FLAMERS, "bodyguard")),
+        (selection(d, TARGET, "target", full=True),),
+        attachments=(AttachmentDeclaration("source", "bodyguard"),) if attached else (),
+        phase=BattlePhase.MOVEMENT,
+        detachment_id_by_faction=_DETACHMENT_IDS,
+    )
+    locate(battle, "own:source", (Pose.at(12.4, 12.9),))
+    locate(battle, ATTACHED_UNIT, tuple(Pose.at(10, 12 + 1.8 * i) for i in range(3)))
+    locate(
+        battle,
+        TARGET_UNIT,
+        tuple(
+            Pose.at(19 + 1.45 * (i // 5), 11 + 1.45 * (i % 5))
+            for i in range(len(battle.units[TARGET_UNIT].own_models))
+        ),
+    )
+    anchor(battle)
+    session = battle.session
+    unit_id = "attached-unit:own:bodyguard" if attached else "own:source"
+    begin(session)
+    select_option(session, unit_id, result_id="warp:unit")
+    proposal = select_option(session, "advance", result_id="warp:advance")
+    status = move_formation(session, proposal, 1.0)
+    assert status.status_kind == LifecycleStatusKind.WAITING_FOR_DECISION, status
+    if not attached:
+        select_option(session, ATTACHED_UNIT, result_id="warp:guard")
+        select_option(session, "remain_stationary", result_id="warp:stationary")
+    request = pending(session)
+    assert request.decision_type == "select_shooting_unit", request.decision_type
+    assert (unit_id in {o.option_id for o in request.options}) == attached
+    if attached:
+        kinds = select_option(session, unit_id, result_id="warp:shooter")
+        assert {o.option_id for o in kinds.options} == {"assault"}
+        shot = select_option(session, "assault", result_id="warp:type")
+        weapons = weapon_rows(shot)
+        assert {str(w["model_instance_id"]) for w in weapons} == {
+            m.model_instance_id
+            for uid in ("own:source", ATTACHED_UNIT)
+            for m in battle.units[uid].own_models
+        }
+        assert {str(w["weapon_profile_id"]).split(":")[-1] for w in weapons} >= {
+            "blue-fire",
+            "pink-fire",
+        }
+        # Resolve the actual Assault declaration and its after-shooting choice.
+        (pink,) = (w for w in weapons if str(w["weapon_profile_id"]).endswith(":pink-fire"))
+        payload = shooting_payload(shot, [pink], [TARGET_UNIT])
+        assert isinstance(payload, dict)
+        declarations = payload["declarations"]
+        assert isinstance(declarations, list)
+        (declaration,) = declarations
+        assert isinstance(declaration, dict)
+        declaration["shooting_type"] = "assault"
+        result = session.submit_parameterized_payload(
+            request_id=shot.request_id, result_id="warp:declare", payload=payload
+        )
+        assert result.status_kind == LifecycleStatusKind.WAITING_FOR_DECISION, result
+        step = _post_shoot_choice(battle)
+        assert step is not None
+        assert step.actor_id == "owner"
+        assert isinstance(step.payload, dict)
+        assert step.payload["available_target_unit_instance_ids"] == [TARGET_UNIT]
+        assert (
+            step.payload["source_model_instance_id"]
+            == battle.units["own:source"].own_model_ids()[0]
+        )
+        choose(session, step, step.options[0].option_id)
+        assert len(_gate_rolls(battle)) == 1
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    assert (
+        ReplayRunner.from_payload(restored.replay_artifact(artifact_id="blazing"))
+        .run()
+        .reproduced_exactly
+    )

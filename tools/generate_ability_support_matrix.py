@@ -4486,7 +4486,7 @@ def _chaos_daemons_support_markdown(
         supported = status[d.overall]
         if d.detachment_id == "shadow-legion":
             # The earlier inventory grouped three headings under the detachment name.
-            # Only an opt-in overlay implements December Penumbral Puppetry.
+            # December shooting is native. The allied Deep Strike lane still lacks a pinned muster.
             rules.append((d.detachment, "Thralls of the First Prince", supported))
             rules.append((d.detachment, "Keywords", supported))
             if supported == "Supported":
@@ -4506,20 +4506,37 @@ def _chaos_daemons_support_markdown(
             for r in rows
         )
 
-    # An older clause review cannot clear an unsupported ability in a current catalog.
+    from warhammer40k_core.engine.catalog_descriptor_consumption import (
+        catalog_descriptor_consumption_for,
+    )
+
+    # Native December coverage in test_december_deployment and test_december_handlers.
+    # Do not infer coverage from descriptor registration alone. The December
+    # Plaguebearer test exercises the v1008 phase boundary and strict comparison.
+    checked_handlers = {
+        "000001120:daemon-lord-of-tzeentch-aura",
+        "000001132:infected-outbreak",
+        "000001133:mischief-makers",
+        "000002582:relentless-carnage",
+    }
     catalog, _ = mfm_2026_12.roster_catalog("monster-mash")
     gaps = {
         d.datasheet_id: [
-            a.name for a in d.abilities if a.support is CatalogAbilitySupport.UNSUPPORTED
+            a.name
+            for a in d.abilities
+            if a.support is CatalogAbilitySupport.UNSUPPORTED
+            and (
+                a.ability_id not in checked_handlers
+                or catalog_descriptor_consumption_for(a) is None
+            )
         ]
         for d in catalog.datasheets
     }
     for sheet in catalog.datasheets:
         if sheet.attachment_eligibilities and sheet.datasheet_id not in leader_ids:
             gaps[sheet.datasheet_id].append("Leader attachment")
-    # The v1008 foot Prince is outside the two roster catalogs. Its earlier
-    # Stealth aura does not establish the new shooter-selection window.
-    gaps["000001149"] = ["Prince of Darkness"]
+    # The supplement exercises ordinary shooting only. Retain the reaction gap.
+    gaps["000001149"] = ["Prince of Darkness outside the Shooting phase"]
     coverage = {
         "All consumed": "Supported",
         "IR parsed; host needed": "Partial",
@@ -4566,22 +4583,43 @@ def _chaos_daemons_support_markdown(
             "(https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_"
             "chaos_daemons-rvibmnb3g1-t9nu1ouxda.pdf). "
             "The simulator uses App data v1008 and December MFM v1.7. "
-            "Earlier rule tests have not all been repeated against this pack.",
+            "Earlier rule tests are historical evidence until repeated against this pack.",
             "",
             "## Playing the December lists",
             "",
             "- Cavalcade Shadow Bloodthirster (1,995 points) and Monster Mash (1,990 points) "
             "can muster and deploy on Take and Hold vs Purge the Foe, layout 1. "
             "Full-game support remains unverified. Check the session's `capability_manifest`.",
-            "- Shadow Legion needs `candidate:40k-app:v1008:shadow-legion` for December "
-            "Penumbral Puppetry. The foot Daemon Prince still lacks the updated "
-            "Prince of Darkness trigger when an enemy is selected to shoot.",
+            "- December Shadow Legion applies Penumbral Puppetry automatically. "
+            "First Prince of Chaos still needs a legal Heretic Astartes ally test for Deep Strike.",
+            "- The foot Prince supplement tests the Prince of Darkness trigger during normal "
+            "shooting. Out-of-phase shooting remains unverified.",
+            "- Rotigus can select a visible enemy within 24 inches at Fight start. Virulent "
+            "Blessing adds Damage at allocation for Nurgle Legiones Daemonica attackers.",
             "- Heights are representative. Skullmaster uses 68 mm and both Daemonette profiles "
             "use 40 mm. Raised Icons have no separate height adjustment.",
-            "- Exalted Flamer and Feculent Gnarlmaw need their opt-in catalogs. "
-            "The Gnarlmaw uses a 120 \u00d7 90 mm oval and a 4-inch height.",
+            "- A separate 1,955-point test replaces the Bloodletters with an "
+            "[Exalted Flamer](https://www.40k.app/1008/factions/chaos-daemons/units/"
+            "exalted-flamer) leading Flamers. It uses the retained v995 component, "
+            "a 75 x 42 mm oval and a provisional 50 mm height. "
+            "Feculent Gnarlmaw uses a 120 \u00d7 90 mm oval and a 4-inch height.",
             "",
-            "**Ability gaps in the December catalogs**",
+            "**December ability checks**",
+            "",
+            "Native tests exercise the Lord of Change ranged Strength bonus, Mischief Makers "
+            "at fight selection and the optional Relentless Carnage roll at Fight end. "
+            "These use registered handlers outside the parser.",
+            "",
+            "[Daemonettes](https://www.40k.app/1008/factions/chaos-daemons/units/daemonettes) "
+            "lose Leadership 6+ or the Charge bonus when the corresponding bearer dies. "
+            "[Sloppity Bilepiper](https://www.40k.app/1008/factions/chaos-daemons/units/"
+            "sloppity-bilepiper) grants +1 Move and an optional Advance reroll while leading "
+            "Plaguebearers. This focused test uses provisional heights outside the owner lists.",
+            "",
+            "[Infected Outbreak](https://www.40k.app/1008/factions/chaos-daemons/units/"
+            "plaguebearers) follows v1008 over pack page 78. Plaguebearers secure a controlled "
+            "marker in range at the end of their Command phase. They retain it on a tie and "
+            "lose it only when the opponent has greater control at the end of a phase.",
             "",
             *(
                 f"- {d.name} \u2014 {', '.join(gaps[d.datasheet_id])}"
@@ -5051,13 +5089,15 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Exalted Flamer",
             datasheet_id="000001126",
-            source_basis="PDF pages 58-59; supersedes Wahapedia.",
-            ir_coverage=_CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS,
+            source_basis="App v1008 and December pack pages 58-59.",
+            ir_coverage="All consumed",
             supported_semantics=(
                 "Flames of Change chooses a qualifying bearer-hit target in ordinary Shooting, "
                 "rolls on a 4+, and applies the aflame Move, Advance and Charge penalties. "
                 "Manifestation of Destruction enforces both Warlord and Enhancement restrictions. "
-                "Deep Strike, The Shadow of Chaos and Blazing Warpfire Assault are structured."
+                "Blazing Warpfire allows the advanced attached formation to shoot using "
+                "Assault. The unled source cannot do so. Deep Strike and The Shadow of Chaos "
+                "are structured."
             ),
             semantics_needed="None for the listed datasheet clauses.",
             catalog_blockers=(
@@ -5323,8 +5363,8 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
             ir_coverage="All consumed",
             supported_semantics=(
                 "Deep Strike, The Shadow of Chaos, Daemonic Icon Leadership, and "
-                "Instrument of Chaos charge modifier semantics, and Infected Outbreak "
-                "sticky-objective control are consumed."
+                "Instrument of Chaos charge modifier semantics are consumed. Infected Outbreak "
+                "uses the v1008 strict comparison at phase end, including after moving away."
             ),
             semantics_needed="None.",
             catalog_blockers=(
@@ -5363,16 +5403,16 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
         DatasheetGroupReviewRow(
             datasheet="Sloppity Bilepiper",
             datasheet_id="000001468",
-            source_basis="PDF pages 74-75; supersedes Wahapedia.",
-            ir_coverage="IR parsed; provisional native execution",
+            source_basis="App v1008 and December pack pages 74-75.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, The Shadow of Chaos, led-unit Move modifier, and Advance "
-                "reroll semantics are structured paths. A native Charge-to-Fight fixture "
+                "Jolly Gutpipes grants the attached formation +1 Move and an optional Advance "
+                "reroll. Nearby unled units get neither. A native Charge-to-Fight fixture "
                 "exercises Disease of Mirth on either turn with an attached bearer. Each enemy "
                 "rules unit within 6 inches of a living bearer takes one test per Aura, excluding "
                 "Monster and Vehicle units."
             ),
-            semantics_needed="None for the scoped Fight-start Aura.",
+            semantics_needed="None for the reviewed abilities.",
             catalog_blockers=(
                 "Representative height and generated stock roster admission require separate "
                 "evidence. The native fixture uses test-only heights."
@@ -5413,16 +5453,16 @@ def _chaos_daemons_slaanesh_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Daemonettes",
             datasheet_id="000001142",
-            source_basis="PDF pages 106-107; supersedes Wahapedia.",
-            ir_coverage=_CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS,
+            source_basis="App v1008 and December pack pages 106-107.",
+            ir_coverage="All consumed",
             supported_semantics=(
                 "A focused Charge-to-Fight fixture exercises Horrifying Beauty on either turn. "
                 "Each distinct engaged enemy takes one Battle-shock test, with -1 to the roll "
-                "only below half strength."
+                "only below half strength. December setup offers Deep Strike. Fights First "
+                "follows the test. Distinct surviving Icon and Instrument bearers grant "
+                "Leadership 6+ and +1 to Charge rolls respectively."
             ),
-            semantics_needed=(
-                "Wargear and the remaining abilities require separate playability evidence."
-            ),
+            semantics_needed="None for the reviewed abilities.",
             catalog_blockers=(
                 "The ability fixture uses test-only heights. Monster Mash uses "
                 "provisional profile heights for December deployment."

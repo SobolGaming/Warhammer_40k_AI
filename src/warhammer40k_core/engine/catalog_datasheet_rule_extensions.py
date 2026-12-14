@@ -423,3 +423,36 @@ def _single_condition(clause: RuleClause, kind: RuleConditionKind) -> dict[str, 
     if len(matches) != 1:
         return None
     return dict(parameter_payload(matches[0].parameters))
+
+
+def clause_is_leading_move_with_advance_reroll(clause: RuleClause) -> bool:
+    """The parser stores this Move characteristic as a move-distance effect.
+
+    Only the explicit characteristic belongs in the model budget. The separate
+    Advance permission already has its own dice consumer.
+    """
+    if (
+        not clause.is_supported
+        or clause.template_id != "phase17c:movement-distance-modifier"
+        or clause.trigger is not None
+        or clause.duration is not None
+        or clause.target is None
+        or clause.target.kind is not RuleTargetKind.SELECTED_UNIT
+        or clause.target.parameters
+        or len(clause.conditions) != 1
+        or len(clause.effects) != 2
+    ):
+        return False
+    (condition,) = clause.conditions
+    movement, reroll = clause.effects
+    params = parameter_payload(movement.parameters)
+    return (
+        condition.kind is RuleConditionKind.TARGET_CONSTRAINT
+        and parameter_payload(condition.parameters) == {"relationship": "this_model_leading_unit"}
+        and movement.kind is RuleEffectKind.MODIFY_MOVE_DISTANCE
+        and set(params) == {"characteristic", "delta"}
+        and params["characteristic"] == "movement"
+        and type(params["delta"]) is int
+        and reroll.kind is RuleEffectKind.REROLL_PERMISSION
+        and parameter_payload(reroll.parameters) == {"roll_type": "advance"}
+    )

@@ -46,6 +46,9 @@ def runtime_content_module_index() -> RuntimeContentModuleIndex:
 
 def candidate_runtime_content(
     *,
+    source_package_id: str,
+    selected_detachment_ids: tuple[str, ...],
+    selected_datasheet_ids: tuple[str, ...],
     rules_overlay_ids: tuple[str, ...],
     contributions: tuple[RuntimeContentContribution, ...],
 ) -> CandidateRuntimeContent:
@@ -53,10 +56,25 @@ def candidate_runtime_content(
         penumbral_puppetry_v1008,
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        chaos_daemons_december,
         faction_execution_2026_27,
+        mfm_2026_12,
     )
 
-    if penumbral_puppetry_v1008.RULES_OVERLAY_ID not in rules_overlay_ids:
+    if (
+        chaos_daemons_december.PRINCE_ID in selected_datasheet_ids
+        and source_package_id
+        == mfm_2026_12.faction_package().source_catalog.package_id.stable_identity()
+    ):
+        from .chaos_daemons.selected_shooter_stealth import prince_contribution
+
+        contributions = (*contributions, prince_contribution())
+
+    if not penumbral_puppetry_v1008.applies(
+        source_package_id=source_package_id,
+        selected_detachment_ids=selected_detachment_ids,
+        rules_overlay_ids=rules_overlay_ids,
+    ):
         return {"contributions": contributions}
     coverage_id = penumbral_puppetry_v1008.COVERAGE_ID
     rule_hash = penumbral_puppetry_v1008.resolve_rule_ir(coverage_id).ir_hash()

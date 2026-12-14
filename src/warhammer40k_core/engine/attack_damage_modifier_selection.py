@@ -124,6 +124,9 @@ def generic_allocated_damage_characteristic_operations(
     ):
         return ()
 
+    from warhammer40k_core.engine.generic_rule_attack_gates import (
+        generic_effect_attacker_model_keywords_apply,
+    )
     from warhammer40k_core.engine.generic_rule_attack_hooks import (
         _matching_generic_attack_effects,
         generic_characteristic_operations_from_effects,
@@ -150,6 +153,13 @@ def generic_allocated_damage_characteristic_operations(
             or effect.parameters.get("characteristic") != Characteristic.DAMAGE.value
         ):
             raise GameLifecycleError("Attack allocation requires a target-side Damage modifier.")
+        if not generic_effect_attacker_model_keywords_apply(
+            state=context.state,
+            effect=effect,
+            attacking_unit_instance_id=context.attacking_unit_instance_id,
+            attacker_model_instance_id=context.attacker_model_instance_id,
+        ):
+            continue
         if rule_ir_weapon_selector_applies(
             parameters=effect.parameters, profile=context.weapon_profile
         ):

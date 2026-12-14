@@ -173,7 +173,24 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Unit Datasheet Source Treatments" not in document
     assert "Earlier rule tests" in document
     assert "Infected Outbreak" in document
-    assert "candidate:40k-app:v1008:shadow-legion" in document
+    assert "applies Penumbral Puppetry automatically" in document
+    assert "Earlier rule tests are historical evidence" in visible
+    # Phase 17E still audits the promoted package independently of the gameplay baseline.
+    (source,) = (
+        row
+        for row in faction_coverage_2026_27.faction_pdf_records()
+        if row.faction_id == "chaos-daemons"
+    )
+    marker = (
+        f"<!-- Phase 17E coverage | Current source package: `{source.package_id}` "
+        f"| PDF: `{source.pdf_filename}` -->"
+    )
+    assert document.count(marker) == 1
+    assert source.package_id not in visible
+    assert source.pdf_filename not in visible
+    assert "Out-of-phase shooting remains unverified" in document
+    assert "Rotigus can select" in document
+    assert "Rotigus \u2014 Virulent Blessing" not in document
     assert "Thralls of the First Prince<br>Keywords | First Prince of Chaos | None" in document
     assert "Prince of Darkness trigger" in document
     assert " | Daemon Prince of Chaos | None |" in document
@@ -181,7 +198,7 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "| [Detachment rules](#detachment-rules) | 12 | 1 | 0 |" in document
     assert "| [Enhancements](#enhancements) | 29 | 0 | 0 |" in document
     assert "| [Stratagems](#stratagems) | 46 | 0 | 0 |" in document
-    assert "| [Unit datasheets](#unit-datasheets) | 31 | 22 | 0 |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 39 | 14 | 0 |" in document
     reviews = {r.datasheet_id: r for g in _chaos_daemons_datasheet_review_groups() for r in g.rows}
     beast = reviews["000001134"]
     assert "Grotesque Regeneration restores" in beast.supported_semantics
@@ -190,7 +207,20 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     groups = [row.split("|")[1:-1] for row in snapshot.splitlines() if row.startswith("| ")][2:]
     (nurgle,) = (row for row in groups if row[0].strip() == "Nurgle")
     assert "Beasts of Nurgle" in nurgle[1]
-    assert "Plaguebearers" in nurgle[2]
+    assert "Plaguebearers" in nurgle[1]
+    assert "Rotigus" in nurgle[1]
+    assert "Nurglings" in nurgle[1]
+    assert "Sloppity Bilepiper" in nurgle[1]
+    (slaanesh,) = (row for row in groups if row[0].strip() == "Slaanesh")
+    assert "Daemonettes" in slaanesh[1]
+    (tzeentch,) = (row for row in groups if row[0].strip() == "Tzeentch")
+    assert "Exalted Flamer" in tzeentch[1]
+    assert "follows v1008 over pack page 78" in visible
+    assert "greater control at the end of a phase" in visible
+    assert "catalog warning remains open" not in visible
+    for allegiance, name in (("Khorne", "Bloodthirster"), ("Tzeentch", "Lord of Change")):
+        (group,) = (row for row in groups if row[0].strip() == allegiance)
+        assert name in group[1]
     names = [
         name.upper()
         for row in groups

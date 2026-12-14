@@ -9,6 +9,7 @@ import pytest
 from tools.ability_support_sources import load_ability_support_sources
 from tools.generate_ability_support_matrix import DEFAULT_SOURCE_JSON_DIR
 
+from tests.factions.chaos_daemons.movement import move_formation
 from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
 from tests.support.faction_batch01 import Scene, anchor, events, locate, scene, selection, translate
@@ -47,14 +48,22 @@ from warhammer40k_core.engine.list_validation import (
     AttachmentDeclaration,
     MusteringOptionSelection,
 )
-from warhammer40k_core.engine.movement_proposals import MovementProposalRequest, ProposalKind
+from warhammer40k_core.engine.movement_budget_modifiers import (
+    MovementBudgetModifierContext,
+    model_movement_characteristic,
+    move_distance_modifiers,
+)
+from warhammer40k_core.engine.movement_proposals import (
+    MovementProposalRequest,
+    ProposalKind,
+)
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlContext,
     ObjectiveControlResult,
     ObjectiveControlTiming,
     resolve_objective_control,
 )
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.rules_unit_geometry import (
     placed_alive_geometry_models_for_component_unit,
@@ -1230,6 +1239,111 @@ def test_corrupt_realspace_only_revival_restores_before_placing(
     assert session.to_persistence_payload() == restored.to_persistence_payload()
     assert (
         ReplayRunner.from_payload(session.replay_artifact(artifact_id="corrupt-realspace-revived"))
+        .run()
+        .reproduced_exactly
+    )
+
+
+def _gutpipes_scene(d: Section02Definitions, led: bool) -> Scene:
+    battle = scene(
+        d,
+        (selection(d, BILEPIPER, "piper"), selection(d, PLAGUEBEARERS, "guard")),
+        (selection(d, MONSTER, "target"),),
+        attachments=(AttachmentDeclaration("piper", "guard"),) if led else (),
+        detachment_id_by_faction={
+            d.package.army_catalog.factions[0].faction_id: "cavalcade-of-chaos"
+        },
+    )
+    locate(battle, "own:guard", _formation(10, 10))
+    locate(battle, "own:piper", (Pose.at(10, 8.5),))
+    locate(battle, "foe:target", (Pose.at(38, 29),))
+    anchor(battle)
+    return battle
+
+
+@pytest.mark.parametrize(("led", "reroll"), [(False, False), (True, False), (True, True)])
+def test_jolly_gutpipes_requires_a_led_unit(
+    disease_definitions: Section02Definitions, led: bool, reroll: bool
+) -> None:
+    """Pack pp. 74-75. A nearby unattached Piper must confer neither benefit."""
+    battle = _gutpipes_scene(disease_definitions, led)
+    session = battle.session
+    request = begin(session)
+    assert request.decision_type == "select_movement_unit"
+    unit_id = "attached-unit:own:guard" if led else "own:guard"
+    assert {o.option_id for o in request.options} == ({unit_id} if led else {"own:piper", unit_id})
+    bundle = session.lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
+    for component in ("own:piper", "own:guard"):
+        for model in battle.units[component].own_models:
+            context = MovementBudgetModifierContext(
+                battle.state,
+                unit_id if led else component,
+                model.model_instance_id,
+                model_movement_characteristic(model),
+            )
+            assert bundle.runtime_modifier_registry.modified_movement_inches(context) == 5 + int(
+                led
+            )
+    # A change to Move cannot also increase movement distance on a Charge.
+    assert move_distance_modifiers(state=battle.state, unit_instance_id=unit_id) == ()
+    choose(session, unit_id, result_id="gutpipes:select")
+    next_request = choose(session, "advance", result_id="gutpipes:advance")
+    snapshot = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(snapshot)
+    assert restored.to_persistence_payload() == snapshot
+    if led:
+        assert next_request.actor_id == "owner"
+        assert next_request.decision_type == "select_dice_reroll"
+        assert {o.option_id for o in next_request.options} == {"decline", "reroll:0"}
+        assert not events(restored, "advance_roll_resolved")
+        next_request = choose(
+            restored, "reroll:0" if reroll else "decline", result_id="gutpipes:choice"
+        )
+    assert next_request.decision_type == "submit_movement_proposal"
+    (resolved,) = events(restored, "advance_roll_resolved")
+    assert resolved["unit_instance_id"] == unit_id
+    assert len(events(restored, "dice_rolled")) == 1 + int(reroll)
+    assert (
+        ReplayRunner.from_payload(restored.replay_artifact(artifact_id="gutpipes"))
+        .run()
+        .reproduced_exactly
+    )
+
+
+@pytest.mark.parametrize("led", [False, True])
+def test_jolly_gutpipes_six_inch_normal_move(
+    disease_definitions: Section02Definitions, led: bool
+) -> None:
+    battle = _gutpipes_scene(disease_definitions, led)
+    unit_id = "attached-unit:own:guard" if led else "own:guard"
+    session = battle.session
+    begin(session)
+    choose(session, unit_id, result_id="move:unit")
+    request = choose(session, "normal_move", result_id="move:action")
+    restored = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
+    status = move_formation(restored, request, 6)
+    units = ("own:guard", "own:piper") if led else ("own:guard",)
+    battlefield = battle.state.battlefield_state
+    assert battlefield is not None
+    if led:
+        assert status.status_kind == LifecycleStatusKind.WAITING_FOR_DECISION, status
+        state = restored.lifecycle.state
+        assert state is not None
+        assert state.battlefield_state is not None
+        assert {
+            m.model_instance_id: m.pose
+            for uid in units
+            for m in state.battlefield_state.unit_placement_by_id(uid).model_placements
+        } == {
+            m.model_instance_id: Pose.at(m.pose.position.x + 6, m.pose.position.y)
+            for uid in units
+            for m in battlefield.unit_placement_by_id(uid).model_placements
+        }
+    else:
+        assert status.status_kind == LifecycleStatusKind.INVALID, status
+        assert "distance" in str(status.payload) or "budget" in str(status.payload), status
+    assert (
+        ReplayRunner.from_payload(restored.replay_artifact(artifact_id="six-inches"))
         .run()
         .reproduced_exactly
     )
