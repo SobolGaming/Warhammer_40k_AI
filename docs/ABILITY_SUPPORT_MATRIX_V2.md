@@ -210,7 +210,7 @@ Faction-specific Detachment Rule, Enhancement, and Stratagem rows are split into
 | Grey Knights | 9 | 0 | 0 | 9 | 1 | [grey-knights](factions/grey-knights.md) |
 | Chaos Space Marines | 17 | 0 | 0 | 17 | 5 | [chaos-space-marines](factions/chaos-space-marines.md) |
 | World Eaters | 8 | 0 | 0 | 8 | 52 | [world-eaters](factions/world-eaters.md) |
-| Emperor's Children | 10 | 6 | 0 | 4 | 52 | [emperors-children](factions/emperors-children.md) |
+| Emperor's Children | 10 | 8 | 0 | 2 | 55 | [emperors-children](factions/emperors-children.md) |
 | Death Guard | 9 | 0 | 0 | 9 | 1 | [death-guard](factions/death-guard.md) |
 | Thousand Sons | 9 | 0 | 0 | 9 | 2 | [thousand-sons](factions/thousand-sons.md) |
 | Chaos Knights | 8 | 0 | 0 | 8 | 3 | [chaos-knights](factions/chaos-knights.md) |
@@ -271,6 +271,10 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `40k-app-v1008:emperors-children:frenzied-host:euphoric-crown:weapon-profile` | Weapon Profile |
 | `40k-app-v1008:emperors-children:frenzied-host:frantic-focus` | Frantic Focus |
 | `40k-app-v1008:emperors-children:frenzied-host:howling-plate` | Howling Plate |
+| `40k-app-v1008:emperors-children:peerless-bladesmen:distortion:weapon-profile` | Weapon Profile |
+| `40k-app-v1008:emperors-children:peerless-bladesmen:exquisite-swordsmanship` | Exquisite Swordsmanship |
+| `40k-app-v1008:emperors-children:peerless-bladesmen:exquisite-swordsmanship:Lethal Hits` | Lethal hits |
+| `40k-app-v1008:emperors-children:peerless-bladesmen:exquisite-swordsmanship:Sustained Hits` | Sustained hits |
 | `40k.app:1008:world-eaters:cult-of-blood:bloodthirsty-horde` | Bloodthirsty Horde |
 | `40k.app:1008:world-eaters:cult-of-blood:bloody-vengeance` | Bloody Vengeance |
 | `40k.app:1008:world-eaters:cult-of-blood:brazen-form:bearer` | Brazen Form |

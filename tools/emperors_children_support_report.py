@@ -623,7 +623,7 @@ def chosen_source_options() -> tuple[tuple[str, ...], tuple[str, ...]]:
 
 
 def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[str]:
-    """Only list unimplemented selections. Prices and dispositions come from the MFM."""
+    """Keep rule and option coverage separate from source admission."""
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
 
     package = mfm_2026_12.source_package()
@@ -637,21 +637,36 @@ def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[st
         "[Retained v1008 cards](../../src/warhammer40k_core/rules/source_packages/"
         "warhammer_40000_11th/december_2026/ec-detachments.json)",
         "",
-        f"The [v1008 Chrome accessibility captures](../../{CAPTURE}) match the MFM on "
-        "dispositions, DP and all 16 Enhancement costs. The [source policy]"
-        "(../FACTION_RULES_SOURCE_POLICY.md) requires rendered `main.innerText` for runtime "
-        "admission. The page 9 amendments and page 10 FAQ corroborate individual clauses.",
+        "The [four rendered cards](../../src/warhammer40k_core/rules/source_packages/"
+        "warhammer_40000_11th/december_2026/ec-additional-detachments.json) agree with the "
+        f"[Chrome observations](../../{CAPTURE}) on rule text and the MFM on dispositions, DP "
+        "and all 16 Enhancement costs. The faction pack updates and FAQ are on pages 9 and 10.",
         "",
-        "| Source-only detachment | DP | Force dispositions |",
-        "| --- | ---: | --- |",
+        "| December detachment | DP | Force dispositions | Executable here |",
+        "| --- | ---: | --- | --- |",
     ]
+    inventory = observed_cards()
+    if not inventory.keys() <= {key for key, _ in detachments}:
+        raise ValueError("A December detachment is missing from the support report.")
     for key, name in detachments:
+        if key not in inventory:
+            continue
         row = rows[key]
         if row.name != name.upper() or row.detachment_point_cost is None:
             raise ValueError(f"December identity or price mismatch for {key}.")
-        url = observed_cards()[key].source_url
+        url = inventory[key].source_url
         dispositions = ", ".join(row.allowed_force_disposition_ids)
-        lines.append(f"| [{name}]({url}) | {row.detachment_point_cost} | {dispositions} |")
+        status = {
+            "peerless-bladesmen": "Exquisite Swordsmanship and Distortion",
+            "rapid-evisceration": "Mechanised Murder. Native Rhino admission remains open.",
+            "carnival-of-excess": "Source only. Requires allied mustering and Empowered effects.",
+            "slaaneshs-chosen": (
+                "Source only. Requires modifier choices and Favoured Champions transfers."
+            ),
+        }[key]
+        lines.append(
+            f"| [{name}]({url}) | {row.detachment_point_cost} | {dispositions} | {status} |"
+        )
     return lines
 
 
@@ -677,7 +692,14 @@ def december_card_counts() -> tuple[int, int, int]:
             or {s.upper() for s in stratagems} != {c.name for c in ec.CARDS if c.detachment == key}
         ):
             raise ValueError(f"December support inventory changed for {key}.")
-    return len(rows), len(EC_DECEMBER_ENHANCEMENTS), len(EC_DECEMBER_STRATAGEMS)
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_additional_v1008
+
+    ec_additional_v1008.faction_package()
+    return (
+        len(rows) + len(ec_additional_v1008.RULES),
+        len(EC_DECEMBER_ENHANCEMENTS) + 1,
+        len(EC_DECEMBER_STRATAGEMS),
+    )
 
 
 _DETACHMENT_SEMANTICS_NEEDED_BY_ID = {
@@ -948,6 +970,10 @@ def emperors_children_semantic_snapshot_markdown(
                 title for name, title, supported in rows if name == label and not supported
             ) != sorted(titles):
                 raise ValueError(f"Reconcile v1008 options for {label}.")
+    enhancement_rows = tuple(
+        (name, title, supported or (name, title) == ("Peerless Bladesmen", "Distortion"))
+        for name, title, supported in enhancement_rows
+    )
     lines = [
         "",
         "## Semantic Support Snapshot",

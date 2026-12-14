@@ -8,12 +8,18 @@ from pathlib import Path
 
 import pytest
 
-from tests.factions.emperors_children.december_muster import PLAYERS, muster_config
+from tests.factions.emperors_children.december_muster import PLAYERS, muster_config, paired_config
 from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle import (
     _grant_cp,
     _replace_unit_poses,
 )
-from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind
+from warhammer40k_core.core.ruleset_descriptor import (
+    BattlePhaseKind,
+    FightEligibilityKind,
+    FightOrderingBandKind,
+    FightPhaseStepKind,
+    FightTypeKind,
+)
 from warhammer40k_core.core.weapon_profiles import (
     AbilityDescriptor,
     RangeProfileKind,
@@ -27,7 +33,12 @@ from warhammer40k_core.engine.boundary_sequencing import resolve_boundary_candid
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionError
 from warhammer40k_core.engine.decision_result import DecisionResult
-from warhammer40k_core.engine.effects import EffectExpirationBoundary, EffectExpirationKind
+from warhammer40k_core.engine.effects import (
+    EffectExpiration,
+    EffectExpirationBoundary,
+    EffectExpirationKind,
+    PersistingEffect,
+)
 from warhammer40k_core.engine.enhancement_effects import (
     EnhancementEffectContext,
     EnhancementUnitKeywordGrant,
@@ -35,6 +46,18 @@ from warhammer40k_core.engine.enhancement_effects import (
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
 from warhammer40k_core.engine.fight_order import FightPhaseState, FightsFirstRegistry
+from warhammer40k_core.engine.fight_order_records import (
+    CHARGE_FIGHTS_FIRST_EFFECT_KIND,
+    FightActivationSelection,
+)
+from warhammer40k_core.engine.fight_unit_selected_grant_resolution import (
+    record_fight_unit_selected_grant_effects,
+)
+from warhammer40k_core.engine.fight_unit_selected_hooks import (
+    FightUnitSelectedContext,
+    FightUnitSelectedGrant,
+    fight_unit_selected_grant_options,
+)
 from warhammer40k_core.engine.game_state import GameConfig, GameState, RangedAttackHistoryRecord
 from warhammer40k_core.engine.generic_rule_attack_completion import (
     generic_attack_sequence_expiration_ids,
@@ -63,10 +86,12 @@ from warhammer40k_core.engine.ranged_rule_effects import (
 )
 from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
+    AttackRerollPermissionContext,
     ChargeRollModifierContext,
     WeaponProfileModifierContext,
     WoundRollModifierContext,
 )
+from warhammer40k_core.engine.source_backed_rerolls import SourceBackedRerollPermissionContext
 from warhammer40k_core.engine.stratagems import (
     apply_stratagem_decision,
     create_stratagem_use_decision_request,
@@ -82,6 +107,9 @@ from warhammer40k_core.engine.turn_end_hooks import TurnEndRequestContext
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.faction_source_governance import FactionSourceError
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    ec_additional_v1008 as additional,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     ec_detachments_v1008 as cards,
 )
 
@@ -93,6 +121,7 @@ class Table:
     state: GameState
     melee: WeaponProfile
     ranged: WeaponProfile
+    defender_target: str = "ec-a:terminators-2"
 
     def unit(self, uid: str) -> RulesUnitView:
         return rules_unit_view_by_id(state=self.state, unit_instance_id=uid)
@@ -101,7 +130,7 @@ class Table:
         self, unit: RulesUnitView, index: int, profile: WeaponProfile
     ) -> WeaponProfileModifierContext:
         target = (
-            "ec-a:terminators-2"
+            self.defender_target
             if unit.owner_player_id == PLAYERS[1]
             else "attached-unit:ec-b:infractors-2"
         )
@@ -127,7 +156,10 @@ class Table:
 
 
 def _table(enhancement: str) -> Table:
-    config = muster_config(enhancement)
+    return _from_config(muster_config(enhancement))
+
+
+def _from_config(config: GameConfig) -> Table:
     catalog = config.army_catalog
     assert catalog is not None
     state = GameState.from_config(config)
@@ -819,3 +851,212 @@ def test_possessive_mania_requires_objective_and_worsens_ap(table: Table) -> Non
         ).armor_penetration.final
         == -1
     )
+
+
+@pytest.fixture(scope="module")
+def paired() -> Table:
+    return replace(_from_config(paired_config()), defender_target="ec-a:tormentors")
+
+
+def test_additional_source_identity(paired: Table) -> None:
+    audit = additional.source_audit()
+    assert additional.faction_package().evidence_required_source_ids == tuple(
+        sorted(audit.selected_source_ids)
+    )
+    assert {o.source_id for o in audit.observations} == {
+        "faction-app:legions-of-excess:detachment:carnival-of-excess",
+        "faction-app:emperors-children:detachment:slaaneshs-chosen",
+        "faction-app:emperors-children:detachment:rapid-evisceration",
+        "faction-app:emperors-children:detachment:peerless-bladesmen",
+    }
+    assert all(o.capture_method == "main.innerText" for o in audit.observations)
+    assert [army.detachment_selection.detachment_ids for army in paired.state.army_definitions] == [
+        ("rapid-evisceration",),
+        ("peerless-bladesmen",),
+    ]
+    catalog = paired.config.army_catalog
+    assert catalog is not None
+    assert {d.detachment_id for d in catalog.detachments}.isdisjoint(
+        {"carnival-of-excess", "slaaneshs-chosen"}
+    )
+    for row in catalog.detachments:
+        if row.detachment_id in additional.RULES:
+            assert not row.stratagem_ids
+            assert row.enhancement_ids == (
+                ("distortion",) if row.detachment_id == additional.PEERLESS else ()
+            )
+
+
+@pytest.mark.parametrize("roll", ["hit", "wound"])
+def test_rapid_disembark_scope(paired: Table, roll: str) -> None:
+    from copy import deepcopy
+
+    table = replace(paired, state=deepcopy(paired.state))
+    state = table.state
+    unit = table.unit("attached-unit:ec-a:infractors")
+    model, other, *_ = unit.alive_models()
+    window = f"attack_sequence.{roll}"
+    context = AttackRerollPermissionContext(
+        state=state,
+        player_id=PLAYERS[0],
+        attacking_unit_instance_id=unit.unit_instance_id,
+        attacker_model_instance_id=model.model_instance_id,
+        target_unit_instance_id="ec-b:tormentors",
+        source_phase=BattlePhase.FIGHT,
+        roll_type=window,
+        timing_window=window,
+        weapon_profile=table.melee,
+    )
+    registry = table.bundle.runtime_modifier_registry
+
+    def rapid_grants(
+        candidate: AttackRerollPermissionContext,
+    ) -> tuple[SourceBackedRerollPermissionContext, ...]:
+        return tuple(
+            ctx
+            for ctx in registry.attack_reroll_permission_contexts(candidate)
+            if ctx.permission.source_id
+            == "40k-app-v1008:emperors-children:rapid-evisceration:mechanised-murder"
+        )
+
+    assert not rapid_grants(context)
+    state.phase_movement_history.append(
+        PhaseMovementRecord(
+            event_id="transport-exit",
+            battle_round=1,
+            turn_player_id=PLAYERS[1],
+            phase=BattlePhase.MOVEMENT,
+            unit_instance_id=unit.unit_instance_id,
+            model_instance_ids=(model.model_instance_id,),
+            is_surge=False,
+            is_ingress=False,
+            setup_kind=BattlefieldPlacementKind.DISEMBARK,
+        )
+    )
+    (grant,) = rapid_grants(context)
+    assert grant.source_payload == {f"conditional_{roll}_reroll": {"reroll_unmodified_values": [1]}}
+    assert rapid_grants(
+        replace(context, source_phase=BattlePhase.SHOOTING, weapon_profile=table.ranged)
+    )
+    assert not rapid_grants(replace(context, attacker_model_instance_id=other.model_instance_id))
+    assert not rapid_grants(replace(context, player_id=PLAYERS[1]))
+    assert not rapid_grants(
+        replace(context, roll_type="attack_sequence.damage", timing_window="attack_sequence.damage")
+    )
+    state.active_player_id = PLAYERS[0]
+    assert not rapid_grants(context)
+    state.active_player_id = PLAYERS[1]
+    state.battle_round = 2
+    assert not rapid_grants(context)
+
+
+def test_distortion_bearer_only(paired: Table) -> None:
+    unit = paired.unit("attached-unit:ec-b:infractors")
+    modify = paired.bundle.runtime_modifier_registry.modified_weapon_profile
+    (leader,) = paired.state.army_definitions[1].unit_by_id("ec-b:lord-exultant").own_models
+    for index, model in enumerate(unit.alive_models()):
+        expected = int(model.model_instance_id == leader.model_instance_id)
+        melee = modify(paired.attack(unit, index, paired.melee))
+        assert (
+            len(melee.attack_profile.modifiers)
+            == len(paired.melee.attack_profile.modifiers) + expected
+        )
+        assert (
+            len(melee.damage_profile.modifiers)
+            == len(paired.melee.damage_profile.modifiers) + expected
+        )
+        ranged = modify(paired.attack(unit, index, paired.ranged))
+        assert ranged.damage_profile == paired.ranged.damage_profile
+        assert ranged.attack_profile == paired.ranged.attack_profile
+
+
+@pytest.mark.parametrize("keyword", [WeaponKeyword.LETHAL_HITS, WeaponKeyword.SUSTAINED_HITS])
+def test_peerless_requires_charge_and_scopes_choice_to_activation(
+    paired: Table, keyword: WeaponKeyword
+) -> None:
+    from copy import deepcopy
+
+    table = replace(paired, state=deepcopy(paired.state))
+    state = table.state
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
+    unit = table.unit("ec-b:tormentors")
+    uid = unit.unit_instance_id
+    activation = FightActivationSelection(
+        player_id=PLAYERS[1],
+        battle_round=1,
+        unit_instance_id=uid,
+        ordering_band=FightOrderingBandKind.FIGHTS_FIRST,
+        fight_type=FightTypeKind.NORMAL,
+        eligibility_reasons=(FightEligibilityKind.CHARGED_THIS_TURN,),
+        request_id="select-fighter",
+        result_id="charged-unit",
+    )
+    descriptor = table.config.ruleset_descriptor
+    assert descriptor is not None
+    phase = FightPhaseState.start(
+        battle_round=1,
+        active_player_id=PLAYERS[1],
+        policy=descriptor.fight_policy,
+        engaged_at_fight_step_start_unit_ids=(),
+        fights_first_registry=FightsFirstRegistry(),
+    )
+    state.fight_phase_state = phase.with_active_activation(activation)
+    ctx = FightUnitSelectedContext(
+        state=state,
+        player_id=PLAYERS[1],
+        battle_round=1,
+        unit_instance_id=uid,
+        fight_type=activation.fight_type.value,
+        ordering_band=activation.ordering_band.value,
+        request_id=activation.request_id,
+        result_id=activation.result_id,
+    )
+    registry = table.bundle.fight_unit_selected_grant_hook_registry
+    assert not registry.grants_for(ctx)
+    state.record_persisting_effect(
+        PersistingEffect(
+            effect_id="charge",
+            source_rule_id="charge",
+            owner_player_id=PLAYERS[1],
+            target_unit_instance_ids=(uid,),
+            started_battle_round=1,
+            expiration=EffectExpiration.end_phase(
+                battle_round=1, phase=BattlePhaseKind.FIGHT, player_id=PLAYERS[1]
+            ),
+            effect_payload={"effect_kind": CHARGE_FIGHTS_FIRST_EFFECT_KIND},
+        )
+    )
+    grants = registry.grants_for(ctx)
+    options = fight_unit_selected_grant_options(
+        unit_instance_id=uid,
+        activation_request_id=ctx.request_id,
+        activation_result_id=ctx.result_id,
+        grants=grants,
+    )
+    assert {option.label for option in options} == {"Lethal Hits", "Sustained Hits 1"}
+    (grant,) = (g for g in grants if g.hook_id.endswith(f":{keyword.value}"))
+    (option,) = (o for o in options if o.option_id == grant.hook_id)
+    assert not grant.decline_allowed
+    assert FightUnitSelectedGrant.from_payload(grant.to_payload()) == grant
+    record_fight_unit_selected_grant_effects(
+        state=state,
+        decisions=DecisionController(),
+        activation=activation,
+        grant=grant,
+        result=DecisionResult(
+            result_id="selected",
+            request_id="select-keyword",
+            decision_type="select_fight_unit_grant",
+            actor_id=PLAYERS[1],
+            selected_option_id=option.option_id,
+            payload=option.payload,
+        ),
+    )
+    modify = table.bundle.runtime_modifier_registry.modified_weapon_profile
+    melee = table.attack(unit, 0, table.melee)
+    assert keyword in modify(melee).keywords
+    assert modify(table.attack(unit, 0, table.ranged)) == table.ranged
+    state.fight_phase_state = phase.with_active_activation(
+        replace(activation, result_id="another-selection")
+    )
+    assert modify(melee) == table.melee

@@ -8,11 +8,11 @@ This page separates source data from executable rules. An `Implemented` row has 
 
 | Content | Total source rows | Implemented / executable | Partial | Source-only |
 | --- | ---: | ---: | ---: | ---: |
-| Detachment rules | 10 | 6 | 0 | 4 |
-| Enhancements | 34 | 18 | 0 | 16 |
+| Detachment rules | 10 | 8 | 0 | 2 |
+| Enhancements | 34 | 19 | 0 | 15 |
 | Stratagems | 51 | 27 | 0 | 24 |
 
-Across army, detachment, Enhancement, and Stratagem records, 52 exact source rows currently have engine consumers. Counts include opt-in December v1008 support for Elegant Brutes and Frenzied Host.
+Across army, detachment, Enhancement, and Stratagem records, 55 exact source rows currently have engine consumers. Counts include the four opt-in December v1008 detachment rules.
 
 **This is not a full-game support claim.** Roster legality, selected units, model geometry, mission scoring, network safety, and replay certification are separate Phase 17O capabilities. Query the selected game's `capability_manifest` before presenting a roster or matchup as playable or certified.
 
@@ -20,14 +20,14 @@ Across army, detachment, Enhancement, and Stratagem records, 52 exact source row
 
 [Emperor’s Children faction pack v1.4, 9 December 2026](https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf) · [MFM v1.7](https://mfm.warhammer-community.com/en/) · [Retained v1008 cards](../../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-detachments.json)
 
-The [v1008 Chrome accessibility captures](../../data/source_audits/maintained_app_mirrors/ec_detachments_v1008_2026_12_14.ax.json) match the MFM on dispositions, DP and all 16 Enhancement costs. The [source policy](../FACTION_RULES_SOURCE_POLICY.md) requires rendered `main.innerText` for runtime admission. The page 9 amendments and page 10 FAQ corroborate individual clauses.
+The [four rendered cards](../../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-additional-detachments.json) agree with the [Chrome observations](../../data/source_audits/maintained_app_mirrors/ec_detachments_v1008_2026_12_14.ax.json) on rule text and the MFM on dispositions, DP and all 16 Enhancement costs. The faction pack updates and FAQ are on pages 9 and 10.
 
-| Source-only detachment | DP | Force dispositions |
-| --- | ---: | --- |
-| [Carnival of Excess](https://www.40k.app/1008/factions/legions-of-excess/detachments/carnival-of-excess) | 3 | disruption, priority-assets |
-| [Peerless Bladesmen](https://www.40k.app/1008/factions/emperors-children/detachments/peerless-bladesmen) | 2 | priority-assets |
-| [Rapid Evisceration](https://www.40k.app/1008/factions/emperors-children/detachments/rapid-evisceration) | 2 | disruption |
-| [Slaanesh's Chosen](https://www.40k.app/1008/factions/emperors-children/detachments/slaaneshs-chosen) | 1 | purge-the-foe |
+| December detachment | DP | Force dispositions | Executable here |
+| --- | ---: | --- | --- |
+| [Carnival of Excess](https://www.40k.app/1008/factions/legions-of-excess/detachments/carnival-of-excess) | 3 | disruption, priority-assets | Source only. Requires allied mustering and Empowered effects. |
+| [Peerless Bladesmen](https://www.40k.app/1008/factions/emperors-children/detachments/peerless-bladesmen) | 2 | priority-assets | Exquisite Swordsmanship and Distortion |
+| [Rapid Evisceration](https://www.40k.app/1008/factions/emperors-children/detachments/rapid-evisceration) | 2 | disruption | Mechanised Murder. Native Rhino admission remains open. |
+| [Slaanesh's Chosen](https://www.40k.app/1008/factions/emperors-children/detachments/slaaneshs-chosen) | 1 | purge-the-foe | Source only. Requires modifier choices and Favoured Champions transfers. |
 
 <details><summary>Historical source packages and rule changes</summary>
 
@@ -106,7 +106,7 @@ Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements an
 
 | Implemented detachment rules | Still needs semantic support |
 | --- | --- |
-| Coterie of the Conceited<br>Court of the Phoenician<br>Elegant Brutes<br>Frenzied Host<br>Mercurial Host<br>Spectacle of Slaughter | Carnival of Excess<br>Peerless Bladesmen<br>Rapid Evisceration<br>Slaanesh's Chosen |
+| Coterie of the Conceited<br>Court of the Phoenician<br>Elegant Brutes<br>Frenzied Host<br>Mercurial Host<br>Peerless Bladesmen<br>Rapid Evisceration<br>Spectacle of Slaughter | Carnival of Excess<br>Slaanesh's Chosen |
 
 ### Enhancements
 
@@ -118,7 +118,7 @@ Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements an
 | Elegant Brutes | Cacophonic Accompaniment<br>Frenzied Ferocity Upgrade | None |
 | Frenzied Host | Euphoric Crown<br>Howling Plate | None |
 | Mercurial Host | Intoxicating Musk<br>Loathsome Dexterity<br>Steeped in Suffering<br>Tactical Perfection | None |
-| Peerless Bladesmen | None | Blinding Speed<br>Distortion<br>Faultless Opportunist<br>Rise to the Challenge |
+| Peerless Bladesmen | Distortion | Blinding Speed<br>Faultless Opportunist<br>Rise to the Challenge |
 | Rapid Evisceration | None | Accomplished Tactician<br>Heretek Adept<br>Spearhead Striker<br>Sublime Prescience |
 | Slaanesh's Chosen | None | Eager to Prove<br>Proud and Vainglorious<br>Repulsed by Weakness<br>Slayer of Champions |
 | Spectacle of Slaughter | Beguiling Grotesquerie (Upgrade)<br>Eager Patrons (Upgrade) | None |
@@ -152,8 +152,8 @@ This table reports rule execution, not whether an entire detachment or army can 
 | Elegant Brutes | **Implemented** | Eager to Kill gives Terminators +1 to charge rolls after setup until turn end | Setup, expiry and replay | Opt-in only. Requires the December catalog. |
 | Frenzied Host | **Implemented** | Frantic Focus grants Sustained Hits 1 to Battleline models' attacks until turn end when their Battleline unit is selected to Advance or Fall Back | Both moves, attached model exclusion and expiry | Opt-in only. No new HOST restriction. |
 | Mercurial Host | **Implemented** | Quicksilver Grace uses the shared Advance-roll reroll | Movement, redeploy, Fight, shooting reactions, and replay | The detachment rule, four Enhancements, and six Stratagems have runtime coverage. |
-| Peerless Bladesmen | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: after charging, a unit selected to fight must choose between Lethal Hits and Sustained Hits 1 for its melee weapons while resolving those attacks. |
-| Rapid Evisceration | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Transport models and models that disembarked this turn must reroll Hit rolls of 1 and Wound rolls of 1, using the Faction Pack's updated Mechanised Murder text. |
+| Peerless Bladesmen | **Implemented** | After a charge, select Lethal Hits or Sustained Hits 1 for that fight. | Mandatory choice, melee scope and activation expiry | Only Distortion is available among the options. |
+| Rapid Evisceration | **Implemented** | Transport models and models that disembarked this turn reroll Hit and Wound rolls of 1. | Model and turn scope for Hit and Wound rerolls | Rule only. No native Rhino qualification. |
 | Slaanesh's Chosen | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Character movement-modifier immunity, deterministic Favoured Champions ownership transfers after destruction, and Favoured Champions Wound-roll rerolls. |
 | Spectacle of Slaughter | **Implemented** | Static RuleIR runtime bundle for the detachment rule, two enhancement bindings, and three Stratagem records | Lifecycle bundle, enhancement hook, Stratagem lifecycle, and runtime boundary tests | Covers Entitled to Victory Fights First grants, Beguiling Grotesquerie Snap Shooting target restriction, Eager Patrons Move modifier, Honour Is for Fools Precision, Single-minded Strike charge transit permission, and Intoxicated by Triumph triggered movement. |
 

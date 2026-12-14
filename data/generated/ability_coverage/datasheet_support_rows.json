@@ -1782,7 +1782,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -1790,6 +1790,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:movement-end-reactive-normal-move`, `descriptor:lost-wound:feel-no-pain-resolution`, `descriptor:lost-wound:feel-no-pain-source`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -1821,7 +1823,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -1829,6 +1831,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:post-shoot-hit-target-effect`, `descriptor:movement:deep-strike-placement`, `descriptor:reserve-declaration:deep-strike`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -1862,7 +1866,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -1870,6 +1874,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:charged-melee-weapon-characteristic-aura`, `catalog-ir:conditional-ability:lone-operative`, `catalog-ir:fight-on-death-source`, `descriptor:destruction-reaction:deadly-demise-resolution`, `descriptor:destruction-reaction:deadly-demise-source`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -1902,7 +1908,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -1910,6 +1916,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:hit-roll-modifier`, `catalog-ir:movement-transit-permission`, `descriptor:destruction-reaction:deadly-demise-resolution`, `descriptor:destruction-reaction:deadly-demise-source`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -1940,7 +1948,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -1948,6 +1956,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:fight-end-failed-activation-model-destruction`, `catalog-ir:fight-selected-critical-wound-threshold`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -1985,7 +1995,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -1993,6 +2003,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `army-mustering:supreme-commander`, `catalog-ir:command-phase-ability-mode`, `catalog-ir:poisoned-command-mortal-wounds`, `catalog-ir:post-fight-hit-target-effect`, `catalog-ir:post-shoot-hit-target-effect`, `descriptor:destruction-reaction:deadly-demise-resolution`, `descriptor:destruction-reaction:deadly-demise-source`, `descriptor:movement:deep-strike-placement`, `descriptor:reserve-declaration:deep-strike`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -2025,7 +2037,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -2033,6 +2045,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:command-point-gain`, `catalog-ir:wound-roll-reroll`, `descriptor:prebattle:scouts`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -2066,7 +2080,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -2074,6 +2088,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:conditional-leading-ability:infiltrators`, `catalog-ir:conditional-leading-ability:scouts`, `catalog-ir:once-per-battle-ability`, `catalog-ir:weapon-keyword-grant`, `catalog-ir:weapon-keyword-grant:lethal-hits`, `descriptor:army-mustering:leader-attachment`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -2106,7 +2122,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -2114,6 +2130,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:post-shoot-hit-target-effect`, `catalog-ir:weapon-keyword-grant`, `catalog-ir:weapon-keyword-grant:sustained-hits`, `descriptor:army-mustering:leader-attachment`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -2148,7 +2166,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -2156,6 +2174,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:conditional-not-leading-ability:fights-first`, `catalog-ir:hit-roll-reroll`, `catalog-ir:wound-roll-reroll`, `descriptor:army-mustering:leader-attachment`, `descriptor:lost-wound:feel-no-pain-resolution`, `descriptor:lost-wound:feel-no-pain-source`, `descriptor:shooting-target:lone-operative`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -2187,7 +2207,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -2195,6 +2215,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:hit-roll-modifier`, `catalog-ir:wound-roll-modifier`, `descriptor:destruction-reaction:deadly-demise-resolution`, `descriptor:destruction-reaction:deadly-demise-source`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -2225,7 +2247,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -2233,6 +2255,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:post-shoot-hit-target-effect`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -2265,7 +2289,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Partial",
-    "notes": "Incomplete model geometry evidence: `000004085:sorcerer: unaccepted evidence`. Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Incomplete model geometry evidence: `000004085:sorcerer: unaccepted evidence`. Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Partial",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -2273,6 +2297,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:leading-ranged-cover`, `catalog-ir:post-shoot-hit-target-effect`, `descriptor:army-mustering:leader-attachment`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",
@@ -2305,7 +2331,7 @@
     "faction_id": "emperors-children",
     "faction_interaction_status": "Partial",
     "model_geometry_status": "Full",
-    "notes": "Faction army rule consumed; implemented detachment rules 6/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `spectacle-of-slaughter`.",
+    "notes": "Faction army rule consumed; implemented detachment rules 8/10. Implemented detachment IDs: `coterie-of-the-conceited`, `court-of-the-phoenician`, `elegant-brutes`, `frenzied-host`, `mercurial-host`, `peerless-bladesmen`, `rapid-evisceration`, `spectacle-of-slaughter`.",
     "overall": "Playable",
     "supported_detachment_ids": [
       "coterie-of-the-conceited",
@@ -2313,6 +2339,8 @@
       "elegant-brutes",
       "frenzied-host",
       "mercurial-host",
+      "peerless-bladesmen",
+      "rapid-evisceration",
       "spectacle-of-slaughter"
     ],
     "tests_evidence": "Runtime consumers: `catalog-ir:command-end-sticky-objective-control`, `catalog-ir:command-point-gain`, `descriptor:prebattle:infiltrators`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:advance-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:charge-target-restriction`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:fall-back-eligibility`, `warhammer_40000_11th:emperors_children:army_rule:thrill_seekers:shooting-target-restriction`; coverage artifact only",

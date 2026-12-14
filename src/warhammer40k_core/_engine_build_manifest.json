@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:62e1465762e748471605abad1a1c4ade19de001bcebde2ce7883dc7a08ddbf26",
-  "fingerprint": "62e1465762e748471605abad1a1c4ade19de001bcebde2ce7883dc7a08ddbf26",
-  "resource_count": 3468,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c00a1ba1ac0c6f7fcc21be35299e8b553c32c0d1a1961ca1139082e811f57122",
+  "fingerprint": "c00a1ba1ac0c6f7fcc21be35299e8b553c32c0d1a1961ca1139082e811f57122",
+  "resource_count": 3470,
   "resources": [
     {
       "byte_length": 113,
@@ -6955,9 +6955,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 898,
+      "byte_length": 996,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/enhancements.py",
-      "sha256": "f507641465af8469656956553e508f278833e438346d1ef77b9434031a8281bd"
+      "sha256": "f9d422bc71d0427deacc44a0dfb261162d1415f087d20174c3e3fed553f174c8"
     },
     {
       "byte_length": 1022,
@@ -6965,9 +6965,9 @@
       "sha256": "efb8a841ad8bc6b7e910ff4adff5f383a71fab3aefc9515f356f14479cde49d3"
     },
     {
-      "byte_length": 890,
+      "byte_length": 5034,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/rule.py",
-      "sha256": "b4329997d91d874db053ee9c751e95654a26d511f7f1f30cac71bd457d21d740"
+      "sha256": "e63168596e8f6ebbd838e6415e23fbe8342ebd3da6a0ac1b2bc8dff64be19941"
     },
     {
       "byte_length": 896,
@@ -6990,9 +6990,9 @@
       "sha256": "e611bf850fe549aa23dcb02b1bc05ae539c8f87c7b24eb51ae4234368c2670f5"
     },
     {
-      "byte_length": 890,
+      "byte_length": 2819,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/rapid_evisceration/rule.py",
-      "sha256": "bbedcdcdb02711dfc0676f8c8e3d135fa3dbe58d305a3a6473c1438317c67df6"
+      "sha256": "c70c12e782c5091b2a8cce5c9e1f28c5ab06510e8fb8e4d91d455b969a339591"
     },
     {
       "byte_length": 896,
@@ -14875,9 +14875,9 @@
       "sha256": "b4877c969da278cfbd8f11903dcd14aa6ee49acb867454c818efd7c82d96245d"
     },
     {
-      "byte_length": 18849,
+      "byte_length": 19091,
       "path": "warhammer40k_core/rules/faction_source_governance.py",
-      "sha256": "6bb1eb9c43eac17e5743ed975dac92fa9c56ee8f59c826727446d204dd7ba119"
+      "sha256": "72d86f108b4357d112cbbbca5c7de64a179c975affa51a52bbd1405a9c4056ca"
     },
     {
       "byte_length": 15466,
@@ -15095,14 +15095,14 @@
       "sha256": "f0265e6371c9a0999d5170d09680e391bb25b87cb5ae5763f6b72e810f4337b0"
     },
     {
-      "byte_length": 152631,
+      "byte_length": 155855,
       "path": "warhammer40k_core/rules/source_authority_registry.json",
-      "sha256": "b54e62e38e4684b7ed0a60d331378e901f10458602f9957c481dc56eef481194"
+      "sha256": "74f7d4e8765dc7da2ae6e6e8c6bffa2717d37d6c0aff6a2b859d6c7c47c90a0b"
     },
     {
       "byte_length": 26543,
       "path": "warhammer40k_core/rules/source_authority_registry.py",
-      "sha256": "e7002b0252db4551618c308e9211bcecbf720083ec1687aec6b51877a21084e4"
+      "sha256": "9a321453bfabf5bc4cc8cab78f04d1de5da4587f273a266339a1897798f4d311"
     },
     {
       "byte_length": 19955,
@@ -16075,6 +16075,11 @@
       "sha256": "dbaa0b579be26861536e023bf971130bacb4c52c286c422e6ac9bc66e5bdf51b"
     },
     {
+      "byte_length": 46642,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-additional-detachments.json",
+      "sha256": "24866731bb9754c2d35325a18a240a8deb8071b51e2f77414e3ffc281cba6348"
+    },
+    {
       "byte_length": 4119,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-detachments-ax.json",
       "sha256": "fae1cecfbef3f6afafd559031b2bcf032bea2e4135551d8203a26d846fa735ef"
@@ -16118,6 +16123,11 @@
       "byte_length": 1216,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_command_grants_2026.py",
       "sha256": "156ed99eebc33ec3a6ade51ad3658f3f72e49bbcfa05c67282ecb2959fa1965c"
+    },
+    {
+      "byte_length": 3816,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_additional_v1008.py",
+      "sha256": "466d9d45e32d92aa6245436f0bcdab6e83be5be022159eef2341419d3f6947b1"
     },
     {
       "byte_length": 6505,

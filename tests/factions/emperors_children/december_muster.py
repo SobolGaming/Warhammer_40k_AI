@@ -3,6 +3,7 @@
 from dataclasses import replace
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
+from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
 from warhammer40k_core.engine.army_mustering import EnhancementAssignment
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.list_validation import (
@@ -22,6 +23,9 @@ from warhammer40k_core.engine.player_army_list import (
     player_army_list_from_json_bytes,
 )
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    ec_additional_v1008 as additional,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12 as december
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.ec_detachments_v1008 import (
     detachment_catalog,
@@ -74,7 +78,7 @@ def _candidate(
     assert base.warlord_selection is not None
     return replace(
         base,
-        army_list_id=f"{detachment_id}-december-{choices[0][1]}",
+        army_list_id=f"{detachment_id}-december-{choices[0][1] if choices else 'base'}",
         name=f"{detachment_id} December muster control",
         detachment_selection=DetachmentSelection(
             faction_id=FACTION,
@@ -82,6 +86,7 @@ def _candidate(
             enhancement_ids=tuple(a.enhancement_id for a in assignments),
         ),
         force_disposition_id=disposition,
+        declared_total_points=sum(u.declared_points for u in units.values()),
         units=tuple(units.values()),
         attachment_declarations=attachments,
         enhancement_assignments=tuple(assignments),
@@ -155,6 +160,52 @@ def muster_config(host_enhancement: str = "euphoric-crown", *, layout: str = LAY
     catalog = detachment_catalog(base_catalog)
     base = player_army_list_from_json_bytes(december.roster_bytes("court-of-slaughter"))
     rosters = (elegant_brutes(base, catalog), frenzied_host(base, catalog, host_enhancement))
+    return _mission_config(layout, catalog, geometries, rosters, host_enhancement)
+
+
+RAPID_LAYOUT = "disruption-vs-disruption-layout-2"
+PEERLESS_LAYOUT = "priority-assets-vs-priority-assets-layout-1"
+
+
+def paired_config(layout: str = "disruption-vs-priority-assets-layout-1") -> GameConfig:
+    base_catalog, geometries = december.roster_catalog("court-of-slaughter")
+    catalog = additional.detachment_catalog(base_catalog)
+    base = player_army_list_from_json_bytes(december.roster_bytes("court-of-slaughter"))
+    rosters = (
+        _candidate(
+            base,
+            catalog,
+            additional.RAPID,
+            "disruption",
+            _bare_units(base, catalog),
+            base.attachment_declarations,
+            (),
+        ),
+        _candidate(
+            base,
+            catalog,
+            additional.PEERLESS,
+            "priority-assets",
+            _bare_units(base, catalog),
+            base.attachment_declarations,
+            (("lord-exultant", "distortion"),),
+        ),
+    )
+    rapid, peerless = rosters
+    if layout == RAPID_LAYOUT:
+        rosters = (rapid, rapid)
+    elif layout == PEERLESS_LAYOUT:
+        rosters = (peerless, peerless)
+    return _mission_config(layout, catalog, geometries, rosters, "rapid-peerless")
+
+
+def _mission_config(
+    layout: str,
+    catalog: ArmyCatalog,
+    geometries: tuple[ModelGeometryCatalogRecord, ...],
+    rosters: tuple[PlayerArmyList, PlayerArmyList],
+    label: str,
+) -> GameConfig:
     mission = MissionSetup.from_mission_pack(
         mission_pack=current_tournament_mission_pack(),
         mission_pool_entry_id=f"mission-{layout}",
@@ -164,7 +215,7 @@ def muster_config(host_enhancement: str = "euphoric-crown", *, layout: str = LAY
         defender_force_disposition_id=rosters[1].force_disposition_id,
     )
     return GameConfig(
-        game_id=f"december-ec-muster-{host_enhancement}-{layout}",
+        game_id=f"december-ec-muster-{label}-{layout}",
         private_rng_seed="c7" * 32,
         ruleset_descriptor=runtime_ruleset_descriptor_for_mission_setup(
             mission, rules_overlay_ids=()

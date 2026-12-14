@@ -4,7 +4,14 @@ from functools import partial
 
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.factions.emperors_children.court_spectacle_v995 import submit_standard_smoke_decision
-from tests.factions.emperors_children.december_muster import LAYOUT, PLAYERS, muster_config
+from tests.factions.emperors_children.december_muster import (
+    LAYOUT,
+    PEERLESS_LAYOUT,
+    PLAYERS,
+    RAPID_LAYOUT,
+    muster_config,
+    paired_config,
+)
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
 from warhammer40k_core.engine.fight_phase_start_hooks import (
@@ -51,8 +58,27 @@ _SECOND_FORMATIONS = {
 }
 
 
+_PAIRED_FORMATIONS = {
+    "fulgrim": (40.6, 56.6, 1),
+    "maulerfiend": (40.5, 50.8, 1),
+    "daemon-prince-of-slaanesh": (2.2, 52.8, 1),
+    "flawless-blades-lucius": (1.2, 56.7, 4),
+    "noise-marines-1": (9.0, 56.7, 4),
+    "noise-marines-2": (16.8, 56.7, 4),
+    "infractors": (24.6, 56.7, 3),
+    "tormentors": (30.6, 56.7, 3),
+    "flawless-blades-2": (1.3, 41.3, 3),
+    "flawless-blades-3": (1.3, 45.5, 1),
+}
+
+
 def _pose(layout: str, unit: str, index: int, player: str, _model: str) -> Pose:
-    x, y, columns = {LAYOUT: _FORMATIONS, _SECOND_LAYOUT: _SECOND_FORMATIONS}[layout][unit]
+    x, y, columns = {
+        LAYOUT: _FORMATIONS,
+        _SECOND_LAYOUT: _SECOND_FORMATIONS,
+        PEERLESS_LAYOUT: _PAIRED_FORMATIONS,
+        RAPID_LAYOUT: _PAIRED_FORMATIONS,
+    }[layout][unit]
     x += 1.9 * (index % columns)
     y += 1.9 * (index // columns)
     if player == PLAYERS[0]:
@@ -68,8 +94,17 @@ def test_december_ec_second_layout_restore_and_replay() -> None:
     _play_two_rounds(_SECOND_LAYOUT)
 
 
+def test_rapid_two_round_restore_and_replay() -> None:
+    _play_two_rounds(RAPID_LAYOUT)
+
+
+def test_peerless_two_round_restore_and_replay() -> None:
+    _play_two_rounds(PEERLESS_LAYOUT)
+
+
 def _play_two_rounds(layout: str) -> None:
-    config = muster_config(layout=layout)
+    paired = layout in (RAPID_LAYOUT, PEERLESS_LAYOUT)
+    config = paired_config(layout) if paired else muster_config(layout=layout)
     assert config.mission_setup is not None
     assert config.mission_setup.source_version == "1.4"
     assert config.mission_setup.source_id == "gw-11e-warhammer-event-companion-v1-4-2026-12"
@@ -134,7 +169,7 @@ def _play_two_rounds(layout: str) -> None:
         raise AssertionError("Two-round control exceeded its decision budget.")
 
     assert restored
-    assert warp_windows == {1, 2}
+    assert warp_windows == (set() if paired else {1, 2})
     events = session.lifecycle.decision_controller.event_log.records
     # The general boundary event carries the next active player after Fight.
     completed = [

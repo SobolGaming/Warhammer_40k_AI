@@ -3958,20 +3958,14 @@ def _faction_support_markdown(
         december_counts = ec_report.december_card_counts()
         chosen_enhancements, chosen_stratagems = ec_report.chosen_source_options()
         ec_sources = ec_report.december_source_summary(
-            tuple(
-                (row.detachment_id, row.detachment)
-                for row in detachment_support_rows
-                if row.overall == "None"
-            )
+            tuple((row.detachment_id, row.detachment) for row in detachment_support_rows)
         )
-        enhancement_count += december_counts[1] + len(chosen_enhancements)
+        enhancement_count += len(ec_report.EC_DECEMBER_ENHANCEMENTS) + len(chosen_enhancements)
         stratagem_count += december_counts[2] + len(chosen_stratagems)
         executable_enhancement_count += december_counts[1]
         executable_stratagem_count += december_counts[2]
         engine_consumed_row_count += sum(december_counts)
-        scope = (
-            " Counts include opt-in December v1008 support for Elegant Brutes and Frenzied Host."
-        )
+        scope = " Counts include the four opt-in December v1008 detachment rules."
     lines = [
         f"# {faction_row.name} Support Matrix",
         "",
@@ -7353,6 +7347,25 @@ def _emperors_children_december_counts() -> tuple[int, int, int]:
 
 def _emperors_children_december_support_rows() -> dict[tuple[str, str], SupportSectionRow]:
     return {
+        (EMPERORS_CHILDREN_FACTION_ID, "peerless-bladesmen"): SupportSectionRow(
+            subject="Peerless Bladesmen",
+            engine="After a charge, select Lethal Hits or Sustained Hits 1 for that fight.",
+            documentation="December v1008 opt-in",
+            tests="Mandatory choice, melee scope and activation expiry",
+            overall="Full",
+            notes="Only Distortion is available among the options.",
+        ),
+        (EMPERORS_CHILDREN_FACTION_ID, "rapid-evisceration"): SupportSectionRow(
+            subject="Rapid Evisceration",
+            engine=(
+                "Transport models and models that disembarked this turn reroll Hit "
+                "and Wound rolls of 1."
+            ),
+            documentation="December v1008 opt-in",
+            tests="Model and turn scope for Hit and Wound rerolls",
+            overall="Full",
+            notes="Rule only. No native Rhino qualification.",
+        ),
         (EMPERORS_CHILDREN_FACTION_ID, "elegant-brutes"): SupportSectionRow(
             subject="Elegant Brutes",
             engine="Eager to Kill gives Terminators +1 to charge rolls after setup until turn end",

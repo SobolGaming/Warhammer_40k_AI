@@ -11,7 +11,10 @@ import msgspec
 
 from warhammer40k_core.rules.faction_source_governance import faction_source_url_identity
 from warhammer40k_core.rules.mfm_source import MfmDetachmentRecord
-from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    ec_additional_v1008,
+    mfm_2026_12,
+)
 
 CAPTURE = "data/source_audits/maintained_app_mirrors/ec_detachments_v1008_2026_12_14.ax.json"
 _DIGEST = "0fa27d3a2edff4e59c8b3d28cff962d451c253b6471ec82bce15d1e9dc757892"
@@ -119,4 +122,21 @@ def observed_cards() -> dict[str, Inventory]:
         or len(rows) != len(_OWNERS)
     ):
         raise ValueError("December EC inventory mismatch.")
+    rendered = {page.source_url: page for page in ec_additional_v1008.source_audit().observations}
+    if set(rendered) != {page.source_url for page in pages.values()}:
+        raise ValueError("December rendered and accessibility source URLs differ.")
+    for observation in pages.values():
+        # Chrome exposes CSS colons and CP labels. Compare text only, never rewrite either audit.
+        lines = observation.captured_text.splitlines()
+        visible = "".join(
+            line.removesuffix(":")
+            if line in {"TARGET:", "WHEN:", "EFFECT:", "RESTRICTION:"}
+            else line
+            for line in lines
+            if line != "CP"
+        )
+        if "".join(visible.split()) != "".join(
+            rendered[observation.source_url].captured_text.split()
+        ):
+            raise ValueError("December rendered and accessibility rule text differs.")
     return {row.detachment_id: compare_card(pages[key], row) for key, row in rows.items()}

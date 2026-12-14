@@ -1,9 +1,19 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "d0e42f3bf6c77c8027713a3d844d55c8f78c1b38",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:05cece33a0f627a3cae6756db9c9fa72559bde0441b25cf9cce5c0ff9ad2a440",
-  "operation_map_sha256": "f1bc54f1b6fcd3d631ed39ebdb699e9821a4451430d83b2477afdd80811d212b",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b37d99f5bc5496506f7d12c75b12a00305be42128936089bdfefb3ee028710dc",
+  "operation_map_sha256": "47c3c739531144bcf2d17fc436d61c5d64ea4e06875963d0943f13a4d1eec68c",
   "changes": {
+    "data/generated/ability_coverage/datasheet_support_rows.json": {
+      "before_sha256": "02506ded898fac357ec7451788a82de24b843024b2942502526e125f7d2f4fb3",
+      "after_sha256": "a5343d45188e019a9a120cc49408afe41ed3f1d5435e46474221ab63aa4a5c69",
+      "owners": {
+        "@document": {
+          "before": "02506ded898fac357ec7451788a82de24b843024b2942502526e125f7d2f4fb3",
+          "after": "a5343d45188e019a9a120cc49408afe41ed3f1d5435e46474221ab63aa4a5c69"
+        }
+      }
+    },
     "data/source_audits/maintained_app_mirrors/ec_detachments_v1008_2026_12_14.ax.json": {
       "before_sha256": null,
       "after_sha256": "0fa27d3a2edff4e59c8b3d28cff962d451c253b6471ec82bce15d1e9dc757892",
@@ -14,29 +24,169 @@
         }
       }
     },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "before_sha256": "c031c45d24894ee66d65188a0574ed46ad6c8cf17d5b0ee48bb8e3bf1d3355d6",
+      "after_sha256": "64ae1ea4ca1eaf9c630fde1cf9bce96cd9adc0e5dda4fc85d7d1ca711f6135fd",
+      "owners": {
+        "@document": {
+          "before": "c031c45d24894ee66d65188a0574ed46ad6c8cf17d5b0ee48bb8e3bf1d3355d6",
+          "after": "64ae1ea4ca1eaf9c630fde1cf9bce96cd9adc0e5dda4fc85d7d1ca711f6135fd"
+        }
+      }
+    },
     "docs/factions/emperors-children.md": {
       "before_sha256": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-      "after_sha256": "a661d0b8a458b69d56692f640f3f0d940d918ad76ad8c5fd8fab20b429459909",
+      "after_sha256": "912c4cc54cad90cdef2a720fbcf361e5e1f65874a749395fa0604aa81650c9e5",
       "owners": {
         "@document": {
           "before": "1116e4a2f9249b5c4cfcb9313f9c9d6d323977666ea7e8b4d05bae912a0f6bc0",
-          "after": "a661d0b8a458b69d56692f640f3f0d940d918ad76ad8c5fd8fab20b429459909"
+          "after": "912c4cc54cad90cdef2a720fbcf361e5e1f65874a749395fa0604aa81650c9e5"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-      "after_sha256": "7eee3088e3e5b5549fd1f4f4f4e31bda044373f21f37b1123110345773ea3978",
+      "after_sha256": "b0a4bf6694f2e7864ad42bc8a92bc73ee3869318c0c2104ce5aac9d26e6a7ddd",
       "owners": {
         "@document": {
           "before": "4822f5edba31364c6c322d50a3eac2b61671d8156fd8fddd98a3345be170705c",
-          "after": "7eee3088e3e5b5549fd1f4f4f4e31bda044373f21f37b1123110345773ea3978"
+          "after": "b0a4bf6694f2e7864ad42bc8a92bc73ee3869318c0c2104ce5aac9d26e6a7ddd"
+        }
+      }
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "before_sha256": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
+      "after_sha256": "2db5509f5b38503e51da2566f7a49f132de750630b38acd964e81db6eec20134",
+      "owners": {
+        "@document": {
+          "before": "38b6e6b2307edc9ed9cb272239be5727f3f6a09c9526516e0d4fd4cf9c899960",
+          "after": "2db5509f5b38503e51da2566f7a49f132de750630b38acd964e81db6eec20134"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/enhancements.py": {
+      "before_sha256": "f507641465af8469656956553e508f278833e438346d1ef77b9434031a8281bd",
+      "after_sha256": "f9d422bc71d0427deacc44a0dfb261162d1415f087d20174c3e3fed553f174c8",
+      "owners": {
+        "@module": {
+          "before": "b73afc5d9c514f0626d4f51c708bad9719368e90f2c3116ee8cd367bb971d276",
+          "after": "8d5235302d21fcef19298429b91d9e53ddbffee756fa040311b5961e4ee7e5e9"
+        },
+        "runtime_contribution": {
+          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
+          "after": "2b55726a6ee239240876716edada91d5386ae97db71fc4ff4c18e7ae119bdb50"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/rule.py": {
+      "before_sha256": "b4329997d91d874db053ee9c751e95654a26d511f7f1f30cac71bd457d21d740",
+      "after_sha256": "e63168596e8f6ebbd838e6415e23fbe8342ebd3da6a0ac1b2bc8dff64be19941",
+      "owners": {
+        "@module": {
+          "before": "6e1529b02c7b2e6881156b97d8d77b88db096366ed8c219122c7fb27d705268b",
+          "after": "1720d3b2b4e4142b2e7bbb5e946e338e3dbee9ca28e1b73da9560a47691e84db"
+        },
+        "_binding": {
+          "before": null,
+          "after": "41d7541a7010fd382d2559f3a8ceebd84ed114edc10109ae2ffb3db5087e4740"
+        },
+        "_profile": {
+          "before": null,
+          "after": "6f01107a23883dd1c04437b384503b2d73b7a62b03a6c096ff593de30c9d52c0"
+        },
+        "runtime_contribution": {
+          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
+          "after": "11cd4f486a1317865c3e78cf822f2656308514af4435c95dcf8ba8525713a9f3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/rapid_evisceration/rule.py": {
+      "before_sha256": "bbedcdcdb02711dfc0676f8c8e3d135fa3dbe58d305a3a6473c1438317c67df6",
+      "after_sha256": "c70c12e782c5091b2a8cce5c9e1f28c5ab06510e8fb8e4d91d455b969a339591",
+      "owners": {
+        "@module": {
+          "before": "79d34a86eaa8f8008cd882ed7cb39c324f52ea9a848791e73cca89ed1d5bb082",
+          "after": "14cce02005f89fd8abe55b3eec862e028f166b999c654e1c673a9afc922a5b52"
+        },
+        "_reroll": {
+          "before": null,
+          "after": "016941db5e66d45ea06afca27889c14c88f6582b474427e9886a985cdd76ab24"
+        },
+        "runtime_contribution": {
+          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
+          "after": "f05e58889fc5a71894130392f52de3b48b010a247c86d81e5a9492ed412afa1d"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/faction_source_governance.py": {
+      "before_sha256": "6bb1eb9c43eac17e5743ed975dac92fa9c56ee8f59c826727446d204dd7ba119",
+      "after_sha256": "72d86f108b4357d112cbbbca5c7de64a179c975affa51a52bbd1405a9c4056ca",
+      "owners": {
+        "authorize_faction_observation": {
+          "before": "ffa6bde2e8dbe96e70782011f2027fd32f535efd6ebeb66bf96df03227d2790c",
+          "after": "1cd6e28104e6489d8ba8a87271c65222aa49c1c2f24f77d14dcc070cf510501b"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_authority_registry.json": {
+      "before_sha256": "b54e62e38e4684b7ed0a60d331378e901f10458602f9957c481dc56eef481194",
+      "after_sha256": "74f7d4e8765dc7da2ae6e6e8c6bffa2717d37d6c0aff6a2b859d6c7c47c90a0b",
+      "owners": {
+        "@document": {
+          "before": "b54e62e38e4684b7ed0a60d331378e901f10458602f9957c481dc56eef481194",
+          "after": "74f7d4e8765dc7da2ae6e6e8c6bffa2717d37d6c0aff6a2b859d6c7c47c90a0b"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_authority_registry.py": {
+      "before_sha256": "e7002b0252db4551618c308e9211bcecbf720083ec1687aec6b51877a21084e4",
+      "after_sha256": "9a321453bfabf5bc4cc8cab78f04d1de5da4587f273a266339a1897798f4d311",
+      "owners": {
+        "@module": {
+          "before": "b950bdc1fac0ca2b1b9e35cf9afbd5b7ca8c4584d4a3565d71a8ecc0e2873f9c",
+          "after": "ed41d5461f2f0eaf0ab2b876c9b3a8d51f3571a7ec10db497e5c2307d6713bc6"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-additional-detachments.json": {
+      "before_sha256": null,
+      "after_sha256": "24866731bb9754c2d35325a18a240a8deb8071b51e2f77414e3ffc281cba6348",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "24866731bb9754c2d35325a18a240a8deb8071b51e2f77414e3ffc281cba6348"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_additional_v1008.py": {
+      "before_sha256": null,
+      "after_sha256": "466d9d45e32d92aa6245436f0bcdab6e83be5be022159eef2341419d3f6947b1",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "c05a8227de6590aa3709581785bb95b74d73a875b4994de6f4a40eff65c16c26"
+        },
+        "_validated_capture": {
+          "before": null,
+          "after": "6858e5da758e644f80a231e0dd16dadc9520c2d29a93e4f72f1e942c36a9e283"
+        },
+        "detachment_catalog": {
+          "before": null,
+          "after": "8dc1b05e66d4761ab5f4bdcf2ec8ab1762e289e53f635e91611dad4f5217949f"
+        },
+        "faction_package": {
+          "before": null,
+          "after": "b3fad53388dffd76a07cf6ead599f327cdf5fe78123a114b7c7d92cd569aee1f"
+        },
+        "source_audit": {
+          "before": null,
+          "after": "7fabebd4a222672a61f0a6d78df8d86fa567e0449a2946b72173114841a32e7f"
         }
       }
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "before_sha256": "3fd49085d6c8b26ad45b009bfeba436da0f335ac2a4134c0f0ef5c14de88e6c1",
-      "after_sha256": "37954a1b7c0f6c31eda0245b49f558dd198393b9e80619575f05978f5e81a1ba",
+      "after_sha256": "c17862279df9db20eaff3328cf2a1a9493081585e166e044a32fde16e8108500",
       "owners": {
         "@module": {
           "before": "498cfb3757ee927602ef46eb57dea02198ed4daf2570fa0af92ba1a1c67377ed",
@@ -44,7 +194,7 @@
         },
         "_verify_december_ec_support": {
           "before": "f4075f46146b55028c8e615b56f2fda0cb0f918bd9626c4c3ac69946f52b3a97",
-          "after": "90a9159e4291d167c00b9477d5627f570fd53da8178d5c8c68bac459ab330529"
+          "after": "e5946ffd736722c5b14b31de1a0a67e45110d232361b582e2f0bf8ebec2d7ce7"
         },
         "test_december_carnival_owner_and_capture_drift": {
           "before": null,
@@ -58,29 +208,45 @@
     },
     "tests/factions/emperors_children/december_muster.py": {
       "before_sha256": "cef1603dc49019c0537b6985a3102f3893b16313d61a404d3a2df440ea117bd4",
-      "after_sha256": "99e9680874819175570a8471f3c0e9524012a3eaad77818844ffd8315e83cac7",
+      "after_sha256": "c9460649f8ce8437fb000ede101d05923ff91cfd3ae6a01985f67dab493a9ad6",
       "owners": {
+        "@module": {
+          "before": "887a067fe1683b694da6e55f8894542c828aeaa6fdbb0b3907ee93c764c2f8a8",
+          "after": "de11c312aac7a522b8aab158883a9dc8cd1d441283798183dd41a036c22054d1"
+        },
+        "_candidate": {
+          "before": "3e12e5e025f9b59adf18b6163359a273112eb8d1360593006797e5c203fdd216",
+          "after": "7998c326fe2d2791b773ee53303ae43a4e897356d77e5ca7c1780394244d6963"
+        },
+        "_mission_config": {
+          "before": null,
+          "after": "80ce9ea6a2f5d14c21c13cbe211bf9bde8107b12b8dc5bbd6382158279976895"
+        },
         "muster_config": {
           "before": "43343a856949ff5ac3a9332ddfc0f8d8fc17e9ab398929d56997b3b75f2e32bf",
-          "after": "31261a316653f4a6b8d693b27fc1a3d1dd53d2c710889988fa77e397f8d56595"
+          "after": "9d8dabde0f77b783d1bd43945c9a70a74517a47dfc4f5e284844af415dc76698"
+        },
+        "paired_config": {
+          "before": null,
+          "after": "70f6a24986e927aa69363d0d8c6fbf7df4bce9ea683dffdde81fafc12f1d1d67"
         }
       }
     },
     "tests/factions/emperors_children/integration/test_december_muster.py": {
       "before_sha256": "4ea94bd56ea5fd702da45a875bc95b1524bda1f0f34ab02043f33df25aaf9fb1",
-      "after_sha256": "527fd38ecfc41abd046bcebd7af4f2face8139558b9e13ab49bf286ffeb81fac",
+      "after_sha256": "388b4132955337a436c7ca98009f31d14728c6eb37ed7916f4616812e694a040",
       "owners": {
         "@module": {
           "before": "22644e6bc74066c1dc9d2a84c791d88c67d3599cf248b4bf8691020c313d62bb",
-          "after": "659a9daeb9f4b53ebfada46d393927d1e583fce46d8674b362b8557126bc7c58"
+          "after": "0430344f98c1069d825a3b6be5b67ad4991fe56dd63f256f800a4df9f8990129"
         },
         "_play_two_rounds": {
           "before": null,
-          "after": "042be43cd26056c11eca3bfe2d4e4d7a51c4352430f66ddea3989a385976820c"
+          "after": "fa17e028664ca13b108ca7214a2974519a7f7e5eec4fd77c4ef27a094391053b"
         },
         "_pose": {
           "before": "bf716cb7eed4247b259449da1c5b667072094fffa80e76d9e80de173143f4dd5",
-          "after": "ab141475817e8ccef1328dcfb8764a4fd2a1f93b6f9c042f07bd9de85c0dcf11"
+          "after": "daf32176c28946e9807e65a312fa9b2e41de967d6c474ebb8355eab47ad0ce2b"
         },
         "test_december_ec_muster_two_rounds_and_exact_replay": {
           "before": "e874ee8d1fad109a59c386887c0cd9ba9a020657f1e2145e503d9086c1d5c76b",
@@ -89,6 +255,60 @@
         "test_december_ec_second_layout_restore_and_replay": {
           "before": null,
           "after": "3591be35dabd8a7d675a27e118aabd4797b709f94e9c0496665a61159d131046"
+        },
+        "test_peerless_two_round_restore_and_replay": {
+          "before": null,
+          "after": "0c23c80effa412c1a27d4b3a7b185ef599147c4d20dfa1b404e1440c15d1c1ad"
+        },
+        "test_rapid_two_round_restore_and_replay": {
+          "before": null,
+          "after": "759738ad310743f825b7135c41cf2490d740c5b15aa0f5266e6b50af4d0568d2"
+        }
+      }
+    },
+    "tests/factions/emperors_children/unit/test_december_cards.py": {
+      "before_sha256": "803b9e620e6a87db9b555d6af8e0d5e9759da83507a848e1e22439811c899771",
+      "after_sha256": "14b17540efad0d704fb4f359feab654f7fc114d4b340ed3a64badce89d4637ee",
+      "owners": {
+        "@module": {
+          "before": "dac26d8aa203cc61ae9d4d9167c426f76fc4a63bdddb6bb5cc067f43e24ac46c",
+          "after": "75dc0be58fc929132e738491e7ab3cedf0d3ac479d98b14043122380219a1e08"
+        },
+        "Table": {
+          "before": "461d238718fb9a616a2fb5e5ad4d0d542cba400a287190b3a00d2dc7f5c8a84a",
+          "after": "88cd438c165978aa12e3ab77b4a68dcb3aaa9cd92d3307c2d1e071793d2877c2"
+        },
+        "Table.attack": {
+          "before": "26748c5f7a8bd723f3bc3d83c3a3af9bc884cbaa33a4ba252a04e3d6d039b53f",
+          "after": "b090385c5b2c9e86717b58b4dc36c2f3905109b8558ab8a48df4d3b16bc27668"
+        },
+        "_from_config": {
+          "before": null,
+          "after": "3e52c58172f8b67ba9f8425c0708796d72896e30a107edcbc62e0381036ec64c"
+        },
+        "_table": {
+          "before": "0ec11e34dcbbdcf4f6163e9d791b0fe76c36d083a59ffa5bfb3a91e1fa32dc8b",
+          "after": "46f9093e95edea26af64b923ff8723a9329673f4f069887d1023965e3284834d"
+        },
+        "paired": {
+          "before": null,
+          "after": "b2712cae0dd3ed4e95ee7088c1d66086b7955a4a6034f6dad4680f74a21a4252"
+        },
+        "test_additional_source_identity": {
+          "before": null,
+          "after": "a999c85da5cf84406058f94fbcc261ee3f3508feb0aef371e6a22b4217b22dee"
+        },
+        "test_distortion_bearer_only": {
+          "before": null,
+          "after": "aaef5e0594d0760a71489f1eae6c483d50d6069eb1acebd618a8154c851bd2e4"
+        },
+        "test_peerless_requires_charge_and_scopes_choice_to_activation": {
+          "before": null,
+          "after": "78bec0cd6878eb1dcfb60b18dab8fe0a1c9afd92d1767554c8714f4823e6d2f3"
+        },
+        "test_rapid_disembark_scope": {
+          "before": null,
+          "after": "a6a4c04560aeb7e3612db3232f212a94c37326c04a4df2f7156e68dd9ba7c97f"
         }
       }
     },
@@ -108,11 +328,11 @@
     },
     "tools/emperors_children_december_inventory.py": {
       "before_sha256": null,
-      "after_sha256": "be1868a521cbf060e94c5e846bacba2c89f5beb113195d0de29babc31ffa4a9d",
+      "after_sha256": "0ea206c599c026259b6ec4a6ab1f72549a18bfcf3fb6df98e70f24062cf17d54",
       "owners": {
         "@module": {
           "before": null,
-          "after": "a04628320ed536fc931025296c03d7beb2c5a6b78f8cfdee38034e5f1deb1531"
+          "after": "ab9ebc8e731562d2289c29717b0e55f8abe48352a111dfdad91698278b9fa947"
         },
         "Inventory": {
           "before": null,
@@ -136,13 +356,13 @@
         },
         "observed_cards": {
           "before": null,
-          "after": "8f40bcf9f85ddb41c28e48aff784fecf8aa1494b116c227c6b7417f1420763dc"
+          "after": "5b0130ebcce9579c794e8a39b707759f1c487b619c945951aa56adf58b852afa"
         }
       }
     },
     "tools/emperors_children_support_report.py": {
       "before_sha256": "4a516e28b3f604f209b40bba66b70dc262afbea975ef96b3141010d4ebc088b5",
-      "after_sha256": "9748f05bb6ad3a975fd6215a7e8ec592e129b61e3e265038028d2f9001fc3833",
+      "after_sha256": "955e4e29faa5c2cdac50ccdf9af01938945d27061208b64f604febc02ee3849c",
       "owners": {
         "@module": {
           "before": "b70a25e60f01c10d2b0bb0631d8ef10dcf43342f4ca8a4455f6fd22ec5a95cde",
@@ -152,28 +372,47 @@
           "before": null,
           "after": "4dc54635e139214012ac27bd25a0f3a0e34a1b127ffbe8d72e3fdbfaae5140b2"
         },
+        "december_card_counts": {
+          "before": "e178d607e1628c98d09bb07f76252dd83f079adf5419c983597ffabcf17c8ebf",
+          "after": "0e46f94c986082e1974b6f372ec44da9f2c9c3f0422369983905c2ee9f2f9f1e"
+        },
         "december_source_summary": {
           "before": null,
-          "after": "cc4ee612ebac702ab3385882a1c6767bf13d43db3f38d9ef9d1e62b54e8b509f"
+          "after": "cbdb44afe879acb93f3276837f588cacaf1baeb0b33d80fa4352509b7ba8e5a3"
         },
         "emperors_children_semantic_snapshot_markdown": {
           "before": "bb8fb3c26e25f76d329d9ef1e750f764f87ad895526773668c2013fbc83b6c25",
-          "after": "7fe510cdb46e90cca1d765403c7261d27f77e9f5ec85256e97c9c7ecbee01a2d"
+          "after": "6d38b3a825dfb804675db3d1cd0c1ac1cc2299104e2f0c1d70e68522018d98ff"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
       "before_sha256": "071593ef3bffcc7f8934ea75c31f910109e225df61bd038302888372dce62ca9",
-      "after_sha256": "eb758a0be5439b7dc9652e766fa6ea0564da7982c1a8fa38066ab2cb4c62b295",
+      "after_sha256": "46f776544920649e0003dace1fc14dced433ae4c799ab81697090a7f7b19f52b",
       "owners": {
+        "_emperors_children_december_support_rows": {
+          "before": "ab45171f9eceeac21f4a6a7b7bd1c4d3612599d0bdd8c1ead740bb070b5cebf0",
+          "after": "e8cf2f8f081b6a444b7760bfa0befbd8fb2132e483dda17232d9d1667edb063c"
+        },
         "_faction_support_markdown": {
           "before": "029ebfd61a480e985044d4a6ad9fc4d65decdc6226fe42be4e7e59b375735240",
-          "after": "faf1d274560b3f9581d3a4c53cce36db4191f1ee2f8d45ee274fe4b54ccad8c4"
+          "after": "e2dd7d3acf51b47758cb2b1f390ceed1669e4000422fd6febf4175854a4ab385"
         }
       }
     }
   },
   "rows": {
+    "data/generated/ability_coverage/datasheet_support_rows.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemons-mono-god-generated-datasheet-summary",
+        "supported-vyper-source-title-binding"
+      ],
+      "selected_families": [],
+      "rationale": "Reconcile v1008 options and registered gameplay consumers for two additional December detachment rules.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
     "data/source_audits/maintained_app_mirrors/ec_detachments_v1008_2026_12_14.ax.json": {
       "category": "rule_semantics",
       "operations": [
@@ -181,16 +420,26 @@
       ],
       "selected_families": [],
       "rationale": "Retain the complete Chrome accessibility observations separately from F00 runtime authority.",
-      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
-      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-catalog-and-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Reconcile v1008 options and registered gameplay consumers for two additional December detachment rules.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
     "docs/factions/emperors-children.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Report December MFM dispositions separately from executable cards and retain historical option provenance.",
-      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
-      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+      "rationale": "Reconcile v1008 options and registered gameplay consumers for two additional December detachment rules.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -202,9 +451,101 @@
         "world-eaters-fight-qualification"
       ],
       "selected_families": [],
-      "rationale": "Map the offline EC inventory, capture, and affected report and native replay checks only.",
-      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
-      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+      "rationale": "Map only the new offline card inventory, tests and EC grant, weapon and reroll consumers.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "category": "serialization_or_replay_work",
+      "operations": [
+        "cavalcade-authority-admission",
+        "paid-fall-back-reaction-source",
+        "phase-end-healing-source-and-report"
+      ],
+      "selected_families": [],
+      "rationale": "Bind packaged runtime identity to the registered December cards and the new opt-in contributions.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/enhancements.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-detachment-runtime"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the selected rule or bearer through existing grant, weapon modifier and conditional reroll registries.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/rule.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-detachment-runtime"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the selected rule or bearer through existing grant, weapon modifier and conditional reroll registries.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/rapid_evisceration/rule.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-detachment-runtime"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the selected rule or bearer through existing grant, weapon modifier and conditional reroll registries.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "src/warhammer40k_core/rules/faction_source_governance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-december-vehicle-authority"
+      ],
+      "selected_families": [],
+      "rationale": "Register December v1008 observations under page-specific immutable identities and link the matched MFM records.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "src/warhammer40k_core/rules/source_authority_registry.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-authority-publication"
+      ],
+      "selected_families": [],
+      "rationale": "Register December v1008 observations under page-specific immutable identities and link the matched MFM records.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "src/warhammer40k_core/rules/source_authority_registry.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-authority-publication"
+      ],
+      "selected_families": [],
+      "rationale": "Register December v1008 observations under page-specific immutable identities and link the matched MFM records.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-additional-detachments.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "selected_families": [],
+      "rationale": "Register December v1008 observations under page-specific immutable identities and link the matched MFM records.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_additional_v1008.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "selected_families": [],
+      "rationale": "Register December v1008 observations under page-specific immutable identities and link the matched MFM records.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "category": "rule_semantics",
@@ -215,8 +556,8 @@
       ],
       "selected_families": [],
       "rationale": "Check exact source links, missing options and unchanged executable totals for the generated EC page.",
-      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
-      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
     "tests/factions/emperors_children/december_muster.py": {
       "category": "rule_semantics",
@@ -224,9 +565,9 @@
         "queue9-ec-muster-and-card-tests"
       ],
       "selected_families": [],
-      "rationale": "Select distinct December terrain layouts for the existing legal native control lists.",
-      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
-      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+      "rationale": "Exercise legal roster selection, activation, model and turn boundaries and native restore on December layouts.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
     "tests/factions/emperors_children/integration/test_december_muster.py": {
       "category": "rule_semantics",
@@ -234,9 +575,19 @@
         "queue9-ec-muster-and-card-tests"
       ],
       "selected_families": [],
-      "rationale": "Resume from the pending second-round decision on two layouts and require exact event-log replay.",
-      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
-      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+      "rationale": "Exercise legal roster selection, activation, model and turn boundaries and native restore on December layouts.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
+    },
+    "tests/factions/emperors_children/unit/test_december_cards.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-muster-and-card-tests"
+      ],
+      "selected_families": [],
+      "rationale": "Exercise legal roster selection, activation, model and turn boundaries and native restore on December layouts.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
     "tests/factions/emperors_children/unit/test_december_rosters.py": {
       "category": "rule_semantics",
@@ -244,9 +595,9 @@
         "queue9-ec-muster-and-card-tests"
       ],
       "selected_families": [],
-      "rationale": "Verify four MFM identities and prices without admitting unreviewed cards into the December catalog.",
-      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
-      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+      "rationale": "Exercise legal roster selection, activation, model and turn boundaries and native restore on December layouts.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
     "tools/emperors_children_december_inventory.py": {
       "category": "rule_semantics",
@@ -254,9 +605,9 @@
         "queue9-ec-december-inventory"
       ],
       "selected_families": [],
-      "rationale": "Match v1008 identities, points, dispositions, and option inventory to the December MFM and report.",
-      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
-      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+      "rationale": "Reconcile v1008 options and registered gameplay consumers for two additional December detachment rules.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
     "tools/emperors_children_support_report.py": {
       "category": "rule_semantics",
@@ -265,20 +616,21 @@
         "queue9-ec-december-report"
       ],
       "selected_families": [],
-      "rationale": "Reconcile missing Chosen options and source-only December detachment metadata in the offline report.",
-      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
-      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+      "rationale": "Reconcile v1008 options and registered gameplay consumers for two additional December detachment rules.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
         "exalted-flamer-generate-ability-support-matrix",
-        "faction-support-summary"
+        "faction-support-summary",
+        "queue9-ec-december-report"
       ],
       "selected_families": [],
-      "rationale": "Present source inventories and historical evidence separately from the six executable detachment rules.",
-      "source_obligation": "Distinguish v1008 accessibility observations and MFM prices from registered executable evidence.",
-      "unchanged_work": "Only tests and offline reporting change. The production runtime, benchmark drivers and measured workloads are unchanged."
+      "rationale": "Reconcile v1008 options and registered gameplay consumers for two additional December detachment rules.",
+      "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
+      "unchanged_work": "Existing grant, persisting effect and modifier dispatch contracts remain unchanged. No changes to simulation loops, replay schemas, measured drivers or trial counts."
     }
   },
   "milestone": "ordinary",
