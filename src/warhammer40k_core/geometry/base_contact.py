@@ -30,6 +30,7 @@ from warhammer40k_core.geometry.pathing import PathWitness, PathWitnessPayload
 from warhammer40k_core.geometry.physical_model import (
     model_parts_within,
     models_overlap_physically,
+    transit_model,
 )
 from warhammer40k_core.geometry.pose import GeometryError
 from warhammer40k_core.geometry.validation import IdentifierValidator
@@ -169,7 +170,7 @@ def establish_deemed_base_contact(
     end = replace(source, pose=query.path_context.witness.final_pose_for_model(source.model_id))
     if (
         not query.path_context.may_end_in_enemy_engagement
-        or not enemy.body_parts
+        or not any(not part.is_hull_projection for part in enemy.body_parts)
         or end.range_to(enemy) <= _EPSILON
         or not model_parts_within(end, enemy, 1.0)
     ):
@@ -183,7 +184,7 @@ def establish_deemed_base_contact(
     # never supply a legal counterfactual, including Objective Consolidation.
     if any(enemy_model_id in {m.model_id for m in g.models} for g in query.forbidden_goals):
         return None
-    bare_enemy = replace(enemy, body_parts=())
+    bare_enemy = transit_model(enemy)
     counterfactual = replace(
         query,
         path_context=replace(

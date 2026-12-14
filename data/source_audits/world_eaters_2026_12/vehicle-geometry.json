@@ -2,7 +2,7 @@
   "companion_sha256": "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c",
   "confidence": "Low. Approximate plan projection only. No separate part heights or submillimetre fit certification.",
   "configuration": "Stock Chaos Mk III, front bays, parallel and forward pointing, shut ramp. Local +X forward, +Y left, Z up from the tabletop, origin at hull centre. Symmetric mirrored sides. Accessories and bevels omitted.",
-  "height_evidence": "Owner assembled height estimates in mm. Each hull uses the full height across its projected footprint.",
+  "height_evidence": "Owner approximate assembled heights in mm. Interpreted as tabletop to highest feature for these roster configurations. No component measurements or configuration-specific height corrections.",
   "height_mm": {
     "chaos-land-raider": 85,
     "khorne-lord-of-skulls": 180,
@@ -50,8 +50,13 @@
     "maulerfiend": "December 2026 Event Companion p.93, 120 x 92 mm oval"
   },
   "replacement": "Prefer direct measurements of this specific assembly. Preserve separate pose variants and source history.",
+  "roster_configurations": {
+    "chaos-land-raider": "Stock Chaos Mk III, front bays, parallel and forward pointing, shut ramp. Local +X forward, +Y left, Z up from the tabletop, origin at hull centre. Symmetric mirrored sides. Accessories and bevels omitted.",
+    "khorne-lord-of-skulls": "Unbased Lord of Skulls with Skullhurler, Gorestorm cannon and great cleaver.",
+    "maulerfiend": "Stock Maulerfiend with fists and lasher tendrils on its oval base."
+  },
   "schema": "world-eaters-vehicle-geometry-v1",
-  "scope": "Local geometry sensitivity only. The model has no support base. All figures are approximate millimetres. No tournament or source admission.",
+  "scope": "Provisional December model envelopes. The plan dimensions and clearance study below apply to the unbased Land Raider only.",
   "span_mm": [
     152,
     156

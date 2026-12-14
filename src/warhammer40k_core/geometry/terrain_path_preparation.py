@@ -24,13 +24,22 @@ def hull_contact_samples(
     sampled: tuple[Pose, ...],
     terrain: tuple[TerrainVolume, ...],
     blockers: tuple[Model, ...] = (),
+    *,
+    battlefield: tuple[float, float] | None = None,
+    engagement_enemies: tuple[Model, ...] = (),
+    engagement_range: float = 0,
 ) -> tuple[Pose, ...]:
     """Insert interior witnesses for horizontal sweeps without changing the authored path."""
-    if not model.body_parts or not (terrain or blockers):
+    if not model.body_parts and not blockers:
         return sampled
     projections = tuple(p for p in model.body_parts if p.is_hull_projection)
     if not projections:
-        return sampled
+        # An ordinary mover can sweep across a parked multipart hull too.
+        blockers = tuple(b for b in blockers if any(p.is_hull_projection for p in b.body_parts))
+        if not blockers:
+            return sampled
+        terrain = ()
+        battlefield = None
     obstacles: tuple[tuple[BaseShape, Pose], ...] = tuple(
         (
             RectangularBase(t.width, t.depth),
@@ -40,14 +49,42 @@ def hull_contact_samples(
     ) + tuple(
         (piece.base, piece.pose) for blocker in blockers for piece in physical_prisms(blocker)
     )
+    edges: tuple[tuple[BaseShape, Pose], ...] = ()
+    if battlefield is not None:
+        # A translating footprint stays in the convex board if both endpoints do.
+        # During a turn an offset projection can swing out and back. Sweep
+        # against the exterior only so touching the board boundary stays legal.
+        width, depth = battlefield
+        edges = (
+            (RectangularBase(width, depth), Pose.at(-width / 2, depth / 2)),
+            (RectangularBase(width, depth), Pose.at(width * 1.5, depth / 2)),
+            (RectangularBase(width, depth), Pose.at(width / 2, -depth / 2)),
+            (RectangularBase(width, depth), Pose.at(width / 2, depth * 1.5)),
+        )
+    ranges = tuple(
+        (piece.base, piece.pose)
+        for blocker in blockers
+        if engagement_range and blocker in engagement_enemies
+        for piece in blocker.rules_distance_subjects()
+    )
     result = [sampled[0]]
     for start, end in pairwise(sampled):
         if start.position.z == end.position.z:
             times: set[float] = set()
-            for base, pose in obstacles:
+            candidates = obstacles if start.facing == end.facing else obstacles + edges
+            for base, pose, clearance in (
+                *((b, p, 0.0) for b, p in candidates),
+                *((b, p, engagement_range) for b, p in ranges),
+            ):
                 for part in (None, *projections):
                     t = hull_contact_fraction(
-                        model.base if part is None else part.base, start, end, base, pose, part
+                        model.base if part is None else part.base,
+                        start,
+                        end,
+                        base,
+                        pose,
+                        part,
+                        clearance=clearance,
                     )
                     if t is not None and 0 < t < 1:
                         times.add(t)

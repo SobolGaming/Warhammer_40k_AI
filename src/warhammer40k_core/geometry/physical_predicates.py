@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from functools import lru_cache
 from itertools import pairwise
@@ -138,6 +138,7 @@ def hull_contact_fraction(
     projection: ModelBodyPart | None,
     *,
     shortest_turn: bool = False,
+    clearance: float = 0.0,
 ) -> float | None:
     """Witness a terrain crossing under the path validator's linear yaw.
 
@@ -147,7 +148,12 @@ def hull_contact_fraction(
     radius = base.max_radius()
     if projection is not None:
         radius += math.hypot(projection.offset_x_inches, projection.offset_y_inches)
-    limit = rational(radius) + rational(obstacle.max_radius()) - _OVERLAP_TOLERANCE
+    limit = (
+        rational(radius)
+        + rational(obstacle.max_radius())
+        + rational(clearance)
+        - _OVERLAP_TOLERANCE
+    )
     return _motion_overlap_fraction(
         base,
         start,
@@ -158,6 +164,7 @@ def hull_contact_fraction(
         _shortest_turn(start, end) if shortest_turn else end.facing.degrees - start.facing.degrees,
         limit,
         projection,
+        clearance,
     )
 
 
@@ -171,12 +178,17 @@ def _motion_overlap_fraction(
     turn: float,
     limit: Fraction,
     projection: ModelBodyPart | None,
+    clearance: float = 0.0,
 ) -> float | None:
     # Circumscribed disks enclose every orientation and provide a planar
     # broad phase even when the model's height changes.
     if not _disk_path_crosses(start, end, obstacle, limit + rational(_ROUNDING_PAD_INCHES)):
         return None
     blocker = _FootprintSupport.at(second, obstacle)
+    if clearance:
+        # Inflate the obstacle by a disk only to find a candidate witness.
+        # The normal engagement predicate still decides legality at that pose.
+        blocker = replace(blocker, radius=blocker.radius + clearance, clearance=clearance)
 
     def support(pose: Pose) -> _FootprintSupport:
         return _FootprintSupport.at(first, projection.pose_at(pose) if projection else pose)
@@ -271,6 +283,7 @@ class _FootprintSupport:
     width_axis: _Vector2
     radius: float
     rectangular: bool
+    clearance: float = 0.0
 
     @classmethod
     def at(cls, base: BaseShape, pose: Pose) -> _FootprintSupport:
@@ -298,8 +311,8 @@ class _FootprintSupport:
             magnitude = math.hypot(a, b)
             u, v = a / magnitude, b / magnitude
         return (
-            self.length_axis[0] * u + self.width_axis[0] * v,
-            self.length_axis[1] * u + self.width_axis[1] * v,
+            self.length_axis[0] * u + self.width_axis[0] * v + self.clearance * normal[0],
+            self.length_axis[1] * u + self.width_axis[1] * v + self.clearance * normal[1],
         )
 
 

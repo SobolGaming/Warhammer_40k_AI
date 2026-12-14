@@ -375,3 +375,113 @@ def test_hull_projection_contributes_to_crossing_and_board_edges() -> None:
     assert model_is_within_battlefield_footprint(
         based, battlefield_width_inches=44, battlefield_depth_inches=11.5
     )
+
+
+def test_turn_cannot_swing_projection_outside_battlefield_between_legal_endpoints() -> None:
+    mover = _moving()
+    end = Pose.at(8, 10, facing_degrees=28)
+    context = PathValidationContext(
+        moving_model=mover,
+        witness=PathWitness.for_paths(((mover.model_id, (mover.pose, end)),)),
+        battlefield_width_inches=44,
+        battlefield_depth_inches=12.03,
+        enemy_engagement_horizontal_inches=2,
+        enemy_engagement_vertical_inches=5,
+        sample_interval_inches=0.125,
+    )
+    result = context.validate()
+    assert not result.is_valid
+    assert result.violations[0].violation_code == "battlefield_edge_crossed"
+    assert replace(context, battlefield_depth_inches=12.07).validate().is_valid
+
+
+def test_ordinary_mover_cannot_swing_through_parked_projection() -> None:
+    parked = _moving()
+    mover = Model("single", Pose.at(8, 13.85), RectangularBase(4, 1), ModelVolume(1))
+    end = Pose.at(8, 13.85, facing_degrees=180)
+    context = PathValidationContext(
+        moving_model=mover,
+        witness=PathWitness.for_paths(((mover.model_id, (mover.pose, end)),)),
+        battlefield_width_inches=44,
+        battlefield_depth_inches=60,
+        enemy_engagement_horizontal_inches=2,
+        enemy_engagement_vertical_inches=5,
+        friendly_models=(parked,),
+        friendly_vehicle_monster_model_ids=(parked.model_id,),
+        sample_interval_inches=0.125,
+    )
+    result = context.validate()
+    assert not result.is_valid
+    assert result.violations[0].violation_code == "friendly_vehicle_monster_transit_forbidden"
+    assert replace(context, friendly_models=(replace(parked, body_parts=()),)).validate().is_valid
+
+
+def test_projection_enters_engagement_range_between_clear_endpoints() -> None:
+    mover = _moving()
+    enemy = Model("enemy", Pose.at(8, 14.54), CircularBase(0.5), ModelVolume(1.5))
+    context = PathValidationContext(
+        moving_model=mover,
+        witness=PathWitness.for_paths(
+            ((mover.model_id, (mover.pose, Pose.at(8, 10, facing_degrees=28))),),
+        ),
+        battlefield_width_inches=44,
+        battlefield_depth_inches=60,
+        enemy_engagement_horizontal_inches=2,
+        enemy_engagement_vertical_inches=5,
+        enemy_models=(enemy,),
+        enemy_vehicle_monster_model_ids=(enemy.model_id,),
+        sample_interval_inches=0.125,
+    )
+    result = context.validate()
+    assert not result.is_valid
+    assert result.violations[0].violation_code == "enemy_engagement_range_transit_forbidden"
+    assert replace(context, may_transit_enemy_engagement=True).validate().is_valid
+
+
+def test_hull_is_not_a_removable_overhang_for_deemed_base_contact() -> None:
+    from warhammer40k_core.geometry.base_contact import establish_deemed_base_contact
+    from warhammer40k_core.geometry.movement_reachability import (
+        MovementGoal,
+        MovementReachabilityQuery,
+    )
+
+    hull = _moving()
+    mover = Model("single", Pose.at(8, 14), CircularBase(0.5), ModelVolume(1))
+    end = Pose.at(8, 13)
+    witness = PathWitness.for_paths(((mover.model_id, (mover.pose, end)),))
+    context = PathValidationContext(
+        moving_model=mover,
+        witness=witness,
+        battlefield_width_inches=44,
+        battlefield_depth_inches=60,
+        enemy_engagement_horizontal_inches=2,
+        enemy_engagement_vertical_inches=5,
+        enemy_models=(hull,),
+        enemy_vehicle_monster_model_ids=(hull.model_id,),
+        may_end_in_enemy_engagement=True,
+        may_transit_enemy_engagement=True,
+        movement_distance_budget_inches=3,
+    )
+    rules = MovementLegalityContext.from_keywords(
+        keywords=("INFANTRY",),
+        take_to_the_skies=False,
+        ruleset_descriptor=RulesetDescriptor.warhammer_40000_eleventh_chapter_approved_2026_27(),
+        movement_mode=MovementMode.NORMAL,
+        movement_phase_action=MovementPhaseActionKind.NORMAL_MOVE.value,
+        displacement_kind=ModelDisplacementKind.NORMAL_MOVE,
+    )
+    query = MovementReachabilityQuery(
+        path_context=context,
+        terrain_context=rules.to_terrain_path_legality_context(
+            moving_model=mover, witness=witness, terrain=(), sample_interval_inches=0.125
+        ),
+        goal=MovementGoal(models=(hull,), range_inches=1),
+    )
+    assert 0 < replace(mover, pose=end).range_to(hull) < 1
+    assert context.validate().is_valid
+    assert (
+        establish_deemed_base_contact(
+            query=query, enemy_model_id=hull.model_id, source_rule_id="contact"
+        )
+        is None
+    )

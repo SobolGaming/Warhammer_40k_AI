@@ -22,6 +22,12 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_202
 def test_vehicle_zerkers_exact_muster() -> None:
     m = current_tournament_muster("vehicle-zerkers", army_id="we", player_id="player-a")
     assert m.request.roster_legality_required
+    assert {
+        p.name: (p.strength.final, p.armor_penetration.final)
+        for w in m.catalog.wargear
+        for p in w.weapon_profiles
+        if p.profile_id.startswith("000002634:combi-")
+    } == {"Combi-bolter": (5, -1), "Combi-weapon": (5, -1)}
     assert m.request.force_disposition_id == "purge-the-foe"
     assert m.request.detachment_selection.detachment_ids == ("berzerker-warband", "brazen-engines")
     assert m.request.warlord_selection is not None

@@ -16,35 +16,35 @@
 
 **This is not a full-game support claim.** Check the session's `capability_manifest` for Phase 17O capabilities.
 
-## Semantic Support Snapshot
-
-### Detachments
+## Detachments
 
 <!-- detachments -->
 
-### Detachment rules
+## Detachment rules
 
 <!-- detachment-rules -->
 
-### Enhancements
+## Enhancements
 
 <!-- enhancements -->
 
-### Stratagems
+## Stratagems
 
 <!-- stratagems -->
 
-### Unit Datasheets
+## Unit datasheets
 
 <!-- unit-datasheets -->
 
-## Detachment Rule Support
+<details>
+<summary>Detachment rule evidence</summary>
 
 <!-- detachment-support -->
 
-## Datasheet component coverage
+</details>
 
-<!-- july-source-package -->
+<details>
+<summary>Datasheet component coverage</summary>
 
 The source basis follows the [July inventory](audit/world-eaters.md). The [v995 roster](audit/berzerkers-v995.md) and December roster have separate coverage.
 
@@ -56,6 +56,8 @@ The source basis follows the [July inventory](audit/world-eaters.md). The [v995 
 
 <!-- khorne-support -->
 
-## Cross-source Semantic Equivalence
+### Cross-source Semantic Equivalence
 
 A `blocked_structured_semantics` label means this audit cannot transfer that rule through shared RuleIR. A source-local named runtime consumer can still provide execution evidence for its own source ID. [Repository-wide semantic audit](../CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md)
+
+</details>

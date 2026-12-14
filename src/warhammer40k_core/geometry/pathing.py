@@ -389,12 +389,21 @@ class PathValidationContext:
             return initial_result
         metrics = _PathValidationMetricCounts()
         sampled_path = _sampled_pose_path(path, sample_interval_inches=self.sample_interval_inches)
-        if self.moving_model.body_parts:
+        if (
+            self.moving_model.body_parts
+            or any(m.body_parts for m in self.friendly_models)
+            or any(m.body_parts for m in self.enemy_models)
+        ):
             sampled_path = hull_contact_samples(
                 self.moving_model,
                 sampled_path,
                 self.terrain,
                 self.friendly_models + self.enemy_models,
+                battlefield=(self.battlefield_width_inches, self.battlefield_depth_inches),
+                engagement_enemies=self.enemy_models,
+                engagement_range=0
+                if self.may_transit_enemy_engagement
+                else self.enemy_engagement_horizontal_inches,
             )
         metrics.sampled_pose_count = len(sampled_path)
         transit_poses = sampled_path[1:-1]

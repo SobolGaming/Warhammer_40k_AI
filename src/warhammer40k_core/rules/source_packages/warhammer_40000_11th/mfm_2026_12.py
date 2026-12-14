@@ -44,7 +44,7 @@ _DIGESTS = {
     "cavalcade-shadow-bloodthirster": (
         "4b4a1002440dd0caaa279e350d2b8c01e4a286dbe10bc52efc64c94f1cd41c16"
     ),
-    "vehicle-zerkers": "f68f9517f1617fcdbfec8c4140738061920dc24ae7708162862e6a7c1b6e2af2",
+    "vehicle-zerkers": "5924c5e0cfe963db607b9897939cf2811b91e15d96ddbecc4f2d1c96cf252605",
     "monster-mash": "21ac9bc97244b99fbdb8da45c7cafd51c66624152eb61a09d67cd6908c6882b7",
 }
 

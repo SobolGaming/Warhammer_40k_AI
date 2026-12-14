@@ -48689,6 +48689,110 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "world-eaters-december-vehicle-observations": {
+      "paths": [
+        "data/source_audits/world_eaters_2026_12/brazen-engines.json",
+        "data/source_audits/world_eaters_2026_12/geometry.json",
+        "data/source_audits/world_eaters_2026_12/vehicle-geometry.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "world-eaters-december-vehicle-authority": {
+      "paths": [
+        "src/warhammer40k_core/rules/faction_source_governance.py"
+      ],
+      "owners": [
+        "authorize_faction_observation"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "world-eaters-december-vehicle-qualification": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_vehicle_zerkers.py",
+        "tests/factions/world_eaters/unit/test_december_heights.py",
+        "tests/factions/world_eaters/unit/test_vehicle_zerkers_muster.py"
+      ],
+      "owners": [
+        "@module",
+        "check_bearers",
+        "config_for_vehicles",
+        "pose",
+        "test_berzerkers_muster_keeps_individual_icon_bearers_and_stock_heights",
+        "test_brazen_source_and_vehicle_pages",
+        "test_estimates_cover_current_unit_ids_without_admitting_missing_geometry",
+        "test_mixed_units_see_over_a_40_mm_wall_only_with_the_taller_model",
+        "test_registered_berzerkers_heights_and_provenance",
+        "test_vehicle_geometry_and_clearance_uncertainty",
+        "test_vehicle_zerkers_deployment_blessings_and_brazen_move",
+        "test_vehicle_zerkers_exact_muster"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "multipart-hull-regression": {
+      "paths": [
+        "tests/rules/section03/test_compound_hull.py"
+      ],
+      "owners": [
+        "@module",
+        "_check",
+        "_moving",
+        "_record",
+        "test_catalog_hull_separate_placement_and_sight_after_restore",
+        "test_collision_query_retains_projection_and_replays_blocker",
+        "test_compound_hull_keeps_physical_projection",
+        "test_compound_hull_rejects_ambiguous_pivot_and_malformed_restore",
+        "test_hull_is_not_a_removable_overhang_for_deemed_base_contact",
+        "test_hull_projection_contributes_to_crossing_and_board_edges",
+        "test_ordinary_mover_cannot_swing_through_parked_projection",
+        "test_projection_blocked_in_transit_with_both_endpoints_clear",
+        "test_projection_enters_engagement_range_between_clear_endpoints",
+        "test_projection_rotates_about_chassis_without_filling_corners",
+        "test_restore_rejects_lost_or_displaced_hull_projection",
+        "test_thin_projection_between_samples_and_legal_clearance",
+        "test_turn_cannot_swing_projection_outside_battlefield_between_legal_endpoints"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "multipart-hull-crossing": {
+      "paths": [
+        "src/warhammer40k_core/engine/move_crossing_rule.py",
+        "src/warhammer40k_core/engine/phases/movement_geometry.py"
+      ],
+      "owners": [
+        "moving_model_crosses_on_or_above",
+        "_enemy_model_ids_crossed_by_witness"
+      ],
+      "families": [
+        "movement"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "faction-support-summary": {
+      "paths": [
+        "tools/generate_ability_support_matrix.py"
+      ],
+      "owners": [
+        "_support_counts",
+        "_chaos_daemons_support_markdown",
+        "_faction_support_markdown",
+        "_source_comment"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
