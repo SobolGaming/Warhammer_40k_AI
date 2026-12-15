@@ -3074,7 +3074,7 @@ class GameLifecycle:
             start_battle_hooks=StartBattleHookRegistry.from_bindings(
                 (
                     *bundle.start_battle_hook_registry.all_bindings(),
-                    locate_and_deny_start_battle_binding(),
+                    locate_and_deny_start_battle_binding(state.mission_setup),
                 )
             ),
         )

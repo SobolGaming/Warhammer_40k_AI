@@ -11,6 +11,7 @@ from warhammer40k_core.engine.fight_rules_unit_movement_types import (
 )
 from warhammer40k_core.engine.mission_action_policies import (
     primary_mission_state_rule_for_id,
+    primary_progress_pack,
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.primary_destruction_evidence import (
@@ -67,7 +68,9 @@ def record_consecration_designation_for_destruction(
     ):
         return None
     player_id = attribution.destroying_player_id
-    descriptor = primary_mission_state_rule_for_id(_CONSECRATION_STATE_RULE_ID)
+    descriptor = primary_mission_state_rule_for_id(
+        _CONSECRATION_STATE_RULE_ID, pack=primary_progress_pack(mission_setup)
+    )
     if mission_setup.primary_mission_id_for_player(player_id) != descriptor.primary_mission_id:
         return None
     source_rules_unit_id = attribution.source_rules_unit_instance_id

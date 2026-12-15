@@ -539,37 +539,67 @@ PRIMARY_ACTION_SOURCE_IDS: Final = frozenset(
 )
 
 
-def mission_action_policy_for_pack(
-    pack: MissionPackDefinition, mission_action_id: str
-) -> MissionActionPolicyDescriptor:
+def _uses_december_rules(pack: MissionPackDefinition) -> bool:
     from warhammer40k_core.rules.mission_pack_import import (
         stage4_pickup_mission_packs,
         warhammer_event_companion_2026_07_mission_pack,
         warhammer_event_companion_2026_12_mission_pack,
     )
 
-    policy = mission_action_policy_for_id(mission_action_id)
     if pack is warhammer_event_companion_2026_12_mission_pack():
-        return _DECEMBER_ACTION_POLICIES[policy.mission_action_id]
+        return True
     # Registered pickup releases pin and retain the July action definitions.
     if pack is warhammer_event_companion_2026_07_mission_pack() or any(
         pack is registered for registered in stage4_pickup_mission_packs()
     ):
-        return policy
+        return False
     raise MissionActionPolicyError("Mission pack has no registered Primary Action policy.")
+
+
+def mission_action_policy_for_pack(
+    pack: MissionPackDefinition, mission_action_id: str
+) -> MissionActionPolicyDescriptor:
+    policy = mission_action_policy_for_id(mission_action_id)
+    if _uses_december_rules(pack):
+        return _DECEMBER_ACTION_POLICIES[policy.mission_action_id]
+    return policy
+
+
+def primary_rule_pack(setup: MissionSetup) -> MissionPackDefinition:
+    from warhammer40k_core.engine.missions import mission_pack_for_id
+
+    pack = mission_pack_for_id(setup.mission_pack_id)
+    if (setup.source_id, setup.source_version) != (pack.source_id, pack.source_version):
+        raise MissionActionPolicyError("Primary Action mission pack source identity drifted.")
+    return pack
+
+
+def primary_progress_pack(setup: MissionSetup | None) -> MissionPackDefinition | None:
+    """Resolve the pack for choice discovery, including inert non-Companion hooks."""
+    from warhammer40k_core.rules.mission_pack_import import chapter_approved_2026_27_mission_pack
+
+    if setup is None:
+        return None
+    pack = primary_rule_pack(setup)
+    if pack is chapter_approved_2026_27_mission_pack():
+        # This pack has no Companion choices. Keep discovery unbound, and never
+        # allow an assignment to turn that template into evidence for this pack.
+        if any(
+            assignment.primary_mission_id == rule.primary_mission_id
+            for assignment in setup.primary_mission_assignments
+            for rule in _PRIMARY_MISSION_CHOICE_RULES
+        ):
+            raise MissionActionPolicyError("Unregistered Companion choice assignment.")
+        return None
+    return pack
 
 
 def mission_action_policy_for_setup(
     setup: MissionSetup | None, mission_action_id: str
 ) -> MissionActionPolicyDescriptor:
-    from warhammer40k_core.engine.missions import mission_pack_for_id
-
     if setup is None:
         raise MissionActionPolicyError("Primary Action policy requires MissionSetup.")
-    pack = mission_pack_for_id(setup.mission_pack_id)
-    if (setup.source_id, setup.source_version) != (pack.source_id, pack.source_version):
-        raise MissionActionPolicyError("Primary Action mission pack source identity drifted.")
-    return mission_action_policy_for_pack(pack, mission_action_id)
+    return mission_action_policy_for_pack(primary_rule_pack(setup), mission_action_id)
 
 
 def mission_action_marker_identity(setup: MissionSetup, mission_action_id: str) -> tuple[str, str]:
@@ -597,11 +627,33 @@ def mission_action_policy_for_identity(
     return by_action_id
 
 
-def primary_mission_state_rule_for_id(state_rule_id: str) -> PrimaryMissionStateRuleDescriptor:
+# The v1.4 source retains the reviewed choice and designation semantics.
+# Their runtime evidence must identify the owning Primary definition.
+_DECEMBER_CHOICES: Final = MappingProxyType(
+    {
+        rule.choice_rule_id: replace(
+            rule,
+            source_package_id=DECEMBER_SOURCE_ID,
+            source_id=f"{DECEMBER_SOURCE_ID}:primary-choice-rule:{rule.choice_rule_id}",
+        )
+        for rule in _PRIMARY_MISSION_CHOICE_RULES
+    }
+)
+
+
+def primary_mission_state_rule_for_id(
+    state_rule_id: str, *, pack: MissionPackDefinition | None = None
+) -> PrimaryMissionStateRuleDescriptor:
     requested_id = _validate_identifier("state_rule_id", state_rule_id)
     descriptor = _PRIMARY_MISSION_STATE_RULES_BY_ID.get(requested_id)
     if descriptor is None:
         raise MissionActionPolicyError("Primary mission state rule is not registered.")
+    if pack is not None and _uses_december_rules(pack):
+        return replace(
+            descriptor,
+            source_package_id=DECEMBER_SOURCE_ID,
+            source_id=f"{DECEMBER_SOURCE_ID}:primary-state-rule:{descriptor.state_rule_id}",
+        )
     return descriptor
 
 
@@ -618,20 +670,26 @@ def primary_mission_state_rules_for_mission(
 
 def primary_mission_choice_rule_for_id(
     choice_rule_id: str,
+    *,
+    pack: MissionPackDefinition | None = None,
 ) -> PrimaryMissionChoiceRuleDescriptor:
     requested_id = _validate_identifier("choice_rule_id", choice_rule_id)
     descriptor = _PRIMARY_MISSION_CHOICE_RULES_BY_ID.get(requested_id)
     if descriptor is None:
         raise MissionActionPolicyError("Primary mission choice rule is not registered.")
+    if pack is not None and _uses_december_rules(pack):
+        return _DECEMBER_CHOICES[requested_id]
     return descriptor
 
 
 def primary_mission_choice_rules_for_mission(
     primary_mission_id: str,
+    *,
+    pack: MissionPackDefinition | None = None,
 ) -> tuple[PrimaryMissionChoiceRuleDescriptor, ...]:
     requested_id = _validate_identifier("primary_mission_id", primary_mission_id)
     return tuple(
-        descriptor
+        primary_mission_choice_rule_for_id(descriptor.choice_rule_id, pack=pack)
         for descriptor in _PRIMARY_MISSION_CHOICE_RULES
         if descriptor.primary_mission_id == requested_id
     )
@@ -670,4 +728,6 @@ __all__ = (
     "primary_mission_choice_rules_for_mission",
     "primary_mission_state_rule_for_id",
     "primary_mission_state_rules_for_mission",
+    "primary_progress_pack",
+    "primary_rule_pack",
 )

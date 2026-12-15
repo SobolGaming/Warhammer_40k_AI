@@ -104,13 +104,19 @@ def maintain_control_marker_source_identity() -> tuple[str, str]:
     return (policy.source_id, policy.mission_action_id)
 
 
-def locate_and_deny_marker_source_identity() -> tuple[str, str]:
+def locate_and_deny_marker_source_identity(
+    mission_setup: MissionSetup | None = None,
+) -> tuple[str, str]:
     from warhammer40k_core.engine.mission_action_policies import (
         primary_mission_choice_rule_for_id,
+        primary_progress_pack,
     )
     from warhammer40k_core.engine.primary_mission_choices import LOCATE_AND_DENY_CHOICE_RULE_ID
 
-    descriptor = primary_mission_choice_rule_for_id(LOCATE_AND_DENY_CHOICE_RULE_ID)
+    descriptor = primary_mission_choice_rule_for_id(
+        LOCATE_AND_DENY_CHOICE_RULE_ID,
+        pack=primary_progress_pack(mission_setup),
+    )
     return (descriptor.source_id, descriptor.choice_rule_id)
 
 

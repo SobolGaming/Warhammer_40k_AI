@@ -10,6 +10,7 @@ from warhammer40k_core.engine.mission_action_policies import (
     PrimaryMissionStateRuleDescriptor,
     primary_mission_choice_rule_for_id,
     primary_mission_state_rule_for_id,
+    primary_progress_pack,
 )
 from warhammer40k_core.engine.missions import (
     mission_pack_for_id,
@@ -106,7 +107,10 @@ def validate_primary_mission_consecrate_integrity(
     if len(events_by_id) != len(event_records):
         raise GameLifecycleError("Consecrate integrity event IDs must be unique.")
     event_index_by_id = {record.event_id: index for index, record in enumerate(event_records)}
-    descriptor = primary_mission_choice_rule_for_id(CONSECRATE_CHOICE_RULE_ID)
+    descriptor = primary_mission_choice_rule_for_id(
+        CONSECRATE_CHOICE_RULE_ID,
+        pack=primary_progress_pack(state.mission_setup),
+    )
     _validate_descriptor(descriptor)
     progress = state.primary_mission_progress_state
     current_designations = {
@@ -351,7 +355,9 @@ def _validate_designation_reverse_closure(
         if current_designations:
             raise GameLifecycleError("Consecrate designations require MissionSetup.")
         return
-    descriptor = primary_mission_state_rule_for_id(_CONSECRATION_STATE_RULE_ID)
+    descriptor = primary_mission_state_rule_for_id(
+        _CONSECRATION_STATE_RULE_ID, pack=primary_progress_pack(mission_setup)
+    )
     designation_by_destruction_id: dict[str, PrimaryConsecrationDesignationState] = {}
     for designation in current_designations.values():
         if designation.source_destruction_id in designation_by_destruction_id:

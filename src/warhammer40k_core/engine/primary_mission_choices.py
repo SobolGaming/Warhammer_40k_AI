@@ -19,6 +19,7 @@ from warhammer40k_core.engine.mission_action_policies import (
     PrimaryMissionChoiceRuleDescriptor,
     mission_action_policy_for_setup,
     primary_mission_choice_rule_for_id,
+    primary_progress_pack,
 )
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.objective_control import (
@@ -99,8 +100,8 @@ _EVENT_PAYLOAD_KEYS: Final = (
 )
 
 
-def locate_and_deny_start_battle_binding() -> StartBattleHookBinding:
-    descriptor = _locate_descriptor()
+def locate_and_deny_start_battle_binding(setup: MissionSetup | None) -> StartBattleHookBinding:
+    descriptor = _locate_descriptor(setup)
     return StartBattleHookBinding(
         hook_id=_LOCATE_HOOK_ID,
         source_id=descriptor.source_id,
@@ -117,7 +118,7 @@ def locate_and_deny_setup_choice_request(
     request_id: str | None = None,
 ) -> DecisionRequest | None:
     _require_state_and_decisions(state=state, decisions=decisions)
-    descriptor = _locate_descriptor()
+    descriptor = _locate_descriptor(_mission_setup(state))
     player_ids = _players_assigned_mission(state, descriptor.primary_mission_id)
     for player_id in player_ids:
         if _choice_event_exists(
@@ -143,7 +144,7 @@ def punishment_choice_request(
     request_id: str | None = None,
 ) -> DecisionRequest | None:
     _require_state_and_decisions(state=state, decisions=decisions)
-    descriptor = _punishment_descriptor()
+    descriptor = _punishment_descriptor(_mission_setup(state))
     if state.active_player_id is None or (
         _mission_setup(state).primary_mission_id_for_player(state.active_player_id)
         != descriptor.primary_mission_id
@@ -184,7 +185,7 @@ def punishment_timing_candidates(
     *, state: GameState, decisions: DecisionController
 ) -> tuple[TimingRuleCandidate, ...]:
     """Discover the source-owned turn-start rule without resolving an empty choice."""
-    descriptor = _punishment_descriptor()
+    descriptor = _punishment_descriptor(_mission_setup(state))
     active = state.active_player_id
     if (
         active is None
@@ -271,7 +272,7 @@ def consecrate_choice_request_for_designation(
     runtime_modifier_registry: RuntimeModifierRegistry | None = None,
 ) -> DecisionRequest | None:
     _require_state_and_decisions(state=state, decisions=decisions)
-    descriptor = _consecrate_descriptor()
+    descriptor = _consecrate_descriptor(_mission_setup(state))
     if state.active_player_id is None or (
         _mission_setup(state).primary_mission_id_for_player(state.active_player_id)
         != descriptor.primary_mission_id
@@ -594,7 +595,7 @@ def _authoritative_choice_request(
             request_id=request.request_id,
         )
     elif choice.choice_kind == PUNISHMENT_CHOICE_KIND:
-        descriptor = _punishment_descriptor()
+        descriptor = _punishment_descriptor(_mission_setup(state))
         player_id = _active_assigned_player(state, descriptor)
         if _condemned_selection_for_current_turn(state=state, descriptor=descriptor) is not None:
             authoritative = None
@@ -657,7 +658,7 @@ def _apply_locate_choice(
     result: DecisionResult,
     choice: PrimaryMissionChoiceData,
 ) -> None:
-    descriptor = _locate_descriptor()
+    descriptor = _locate_descriptor(_mission_setup(state))
     _assert_choice_source(choice=choice, descriptor=descriptor)
     event_id = _next_event_id(decisions)
     progress = state.primary_mission_progress_state
@@ -698,7 +699,7 @@ def _apply_punishment_choice(
     result: DecisionResult,
     choice: PrimaryMissionChoiceData,
 ) -> None:
-    descriptor = _punishment_descriptor()
+    descriptor = _punishment_descriptor(_mission_setup(state))
     _assert_choice_source(choice=choice, descriptor=descriptor)
     event_id = _next_event_id(decisions)
     selection = _condemned_selection(
@@ -729,7 +730,7 @@ def _apply_consecrate_choice(
     result: DecisionResult,
     choice: PrimaryMissionChoiceData,
 ) -> None:
-    descriptor = _consecrate_descriptor()
+    descriptor = _consecrate_descriptor(_mission_setup(state))
     _assert_choice_source(choice=choice, descriptor=descriptor)
     if choice.subject_id is None:
         raise GameLifecycleError("Consecrate choice is missing designation provenance.")
@@ -1086,7 +1087,7 @@ def pending_consecration_designations(
     *,
     state: GameState,
 ) -> tuple[PrimaryConsecrationDesignationState, ...]:
-    descriptor = _consecrate_descriptor()
+    descriptor = _consecrate_descriptor(_mission_setup(state))
     player_id = state.active_player_id
     if player_id is None or (
         _mission_setup(state).primary_mission_id_for_player(player_id)
@@ -1335,8 +1336,10 @@ def _next_event_id(decisions: DecisionController) -> str:
     return f"event-{len(decisions.event_log.records) + 1:06d}"
 
 
-def _locate_descriptor() -> PrimaryMissionChoiceRuleDescriptor:
-    descriptor = primary_mission_choice_rule_for_id(LOCATE_AND_DENY_CHOICE_RULE_ID)
+def _locate_descriptor(setup: MissionSetup | None) -> PrimaryMissionChoiceRuleDescriptor:
+    descriptor = primary_mission_choice_rule_for_id(
+        LOCATE_AND_DENY_CHOICE_RULE_ID, pack=primary_progress_pack(setup)
+    )
     if (
         descriptor.trigger_timing != "battle_start"
         or descriptor.target_policy != "terrain_area_outside_own_deployment_zone"
@@ -1347,8 +1350,10 @@ def _locate_descriptor() -> PrimaryMissionChoiceRuleDescriptor:
     return descriptor
 
 
-def _punishment_descriptor() -> PrimaryMissionChoiceRuleDescriptor:
-    descriptor = primary_mission_choice_rule_for_id(PUNISHMENT_CHOICE_RULE_ID)
+def _punishment_descriptor(setup: MissionSetup) -> PrimaryMissionChoiceRuleDescriptor:
+    descriptor = primary_mission_choice_rule_for_id(
+        PUNISHMENT_CHOICE_RULE_ID, pack=primary_progress_pack(setup)
+    )
     if (
         descriptor.trigger_timing != "own_turn_start"
         or descriptor.selection_policy
@@ -1361,8 +1366,10 @@ def _punishment_descriptor() -> PrimaryMissionChoiceRuleDescriptor:
     return descriptor
 
 
-def _consecrate_descriptor() -> PrimaryMissionChoiceRuleDescriptor:
-    descriptor = primary_mission_choice_rule_for_id(CONSECRATE_CHOICE_RULE_ID)
+def _consecrate_descriptor(setup: MissionSetup) -> PrimaryMissionChoiceRuleDescriptor:
+    descriptor = primary_mission_choice_rule_for_id(
+        CONSECRATE_CHOICE_RULE_ID, pack=primary_progress_pack(setup)
+    )
     if (
         descriptor.trigger_timing != "own_turn_end"
         or descriptor.subject_policy != "each_friendly_consecration_unit"
