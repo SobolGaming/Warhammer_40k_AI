@@ -4,7 +4,7 @@
 
 Snapshot: 5 September 2026, 40k.app current view (latest published App-data version 946). Repository baseline: `52673fa1`.
 
-The [December Cult of Blood qualification](../../CULT_OF_BLOOD_DECEMBER.md) covers an opt-in Priority Assets mirror and its remaining gaps. The September inventory below retains its original scope.
+The [December Cult of Blood qualification](../../CULT_OF_BLOOD_DECEMBER.md) covers both current World Eaters catalogs, a Priority Assets mirror and the remaining gaps. The September inventory below retains its original scope.
 
 ## What can I use?
 

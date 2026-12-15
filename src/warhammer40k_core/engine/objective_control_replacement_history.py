@@ -1,0 +1,183 @@
+"""Historical component identities for paid reserve replacements."""
+
+from __future__ import annotations
+
+from copy import copy
+from dataclasses import replace
+from typing import TYPE_CHECKING
+
+from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
+from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.primary_historical_events import reserve_entry_evidence_payload
+from warhammer40k_core.engine.replacement_units import replacement_component, replacement_reserve
+from warhammer40k_core.engine.unit_state import StartingStrengthRecord
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.decision_record import DecisionRecord
+    from warhammer40k_core.engine.event_log import EventRecord
+    from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
+    from warhammer40k_core.engine.primary_mission_boundary_checkpoint_evidence import (
+        PrimaryMissionBoundaryCheckpoint,
+    )
+    from warhammer40k_core.engine.stratagems_model import StratagemUseRecord
+
+
+def _replacements(state: GameState) -> tuple[StratagemUseRecord, ...]:
+    return tuple(
+        use
+        for use in state.stratagem_use_records
+        if use.effects_resolved
+        and isinstance(use.effect_payload, dict)
+        and use.effect_payload.get("replacement_in_strategic_reserves") is True
+    )
+
+
+def replacement_orders(
+    state: GameState, events: tuple[EventRecord, ...], decisions: tuple[DecisionRecord, ...]
+) -> dict[str, int]:
+    """Authenticate handler cutoff against destruction, spend and handler receipts."""
+    if not _replacements(state):
+        return {}
+    from warhammer40k_core.engine.replacement_integrity import (
+        validated_primary_reserve_entry_occurrences,
+    )
+
+    rows = validated_primary_reserve_entry_occurrences(
+        state=state,
+        event_records=events,
+        decision_records=decisions,
+        event_index_by_id={e.event_id: i for i, e in enumerate(events)},
+    )
+    result = {r.historical_unit_instance_id: r.event_order for r in rows if r.creates_unit}
+    if len(result) != len(rows):
+        raise GameLifecycleError("Repeated objective-control replacement identity.")
+    return result
+
+
+def _later(state: GameState, record: ObjectiveControlRecord, use: StratagemUseRecord) -> bool:
+    phases = tuple(phase.value for phase in state.battle_phase_sequence)
+    if (
+        use.active_player_id is None
+        or use.active_player_id not in state.turn_order
+        or record.active_player_id not in state.turn_order
+        or record.phase not in phases
+        or use.phase.value not in phases
+    ):
+        raise GameLifecycleError("Objective-control replacement chronology is invalid.")
+    at = (
+        record.battle_round,
+        state.turn_order.index(record.active_player_id),
+        phases.index(record.phase),
+    )
+    paid = (
+        use.battle_round,
+        state.turn_order.index(use.active_player_id),
+        phases.index(use.phase.value),
+    )
+    return paid > at or (
+        paid == at
+        and record.timing in {ObjectiveControlTiming.TURN_START, ObjectiveControlTiming.PHASE_START}
+    )
+
+
+def boundary_roster(
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    checkpoint: PrimaryMissionBoundaryCheckpoint | None = None,
+    orders: dict[str, int] | None = None,
+    boundary_index: int | None = None,
+) -> GameState:
+    """Validate state-only lineage first, then require the exact lifecycle event cutoff."""
+    uses = _replacements(state)
+    if not uses:
+        return state
+    from warhammer40k_core.engine.primary_mission_boundary_checkpoint import (
+        starting_strength_records_from_checkpoint,
+    )
+
+    if checkpoint is None:
+        matches = [
+            item.boundary_checkpoint
+            for item in state.objective_control_record_authorities
+            if item.objective_control_record_id == record.record_id
+        ]
+        if len(matches) != 1:
+            raise GameLifecycleError("Replacement positions lack an exact objective checkpoint.")
+        checkpoint = matches[0]
+    sources = {u.source_id for u in uses}
+    created = {
+        s.unit_instance_id for s in state.starting_strength_records if s.source_id in sources
+    }
+    if len(created) != len(uses) or (
+        orders is not None and (set(orders) != created or boundary_index is None)
+    ):
+        raise GameLifecycleError("Objective-control replacement lacks exact creation history.")
+    units = {unit.unit_instance_id: unit for army in state.army_definitions for unit in army.units}
+    owners = {
+        unit.unit_instance_id: army.player_id
+        for army in state.army_definitions
+        for unit in army.units
+    }
+    existing = set(units) - created
+    later: set[str] = set()
+    for use in uses:
+        source = use.target_binding.target_unit_instance_id
+        if source is None or source not in existing or use.command_point_transaction_id is None:
+            raise GameLifecycleError("Objective-control replacement lacks a paid original.")
+        expected = replacement_component(units[source], existing, use.stratagem_id)
+        uid = expected.unit_instance_id
+        reserve = state.reserve_state_for_unit(uid)
+        if (
+            uid not in created
+            or uid not in units
+            or owners[source] != use.player_id
+            or owners[uid] != use.player_id
+            or units[uid].datasheet_id != expected.datasheet_id
+            or units[uid].own_model_ids() != expected.own_model_ids()
+            or reserve is None
+            or reserve_entry_evidence_payload(reserve)
+            != reserve_entry_evidence_payload(replacement_reserve(state, use, uid))
+            or state.starting_strength_record_for_unit(uid)
+            != StartingStrengthRecord.from_unit(
+                player_id=use.player_id, unit=expected, source_id=use.source_id
+            )
+        ):
+            raise GameLifecycleError("Objective-control replacement provenance drifted.")
+        existing.add(uid)
+        after = _later(state, record, use)
+        if orders is not None and boundary_index is not None:
+            order = orders[uid]
+            if order == boundary_index or after != (order > boundary_index):
+                raise GameLifecycleError("Objective-control replacement event cutoff drifted.")
+        if after:
+            later.add(uid)
+    strengths = tuple(
+        sorted(
+            (s for s in state.starting_strength_records if s.unit_instance_id not in later),
+            key=lambda strength: strength.unit_instance_id,
+        )
+    )
+    if (
+        not checkpoint.has_secondary_scoring_authority_witnesses
+        or starting_strength_records_from_checkpoint(checkpoint) != strengths
+    ):
+        raise GameLifecycleError("Objective-control replacement starting strength drifted.")
+    if not later:
+        return state
+    # The live roster and checkpoint remain immutable. The OC resolver and
+    # position checks require both the historical units and their points ledger.
+    result = copy(state)
+    result.army_definitions = [
+        replace(
+            army,
+            units=tuple(u for u in army.units if u.unit_instance_id not in later),
+            unit_points=tuple(
+                p for p in army.unit_points if f"{army.army_id}:{p.unit_selection_id}" not in later
+            ),
+        )
+        for army in state.army_definitions
+    ]
+    result.starting_strength_records = list(strengths)
+    return result

@@ -237,7 +237,7 @@ def apply_result(context: CommandPhaseStartResultContext) -> bool:
             expiration=EffectExpiration.start_phase(
                 battle_round=state.battle_round + 1, phase=BattlePhaseKind.COMMAND, player_id=actor
             ),
-            effect_payload=data,
+            effect_payload={**data, "effect_kind": HOOK},
         )
     state.record_faction_rule_state(record)
     if effect is not None:

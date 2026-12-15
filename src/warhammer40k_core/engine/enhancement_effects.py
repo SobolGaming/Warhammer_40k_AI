@@ -537,7 +537,7 @@ def restore_mustered_enhancement_grants(
     armies: tuple[ArmyDefinition, ...],
     event_records: tuple[EventRecord, ...],
 ) -> tuple[ArmyDefinition, ...]:
-    """Rebuild roster-backed keyword and datasheet ability grants in muster order."""
+    """Rebuild grants that change mustered army definitions in installation order."""
     recorded: list[dict[str, JsonValue]] = []
     for event in event_records:
         if event.event_type != "enhancement_effects_applied":
@@ -551,7 +551,7 @@ def restore_mustered_enhancement_grants(
         for effect in effects:
             if not isinstance(effect, dict):
                 raise GameLifecycleError("Enhancement installation effect must be an object.")
-            if "keyword" in effect or "datasheet_ability" in effect:
+            if "keyword" in effect or "datasheet_ability" in effect or "model_modifiers" in effect:
                 recorded.append(effect)
     if not recorded and not any(army.enhancement_assignments for army in armies):
         return armies
@@ -580,7 +580,9 @@ def restore_mustered_enhancement_grants(
                 target_unit=_unit_for_assignment(updated, assignment=assignment),
             )
             for grant in registry.effects_for(context):
-                if type(grant) is EnhancementUnitKeywordGrant:
+                if type(grant) is EnhancementCharacteristicModifier:
+                    updated, payload = _apply_characteristic_modifier(army=updated, effect=grant)
+                elif type(grant) is EnhancementUnitKeywordGrant:
                     updated, payload = _apply_unit_keyword_grant(army=updated, effect=grant)
                 elif type(grant) is EnhancementDatasheetAbilityGrant:
                     updated, payload = _apply_datasheet_ability_grant(army=updated, effect=grant)
@@ -590,7 +592,10 @@ def restore_mustered_enhancement_grants(
                     reconstructed.append(payload)
         restored.append(updated)
     if reconstructed != recorded:
-        if any("datasheet_ability" in receipt for receipt in (*reconstructed, *recorded)):
+        if any(
+            "datasheet_ability" in receipt or "model_modifiers" in receipt
+            for receipt in (*reconstructed, *recorded)
+        ):
             raise GameLifecycleError("Enhancement army grant differs from its muster authority.")
         raise GameLifecycleError("Enhancement keyword grant differs from its muster authority.")
     return tuple(restored)

@@ -352,7 +352,10 @@ def validate_objective_control_record_authority(
         or checkpoint.battlefield_id != record.battlefield_id
     ):
         raise GameLifecycleError("ObjectiveControlRecord authority boundary context drifted.")
-    _validate_checkpoint_model_identity(state=state, checkpoint=checkpoint)
+    from warhammer40k_core.engine.objective_control_replacement_history import boundary_roster
+
+    historical = boundary_roster(state=state, record=record, checkpoint=checkpoint)
+    _validate_checkpoint_model_identity(state=historical, checkpoint=checkpoint)
     _validate_sticky_state_provenance(
         state=state,
         record=record,
@@ -366,7 +369,7 @@ def validate_objective_control_record_authority(
         record_history=record_history,
     )
     spatial_record = _frozen_spatial_record(
-        state=state,
+        state=historical,
         record=record,
         checkpoint=checkpoint,
     )
@@ -482,6 +485,12 @@ def validate_objective_control_record_authority_lifecycle_integrity(
         records=tuple(state.objective_control_records),
         authorities=tuple(state.objective_control_record_authorities),
     )
+    from warhammer40k_core.engine.objective_control_replacement_history import (
+        boundary_roster,
+        replacement_orders,
+    )
+
+    orders = replacement_orders(state, event_records, decision_records)
     boundary_indices = {
         record.record_id: objective_control_boundary_event_index_or_none(
             event_records=event_records, record=record
@@ -532,8 +541,15 @@ def validate_objective_control_record_authority_lifecycle_integrity(
     for authority in state.objective_control_record_authorities:
         record = records_by_id[authority.objective_control_record_id]
         checkpoint = authority.boundary_checkpoint
-        validate_primary_mission_boundary_checkpoint(
+        historical = boundary_roster(
             state=state,
+            record=record,
+            checkpoint=checkpoint,
+            orders=orders,
+            boundary_index=boundary_indices[record.record_id],
+        )
+        validate_primary_mission_boundary_checkpoint(
+            state=historical,
             checkpoint=checkpoint,
             validate_retained_same_turn_state=True,
         )

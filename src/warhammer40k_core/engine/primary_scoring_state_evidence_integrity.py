@@ -330,7 +330,10 @@ def validate_primary_scoring_state_evidence_restore_authority(
         same_context_is_historical=same_context_is_historical,
     )
     _validate_authoritative_progress(evidence=evidence, state=state, record=record)
-    _validate_authoritative_position_identities(evidence=evidence, state=state)
+    from warhammer40k_core.engine.objective_control_replacement_history import boundary_roster
+
+    positions = boundary_roster(state=state, record=record)
+    _validate_authoritative_position_identities(evidence=evidence, state=positions)
 
 
 def validate_primary_scoring_position_event_authority(
@@ -407,6 +410,9 @@ def validate_primary_scoring_position_event_authority(
             "Primary scoring position authority contains duplicate Objective Control records."
         )
 
+    from warhammer40k_core.engine.objective_control_replacement_history import replacement_orders
+
+    creation_orders = replacement_orders(state, event_records, decision_records)
     placements_by_record_id: dict[str, tuple[ModelPlacement, ...]] = {}
     for evidence in state.primary_scoring_state_evidence_records:
         matches = boundary_events_by_record_id.get(
@@ -462,6 +468,19 @@ def validate_primary_scoring_position_event_authority(
             raise GameLifecycleError(
                 "Primary scoring-commit checkpoint must follow Objective Control capture."
             )
+        if creation_orders:
+            # Position witnesses are committed after OC. Check the actual commit
+            # inventory separately even when both checkpoints share a phase.
+            at_commit = {row.model_instance_id for row in commit_checkpoint.model_states}
+            expected_models = {
+                m.model_instance_id
+                for army in state.army_definitions
+                for unit in army.units
+                if creation_orders.get(unit.unit_instance_id, -1) < commit_event_index
+                for m in unit.own_models
+            }
+            if at_commit != expected_models:
+                raise GameLifecycleError("Scoring-commit replacement inventory drifted.")
         authenticate_primary_scoring_commit_checkpoint(
             state=state,
             event_records=event_records,

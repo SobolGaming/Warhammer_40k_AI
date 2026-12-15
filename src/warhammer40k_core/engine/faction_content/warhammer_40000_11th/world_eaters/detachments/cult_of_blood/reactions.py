@@ -181,7 +181,11 @@ def apply(context: StratagemHandlerContext) -> StratagemHandlerExecutionResult:
             attack_threshold=threshold,
         )
     else:
-        payload: dict[str, JsonValue] = {"source_id": source_id, "use_id": use.use_id}
+        payload: dict[str, JsonValue] = {
+            "effect_kind": source_id,
+            "source_id": source_id,
+            "use_id": use.use_id,
+        }
         expiration = EffectExpiration.end_phase(
             battle_round=state.battle_round, phase=use.phase, player_id=active
         )
@@ -279,6 +283,7 @@ def _reroll(
         if attacker.owner_player_id != context.player_id:
             continue
         payload: dict[str, JsonValue] = {"effect_id": effect.effect_id}
+        mandatory = False
         if card == source.VENGEANCE:
             if not set(source.CULTISTS).intersection(attacker.keywords):
                 continue
@@ -299,6 +304,7 @@ def _reroll(
             ):
                 continue
             if not near_idol(state, attacker.unit_instance_id):
+                mandatory = True
                 payload["conditional_hit_reroll"] = {"reroll_unmodified_values": [1]}
         return SourceBackedRerollPermissionContext(
             permission=RerollPermission(
@@ -307,6 +313,7 @@ def _reroll(
                 owning_player_id=context.player_id,
                 eligible_roll_type=context.roll_type,
                 component_selection_policy=RerollComponentSelectionPolicy.WHOLE_ROLL,
+                mandatory=mandatory,
             ),
             source_payload=payload,
         )

@@ -43,9 +43,10 @@ SETUP = {
 }
 
 
-def config_for_cult(*, bodyguard: str | None = None) -> GameConfig:
-    catalog, geometries = prices.roster_catalog("berzerkers")
-    catalog = cult.with_cult_of_blood(catalog)
+def config_for_cult(
+    *, bodyguard: str | None = None, redeploy: bool = False, titanic: bool = False
+) -> GameConfig:
+    catalog, geometries = prices.roster_catalog("vehicle-zerkers" if titanic else "berzerkers")
     base = player_army_list_from_json_bytes(prices.roster_bytes("berzerkers"))
     goremongers = PlayerArmyListUnit(
         selection=UnitMusterSelection(
@@ -77,7 +78,43 @@ def config_for_cult(*, bodyguard: str | None = None) -> GameConfig:
         force_disposition_id="priority-assets",
         provenance=replace(base.provenance, source_format="reviewed-december-test-subset"),
     )
-    if bodyguard is not None:
+    if titanic:
+        assert bodyguard is None
+        assert not redeploy
+        vehicles = player_army_list_from_json_bytes(prices.roster_bytes("vehicle-zerkers"))
+        subset = tuple(
+            u
+            for u in vehicles.units
+            if u.selection.unit_selection_id
+            in ("angron", "khorne-lord-of-skulls", "jakhals", "goremongers")
+        )
+        roster = replace(
+            roster,
+            units=subset,
+            declared_total_points=sum(u.declared_points for u in subset),
+            warlord_selection=vehicles.warlord_selection,
+            provenance=replace(vehicles.provenance, source_format="reviewed-december-test-subset"),
+        )
+    if redeploy:
+        assert bodyguard is None
+        duplicates = tuple(
+            replace(
+                u,
+                selection=replace(
+                    u.selection, unit_selection_id=u.selection.unit_selection_id + "-2"
+                ),
+            )
+            for u in roster.units
+            if u.selection.unit_selection_id in ("jakhals", "goremongers")
+        )
+        roster = replace(
+            roster,
+            units=(*roster.units, *duplicates),
+            declared_total_points=roster.declared_total_points
+            + sum(u.declared_points for u in duplicates),
+        )
+    if bodyguard is not None or redeploy:
+        enhancement = cult.SLAUGHTER if redeploy else cult.BUTCHER
         (leader,) = (u for u in base.units if u.selection.unit_selection_id == "slaughterbound")
         (profile,) = leader.selection.model_profile_selections
         (points,) = (
@@ -87,7 +124,7 @@ def config_for_cult(*, bodyguard: str | None = None) -> GameConfig:
             for d in f.detachments
             if d.detachment_id == cult.DETACHMENT
             for item in d.enhancements
-            if item.enhancement_id == cult.BUTCHER
+            if item.enhancement_id == enhancement
         )
         total = leader.declared_points + points.points
         roster = replace(
@@ -95,20 +132,20 @@ def config_for_cult(*, bodyguard: str | None = None) -> GameConfig:
             units=(*roster.units, replace(leader, declared_points=total)),
             declared_total_points=roster.declared_total_points + total,
             detachment_selection=replace(
-                roster.detachment_selection, enhancement_ids=(cult.BUTCHER,)
+                roster.detachment_selection, enhancement_ids=(enhancement,)
             ),
             enhancement_assignments=(
                 EnhancementAssignment(
                     profile.model_profile_id,
                     1,
-                    cult.BUTCHER,
+                    enhancement,
                     leader.selection.unit_selection_id,
                     points.source_id,
                 ),
             ),
-            attachment_declarations=(
-                AttachmentDeclaration(leader.selection.unit_selection_id, bodyguard),
-            ),
+            attachment_declarations=()
+            if bodyguard is None
+            else (AttachmentDeclaration(leader.selection.unit_selection_id, bodyguard),),
         )
     return GameConfig(
         game_id="cult-native",
@@ -149,17 +186,50 @@ def _pose(index: int, player: str, model: str) -> Pose:
     elif ":angron:" in model:
         x, y = 10.9, 56.5
     else:
-        columns, x0 = (5, 1.3) if ":jakhals:" in model else (4, 14.5)
-        x, y = x0 + 1.56 * (index % columns), 55 + 1.56 * (index // columns)
+        columns, x0 = (5, 1.3) if ":jakhals" in model else (4, 14.5)
+        if ":goremongers-2:" in model:
+            x0 = 36.0
+        y0 = 50 if ":jakhals-2:" in model else 55
+        x, y = x0 + 1.56 * (index % columns), y0 + 1.56 * (index // columns)
+    return Pose.at(x, y) if player == "player-a" else Pose.at(44 - x, 60 - y)
+
+
+def cult_deployment_pose(index: int, player: str, model: str, *, forward: bool) -> Pose:
+    if forward and ":goremongers:" in model:
+        direction = 1 if player == "player-a" else -1
+        return Pose.at(1.2 + 1.56 * (index % 2), 30 + direction * (5.5 + 1.56 * (index // 2)))
+    return _pose(index, player, model)
+
+
+def _titanic_pose(index: int, player: str, model: str) -> Pose:
+    # The provisional 7.5 by 5 inch footprint extends 3.75 inches to the right.
+    edge = 4.4 + 3.75
+    if ":khorne-lord-of-skulls:" in model:
+        x, y = 4.4, 55.5
+    elif ":angron:" in model:
+        x, y = 36.0, 56.5
+    elif ":jakhals:" in model:
+        radius = (20 if ":dishonoured:" in model else 14.25) / 25.4
+        x = edge + 9 - 0.001 + radius + 1.65 * (index // 2)
+        y = 54 + 1.6 * (index % 2)
+    else:
+        assert ":goremongers:" in model
+        x = edge + 9 + 0.001 + 16 / 25.4 + 1.6 * (index // 2)
+        y = 57.2 + 1.6 * (index % 2)
     return Pose.at(x, y) if player == "player-a" else Pose.at(44 - x, 60 - y)
 
 
 def play_cult(
-    *, stop_after_first_choice: bool, opening: str = cult.RAGE, attached_jakhals: bool = False
+    *,
+    stop_after_first_choice: bool,
+    opening: str = cult.RAGE,
+    attached_jakhals: bool = False,
+    forward: bool = False,
+    titanic: bool = False,
 ) -> LocalGameSession:
     from warhammer40k_core.engine.decision_request import DecisionError
 
-    config = config_for_cult(bodyguard="jakhals" if attached_jakhals else None)
+    config = config_for_cult(bodyguard="jakhals" if attached_jakhals else None, titanic=titanic)
     session = LocalGameSession()
     session.start(config)
     state = session.lifecycle.state
@@ -180,7 +250,9 @@ def play_cult(
                 deployment_placement_payload_for_request(
                     session.lifecycle,
                     request=request,
-                    pose_factory=_pose,
+                    pose_factory=_titanic_pose
+                    if titanic
+                    else lambda i, p, m: cult_deployment_pose(i, p, m, forward=forward),
                 )
                 if family == "submit_deployment_placement"
                 else choices.generate_payload(request=request)
@@ -235,7 +307,9 @@ def play_cult(
             assert actor is not None
             for unit in next(a for a in state.army_definitions if a.player_id == actor).units:
                 assert rule.active(state, unit.unit_instance_id, mode) == (
-                    unit.datasheet_id != "000002621"
+                    unit.datasheet_id == "000002628"
+                    or (unit.datasheet_id == "000004076" and not (forward or titanic))
+                    or (attached_jakhals and unit.datasheet_id == "000004103")
                 )
             if stop_after_first_choice:
                 assert selections == [("player-a", opening)]

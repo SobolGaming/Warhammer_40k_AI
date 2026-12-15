@@ -35,6 +35,7 @@ _ROSTER_DIGESTS = {
     "army-list-monster-mash": "644ebd1c6df29f1d8442a850f7b653f5e9a0a02599932cce74077d08497cafb7",
 }
 _DIGESTS = {
+    "we-cult": "c85a0abf6fb8d6880809062476bf532a45c8fbf4bd681cd77ee2469e280068ab",
     "we-vehicles": "8681231d0f5be43b5dda6d6d8f43a48474d774bc879a0551907c3d42969ba31a",
     "observations": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679",
     "mfm": "b5aad50a572784fe23bf6b455743fbdeddd2c730cf983ec885e286228d71ef53",
@@ -66,15 +67,18 @@ def source_package() -> MfmSourcePackage:
 @cache
 def roster_catalog(name: str) -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]:
     """Only admitted geometry records are present. Mustering does not establish fieldability."""
-    if name in {"mfm", "observations", "we-vehicles"}:
+    if "army-list-" + name not in _ROSTER_DIGESTS:
         raise SourcePackageArtifactError("A roster catalog is required.")
     faction_package()
     if name == "vehicle-zerkers":
         vehicle_package()
     payload = json.loads(_read(name))
-    return ArmyCatalog.from_payload(payload["catalog"]), tuple(
-        ModelGeometryCatalogRecord.from_payload(g) for g in payload["geometries"]
-    )
+    catalog = ArmyCatalog.from_payload(payload["catalog"])
+    if name in {"berzerkers", "vehicle-zerkers"}:
+        from .world_eaters_cult_of_blood_v1008 import with_cult_of_blood
+
+        catalog = with_cult_of_blood(catalog)
+    return catalog, tuple(ModelGeometryCatalogRecord.from_payload(g) for g in payload["geometries"])
 
 
 @cache
@@ -87,6 +91,18 @@ def faction_package() -> RuleSourcePackage:
     """Resolve the exact 56 observations against the live authority registry."""
     audit = source_audit()
     return faction_source_package_from_audit(audit, package_name=FACTION_PACKAGE_NAME)
+
+
+@cache
+def cult_audit() -> FactionSourceAudit:
+    return validate_faction_source_audit_bytes(_read("we-cult"))
+
+
+@cache
+def cult_package() -> RuleSourcePackage:
+    return faction_source_package_from_audit(
+        cult_audit(), package_name="reviewed-december-v1008-we-cult"
+    )
 
 
 @cache
