@@ -11,6 +11,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict, cast
 
 if TYPE_CHECKING or __package__:
+    from tools import aeldari_support_report as aeldari_report
+    from tools import emperors_children_support_report as ec_report
     from tools.ability_support_sources import (
         ability_support_index_inputs,
         load_ability_support_sources,
@@ -21,8 +23,6 @@ if TYPE_CHECKING or __package__:
     from tools.aeldari_support_report import (
         aeldari_datasheet_support_markdown,
         aeldari_detachment_semantics_needed,
-        aeldari_semantic_snapshot_markdown,
-        aeldari_thirty_nine_k_pro_audit_markdown,
     )
     from tools.core_deadly_demise_catalog_overlay import (
         with_current_core_descriptions,
@@ -34,30 +34,24 @@ if TYPE_CHECKING or __package__:
     )
     from tools.cross_source_semantic_equivalence import (
         cross_source_semantic_audit,
-        faction_semantic_equivalence_markdown,
         semantic_equivalence_markdown,
     )
     from tools.emperors_children_support_report import (
         EMPERORS_CHILDREN_FACTION_ID,
         emperors_children_datasheet_support_markdown,
         emperors_children_detachment_semantics_needed,
-        emperors_children_faction_pack_review_markdown,
-        emperors_children_secondary_reference_audit_markdown,
-        emperors_children_semantic_snapshot_markdown,
     )
     from tools.faction_pack_datasheet_review import (
         faction_pack_datasheet_review,
-        faction_pack_datasheet_review_markdown,
-        faction_pack_datasheet_snapshot_markdown,
-        reviewed_faction_ids,
     )
     from tools.maulerfiend_cross_faction_support import (
         MaulerfiendCrossFactionSupportPayload,
-        includes_maulerfiend_faction,
         maulerfiend_cross_faction_support,
         maulerfiend_cross_faction_support_markdown,
     )
 else:
+    import aeldari_support_report as aeldari_report
+    import emperors_children_support_report as ec_report
     from ability_support_sources import (
         ability_support_index_inputs,
         load_ability_support_sources,
@@ -68,8 +62,6 @@ else:
     from aeldari_support_report import (
         aeldari_datasheet_support_markdown,
         aeldari_detachment_semantics_needed,
-        aeldari_semantic_snapshot_markdown,
-        aeldari_thirty_nine_k_pro_audit_markdown,
     )
     from core_deadly_demise_catalog_overlay import (
         with_current_core_descriptions,
@@ -81,26 +73,18 @@ else:
     )
     from cross_source_semantic_equivalence import (
         cross_source_semantic_audit,
-        faction_semantic_equivalence_markdown,
         semantic_equivalence_markdown,
     )
     from emperors_children_support_report import (
         EMPERORS_CHILDREN_FACTION_ID,
         emperors_children_datasheet_support_markdown,
         emperors_children_detachment_semantics_needed,
-        emperors_children_faction_pack_review_markdown,
-        emperors_children_secondary_reference_audit_markdown,
-        emperors_children_semantic_snapshot_markdown,
     )
     from faction_pack_datasheet_review import (
         faction_pack_datasheet_review,
-        faction_pack_datasheet_review_markdown,
-        faction_pack_datasheet_snapshot_markdown,
-        reviewed_faction_ids,
     )
     from maulerfiend_cross_faction_support import (
         MaulerfiendCrossFactionSupportPayload,
-        includes_maulerfiend_faction,
         maulerfiend_cross_faction_support,
         maulerfiend_cross_faction_support_markdown,
     )
@@ -233,7 +217,6 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_coverage_2026_27,
     faction_detachments_2026_27,
     faction_execution_2026_27,
-    faction_source_promotion_2026_07,
     july_faction_packs_2026_07,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -449,14 +432,11 @@ DATASHEET_SUPPORT_NONE = "None"
 FACTION_SUPPORT_SECTION_TITLES = (
     "At a glance",
     "Source",
-    "July 22, 2026 Source Status",
-    "Faction Pack Review",
-    "Semantic Support Snapshot",
-    "Detachment Rule Support",
-    "Datasheet Source Review",
-    "Secondary-reference Audit",
-    "Datasheet component coverage",
-    "Cross-source Semantic Equivalence",
+    "Detachments",
+    "Detachment rules",
+    "Enhancements",
+    "Stratagems",
+    "Unit datasheets",
 )
 DATASHEET_SUPPORT_OVERALL_ORDER = (
     DATASHEET_SUPPORT_FULL,
@@ -3218,16 +3198,19 @@ def faction_support_markdown_files(
 
 _POST_SHOOT_RUNTIME_ONLY = {
     "adeptus-mechanicus": (
-        "Corpuscarii Electro-Priests (`000000844`) execute Electro-shock on a "
-        "qualifying whole-unit hit. They retain the Monster and Vehicle exclusions."
+        "000000844",
+        "Corpuscarii Electro-Priests execute Electro-shock on a "
+        "qualifying whole-unit hit. They retain the Monster and Vehicle exclusions.",
     ),
     "orks": (
-        "Rukkatrukk Squigbuggy (`000001542`) executes Buzzer Squigs on a qualifying "
-        "Squig-launchas model hit on a 4+, with Monster and Vehicle exclusions."
+        "000001542",
+        "Rukkatrukk Squigbuggy executes Buzzer Squigs on a qualifying "
+        "Squig-launchas model hit on a 4+, with Monster and Vehicle exclusions.",
     ),
     "tyranids": (
-        "Barbgaunts (`000002686`) execute Disruption Bombardment on a qualifying "
-        "whole-unit hit against Infantry."
+        "000002686",
+        "Barbgaunts execute Disruption Bombardment on a qualifying "
+        "whole-unit hit against Infantry.",
     ),
 }
 
@@ -3385,6 +3368,9 @@ def _support_counts(sections: tuple[tuple[str, str, list[tuple[str, str, str]]],
         "| --- | ---: | ---: | ---: |",
     ]
     for title, _, entries in sections:
+        if not entries:
+            lines.append(f"| [{title}](#{title.lower().replace(' ', '-')}) | — | — | — |")
+            continue
         counts = [
             sum(s == label for _, _, s in entries) for label in ("Supported", "Partial", "Missing")
         ]
@@ -3897,10 +3883,6 @@ def _faction_support_markdown(
         for row in faction_coverage_2026_27.coverage_rows()
         if row.faction_id == faction_row.faction_id
     )
-    army_rule_rows = _coverage_rows_for_kind(
-        coverage_rows,
-        Phase17ECoverageKind.FACTION_ARMY_RULE,
-    )
     detachment_rule_rows = _coverage_rows_for_kind(
         coverage_rows,
         Phase17ECoverageKind.DETACHMENT_RULE,
@@ -3935,462 +3917,270 @@ def _faction_support_markdown(
             ability_rows_by_id=ability_rows_by_id,
             semantic_audit=semantic_audit,
         )
-    exact_rows = (*enhancement_rows, *stratagem_rows)
-    engine_consumed_row_count = _engine_consumed_coverage_row_count(
-        (*army_rule_rows, *detachment_rule_rows, *exact_rows)
-    )
-    implemented_detachment_count = sum(row.overall == "Full" for row in detachment_support_rows)
-    partial_detachment_count = sum(row.overall == "Partial" for row in detachment_support_rows)
-    source_only_detachment_count = sum(row.overall == "None" for row in detachment_support_rows)
-    executable_enhancement_count = _engine_consumed_coverage_row_count(enhancement_rows)
-    executable_stratagem_count = _engine_consumed_coverage_row_count(stratagem_rows)
-    enhancement_count = len(enhancement_rows)
-    stratagem_count = len(stratagem_rows)
-    scope = ""
-    ec_sources: list[str] = []
-    is_ec = faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID
-    if is_ec:
-        if TYPE_CHECKING or __package__:
-            from tools import emperors_children_support_report as ec_report
-        else:
-            import emperors_children_support_report as ec_report
+    faction_id = faction_row.faction_id
+    statuses = {"Full": "Supported", "Partial": "Partial", "None": "Missing"}
+    detachments = [("", d.detachment, statuses[d.overall]) for d in detachment_support_rows]
+    by_id = {d.detachment_id: d for d in detachment_support_rows}
+    if {r.detachment_id for r in detachment_rule_rows} != by_id.keys():
+        raise ValueError(f"Detachment rule inventory drift for {faction_id}.")
+    rules: list[tuple[str, str, str]] = []
+    for rule in detachment_rule_rows:
+        d = by_id[_required_text(rule.detachment_id)]
+        names: tuple[str, ...] = (rule.rule_name,)
+        if faction_id == EMPERORS_CHILDREN_FACTION_ID:
+            names = ec_report._DETACHMENT_CONTENT_BY_ID.get(d.detachment_id, (names, (), ()))[0]
+            names = {
+                "peerless-bladesmen": ("Exquisite Swordsmanship",),
+                "rapid-evisceration": ("Mechanised Murder",),
+            }.get(d.detachment_id, names)
+        rules.extend((d.detachment, name, statuses[d.overall]) for name in names)
 
-        december_counts = ec_report.december_card_counts()
-        chosen_enhancements, chosen_stratagems = ec_report.chosen_source_options()
-        ec_sources = ec_report.december_source_summary(
-            tuple((row.detachment_id, row.detachment) for row in detachment_support_rows)
+    enhancements = _guide_options(enhancement_rows)
+    stratagems = _guide_options(stratagem_rows)
+    notes: list[str] = []
+    if faction_id == EMPERORS_CHILDREN_FACTION_ID:
+        source = ec_report.december_source_summary(
+            tuple((d.detachment_id, d.detachment) for d in detachment_support_rows)
         )
-        enhancement_count += len(ec_report.EC_DECEMBER_ENHANCEMENTS) + len(chosen_enhancements)
-        stratagem_count += len(ec_report.EC_DECEMBER_STRATAGEMS) + len(chosen_stratagems)
-        executable_enhancement_count += december_counts[1]
-        executable_stratagem_count += december_counts[2]
-        engine_consumed_row_count += sum(december_counts)
-        scope = " Counts include the four opt-in December v1008 detachment rules."
-    lines = [
-        f"# {faction_row.name} Support Matrix",
-        "",
+        _ec_guide_options(enhancements, stratagems)
+        notes = [
+            "## Playing the December lists",
+            "",
+            "Elegant Brutes, Frenzied Host, Peerless Bladesmen and Rapid Evisceration "
+            "require the v1008 opt-in. The daemon allies below still lack catalog support.",
+            "",
+            *source[
+                source.index(
+                    "| December detachment | DP | Force dispositions | Executable here |"
+                ) :
+            ],
+        ]
+        source_line = source[0]
+    elif faction_id in _DECEMBER_PACKS:
+        source_line = (
+            f"[{faction_row.name} faction pack, 9 December 2026]"
+            f"(https://assets.warhammer-community.com/{_DECEMBER_PACKS[faction_id]})."
+        )
+    else:
+        source_line = (
+            "[Warhammer Community downloads](https://www.warhammer-community.com/"
+            "en-gb/downloads/warhammer-40000/). A current standalone faction pack "
+            "has not been verified."
+        )
+    if faction_id in _POST_SHOOT_RUNTIME_ONLY:
+        notes = [_POST_SHOOT_RUNTIME_ONLY[faction_id][1]]
+
+    sections = (
+        ("Detachments", "", detachments),
+        ("Detachment rules", "Detachment", rules),
+        ("Enhancements", "Detachment", sorted(enhancements)),
+        ("Stratagems", "Detachment", sorted(stratagems)),
         (
-            f"Generated by `{GENERATED_BY_COMMAND}`. Do not hand-edit this generated "
-            "faction support file."
+            "Unit datasheets",
+            "Group" if faction_id in {AELDARI_FACTION_ID, EMPERORS_CHILDREN_FACTION_ID} else "",
+            _guide_units(faction_id, datasheet_support_rows),
         ),
+    )
+    lines = [
+        f"# {faction_row.name} support",
+        "",
+        f"Generated by `{GENERATED_BY_COMMAND}`.",
+        _source_comment(pdf_record),
         "",
         "## At a glance",
         "",
-        (
-            "This page separates source data from executable rules. An `Implemented` row "
-            "has a runtime consumer and focused evidence for the listed rule. `Partial` means "
-            "only some semantics execute. `Source-only` means the rule is recorded for display "
-            "or audit but is not executable gameplay support."
-        ),
+        *_support_counts(sections),
         "",
-        "| Content | Total source rows | Implemented / executable | Partial | Source-only |",
-        "| --- | ---: | ---: | ---: | ---: |",
-        (
-            f"| Detachment rules | {len(detachment_rule_rows)} | "
-            f"{implemented_detachment_count} | {partial_detachment_count} | "
-            f"{source_only_detachment_count} |"
-        ),
-        (
-            f"| Enhancements | {enhancement_count} | {executable_enhancement_count} | "
-            f"0 | {enhancement_count - executable_enhancement_count} |"
-        ),
-        (
-            f"| Stratagems | {stratagem_count} | {executable_stratagem_count} | "
-            f"0 | {stratagem_count - executable_stratagem_count} |"
-        ),
-        "",
-        (
-            f"Across army, detachment, Enhancement, and Stratagem records, "
-            f"{engine_consumed_row_count} exact source rows currently have engine consumers.{scope}"
-        ),
-        "",
-        (
-            "**This is not a full-game support claim.** Roster legality, selected units, model "
-            "geometry, mission scoring, network safety, and replay certification are separate "
-            "Phase 17O capabilities. Query the selected game's `capability_manifest` before "
-            "presenting a roster or matchup as playable or certified."
-        ),
+        "**Supported** covers reviewed rules. **Partial** marks limited execution or "
+        "interaction gaps. **Missing** means blocked or no verified support. "
+        "Detachments are rated on their rules. Units are rated on reviewed abilities "
+        "and components. Check the session's `capability_manifest` for roster and game support.",
         "",
         "## Source",
         "",
+        source_line,
+        "",
+        "Counts cover reviewed entries only. Unnamed rules count once per detachment. "
+        "Earlier tests have not all been repeated against current releases.",
     ]
-    if is_ec:
-        lines += [
-            *ec_sources,
-            "",
-            "<details><summary>Historical source packages and rule changes</summary>",
-            "",
-            _source_comment(pdf_record),
-        ]
-    else:
-        lines += [
-            (
-                "Official source PDF: "
-                f"[{_markdown_text(pdf_record.pdf_filename)}]"
-                f"(<../../data/raw/faction_packs/{pdf_record.pdf_filename}>)"
+    if notes:
+        lines.extend(("", *notes))
+    for title, heading, entries in sections:
+        lines.extend(("", f"## {title}", ""))
+        if entries:
+            lines.extend(_support_status_table(heading, entries))
+        else:
+            lines.append("No reviewed inventory is available for this category.")
+    return "\n".join((*lines, ""))
+
+
+# English faction-packs category on Warhammer Community. Match title, not slug
+# (the Drukhari and Leagues of Votann records share a slug). Checked 15 Dec 2026.
+_DECEMBER_PACKS = {
+    "adepta-sororitas": (
+        "eng_09-12_warhammer_40000_faction_pack_adepta_sororitas-brgttadtnd-o7uqj1145n.pdf"
+    ),
+    "adeptus-mechanicus": (
+        "eng_09-12_warhammer_40000_faction_pack_adeptus_mechanicus-xoeetyfxlh-cecjoqfmx0.pdf"
+    ),
+    "aeldari": ("eng_09-12_warhammer_40000_faction_pack_aeldari-zpmzj7sm3z-unipcf0jh5.pdf"),
+    "astra-militarum": (
+        "eng_09-12_warhammer_40000_faction_pack_astra_militarum-o8vxvu0qv9-wfeykk95wd.pdf"
+    ),
+    "chaos-knights": (
+        "eng_09-12_warhammer_40000_faction_pack_chaos_knights-bhrr78q4tc-a8ipwgohad.pdf"
+    ),
+    "chaos-space-marines": (
+        "eng_09-12_warhammer_40000_faction_pack_chaos_space_marines-ogecatfbce-zfeeb9fpbp.pdf"
+    ),
+    "death-guard": ("eng_09-12_warhammer_40000_faction_pack_death_guard-htbogv6ded-qlv3ptlitn.pdf"),
+    "drukhari": ("eng_09-12_warhammer_40000_faction_pack_drukhari-mku1rj8bdw-vipevrhlyd.pdf"),
+    "genestealer-cults": (
+        "eng_09-12_warhammer_40000_faction_pack_genestealer_cults-3kpytoxbg1-lewrrquitj.pdf"
+    ),
+    "grey-knights": (
+        "eng_09-12_warhammer_40000_faction_pack_grey_knights-r8eqv1lhwz-eowsyoemht.pdf"
+    ),
+    "imperial-agents": (
+        "eng_09-12_warhammer_40000_faction_pack_imperial_agents-a078mjjkhs-7aqwf9mpbr.pdf"
+    ),
+    "imperial-knights": (
+        "eng_09-12_warhammer_40000_faction_pack_imperial_knights-wo4czeuoum-h6blilf4a0.pdf"
+    ),
+    "leagues-of-votann": (
+        "eng_09-12_warhammer_40000_faction_pack_leagues_of_votann-vz9hxjarxv-jbt8fzanu4.pdf"
+    ),
+    "necrons": ("eng_09-12_warhammer_40000_faction_pack_necrons-pkiznjz5rf-w2rh5jkc5r.pdf"),
+    "tau-empire": ("eng_09-12_warhammer_40000_faction_pack_tau_empire-5nj5glatuz-4sghjd4hlq.pdf"),
+    "thousand-sons": (
+        "eng_09-12_warhammer_40000_faction_pack_thousand_sons-9luon1qxnc-5upbggcjr3.pdf"
+    ),
+    "tyranids": ("eng_09-12_warhammer_40000_faction_pack_tyranids-yy7qi2avxd-rbuenp5xtj.pdf"),
+}
+
+
+def _guide_options(rows: tuple[Phase17ECoverageRow, ...]) -> list[tuple[str, str, str]]:
+    return [
+        (
+            _required_text(r.detachment_name),
+            r.rule_name,
+            "Supported" if _coverage_row_is_engine_consumed(r) else "Missing",
+        )
+        for r in rows
+    ]
+
+
+def _ec_guide_options(
+    enhancements: list[tuple[str, str, str]], stratagems: list[tuple[str, str, str]]
+) -> None:
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        ec_additional_v1008 as ec,
+    )
+
+    # The two December packs and Chosen are absent from the base option inventory.
+    counts = ec_report.december_card_counts()
+    cards = ec_report.observed_cards()
+    for rows, added, chosen, expected, supported in (
+        (
+            enhancements,
+            ec_report.EC_DECEMBER_ENHANCEMENTS,
+            ec_report.chosen_source_options()[0],
+            counts[1],
+            {"Peerless Bladesmen": {key.replace("-", " ") for key in ec.PEERLESS_ENHANCEMENTS}},
+        ),
+        (
+            stratagems,
+            ec_report.EC_DECEMBER_STRATAGEMS,
+            ec_report.chosen_source_options()[1],
+            counts[2],
+            {
+                "Peerless Bladesmen": {c.name.lower() for c in ec.PEERLESS_CARDS},
+                "Rapid Evisceration": {c.name.lower() for c in ec.RAPID_CARDS},
+            },
+        ),
+    ):
+        before = sum(status == "Supported" for _, _, status in rows)
+        new_groups = {d for d, _, _ in added} | {"Slaanesh's Chosen"}
+        if any(name in new_groups for name, _, _ in rows):
+            raise ValueError("Overlapping December option inventories.")
+        if any(
+            status != "Missing" and d in {c.label for c in cards.values()} for d, _, status in rows
+        ):
+            raise ValueError("Reconcile newly consumed December options.")
+        rows.extend((d, n, "Supported" if ok else "Missing") for d, n, ok in added)
+        rows.extend(("Slaanesh's Chosen", n, "Missing") for n in chosen)
+        for i, (d, n, status) in enumerate(rows):
+            if (d, n) == ("Rapid Evisceration", "ONTO THE NEXT"):
+                n = "ON TO THE NEXT"
+            rows[i] = (d, n, "Supported" if n.lower() in supported.get(d, set()) else status)
+        for card in cards.values():
+            names = (
+                card.enhancement_names
+                if rows is enhancements
+                else tuple(n for n, _ in card.stratagem_costs)
+            )
+            if sorted(n for d, n, _ in rows if d == card.label) != sorted(names):
+                raise ValueError(f"December options changed for {card.label}.")
+        if sum(s == "Supported" for _, _, s in rows) != before + expected:
+            raise ValueError("December consumer counts changed.")
+
+
+def _guide_units(
+    faction_id: str, components: tuple[DatasheetSupportRow, ...]
+) -> list[tuple[str, str, str]]:
+    review = faction_pack_datasheet_review(faction_id)
+    by_id = {r.datasheet_id: r for r in components}
+    ids = {r.datasheet_id for r in review.rows if r.datasheet_id is not None}
+    if len(by_id) != len(components) or not by_id.keys() <= ids:
+        raise ValueError(f"Unmatched component evidence for {faction_id}.")
+    if faction_id == EMPERORS_CHILDREN_FACTION_ID:
+        ec_report.emperors_children_datasheet_support_markdown(
+            review_rows=tuple(
+                (r.datasheet_id, r.datasheet_name, r.treatment.value, r.pdf_page_reference)
+                for r in review.rows
+                if r.datasheet_id is not None
             ),
-            "",
-            f"Current generated source package: `{pdf_record.package_id}`",
-        ]
-    lines.extend(_july_source_update_markdown(faction_row.faction_id))
-    if faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID:
-        source_detachment_rows = {
-            row.detachment_id: row
-            for row in faction_detachments_2026_27.detachment_rows()
-            if row.faction_id == EMPERORS_CHILDREN_FACTION_ID
+            generated_support_datasheet_ids=frozenset(by_id),
+        )
+        status = {
+            "All consumed": "Supported",
+            "December opt-in": "Partial",
+            "Bridge/catalog blocked": "Missing",
+            "All known ability semantics consumed; catalog blocked": "Partial",
         }
-        lines.extend(
-            emperors_children_faction_pack_review_markdown(
-                detachment_rows=tuple(
-                    (
-                        row.detachment_id,
-                        row.detachment,
-                        source_detachment_rows[row.detachment_id].force_disposition_id,
-                        source_detachment_rows[row.detachment_id].detachment_point_cost,
-                        source_detachment_rows[row.detachment_id].is_new_for_eleventh,
-                        _detachment_rule_is_supported(row),
-                    )
-                    for row in detachment_support_rows
-                )
-            )
-        )
-    else:
-        lines.extend(
-            _generic_faction_pack_review_markdown(
-                faction_id=faction_row.faction_id,
-                pdf_filename=pdf_record.pdf_filename,
-                package_id=pdf_record.package_id,
-            )
-        )
-    if faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID:
-        lines.extend(("", "</details>", "", "<details><summary>Option inventories</summary>"))
-        lines.extend(
-            emperors_children_semantic_snapshot_markdown(
-                detachment_rows=tuple(
-                    (row.detachment, _detachment_rule_is_supported(row))
-                    for row in detachment_support_rows
-                ),
-                enhancement_rows=tuple(
-                    (
-                        _required_text(row.detachment_name),
-                        row.rule_name,
-                        _coverage_row_is_engine_consumed(row),
-                    )
-                    for row in enhancement_rows
-                ),
-                stratagem_rows=tuple(
-                    (
-                        _required_text(row.detachment_name),
-                        row.rule_name,
-                        _coverage_row_is_engine_consumed(row),
-                    )
-                    for row in stratagem_rows
-                ),
-            )
-        )
-    elif faction_row.faction_id == AELDARI_FACTION_ID:
-        lines.extend(
-            aeldari_semantic_snapshot_markdown(
-                detachment_rows=tuple(
-                    (row.detachment, _detachment_rule_is_supported(row))
-                    for row in detachment_support_rows
-                ),
-                enhancement_rows=tuple(
-                    (
-                        _required_text(row.detachment_name),
-                        row.rule_name,
-                        _coverage_row_is_engine_consumed(row),
-                    )
-                    for row in enhancement_rows
-                ),
-                stratagem_rows=tuple(
-                    (
-                        _required_text(row.detachment_name),
-                        row.rule_name,
-                        _coverage_row_is_engine_consumed(row),
-                    )
-                    for row in stratagem_rows
-                ),
-            )
-        )
-    else:
-        lines.extend(
-            _generic_semantic_snapshot_markdown(
-                detachment_support_rows=detachment_support_rows,
-                detachment_rule_rows=detachment_rule_rows,
-                enhancement_rows=enhancement_rows,
-                stratagem_rows=stratagem_rows,
-                datasheet_support_rows=datasheet_support_rows,
-            )
-        )
-    if is_ec:
-        lines.extend(("", "</details>"))
-    lines.extend(_faction_detachment_rule_support_markdown(detachment_support_rows))
-    if is_ec:
-        lines.extend(("", "<details><summary>Datasheets and historical audits</summary>"))
-    if faction_row.faction_id in reviewed_faction_ids():
-        lines.extend(("", "## Datasheet Source Review", ""))
-        lines.extend(faction_pack_datasheet_review_markdown(faction_row.faction_id))
-    else:
-        lines.extend(
-            _datasheet_source_review_unavailable_markdown(
-                faction_name=faction_row.name,
-                pdf_filename=pdf_record.pdf_filename,
-            )
-        )
-    if faction_row.faction_id == AELDARI_FACTION_ID:
-        lines.extend(aeldari_thirty_nine_k_pro_audit_markdown())
-    elif faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID:
-        review = faction_pack_datasheet_review(EMPERORS_CHILDREN_FACTION_ID)
-        lines.extend(
-            emperors_children_secondary_reference_audit_markdown(
-                review_rows=tuple(
-                    (row.datasheet_id, row.datasheet_name)
-                    for row in review.rows
-                    if row.datasheet_id is not None
-                )
-            )
-        )
-    else:
-        lines.extend(_secondary_reference_audit_unavailable_markdown())
-    lines.extend(
-        _faction_datasheet_support_markdown(
-            faction_row=faction_row,
-            rows=datasheet_support_rows,
-            ability_rows_by_id=ability_rows_by_id,
-        )
-    )
-    runtime_only = _POST_SHOOT_RUNTIME_ONLY.get(faction_row.faction_id)
-    if runtime_only is not None:
-        lines.extend(
-            (
-                "",
-                "### Selected datasheet runtime evidence",
-                "",
-                runtime_only + " The status lasts through the end of the opponent's next turn "
-                "and modifies Move, Advance and Charge. Native tests exercised the rule with "
-                "test-only geometry. Stock deployment still needs a representative height record.",
-            )
-        )
-    if includes_maulerfiend_faction(maulerfiend_support, faction_row.faction_id):
-        lines.extend(
-            maulerfiend_cross_faction_support_markdown(
-                maulerfiend_support,
-                heading_level=3,
-            )
-        )
-    lines.extend(
-        faction_semantic_equivalence_markdown(
-            semantic_audit,
-            faction_id=faction_row.faction_id,
-        )
-    )
-    if is_ec:
-        lines.extend(("", "</details>"))
-    lines.append("")
-    return "\n".join(lines)
-
-
-def _july_source_update_markdown(faction_id: str) -> list[str]:
-    records = tuple(
-        record
-        for record in faction_source_promotion_2026_07.current_source_records()
-        if record.faction_id == faction_id
-    )
-    if len(records) != 1:
-        raise ValueError("Faction support document requires one current source record.")
-    record = records[0]
-    lines = [
-        "",
-        "## July 22, 2026 Source Status",
-        "",
-        f"Current source package: `{record.package_id}`.",
-    ]
-    if faction_id == faction_source_promotion_2026_07.DEATHWATCH_FACTION_ID:
-        lines.extend(
-            (
-                "",
-                (
-                    "Games Workshop published no July successor for Deathwatch. "
-                    "Its June package remains current source evidence."
-                ),
-            )
-        )
-        return lines
-    reviews = tuple(
-        review
-        for review in july_faction_packs_2026_07.delta_ledger().pack_reviews
-        if review.faction_id == faction_id
-    )
-    if len(reviews) != 1:
-        raise ValueError("Faction support document requires one July review row.")
-    lines.extend(
-        (
-            "",
-            (
-                "The structured July delta ledger records the following first-page "
-                "review items. Load support and semantic execution remain separate claims."
-            ),
-            "",
-            "| Review item | Disposition |",
-            "| --- | --- |",
-        )
-    )
-    for item in reviews[0].review_items:
-        lines.append(f"| {_markdown_text(item.name)} | `{_markdown_text(item.disposition)}` |")
-    return lines
-
-
-def _generic_faction_pack_review_markdown(
-    *,
-    faction_id: str,
-    pdf_filename: str,
-    package_id: str,
-) -> list[str]:
-    lines = [
-        "",
-        "## Faction Pack Review",
-        "",
-        (
-            f"The official `{pdf_filename}` source is recorded in structured package "
-            f"`{package_id}`. This review reports source treatment only; executable semantics "
-            "are reported separately below."
-        ),
-    ]
-    if faction_id in reviewed_faction_ids():
-        lines.extend(faction_pack_datasheet_snapshot_markdown(faction_id))
-        return lines
-    lines.extend(
-        (
-            "",
-            "### Unit Datasheet Source Treatments",
-            "",
-            (
-                "A separate predecessor-versus-Faction-Pack treatment manifest has not been "
-                "published for this faction. Per-datasheet source bases remain explicit in the "
-                "component coverage section; this summary does not claim an exhaustive source "
-                "partition."
-            ),
-        )
-    )
-    return lines
-
-
-def _generic_semantic_snapshot_markdown(
-    *,
-    detachment_support_rows: tuple[DetachmentRuleSupportRow, ...],
-    detachment_rule_rows: tuple[Phase17ECoverageRow, ...],
-    enhancement_rows: tuple[Phase17ECoverageRow, ...],
-    stratagem_rows: tuple[Phase17ECoverageRow, ...],
-    datasheet_support_rows: tuple[DatasheetSupportRow, ...],
-) -> list[str]:
-    implemented_detachments = tuple(
-        row.detachment for row in detachment_support_rows if _detachment_rule_is_supported(row)
-    )
-    incomplete_detachments = tuple(
-        row.detachment for row in detachment_support_rows if not _detachment_rule_is_supported(row)
-    )
-    lines = [
-        "",
-        "## Semantic Support Snapshot",
-        "",
-        (
-            "This generated snapshot separates source presence from executable behavior. "
-            "A rule appears in the executable column only when Phase17F evidence records a "
-            "runtime consumer. Datasheet rows summarize component evidence, not selected-game "
-            "playability or certification."
-        ),
-        "",
-        "### Detachments",
-        "",
-        "| Implemented detachment rules | Still needs semantic support |",
-        "| --- | --- |",
-        (
-            f"| {_markdown_line_list(implemented_detachments)} | "
-            f"{_markdown_line_list(incomplete_detachments)} |"
-        ),
-    ]
-    lines.extend(
-        _exact_source_rows_snapshot_markdown(
-            title="Detachment rules",
-            rows=detachment_rule_rows,
-        )
-    )
-    lines.extend(
-        _exact_source_rows_snapshot_markdown(
-            title="Enhancements",
-            rows=enhancement_rows,
-        )
-    )
-    lines.extend(
-        _exact_source_rows_snapshot_markdown(
-            title="Stratagems",
-            rows=stratagem_rows,
-        )
-    )
-    lines.extend(_generic_datasheet_snapshot_markdown(datasheet_support_rows))
-    return lines
-
-
-def _generic_datasheet_snapshot_markdown(
-    rows: tuple[DatasheetSupportRow, ...],
-) -> list[str]:
-    lines = [
-        "",
-        "### Unit Datasheets",
-        "",
-        (
-            "These are historical component-rollup categories rendered with human-facing "
-            "labels. They do not replace the Phase 17O selected-game capability manifest."
-        ),
-        "",
-        "| Component evidence | Datasheets |",
-        "| --- | --- |",
-    ]
-    for status in DATASHEET_SUPPORT_OVERALL_ORDER:
-        matching_names = tuple(
-            _datasheet_label(row)
-            for row in sorted(rows, key=lambda row: (row.datasheet_name.lower(), row.datasheet_id))
-            if row.overall == status
-        )
-        lines.append(
-            f"| {_markdown_text(_datasheet_rollup_label(status))} | "
-            f"{_markdown_line_list(matching_names)} |"
-        )
-    return lines
-
-
-def _datasheet_source_review_unavailable_markdown(
-    *,
-    faction_name: str,
-    pdf_filename: str,
-) -> list[str]:
-    return [
-        "",
-        "## Datasheet Source Review",
-        "",
-        "### Source scope, provenance, and exclusions",
-        "",
-        (
-            f"{_markdown_text(faction_name)} per-datasheet source bases are recorded directly "
-            f"in the component tables derived from `{pdf_filename}`. A separate exhaustive "
-            "predecessor/overlay partition artifact is not currently published, so this section "
-            "does not claim that independent source-review gate."
-        ),
-    ]
-
-
-def _secondary_reference_audit_unavailable_markdown() -> list[str]:
-    return [
-        "",
-        "## Secondary-reference Audit",
-        "",
-        (
-            "No versioned secondary-provider reconciliation is committed for this faction. "
-            "This absence is explicit and makes no support claim; the hashed official source "
-            "artifacts above remain authoritative."
-        ),
-    ]
+        return [
+            (r.group, r.datasheet, status[r.ir_coverage]) for r in ec_report._DATASHEET_REVIEW_ROWS
+        ]
+    if faction_id == AELDARI_FACTION_ID:
+        coverage = aeldari_report.aeldari_datasheet_semantic_coverage()
+        if not by_id.keys() <= {row.datasheet_id for row in coverage.rows}:
+            raise ValueError("Missing Aeldari semantic review.")
+        buckets = {
+            aeldari_report.SEMANTIC_BUCKET_ALL_CONSUMED: "Supported",
+            aeldari_report.SEMANTIC_BUCKET_HOST_NEEDED: "Partial",
+            aeldari_report.SEMANTIC_BUCKET_UNSUPPORTED_IR: "Partial",
+            aeldari_report.SEMANTIC_BUCKET_BRIDGE_BLOCKED: "Missing",
+        }
+        return [
+            (r.group, aeldari_report._current_datasheet_name(r), buckets[r.semantic_bucket])
+            for r in coverage.rows
+        ]
+    result = []
+    for row in review.rows:
+        component = by_id.get(row.datasheet_id) if row.datasheet_id else None
+        status = "Missing"
+        if component and component.overall == DATASHEET_SUPPORT_FULL:
+            status = "Supported"
+        elif (
+            component
+            and component.overall in {DATASHEET_SUPPORT_PARTIAL, DATASHEET_SUPPORT_PLAYABLE}
+        ) or (
+            faction_id in _POST_SHOOT_RUNTIME_ONLY
+            and row.datasheet_id == _POST_SHOOT_RUNTIME_ONLY[faction_id][0]
+        ):
+            status = "Partial"
+        result.append(("", row.datasheet_name, status))
+    return result
 
 
 def _engine_consumed_coverage_row_count(rows: Iterable[Phase17ECoverageRow]) -> int:

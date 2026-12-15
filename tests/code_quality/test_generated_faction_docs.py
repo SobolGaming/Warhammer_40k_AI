@@ -28,6 +28,7 @@ from tools.generate_ability_support_matrix import (
     FACTION_SUPPORT_SECTION_TITLES,
     DatasheetSupportRow,
     _chaos_daemons_datasheet_review_groups,  # pyright: ignore[reportPrivateUsage]
+    _detachment_rule_support_rows_for_faction,  # pyright: ignore[reportPrivateUsage]
     _faction_support_markdown,  # pyright: ignore[reportPrivateUsage]
     _world_eaters_detachment_options,  # pyright: ignore[reportPrivateUsage]
     datasheet_support_rows,
@@ -86,30 +87,29 @@ def test_generated_faction_documents_separate_component_evidence_from_game_suppo
 
     assert "## At a glance" in document
     assert "Partial" in document
+    assert "| Content | Supported | Partial | Missing |" in document
     if filename == "chaos-daemons.md":
-        assert "| Content | Supported | Partial | Missing |" in document
         assert "Full-game support remains unverified" in document
         assert "capability_manifest" in document
         return
-    if filename == "world-eaters.md":
-        assert "**Supported**" in document
-        assert "**Missing**" in document
-    else:
-        assert "Implemented / executable" in document
-        assert "Source-only" in document
+    if filename != "world-eaters.md":
+        assert "capability_manifest" in document
+        assert "Earlier tests" in document
+        assert "Current source package:" not in re.sub(r"<!--.*?-->", "", document)
+        assert "July 22, 2026" not in document
+        assert "Faction Pack Review" not in document
+        assert "<details>" not in document
+        if filename == "emperors-children.md":
+            _verify_december_ec_support(document)
+        return
+    assert "**Supported**" in document
+    assert "**Missing**" in document
     assert "This is not a full-game support claim." in document
     assert "Phase 17O capabilities" in document
-    heading = (
-        "<summary>Datasheet component coverage</summary>"
-        if filename == "world-eaters.md"
-        else "## Datasheet component coverage"
-    )
-    assert heading in document
+    assert "<summary>Datasheet component coverage</summary>" in document
     assert "A `blocked_structured_semantics` label means this audit cannot transfer" in document
     assert "source-local named runtime consumer can still provide execution evidence" in document
     assert "Supported detachments" not in document
-    if filename == "emperors-children.md":
-        _verify_december_ec_support(document)
 
 
 def _verify_december_exact_inventory_and_costs() -> None:
@@ -159,12 +159,32 @@ def _verify_december_ec_support(document: str) -> None:
     _verify_december_carnival_owner_and_capture_drift()
     matrix = (ROOT / "docs/ABILITY_SUPPORT_MATRIX_V2.md").read_text(encoding="utf-8")
     assert "Emperor's Children | 10 | 8 | 0 | 2 | 65 |" in matrix
-    assert "| Detachment rules | 10 | 8 | 0 | 2 |" in document
-    assert "| Enhancements | 34 | 22 | 0 | 12 |" in document
-    assert "| Stratagems | 51 | 34 | 0 | 17 |" in document
+    rules = {
+        row.detachment_id: row
+        for row in _detachment_rule_support_rows_for_faction("emperors-children")
+    }
+    assert {key for key, row in rules.items() if row.documentation == "December v1008 opt-in"} == {
+        "peerless-bladesmen",
+        "rapid-evisceration",
+        "elegant-brutes",
+        "frenzied-host",
+    }
+    host = rules["frenzied-host"]
+    assert "Sustained Hits 1 to Battleline models' attacks until turn end" in host.engine
+    assert "selected to Advance or Fall Back" in host.engine
+    assert "No new HOST restriction" in host.notes
+    assert "Terminators +1 to charge rolls after setup" in rules["elegant-brutes"].engine
+    assert "| [Unit datasheets](#unit-datasheets) | 14 | 4 | 5 |" in document
+    assert "| Chaos Rhino | Chaos Land Raider<br>Heldrake |" in document
+    assert "| Fiends<br>Seekers<br>Shalaxi Helbane |" in document
+    assert "| [Detachments](#detachments) | 8 | 0 | 2 |" in document
+    assert "| [Detachment rules](#detachment-rules) | 9 | 0 | 2 |" in document
+    assert "| [Enhancements](#enhancements) | 22 | 0 | 12 |" in document
+    assert "| [Stratagems](#stratagems) | 34 | 0 | 17 |" in document
     assert "emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf" in document
     assert "MFM v1.7" in document
-    assert document.count("<details>") == document.count("</details>") == 3
+    assert "v1008 opt-in" in document
+    assert "Sensational Performance<br>Master of the Pageant" in document
     for key in (
         "carnival-of-excess",
         "peerless-bladesmen",
@@ -175,41 +195,33 @@ def _verify_december_ec_support(document: str) -> None:
         assert f"https://www.40k.app/1008/factions/{owner}/detachments/{key})" in document
     assert "emperors-children/detachments/carnival-of-excess" not in document
     assert "ON TO THE NEXT<br>" in document
-    assert "ec-additional-detachments.json" in document
-    assert (
-        "| Peerless Bladesmen | Blinding Speed<br>Distortion<br>Faultless Opportunist<br>"
-        "Rise to the Challenge | None |"
-    ) in document
-    assert (
-        "| Peerless Bladesmen | CRUEL BLADESMAN<br>CUT DOWN THE WEAK<br>DEATH ECSTASY<br>"
-        "DEFT PARRY<br>INCESSANT VIOLENCE<br>TERRIFYING SPECTACLE | None |"
-    ) in document
-    assert "| Rapid Evisceration | **Implemented**" in document
-    assert "| Rapid Evisceration | CEASELESS ONSLAUGHT |" in document
     assert "provisional kit geometry" in document
-    assert "ec_detachments_v1008_2026_12_14.ax.json" in document
     assert "slaaneshs-chosen) | 1 | purge-the-foe |" in document
-    for title, count in (("Enhancements", 4), ("Stratagems", 6)):
-        section = document.split(f"### {title}\n", 1)[1].split("\n##", 1)[0]
-        rows = [line for line in section.splitlines() if line.startswith("| Slaanesh's Chosen |")]
-        (chosen,) = rows
-        assert chosen.startswith("| Slaanesh's Chosen | None |")
-        assert chosen.count("<br>") == count - 1
-    assert "65 exact source rows" in document
-    assert "Frenzied Host | Yes | Physical PDF page 3 | `reconnaissance`" in document
-    assert "Sustained Hits 1 to Battleline models' attacks until turn end" in document
-    assert "selected to Advance or Fall Back" in document
-    assert "exclusive HOST" not in document
-    assert "No new HOST restriction" in document
-    assert "Eager to Kill gives Terminators +1 to charge rolls after setup" in document
-    assert document.count("Implemented (v1008 opt-in)") == 2
-    for name in ("Frenzied Host", "Elegant Brutes"):
-        assert f"| {name} | **Implemented**" in document
-        for title, count in (("Enhancements", 2), ("Stratagems", 3)):
-            section = document.split(f"### {title}\n", 1)[1].split("\n##", 1)[0]
-            (row,) = (line for line in section.splitlines() if line.startswith(f"| {name} |"))
-            assert row.count("<br>") == count - 1
-            assert row.endswith(" | None |")
+    assert "| Rapid Evisceration | Mechanised Murder | None | None |" in document
+    assert "| Frenzied Host | Frantic Focus | None | None |" in document
+    assert "| Elegant Brutes | Eager to Kill | None | None |" in document
+    for title, count in (("Enhancements", 2), ("Stratagems", 3)):
+        section = document.split(f"## {title}\n", 1)[1].split("\n##", 1)[0]
+        by_name = {row[0]: row[1:] for row in _table_rows(section)[1:]}
+        for name in ("Frenzied Host", "Elegant Brutes"):
+            supported, partial, missing = by_name[name]
+            assert len(_item_names([supported])) == count
+            assert partial == missing == "None"
+        for card in observed_cards().values():
+            supported, partial, missing = by_name[card.label]
+            choices = (
+                card.enhancement_names
+                if title == "Enhancements"
+                else tuple(n for n, _ in card.stratagem_costs)
+            )
+            assert sorted(_item_names([supported, missing])) == sorted(choices)
+            assert partial == "None"
+            if card.label == "Peerless Bladesmen":
+                assert missing == "None"
+            elif card.label == "Rapid Evisceration" and title == "Stratagems":
+                assert supported == "CEASELESS ONSLAUGHT"
+            else:
+                assert supported == "None"
 
 
 @pytest.mark.parametrize("filename", FACTION_DOCUMENT_FILENAMES)
@@ -221,19 +233,73 @@ def test_generated_faction_documents_share_one_section_structure(
         line.removeprefix("## ") for line in document.splitlines() if line.startswith("## ")
     )
 
+    expected = FACTION_SUPPORT_SECTION_TITLES
+    if filename in {"chaos-daemons.md", "world-eaters.md", "emperors-children.md"}:
+        expected = (*expected[:2], "Playing the December lists", *expected[2:])
+    assert section_titles == expected
     if filename in {"chaos-daemons.md", "world-eaters.md"}:
-        assert section_titles == (
-            "At a glance",
-            "Source",
-            "Playing the December lists",
-            "Detachments",
-            "Detachment rules",
-            "Enhancements",
-            "Stratagems",
-            "Unit datasheets",
+        return
+    faction_id = filename.removesuffix(".md")
+    rules = _detachment_rule_support_rows_for_faction(faction_id)
+    detachments = _table_rows(document.split("## Detachments\n", 1)[1].split("\n## ", 1)[0])
+    for cell, status in zip(detachments[1], ("Full", "Partial", "None"), strict=True):
+        assert sorted(_item_names([cell])) == sorted(
+            r.detachment for r in rules if r.overall == status
         )
+    source = document.split("## Source\n", 1)[1].split("\n## ", 1)[0]
+    if filename.removesuffix(".md") in {
+        "adeptus-custodes",
+        "black-templars",
+        "blood-angels",
+        "dark-angels",
+        "deathwatch",
+        "orks",
+        "space-marines",
+        "space-wolves",
+    }:
+        assert "en-gb/downloads/warhammer-40000/" in source
+        assert "has not been verified" in source
     else:
-        assert section_titles == FACTION_SUPPORT_SECTION_TITLES
+        assert "https://assets.warhammer-community.com/eng_09-12_" in source
+        assert ".pdf)" in source
+    overview = _table_rows(document.split("## Source", 1)[0])[1:]
+    assert len(overview) == 5
+    for title, (link, *counts) in zip(expected[-5:], overview, strict=True):
+        assert link == f"[{title}](#{title.lower().replace(' ', '-')})"
+        section = document.split(f"## {title}\n", 1)[1].split("\n## ", 1)[0]
+        rows = _table_rows(section)
+        if not rows:
+            assert title in {"Enhancements", "Stratagems"}
+            assert filename in {
+                "black-templars.md",
+                "blood-angels.md",
+                "dark-angels.md",
+                "deathwatch.md",
+                "space-wolves.md",
+            }
+            assert counts == ["—"] * 3
+            assert "No reviewed inventory" in section
+            continue
+        assert rows[0][-3:] == ["Supported", "Partial", "Missing"]
+        actual = [len(_item_names([row[index] for row in rows[1:]])) for index in (-3, -2, -1)]
+        assert actual == list(map(int, counts))
+        if title == "Unit datasheets":
+            review = faction_pack_datasheet_review(filename.removesuffix(".md"))
+            if faction_id not in {"emperors-children", "aeldari"}:
+                names = _item_names([cell for row in rows[1:] for cell in row[-3:]])
+                assert sorted(names) == sorted(r.datasheet_name for r in review.rows)
+                partials = _item_names([row[-2] for row in rows[1:]])
+                assert sorted(partials) == sorted(
+                    {
+                        "orks": ["Rukkatrukk Squigbuggy"],
+                        "adeptus-mechanicus": ["Corpuscarii Electro-priests"],
+                        "tyranids": ["Barbgaunts"],
+                        "chaos-space-marines": ["Defiler", "Maulerfiend"],
+                        "thousand-sons": ["Defiler", "Maulerfiend"],
+                        "death-guard": ["Defiler"],
+                    }.get(faction_id, [])
+                )
+            assert sum(actual) == len(review.rows)
 
 
 def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
