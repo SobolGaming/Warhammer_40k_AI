@@ -44,6 +44,26 @@
         }
       }
     },
+    "ci/quality_shards/all.txt": {
+      "before_sha256": "17f898940611481ce413baa35df5ba3b3f8a0225108c7fe16dd41ceba2ee8b19",
+      "after_sha256": "df0a8d02ea30e8fa49866c57f7ef1c95b8567c7134010c32656356b4b23baadf",
+      "owners": {
+        "@document": {
+          "before": "17f898940611481ce413baa35df5ba3b3f8a0225108c7fe16dd41ceba2ee8b19",
+          "after": "df0a8d02ea30e8fa49866c57f7ef1c95b8567c7134010c32656356b4b23baadf"
+        }
+      }
+    },
+    "ci/quality_shards/shard-4.txt": {
+      "before_sha256": "9dbded516451a701e9f214cfe77d75672007909faf1c055216d71c64f2c215d7",
+      "after_sha256": "94dcb80df3c8a0f5fd67128f219731f727f099d8ba8446ad049cca774419616b",
+      "owners": {
+        "@document": {
+          "before": "9dbded516451a701e9f214cfe77d75672007909faf1c055216d71c64f2c215d7",
+          "after": "94dcb80df3c8a0f5fd67128f219731f727f099d8ba8446ad049cca774419616b"
+        }
+      }
+    },
     "docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md": {
       "before_sha256": "e6c9bce4337fbb216519a19832a5ad39e9d9f7905913f7f5bf649b7624d5c5c1",
       "after_sha256": "990c06fcc822ec6f0191191bcc5ef8a29220e968fae9d61375fff0f77da77d2a",
@@ -221,6 +241,16 @@
           "after": "7c2b839c904ec5b63c5eb6b2e86ba858df72f787cb3d4a06795b77df1bbc9587"
         }
       }
+    },
+    "tests/rules/section07/coverage.json": {
+      "before_sha256": "37b9ba7157359b2d2fc9b1cf60c05a8d9c29a456ce3f887271309861fcd372a2",
+      "after_sha256": "c2cb2f2b26df9c4cb903ca96a2aa0a8268eccf3db07095131cfcea8667c6d376",
+      "owners": {
+        "@document": {
+          "before": "37b9ba7157359b2d2fc9b1cf60c05a8d9c29a456ce3f887271309861fcd372a2",
+          "after": "c2cb2f2b26df9c4cb903ca96a2aa0a8268eccf3db07095131cfcea8667c6d376"
+        }
+      }
     }
   },
   "rows": {
@@ -256,6 +286,22 @@
       "operations": [],
       "selected_families": [],
       "rationale": "Document the owner-approved CI limits and aggregate branch coverage floor.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "ci/quality_shards/all.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Synchronize the admitted quality inventory with the seven collected CI deadline boundary cases.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "ci/quality_shards/shard-4.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Synchronize the admitted quality inventory with the seven collected CI deadline boundary cases.",
       "source_obligation": null,
       "unchanged_work": null
     },
@@ -390,6 +436,16 @@
       "rationale": "Check the revised hosted limits, coverage gate or enclosing workflow guard in test_section08_native_mission_source.py.",
       "source_obligation": "Approve successful covered jobs through 2700 seconds, terminate only above 3000 seconds and require 72 percent combined branch coverage.",
       "unchanged_work": "Only the quality regression changes. Runtime and performance observation boundaries remain unchanged."
+    },
+    "tests/rules/section07/coverage.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "qualification40-exact-b6886d3bc2fb1ca4"
+      ],
+      "selected_families": [],
+      "rationale": "Refresh the current pyproject.toml SHA-256 for the approved 72 percent combined branch coverage floor.",
+      "source_obligation": "Authenticate the current configuration while preserving all historical source and assertion bindings.",
+      "unchanged_work": "Only the current configuration digest changes. Historical authenticated inputs, source captures, rule semantics and performance workloads are unchanged."
     }
   },
   "milestone": "ordinary",
