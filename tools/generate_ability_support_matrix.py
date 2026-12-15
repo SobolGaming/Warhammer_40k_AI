@@ -3385,6 +3385,11 @@ def _support_counts(sections: tuple[tuple[str, str, list[tuple[str, str, str]]],
         "| --- | ---: | ---: | ---: |",
     ]
     for title, _, entries in sections:
+        if not entries:
+            lines.append(
+                f"| [{title}](#{title.lower().replace(' ', '-')}) | \u2014 | \u2014 | \u2014 |"
+            )
+            continue
         counts = [
             sum(s == label for _, _, s in entries) for label in ("Supported", "Partial", "Missing")
         ]
@@ -3882,6 +3887,331 @@ def _world_eaters_datasheet_tables(
     return overview, detailed["World Eaters"], detailed["Khorne daemons"], units
 
 
+def _compact_faction_guide(
+    faction_row: faction_detachments_2026_27.SourceFactionRow,
+    pdf_record: faction_coverage_2026_27.Phase17EFactionPdfRecord,
+    detachment_support_rows: tuple[DetachmentRuleSupportRow, ...],
+    detachment_rule_rows: tuple[Phase17ECoverageRow, ...],
+    enhancement_rows: tuple[Phase17ECoverageRow, ...],
+    stratagem_rows: tuple[Phase17ECoverageRow, ...],
+    datasheet_support_rows: tuple[DatasheetSupportRow, ...],
+) -> str:
+    if TYPE_CHECKING or __package__:
+        from tools import aeldari_support_report as aeldari_report
+        from tools import emperors_children_support_report as ec_report
+    else:
+        import aeldari_support_report as aeldari_report
+        import emperors_children_support_report as ec_report
+
+    faction_id = faction_row.faction_id
+    statuses = {"Full": "Supported", "Partial": "Partial", "None": "Missing"}
+    detachments = [("", d.detachment, statuses[d.overall]) for d in detachment_support_rows]
+    by_id = {d.detachment_id: d for d in detachment_support_rows}
+    if {r.detachment_id for r in detachment_rule_rows} != by_id.keys():
+        raise ValueError(f"Detachment rule inventory drift for {faction_id}.")
+    rules: list[tuple[str, str, str]] = []
+    if faction_id == AELDARI_FACTION_ID:
+        # One coverage slot can represent more than one named rule.
+        for labels, status in (
+            (aeldari_report._SUPPORTED_DETACHMENT_RULE_NAMES, "Supported"),
+            (aeldari_report._UNSUPPORTED_DETACHMENT_RULE_NAMES, "Missing"),
+        ):
+            for label in labels:
+                owner, name = label.split(" \u2014 ", 1)
+                rules.append((owner, name, status))
+        if {(d.detachment, statuses[d.overall]) for d in detachment_support_rows} != {
+            (owner, status) for owner, _, status in rules
+        }:
+            raise ValueError("Aeldari rule evidence differs from the detachment inventory.")
+    else:
+        for rule in detachment_rule_rows:
+            d = by_id[_required_text(rule.detachment_id)]
+            names: tuple[str, ...] = (rule.rule_name,)
+            if faction_id == EMPERORS_CHILDREN_FACTION_ID:
+                names = ec_report._DETACHMENT_CONTENT_BY_ID.get(d.detachment_id, (names, (), ()))[0]
+                names = {
+                    "peerless-bladesmen": ("Exquisite Swordsmanship",),
+                    "rapid-evisceration": ("Mechanised Murder",),
+                }.get(d.detachment_id, names)
+            rules.extend((d.detachment, name, statuses[d.overall]) for name in names)
+
+    enhancements = _guide_options(enhancement_rows)
+    stratagems = _guide_options(stratagem_rows)
+    notes: list[str] = []
+    if faction_id == EMPERORS_CHILDREN_FACTION_ID:
+        source = ec_report.december_source_summary(
+            tuple((d.detachment_id, d.detachment) for d in detachment_support_rows)
+        )
+        _ec_guide_options(enhancements, stratagems)
+        notes = [
+            "## Playing the December lists",
+            "",
+            "Elegant Brutes, Frenzied Host, Peerless Bladesmen and Rapid Evisceration "
+            "require the v1008 opt-in. The daemon allies below still lack catalog support.",
+            "",
+            *source[
+                source.index(
+                    "| December detachment | DP | Force dispositions | Executable here |"
+                ) :
+            ],
+        ]
+        source_line = (
+            source[0] + " · [Additional v1008 cards](../../src/warhammer40k_core/rules/"
+            "source_packages/warhammer_40000_11th/december_2026/ec-additional-detachments.json)"
+        )
+    elif pack := _december_pack_filename(faction_id):
+        source_line = (
+            f"[{faction_row.name} faction pack, 9 December 2026]"
+            f"(https://assets.warhammer-community.com/{pack})."
+        )
+    else:
+        source_line = (
+            "[Warhammer Community downloads](https://www.warhammer-community.com/"
+            "en-gb/downloads/warhammer-40000/). A current standalone faction pack "
+            "has not been verified."
+        )
+    if faction_id in _POST_SHOOT_RUNTIME_ONLY:
+        notes = [_POST_SHOOT_RUNTIME_ONLY[faction_id]]
+
+    sections = (
+        ("Detachments", "", detachments),
+        ("Detachment rules", "Detachment", rules),
+        ("Enhancements", "Detachment", sorted(enhancements)),
+        ("Stratagems", "Detachment", sorted(stratagems)),
+        (
+            "Unit datasheets",
+            "Group" if faction_id in {AELDARI_FACTION_ID, EMPERORS_CHILDREN_FACTION_ID} else "",
+            _guide_units(faction_id, datasheet_support_rows),
+        ),
+    )
+    lines = [
+        f"# {faction_row.name} support",
+        "",
+        f"Generated by `{GENERATED_BY_COMMAND}`.",
+        _source_comment(pdf_record),
+        "",
+        "## At a glance",
+        "",
+        *_support_counts(sections),
+        "",
+        "**Supported** covers reviewed rules. **Partial** marks limited execution or "
+        "interaction gaps. **Missing** means blocked or no verified support. "
+        "Detachments are rated on their rules. Units are rated on reviewed abilities "
+        "and components. Check the session's `capability_manifest` for roster and game support.",
+        "",
+        "## Source",
+        "",
+        source_line,
+        "",
+        "Counts cover reviewed entries only. Unnamed rules count once per detachment. "
+        "Earlier tests have not all been repeated against current releases.",
+    ]
+    if notes:
+        lines.extend(("", *notes))
+    for title, heading, entries in sections:
+        lines.extend(("", f"## {title}", ""))
+        if entries:
+            lines.extend(_support_status_table(heading, entries))
+        else:
+            lines.append("No reviewed inventory is available for this category.")
+    return "\n".join((*lines, ""))
+
+
+def _december_pack_filename(faction_id: str) -> str | None:
+    # English faction-packs category on Warhammer Community. Match title, not slug
+    # (the Drukhari and Leagues of Votann records share a slug). Checked 15 Dec 2026.
+    return {
+        "adepta-sororitas": (
+            "eng_09-12_warhammer_40000_faction_pack_adepta_sororitas-brgttadtnd-o7uqj1145n.pdf"
+        ),
+        "adeptus-mechanicus": (
+            "eng_09-12_warhammer_40000_faction_pack_adeptus_mechanicus-xoeetyfxlh-cecjoqfmx0.pdf"
+        ),
+        "aeldari": ("eng_09-12_warhammer_40000_faction_pack_aeldari-zpmzj7sm3z-unipcf0jh5.pdf"),
+        "astra-militarum": (
+            "eng_09-12_warhammer_40000_faction_pack_astra_militarum-o8vxvu0qv9-wfeykk95wd.pdf"
+        ),
+        "chaos-knights": (
+            "eng_09-12_warhammer_40000_faction_pack_chaos_knights-bhrr78q4tc-a8ipwgohad.pdf"
+        ),
+        "chaos-space-marines": (
+            "eng_09-12_warhammer_40000_faction_pack_chaos_space_marines-ogecatfbce-zfeeb9fpbp.pdf"
+        ),
+        "death-guard": (
+            "eng_09-12_warhammer_40000_faction_pack_death_guard-htbogv6ded-qlv3ptlitn.pdf"
+        ),
+        "drukhari": ("eng_09-12_warhammer_40000_faction_pack_drukhari-mku1rj8bdw-vipevrhlyd.pdf"),
+        "genestealer-cults": (
+            "eng_09-12_warhammer_40000_faction_pack_genestealer_cults-3kpytoxbg1-lewrrquitj.pdf"
+        ),
+        "grey-knights": (
+            "eng_09-12_warhammer_40000_faction_pack_grey_knights-r8eqv1lhwz-eowsyoemht.pdf"
+        ),
+        "imperial-agents": (
+            "eng_09-12_warhammer_40000_faction_pack_imperial_agents-a078mjjkhs-7aqwf9mpbr.pdf"
+        ),
+        "imperial-knights": (
+            "eng_09-12_warhammer_40000_faction_pack_imperial_knights-wo4czeuoum-h6blilf4a0.pdf"
+        ),
+        "leagues-of-votann": (
+            "eng_09-12_warhammer_40000_faction_pack_leagues_of_votann-vz9hxjarxv-jbt8fzanu4.pdf"
+        ),
+        "necrons": ("eng_09-12_warhammer_40000_faction_pack_necrons-pkiznjz5rf-w2rh5jkc5r.pdf"),
+        "tau-empire": (
+            "eng_09-12_warhammer_40000_faction_pack_tau_empire-5nj5glatuz-4sghjd4hlq.pdf"
+        ),
+        "thousand-sons": (
+            "eng_09-12_warhammer_40000_faction_pack_thousand_sons-9luon1qxnc-5upbggcjr3.pdf"
+        ),
+        "tyranids": ("eng_09-12_warhammer_40000_faction_pack_tyranids-yy7qi2avxd-rbuenp5xtj.pdf"),
+    }.get(faction_id)
+
+
+def _guide_options(rows: tuple[Phase17ECoverageRow, ...]) -> list[tuple[str, str, str]]:
+    return [
+        (
+            _required_text(r.detachment_name),
+            r.rule_name,
+            "Supported" if _coverage_row_is_engine_consumed(r) else "Missing",
+        )
+        for r in rows
+    ]
+
+
+def _ec_guide_options(
+    enhancements: list[tuple[str, str, str]], stratagems: list[tuple[str, str, str]]
+) -> None:
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        ec_additional_v1008 as ec,
+    )
+
+    # The two December packs and Chosen are absent from the base option inventory.
+    if TYPE_CHECKING or __package__:
+        from tools import emperors_children_support_report as ec_report
+        from tools.emperors_children_december_inventory import observed_cards
+    else:
+        import emperors_children_support_report as ec_report
+        from emperors_children_december_inventory import observed_cards
+
+    counts = ec_report.december_card_counts()
+    cards = observed_cards()
+    for rows, added, chosen, expected, supported in (
+        (
+            enhancements,
+            ec_report.EC_DECEMBER_ENHANCEMENTS,
+            ec_report.chosen_source_options()[0],
+            counts[1],
+            {"Peerless Bladesmen": {key.replace("-", " ") for key in ec.PEERLESS_ENHANCEMENTS}},
+        ),
+        (
+            stratagems,
+            ec_report.EC_DECEMBER_STRATAGEMS,
+            ec_report.chosen_source_options()[1],
+            counts[2],
+            {
+                "Peerless Bladesmen": {c.name.lower() for c in ec.PEERLESS_CARDS},
+                "Rapid Evisceration": {c.name.lower() for c in ec.RAPID_CARDS},
+            },
+        ),
+    ):
+        before = sum(status == "Supported" for _, _, status in rows)
+        new_groups = {d for d, _, _ in added} | {"Slaanesh's Chosen"}
+        if any(name in new_groups for name, _, _ in rows):
+            raise ValueError("Overlapping December option inventories.")
+        if any(
+            status != "Missing" and d in {c.label for c in cards.values()} for d, _, status in rows
+        ):
+            raise ValueError("Reconcile newly consumed December options.")
+        rows.extend((d, n, "Supported" if ok else "Missing") for d, n, ok in added)
+        rows.extend(("Slaanesh's Chosen", n, "Missing") for n in chosen)
+        for i, (d, n, status) in enumerate(rows):
+            if (d, n) == ("Rapid Evisceration", "ONTO THE NEXT"):
+                n = "ON TO THE NEXT"
+            rows[i] = (d, n, "Supported" if n.lower() in supported.get(d, set()) else status)
+        for card in cards.values():
+            names = (
+                card.enhancement_names
+                if rows is enhancements
+                else tuple(n for n, _ in card.stratagem_costs)
+            )
+            if sorted(n for d, n, _ in rows if d == card.label) != sorted(names):
+                raise ValueError(f"December options changed for {card.label}.")
+        if sum(s == "Supported" for _, _, s in rows) != before + expected:
+            raise ValueError("December consumer counts changed.")
+
+
+def _guide_units(
+    faction_id: str, components: tuple[DatasheetSupportRow, ...]
+) -> list[tuple[str, str, str]]:
+    if TYPE_CHECKING or __package__:
+        from tools import aeldari_datasheet_semantic_coverage as ae
+        from tools import aeldari_support_report as aeldari_report
+        from tools import emperors_children_support_report as ec_report
+    else:
+        import aeldari_datasheet_semantic_coverage as ae
+        import aeldari_support_report as aeldari_report
+        import emperors_children_support_report as ec_report
+
+    review = faction_pack_datasheet_review(faction_id)
+    by_id = {r.datasheet_id: r for r in components}
+    ids = {r.datasheet_id for r in review.rows if r.datasheet_id is not None}
+    if len(by_id) != len(components) or not by_id.keys() <= ids:
+        raise ValueError(f"Unmatched component evidence for {faction_id}.")
+    if faction_id == EMPERORS_CHILDREN_FACTION_ID:
+        ec_report.emperors_children_datasheet_support_markdown(
+            review_rows=tuple(
+                (r.datasheet_id, r.datasheet_name, r.treatment.value, r.pdf_page_reference)
+                for r in review.rows
+                if r.datasheet_id is not None
+            ),
+            generated_support_datasheet_ids=frozenset(by_id),
+        )
+        ec_status = {
+            "All consumed": "Supported",
+            "December opt-in": "Partial",
+            "Bridge/catalog blocked": "Missing",
+            "All known ability semantics consumed; catalog blocked": "Partial",
+        }
+        return [
+            (r.group, r.datasheet, ec_status[r.ir_coverage])
+            for r in ec_report._DATASHEET_REVIEW_ROWS
+        ]
+    if faction_id == AELDARI_FACTION_ID:
+        aeldari_datasheet_support_markdown(support_rows_by_datasheet_id=by_id)
+        coverage = ae.aeldari_datasheet_semantic_coverage()
+        if not by_id.keys() <= {row.datasheet_id for row in coverage.rows}:
+            raise ValueError("Missing Aeldari semantic review.")
+        buckets = {
+            ae.SEMANTIC_BUCKET_ALL_CONSUMED: "Supported",
+            ae.SEMANTIC_BUCKET_HOST_NEEDED: "Partial",
+            ae.SEMANTIC_BUCKET_UNSUPPORTED_IR: "Partial",
+            ae.SEMANTIC_BUCKET_BRIDGE_BLOCKED: "Missing",
+        }
+        return [
+            (r.group, aeldari_report._current_datasheet_name(r), buckets[r.semantic_bucket])
+            for r in coverage.rows
+        ]
+    result = []
+    for row in review.rows:
+        component = by_id.get(row.datasheet_id) if row.datasheet_id else None
+        status = "Missing"
+        if component and component.overall == DATASHEET_SUPPORT_FULL:
+            status = "Supported"
+        elif (
+            component
+            and component.overall in {DATASHEET_SUPPORT_PARTIAL, DATASHEET_SUPPORT_PLAYABLE}
+        ) or (
+            faction_id in _POST_SHOOT_RUNTIME_ONLY
+            and row.datasheet_id
+            == {"orks": "000001542", "tyranids": "000002686", "adeptus-mechanicus": "000000844"}[
+                faction_id
+            ]
+        ):
+            status = "Partial"
+        result.append(("", row.datasheet_name, status))
+    return result
+
+
 def _faction_support_markdown(
     faction_row: faction_detachments_2026_27.SourceFactionRow,
     *,
@@ -3890,7 +4220,9 @@ def _faction_support_markdown(
     leader_attachment_evidence_datasheet_ids: frozenset[str],
     semantic_audit: CrossSourceSemanticAudit,
     maulerfiend_support: MaulerfiendCrossFactionSupportPayload,
+    audit: bool = False,
 ) -> str:
+    """Render the player guide by default, retaining the detailed evidence view for audits."""
     pdf_record = _faction_pdf_record(faction_row.faction_id)
     coverage_rows = tuple(
         row
@@ -3934,6 +4266,16 @@ def _faction_support_markdown(
             datasheet_support_rows=datasheet_support_rows,
             ability_rows_by_id=ability_rows_by_id,
             semantic_audit=semantic_audit,
+        )
+    if not audit:
+        return _compact_faction_guide(
+            faction_row,
+            pdf_record,
+            detachment_support_rows,
+            detachment_rule_rows,
+            enhancement_rows,
+            stratagem_rows,
+            datasheet_support_rows,
         )
     exact_rows = (*enhancement_rows, *stratagem_rows)
     engine_consumed_row_count = _engine_consumed_coverage_row_count(
