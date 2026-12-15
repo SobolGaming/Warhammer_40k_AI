@@ -3386,7 +3386,9 @@ def _support_counts(sections: tuple[tuple[str, str, list[tuple[str, str, str]]],
     ]
     for title, _, entries in sections:
         if not entries:
-            lines.append(f"| [{title}](#{title.lower().replace(' ', '-')}) | - | - | - |")
+            lines.append(
+                f"| [{title}](#{title.lower().replace(' ', '-')}) | \u2014 | \u2014 | \u2014 |"
+            )
             continue
         counts = [
             sum(s == label for _, _, s in entries) for label in ("Supported", "Partial", "Missing")
