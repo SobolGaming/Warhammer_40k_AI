@@ -46112,7 +46112,10 @@
         "_check_final_planner_constraints",
         "_check_rapid_distribution",
         "_check_shard_11_distribution",
-        "_shard_11_transfers"
+        "_shard_11_transfers",
+        "court_collision",
+        "court_priority",
+        "_check_court_distribution"
       ],
       "families": [],
       "mandatory": true,

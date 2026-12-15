@@ -173,12 +173,17 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
 
     if shard_id and os.environ.get("BEHAVIORAL_EXPECTED_NODES"):
         from scripts.build_test_shards import duration_worksteal_order
-        from scripts.live_behavioral_shards import case_weights, timing_hints
+        from scripts.live_behavioral_shards import case_weights, court_priority, timing_hints
 
         nodes = tuple(item.nodeid for item in items)
         hints = timing_hints(Path(explicit_profile) if explicit_profile else default_profile)
         weighted = duration_worksteal_order(
-            nodes, workers=workers, selector_seconds=case_weights(nodes, hints)
+            nodes,
+            workers=workers,
+            selector_seconds=case_weights(nodes, hints),
+            priority=court_priority(config.args, nodes, hints, workers)
+            if shard_id == "12"
+            else None,
         )
         items[:] = [items[index] for index in weighted]
         return
