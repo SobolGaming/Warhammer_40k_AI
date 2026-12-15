@@ -121,6 +121,30 @@ class PhysicalModelAuthority:
             )
 
 
+def _reserve_creations(
+    state: GameState, events: tuple[EventRecord, ...], decisions: tuple[DecisionRecord, ...]
+) -> dict[int, tuple[str, ...]]:
+    """Use the paid handler occurrence, never the subsequent placement, as first presence."""
+    from warhammer40k_core.engine.objective_control_replacement_history import replacement_orders
+
+    orders = replacement_orders(state, events, decisions)
+    if not orders:
+        return {}
+    created = {
+        orders[unit.unit_instance_id]: unit.own_model_ids()
+        for army in state.army_definitions
+        for unit in army.units
+        if unit.unit_instance_id in orders
+    }
+    if len(created) != len(orders):
+        raise GameLifecycleError("Physical replacement inventory drifted.")
+    return created
+
+
+def _pending_models(creations: dict[int, tuple[str, ...]], index: int) -> frozenset[str]:
+    return frozenset(mid for order, ids in creations.items() if order >= index for mid in ids)
+
+
 def physical_model_authority_before_event(
     *,
     state: GameState,
@@ -183,7 +207,9 @@ def physical_model_authority_before_event(
     destruction_by_id = _primary_unit_destruction_by_id(state=state)
     departure_by_id = _primary_battlefield_departure_by_id(state=state)
     no_trigger_destroyed_departure_ids = _no_trigger_destroyed_departure_ids(state=state)
+    creations = _reserve_creations(state, event_records, decision_records)
     before = _physical_authority_before_event(
+        creations=creations,
         state=state,
         event_records=event_records,
         event_index=event_index,
@@ -198,16 +224,18 @@ def physical_model_authority_before_event(
         no_trigger_destroyed_departure_ids=no_trigger_destroyed_departure_ids,
         embark_movement_completions=embark_movement_completions,
     )
-    if not frozenset(before) <= current_model_ids:
+    pending = _pending_models(creations, event_index)
+    if not frozenset(before) <= current_model_ids - pending:
         raise GameLifecycleError("Physical event-bound model inventory drifted.")
     replay_start_index = event_index
     forward_anchor = _forward_scoring_commit_anchor_or_none(
+        creations=creations,
         state=state,
         event_records=event_records,
         event_index=event_index,
         expected_game_id=state.game_id,
         expected_battlefield_id=_current_battlefield_id(state=state),
-        allowed_model_ids=current_model_ids,
+        allowed_model_ids=current_model_ids - pending,
         initial_model_ids=initial_model_ids,
         model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
         starting_wounds_by_model_id=starting_wounds_by_model_id,
@@ -246,6 +274,9 @@ def physical_model_authority_before_event(
         )
     }
     for model_instance_id, current_authority in current.items():
+        # These models enter during forward replay, never from the terminal roster.
+        if model_instance_id in pending:
+            continue
         prior = before.get(model_instance_id)
         if (
             prior is not None
@@ -261,6 +292,8 @@ def physical_model_authority_before_event(
         before[model_instance_id] = current_authority
     later = _physical_authority_by_model(
         event_records[replay_start_index:],
+        creations=creations,
+        start_index=replay_start_index,
         event_history=event_records,
         initial=before,
         model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
@@ -270,6 +303,8 @@ def physical_model_authority_before_event(
         no_trigger_destroyed_departure_ids=no_trigger_destroyed_departure_ids,
         embark_movement_completions=embark_movement_completions,
     )
+    if frozenset(later) != current_model_ids:
+        raise GameLifecycleError("Physical event-bound terminal inventory drifted.")
     for model_instance_id, authority in later.items():
         terminal_authority = current.get(model_instance_id)
         if terminal_authority is None:
@@ -305,6 +340,7 @@ def physical_model_authority_before_event(
 
 def _forward_scoring_commit_anchor_or_none(
     *,
+    creations: dict[int, tuple[str, ...]],
     state: GameState,
     event_records: tuple[EventRecord, ...],
     event_index: int,
@@ -332,7 +368,7 @@ def _forward_scoring_commit_anchor_or_none(
         event_records[event_index:],
         start=event_index,
     ):
-        if _physical_authority_by_model(
+        if anchor_index in creations or _physical_authority_by_model(
             (event,),
             event_history=event_records,
             model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
@@ -465,11 +501,14 @@ def validate_primary_mission_boundary_physical_authority(
     no_trigger_destroyed_departure_ids = _no_trigger_destroyed_departure_ids(state=state)
     if not initial_model_ids <= current_model_ids:
         raise GameLifecycleError("Primary mission initial model inventory drifted.")
-    before = _physical_authority_before_checkpoint(
+    creations = _reserve_creations(state, event_records, decision_records)
+    before = _physical_authority_before_event(
+        creations=creations,
         state=state,
         event_records=event_records,
-        checkpoint_index=checkpoint_index,
-        checkpoint=checkpoint,
+        event_index=checkpoint_index,
+        expected_game_id=checkpoint.game_id,
+        expected_battlefield_id=checkpoint.battlefield_id,
         allowed_model_ids=current_model_ids,
         initial_model_ids=initial_model_ids,
         model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
@@ -483,12 +522,14 @@ def validate_primary_mission_boundary_physical_authority(
         checkpoint=checkpoint,
         expected_game_id=state.game_id,
         expected_battlefield_id=_current_battlefield_id(state=state),
-        allowed_model_ids=current_model_ids,
+        allowed_model_ids=current_model_ids - _pending_models(creations, checkpoint_index),
         required_model_ids=frozenset(before) | initial_model_ids,
     )
     later_records = event_records[checkpoint_index + 1 :]
     later = _physical_authority_by_model(
         later_records,
+        creations=creations,
+        start_index=checkpoint_index + 1,
         event_history=event_records,
         initial=checkpoint_authority,
         model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
@@ -551,6 +592,8 @@ def _physical_authority_by_model(
     *,
     event_history: tuple[EventRecord, ...],
     initial: dict[str, _PhysicalAuthority] | None = None,
+    creations: dict[int, tuple[str, ...]] | None = None,
+    start_index: int = 0,
     model_ids_by_rules_unit_id: dict[str, tuple[str, ...]] | None = None,
     starting_wounds_by_model_id: dict[str, int] | None = None,
     destruction_by_id: dict[str, PrimaryUnitDestructionState] | None = None,
@@ -565,7 +608,16 @@ def _physical_authority_by_model(
     )
     applied_fall_back_transitions: dict[tuple[str, str], BattlefieldTransitionBatch] = {}
     applied_direct_mortal_wound_damage: dict[str, set[DamageApplication]] = {}
-    for event in event_records:
+    for index, event in enumerate(event_records, start_index):
+        if creations and index in creations:
+            for model_id in creations[index]:
+                if model_id in authority:
+                    raise GameLifecycleError("Physical model predates its replacement receipt.")
+                wounds = _starting_wounds_for_initial_placement(
+                    model_instance_id=model_id,
+                    starting_wounds_by_model_id=starting_wounds_by_model_id,
+                )
+                authority[model_id] = _PhysicalAuthority("reserves", None, wounds)
         damage_snapshot = physical_mortal_wound_damage_snapshot_from_event(
             event, event_records=event_history
         )
@@ -687,40 +739,9 @@ def _apply_destroyed_transport_disembark_omitted_model_destruction(
         )
 
 
-def _physical_authority_before_checkpoint(
-    *,
-    state: GameState,
-    event_records: tuple[EventRecord, ...],
-    checkpoint_index: int,
-    checkpoint: PrimaryMissionBoundaryCheckpoint,
-    allowed_model_ids: frozenset[str],
-    initial_model_ids: frozenset[str],
-    model_ids_by_rules_unit_id: dict[str, tuple[str, ...]],
-    starting_wounds_by_model_id: dict[str, int],
-    destruction_by_id: dict[str, PrimaryUnitDestructionState],
-    departure_by_id: dict[str, PrimaryBattlefieldDepartureState],
-    no_trigger_destroyed_departure_ids: frozenset[str],
-    embark_movement_completions: tuple[EmbarkMovementCompletion, ...],
-) -> dict[str, _PhysicalAuthority]:
-    return _physical_authority_before_event(
-        state=state,
-        event_records=event_records,
-        event_index=checkpoint_index,
-        expected_game_id=checkpoint.game_id,
-        expected_battlefield_id=checkpoint.battlefield_id,
-        allowed_model_ids=allowed_model_ids,
-        initial_model_ids=initial_model_ids,
-        model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
-        starting_wounds_by_model_id=starting_wounds_by_model_id,
-        destruction_by_id=destruction_by_id,
-        departure_by_id=departure_by_id,
-        no_trigger_destroyed_departure_ids=no_trigger_destroyed_departure_ids,
-        embark_movement_completions=embark_movement_completions,
-    )
-
-
 def _physical_authority_before_event(
     *,
+    creations: dict[int, tuple[str, ...]],
     state: GameState,
     event_records: tuple[EventRecord, ...],
     event_index: int,
@@ -756,6 +777,8 @@ def _physical_authority_before_event(
             continue
         authority = _physical_authority_by_model(
             event_records[segment_start:prior_index],
+            creations=creations,
+            start_index=segment_start,
             event_history=event_records,
             initial=authority,
             model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
@@ -769,7 +792,7 @@ def _physical_authority_before_event(
             checkpoint=prior_checkpoint,
             expected_game_id=expected_game_id,
             expected_battlefield_id=expected_battlefield_id,
-            allowed_model_ids=allowed_model_ids,
+            allowed_model_ids=allowed_model_ids - _pending_models(creations, prior_index),
             required_model_ids=frozenset(authority) | initial_model_ids,
         )
         for row in prior_checkpoint.model_states:
@@ -784,6 +807,8 @@ def _physical_authority_before_event(
         segment_start = prior_index + 1
     return _physical_authority_by_model(
         event_records[segment_start:event_index],
+        creations=creations,
+        start_index=segment_start,
         event_history=event_records,
         initial=authority,
         model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,

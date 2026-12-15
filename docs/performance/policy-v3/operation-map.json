@@ -48288,6 +48288,8 @@
         "test_cult_command_and_exact_replay",
         "test_cult_duplicate_limit_requires_catalog_grant",
         "test_cult_muster_is_local_to_the_selected_detachment",
+          "test_cult_runtime_binds_the_six_reviewed_cards_once_per_player",
+          "test_december_catalog_offers_cult_without_granting_it",
         "test_cult_two_rounds_and_exact_replay"
       ],
       "families": [],
@@ -48561,9 +48563,183 @@
       "owners": [
         "@module",
         "_pose",
+        "_titanic_pose",
         "assert_exact_replay",
         "config_for_cult",
+        "cult_deployment_pose",
         "play_cult"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "we-scoring-commit-created-units": {
+      "owners": [
+        "validate_primary_scoring_position_event_authority",
+        "validate_primary_scoring_state_evidence_restore_authority"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/primary_scoring_state_evidence_integrity.py"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ]
+    },
+    "we-command-snapshot-created-units": {
+      "owners": [
+        "_historical_command_candidate_inventory"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/command_battle_shock_runtime_authority.py"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "shock_reconstruction",
+        "reconstruction"
+      ]
+    },
+    "we-replacement-inventory": {
+      "owners": [
+        "@module",
+        "_later",
+        "_replacements",
+        "boundary_roster",
+        "replacement_orders"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/objective_control_replacement_history.py"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "shock_reconstruction",
+        "objective_control",
+        "reconstruction"
+      ]
+    },
+    "we-oc-creation-history": {
+      "owners": [
+        "validate_objective_control_record_authority",
+        "validate_objective_control_record_authority_lifecycle_integrity"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/objective_control_record_authority.py"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ]
+    },
+    "queue7-paid-creation-physical-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_mission_boundary_physical_authority.py"
+      ],
+      "owners": [
+        "_forward_scoring_commit_anchor_or_none",
+        "_pending_models",
+        "_physical_authority_before_checkpoint",
+        "_physical_authority_before_event",
+        "_physical_authority_by_model",
+        "_reserve_creations",
+        "physical_model_authority_before_event",
+        "validate_primary_mission_boundary_physical_authority"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-december-qualification": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_cult_destruction.py",
+        "tests/factions/world_eaters/integration/test_cult_paid.py",
+        "tests/factions/world_eaters/integration/test_cult_prince.py",
+        "tests/factions/world_eaters/integration/test_cult_redeploy.py",
+        "tests/factions/world_eaters/integration/test_cult_shadow.py"
+      ],
+      "owners": [
+        "@module",
+        "_arrive",
+        "_assert_arrival_history",
+        "_assert_replacement_history",
+        "_charge",
+        "_choose_fight_card",
+        "_choose_idol",
+        "_config",
+        "_deployment",
+        "_destruction_window",
+        "_forged_inventory",
+        "_melee_payload",
+        "_prince_pose",
+        "_shooting_config",
+        "_start_combat",
+        "_walk_into_charge_range",
+        "fight_window",
+        "test_brazen_idol_native_payment_and_public_views",
+        "test_cult_prince_uses_december_price_grants_and_bearer_restrictions",
+        "test_fight_decline_preserves_cp_and_allows_later_shadow",
+        "test_fight_payment_survives_enemy_attacks_and_expires",
+        "test_paid_destruction_window",
+        "test_shadow_reacts_only_to_the_declared_target_and_expires_after_shooting",
+        "test_strategic_slaughter_redeploys_three_mixed_units_per_player",
+        "test_titanic_idol_and_printed_distances_on_opposite_sides_of_nine_inches"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-forgefiend-goremongers-december-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_forgefiend.py",
+        "tests/factions/world_eaters/integration/test_december_goremongers.py"
+      ],
+      "owners": [
+        "@module",
+        "_config",
+        "_controls",
+        "_deployment",
+        "_distance",
+        "_move",
+        "_opening",
+        "_shoot",
+        "test_eligible_enemy_and_damaged_forgefiend",
+        "test_forgefiend_replay_at_eighteen",
+        "test_furious_onslaught_december_source",
+        "test_harpoon_bearer_and_loping_speed_registration",
+        "test_loping_speed_at_enemy_move_end",
+        "test_three_cannon_muster"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-maulerfiend-december-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_maulerfiend.py"
+      ],
+      "owners": [
+        "@module",
+        "_attack",
+        "_check_charge",
+        "_check_combat",
+        "_check_fists",
+        "_config",
+        "_deployment",
+        "_melee_payload",
+        "_shooting_payload",
+        "test_maulerfiend_charge_and_melee",
+        "test_maulerfiend_compiled_rules_against_december_card",
+        "test_savage_below_half_with_attacker_damage",
+        "test_scent_charge_boundary"
       ],
       "families": [],
       "mandatory": true,

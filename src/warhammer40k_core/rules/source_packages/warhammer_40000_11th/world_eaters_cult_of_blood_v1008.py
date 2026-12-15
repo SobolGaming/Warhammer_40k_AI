@@ -1,7 +1,6 @@
 """Cult of Blood. December MFM owns price, composition and leader permissions.
 
-The v1008 card was reviewed at https://www.40k.app/1008/factions/world-eaters/detachments/cult-of-blood
-during Queue 7 intake. It is outside the 56-page closed December observation package.
+The complete v1008 card is retained independently of the closed December audit.
 The December World Eaters Faction Pack v1.4 p7 corroborates Butcher Lord.
 """
 
@@ -69,6 +68,7 @@ CARDS = (VENGEANCE, DRAWN, SHADOW, HORDE, FAIL, BRAZEN)
 
 def with_cult_of_blood(catalog: ArmyCatalog) -> ArmyCatalog:
     """Register this detachment without granting its keywords to the entire catalog."""
+    (page_id,) = mfm_2026_12.cult_package().evidence_required_source_ids
     (row,) = (
         detachment
         for faction in mfm_2026_12.source_package().factions
@@ -122,7 +122,7 @@ def with_cult_of_blood(catalog: ArmyCatalog) -> ArmyCatalog:
         rule_source_ids=(KEYWORDS, IDOLS),
         enhancement_ids=tuple(g.enhancement_id for g in grants),
         stratagem_ids=tuple(card.stratagem_id for card in CARDS),
-        source_ids=(row.source_id, SOURCE),
+        source_ids=(row.source_id, page_id, SOURCE),
     )
     return replace(
         catalog,

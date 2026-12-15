@@ -116,8 +116,10 @@ def _historical_command_candidate_inventory(
     forced_applications: tuple[BattleShockForcedTestApplication, ...],
 ) -> tuple[CommandBattleShockCandidate, ...]:
     from warhammer40k_core.engine.command_shock_radius import replaced_tests
+    from warhammer40k_core.engine.objective_control_replacement_history import replacement_orders
 
     replaced = replaced_tests(state, battle_round, active_player_id)
+    created = replacement_orders(state, event_records, decision_records)
     applications = forced_applications
     physical_rows = physical_model_authority_before_event(
         state=state,
@@ -158,6 +160,7 @@ def _historical_command_candidate_inventory(
             model_instance_ids,
         ) in identity_rows
         if owner_player_id == active_player_id
+        and all(created.get(uid, -1) < snapshot_index for uid in component_unit_instance_ids)
         and any(_is_alive(physical_by_model_id.get(model_id)) for model_id in model_instance_ids)
     )
     expected_forced_ids = set(applications_by_unit_id)

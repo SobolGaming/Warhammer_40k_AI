@@ -10,6 +10,7 @@ from tests.factions.world_eaters.cult_of_blood_battle_smoke import (
 
 from warhammer40k_core.core.detachment import StratagemDefinition as Card
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
+from warhammer40k_core.engine.core_stratagem_effects import effect_kind
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
@@ -149,6 +150,9 @@ def test_brazen_idol_independent_of_army_history(state: GameState) -> None:
     assert rule.active(state, J, cult.RAGE)
     assert len(options(state, cult.BRAZEN)[1]) == 3
     pay(state, cult.BRAZEN, cult.BLOOD)
+    for source_id in (rule.HOOK, cult.BRAZEN.source_id):
+        (effect,) = (e for e in state.persisting_effects if e.source_rule_id == source_id)
+        assert effect_kind(effect) == source_id
     assert not rule.active(state, J, cult.RAGE)
     assert rule.active(state, J, cult.BLOOD)
     assert not options(state, cult.BRAZEN)[1]
@@ -167,7 +171,10 @@ def test_fail_and_horde_reject_unengaged(state: GameState) -> None:
     assert len(options(state, cult.FAIL)[1]) == 2
     pay(state, cult.FAIL, J)
     hit = attack(state)
-    assert reactions.fail_reroll(hit) is not None
+    improved = reactions.fail_reroll(hit)
+    assert improved is not None
+    assert not improved.permission.mandatory
+    assert "conditional_hit_reroll" not in improved.source_payload
     assert reactions.fail_reroll(replace(hit, attacking_unit_instance_id=G)) is None
     state.expire_persisting_effects_at_boundary(
         EffectExpirationBoundary.phase_end(battle_round=1, phase=BattlePhase.FIGHT, player_id=A)
@@ -234,6 +241,10 @@ def test_vengeance_tracks_only_killer(state: GameState) -> None:
         "killer_components": [ENEMY],
     }
     pay(state, cult.VENGEANCE, P, trigger)
+    (effect,) = (
+        e for e in state.persisting_effects if e.source_rule_id == cult.VENGEANCE.source_id
+    )
+    assert effect_kind(effect) == cult.VENGEANCE.source_id
     hit = attack(state)
     assert reactions.vengeance_reroll(hit) is not None
     assert (

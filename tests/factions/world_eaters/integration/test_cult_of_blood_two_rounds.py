@@ -14,15 +14,79 @@ from warhammer40k_core.engine.army_mustering import (
     muster_army,
     validate_roster_legality,
 )
+from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.cult_of_blood import (  # noqa: E501
     rule,
 )
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.phase import LifecycleStatusKind
+from warhammer40k_core.engine.tournament import current_tournament_muster
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    mfm_2026_12 as prices,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_cult_of_blood_v1008 as cult,
 )
+
+
+@pytest.mark.parametrize("name", ["berzerkers", "vehicle-zerkers"])
+def test_december_catalog_offers_cult_without_granting_it(name: str) -> None:
+    opening = current_tournament_muster(name, army_id="control", player_id="player-a")
+    catalog = opening.catalog
+    (row,) = (d for d in catalog.detachments if d.detachment_id == cult.DETACHMENT)
+    assert "faction-app:world-eaters:detachment:cult-of-blood" in row.source_ids
+    assert set(row.rule_source_ids) == {cult.KEYWORDS, cult.IDOLS}
+    assert set(row.enhancement_ids) == {cult.FORM, cult.BUTCHER, cult.CHOSEN, cult.SLAUGHTER}
+    assert set(row.stratagem_ids) == {c.stratagem_id for c in cult.CARDS}
+    assert {
+        c.stratagem_id: c for c in catalog.stratagems if c.stratagem_id in row.stratagem_ids
+    } == {c.stratagem_id: c for c in cult.CARDS}
+    army = muster_army(
+        catalog=catalog, request=opening.request, model_geometries=opening.model_geometries
+    )
+    assert army.roster_legality_report.is_legal
+    assert (
+        sum(u.points for u in army.unit_points)
+        + sum(e.points for e in army.enhancement_point_values)
+        == 1990
+    )
+    assert all(
+        cult.KEYWORDS not in model.keyword_assignment.source_ids
+        for unit in army.units
+        for model in unit.own_models
+    )
+
+
+def test_cult_runtime_binds_the_six_reviewed_cards_once_per_player() -> None:
+    (page,) = prices.cult_audit().observations
+    assert (
+        page.source_url
+        == "https://www.40k.app/1008/factions/world-eaters/detachments/cult-of-blood"
+    )
+    assert page.source_id == "faction-app:world-eaters:detachment:cult-of-blood"
+    assert page.operative_text.startswith("Cult of Blood\n2DP")
+    assert page.operative_text.endswith("once per battle.\n\n2")
+    expected = {
+        "bloody-vengeance": 1,
+        "drawn-to-the-slaughter": 2,
+        "in-the-shadow-of-brass-idols": 1,
+        "bloodthirsty-horde": 1,
+        "fail-not-the-blood-god": 1,
+        "brazen-idol": 2,
+    }
+    bundle = build_runtime_content_bundle(config_for_cult())
+    for player in ("player-a", "player-b"):
+        cards = tuple(
+            r.definition
+            for r in bundle.stratagem_indexes_by_player_id[player].all_records()
+            if r.detachment_id == cult.DETACHMENT
+        )
+        assert len(cards) == len(expected)
+        assert {card.stratagem_id: card.command_point_cost for card in cards} == expected
+        for card in cards:
+            assert card.source_id == card.handler_id == f"{cult.SOURCE}:{card.stratagem_id}"
+            assert bundle.stratagem_handler_registry.has_handler(card.source_id)
 
 
 def test_cult_muster_is_local_to_the_selected_detachment() -> None:
