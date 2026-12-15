@@ -4,6 +4,16 @@
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c035d8f2d7337806fce264944fa3d40ac27914586c88ce00287ac812e337c92f",
   "operation_map_sha256": "5a465a2527897f4271f364371674df2c37acb43bdc2b2a2f087d553166988049",
   "changes": {
+    "ci/behavioral-hosted-timing-hints.json": {
+      "before_sha256": "b66a8b8d9ffe3b43523fa46edaa9fdbda7c6cad3d18c3a927225919cf372afe5",
+      "after_sha256": "e873f2fb5c2152b7ae645a11a5997bdb56cd8bcd275c3e9da3fbeeb10b6f200d",
+      "owners": {
+        "@document": {
+          "before": "b66a8b8d9ffe3b43523fa46edaa9fdbda7c6cad3d18c3a927225919cf372afe5",
+          "after": "e873f2fb5c2152b7ae645a11a5997bdb56cd8bcd275c3e9da3fbeeb10b6f200d"
+        }
+      }
+    },
     "data/generated/ability_coverage/datasheet_support_rows.json": {
       "before_sha256": "02506ded898fac357ec7451788a82de24b843024b2942502526e125f7d2f4fb3",
       "after_sha256": "a5343d45188e019a9a120cc49408afe41ed3f1d5435e46474221ab63aa4a5c69",
@@ -1426,6 +1436,16 @@
     }
   },
   "rows": {
+    "ci/behavioral-hosted-timing-hints.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue6-behavioral-hosted-timing-hints"
+      ],
+      "selected_families": [],
+      "rationale": "Supply measured weights for six December cases absent from the scheduled behavioral profile.",
+      "source_obligation": "Use the completed setup, call and teardown phases from job 152013476722 and the identified local serial covered JUnit observations at cf818f4d. Preserve scheduled observations for known cases.",
+      "unchanged_work": "All behavioral cases, twelve shards, worker counts, coverage checks and execution limits remain unchanged."
+    },
     "data/generated/ability_coverage/datasheet_support_rows.json": {
       "category": "rule_semantics",
       "operations": [
