@@ -136,6 +136,51 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
         timing_hints(hint)
 
     _check_final_planner_constraints(nodes)
+    _check_rapid_distribution(native_nodes)
+
+
+def _check_rapid_distribution(native_nodes: tuple[str, ...]) -> None:
+    # Synthetic weights reproduce the four parallel families on lanes 9-12.
+    matched, canonical = planner.FIXTURE_REUSE_GROUPS
+    mono = "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py"
+    game = f"{mono}::test_mono_god_legions_play_two_rounds_on_official_layout"
+    plague = f"{game}[plague-vs-excess]"
+    scintillating = f"{game}[scintillating-vs-excess]"
+    rapid = f"{planner.EC_MUSTER_MODULE}::test_rapid_two_round_restore_and_replay"
+    weights = {
+        **dict.fromkeys((*native_nodes, SERIAL_BEHAVIORAL_CASE), 100.0),
+        **dict.fromkeys(ISOLATED_TIMED_SMOKE_CASES, 1700.0),
+        **dict.fromkeys(canonical, 500.0),
+        **dict.fromkeys(matched, 200.0),
+        scintillating: 650.0,
+        plague: 600.0,
+        rapid: 1500.0,
+    }
+    # An equally weighted independent peer witnesses the ordinary packing.
+    peer = f"{planner.EC_MUSTER_MODULE}::test_control"
+    control = {peer if node == rapid else node: weight for node, weight in weights.items()}
+    before = assign_nodes(tuple(control), control, 12)
+    assert set(before[11][1]) == {plague, peer}
+    assert set(before[9][1]) == matched
+    after = assign_nodes(tuple(weights), weights, 12)
+    assert sorted(node for _, members in after for node in members) == sorted(weights)
+    assert set(after[11][1]) == {plague}
+    assert set(after[9][1]) == matched | {rapid}
+    for index in set(range(12)) - {9, 11}:
+        assert before[index] == after[index]
+
+    # A different donor family must retain its ordinary assignment.
+    swapped = {**weights, plague: 650.0, scintillating: 600.0}
+    assert set(assign_nodes(tuple(swapped), swapped, 12)[11][1]) == {scintillating, rapid}
+    # Do not stack a second EC replay or overfill the receiver.
+    crowded = {
+        **weights,
+        f"{planner.EC_MUSTER_MODULE}::test_december_ec_second_layout_restore_and_replay": 1400.0,
+        f"{planner.EC_MUSTER_MODULE}::test_peerless_two_round_restore_and_replay": 1200.0,
+    }
+    assert set(assign_nodes(tuple(crowded), crowded, 12)[11][1]) == {plague, rapid}
+    oversized = {**weights, rapid: 2500.0}
+    assert set(assign_nodes(tuple(oversized), oversized, 12)[11][1]) == {plague, rapid}
 
 
 def _check_final_planner_constraints(nodes: tuple[str, ...]) -> None:
