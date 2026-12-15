@@ -2,35 +2,75 @@
   "policy": "rules-engine-performance-v3",
   "base": "03d7851089ef481e466e904164f7d42b087b3aea",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:beb5f31f7ad91ea2f02fb55ed75cbeba57feae23a879bee52287aab85d200e25",
-  "operation_map_sha256": "9bf28506d8df27d7908daace2a0db7b43f0deff9d2fd95f9ab291fec99761bd2",
+  "operation_map_sha256": "52e424a13ee1dcbdb62e7dd6ea568ea44e47b3f4ff52c888140a2b7ab73f2034",
   "changes": {
     "docs/performance/current/q9-03d78510-beb5f3-dice.json": {
       "before_sha256": null,
-      "after_sha256": "6e3ed5191078599b33570d95dc9e9fddc1f9d96211120fa1728011f48267e6dd",
+      "after_sha256": "8d9e679da03549244cb27e7d7274c479645abacd7894ffc58bdacf2448a6fb88",
       "owners": {
         "@document": {
           "before": null,
-          "after": "6e3ed5191078599b33570d95dc9e9fddc1f9d96211120fa1728011f48267e6dd"
+          "after": "8d9e679da03549244cb27e7d7274c479645abacd7894ffc58bdacf2448a6fb88"
         }
       }
     },
     "docs/performance/current/q9-03d78510-beb5f3-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "e0ed084fcc2b49ab0dba13a319c928e510e345fe07b2edee3959f2da0ab73511",
+      "after_sha256": "15d66262039cde34f7ff5d2c7dc16c07963626e8ab39ee3821d696bc20549326",
       "owners": {
         "@document": {
           "before": null,
-          "after": "e0ed084fcc2b49ab0dba13a319c928e510e345fe07b2edee3959f2da0ab73511"
+          "after": "15d66262039cde34f7ff5d2c7dc16c07963626e8ab39ee3821d696bc20549326"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "02ab621b2f828bc1539882bbb64a4eaf385df389fe1fad45e123863295a94ce2",
-      "after_sha256": "c0d34773eb9a3abf102631e8cdd1579eb3ecaec1e670155b8d29f3ac2455f5d3",
+      "after_sha256": "e18ba38a66f8d18e799fa9e3df5cb3827925b2c787a96fc68efd156d27947ccf",
       "owners": {
         "@document": {
           "before": "02ab621b2f828bc1539882bbb64a4eaf385df389fe1fad45e123863295a94ce2",
-          "after": "c0d34773eb9a3abf102631e8cdd1579eb3ecaec1e670155b8d29f3ac2455f5d3"
+          "after": "e18ba38a66f8d18e799fa9e3df5cb3827925b2c787a96fc68efd156d27947ccf"
+        }
+      }
+    },
+    "scripts/build_test_shards.py": {
+      "before_sha256": "37bd14331c8e64494e710e7e1ddc018eb5b63b5c9e97afefe1a32202027b7946",
+      "after_sha256": "cf4d142c95f54e3100c735beb81b3a7c488fa39a8d0fe9cfefd68e2da6ce4e73",
+      "owners": {
+        "duration_worksteal_order": {
+          "before": "8553a24550e92b44259760b0412aded2e55240f499e6b34206bbbfc4e53bbb5c",
+          "after": "44e07f853c4ec405aef4587cff4525f42b3bee56d554a8af6e64795d54e947b2"
+        }
+      }
+    },
+    "scripts/live_behavioral_shards.py": {
+      "before_sha256": "372d68d379af8169721a54439f60d008236c90cede8b15ff80193b0f4b2df833",
+      "after_sha256": "e9656328f72375a9049821c66ad01f306aadbdc795c39268e8fa443ff215e679",
+      "owners": {
+        "@module": {
+          "before": "ca519c53159c7ab04d25ffbe2651c5f3a3c48199fde2a18dfb6463bb08cec4fa",
+          "after": "6f1e65f84facef9b082442c8d05ee262d62f5e387e9ff2aaf9ee460ba10bc149"
+        },
+        "_final_assignments": {
+          "before": "86f02cd9ea3984618b70c17c517ebd71a92f60fb7c9df951f4c0f044c94a92ad",
+          "after": "fac512ac37cfe518ffe6a56ccc65820d37ecc55841ce9c4ce1be5d383b0e825e"
+        },
+        "_shard_11_transfers": {
+          "before": "3c3d5e8090c20eb6354ac2146473e19e22407f7cdf3525d79f91b8d9f0d9cce8",
+          "after": "98b28acfe4414507c38ca95321d95dd6d3cb6833c64d54b0dd6d6ca24c48af95"
+        },
+        "assign_nodes": {
+          "before": "10c2c593cebae6b486fcc9782a347ef534812ffeef44f03014b10be484bee8fd",
+          "after": "cb6be3f64a4d0d2f41060924855141f466cfd4e979df9ab89a5d22479831599e"
+        },
+        "court_collision": {
+          "before": null,
+          "after": "9b3be346f54a6794b64ba4c02c33e887a9775d2abeec9b6f2791a7c63f258a97"
+        },
+        "court_priority": {
+          "before": null,
+          "after": "123b8c9d75789a2e04df07e69aaa2a0e847989d628b323048f178baa45ccef30"
         }
       }
     },
@@ -257,6 +297,30 @@
         "locate_and_deny_marker_source_identity": {
           "before": "9f60de86a9c899fe08c8bcd69e525fef5a5507939987a2629398a50b1fa707ee",
           "after": "f7b05d010ca4b20187730a750d28f7b4a481b4335e8289508afdf1508a276541"
+        }
+      }
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "before_sha256": "ef8a6e82b8c098dd3e55e90e00a49948172f43492e57802e053b513b1c1ea665",
+      "after_sha256": "6ec53a7fa5d1fc023e09631f1e1d769db3b82d32279fcac21dbba4f78029707d",
+      "owners": {
+        "_check_court_distribution": {
+          "before": null,
+          "after": "c28337f7931be6a9556e9f8ad362a47b484e89de22bed7f835b68e22dc6b7d34"
+        },
+        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
+          "before": "54417e5651ab513466a7aad08f5ad89507fd3d6a5e128bb08e7c1a5eae3c32a7",
+          "after": "45e26eb4151a0ea5a0ec431a6b561e5a20e2fa0b484d7fcbf3f26a502d6e6900"
+        }
+      }
+    },
+    "tests/conftest.py": {
+      "before_sha256": "c76fed3ac702fee1cc2751f44f6c3b4847c5a45b2306ac0790addbb6c29b117d",
+      "after_sha256": "3fa680e71214d3a8d64298b03eb08a3e2c1a0fcf30269480a1d033adb10f9317",
+      "owners": {
+        "pytest_collection_modifyitems": {
+          "before": "4e6932c94a5aa89ba24640223c67b9a1e2faa0b3fdf94e235cfe8d9fce870ad1",
+          "after": "35952c80b3c4512e71de138e3e40fd6769c5353965ca915c6126a5e1af978d3a"
         }
       }
     },
@@ -678,6 +742,48 @@
       "rationale": "Exercise December and July choice provenance through the native mission fixtures.",
       "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
       "unchanged_work": "Only test inputs and assertions change. No new runtime registration or exception to the coverage gate."
+    },
+    "scripts/build_test_shards.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "behavioral-worksteal-dispatch"
+      ],
+      "selected_families": [],
+      "rationale": "Bring one explicitly identified case to the front of its assigned chunk after normal balancing.",
+      "source_obligation": "Schedule each selected node once with the same fixtures, eligible workers, coverage and deadlines.",
+      "unchanged_work": "Only the initial placement changes. Test selection, gameplay, timing weights, benchmark workloads and source reuse are unchanged."
+    },
+    "scripts/live_behavioral_shards.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "selected_families": [],
+      "rationale": "Separate the exact unmeasured Court and Cult collision after packing and signal priority in the shard 12 selector order.",
+      "source_obligation": "Schedule each selected node once with the same fixtures, eligible workers, coverage and deadlines.",
+      "unchanged_work": "Only the initial placement changes. Test selection, gameplay, timing weights, benchmark workloads and source reuse are unchanged."
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "selected_families": [],
+      "rationale": "Check the exact placement guards and preserve every initial worker membership and every other relative order.",
+      "source_obligation": "Schedule each selected node once with the same fixtures, eligible workers, coverage and deadlines.",
+      "unchanged_work": "Only the initial placement changes. Test selection, gameplay, timing weights, benchmark workloads and source reuse are unchanged."
+    },
+    "tests/conftest.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "behavioral-worksteal-dispatch",
+        "speedup-test-admission",
+        "ci79-ordering-e52e4ddd58b7ef887ab03c04116e676f6280b824ab7469d5d3080e5cba4f2128"
+      ],
+      "selected_families": [],
+      "rationale": "Honor the Court priority only in the live shard 12 worksteal path after normal pytest filtering.",
+      "source_obligation": "Schedule each selected node once with the same fixtures, eligible workers, coverage and deadlines.",
+      "unchanged_work": "Only the initial placement changes. Test selection, gameplay, timing weights, benchmark workloads and source reuse are unchanged."
     }
   },
   "milestone": "ordinary",
