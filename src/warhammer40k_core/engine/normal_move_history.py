@@ -24,6 +24,7 @@ _validate_identifier = IdentifierValidator(GameLifecycleError)
 
 class NormalMoveSourceKind(StrEnum):
     MOVEMENT_PHASE_ACTION = "movement_phase_action"
+    DISEMBARK = "disembark"
     SURGE = "surge"
     TRIGGERED = "triggered"
 
@@ -201,9 +202,39 @@ def validate_normal_move_state_consistency(
             raise GameLifecycleError("Normal Move history decision ownership drifted.")
         from warhammer40k_core.engine.movement_proposals import (
             MOVEMENT_PROPOSAL_DECISION_TYPE,
+            PLACEMENT_PROPOSAL_DECISION_TYPE,
             MovementProposalRequest,
+            ProposalKind,
         )
 
+        if row.source_kind is NormalMoveSourceKind.DISEMBARK:
+            placement = MovementProposalRequest.from_decision_request_payload(request.payload)
+            body = event.payload
+            if (
+                request.decision_type != PLACEMENT_PROPOSAL_DECISION_TYPE
+                or placement.proposal_kind is not ProposalKind.DISEMBARK
+                or placement.unit_instance_id != row.unit_instance_id
+                or placement.battle_round != row.battle_round
+                or placement.actor_id != row.player_id
+                or row.player_id != row.turn_player_id
+                or row.phase is not BattlePhase.MOVEMENT
+                or placement.context is None
+                or not isinstance(body, dict)
+                or not isinstance(record.result.payload, dict)
+                or any(
+                    placement.context.get(key) != body.get(key)
+                    or record.result.payload.get(key) != body.get(key)
+                    for key in (
+                        "transport_unit_instance_id",
+                        "transport_movement_status",
+                        "disembark_mode",
+                        "restriction_overrides",
+                    )
+                )
+            ):
+                raise GameLifecycleError("Normal Move disembark authority differs from placement.")
+            expected.append(row)
+            continue
         if request.decision_type == MOVEMENT_PROPOSAL_DECISION_TYPE:
             proposal = MovementProposalRequest.from_decision_request_payload(request.payload)
             if proposal.source_decision_request_id not in requests:
@@ -276,12 +307,41 @@ def _validate_triggered_completion_classification(
 
 def normal_move_from_completion(state: GameState, event: EventRecord) -> NormalMoveState | None:
     """One classification shared by live recording and historical reconstruction."""
-    if event.event_type not in {"movement_activation_completed", "triggered_movement_resolved"}:
+    if event.event_type not in {
+        "movement_activation_completed",
+        "triggered_movement_resolved",
+        "unit_disembarked",
+    }:
         return None
     payload = event.payload
     if not isinstance(payload, dict):
         raise GameLifecycleError("Normal Move completion requires an object.")
-    if event.event_type == "movement_activation_completed":
+    if event.event_type == "unit_disembarked":
+        from warhammer40k_core.engine.transport_disembark_state import (
+            TransportRestrictionOverrideKind,
+        )
+        from warhammer40k_core.engine.transport_reaction_policy import rapid_movement_grant
+
+        overrides = payload.get("restriction_overrides")
+        if not isinstance(overrides, list) or not any(
+            isinstance(o, dict)
+            and o.get("override_kind")
+            == TransportRestrictionOverrideKind.RAPID_MOVEMENT_GRANT.value
+            for o in overrides
+        ):
+            return None
+        if (
+            len(overrides) != 1
+            or not isinstance(overrides[0], dict)
+            or payload.get("disembark_mode") != "rapid_disembark"
+            or type(source := overrides[0].get("source_rule_id")) is not str
+            or (grant := rapid_movement_grant(source)) is None
+            or payload.get("transport_movement_status") != grant.status.value
+        ):
+            raise GameLifecycleError("Normal Move disembark permission drifted.")
+        source_kind = NormalMoveSourceKind.DISEMBARK
+        source_rule_id = source
+    elif event.event_type == "movement_activation_completed":
         if payload.get("movement_phase_action") != "normal_move":
             return None
         source_kind = NormalMoveSourceKind.MOVEMENT_PHASE_ACTION

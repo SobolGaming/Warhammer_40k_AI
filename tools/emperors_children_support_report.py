@@ -8,8 +8,10 @@ if TYPE_CHECKING or __package__:
     from tools.emperors_children_39k_pro_audit import (
         emperors_children_thirty_nine_k_pro_audit,
     )
+    from tools.emperors_children_december_inventory import CAPTURE, observed_cards
 else:
     from emperors_children_39k_pro_audit import emperors_children_thirty_nine_k_pro_audit
+    from emperors_children_december_inventory import CAPTURE, observed_cards
 
 EMPERORS_CHILDREN_FACTION_ID = "emperors-children"
 
@@ -273,16 +275,14 @@ _DATASHEET_REVIEW_ROWS = (
         group=_VEHICLES_GROUP,
         datasheet="Chaos Rhino",
         datasheet_id="000004093",
-        ir_coverage="Bridge/catalog blocked",
+        ir_coverage="December opt-in",
         supported_semantics=(
-            "Deadly Demise D3, Firing Deck 2, and the Thrill Seekers army-rule handler are "
-            "implemented paths; the source overlay adds the Frame keyword."
+            "Deadly Demise D3, Firing Deck 2, Thrill Seekers and the Frame keyword. "
+            "Assault Vehicle allows post-Advance Rapid Disembark without charge permission. "
+            "The accepted placement counts as a Normal move for the passenger."
         ),
-        semantics_needed=(
-            "Assault Vehicle post-Advance disembark, Normal-move treatment, Charge denial, and "
-            "remaining action eligibility."
-        ),
-        catalog_blockers=_NO_GENERATED_SUPPORT_ROW,
+        semantics_needed="None for the tested December Assault Vehicle rule.",
+        catalog_blockers="The December opt-in uses provisional raised-launcher geometry.",
     ),
     EmperorsChildrenDatasheetReviewRow(
         group=_VEHICLES_GROUP,
@@ -611,6 +611,70 @@ EC_DECEMBER_STRATAGEMS = tuple(
 )
 
 
+# The historical import skipped these options under "slaanesh-s-chosen".
+_CHOSEN = "Slaanesh's Chosen"
+
+
+def chosen_source_options() -> tuple[tuple[str, ...], tuple[str, ...]]:
+    chosen = observed_cards()["slaaneshs-chosen"]
+    return chosen.enhancement_names, tuple(name for name, _ in chosen.stratagem_costs)
+
+
+def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[str]:
+    """Keep rule and option coverage separate from source admission."""
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+    package = mfm_2026_12.source_package()
+    faction = package.faction_by_id(EMPERORS_CHILDREN_FACTION_ID)
+    rows = {d.detachment_id: d for d in faction.detachments}
+    lines = [
+        "[Emperor\u2019s Children faction pack v1.4, 9 December 2026]"
+        "(https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_"
+        "emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf) · "
+        f"[MFM {package.source_version}]({package.source_url}) · "
+        "[Retained v1008 cards](../../src/warhammer40k_core/rules/source_packages/"
+        "warhammer_40000_11th/december_2026/ec-detachments.json)",
+        "",
+        "The [four rendered cards](../../src/warhammer40k_core/rules/source_packages/"
+        "warhammer_40000_11th/december_2026/ec-additional-detachments.json) agree with the "
+        f"[Chrome observations](../../{CAPTURE}) on rule text and the MFM on dispositions, DP "
+        "and all 16 Enhancement costs. The faction pack updates and FAQ are on pages 9 and 10.",
+        "",
+        "| December detachment | DP | Force dispositions | Executable here |",
+        "| --- | ---: | --- | --- |",
+    ]
+    inventory = observed_cards()
+    if not inventory.keys() <= {key for key, _ in detachments}:
+        raise ValueError("A December detachment is missing from the support report.")
+    for key, name in detachments:
+        if key not in inventory:
+            continue
+        row = rows[key]
+        if row.name != name.upper() or row.detachment_point_cost is None:
+            raise ValueError(f"December identity or price mismatch for {key}.")
+        url = inventory[key].source_url
+        dispositions = ", ".join(row.allowed_force_disposition_ids)
+        status = {
+            "peerless-bladesmen": (
+                "Exquisite Swordsmanship, all four Enhancements and all six Stratagems"
+            ),
+            "rapid-evisceration": (
+                "Mechanised Murder and Ceaseless Onslaught. "
+                "[Chaos Rhino](https://www.40k.app/1008/"
+                "factions/emperors-children/units/chaos-rhino) "
+                "uses provisional kit geometry."
+            ),
+            "carnival-of-excess": "Source only. Requires allied mustering and Empowered effects.",
+            "slaaneshs-chosen": (
+                "Source only. Requires modifier choices and Favoured Champions transfers."
+            ),
+        }[key]
+        lines.append(
+            f"| [{name}]({url}) | {row.detachment_point_cost} | {dispositions} | {status} |"
+        )
+    return lines
+
+
 def december_card_counts() -> tuple[int, int, int]:
     """Check the opt-in inventory before including its counts in either report."""
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -633,7 +697,16 @@ def december_card_counts() -> tuple[int, int, int]:
             or {s.upper() for s in stratagems} != {c.name for c in ec.CARDS if c.detachment == key}
         ):
             raise ValueError(f"December support inventory changed for {key}.")
-    return len(rows), len(EC_DECEMBER_ENHANCEMENTS), len(EC_DECEMBER_STRATAGEMS)
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_additional_v1008
+
+    ec_additional_v1008.faction_package()
+    return (
+        len(rows) + len(ec_additional_v1008.RULES),
+        len(EC_DECEMBER_ENHANCEMENTS) + len(ec_additional_v1008.PEERLESS_ENHANCEMENTS),
+        len(EC_DECEMBER_STRATAGEMS)
+        + len(ec_additional_v1008.PEERLESS_CARDS)
+        + len(ec_additional_v1008.RAPID_CARDS),
+    )
 
 
 _DETACHMENT_SEMANTICS_NEEDED_BY_ID = {
@@ -880,15 +953,61 @@ def emperors_children_semantic_snapshot_markdown(
     december_names = {row[0] for row in EC_DECEMBER_ENHANCEMENTS}
     if any(name in december_names for name, _, _ in (*enhancement_rows, *stratagem_rows)):
         raise ValueError("The base inventory overlaps December opt-in cards.")
-    enhancement_rows += EC_DECEMBER_ENHANCEMENTS
-    stratagem_rows += EC_DECEMBER_STRATAGEMS
+    if any(name == _CHOSEN for name, _, _ in (*enhancement_rows, *stratagem_rows)):
+        raise ValueError("Reconcile newly imported Chosen options before counting them.")
+    enhancements, stratagems = chosen_source_options()
+    enhancement_rows += EC_DECEMBER_ENHANCEMENTS + tuple(
+        (_CHOSEN, name, False) for name in enhancements
+    )
+    stratagem_rows += EC_DECEMBER_STRATAGEMS + tuple((_CHOSEN, name, False) for name in stratagems)
+    # The previous import joined the first two words of this title.
+    stratagem_rows = tuple(
+        (name, "ON TO THE NEXT", supported)
+        if (name, title) == ("Rapid Evisceration", "ONTO THE NEXT")
+        else (name, title, supported)
+        for name, title, supported in stratagem_rows
+    )
+    for card in observed_cards().values():
+        label = card.label
+        for rows, titles in (
+            (enhancement_rows, card.enhancement_names),
+            (stratagem_rows, tuple(title for title, _ in card.stratagem_costs)),
+        ):
+            if sorted(
+                title for name, title, supported in rows if name == label and not supported
+            ) != sorted(titles):
+                raise ValueError(f"Reconcile v1008 options for {label}.")
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_additional_v1008
+
+    peerless_options = {key.replace("-", " ") for key in ec_additional_v1008.PEERLESS_ENHANCEMENTS}
+    peerless_cards = {card.name for card in ec_additional_v1008.PEERLESS_CARDS}
+    rapid_cards = {card.name for card in ec_additional_v1008.RAPID_CARDS}
+    enhancement_rows = tuple(
+        (
+            name,
+            title,
+            supported or (name == "Peerless Bladesmen" and title.lower() in peerless_options),
+        )
+        for name, title, supported in enhancement_rows
+    )
+    stratagem_rows = tuple(
+        (
+            name,
+            title,
+            supported
+            or (name == "Peerless Bladesmen" and title in peerless_cards)
+            or (name == "Rapid Evisceration" and title in rapid_cards),
+        )
+        for name, title, supported in stratagem_rows
+    )
     lines = [
         "",
         "## Semantic Support Snapshot",
         "",
         (
             "Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements and "
-            "Stratagems. Other card rows use Phase17F execution evidence."
+            "Stratagems. Source-only options use the v1008 inventory. Rapid Evisceration's "
+            "On to the Next appears as ONTO THE NEXT in the historical import."
         ),
         "",
         "### Detachments",

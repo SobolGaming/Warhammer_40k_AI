@@ -41,7 +41,7 @@ def _rule(
     # retire at completion of the triggering sequence.
     duration = (
         None
-        if kind is RuleEffectKind.PLACEMENT_PERMISSION
+        if kind is RuleEffectKind.PLACEMENT_PERMISSION or endpoint == "instant"
         else RuleDuration(
             kind=RuleDurationKind.UNTIL_TIMING_ENDPOINT,
             source_span=effect,
@@ -76,13 +76,15 @@ def activation(
     phase: BattlePhase,
     trigger: TimingTriggerKind,
     policy: str,
-    keyword: str,
+    keyword: str | None,
     kind: RuleEffectKind,
     parameters: tuple[RuleParameter, ...],
     metadata: dict[str, JsonValue],
     endpoint: str = "phase",
+    cards: tuple[Card, ...] = CARDS,
+    category: StratagemCategory = StratagemCategory.STRATEGIC_PLOY,
 ) -> StratagemCatalogRecord:
-    (card,) = (row for row in CARDS if row.key == key)
+    (card,) = (row for row in cards if row.key == key)
     rule = _rule(card, kind, parameters, endpoint)
     return StratagemCatalogRecord(
         record_id=f"{card.source_id}:{phase.value}",
@@ -90,8 +92,8 @@ def activation(
             stratagem_id=key,
             name=card.name,
             source_id=card.source_id,
-            command_point_cost=1,
-            category=StratagemCategory.STRATEGIC_PLOY,
+            command_point_cost=card.command_point_cost,
+            category=category,
             when_descriptor=card.when,
             target_descriptor=card.target,
             effect_descriptor=card.effect,
@@ -100,7 +102,7 @@ def activation(
             target_spec=StratagemTargetSpec(
                 target_kind=StratagemTargetKind.FRIENDLY_UNIT,
                 target_policy_id=policy,
-                required_keywords=(keyword,),
+                required_keywords=() if keyword is None else (keyword,),
                 required_faction_keywords=("EMPEROR'S CHILDREN",),
             ),
             handler_id=GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,

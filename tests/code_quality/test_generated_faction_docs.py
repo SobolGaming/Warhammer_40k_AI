@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import replace
 from pathlib import Path
 from typing import cast
 
+import msgspec
 import pytest
 from tools.canonical_json_hash import canonical_json_sha256
 from tools.cross_source_semantic_equivalence import (
@@ -13,6 +15,12 @@ from tools.cross_source_semantic_equivalence import (
     _current_datasheet_ability_source_text,  # pyright: ignore[reportPrivateUsage]
     _load_artifact,  # pyright: ignore[reportPrivateUsage]
     cross_source_semantic_audit,
+)
+from tools.emperors_children_december_inventory import (
+    CAPTURE,
+    Observation,
+    compare_card,
+    observed_cards,
 )
 from tools.faction_pack_datasheet_review import faction_pack_datasheet_review
 from tools.generate_ability_support_matrix import (
@@ -104,13 +112,90 @@ def test_generated_faction_documents_separate_component_evidence_from_game_suppo
         _verify_december_ec_support(document)
 
 
+def _verify_december_exact_inventory_and_costs() -> None:
+    cards = observed_cards()
+    assert len(cards) == 4
+    assert sum(len(c.enhancement_names) for c in cards.values()) == 16
+    costs = {name: cost for card in cards.values() for name, cost in card.stratagem_costs}
+    assert len(costs) == 24
+    assert {name: cp for name, cp in costs.items() if cp != 1} == {
+        "CUT DOWN THE WEAK": 2,
+        "DEATH ECSTASY": 2,
+        "DARK APPARITIONS": 2,
+        "VIOLENT CRESCENDO": 2,
+    }
+    assert costs["ON TO THE NEXT"] == 1
+    assert "ONTO THE NEXT" not in costs
+
+
+def _verify_december_carnival_owner_and_capture_drift() -> None:
+    raw = json.loads((ROOT / CAPTURE).read_bytes())
+    (page,) = (
+        msgspec.convert(entry, type=Observation)
+        for entry in raw["observations"]
+        if entry["operative_start"] == "Carnival of Excess"
+    )
+    faction = mfm_2026_12.source_package().faction_by_id("emperors-children")
+    (row,) = (d for d in faction.detachments if d.detachment_id == "carnival-of-excess")
+    assert compare_card(page, row) == observed_cards()["carnival-of-excess"]
+    with pytest.raises(ValueError, match="owner or identity"):
+        compare_card(
+            msgspec.structs.replace(
+                page, source_url=page.source_url.replace("legions-of-excess", "emperors-children")
+            ),
+            row,
+        )
+    with pytest.raises(ValueError, match="transcription"):
+        compare_card(msgspec.structs.replace(page, captured_text=page.captured_text[:-1]), row)
+    with pytest.raises(ValueError, match="DP or disposition"):
+        compare_card(page, replace(row, detachment_point_cost=2))
+    cheaper = replace(row.enhancements[0], points=5)
+    with pytest.raises(ValueError, match="enhancement"):
+        compare_card(page, replace(row, enhancements=(cheaper, *row.enhancements[1:])))
+
+
 def _verify_december_ec_support(document: str) -> None:
+    _verify_december_exact_inventory_and_costs()
+    _verify_december_carnival_owner_and_capture_drift()
     matrix = (ROOT / "docs/ABILITY_SUPPORT_MATRIX_V2.md").read_text(encoding="utf-8")
-    assert "Emperor's Children | 10 | 6 | 0 | 4 | 52 |" in matrix
-    assert "| Detachment rules | 10 | 6 | 0 | 4 |" in document
-    assert "| Enhancements | 30 | 18 | 0 | 12 |" in document
-    assert "| Stratagems | 45 | 27 | 0 | 18 |" in document
-    assert "52 exact source rows" in document
+    assert "Emperor's Children | 10 | 8 | 0 | 2 | 65 |" in matrix
+    assert "| Detachment rules | 10 | 8 | 0 | 2 |" in document
+    assert "| Enhancements | 34 | 22 | 0 | 12 |" in document
+    assert "| Stratagems | 51 | 34 | 0 | 17 |" in document
+    assert "emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf" in document
+    assert "MFM v1.7" in document
+    assert document.count("<details>") == document.count("</details>") == 3
+    for key in (
+        "carnival-of-excess",
+        "peerless-bladesmen",
+        "rapid-evisceration",
+        "slaaneshs-chosen",
+    ):
+        owner = "legions-of-excess" if key == "carnival-of-excess" else "emperors-children"
+        assert f"https://www.40k.app/1008/factions/{owner}/detachments/{key})" in document
+    assert "emperors-children/detachments/carnival-of-excess" not in document
+    assert "ON TO THE NEXT<br>" in document
+    assert "ec-additional-detachments.json" in document
+    assert (
+        "| Peerless Bladesmen | Blinding Speed<br>Distortion<br>Faultless Opportunist<br>"
+        "Rise to the Challenge | None |"
+    ) in document
+    assert (
+        "| Peerless Bladesmen | CRUEL BLADESMAN<br>CUT DOWN THE WEAK<br>DEATH ECSTASY<br>"
+        "DEFT PARRY<br>INCESSANT VIOLENCE<br>TERRIFYING SPECTACLE | None |"
+    ) in document
+    assert "| Rapid Evisceration | **Implemented**" in document
+    assert "| Rapid Evisceration | CEASELESS ONSLAUGHT |" in document
+    assert "provisional kit geometry" in document
+    assert "ec_detachments_v1008_2026_12_14.ax.json" in document
+    assert "slaaneshs-chosen) | 1 | purge-the-foe |" in document
+    for title, count in (("Enhancements", 4), ("Stratagems", 6)):
+        section = document.split(f"### {title}\n", 1)[1].split("\n##", 1)[0]
+        rows = [line for line in section.splitlines() if line.startswith("| Slaanesh's Chosen |")]
+        (chosen,) = rows
+        assert chosen.startswith("| Slaanesh's Chosen | None |")
+        assert chosen.count("<br>") == count - 1
+    assert "65 exact source rows" in document
     assert "Frenzied Host | Yes | Physical PDF page 3 | `reconnaissance`" in document
     assert "Sustained Hits 1 to Battleline models' attacks until turn end" in document
     assert "selected to Advance or Fall Back" in document

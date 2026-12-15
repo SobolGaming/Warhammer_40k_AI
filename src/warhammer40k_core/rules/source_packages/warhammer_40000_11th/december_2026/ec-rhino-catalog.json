@@ -1,0 +1,689 @@
+{
+  "datasheet": {
+    "abilities": [
+      {
+        "ability_id": "000004093:assault-vehicle",
+        "effect_description": "Units can disembark from this TRANSPORT after it has Advanced. Units that do so count as having made a Normal move, and cannot declare a charge that turn.",
+        "name": "Assault Vehicle",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:emperors-children:datasheet:chaos-rhino",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000008334",
+        "effect_description": "Firing Deck",
+        "name": "Firing Deck",
+        "parameter_tokens": [
+          "2"
+        ],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:emperors-children:datasheet:chaos-rhino",
+        "source_kind": "core",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": [
+          "shooting"
+        ]
+      },
+      {
+        "ability_id": "000008339",
+        "effect_description": "Deadly Demise",
+        "name": "Deadly Demise",
+        "parameter_tokens": [
+          "D3"
+        ],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:emperors-children:datasheet:chaos-rhino",
+        "source_kind": "core",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": [
+          "after_destroyed",
+          "deadly_demise"
+        ]
+      },
+      {
+        "ability_id": "000009994",
+        "effect_description": "Thrill Seekers",
+        "name": "Thrill Seekers",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:emperors-children:datasheet:chaos-rhino",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    ],
+    "attachment_eligibilities": [],
+    "composition": [
+      {
+        "max_models": 1,
+        "min_models": 1,
+        "model_profile_id": "000004093:chaos-rhino"
+      }
+    ],
+    "content_scope": "matched_play",
+    "damaged_effects": [],
+    "datasheet_id": "000004093",
+    "keywords": {
+      "faction_keywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "keywords": [
+        "CHAOS",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "RHINO",
+        "SLAANESH",
+        "SMOKE",
+        "TRANSPORT",
+        "VEHICLE"
+      ]
+    },
+    "model_profiles": [
+      {
+        "base_size": {
+          "diameter_mm": null,
+          "kind": "rectangular",
+          "length_mm": 114.99999999999999,
+          "width_mm": 75.0
+        },
+        "characteristics": [
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "ballistic_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "invulnerable_save",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "leadership",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 12,
+            "characteristic": "movement",
+            "final": 12,
+            "raw": 12,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 2,
+            "characteristic": "objective_control",
+            "final": 2,
+            "raw": 2,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "save",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 9,
+            "characteristic": "toughness",
+            "final": 9,
+            "raw": 9,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "weapon_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 10,
+            "characteristic": "wounds",
+            "final": 10,
+            "raw": 10,
+            "value_kind": "numeric"
+          }
+        ],
+        "model_profile_id": "000004093:chaos-rhino",
+        "name": "Chaos Rhino",
+        "requires_geometry_record": true,
+        "source_ids": [
+          "faction-app:emperors-children:datasheet:chaos-rhino",
+          "gw-11e-mfm-2026-12:faction:emperors-children:unit:units-chaos-rhino",
+          "model-geometry:000004093:chaos-rhino"
+        ]
+      }
+    ],
+    "mustering_options": [],
+    "name": "Chaos Rhino",
+    "source_ids": [
+      "faction-app:emperors-children:datasheet:chaos-rhino",
+      "gw-11e-mfm-2026-12:faction:emperors-children:unit:units-chaos-rhino"
+    ],
+    "wargear_options": [
+      {
+        "allowed_wargear_ids": [
+          "000004093:armoured-tracks"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000004093:armoured-tracks"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000004093:chaos-rhino",
+        "option_id": "000004093:armoured-tracks:default",
+        "source_ids": [
+          "faction-app:emperors-children:datasheet:chaos-rhino"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000004093:havoc-launcher"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000004093:combi-bolter",
+            "wargear_count": 1,
+            "wargear_id": "000004093:havoc-launcher"
+          }
+        ],
+        "max_selections": 1,
+        "min_selections": 0,
+        "model_profile_id": "000004093:chaos-rhino",
+        "option_id": "000004093:combi-bolter-havoc-launcher:option-2",
+        "selection_limit": {
+          "max_group_selections_per_increment": 1,
+          "max_option_selections_per_increment": 1,
+          "models_per_increment": 1,
+          "selection_group_id": "000004093:add-or-replace-option-2"
+        },
+        "source_ids": [
+          "faction-app:emperors-children:datasheet:chaos-rhino"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000004093:combi-bolter"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000004093:combi-bolter"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000004093:chaos-rhino",
+        "option_id": "000004093:combi-bolter:default",
+        "source_ids": [
+          "faction-app:emperors-children:datasheet:chaos-rhino"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000004093:combi-bolter",
+          "000004093:combi-weapon"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "add_wargear_if_selected",
+            "model_count": 1,
+            "wargear_count": 1,
+            "wargear_id": "000004093:combi-bolter"
+          },
+          {
+            "kind": "add_wargear_if_selected",
+            "model_count": 1,
+            "wargear_count": 1,
+            "wargear_id": "000004093:combi-weapon"
+          }
+        ],
+        "max_selections": 1,
+        "min_selections": 0,
+        "model_profile_id": "000004093:chaos-rhino",
+        "option_id": "000004093:equipment-choice:option-1",
+        "source_ids": [
+          "faction-app:emperors-children:datasheet:chaos-rhino"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000004093:havoc-launcher"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "add_wargear",
+            "model_count": 1,
+            "wargear_count": 1,
+            "wargear_id": "000004093:havoc-launcher"
+          }
+        ],
+        "max_selections": 1,
+        "min_selections": 0,
+        "model_profile_id": "000004093:chaos-rhino",
+        "option_id": "000004093:havoc-launcher:option-2",
+        "selection_limit": {
+          "max_group_selections_per_increment": 1,
+          "max_option_selections_per_increment": 1,
+          "models_per_increment": 1,
+          "selection_group_id": "000004093:add-or-replace-option-2"
+        },
+        "source_ids": [
+          "faction-app:emperors-children:datasheet:chaos-rhino"
+        ]
+      }
+    ]
+  },
+  "geometry": {
+    "evidence": [
+      {
+        "canonical_dimensions": {
+          "length": 4.52755905511811,
+          "width": 2.952755905511811
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "data/source_audits/berzerkers_v995/geometry-development.json",
+        "evidence_id": "000004093:chaos-rhino:footprint",
+        "evidence_kind": "crowd_sourced_measurement",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "length": 115.0,
+          "width": 75.0
+        },
+        "source_id": "berzerkers-v995:geometry:rhino-chassis",
+        "source_units": "millimeters",
+        "url": "https://www.reddit.com/r/Chaos40k/comments/1kbjkch/rhino_measurements/"
+      },
+      {
+        "canonical_dimensions": {
+          "height": 2.952755905511811
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "data/source_audits/world_eaters_2026_12/geometry.json",
+        "evidence_id": "000004093:chaos-rhino:height:2026-12",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "height",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "height": 75.0
+        },
+        "source_id": "world-eaters:2026-12:height:000004093:chaos-rhino",
+        "source_units": "millimeters",
+        "url": null
+      }
+    ],
+    "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "000004093:chaos-rhino:footprint",
+      "footprint_id": "000004093:chaos-rhino:hull",
+      "footprint_kind": "rectangular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "000004093:chaos-rhino:footprint",
+          "footprint_kind": "rectangular",
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "origin": "footprint_center_table_surface",
+          "part_id": "chassis",
+          "radius_x_inches": 2.263779527559055,
+          "radius_y_inches": 1.4763779527559056,
+          "source_units": "millimeters"
+        }
+      ],
+      "source_units": "millimeters"
+    },
+    "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "000004093:chaos-rhino:height:2026-12",
+      "height_inches": 2.952755905511811,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+    },
+    "model_geometry_id": "000004093:chaos-rhino",
+    "model_profile_id": "000004093:chaos-rhino",
+    "rules_footprint_policy": "use_hull",
+    "source_ids": [
+      "berzerkers-v995:geometry:rhino-chassis",
+      "world-eaters:2026-12:height:000004093:chaos-rhino"
+    ],
+    "support_base": null,
+    "z_offset": null
+  },
+  "wargear": [
+    {
+      "name": "Armoured tracks",
+      "source_ids": [
+        "faction-app:emperors-children:datasheet:chaos-rhino"
+      ],
+      "wargear_id": "000004093:armoured-tracks",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "armor_penetration",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 3
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [],
+          "name": "Armoured tracks",
+          "profile_id": "000004093:armoured-tracks:standard",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 4,
+            "characteristic": "weapon_skill",
+            "final": 4,
+            "raw": 4,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:emperors-children:datasheet:chaos-rhino"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "strength",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Combi-bolter",
+      "source_ids": [
+        "faction-app:emperors-children:datasheet:chaos-rhino"
+      ],
+      "wargear_id": "000004093:combi-bolter",
+      "weapon_profiles": [
+        {
+          "abilities": [
+            {
+              "ability_id": "rapid-fire:2",
+              "ability_kind": "rapid_fire",
+              "condition": null,
+              "name": "Rapid Fire 2",
+              "parameters": [
+                {
+                  "name": "value",
+                  "value": 2
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 2
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Rapid Fire"
+          ],
+          "name": "Combi-bolter",
+          "profile_id": "000004093:combi-bolter:standard",
+          "range_profile": {
+            "distance_inches": 24,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "ballistic_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:emperors-children:datasheet:chaos-rhino"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Combi-weapon",
+      "source_ids": [
+        "faction-app:emperors-children:datasheet:chaos-rhino"
+      ],
+      "wargear_id": "000004093:combi-weapon",
+      "weapon_profiles": [
+        {
+          "abilities": [
+            {
+              "ability_id": "anti-keyword:infantry:4",
+              "ability_kind": "anti_keyword",
+              "condition": null,
+              "name": "Anti-Infantry 4+",
+              "parameters": [
+                {
+                  "name": "keyword",
+                  "value": "INFANTRY"
+                },
+                {
+                  "name": "threshold",
+                  "value": 4
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            },
+            {
+              "ability_id": "devastating-wounds:mortal_wounds",
+              "ability_kind": "devastating_wounds",
+              "condition": null,
+              "name": "Devastating Wounds",
+              "parameters": [
+                {
+                  "name": "effect",
+                  "value": "mortal_wounds"
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            },
+            {
+              "ability_id": "rapid-fire:1",
+              "ability_kind": "rapid_fire",
+              "condition": null,
+              "name": "Rapid Fire 1",
+              "parameters": [
+                {
+                  "name": "value",
+                  "value": 1
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 1
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Devastating Wounds",
+            "Rapid Fire"
+          ],
+          "name": "Combi-weapon",
+          "profile_id": "000004093:combi-weapon:standard",
+          "range_profile": {
+            "distance_inches": 24,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 4,
+            "characteristic": "ballistic_skill",
+            "final": 4,
+            "raw": 4,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:emperors-children:datasheet:chaos-rhino"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Havoc launcher",
+      "source_ids": [
+        "faction-app:emperors-children:datasheet:chaos-rhino"
+      ],
+      "wargear_id": "000004093:havoc-launcher",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "armor_penetration",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": {
+              "modifier": 0,
+              "quantity": 1,
+              "sides": 6
+            },
+            "fixed_attacks": null
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Blast"
+          ],
+          "name": "Havoc launcher",
+          "profile_id": "000004093:havoc-launcher:standard",
+          "range_profile": {
+            "distance_inches": 48,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "ballistic_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:emperors-children:datasheet:chaos-rhino"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    }
+  ]
+}

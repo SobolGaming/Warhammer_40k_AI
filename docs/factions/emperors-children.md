@@ -8,19 +8,30 @@ This page separates source data from executable rules. An `Implemented` row has 
 
 | Content | Total source rows | Implemented / executable | Partial | Source-only |
 | --- | ---: | ---: | ---: | ---: |
-| Detachment rules | 10 | 6 | 0 | 4 |
-| Enhancements | 30 | 18 | 0 | 12 |
-| Stratagems | 45 | 27 | 0 | 18 |
+| Detachment rules | 10 | 8 | 0 | 2 |
+| Enhancements | 34 | 22 | 0 | 12 |
+| Stratagems | 51 | 34 | 0 | 17 |
 
-Across army, detachment, Enhancement, and Stratagem records, 52 exact source rows currently have engine consumers. Counts include opt-in December v1008 support for Elegant Brutes and Frenzied Host.
+Across army, detachment, Enhancement, and Stratagem records, 65 exact source rows currently have engine consumers. Counts include the four opt-in December v1008 detachment rules.
 
 **This is not a full-game support claim.** Roster legality, selected units, model geometry, mission scoring, network safety, and replay certification are separate Phase 17O capabilities. Query the selected game's `capability_manifest` before presenting a roster or matchup as playable or certified.
 
 ## Source
 
-Official source PDF: [eng_22-07_warhammer_40,000_faction_pack_emperor_s_children-srspmclqtm-i8ey7hgk2s.pdf](<../../data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_emperor_s_children-srspmclqtm-i8ey7hgk2s.pdf>)
+[Emperor’s Children faction pack v1.4, 9 December 2026](https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf) · [MFM v1.7](https://mfm.warhammer-community.com/en/) · [Retained v1008 cards](../../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-detachments.json)
 
-Current generated source package: `gw-11e-emperors-children-faction-pack-2026-07`
+The [four rendered cards](../../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-additional-detachments.json) agree with the [Chrome observations](../../data/source_audits/maintained_app_mirrors/ec_detachments_v1008_2026_12_14.ax.json) on rule text and the MFM on dispositions, DP and all 16 Enhancement costs. The faction pack updates and FAQ are on pages 9 and 10.
+
+| December detachment | DP | Force dispositions | Executable here |
+| --- | ---: | --- | --- |
+| [Carnival of Excess](https://www.40k.app/1008/factions/legions-of-excess/detachments/carnival-of-excess) | 3 | disruption, priority-assets | Source only. Requires allied mustering and Empowered effects. |
+| [Peerless Bladesmen](https://www.40k.app/1008/factions/emperors-children/detachments/peerless-bladesmen) | 2 | priority-assets | Exquisite Swordsmanship, all four Enhancements and all six Stratagems |
+| [Rapid Evisceration](https://www.40k.app/1008/factions/emperors-children/detachments/rapid-evisceration) | 2 | disruption | Mechanised Murder and Ceaseless Onslaught. [Chaos Rhino](https://www.40k.app/1008/factions/emperors-children/units/chaos-rhino) uses provisional kit geometry. |
+| [Slaanesh's Chosen](https://www.40k.app/1008/factions/emperors-children/detachments/slaaneshs-chosen) | 1 | purge-the-foe | Source only. Requires modifier choices and Favoured Champions transfers. |
+
+<details><summary>Historical source packages and rule changes</summary>
+
+<!-- Phase 17E coverage | Current source package: `gw-11e-emperors-children-faction-pack-2026-07` | PDF: `eng_22-07_warhammer_40,000_faction_pack_emperor_s_children-srspmclqtm-i8ey7hgk2s.pdf` -->
 
 ## July 22, 2026 Source Status
 
@@ -83,15 +94,19 @@ Physical PDF page 10 records three interaction clarifications.
 | Noise Marines | Terrifying Crescendo can affect the same enemy unit more than once, so its test modifiers stack. |
 | Carnival of Excess | Daemonic Empowerment makes an unmodified Hit roll of 5+ a Critical Hit even when the weapon already has a higher Sustained Hits value. |
 
+</details>
+
+<details><summary>Option inventories</summary>
+
 ## Semantic Support Snapshot
 
-Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements and Stratagems. Other card rows use Phase17F execution evidence.
+Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements and Stratagems. Source-only options use the v1008 inventory. Rapid Evisceration's On to the Next appears as ONTO THE NEXT in the historical import.
 
 ### Detachments
 
 | Implemented detachment rules | Still needs semantic support |
 | --- | --- |
-| Coterie of the Conceited<br>Court of the Phoenician<br>Elegant Brutes<br>Frenzied Host<br>Mercurial Host<br>Spectacle of Slaughter | Carnival of Excess<br>Peerless Bladesmen<br>Rapid Evisceration<br>Slaanesh's Chosen |
+| Coterie of the Conceited<br>Court of the Phoenician<br>Elegant Brutes<br>Frenzied Host<br>Mercurial Host<br>Peerless Bladesmen<br>Rapid Evisceration<br>Spectacle of Slaughter | Carnival of Excess<br>Slaanesh's Chosen |
 
 ### Enhancements
 
@@ -103,8 +118,9 @@ Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements an
 | Elegant Brutes | Cacophonic Accompaniment<br>Frenzied Ferocity Upgrade | None |
 | Frenzied Host | Euphoric Crown<br>Howling Plate | None |
 | Mercurial Host | Intoxicating Musk<br>Loathsome Dexterity<br>Steeped in Suffering<br>Tactical Perfection | None |
-| Peerless Bladesmen | None | Blinding Speed<br>Distortion<br>Faultless Opportunist<br>Rise to the Challenge |
+| Peerless Bladesmen | Blinding Speed<br>Distortion<br>Faultless Opportunist<br>Rise to the Challenge | None |
 | Rapid Evisceration | None | Accomplished Tactician<br>Heretek Adept<br>Spearhead Striker<br>Sublime Prescience |
+| Slaanesh's Chosen | None | Eager to Prove<br>Proud and Vainglorious<br>Repulsed by Weakness<br>Slayer of Champions |
 | Spectacle of Slaughter | Beguiling Grotesquerie (Upgrade)<br>Eager Patrons (Upgrade) | None |
 
 ### Stratagems
@@ -117,9 +133,12 @@ Elegant Brutes and Frenzied Host include the opt-in v1008 rules, Enhancements an
 | Elegant Brutes | Delight in Agony<br>Psychedelic Soulflame<br>Warp Plunge | None |
 | Frenzied Host | Absolute Sensory Overload<br>Agonised Cacophony<br>Possessive Mania | None |
 | Mercurial Host | CAPRICIOUS REACTIONS<br>COMBAT STIMMS<br>CRUEL RAIDERS<br>DARK VIGOUR<br>HONOUR THE PRINCE<br>VIOLENT EXCESS | None |
-| Peerless Bladesmen | None | CRUEL BLADESMAN<br>CUT DOWN THE WEAK<br>DEATH ECSTASY<br>DEFT PARRY<br>INCESSANT VIOLENCE<br>TERRIFYING SPECTACLE |
-| Rapid Evisceration | None | ADVANCE AND CLAIM<br>CEASELESS ONSLAUGHT<br>DYNAMIC BREAKTHROUGH<br>ONTO THE NEXT<br>OUTFLANKING STRIKE<br>REACTIVE DISEMBARKATION |
+| Peerless Bladesmen | CRUEL BLADESMAN<br>CUT DOWN THE WEAK<br>DEATH ECSTASY<br>DEFT PARRY<br>INCESSANT VIOLENCE<br>TERRIFYING SPECTACLE | None |
+| Rapid Evisceration | CEASELESS ONSLAUGHT | ADVANCE AND CLAIM<br>DYNAMIC BREAKTHROUGH<br>ON TO THE NEXT<br>OUTFLANKING STRIKE<br>REACTIVE DISEMBARKATION |
+| Slaanesh's Chosen | None | BEAUTIFUL DEATH<br>DEVOTED DUELLISTS<br>DIABOLIC MAJESTY<br>HEIGHTENED JEALOUSY<br>REFUSAL TO BE OUTDONE<br>VENGEFUL SURGE |
 | Spectacle of Slaughter | HONOUR IS FOR FOOLS<br>INTOXICATED BY TRIUMPH<br>SINGLE-MINDED STRIKE | None |
+
+</details>
 
 ## Detachment Rule Support
 
@@ -133,10 +152,12 @@ This table reports rule execution, not whether an entire detachment or army can 
 | Elegant Brutes | **Implemented** | Eager to Kill gives Terminators +1 to charge rolls after setup until turn end | Setup, expiry and replay | Opt-in only. Requires the December catalog. |
 | Frenzied Host | **Implemented** | Frantic Focus grants Sustained Hits 1 to Battleline models' attacks until turn end when their Battleline unit is selected to Advance or Fall Back | Both moves, attached model exclusion and expiry | Opt-in only. No new HOST restriction. |
 | Mercurial Host | **Implemented** | Quicksilver Grace uses the shared Advance-roll reroll | Movement, redeploy, Fight, shooting reactions, and replay | The detachment rule, four Enhancements, and six Stratagems have runtime coverage. |
-| Peerless Bladesmen | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: after charging, a unit selected to fight must choose between Lethal Hits and Sustained Hits 1 for its melee weapons while resolving those attacks. |
-| Rapid Evisceration | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Transport models and models that disembarked this turn must reroll Hit rolls of 1 and Wound rolls of 1, using the Faction Pack's updated Mechanised Murder text. |
+| Peerless Bladesmen | **Implemented** | After a charge, select Lethal Hits or Sustained Hits 1 for that fight. | Mandatory choice, melee scope and activation expiry | Rise to the Challenge allows one optional bearer-only fight at phase end. |
+| Rapid Evisceration | **Implemented** | Transport models and models that disembarked this turn reroll Hit and Wound rolls of 1. | Model and turn scope for Hit and Wound rerolls | Ceaseless Onslaught requires a Normal move by the transport. |
 | Slaanesh's Chosen | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Character movement-modifier immunity, deterministic Favoured Champions ownership transfers after destruction, and Favoured Champions Wound-roll rerolls. |
 | Spectacle of Slaughter | **Implemented** | Static RuleIR runtime bundle for the detachment rule, two enhancement bindings, and three Stratagem records | Lifecycle bundle, enhancement hook, Stratagem lifecycle, and runtime boundary tests | Covers Entitled to Victory Fights First grants, Beguiling Grotesquerie Snap Shooting target restriction, Eager Patrons Move modifier, Honour Is for Fools Precision, Single-minded Strike charge transit permission, and Intoxicated by Triumph triggered movement. |
+
+<details><summary>Datasheets and historical audits</summary>
 
 ## Datasheet Source Review
 
@@ -268,7 +289,7 @@ This table covers the Emperor's Children transports, vehicles, daemon engines, a
 | Datasheet | Source basis | IR coverage | Supported semantics | IR semantics still needed | Bridge / catalog blockers |
 | --- | --- | --- | --- | --- | --- |
 | Chaos Land Raider (`000004082`) | Pinned predecessor row plus PDF Rules Updates, physical page 9. | Bridge/catalog blocked | Deadly Demise D6 and the Thrill Seekers army-rule handler are implemented paths; the source overlay adds the Frame keyword. | Assault Ramp post-Normal-move disembark and Charge eligibility. | No generated DatasheetSupportRow; active catalog, model, wargear, geometry, and playability evidence is not yet proven. |
-| Chaos Rhino (`000004093`) | Pinned predecessor row plus PDF Rules Updates, physical page 9. | Bridge/catalog blocked | Deadly Demise D3, Firing Deck 2, and the Thrill Seekers army-rule handler are implemented paths; the source overlay adds the Frame keyword. | Assault Vehicle post-Advance disembark, Normal-move treatment, Charge denial, and remaining action eligibility. | No generated DatasheetSupportRow; active catalog, model, wargear, geometry, and playability evidence is not yet proven. |
+| Chaos Rhino (`000004093`) | Pinned predecessor row plus PDF Rules Updates, physical page 9. | December opt-in | Deadly Demise D3, Firing Deck 2, Thrill Seekers and the Frame keyword. Assault Vehicle allows post-Advance Rapid Disembark without charge permission. The accepted placement counts as a Normal move for the passenger. | None for the tested December Assault Vehicle rule. | The December opt-in uses provisional raised-launcher geometry. |
 | Chaos Spawn (`000004090`) | Pinned predecessor row plus PDF Rules Updates, physical page 9. | All consumed | Feel No Pain 5+, the fixed 6-inch PathWitness-backed Scuttling Horrors Normal move after an enemy move ends within 8 inches, and the Thrill Seekers army-rule handler are implemented source-backed paths; the source overlay applies the official updated trigger text. | None in the exact source ability rows. | No known Chaos Spawn blocker; catalog, model geometry, wargear, weapon-keyword, datasheet-ability, and Thrill Seekers component evidence is complete. |
 | Defiler (`000004208`) | PDF pages 7-8; supersedes the pinned predecessor row. | All consumed | Deadly Demise D6, Revel in Desecration hit modifier, Scuttling Walker movement transit, and the exact Thrill Seekers source ability row are implemented and engine-consumed. | None in the exact source ability rows. | No known Defiler blocker; catalog, model geometry, wargear, weapon-keyword, datasheet-ability, and Thrill Seekers component evidence is complete. The historical rollup token is `Playable`, but selected-game capabilities remain separate while detachment coverage is partial. |
 | Heldrake (`000004092`) | Pinned predecessor row plus PDF Rules Updates, physical page 9. | Bridge/catalog blocked | Deadly Demise D3, Hover, and the Thrill Seekers army-rule handler are implemented paths; the overlay applies Movement, Save, Objective Control, and Aircraft-removal updates. | Airborne Predator moved-over target detection with PathWitness evidence and its Fly-sensitive mortal-wound rolls. | No generated DatasheetSupportRow; active catalog, model, wargear, geometry, and playability evidence is not yet proven. |
@@ -342,3 +363,5 @@ This section is generated from the repository-wide semantic audit. It audits por
 | `d3169566dcf6` | `datasheet_ability` / `wargear` | `structured_rule_ir` | Chaos Daemons — Bloodletters — Daemonic Icon (`engine_consumed`)<br>Chaos Daemons — Bloodcrushers — Daemonic Icon (`engine_consumed`)<br>Chaos Daemons — Plaguebearers — Daemonic Icon (`engine_consumed`)<br>Chaos Daemons — Plague Drones — Daemonic Icon (`engine_consumed`)<br>Chaos Daemons — Daemonettes — Daemonic Icon (`engine_consumed`)<br>Chaos Daemons — Seekers — Daemonic Icon (`engine_consumed`)<br>Chaos Daemons — Pink Horrors — Daemonic Icon (`engine_consumed`)<br>Emperor's Children — Daemonettes — Daemonic Icon (`engine_consumed`)<br>Emperor's Children — Seekers — Daemonic Icon (`engine_consumed`)<br>World Eaters — Bloodletters — Daemonic Icon (`engine_consumed`)<br>World Eaters — Bloodcrushers — Daemonic Icon (`engine_consumed`)<br>Death Guard — Plaguebearers — Daemonic Icon (`engine_consumed`)<br>Death Guard — Plague Drones — Daemonic Icon (`engine_consumed`)<br>Thousand Sons — Pink Horrors — Daemonic Icon (`engine_consumed`) | Engine-consumed through content-neutral generic RuleIR: `catalog-ir:leadership-characteristic-query`. |
 | `d6129879df55` | `datasheet_ability` / `datasheet` | `structured_rule_ir` | Emperor's Children — Noise Marines — Terrifying Crescendo (`engine_consumed`)<br>Emperor's Children — Noise Marines — Terrifying Crescendo (`engine_consumed`) | Engine-consumed through content-neutral generic RuleIR: `catalog-ir:post-shoot-hit-target-effect`. |
 | `fe7bb06920d2` | `datasheet_ability` / `datasheet` | `exact_normalized_text` | Chaos Space Marines — Heretic Astartes Daemon Prince With Wings — Daemonic Destruction (`blocked_structured_semantics`)<br>Emperor's Children — Daemon Prince of Slaanesh with Wings — Daemonic Destruction (`blocked_structured_semantics`) | Exact normalized text only; gameplay support is not transferred. |
+
+</details>

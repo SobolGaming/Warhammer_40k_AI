@@ -35,6 +35,7 @@ class TransportRestrictionOverrideKind(StrEnum):
     ALLOW_DISEMBARK_AFTER_ADVANCE_OR_FALL_BACK = "allow_disembark_after_advance_or_fall_back"
     ALLOW_ASSAULT_DISEMBARK = "allow_assault_disembark"
     ALLOW_SHOCK_DISEMBARK = "allow_shock_disembark"
+    RAPID_MOVEMENT_GRANT = "rapid_movement_grant"
     ALLOW_REACTIVE_RAPID = "allow_reactive_rapid"
     ALLOW_ENGAGED_DISEMBARK_PLACEMENT = "allow_engaged_disembark_placement"
 
@@ -535,6 +536,21 @@ def validate_disembark_mode_status(
         overrides = validate_transport_override_tuple(
             "Disembark restrictions", restriction_overrides
         )
+        if any(
+            o.override_kind is TransportRestrictionOverrideKind.RAPID_MOVEMENT_GRANT
+            for o in overrides
+        ):
+            from warhammer40k_core.engine.transport_reaction_policy import rapid_movement_grant
+
+            grant = rapid_movement_grant(overrides[0].source_rule_id)
+            if (
+                len(overrides) != 1
+                or mode is not DisembarkModeKind.RAPID_DISEMBARK
+                or grant is None
+                or status is not grant.status
+            ):
+                raise GameLifecycleError("Invalid Rapid Disembark movement grant.")
+            return
         if any(
             o.override_kind is TransportRestrictionOverrideKind.ALLOW_REACTIVE_RAPID
             for o in overrides

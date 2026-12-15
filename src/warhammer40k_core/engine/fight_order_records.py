@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Self, TypedDict, cast
+from typing import NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core.ruleset_descriptor import (
     FightEligibilityKind,
@@ -59,6 +59,7 @@ class FightActivationSelectionPayload(TypedDict):
     request_id: str
     result_id: str
     interrupt_id: str | None
+    additional_model_instance_id: NotRequired[str]
 
 
 class EligibleToFightPassPayload(TypedDict):
@@ -200,6 +201,7 @@ class FightActivationSelection:
     request_id: str
     result_id: str
     interrupt_id: str | None = None
+    additional_model_instance_id: str | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -250,8 +252,13 @@ class FightActivationSelection:
             ),
         )
 
+        if self.additional_model_instance_id is not None:
+            _validate_identifier("additional_model_instance_id", self.additional_model_instance_id)
+            if self.interrupt_id is not None or self.fight_type is not FightTypeKind.NORMAL:
+                raise GameLifecycleError("Additional model fights cannot overrun or interrupt.")
+
     def to_payload(self) -> FightActivationSelectionPayload:
-        return {
+        payload: FightActivationSelectionPayload = {
             "player_id": self.player_id,
             "battle_round": self.battle_round,
             "unit_instance_id": self.unit_instance_id,
@@ -262,6 +269,9 @@ class FightActivationSelection:
             "result_id": self.result_id,
             "interrupt_id": self.interrupt_id,
         }
+        if self.additional_model_instance_id is not None:
+            payload["additional_model_instance_id"] = self.additional_model_instance_id
+        return payload
 
     @classmethod
     def from_payload(cls, payload: FightActivationSelectionPayload) -> Self:
@@ -278,6 +288,7 @@ class FightActivationSelection:
             request_id=payload["request_id"],
             result_id=payload["result_id"],
             interrupt_id=payload["interrupt_id"],
+            additional_model_instance_id=payload.get("additional_model_instance_id"),
         )
 
 
@@ -650,6 +661,8 @@ class FightOrderState:
             raise GameLifecycleError(
                 "FightOrderState fights_first_registry must be FightsFirstRegistry."
             )
+        if any(row.additional_model_instance_id is not None for row in self.activation_selections):
+            raise GameLifecycleError("Additional model fight in standard activation history.")
         _validate_unique_unit_ids(self.selected_to_fight_unit_ids)
         _validate_unique_unit_ids(self.engaged_at_fight_step_start_unit_ids)
         _validate_unique_interrupt_ids(self.resolved_interrupt_ids)
@@ -727,6 +740,10 @@ class FightOrderState:
     def with_activation(self, selection: FightActivationSelection) -> Self:
         if type(selection) is not FightActivationSelection:
             raise GameLifecycleError("Fight activation requires FightActivationSelection.")
+        if selection.additional_model_instance_id is not None:
+            raise GameLifecycleError(
+                "An additional model fight cannot consume a standard activation."
+            )
         if selection.unit_instance_id in self.selected_to_fight_unit_ids:
             raise GameLifecycleError("Fight activation unit already activated.")
         return type(self)(

@@ -1,0 +1,58 @@
+{
+  "policy": "rules-engine-performance-v3",
+  "family": "fight",
+  "workload_id": "order72-engaging-full-fight-restore-replay-v1",
+  "base_revision": "1c2fe49bfb3147e0b7e27bb92b2d2ff86988270b",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c035d8f2d7337806fce264944fa3d40ac27914586c88ce00287ac812e337c92f",
+  "head_input_digest": "134495ec72d77ed6957a7560a7f0ca5625a71e6d0f288e4e5df93f4ba88b6db5",
+  "budget_profile": "current-change-relative-v1",
+  "base": {
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6",
+    "fixture_sha256": "ab9758b50a58ec0e13cef7c8bb35dda6e109996a9b364cbf37106060a9e582a8",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:62e1465762e748471605abad1a1c4ade19de001bcebde2ce7883dc7a08ddbf26",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 67359363072,
+      "logical_cpus": 64,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "samples": {
+      "complete-fight-phase": [
+        15.351015340999993,
+        15.067709148999995,
+        15.052337548000025
+      ]
+    }
+  },
+  "head": {
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6",
+    "fixture_sha256": "ab9758b50a58ec0e13cef7c8bb35dda6e109996a9b364cbf37106060a9e582a8",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c035d8f2d7337806fce264944fa3d40ac27914586c88ce00287ac812e337c92f",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 67359363072,
+      "logical_cpus": 64,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "samples": {
+      "complete-fight-phase": [
+        15.183736686000032,
+        15.11101654600003,
+        15.208543862999989
+      ]
+    }
+  },
+  "historical_failures": []
+}

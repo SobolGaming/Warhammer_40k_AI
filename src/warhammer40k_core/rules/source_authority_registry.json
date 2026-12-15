@@ -2681,6 +2681,56 @@
           "row_id": "faction-app:world-eaters:datasheet:khorne-lord-of-skulls:app-data-1008",
           "source_observation_sha256": "7c2e899b49b8d7ecb2d8f900d603d16b69592ec15d15b97fad133041e352ee63",
           "source_url": "https://www.40k.app/1008/factions/world-eaters/units/khorne-lord-of-skulls"
+        },
+        {
+          "audit_id": "december-v1008-ec-additional-2026-12-14",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-14T12:24:15.197Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:legions-of-excess:detachment:carnival-of-excess:app-data-1008",
+          "source_observation_sha256": "0468390583c3deb9b1c639257f7281242d397556e1472df3b4d1be9d0362b501",
+          "source_url": "https://www.40k.app/1008/factions/legions-of-excess/detachments/carnival-of-excess"
+        },
+        {
+          "audit_id": "december-v1008-ec-additional-2026-12-14",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-14T12:24:19.306Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:emperors-children:detachment:peerless-bladesmen:app-data-1008",
+          "source_observation_sha256": "18ee99a20eb9085906a7e7d58d7611d1c147a16daddc018526bf4fb261c51b1a",
+          "source_url": "https://www.40k.app/1008/factions/emperors-children/detachments/peerless-bladesmen"
+        },
+        {
+          "audit_id": "december-v1008-ec-additional-2026-12-14",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-14T12:24:19.608Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:emperors-children:detachment:rapid-evisceration:app-data-1008",
+          "source_observation_sha256": "b89534f216ea81cde1a7bfe3a70940b76ce17300b00a840a60adc62c9c6af884",
+          "source_url": "https://www.40k.app/1008/factions/emperors-children/detachments/rapid-evisceration"
+        },
+        {
+          "audit_id": "december-v1008-ec-additional-2026-12-14",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-14T12:24:19.912Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:emperors-children:detachment:slaaneshs-chosen:app-data-1008",
+          "source_observation_sha256": "adf7093bb39a39f9140d6e39f2218db8e0b6588b88af174ebcb171907be2f757",
+          "source_url": "https://www.40k.app/1008/factions/emperors-children/detachments/slaaneshs-chosen"
+        },
+        {
+          "audit_id": "december-v1008-ec-rhino-2026-12-14",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-14T15:00:29.137Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:emperors-children:datasheet:chaos-rhino:app-data-1008",
+          "source_observation_sha256": "c782f538d82960e41b69f0e1809183c7d9875141f46dfaf9f300ce9e04fd93a7",
+          "source_url": "https://www.40k.app/1008/factions/emperors-children/units/chaos-rhino"
         }
       ],
       "corpus": "matched_play_factions_detachments_datasheets",
@@ -2797,6 +2847,27 @@
           "catalog_sha256": "b33e68dddced055effe8e3eb6a4a3e805f0f5a6755577b98bc64351d18202b22",
           "namespace": "core-v2-reviewed-app-mirror",
           "package_name": "reviewed-december-v1008-we-vehicles",
+          "version": "app-data-1008-observed-2026-12-14"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:emperors-children:detachment:peerless-bladesmen",
+            "faction-app:emperors-children:detachment:rapid-evisceration",
+            "faction-app:emperors-children:detachment:slaaneshs-chosen",
+            "faction-app:legions-of-excess:detachment:carnival-of-excess"
+          ],
+          "catalog_sha256": "cec3a95d46db44d06593bb5ead950dcf37b78ddabac25b0d23705874e1bdc0bd",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "reviewed-december-v1008-ec-additional-detachments",
+          "version": "app-data-1008-observed-2026-12-14"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:emperors-children:datasheet:chaos-rhino"
+          ],
+          "catalog_sha256": "fe6c10c9969bfb848d7f7464f3fa5f10eeeeb6aa1b64f6b9dba1f27175f45efb",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "reviewed-december-v1008-ec-rhino",
           "version": "app-data-1008-observed-2026-12-14"
         }
       ]

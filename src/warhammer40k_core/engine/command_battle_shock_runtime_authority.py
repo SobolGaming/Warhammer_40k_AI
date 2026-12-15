@@ -49,6 +49,7 @@ def validate_historical_command_candidate_inventory(
         event_records=event_records,
         decision_records=decision_records,
         snapshot_index=snapshot_index,
+        battle_round=battle_round,
         active_player_id=active_player_id,
         forced_applications=forced_test_applications_from_candidate_inventory(candidates),
     )
@@ -110,9 +111,13 @@ def _historical_command_candidate_inventory(
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
     snapshot_index: int,
+    battle_round: int,
     active_player_id: str,
     forced_applications: tuple[BattleShockForcedTestApplication, ...],
 ) -> tuple[CommandBattleShockCandidate, ...]:
+    from warhammer40k_core.engine.command_shock_radius import replaced_tests
+
+    replaced = replaced_tests(state, battle_round, active_player_id)
     applications = forced_applications
     physical_rows = physical_model_authority_before_event(
         state=state,
@@ -143,6 +148,7 @@ def _historical_command_candidate_inventory(
             all_model_instance_ids=model_instance_ids,
             physical_by_model_id=physical_by_model_id,
             is_battle_shocked=unit_instance_id in shocked_ids,
+            replaced=unit_instance_id in replaced,
             forced_applications=applications_by_unit_id.get(unit_instance_id, ()),
         )
         for (
@@ -184,6 +190,7 @@ def _candidate_from_historical_rows(
     all_model_instance_ids: tuple[str, ...],
     physical_by_model_id: dict[str, PhysicalModelAuthority],
     is_battle_shocked: bool,
+    replaced: bool,
     forced_applications: tuple[BattleShockForcedTestApplication, ...],
 ) -> CommandBattleShockCandidate:
     applications = forced_applications
@@ -217,6 +224,8 @@ def _candidate_from_historical_rows(
         reasons.append(CommandBattleShockEligibilityReason.AT_OR_BELOW_HALF_STRENGTH)
     if applications:
         reasons.append(CommandBattleShockEligibilityReason.BELOW_STARTING_STRENGTH_FORCED)
+    if replaced:
+        reasons.append(CommandBattleShockEligibilityReason.TEST_REPLACED)
     return CommandBattleShockCandidate(
         unit_instance_id=unit_instance_id,
         component_unit_instance_ids=tuple(sorted(component_unit_instance_ids)),

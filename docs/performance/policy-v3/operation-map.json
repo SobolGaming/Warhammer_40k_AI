@@ -40708,6 +40708,8 @@
         "src/warhammer40k_core/engine/normal_move_history.py"
       ],
       "owners": [
+        "NormalMoveSourceKind",
+        "normal_move_from_completion",
         "validate_normal_move_state_consistency"
       ],
       "families": [],
@@ -45328,8 +45330,10 @@
         "@module",
         "_charge_move_start_context",
         "is_charge_move_start_stratagem_request",
+        "is_phase_move_start_stratagem_request",
         "request_charge_move_start_stratagem",
-        "validate_charge_move_start_stratagem"
+        "validate_charge_move_start_stratagem",
+        "validate_move_start_options"
       ],
       "paths": [
         "src/warhammer40k_core/engine/charge_move_start_stratagems.py"
@@ -45440,6 +45444,8 @@
       "families": [],
       "mandatory": false,
       "owners": [
+        "@module",
+        "validate_loaded_stratagem_request",
         "validate_restored_stratagem_timing"
       ],
       "paths": [
@@ -48571,7 +48577,9 @@
       "owners": [
         "_emperors_children_december_counts",
         "_emperors_children_december_support_rows",
+        "chosen_source_options",
         "december_card_counts",
+        "december_source_summary",
         "emperors_children_faction_pack_review_markdown",
         "emperors_children_semantic_snapshot_markdown"
       ],
@@ -48587,10 +48595,18 @@
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/elegant_brutes/stratagems.py",
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/frenzied_host/enhancements.py",
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/frenzied_host/rule.py",
-        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/frenzied_host/stratagems.py"
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/frenzied_host/stratagems.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/enhancements.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/peerless_bladesmen/stratagems.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/rapid_evisceration/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/rapid_evisceration/stratagems.py"
       ],
       "owners": [
         "@module",
+        "_binding",
+        "_profile",
+        "_reroll",
         "_rule",
         "accompaniment",
         "activation",
@@ -48664,28 +48680,63 @@
         "_bare_units",
         "_board",
         "_candidate",
+        "_check_rise_origin",
+        "_complete_rapid_disembark",
+        "_from_config",
+        "_mark_charged",
+        "_mission_config",
         "_paid",
+        "_peerless_fight",
         "_place",
+        "_play_two_rounds",
         "_pose",
+        "_staged_positions",
         "_table",
         "elegant_brutes",
         "frenzied_host",
         "muster_config",
+        "paired",
+        "paired_config",
+        "rapid_transport_config",
         "roster",
         "table",
+        "test_additional_cost_and_operative_text",
+        "test_additional_source_identity",
+        "test_blinding_speed_once_per_bearer_and_phase",
         "test_candidate_bearer_is_restricted",
         "test_changed_capture_fails_closed",
+        "test_cruel_bladesman_requires_charge_before_selection",
+        "test_cut_down_the_weak_requires_trigger_without_restricting_extra_targets",
+        "test_death_ecstasy_paid_grant_tracks_each_unfought_model",
         "test_december_ec_muster_two_rounds_and_exact_replay",
+        "test_december_ec_second_layout_restore_and_replay",
+        "test_december_prices_do_not_authorize_rule_execution",
         "test_december_strike_force",
+        "test_deft_parry_paid_target_and_expiry",
         "test_delight_and_soulflame",
+        "test_distortion_bearer_only",
         "test_eager_to_kill_turn_and_setup_scope",
         "test_enhancement_scopes",
         "test_exact_card_provenance",
+        "test_faultless_opportunist_attached_bearer_modes_and_phase_uses",
         "test_frantic_focus_selection_and_attached_model_exclusion",
         "test_hidden_history",
+        "test_incessant_violence_window_and_engagement_budget",
         "test_kakophonist_cannot_join_the_upgraded_squad",
+        "test_native_rapid_transport",
+        "test_no_charge_bonus_preserves_history_and_independent_grants",
+        "test_peerless_cost_and_operative_text",
+        "test_peerless_requires_charge_and_scopes_choice_to_activation",
+        "test_peerless_two_round_restore_and_replay",
         "test_plate_includes_attached_bodyguard",
         "test_possessive_mania_requires_objective_and_worsens_ap",
+        "test_post_advance_disembark_rejects_fall_back_and_forged_source",
+        "test_rapid_disembark_scope",
+        "test_rapid_rhino_manifest_and_price",
+        "test_rapid_two_round_restore_and_replay",
+        "test_rise_bearer_only_after_ordinary_activation",
+        "test_rise_native_bearer_melee_restore",
+        "test_terrifying_spectacle_previous_turn_range_and_serial_tests",
         "test_visible_enemy_selection_and_detection_range",
         "test_warp_plunge_opponent_fight_only"
       ],
@@ -49011,6 +49062,147 @@
       ],
       "families": [],
       "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-ec-december-inventory": {
+      "paths": [
+        "data/source_audits/maintained_app_mirrors/ec_detachments_v1008_2026_12_14.ax.json",
+        "tools/emperors_children_december_inventory.py"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "Inventory",
+        "Observation",
+        "_Bundle",
+        "_hash",
+        "compare_card",
+        "observed_cards"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-charge-reaction-targets": {
+      "paths": [
+        "src/warhammer40k_core/engine/charge_required_targets.py",
+        "src/warhammer40k_core/engine/phases/charge.py",
+        "src/warhammer40k_core/engine/stratagems_eligibility.py",
+        "src/warhammer40k_core/engine/stratagems_generic_persisted.py",
+        "src/warhammer40k_core/engine/stratagems_generic_rule_ir.py"
+      ],
+      "owners": [
+        "@module",
+        "_generic_rule_ir_stratagem_unavailable_reason",
+        "_record_fights_first_effect_if_needed",
+        "_record_generic_charge_permission",
+        "_record_generic_rule_ir_stratagem_runtime_effects",
+        "_stratagem_affected_unit_ids",
+        "record_generic_charge_after_advance_effect",
+        "record_generic_charge_after_disembark_effect",
+        "required_charge_target_unit_instance_ids"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-bearer-cp-modifier": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_phase_use_exceptions.py"
+      ],
+      "owners": [
+        "@module",
+        "BearerStratagemDiscount",
+        "BearerStratagemDiscount.applies",
+        "BearerStratagemDiscount.cost",
+        "BearerStratagemDiscount.with_phase_exception",
+        "_bearer_discount",
+        "phase_use_exception_restriction_violation"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-ec-visibility-evidence": {
+      "paths": [
+        "docs/performance/current/queue9-ec-v1008-dice.json",
+        "docs/performance/current/queue9-ec-v1008-dice_sustained.json",
+        "docs/performance/current/queue9-ec-v1008-fight.json",
+        "docs/performance/current/queue9-ec-v1008-fight_selection_reconstruction.json",
+        "docs/performance/current/queue9-ec-v1008-objective_control.json",
+        "docs/performance/current/queue9-ec-v1008-reconstruction.json",
+        "docs/performance/current/queue9-ec-v1008-setup.json",
+        "docs/performance/current/queue9-ec-v1008-shock_reconstruction.json",
+        "docs/performance/current/queue9-ec-v1008-visibility.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-command-replacement": {
+      "paths": [
+        "src/warhammer40k_core/engine/command_battle_shock_candidates.py",
+        "src/warhammer40k_core/engine/command_battle_shock_runtime_authority.py"
+      ],
+      "owners": [
+        "CommandBattleShockCandidate.__post_init__",
+        "CommandBattleShockCandidate.test_reason",
+        "CommandBattleShockEligibilityReason",
+        "_candidate_from_historical_rows",
+        "_historical_command_candidate_inventory",
+        "command_battle_shock_candidate_inventory",
+        "validate_historical_command_candidate_inventory"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-command-radius": {
+      "paths": [
+        "src/warhammer40k_core/engine/command_shock_radius.py"
+      ],
+      "owners": [
+        "@module",
+        "is_radius_window",
+        "previous_turn_sources",
+        "radius_targets",
+        "replaced_tests",
+        "validate_radius_window"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue9-ec-charge-after-disembark": {
+      "paths": [
+        "src/warhammer40k_core/engine/charge_effects.py"
+      ],
+      "owners": [
+        "@module",
+        "charge_after_disembark_allowed",
+        "disembarked_from_normal_move_transport"
+      ],
+      "families": [
+        "movement",
+        "setup"
+      ],
+      "sensitive": false,
+      "mandatory": false
+    },
+    "queue9-ec-active-player-before-event": {
+      "paths": [
+        "src/warhammer40k_core/engine/active_player_boundary_history.py"
+      ],
+      "owners": [
+        "active_player_authority_before_event"
+      ],
+      "families": [
+        "fight_selection_reconstruction"
+      ],
+      "sensitive": true,
       "mandatory": true
     }
   },

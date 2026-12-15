@@ -1,4 +1,4 @@
-"""Command-phase Stratagem windows and their serial Engagement Range tests."""
+"""Command-phase Stratagem windows and their serial proximity tests."""
 
 from __future__ import annotations
 
@@ -6,6 +6,12 @@ from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.battle_shock_stratagem_authority import (
     historical_stratagem_generic_rule_execution_result,
+)
+from warhammer40k_core.engine.command_shock_radius import (
+    RADIUS,
+    SOURCES,
+    previous_turn_sources,
+    radius_targets,
 )
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
@@ -78,10 +84,32 @@ def advance_command_engagement_stratagems(
         if status is not None:
             return status
 
-    scoped_index = StratagemCatalogIndex.from_records(records)
     for player_id in state.player_ids:
         if player_id == active:
             continue
+        # The phase handler combines the catalogs of both players. Only attach
+        # source evidence to a window for the army that can actually use it.
+        army = state.army_definition_for_player(player_id)
+        own = tuple(
+            record
+            for record in records
+            if record.detachment_id is None
+            or (
+                army is not None
+                and record.detachment_id in army.detachment_selection.detachment_ids
+            )
+        )
+        if not own:
+            continue
+        radii = {
+            radius
+            for record in own
+            if isinstance(payload := record.definition.effect_payload, dict)
+            and type(radius := payload.get(RADIUS)) is int
+        }
+        if len(radii) > 1:
+            raise GameLifecycleError("Command windows require a single radius per target snapshot.")
+        scoped_index = StratagemCatalogIndex.from_records(own)
         context = StratagemEligibilityContext.from_state(
             state=state,
             player_id=player_id,
@@ -95,6 +123,17 @@ def advance_command_engagement_stratagems(
             decisions=decisions, context=context
         ):
             continue
+        extra: dict[str, JsonValue] = {}
+        if radii:
+            sources = previous_turn_sources(
+                state, player_id, decisions.event_log.records, decisions.records
+            )
+            if not sources and len(own) == 1:
+                continue
+            extra[SOURCES] = list(sources)
+            extra[RADIUS] = {
+                uid: list(radius_targets(state, uid, next(iter(radii)))) for uid in sources
+            }
         snapshot: dict[str, JsonValue] = {
             unit.unit_instance_id: list(
                 current_physically_engaged_enemy_rules_unit_ids(
@@ -109,7 +148,7 @@ def advance_command_engagement_stratagems(
             player_id=player_id,
             trigger_kind=TimingTriggerKind.DURING_PHASE,
             timing_window_id=context.timing_window_id,
-            trigger_payload={COMMAND_ENGAGEMENT_TARGETS_CONTEXT_KEY: snapshot},
+            trigger_payload={COMMAND_ENGAGEMENT_TARGETS_CONTEXT_KEY: snapshot, **extra},
         )
         options = stratagem_use_options_from_index(
             state=state,
@@ -177,7 +216,10 @@ def _resume_engagement_tests(
         ).effect_payloads
         if isinstance(produced := effect.get("effect"), dict)
         and isinstance(parameters := produced.get("parameters"), list)
-        and {"key": FORCES_ENGAGED_ENEMY_BATTLE_SHOCK_KEY, "value": True} in parameters
+        and (
+            {"key": FORCES_ENGAGED_ENEMY_BATTLE_SHOCK_KEY, "value": True} in parameters
+            or any(isinstance(p, dict) and p.get("key") == RADIUS for p in parameters)
+        )
     )
     for unit_id in remaining:
         execution = resolve_generic_rule_ir_battle_shock_target(

@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.keyword_membership import keyword_inventory_contains
 from warhammer40k_core.core.validation import IdentifierValidator
+from warhammer40k_core.engine.command_shock_radius import RADIUS, radius_targets
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.reserves import ReserveStatus
@@ -147,18 +148,23 @@ def visible_enemy_requires_unengaged(effect_payload: dict[str, JsonValue]) -> bo
 
 
 def command_engagement_stratagem(effect_payload: JsonValue) -> bool:
-    return (
-        isinstance(effect_payload, dict)
-        and effect_payload.get(FORCES_ENGAGED_ENEMY_BATTLE_SHOCK_KEY) is True
+    return isinstance(effect_payload, dict) and (
+        effect_payload.get(FORCES_ENGAGED_ENEMY_BATTLE_SHOCK_KEY) is True
+        or RADIUS in effect_payload
     )
 
 
 def command_engagement_target_ids(
-    context: StratagemEligibilityContext, source_unit_id: str
+    context: StratagemEligibilityContext, source_unit_id: str, effect_payload: JsonValue = None
 ) -> tuple[str, ...] | None:
     payload = context.trigger_payload
     if not isinstance(payload, dict) or not isinstance(
-        targets := payload.get(COMMAND_ENGAGEMENT_TARGETS_CONTEXT_KEY), dict
+        targets := payload.get(
+            RADIUS
+            if isinstance(effect_payload, dict) and RADIUS in effect_payload
+            else COMMAND_ENGAGEMENT_TARGETS_CONTEXT_KEY
+        ),
+        dict,
     ):
         return None
     ids = targets.get(source_unit_id)
@@ -167,6 +173,40 @@ def command_engagement_target_ids(
     if not isinstance(ids, list) or any(type(unit_id) is not str for unit_id in ids):
         raise GameLifecycleError("Command engagement targets require a list of unit IDs.")
     return tuple(_validate_identifier("engaged enemy unit", unit_id) for unit_id in ids)
+
+
+def bound_target_unavailable_reason(
+    state: GameState,
+    context: StratagemEligibilityContext,
+    effect_payload: dict[str, JsonValue],
+    target_binding: StratagemTargetBinding,
+) -> str | None:
+    """Check the bound unit's Command snapshot or paid disembark permissions."""
+    from warhammer40k_core.engine.paid_transport_disembark import paid_disembark_unavailable_reason
+
+    source_id = target_binding.target_unit_instance_id
+    if command_engagement_stratagem(effect_payload):
+        from warhammer40k_core.engine.physical_engagement import (
+            current_physically_engaged_enemy_rules_unit_ids,
+        )
+
+        if source_id is None:
+            return "command_engagement_source_missing"
+        actual = command_engagement_target_ids(context, source_id, effect_payload)
+        if actual is None:
+            return "command_engagement_target_snapshot_missing"
+        expected = (
+            radius_targets(state, source_id, effect_payload[RADIUS])
+            if RADIUS in effect_payload
+            else current_physically_engaged_enemy_rules_unit_ids(
+                state=state, unit_instance_id=source_id
+            )
+        )
+        if actual != expected:
+            return "command_engagement_target_snapshot_drift"
+    return paid_disembark_unavailable_reason(
+        state=state, context=context, effect_payload=effect_payload, transport_id=source_id
+    )
 
 
 def companion_unit_effect_selection(unit_instance_id: str) -> JsonValue:

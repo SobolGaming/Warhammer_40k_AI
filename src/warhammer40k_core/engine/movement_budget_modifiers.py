@@ -332,7 +332,31 @@ def rule_move_distance_maxima(
         )
         if effect.parameters.get("operation") == "set_maximum"
         and effect.parameters.get("move_kind") == move_kind
+        and _move_maximum_applies(state, unit_instance_id, move_kind, effect.parameters)
     )
+
+
+def _move_maximum_applies(
+    state: GameState, uid: str, move_kind: str, parameters: dict[str, JsonValue]
+) -> bool:
+    if "requires_end_engaged" not in parameters:
+        return True
+    if parameters["requires_end_engaged"] is not True or move_kind != "consolidate":
+        raise GameLifecycleError("End-engaged distance requires a Consolidation move.")
+    from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
+    from warhammer40k_core.engine.fight_movement_mode_authority import legal_consolidation_modes
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+    # Ongoing and engaging modes require engagement on the validated path's
+    # final placement. Objective consolidation expressly prohibits it.
+    modes = legal_consolidation_modes(
+        scenario=battlefield_scenario_for_state(state=state),
+        ruleset_descriptor=state.runtime_ruleset_descriptor(),
+        unit_instance_id=rules_unit_view_by_id(state=state, unit_instance_id=uid).unit_instance_id,
+        objective_markers=(),
+        state=state,
+    )
+    return bool(modes)
 
 
 def _validate_finite_float(field_name: str, value: object) -> float:

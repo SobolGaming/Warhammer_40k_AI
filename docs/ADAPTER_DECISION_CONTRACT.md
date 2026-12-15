@@ -2095,7 +2095,16 @@ unit selection and before `select_shooting_type` is emitted, the Shooting engine
 may emit an optional active-player request with trigger kind
 `just_after_friendly_unit_selected_to_shoot`. The trigger payload includes
 `selected_to_shoot_unit_instance_id`, `selected_unit_instance_id`, and the
-engine-owned shooting-unit selection payload. After `select_fight_activation`
+engine-owned shooting-unit selection payload.
+
+At the end of the Fight phase, a bearer-only additional fight uses
+`select_faction_rule_fight_phase_end_option`. Acceptance records
+`additional_model_fight_selected` with `additional_model_instance_id` on the
+activation. Only that model can declare attacks. This leaves ordinary selection
+history unchanged. Adapters must resume the pending grant or melee request on
+restore without issuing another ordinary activation.
+
+After `select_fight_activation`
 records a unit selection and before melee declaration, the Fight engine may emit
 an optional active-player request with trigger kind
 `just_after_friendly_unit_selected_to_fight`. The trigger payload includes
@@ -3214,6 +3223,20 @@ roll, or movement is required.
 The September 2026 faction pack (v1.2, p. 124) does not suppress the normal
 Core 11.04 Charge bonus: a successful Fool's Flight Charge grants Fights First
 until the end of the opponent's current turn.
+
+During the Fight phase the existing before-unit-starts-move window can
+offer a Stratagem immediately before the next eligible unit Consolidates.
+Its consolidating_unit_ids list contains only that unit. The movement proposal
+retains its normal witness, engagement and objective constraints.
+
+For Cut Down the Weak, the same Movement interruption receipt carries
+`required_target_id` for the triggering enemy and `grants_charge_bonus: false`.
+The normal `select_charge_targets` choice can include other reachable enemies.
+Every nonempty target set must include the triggering enemy. If the roll cannot
+reach that enemy, the charge fails. A successful charge still counts for
+charge-history effects. It grants no Fights First bonus and leaves independent
+Fights First sources intact. The existing Fall Back pool policy omits these
+optional receipt fields.
 
 
 Charge declarations and charge rolls are public table information in the current rules scope. Viewer-scoped projections and event deltas still must not leak hidden opponent information through option counts, target candidates, invalid diagnostics, roll metadata, or derived fields if future hidden deployment, reserve, or secret objective mechanics affect Charge eligibility.

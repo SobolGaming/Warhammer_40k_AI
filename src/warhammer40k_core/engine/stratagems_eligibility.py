@@ -33,6 +33,7 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY,
     TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
     COMPANION_EMBARK_WHOLLY_WITHIN_KEY,
+    bound_target_unavailable_reason,
     command_engagement_stratagem,
     command_engagement_target_ids,
     companion_embark_unavailable,
@@ -527,7 +528,7 @@ def _stratagem_affected_unit_ids(
         and target_binding is not None
         and (source_id := target_binding.target_unit_instance_id) is not None
     ):
-        engaged_ids = command_engagement_target_ids(context, source_id)
+        engaged_ids = command_engagement_target_ids(context, source_id, definition.effect_payload)
         if engaged_ids is None:
             raise GameLifecycleError("Command engagement affected units lack a target snapshot.")
         raw_unit_ids.extend(engaged_ids)
@@ -652,31 +653,12 @@ def _generic_rule_ir_stratagem_unavailable_reason(
     )
     if trigger_context_error is not None:
         return trigger_context_error
-    if command_engagement_stratagem(effect_payload) and target_binding is not None:
-        from warhammer40k_core.engine.physical_engagement import (
-            current_physically_engaged_enemy_rules_unit_ids,
-        )
-
-        source_id = target_binding.target_unit_instance_id
-        if source_id is None or command_engagement_target_ids(
-            context, source_id
-        ) != current_physically_engaged_enemy_rules_unit_ids(
-            state=state, unit_instance_id=source_id
-        ):
-            return "command_engagement_target_snapshot_drift"
     if target_binding is not None:
-        from warhammer40k_core.engine.paid_transport_disembark import (
-            paid_disembark_unavailable_reason,
+        target_error = bound_target_unavailable_reason(
+            state, context, effect_payload, target_binding
         )
-
-        paid_error = paid_disembark_unavailable_reason(
-            state=state,
-            context=context,
-            effect_payload=effect_payload,
-            transport_id=target_binding.target_unit_instance_id,
-        )
-        if paid_error is not None:
-            return paid_error
+        if target_error is not None:
+            return target_error
     if _optional_generic_metadata_bool(effect_payload, key="requires_objective_marker"):
         from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
 
@@ -788,6 +770,17 @@ def _generic_rule_ir_stratagem_unavailable_reason(
         and not unit_arrived_from_reserves_this_turn(state=state, unit_instance_id=target_unit_id)
     ):
         return "target_unit_not_arrived_from_reserves_this_turn"
+    from warhammer40k_core.engine.charge_effects import (
+        REQUIRES_NORMAL_TRANSPORT,
+        disembarked_from_normal_move_transport,
+    )
+
+    if (
+        target_unit_id is not None
+        and _optional_generic_metadata_bool(effect_payload, key=REQUIRES_NORMAL_TRANSPORT)
+        and not disembarked_from_normal_move_transport(state, context.player_id, target_unit_id)
+    ):
+        return "target_not_disembarked_from_normal_move_transport"
     if target_unit_id is not None and _optional_generic_metadata_bool(
         effect_payload, key=TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY
     ):
@@ -873,6 +866,7 @@ def _generic_rule_ir_stratagem_unavailable_reason(
             context=context,
             target_unit_id=target_unit_id,
             trigger_range=effect_payload[TRIGGER_RANGE],
+            metadata=effect_payload,
         )
     effect_selection_battle_shock_key = _optional_generic_metadata_identifier(
         effect_payload,

@@ -11,6 +11,17 @@ from warhammer40k_core.engine.army_mustering import (
     validate_roster_legality,
 )
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points
+from warhammer40k_core.engine.list_validation import (
+    DetachmentSelection,
+    validate_detachment_selection,
+)
+from warhammer40k_core.engine.list_validation_errors import ListValidationError
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    ec_detachments_v1008 as cards,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    mfm_2026_12 as december,
+)
 
 
 @pytest.mark.parametrize(
@@ -120,3 +131,97 @@ def test_candidate_bearer_is_restricted(
     assert {(v.violation_code, v.unit_selection_id) for v in report.violations} == {
         (code, wrong_unit)
     }
+
+
+@pytest.mark.parametrize(
+    ("key", "dp", "dispositions", "prices"),
+    [
+        ("carnival-of-excess", 3, ("disruption", "priority-assets"), (10, 15, 35, 35)),
+        ("peerless-bladesmen", 2, ("priority-assets",), (25, 25, 15, 30)),
+        ("rapid-evisceration", 2, ("disruption",), (35, 35, 20, 25)),
+        ("slaaneshs-chosen", 1, ("purge-the-foe",), (15, 20, 25, 15)),
+    ],
+)
+def test_december_prices_do_not_authorize_rule_execution(
+    key: str, dp: int, dispositions: tuple[str, ...], prices: tuple[int, ...]
+) -> None:
+    package = december.source_package()
+    assert package.source_version == "v1.7"
+    faction = package.faction_by_id(cards.FACTION)
+    (row,) = (d for d in faction.detachments if d.detachment_id == key)
+    assert row.source_id == f"gw-11e-mfm-2026-12:faction:emperors-children:detachment:{key}"
+    assert row.detachment_point_cost == dp
+    assert row.allowed_force_disposition_ids == dispositions
+    assert tuple(e.points for e in row.enhancements) == prices
+    owner = "legions-of-excess" if key == "carnival-of-excess" else "emperors-children"
+    assert f"faction-app:{owner}:detachment:{key}" not in cards.source_audit().selected_source_ids
+
+    base, _ = december.roster_catalog("court-of-slaughter")
+    catalog = cards.detachment_catalog(base)
+    with pytest.raises(ListValidationError, match="detachment_id was not found"):
+        validate_detachment_selection(
+            catalog=catalog, selection=DetachmentSelection(cards.FACTION, (key,))
+        )
+    assert {e.enhancement_id for e in row.enhancements}.isdisjoint(
+        e.enhancement_id for e in catalog.enhancements
+    )
+
+
+@pytest.mark.parametrize("cargo", ["tormentors", "flawless-blades-2"])
+def test_rapid_rhino_manifest_and_price(cargo: str) -> None:
+    from tests.factions.emperors_children.december_muster import rapid_transport_config
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008 as rhino
+
+    config = rapid_transport_config(cargo=(cargo,))
+    catalog = config.army_catalog
+    assert catalog is not None
+    sheet = catalog.datasheet_by_id(rhino.RHINO)
+    assert rhino.advance_disembark_grant() in sheet.abilities
+    assert sheet.keywords.faction_keywords == ("EMPEROR'S CHILDREN",)
+    (obs,) = rhino.source_audit().observations
+    assert obs.app_version == "1008"
+    assert rhino.advance_disembark_grant().effect_description in obs.operative_text
+    request = config.army_muster_requests[0]
+    report = validate_roster_legality(
+        catalog=catalog, request=request, model_geometries=config.model_geometries
+    )
+    if cargo == "tormentors":
+        assert report.is_legal, report.violations
+        assert calculate_mfm_army_points(catalog=catalog, request=request).total_points == 1990
+    else:
+        assert {(v.violation_code, v.unit_selection_id) for v in report.violations} == {
+            ("transport_manifest_cargo_ineligible", cargo)
+        }
+
+
+def test_post_advance_disembark_rejects_fall_back_and_forged_source() -> None:
+    from warhammer40k_core.engine.phase import GameLifecycleError
+    from warhammer40k_core.engine.transport_disembark_state import (
+        DisembarkModeKind,
+        TransportMovementStatus,
+        TransportRestrictionOverride,
+        TransportRestrictionOverrideKind,
+        validate_disembark_mode_status,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008 as rhino
+
+    permission = TransportRestrictionOverride(
+        TransportRestrictionOverrideKind.RAPID_MOVEMENT_GRANT, rhino.SOURCE
+    )
+    with pytest.raises(GameLifecycleError, match="Invalid Rapid Disembark movement grant"):
+        validate_disembark_mode_status(
+            disembark_mode=DisembarkModeKind.ASSAULT_DISEMBARK,
+            transport_movement_status=TransportMovementStatus.ADVANCE,
+            restriction_overrides=(permission,),
+        )
+    for status, override in (
+        (TransportMovementStatus.FALL_BACK, permission),
+        (TransportMovementStatus.NORMAL_MOVE, permission),
+        (TransportMovementStatus.ADVANCE, replace(permission, source_rule_id="wrong-source")),
+    ):
+        with pytest.raises(GameLifecycleError, match="Invalid Rapid Disembark movement grant"):
+            validate_disembark_mode_status(
+                disembark_mode=DisembarkModeKind.RAPID_DISEMBARK,
+                transport_movement_status=status,
+                restriction_overrides=(override,),
+            )

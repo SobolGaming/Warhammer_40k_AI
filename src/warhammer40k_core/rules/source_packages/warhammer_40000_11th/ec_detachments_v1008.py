@@ -40,6 +40,7 @@ class Card:
     target: str
     when: str
     effect: str
+    command_point_cost: int = 1
 
     @property
     def key(self) -> str:

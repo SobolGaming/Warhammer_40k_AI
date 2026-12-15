@@ -171,6 +171,11 @@ def _validate_activation_history(*, state: GameState) -> None:
     matching = tuple(
         selection for selection in selections if selection.result_id == active.result_id
     )
+    if active.additional_model_instance_id is not None:
+        # validate_additional_fights authenticates this model's separate end-step decision.
+        if matching:
+            raise GameLifecycleError("Additional fight reused an ordinary activation result.")
+        return
     if len(matching) != 1:
         raise GameLifecycleError("Active Fight activation must match exactly one selection.")
     if matching[0] != active:

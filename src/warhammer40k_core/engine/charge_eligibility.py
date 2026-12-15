@@ -10,7 +10,10 @@ from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.catalog_conditional_leader_queries import (
     conditional_charge_after_movement_action_allowed,
 )
-from warhammer40k_core.engine.charge_effects import charge_after_advance_allowed_by_effects
+from warhammer40k_core.engine.charge_effects import (
+    charge_after_advance_allowed_by_effects,
+    charge_after_disembark_allowed,
+)
 from warhammer40k_core.engine.charge_phase_state import ChargePhaseState as ChargePhaseState
 from warhammer40k_core.engine.charge_required_targets import charge_target_constraints_satisfied
 from warhammer40k_core.engine.mission_action_eligibility import (
@@ -127,7 +130,13 @@ def charge_unit_ineligibility_reason(
             battle_round=state.battle_round,
             unit_instance_id=identity_id,
         )
-        if disembarked_state is not None and (not disembarked_state.can_declare_charge):
+        if (
+            disembarked_state is not None
+            and not disembarked_state.can_declare_charge
+            and not charge_after_disembark_allowed(
+                state, requested_unit_id, charge_state.active_player_id
+            )
+        ):
             return "charge_unit_disembarked"
     if not _charge._charge_actor_can_declare_charge(
         state=state, unit_instance_id=requested_unit_id, ruleset_descriptor=ruleset_descriptor
