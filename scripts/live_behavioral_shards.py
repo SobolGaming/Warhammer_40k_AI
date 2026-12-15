@@ -10,6 +10,7 @@ from typing import cast
 
 import pytest
 
+from scripts.behavioral_deadline import APPROVAL_SECONDS
 from scripts.build_test_shards import (
     BEHAVIORAL_CI_WORKERS,
     SERIAL_BEHAVIORAL_CASE,
@@ -29,6 +30,7 @@ CANONICAL_REFERENCE_CASE_PREFIX = (
 )
 EC_MUSTER_MODULE = "tests/factions/emperors_children/integration/test_december_muster.py"
 EC_MUSTER_REPLAY = f"{EC_MUSTER_MODULE}::test_december_ec_muster_two_rounds_and_exact_replay"
+EC_RAPID_REPLAY = f"{EC_MUSTER_MODULE}::test_rapid_two_round_restore_and_replay"
 
 # These games have short internal deadlines and timed out under worker contention.
 COURT_SPECTACLE_SMOKE_CASE = (
@@ -443,6 +445,22 @@ def _final_assignments(
         if not eligible:
             raise ValueError("No feasible behavioral shard for " + repr(bundle))
         assignments[min(eligible, key=lambda index: score(bundle, index))].extend(bundle)
+    # Both attempts of 49461526028 ran late with Rapid beside Plague.
+    # Move only this independent replay after packing, leaving all other
+    # selectors in place. Require the observed donor and receiver layout.
+    donor, receiver = 11, 9  # zero-based shards 12 and 10
+    rapid = (EC_RAPID_REPLAY,)
+    if (
+        shard_count == 12
+        and EC_RAPID_REPLAY in assignments[donor]
+        and _MONO_GOD_PLAGUE_CASE in assignments[donor]
+        and FIXTURE_REUSE_GROUPS[0].issubset(assignments[receiver])
+        and not any(name.startswith(f"{EC_MUSTER_MODULE}::") for name in assignments[receiver])
+        and allowed(rapid, receiver)
+        and score(rapid, receiver)[0] < APPROVAL_SECONDS
+    ):
+        assignments[donor].remove(EC_RAPID_REPLAY)
+        assignments[receiver].extend(rapid)
     return assignments
 
 
