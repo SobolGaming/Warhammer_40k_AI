@@ -147,12 +147,24 @@ def _check_final_planner_constraints(nodes: tuple[str, ...]) -> None:
         for name in pair
         if "::" in name
     } | {name for reuse in planner.FIXTURE_REUSE_GROUPS for name in reuse}
-    inventory = tuple(sorted(set(nodes) | extras))
+    muster = planner.EC_MUSTER_REPLAY
+    rapid = f"{planner.EC_MUSTER_MODULE}::test_rapid_two_round_restore_and_replay"
+    inventory = tuple(sorted(set(nodes) | extras | {muster, rapid}))
     root = Path(__file__).resolve().parents[2]
     observed = timing_hints(root / "ci/test_shards/durations.json") | timing_hints(
         root / "ci/behavioral-hosted-timing-hints.json"
     )
-    for hints in ({}, dict.fromkeys(inventory, 0.0), observed):
+    # The scheduled first layout fits beside the mirror. A larger future
+    # observation must still respect the ordinary admission check.
+    scheduled = {**observed, muster: 522.575}
+    preferred = assign_nodes(inventory, scheduled, 12)
+    assert muster in preferred[0][0]
+    assert rapid not in preferred[0][1]
+    assert planner.EC_MUSTER_MODULE not in {s for selectors, _ in preferred for s in selectors}
+    oversized = assign_nodes(inventory, {**observed, muster: 1500.0}, 12)
+    assert muster not in oversized[0][1]
+    assert sum(muster in members for _, members in oversized) == 1
+    for hints in ({}, dict.fromkeys(inventory, 0.0), observed, scheduled):
         plan = assign_nodes(inventory, hints, 12)
         assert plan == assign_nodes(
             tuple(reversed(inventory)), dict(reversed(tuple(hints.items()))), 12

@@ -6,11 +6,11 @@
   "changes": {
     "ci/behavioral-hosted-timing-hints.json": {
       "before_sha256": "b66a8b8d9ffe3b43523fa46edaa9fdbda7c6cad3d18c3a927225919cf372afe5",
-      "after_sha256": "e873f2fb5c2152b7ae645a11a5997bdb56cd8bcd275c3e9da3fbeeb10b6f200d",
+      "after_sha256": "b65024a5930f1d2300b341760ca3230df87fad2f0975b299f80677023f84eebe",
       "owners": {
         "@document": {
           "before": "b66a8b8d9ffe3b43523fa46edaa9fdbda7c6cad3d18c3a927225919cf372afe5",
-          "after": "e873f2fb5c2152b7ae645a11a5997bdb56cd8bcd275c3e9da3fbeeb10b6f200d"
+          "after": "b65024a5930f1d2300b341760ca3230df87fad2f0975b299f80677023f84eebe"
         }
       }
     },
@@ -161,6 +161,20 @@
         "@document": {
           "before": "7c9d9c6f4db190bb5648e00b410922d1af753466024c707e2bb6c14ae45a07b9",
           "after": "7cd6020c454aa5df0426fe1b64871cadf724edef5c6c3135cd77b32a66618433"
+        }
+      }
+    },
+    "scripts/live_behavioral_shards.py": {
+      "before_sha256": "b672f5b4d748a3feb741a31642b64683e3553308689ed1db02eb6ebc3c4470a0",
+      "after_sha256": "4c4d90248205ff3679d92500674dc826d49f47cc741446ba6c9b4c45ba52e993",
+      "owners": {
+        "@module": {
+          "before": "6a12f1b8eceace8f4c2fe7fe97f8af9826502d7ea8d761c466160c7730c81849",
+          "after": "27ca8305a4c6867af5feda3d7db1dae4702ce9d96cc14e40a11c6af172759d7a"
+        },
+        "_final_assignments": {
+          "before": "fb0e2bbbbcaca22d10fe1f3f929ddc26f4122c2261a7852174f54552d169196b",
+          "after": "2d63cae0cd4547a83b628130887b80ed89bf6253b9ea41a585a5874f77fea472"
         }
       }
     },
@@ -1142,6 +1156,16 @@
         }
       }
     },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "before_sha256": "4e9325a535232e8e4eb10fa02afd3772c1620734393bb69acb4648bbe57c59ed",
+      "after_sha256": "e94e40631ce1eb00c398d3f77245a4747c9c6a3dad4b3c9b505361a2196134a8",
+      "owners": {
+        "_check_final_planner_constraints": {
+          "before": "bd58a041a5b3121e97e702f80c5c45c6db4b57666804d89433b3e1b2d65c28a7",
+          "after": "b05e76e70157ba89504afdbe18dcdcd8500bcc867cd74e802eb2c2e4fa0846e8"
+        }
+      }
+    },
     "tests/factions/emperors_children/december_muster.py": {
       "before_sha256": "cef1603dc49019c0537b6985a3102f3893b16313d61a404d3a2df440ea117bd4",
       "after_sha256": "6d0766c3e3c9283dae80731128f4e6d101f5a61f34469ab4b3b9302d1e0a4941",
@@ -1442,8 +1466,8 @@
         "queue6-behavioral-hosted-timing-hints"
       ],
       "selected_families": [],
-      "rationale": "Supply measured weights for six December cases absent from the scheduled behavioral profile.",
-      "source_obligation": "Use the completed setup, call and teardown phases from job 152013476722 and the identified local serial covered JUnit observations at cf818f4d. Preserve scheduled observations for known cases.",
+      "rationale": "Use the completed hosted December observations for six cases absent from the scheduled profile.",
+      "source_obligation": "Use passed setup, call and teardown timings from jobs 152013476722 and 152160646001. Preserve the scheduled first-layout measurement and exclude its incomplete attempt.",
       "unchanged_work": "All behavioral cases, twelve shards, worker counts, coverage checks and execution limits remain unchanged."
     },
     "data/generated/ability_coverage/datasheet_support_rows.json": {
@@ -1599,6 +1623,16 @@
       "rationale": "Map affected card, eligibility, movement and bearer consumers while preserving historical operations and thresholds.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "scripts/live_behavioral_shards.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "selected_families": [],
+      "rationale": "Allow independent December cases to dispatch separately and prefer the mirror remainder for the first layout when it fits.",
+      "source_obligation": "Preserve the measured timing profile, existing mirror cohort and admission constraints after the shard 11 timeout in run 49432111136.",
+      "unchanged_work": "Each original case still runs once. Twelve shards, four workers, all behavioral assertions, coverage and deadline checks stay unchanged."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "serialization_or_replay_work",
@@ -2204,6 +2238,16 @@
       "rationale": "Check the December inventory, costs, Carnival source identity and capture drift under the existing EC documentation case while retaining the ordered quality inventory.",
       "source_obligation": "Use exact v1008 observations with December MFM costs. Keep allied roster and unsupported option admission closed.",
       "unchanged_work": "The new phase windows use existing event and decision channels. Visibility queries, search algorithms, measured workloads and trial counts remain unchanged."
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "selected_families": [],
+      "rationale": "Check exact scheduling of separate December cases and ordinary fallback when the first layout exceeds available headroom.",
+      "source_obligation": "Preserve the measured timing profile, existing mirror cohort and admission constraints after the shard 11 timeout in run 49432111136.",
+      "unchanged_work": "Each original case still runs once. Twelve shards, four workers, all behavioral assertions, coverage and deadline checks stay unchanged."
     },
     "tests/factions/emperors_children/december_muster.py": {
       "category": "rule_semantics",

@@ -27,6 +27,9 @@ CANONICAL_REFERENCE_CASE_PREFIX = (
     f"{CANONICAL_DEPLOYMENT_COVERAGE_MODULE}::"
     "test_reference_case_ordinary_prefixes_geometry_and_feasible_gaps["
 )
+EC_MUSTER_MODULE = "tests/factions/emperors_children/integration/test_december_muster.py"
+EC_MUSTER_REPLAY = f"{EC_MUSTER_MODULE}::test_december_ec_muster_two_rounds_and_exact_replay"
+
 # These games have short internal deadlines and timed out under worker contention.
 COURT_SPECTACLE_SMOKE_CASE = (
     "tests/factions/emperors_children/integration/test_court_spectacle_two_rounds.py"
@@ -219,6 +222,7 @@ SPLIT_MODULES = frozenset(
         "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py",
         "tests/factions/chaos_daemons/unit/test_mono_god_legion_bindings.py",
         "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py",
+        EC_MUSTER_MODULE,
         "tests/factions/emperors_children/test_selected_consumers.py",
         "tests/factions/emperors_children/test_shared_attack_consumers.py",
         "tests/factions/world_eaters/integration/test_queue6_two_rounds.py",
@@ -393,6 +397,13 @@ def _final_assignments(
             math.fsum(seconds[name] for name in names),
             index,
         )
+
+    # Run 49432111136 stacked this independent replay behind Rapid on one
+    # worker. Prefer the mirror's parallel remainder only when it still fits.
+    replay = (EC_MUSTER_REPLAY,)
+    if replay in bundles and allowed(replay, 0):
+        bundles.remove(replay)
+        assignments[0].extend(replay)
 
     constrained_names = _HEAVY_CASES | frozenset(name for pair in pairs for name in pair)
     constrained = [bundle for bundle in bundles if not constrained_names.isdisjoint(bundle)]
