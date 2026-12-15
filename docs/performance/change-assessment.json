@@ -1,753 +1,277 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "5cb6caf593ee980bea96e91b2e651c101f316583",
+  "base": "f71aeebbbe2226342a72128438332acb236bade2",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b531276e99206ebc4caa07025128c9e2ba87f3619236bb3b50925c5ce0817bf6",
-  "operation_map_sha256": "3bf18f658db5ea203097b3138f86cdda662286a2afb8d13aa8adfbbdad26fd27",
+  "operation_map_sha256": "336415d9a3b5d68c882caacbc33883082bb180b7b2d1e525f1826c8b2f008a19",
   "changes": {
-    "docs/CULT_OF_BLOOD_DECEMBER.md": {
-      "before_sha256": "a926b07edd2309f3e705b819cbbc30fce4a0087b6d15e2f6be3717c4fc33fd23",
-      "after_sha256": "7195b3f3ef387da77a129e75c02b9ccf36d4c9276993eed7c65cb3a082e49946",
+    ".github/pull_request_template.md": {
+      "before_sha256": "5fc4f2966978189c92089d5926f4d74a46ab0105a9823558522661b81f0b5029",
+      "after_sha256": "89b02ca9f8b57ccb6885d0f5a0d2bc9a1c0db906c8ea5b4cf97bad91267322e1",
       "owners": {
         "@document": {
-          "before": "a926b07edd2309f3e705b819cbbc30fce4a0087b6d15e2f6be3717c4fc33fd23",
-          "after": "7195b3f3ef387da77a129e75c02b9ccf36d4c9276993eed7c65cb3a082e49946"
+          "before": "5fc4f2966978189c92089d5926f4d74a46ab0105a9823558522661b81f0b5029",
+          "after": "89b02ca9f8b57ccb6885d0f5a0d2bc9a1c0db906c8ea5b4cf97bad91267322e1"
         }
       }
     },
-    "docs/factions/guides/world-eaters.md": {
-      "before_sha256": "40505ac9f4c58f59a0b286e3d0d0edd9c37fb3e55774c16a0b73ba59f59c13d0",
-      "after_sha256": "242b1d256d371bca47aee347a9f1b84849f26f8f79c49b1fc1f09761028aabb2",
+    ".github/workflows/ci.yml": {
+      "before_sha256": "3dd40e0173f6236d95350e50c65e2bc65fe0f61376788e1c8be39c415d37e157",
+      "after_sha256": "6ebad02b74d2c004db6f2c9ae593b88caf67a9a5aa0a2bd181b58bafc7a80e4a",
       "owners": {
         "@document": {
-          "before": "40505ac9f4c58f59a0b286e3d0d0edd9c37fb3e55774c16a0b73ba59f59c13d0",
-          "after": "242b1d256d371bca47aee347a9f1b84849f26f8f79c49b1fc1f09761028aabb2"
+          "before": "3dd40e0173f6236d95350e50c65e2bc65fe0f61376788e1c8be39c415d37e157",
+          "after": "6ebad02b74d2c004db6f2c9ae593b88caf67a9a5aa0a2bd181b58bafc7a80e4a"
         }
       }
     },
-    "docs/factions/report_sources/world-eaters.md": {
-      "before_sha256": "a13e939e68a624232e6559cac8bff4a999890cdc2df0bd70b90819f39e1b2a37",
-      "after_sha256": "e94d075f65436cd109365111081b394b36e6285dd7413977dce776bcd35e3eaa",
+    "AGENTS.md": {
+      "before_sha256": "bc2adfc93cc01be3e092a73294168675a3c4079eddda474517c6fed191ac0c27",
+      "after_sha256": "fb930d479829352e2d310997a4511dfdaedfcc6987bdc5d9b7cb0e2f06bce932",
       "owners": {
         "@document": {
-          "before": "a13e939e68a624232e6559cac8bff4a999890cdc2df0bd70b90819f39e1b2a37",
-          "after": "e94d075f65436cd109365111081b394b36e6285dd7413977dce776bcd35e3eaa"
+          "before": "bc2adfc93cc01be3e092a73294168675a3c4079eddda474517c6fed191ac0c27",
+          "after": "fb930d479829352e2d310997a4511dfdaedfcc6987bdc5d9b7cb0e2f06bce932"
         }
       }
     },
-    "docs/factions/world-eaters.md": {
-      "before_sha256": "c86f522b0b7ff0543e83db14784b48dcbe89b0192bd2ebbede2c4d86a0ecce85",
-      "after_sha256": "7046c19cfe0740ffd4fd9d686b9cdbb95c60cbc888da9267d59f6901a579ba32",
+    "README.md": {
+      "before_sha256": "a0edbfbdc0d715228370bb9348ad6712a88fb229b7d7be30695992d0a5f0637f",
+      "after_sha256": "8b5cbcfb01eb46b444d9542edcf526e84b6363ee9f86c2d8ad9465fdbed6e470",
       "owners": {
         "@document": {
-          "before": "c86f522b0b7ff0543e83db14784b48dcbe89b0192bd2ebbede2c4d86a0ecce85",
-          "after": "7046c19cfe0740ffd4fd9d686b9cdbb95c60cbc888da9267d59f6901a579ba32"
+          "before": "a0edbfbdc0d715228370bb9348ad6712a88fb229b7d7be30695992d0a5f0637f",
+          "after": "8b5cbcfb01eb46b444d9542edcf526e84b6363ee9f86c2d8ad9465fdbed6e470"
         }
       }
     },
-    "docs/performance/current/we-cult-5cb6caf5-b53127-fight.json": {
-      "before_sha256": null,
-      "after_sha256": "1607ff0b3a5c3fca711b3c3e02e9ddbe274734da41ba11737f6ef989e4c4e412",
+    "docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md": {
+      "before_sha256": "e6c9bce4337fbb216519a19832a5ad39e9d9f7905913f7f5bf649b7624d5c5c1",
+      "after_sha256": "990c06fcc822ec6f0191191bcc5ef8a29220e968fae9d61375fff0f77da77d2a",
       "owners": {
         "@document": {
-          "before": null,
-          "after": "1607ff0b3a5c3fca711b3c3e02e9ddbe274734da41ba11737f6ef989e4c4e412"
+          "before": "e6c9bce4337fbb216519a19832a5ad39e9d9f7905913f7f5bf649b7624d5c5c1",
+          "after": "990c06fcc822ec6f0191191bcc5ef8a29220e968fae9d61375fff0f77da77d2a"
         }
       }
     },
-    "docs/performance/current/we-cult-5cb6caf5-b53127-objective_control.json": {
-      "before_sha256": null,
-      "after_sha256": "c4f3cea020f2396c99fb38dca4e71210ef023f3c49fb271ec695f3e705bfd7e7",
+    "docs/performance/PERFORMANCE_POLICY.md": {
+      "before_sha256": "e06e6b0997aa9b477e4ed4d745bb7fd639d367da947486adb227314a74d545cb",
+      "after_sha256": "fa2ed15c91caa28ad1bdb816c8570b84f83acb2594fb06b81d5480aed372df9c",
       "owners": {
         "@document": {
-          "before": null,
-          "after": "c4f3cea020f2396c99fb38dca4e71210ef023f3c49fb271ec695f3e705bfd7e7"
-        }
-      }
-    },
-    "docs/performance/current/we-cult-5cb6caf5-b53127-reconstruction.json": {
-      "before_sha256": null,
-      "after_sha256": "9f22fc93774a69f5134c3be263c112b154cd081908a2e43d3945800f0798ee6f",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "9f22fc93774a69f5134c3be263c112b154cd081908a2e43d3945800f0798ee6f"
-        }
-      }
-    },
-    "docs/performance/current/we-cult-5cb6caf5-b53127-roster.json": {
-      "before_sha256": null,
-      "after_sha256": "99bb83add492edcf06b7636de203484a722975c30e5ab9941e3ae52f54930f6b",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "99bb83add492edcf06b7636de203484a722975c30e5ab9941e3ae52f54930f6b"
-        }
-      }
-    },
-    "docs/performance/current/we-cult-5cb6caf5-b53127-shock_reconstruction.json": {
-      "before_sha256": null,
-      "after_sha256": "b82b3abf980a38fc84e9d13cc8af95ed03ca4f59b4c0fbf092c75c5dd23ef7a9",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "b82b3abf980a38fc84e9d13cc8af95ed03ca4f59b4c0fbf092c75c5dd23ef7a9"
+          "before": "e06e6b0997aa9b477e4ed4d745bb7fd639d367da947486adb227314a74d545cb",
+          "after": "fa2ed15c91caa28ad1bdb816c8570b84f83acb2594fb06b81d5480aed372df9c"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "before_sha256": "7cd6020c454aa5df0426fe1b64871cadf724edef5c6c3135cd77b32a66618433",
-      "after_sha256": "03d44cf4a6aadb9978070e79e04f7e3c0503f5326bacc368d96646476e626144",
+      "before_sha256": "03d44cf4a6aadb9978070e79e04f7e3c0503f5326bacc368d96646476e626144",
+      "after_sha256": "02ab621b2f828bc1539882bbb64a4eaf385df389fe1fad45e123863295a94ce2",
       "owners": {
         "@document": {
-          "before": "7cd6020c454aa5df0426fe1b64871cadf724edef5c6c3135cd77b32a66618433",
-          "after": "03d44cf4a6aadb9978070e79e04f7e3c0503f5326bacc368d96646476e626144"
+          "before": "03d44cf4a6aadb9978070e79e04f7e3c0503f5326bacc368d96646476e626144",
+          "after": "02ab621b2f828bc1539882bbb64a4eaf385df389fe1fad45e123863295a94ce2"
         }
       }
     },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "before_sha256": "db583b99c08add345bb0fe52cfa51bbfd4e3f8857570c29c32cac72590626941",
-      "after_sha256": "5a8fc212893c215b54cd5a5302ec2a791b8f9c8724a3dbb0ee2f6cca48c40505",
+    "pyproject.toml": {
+      "before_sha256": "940706b80095e4588181dfe6d351a65dcfe384bcc0e4f849f16b851e00d7a771",
+      "after_sha256": "5787c735843ae9253c855e84e8e748171c98f5987a1c42ddcdb57cfe49237e56",
       "owners": {
         "@document": {
-          "before": "db583b99c08add345bb0fe52cfa51bbfd4e3f8857570c29c32cac72590626941",
-          "after": "5a8fc212893c215b54cd5a5302ec2a791b8f9c8724a3dbb0ee2f6cca48c40505"
+          "before": "940706b80095e4588181dfe6d351a65dcfe384bcc0e4f849f16b851e00d7a771",
+          "after": "5787c735843ae9253c855e84e8e748171c98f5987a1c42ddcdb57cfe49237e56"
         }
       }
     },
-    "src/warhammer40k_core/engine/command_battle_shock_runtime_authority.py": {
-      "before_sha256": "15812ec5378e0d3c9d7f118d6a8bb2a9eca7b2bd00b199b5b255578beb52eda4",
-      "after_sha256": "07c8414d9254908f8463d6e4d5dff16d0b1659e069598ae2db8ca57cec161d8d",
-      "owners": {
-        "_historical_command_candidate_inventory": {
-          "before": "92d780fb9056a210ed7b7e39b18dfc8fb65f6d7c04875e4ff499bb1501a38e4d",
-          "after": "a9ba8bd8fc5cc84f48fac85796955e371555e46d000f3b90c3a4e88264c3d47e"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/enhancement_effects.py": {
-      "before_sha256": "61adfef637b1f91271c21935a18a43753cd33ea6ecab544a74d0b5aad45bf748",
-      "after_sha256": "394bf0ef0a9ce5d700a957bbd241abb586a7354344d314352331600f9e9929da",
-      "owners": {
-        "restore_mustered_enhancement_grants": {
-          "before": "6667d9bc0b62ef2d5b0b64c388b9a07f6384726da3cadc1776ceea588a28e9cd",
-          "after": "5d8eacf202bee93dbeafae49413c6ef893078dc92967461b81927395fc452ed0"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/reactions.py": {
-      "before_sha256": "b76ce90d802c59025c2d5519f5c0d8bb0f7d413c9dddc869413bfbda018a539f",
-      "after_sha256": "017f5c43add1df5ce8eb2b814816b31ab776c2894894731f58edb4db388823bc",
-      "owners": {
-        "_reroll": {
-          "before": "7ef2e339c331367eb7bced454e66302aa9752d55b3766d9f5664d4a4e9e86787",
-          "after": "ba7aaeb4f2e78af60a4f6dcbafa1815c833c315906a1d40dbd038976894c3060"
-        },
-        "apply": {
-          "before": "4c5d16b615b560cd95cc285e6183c265d4d818b0cf85514594f74e98757898f3",
-          "after": "3e23cf5e8fa935a95e328e34f7c6a41fed452afc27498c688a1f96baaff3abc1"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/rule.py": {
-      "before_sha256": "296e6e91e82d63d760b9f0d761af86e177422f91165eb42fbd0f813741874e7c",
-      "after_sha256": "b492fbbe63d8e44b875750fd065e242e7301815d355fc491b03d95634507c1cc",
-      "owners": {
-        "apply_result": {
-          "before": "a191298d9c6c1b34c5895c0dbb0627fbc9db6d7eae9d5be95770d4ec08b6839c",
-          "after": "76f63ec3bf2390ffe68e4c1934dfeeebab2d1bcc468a578765626ad35ba90717"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/objective_control_record_authority.py": {
-      "before_sha256": "aa001317dbfb6106c564d4244e607671df441627263704fdbd15388c59589f29",
-      "after_sha256": "a7b5623924174675bb5e2761fe8d4f1933fd8c0647bf1e4cad87f874635d1265",
-      "owners": {
-        "validate_objective_control_record_authority": {
-          "before": "37e95274f35233aa04d7fa528e6b16af3577290722f7cd3688381081bd781839",
-          "after": "b4d28f384b1266c2affe7ad75046ab30aaf75e1ac81d293d561d35f34e0dc095"
-        },
-        "validate_objective_control_record_authority_lifecycle_integrity": {
-          "before": "96597de5f90374b1a214af846adb927e76309c2d9f5b1448c88b60525047f0a1",
-          "after": "2dfe6f10ba72604e45f245d6f712c643f02598294576b8068daf054e4a9cf50d"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/objective_control_replacement_history.py": {
-      "before_sha256": null,
-      "after_sha256": "56820d6927f30166bd0d87046c31188941e44d87d1d7bbbbc98789ed0c046169",
+    "scripts/behavioral_deadline.py": {
+      "before_sha256": "11592fa06b6f7cc2999dfe12d5b5017e7ddbfbf6fa9a98803d5a50d8fc311929",
+      "after_sha256": "72194fbf4426796c3910364194a0dfe88eb52d4fc0e29f93e79b705ea1c97ef4",
       "owners": {
         "@module": {
-          "before": null,
-          "after": "5b2b45b66004d7ef8a9e02a0548924d737ff10e9a74610558ac22cfe97f16c76"
-        },
-        "_later": {
-          "before": null,
-          "after": "648b2dafd9f1b2b0ec6d516dc165c89dbe27a07260be5634e79995aa239fa6ad"
-        },
-        "_replacements": {
-          "before": null,
-          "after": "036d3310606dca07c3664cd5199d4665981e6d10527dffd410ec994fe4b12a23"
-        },
-        "boundary_roster": {
-          "before": null,
-          "after": "a0fd8e963f85fd1ea89bfccf841234924cf8b867a022779c72ba7dc1888d59f4"
-        },
-        "replacement_orders": {
-          "before": null,
-          "after": "7f59562b401fd013f3b84d0c118b203d59afa651e11acb4dccd311c773278bf2"
+          "before": "df3b742a32d610f6e012595d3cdad41abe332a3cec49e69122a69b8478b09036",
+          "after": "d869212719e08f0e20a71e5d69f8021c635d1407e2ef67fe5ff82f2991e2bc6c"
         }
       }
     },
-    "src/warhammer40k_core/engine/primary_mission_boundary_physical_authority.py": {
-      "before_sha256": "8a7b80e989edcdda6859f3252146c92820ea41aa191a553ae15f98aab2ffd0f9",
-      "after_sha256": "c83e18842c97cb55a95c6362911c2fc248b292fa8822c2abb633ae0c955cde1a",
+    "scripts/live_behavioral_shards.py": {
+      "before_sha256": "d49692d086cc44194d07dbf806008ac777b7b73dac77e73e086f79c5daedbfa9",
+      "after_sha256": "372d68d379af8169721a54439f60d008236c90cede8b15ff80193b0f4b2df833",
       "owners": {
-        "_forward_scoring_commit_anchor_or_none": {
-          "before": "5b3f781d3ea85d64316b642bad02dba6e8b8ec494e2e85f491c3923f98ef14d5",
-          "after": "c45f347a845c5f1aad2a8f40d5fec360d0872cd8ac78650265a2420294ab72a2"
+        "@module": {
+          "before": "38d54491a63b83148833d462b887fc259dcf97a3f57b99732920557df962ec4c",
+          "after": "ca519c53159c7ab04d25ffbe2651c5f3a3c48199fde2a18dfb6463bb08cec4fa"
         },
-        "_pending_models": {
+        "_final_assignments": {
+          "before": "1cdce19a2535825fb3cdc78b2bec341e890fd821b8cf22b19553fe52c57c7a4f",
+          "after": "86f02cd9ea3984618b70c17c517ebd71a92f60fb7c9df951f4c0f044c94a92ad"
+        },
+        "_shard_11_transfers": {
           "before": null,
-          "after": "4df84ac4be51b34db9e2e55c1559a4650c248152d5896b499b91e4013f8acc09"
+          "after": "3c3d5e8090c20eb6354ac2146473e19e22407f7cdf3525d79f91b8d9f0d9cce8"
+        }
+      }
+    },
+    "scripts/run_complete_covered_profile.py": {
+      "before_sha256": "de19f0307c7cc11dbef567eb2f95720004e52a43b46520c0022263f5622ddf01",
+      "after_sha256": "9df288603400bc633a5df731e1b13d0d2d72bd98ed2ddb84905f1111c51278a7",
+      "owners": {
+        "@module": {
+          "before": "8de5304e8f2f71dc381c5648924b14af95514308bb22482dc59ec2897aa47ade",
+          "after": "904b10ce218057f369841e711d6c84a5cbb74a88f082b29116a74e00f9989524"
         },
-        "_physical_authority_before_checkpoint": {
-          "before": "03f1e43e7541133f779d1d3a1aea7a78a5b73520f9e39f7872a343a481f7e941",
+        "coverage_report_command": {
+          "before": "8c56910d603187b976cda670264f66f784a255d3eea274d824821fc8e7a00563",
+          "after": "526a9381d3186a7294a4728f4b01f10e5932a2e035a3f1a1d9458a8426a885d7"
+        },
+        "main": {
+          "before": "986b4de5ac3166c285435e72ef264a207d50f278d3f9e699033d3b7d71e69b25",
+          "after": "12241a92d768e1e7f6fc1ea0753409bde80d051140c9d6711c096b1adc11b7fe"
+        }
+      }
+    },
+    "tests/code_quality/test_behavioral_deadline.py": {
+      "before_sha256": "976b4df6223bf87107f21178ea9234aeaf47dc4a8c542d493a51555852aaa1c4",
+      "after_sha256": "5d0fac917f98f947e2ead0210fa3de37d69a10afde2ae47d968114578d0f5b44",
+      "owners": {
+        "test_cli_defaults_use_temporary_policy_limits": {
+          "before": "28d2bca8b8b42cd4c66ddc452b497831afcb18baa685b182ac2ea64c90e227bc",
+          "after": "aa257eb6e3e012f9099e5acd401c941bcdfc7ca2d8782bde6b3d8b302def4f1f"
+        },
+        "test_hosted_workload_uses_supervisor_and_preserves_diagnostics": {
+          "before": "aa668675b9d25d5e9d83adcb26786a5b3b01d774e0ed96b934eadf7a5a77fa5e",
+          "after": "348e83d7d45177baddd146428a0707835a4042f3328d456b6ad345801f0fcf05"
+        },
+        "test_successful_short_workload_is_approved": {
+          "before": "91e8df5b6257fed702138d04b5f6e2240398e813f7d55bd33ec6273a7b525e87",
+          "after": "8593eadadbb1bdf2694750f113c838d14870fba8f99c30f56dc69accdcffb1c6"
+        },
+        "test_temporary_40_minute_approval_preserves_strict_45_minute_stop": {
+          "before": "f917dae87b9a090af4111c36de78701331b9723dc59869d6bde18596b118db9e",
           "after": null
         },
-        "_physical_authority_before_event": {
-          "before": "0d0eae09613b81c674a9fc7b53af217d2d7050faddee4902bb85ab62fa778b2b",
-          "after": "39f3731d9b284f245ea99471c8d37c64bd0a854831c2bd325dd0ac651625918e"
-        },
-        "_physical_authority_by_model": {
-          "before": "7874d42e5d7fb632ba95d91fb8624ec673718f251c5714cb7b3fc2d18c967a9d",
-          "after": "ce989b87ecd58dbda7937bd86375ec72a09130c12fdf9ac5d3cc047338f048db"
-        },
-        "_reserve_creations": {
+        "test_temporary_45_minute_approval_preserves_strict_50_minute_stop": {
           "before": null,
-          "after": "0ad633d4ae7b02c109d78dd2886f5272f74de810d925a8659ef9994304aa08b4"
-        },
-        "physical_model_authority_before_event": {
-          "before": "6a4aa7f32f6dd6a986384d633df1a0b5bfcbddab9038bec25e8f552dcf1c1549",
-          "after": "3f50218c70ad18c43b1987a74a6ad52845d919afcca938aa300fbf49ac9ea6e6"
-        },
-        "validate_primary_mission_boundary_physical_authority": {
-          "before": "63cb1568b173bc1ba85d084b1af678aa6ab3c7ca07408f45554a55690753d65e",
-          "after": "48e5530bdb7848eb95de3486af0844bfd98cdd7bf5db0c36766be56086d98db5"
+          "after": "a879b33a6854f04651814a77c069ecddb157affff460bda37f11ac53be163fd5"
         }
       }
     },
-    "src/warhammer40k_core/engine/primary_scoring_state_evidence_integrity.py": {
-      "before_sha256": "e8db7fcf6414fa3bcb35116dffceb78afabaaf04d1108e2c66f82fb532abd0c0",
-      "after_sha256": "3ec5fb160b771ebd85f54b523bca627bc6573c93ab48977172d4671b00cff28e",
+    "tests/code_quality/test_ci_performance_gates.py": {
+      "before_sha256": "2acdb24337a3f028cd7d95a89a1a3f835735e284c94607ef9148614ffeb51b7b",
+      "after_sha256": "0949573fee8d488f6bdb128724352c21ca411760317c74e5bb2accea41b05c61",
       "owners": {
-        "validate_primary_scoring_position_event_authority": {
-          "before": "0dcdacabded76d99b2aab1979947882301d4e53f5e1de75d4f4d15548367fb3a",
-          "after": "8cf693866969ec7888fe8a2a581a0e62cf62f717933bbd249aee5cafa75304b2"
+        "test_cold_source_index_overlaps_startup_inside_the_unchanged_deadline": {
+          "before": "295591676f37f4b2623166222cd18b78c5c0e63ebe76d227b53da1ba43564236",
+          "after": "162025b6ea2feedd0bc2fff2237b262f13904dcf748ce77fc3e554f0744f831d"
         },
-        "validate_primary_scoring_state_evidence_restore_authority": {
-          "before": "dc65dadb973a71ac1131e184dff3982db2ecef576e236a4aea73e79a11afec9f",
-          "after": "741155fa28f9b2ad980ce165b93d2e622ba2f93dfde126a95f5501c2fd64fbd9"
+        "test_coverage_gate_is_a_fail_closed_behavior_aggregate": {
+          "before": "8472098d5a724cf3e2995107b352b2a943fd8ce11c47499a7808ee48e3b3c397",
+          "after": "0d467e206960ae0941f56de77f88b3a269cb52ab2746ced3083f9763b6c5f2b9"
+        },
+        "test_quality_gate_requires_every_independent_lane_even_when_skipped": {
+          "before": "07b360b623a2e08c4005f490c6554256586c8323cef731c114c67723c4100534",
+          "after": "b523a0187eca39baeb89fe4debc076ac6195b90479de9be25ced47f00d4a2382"
         }
       }
     },
-    "src/warhammer40k_core/rules/faction_source_governance.py": {
-      "before_sha256": "26e61ed632e91b9de3a6055cf5950a8fd8d95d53fded38a033f4e843b9f65eab",
-      "after_sha256": "5bb29f5f8fb87ac0c8def109d3bee9972ee1af3384009c7e9dcb1ef0a100130b",
+    "tests/code_quality/test_complete_covered_reporting.py": {
+      "before_sha256": "7efd2b0730ea273ba44f585a195e364758dd2030b6f5a169209419aa935e7da8",
+      "after_sha256": "112a39994005372355d326dcd77cb7fc091eb97ca782d22a09f9f985a56ed165",
       "owners": {
-        "authorize_faction_observation": {
-          "before": "8951d2a5a8986aba6cd12f38560355d60751eb8451d3ee2baab2cf8765727de5",
-          "after": "239ae90513d1d1317bf9bdf27e939a491776c962937d5e74cfac3a77f19be899"
+        "test_complete_json_reporting_preserves_floor_evidence_and_failure_propagation": {
+          "before": "582b9f9e0d008497a0bf82954b06b23091639b4cc4b7fa2db5e9fba4939589e1",
+          "after": "a9cc478d52f32a5635db4f22e6c820f71c7baaaddd594da7f14b13dadb2bd236"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_authority_registry.json": {
-      "before_sha256": "05c439523186a4725b7f119a2854861393b4c328eac8143c9964ef71ab485982",
-      "after_sha256": "ff882977ca38ce2d8b804e932ef2e4f1b0a21aa7a098ef8f1736bd72f43acce8",
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "before_sha256": "8395948003e47adab8ec282bfdd15709abfc42b47b7b3d7a33a0e74b99dca4a9",
+      "after_sha256": "ef8a6e82b8c098dd3e55e90e00a49948172f43492e57802e053b513b1c1ea665",
       "owners": {
-        "@document": {
-          "before": "05c439523186a4725b7f119a2854861393b4c328eac8143c9964ef71ab485982",
-          "after": "ff882977ca38ce2d8b804e932ef2e4f1b0a21aa7a098ef8f1736bd72f43acce8"
+        "_check_rapid_distribution": {
+          "before": "be5cca201628db431b54d5910e634252a4e75942c6b897990586a08dff1a716a",
+          "after": "6b16ea0ba8c9bb97be11d5de7eb383055bdab3ffc78aa88940935a6cbfc20a89"
+        },
+        "_check_shard_11_distribution": {
+          "before": null,
+          "after": "04e1ee00dc2d836045681b253beeeaf86b4a38af9870dd4746a42e20ce8796c8"
+        },
+        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
+          "before": "530d2d07c6ed2bbad1967540e759f62b19e85d6f9e41e202b924b149d3c61619",
+          "after": "54417e5651ab513466a7aad08f5ad89507fd3d6a5e128bb08e7c1a5eae3c32a7"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_authority_registry.py": {
-      "before_sha256": "505c74cf1827b081157b4c10e6c6d628e40fdb181e3dd48b6c6385ea34eea52c",
-      "after_sha256": "80c71a58c4f1ec702579e45e08bda03bb6dd257418ae7e932256619c2444f9f3",
+    "tests/code_quality/test_quality_runtime.py": {
+      "before_sha256": "50a7a5598b0343889b07017b1ca63d8c372d533c6a769e72843cd17f65a7431d",
+      "after_sha256": "2bd9eea5e48aecfd898312b7273dbeaffa7f2550268c3b2caaa4a652c916f8d3",
       "owners": {
-        "@module": {
-          "before": "6d1812ce2d34de3c1cd7bf5c7e71f9c11213dcec4fc7082c6762eb65cd28e155",
-          "after": "a890dec40b69636bbf82d0e326c4784f4ea06e7f8d585003bc9a33bb55e6dd7a"
+        "test_live_workflow_preserves_required_names_and_all_four_producer_controls": {
+          "before": "7ecaea32112f975465f051f144c578a1e3c0d73cc8402d90853a0868fc8caf64",
+          "after": "7fd68c45e2aceae50ab2f3011253e5ba64676bdcb70ada32b7ba27c1904fde69"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/we-cult.json": {
-      "before_sha256": null,
-      "after_sha256": "c85a0abf6fb8d6880809062476bf532a45c8fbf4bd681cd77ee2469e280068ab",
+    "tests/code_quality/test_section08_native_mission_source.py": {
+      "before_sha256": "73432920e3141b0f5213e9027cdfed70eef6ee6a8da968d8a68520a01ce0f186",
+      "after_sha256": "1f0115d45f26ad41e6be6423e9f5e82b2f01574924f68bf5cab1d315494a2b41",
       "owners": {
-        "@document": {
-          "before": null,
-          "after": "c85a0abf6fb8d6880809062476bf532a45c8fbf4bd681cd77ee2469e280068ab"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
-      "before_sha256": "0fed869d99b34ebf07ef036d06173c17ba2987ad98b3a71bcd7062627decec60",
-      "after_sha256": "6e38f219cbca61a6dae36267bcca8570a881a03a6385957b7ce8198d6e55137e",
-      "owners": {
-        "@module": {
-          "before": "e5df071ded8b1a07917c0863730188b1d1ade415a2f1069798b85339463c9775",
-          "after": "07fa187bf60b31b189349b8269ad5104e39ae40de0ed8c7c3b8c0fe196cccad8"
-        },
-        "cult_audit": {
-          "before": null,
-          "after": "fbfc66443f6299a985cea559b00e39277b218f811635c04f19b5559d8ee44f66"
-        },
-        "cult_package": {
-          "before": null,
-          "after": "105f2f06d7653150f7b8084260bc564f2e2eb7baa6c1d447a010fe8627619f29"
-        },
-        "roster_catalog": {
-          "before": "0fcc5752bd6604d7a4a4cbd90199d9fc83aebb250e5249633dd4c02abca95a8d",
-          "after": "7243815ccc79d8782765f1afd3325bf643028908a22cb6e85158ab2b7c6d9bdb"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_cult_of_blood_v1008.py": {
-      "before_sha256": "6c7cc8f39f5b2ffd3a72d267dda445c1b9f493ca45a30a0953237d9fd3bcb1bc",
-      "after_sha256": "387d2dd8718fb26ba1c160b46a57159210481bed9a07f7dbcfb7156749153647",
-      "owners": {
-        "@module": {
-          "before": "5663f892abe800e1cf9b0f5acac3bee616c2a895f39e34750a8e4536bdf87248",
-          "after": "064b8a6d15195a2d7079a146d065a15b016c8356564765e223948eb445fc26dc"
-        },
-        "with_cult_of_blood": {
-          "before": "d745b7da999149014d4fc8d2ebf33f6971dcf08fd4e1351449d60fa464f74f8e",
-          "after": "1c89318dcf91d4e1be751853efb0befe54b321930cf6d65c25049bc30283ce8d"
-        }
-      }
-    },
-    "tests/factions/world_eaters/cult_of_blood_battle_smoke.py": {
-      "before_sha256": "5511666b16fe09b2647bc58d55ab02b846019ffdf2983474aa0efb0d4c05a9ac",
-      "after_sha256": "f64409f45c98918737348e3dff03eafa6b9af95bdb5f6527215769af9d9fdb15",
-      "owners": {
-        "_pose": {
-          "before": "bae00e99769f37cf8cfeadb6ada1198f8681e5af794f75024d1748a4c4f0cf7d",
-          "after": "76fa1d16d9946027ef1a9498d027a0154d16a9fabeb2cba9d343ea3cd419f158"
-        },
-        "_titanic_pose": {
-          "before": null,
-          "after": "c0c4832ee0d139608b17ae06d9c739eda3aeefa02a89c165bc1f89e084c8b54e"
-        },
-        "config_for_cult": {
-          "before": "c87bf777846dc34dcc50072d4f4aa564efc68025f0e57895aec8e68d77dc9884",
-          "after": "186c39452eac126dc50903a1adebe9892d2dcc6215dc71965fba6cfbb217cf17"
-        },
-        "cult_deployment_pose": {
-          "before": null,
-          "after": "5cab5c6ed71fd9724c17962161e34f904da65600461e3df5976ff296bc5add1d"
-        },
-        "play_cult": {
-          "before": "56c1e4eb698a5d37127e6d96a780f0242248dc98ad0c4e6b278e0d5d2abe5e63",
-          "after": "724de8721b28546872ded473210d9e6dc0c59bee302bd7d67016a16d7af941cc"
-        }
-      }
-    },
-    "tests/factions/world_eaters/integration/test_cult_destruction.py": {
-      "before_sha256": null,
-      "after_sha256": "880c80cf8e6e0a1da7f929a3f2ef2b4ccc0276786cb98b5e27d752e849c22e55",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "4d76359de51f616bb569476b7942d6af6f3c2c06aa05eb14cc34ae53db7fbe5f"
-        },
-        "_arrive": {
-          "before": null,
-          "after": "cc37d324bbbde4212ff89609d9d78d619a5856fa5f8185345876b9c8d89b1cc9"
-        },
-        "_assert_arrival_history": {
-          "before": null,
-          "after": "80c7b09e63c90c2df037aabeeba9da3aa38759b8051b8c921eb48d2a6e6d6560"
-        },
-        "_assert_replacement_history": {
-          "before": null,
-          "after": "92e9bc5d7471401880baeeb360515e18632989df8222f5fc7f225a30f2cf8048"
-        },
-        "_config": {
-          "before": null,
-          "after": "e84996610dd56e0bb0239f4e4254cd6b562d7274b1697bf117cef30d2550139a"
-        },
-        "_destruction_window": {
-          "before": null,
-          "after": "168c13fdf161b9ce1a6def243889d6fcf1892833e84ac17ac7141dd8418ead69"
-        },
-        "_forged_inventory": {
-          "before": null,
-          "after": "43765aa2f4e26f098fe05e0b03605c9dea7dc66a6f2c101936566db177d845f6"
-        },
-        "_melee_payload": {
-          "before": null,
-          "after": "d8ada78651884d5131fa351420bcc0bb86cd0ea332626a04aa2a50592931ff1f"
-        },
-        "test_paid_destruction_window": {
-          "before": null,
-          "after": "19a7cfeacb96ebbb6ad115fa1877bfcc25f3278502253f9581a1d2727080af24"
-        }
-      }
-    },
-    "tests/factions/world_eaters/integration/test_cult_of_blood_two_rounds.py": {
-      "before_sha256": "fe432ab7e6bf5697bbc8ece72d8c7bad87c4a2aba276352efc409a5c784f8d06",
-      "after_sha256": "e225fb340aeadfb584d4c38fbecb81a05a179a00651c8612dcdd7202f51e4af5",
-      "owners": {
-        "@module": {
-          "before": "bdd4a506c9acbc89abcb96ac1459d0531b629fc730261c840781bbdb34cee90b",
-          "after": "a2198a0711ff556b14f3ec42ce386b4ae56d71b3ca1aed5f5575eb0ca03158e8"
-        },
-        "test_cult_runtime_binds_the_six_reviewed_cards_once_per_player": {
-          "before": null,
-          "after": "275a48a9f858323747b0f49b28f41a46613f7a8fc32d1ec4df4384223cd46a81"
-        },
-        "test_december_catalog_offers_cult_without_granting_it": {
-          "before": null,
-          "after": "226e9af8de3aed3d15fd504d062bed669cb59ff8133dd1852868b68ec743d34b"
-        }
-      }
-    },
-    "tests/factions/world_eaters/integration/test_cult_paid.py": {
-      "before_sha256": null,
-      "after_sha256": "b78d538d451f5a3ec9c5434066f1d86f0428df26c7945ee9dedf829567aa5445",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "1c5dfae5cec17536bd1c8a3766b7b557c48489831cc081354a2b4eadeb323108"
-        },
-        "test_brazen_idol_native_payment_and_public_views": {
-          "before": null,
-          "after": "fb9cc99e5234ac25402f5fababcf9dab97b416de54cb7e090c609074dc80d40c"
-        },
-        "test_titanic_idol_and_printed_distances_on_opposite_sides_of_nine_inches": {
-          "before": null,
-          "after": "aae6ccb65aad977fc9ed7cdb19478549784f927ce4dbead1b98eb0785dfb6758"
-        }
-      }
-    },
-    "tests/factions/world_eaters/integration/test_cult_prince.py": {
-      "before_sha256": null,
-      "after_sha256": "c5e68ee567a6f1cf2ad09aeeb6ba220f9422c73cf0dcc48f2490d096f9e9d108",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "a78ceb241fcf8fabcb223808fadd41fcc9f61d6eea0cb5e2f9cd88c1dc8b9dc1"
-        },
-        "_choose_idol": {
-          "before": null,
-          "after": "1f6f95bc0e09b71a02475a50a0fc6ad659e4c8023aa4d7e4f92e745dbedd6d36"
-        },
-        "_prince_pose": {
-          "before": null,
-          "after": "5518af7a5ecc7eead49d83f4a871b53c744565d1da314a575412b254a53d5f3e"
-        },
-        "test_cult_prince_uses_december_price_grants_and_bearer_restrictions": {
-          "before": null,
-          "after": "be60ef19613a5ece1af6bf8cadc556f6ee58ffec2eed16a8d337059f9ab26b50"
-        }
-      }
-    },
-    "tests/factions/world_eaters/integration/test_cult_redeploy.py": {
-      "before_sha256": null,
-      "after_sha256": "0ad55f7dc17c0cb133d0335841758099afc434ec5a6f7c369d64715d0c3a315a",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "3c9a8203a4de54a89507204b13939bffe01838f50d0cedcb68d0f0d4303bd592"
-        },
-        "test_strategic_slaughter_redeploys_three_mixed_units_per_player": {
-          "before": null,
-          "after": "4131068ef25f21adfeb87014807f0c8a76691b5276d4e36192512939ec0abf05"
-        }
-      }
-    },
-    "tests/factions/world_eaters/integration/test_cult_shadow.py": {
-      "before_sha256": null,
-      "after_sha256": "4284ac8702412716e7cdc6fb617ae88cf8af5bc079d5ed37a0c1259ac03cf73d",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "e5141a4098e88f94fe71742759d879b0ed56527e963272bf03e8bf6ace6079e4"
-        },
-        "_charge": {
-          "before": null,
-          "after": "a0339c67b45cceda4ed5630286c6be98da795036ff3747088853e7e7bb37dec6"
-        },
-        "_choose_fight_card": {
-          "before": null,
-          "after": "0d699dabd5a49e39e96c035dc2b714d94bcc01c8fa25d16d676b4343100481a1"
-        },
-        "_deployment": {
-          "before": null,
-          "after": "dfdb8e7725f0135389b46addf114871edb6152e8f3e44760a9d1c5f0d46af4bb"
-        },
-        "_shooting_config": {
-          "before": null,
-          "after": "7d65ddd10fbd8b07334de5197ead1fb9fed0f3c4ef0f348cda411d3ea1ce4309"
-        },
-        "_start_combat": {
-          "before": null,
-          "after": "01cc8e51293f254b274c9d01ea6055ed9387e2fc9d642a0aa55879b9b5ecd1ec"
-        },
-        "_walk_into_charge_range": {
-          "before": null,
-          "after": "f82801f4ba7ec924f185e19deef8f1c39a5f5274273308b83245caafbfb3da0a"
-        },
-        "fight_window": {
-          "before": null,
-          "after": "c3f2a71cb42bf2d997146c53c303df22f40488edc3ec7bd04b68f42b92649ff7"
-        },
-        "test_fight_decline_preserves_cp_and_allows_later_shadow": {
-          "before": null,
-          "after": "39ca84092f9d531c102aa35956259415ed38981b9ca00002a7c7f747be4e44ae"
-        },
-        "test_fight_payment_survives_enemy_attacks_and_expires": {
-          "before": null,
-          "after": "4e86782e197bcf0ddd56767018773740bf4716afa93adc6bb82a3d8775625490"
-        },
-        "test_shadow_reacts_only_to_the_declared_target_and_expires_after_shooting": {
-          "before": null,
-          "after": "5c801e5373ca69094152455d03e0a0de5b375bf1fb610b16e5fe9a6a21fb2b79"
-        }
-      }
-    },
-    "tests/factions/world_eaters/integration/test_december_forgefiend.py": {
-      "before_sha256": null,
-      "after_sha256": "fa7e08b24b2f473e790de519b602ad9bdbecc4147cbd1297d3c21deb1c9bd0d3",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "b01a11b373a29897a11fdd9439b352dd2fb3b3ddffe3caa511bdd71ae7b96acd"
-        },
-        "_config": {
-          "before": null,
-          "after": "27cb06a5822fb3196642d7d6c0314c6484257d8226017f76604eccdaea8100a4"
-        },
-        "_deployment": {
-          "before": null,
-          "after": "a6b05e1e362de9ab9a422b5acc95cbe11533c33cf9984c7ea241c550d6de41c0"
-        },
-        "_distance": {
-          "before": null,
-          "after": "50592cce138ac4faea6548f9576673ae3b2aa1d000af4f7587599d07c3018b81"
-        },
-        "_shoot": {
-          "before": null,
-          "after": "c70071a25d7ab8414c109be1ebfaf149c65bc0fed50bd9f5794796d1e30b2bc6"
-        },
-        "test_eligible_enemy_and_damaged_forgefiend": {
-          "before": null,
-          "after": "c5c66f487d0e0e599434bec7110084c01e6170a06cec26a2ad1467a7bcfdec48"
-        },
-        "test_forgefiend_replay_at_eighteen": {
-          "before": null,
-          "after": "e45ecf15b9efbe46815a9517b857010c5ac8cb6dd7d88d02ba4b46eb5abfd5ed"
-        },
-        "test_furious_onslaught_december_source": {
-          "before": null,
-          "after": "4b8de169d8f91a18fe22350b84fad37772eef0fad43a0cc0392794a0bf303ff3"
-        },
-        "test_three_cannon_muster": {
-          "before": null,
-          "after": "48af401213cd3e8afa5f286517fe177bd99984b99f45939ab670c39a5bced8d4"
-        }
-      }
-    },
-    "tests/factions/world_eaters/integration/test_december_goremongers.py": {
-      "before_sha256": null,
-      "after_sha256": "bcd598e25bb6019a4dd8a46eb8d27a5c7e76b60fea4702308f6d0aa01629442c",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "1b980560744190834261e8d20bb94ace4d90d10afa9eb8da12e91e97f040d263"
-        },
-        "_controls": {
-          "before": null,
-          "after": "b637d3f8973d7a4438b18766ce2c9d3b9c4a7edfbc1a963bcd459882ea5305d2"
-        },
-        "_distance": {
-          "before": null,
-          "after": "0c46869fca98648e4cf85bfffa4d9853a99ba6d67a7c42b075b56cc5a4149708"
-        },
-        "_move": {
-          "before": null,
-          "after": "d37cd6712ae2d7faec52d1d28d96016cbbfa6869bae2fbfa7a54ef79e72b519e"
-        },
-        "_opening": {
-          "before": null,
-          "after": "d25a832f41a4938acff75e051cc0e39ca572a6c8866b1d914e42c5fed6953117"
-        },
-        "test_harpoon_bearer_and_loping_speed_registration": {
-          "before": null,
-          "after": "eb40e3b1299ba869c7f6dfd61c25e0cd215e6c69be2684af21bd540b876def6f"
-        },
-        "test_loping_speed_at_enemy_move_end": {
-          "before": null,
-          "after": "cb6d950d2a4a405caf89ca90df0efd20d99581a38d4171a925083ef4af9cbec8"
-        }
-      }
-    },
-    "tests/factions/world_eaters/integration/test_december_maulerfiend.py": {
-      "before_sha256": null,
-      "after_sha256": "0019e134afbdc1cab010ae768a22d023c8c08ad1820f779dd259de9035030890",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "268c67f2923318b592a14733fc50fddc6e21cda4f13b3053b2564231fb72e7ab"
-        },
-        "_attack": {
-          "before": null,
-          "after": "04bad2cd1b6297ca2b97da3e4c2242aab6e9db7b6af44a4035d007ac2a4bb87b"
-        },
-        "_check_charge": {
-          "before": null,
-          "after": "50d43ccfe5ccdafdd9c18fefc4f487d79266ee69cd128c948fd3868df758573c"
-        },
-        "_check_combat": {
-          "before": null,
-          "after": "1933a10b91ea6c80071c7171519c49c56f549388eab877582f4d4bc972f227e1"
-        },
-        "_check_fists": {
-          "before": null,
-          "after": "d9f6d1b8d6d00d4a3e7f881d90c1e73a03a46077fe4c379816c4eff83acb7330"
-        },
-        "_config": {
-          "before": null,
-          "after": "c4e099e62a7afc99b647a12f4c8b729af3720b22a6e56d175ecb98d1a92d3805"
-        },
-        "_deployment": {
-          "before": null,
-          "after": "81a7ad586a8e9f9ddd40cf52a87224bb313dacbcfe92d3db2e16036634eeb80a"
-        },
-        "_melee_payload": {
-          "before": null,
-          "after": "966fe849db485fb2f0dc58c17950bfc60179ad020084e8fb0eb2ec435759765d"
-        },
-        "_shooting_payload": {
-          "before": null,
-          "after": "3706f6f921b4b6fa0fc508fa0ee5261de3b6fb4a9195f0eec1201af91fb9df18"
-        },
-        "test_maulerfiend_charge_and_melee": {
-          "before": null,
-          "after": "b97beba208c0bab0e8af2f8c0c26a0aee839ce70135b451259a0754f11a39cde"
-        },
-        "test_maulerfiend_compiled_rules_against_december_card": {
-          "before": null,
-          "after": "5280ef1d340e48b256cbabbf6ec71650c53d273c941c076c427564b1ea154a63"
-        },
-        "test_savage_below_half_with_attacker_damage": {
-          "before": null,
-          "after": "d59e0920a71f7a885a76f272da734cdeb5fb0e9fdee986e6f493672e0eb90a33"
-        },
-        "test_scent_charge_boundary": {
-          "before": null,
-          "after": "33768c465fed78f9ae5e234929261fdae0ff3afe5ca0da47463eee7b9f8487ed"
-        }
-      }
-    },
-    "tests/factions/world_eaters/unit/test_cult_mechanics.py": {
-      "before_sha256": "39d9bbf7e842eb00ead4c4485d352e69d17cbb34d93a5f29e3af5e76dc878875",
-      "after_sha256": "ba5633cb943359dfe1c1498cbc554fd80a13432d1465617657ea43dc41236b72",
-      "owners": {
-        "@module": {
-          "before": "bcbc8f9ddbc8e7bc2653e35c07fd59d5b3b312912246691b3138b6e459ef4b9f",
-          "after": "7b27a8e79b70d084f6dc48690c32631718b082d55e75e7e00f87968da4f748ed"
-        },
-        "test_brazen_idol_independent_of_army_history": {
-          "before": "573932799543863157d243c6a09231605d9ec1281bf48286325018ede1719b24",
-          "after": "d3224b55055fe699c9f91d8b11b300b47232e8d872e382926bdeb4f905622b61"
-        },
-        "test_fail_and_horde_reject_unengaged": {
-          "before": "29d1288bdeef7ebcab6dff05c5f93ab1ecbb56384ade402b98789e12c07d2f1a",
-          "after": "fba35a10d69b5c857a6f0f161dee460b9bc6588c70e5cda925a32b5fec2bf022"
-        },
-        "test_vengeance_tracks_only_killer": {
-          "before": "fefca063057faa5d01c93d5f727f25eeda7bb18c44d00677d374a1c14df84812",
-          "after": "86074e726f84b19ccb25f842766cd1c047a51b3988ce76f3099bcdbbcbe5be98"
+        "test_source_history_guard_precedes_index_and_covered_pytest": {
+          "before": "b80e573056af91378f4b7d38eec957acf2ef7a44299c0bfaae857be3b4cafb3c",
+          "after": "7c2b839c904ec5b63c5eb6b2e86ba858df72f787cb3d4a06795b77df1bbc9587"
         }
       }
     }
   },
   "rows": {
-    "docs/CULT_OF_BLOOD_DECEMBER.md": {
+    ".github/pull_request_template.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Document December qualification and map the new World Eaters test owners.",
+      "rationale": "Document the owner-approved CI limits and aggregate branch coverage floor.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/factions/guides/world-eaters.md": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Document December qualification and map the new World Eaters test owners.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/report_sources/world-eaters.md": {
+    ".github/workflows/ci.yml": {
       "category": "rule_semantics",
       "operations": [
-        "world-eaters-fight-source-and-audit"
+        "behavioral-worker-progress",
+        "covered-shard-workload"
       ],
       "selected_families": [],
-      "rationale": "Document December qualification and map the new World Eaters test owners.",
-      "source_obligation": "Distinguish tested paths from unverified behavior.",
-      "unchanged_work": "Presentation and ownership records do not affect game decisions."
+      "rationale": "Apply the owner-approved covered CI approval and termination bounds in ci.yml.",
+      "source_obligation": "Approve successful covered jobs through 2700 seconds, terminate only above 3000 seconds and require 72 percent combined branch coverage.",
+      "unchanged_work": "The same twelve shards, coverage arithmetic and source checks run under the unchanged performance budgets."
     },
-    "docs/factions/world-eaters.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "hack-and-slash-source-and-qualification",
-        "world-eaters-fight-source-and-audit"
-      ],
-      "selected_families": [],
-      "rationale": "Document December qualification and map the new World Eaters test owners.",
-      "source_obligation": "Distinguish tested paths from unverified behavior.",
-      "unchanged_work": "Presentation and ownership records do not affect game decisions."
-    },
-    "docs/performance/current/we-cult-5cb6caf5-b53127-fight.json": {
+    "AGENTS.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Retain new matched component samples for we-cult-5cb6caf5-b53127-fight with exact base and runtime identity.",
+      "rationale": "Document the owner-approved CI limits and aggregate branch coverage floor.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/we-cult-5cb6caf5-b53127-objective_control.json": {
+    "README.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Retain new matched component samples for we-cult-5cb6caf5-b53127-objective_control with exact base and runtime identity.",
+      "rationale": "Document the owner-approved CI limits and aggregate branch coverage floor.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/we-cult-5cb6caf5-b53127-reconstruction.json": {
+    "docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Retain new matched component samples for we-cult-5cb6caf5-b53127-reconstruction with exact base and runtime identity.",
+      "rationale": "Document the owner-approved CI limits and aggregate branch coverage floor.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/we-cult-5cb6caf5-b53127-roster.json": {
+    "docs/performance/PERFORMANCE_POLICY.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Retain new matched component samples for we-cult-5cb6caf5-b53127-roster with exact base and runtime identity.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/we-cult-5cb6caf5-b53127-shock_reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain new matched component samples for we-cult-5cb6caf5-b53127-shock_reconstruction with exact base and runtime identity.",
+      "rationale": "Document the owner-approved CI limits and aggregate branch coverage floor.",
       "source_obligation": null,
       "unchanged_work": null
     },
@@ -761,312 +285,114 @@
         "world-eaters-fight-qualification"
       ],
       "selected_families": [],
-      "rationale": "Document December qualification and map the new World Eaters test owners.",
-      "source_obligation": "Distinguish tested paths from unverified behavior.",
-      "unchanged_work": "Presentation and ownership records do not affect game decisions."
+      "rationale": "Register the affected planning and timing regression owners without changing any existing operation roles or thresholds.",
+      "source_obligation": "Approve successful covered jobs through 2700 seconds, terminate only above 3000 seconds and require 72 percent combined branch coverage.",
+      "unchanged_work": "The same twelve shards, coverage arithmetic and source checks run under the unchanged performance budgets."
     },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "category": "rule_semantics",
+    "pyproject.toml": {
+      "category": "dependency_environment",
       "operations": [
-        "cavalcade-authority-admission",
-        "paid-fall-back-reaction-source",
-        "phase-end-healing-source-and-report"
+        "development-dependency"
       ],
       "selected_families": [],
-      "rationale": "Bind the runtime identity to the revised catalog, grant restoration and Cult effects.",
-      "source_obligation": "Record the current package and code inputs.",
-      "unchanged_work": "The identity builder and verification algorithm remain unchanged."
-    },
-    "src/warhammer40k_core/engine/command_battle_shock_runtime_authority.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "queue9-command-replacement",
-        "we-command-snapshot-created-units"
-      ],
-      "selected_families": [
-        "reconstruction",
-        "shock_reconstruction"
-      ],
-      "rationale": "Validate the command snapshot against unit membership at its own boundary.",
+      "rationale": "Raise the coverage reporting threshold only. No package dependency or interpreter version changes.",
       "source_obligation": null,
-      "unchanged_work": null
+      "unchanged_work": "The tool still calculates branch coverage at precision two with the same package and exclusions. Runtime dependencies, lockfile and environment are unchanged."
     },
-    "src/warhammer40k_core/engine/enhancement_effects.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "queue8-roster-grant-restore"
-      ],
-      "selected_families": [
-        "reconstruction"
-      ],
-      "rationale": "Rebuild characteristic effects in muster order and authenticate receipts during restoration.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/reactions.py": {
+    "scripts/behavioral_deadline.py": {
       "category": "rule_semantics",
       "operations": [
-        "queue7-cult-reactions"
-      ],
-      "selected_families": [
-        "fight",
-        "roster"
-      ],
-      "rationale": "Give Cult effects their source discriminator and require out-of-range Hit rolls of one to be rerolled.",
-      "source_obligation": "The v1008 Fail Not the Blood God card requires this reroll and permits a different choice near the Idol.",
-      "unchanged_work": "The attack snapshot, targeting and dice selection routines are unchanged."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/cult_of_blood/rule.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "queue7-cult-idol-options"
-      ],
-      "selected_families": [
-        "fight"
-      ],
-      "rationale": "Identify the active Idol to consumers of persisting combat effects.",
-      "source_obligation": "The Command-phase Idol selection must remain available during attacks.",
-      "unchanged_work": "The Command-phase choice, duration, aura distances and source identity remain unchanged."
-    },
-    "src/warhammer40k_core/engine/objective_control_record_authority.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "fight-opening-objective-control-authority",
-        "secured-objective-restore",
-        "we-oc-creation-history"
-      ],
-      "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction",
-        "shock_reconstruction"
-      ],
-      "rationale": "Validate the objective-control candidate roster before later reserve creation.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/objective_control_replacement_history.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "we-replacement-inventory"
-      ],
-      "selected_families": [
-        "objective_control",
-        "reconstruction",
-        "shock_reconstruction"
-      ],
-      "rationale": "Authenticate historical creation and starting identities from immutable replacement receipts.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/primary_mission_boundary_physical_authority.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "berzerkers-v995-model-restoration-history",
-        "physical-history-preceding-scoring-anchor",
-        "queue7-paid-creation-physical-history"
-      ],
-      "selected_families": [
-        "objective_control",
-        "reconstruction",
-        "shock_reconstruction"
-      ],
-      "rationale": "Separate paid reserve creation from later board arrival during physical reconstruction.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/primary_scoring_state_evidence_integrity.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "queue8-primary-restore-evidence-integrity",
-        "we-scoring-commit-created-units"
-      ],
-      "selected_families": [
-        "objective_control",
-        "reconstruction"
-      ],
-      "rationale": "Reconcile scoring evidence with the roster at its recorded event cutoff.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/rules/faction_source_governance.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "world-eaters-december-vehicle-authority"
+        "covered-shard-deadline-controller"
       ],
       "selected_families": [],
-      "rationale": "Activate the retained Cult of Blood source on both December World Eaters catalogs.",
-      "source_obligation": "Keep the original December roster and identify the reviewed detachment and MFM source.",
-      "unchanged_work": "Existing catalog, provenance and unit price validation still run during muster."
+      "rationale": "Apply the owner-approved covered CI approval and termination bounds in behavioral_deadline.py.",
+      "source_obligation": "Approve successful covered jobs through 2700 seconds, terminate only above 3000 seconds and require 72 percent combined branch coverage.",
+      "unchanged_work": "The same twelve shards, coverage arithmetic and source checks run under the unchanged performance budgets."
     },
-    "src/warhammer40k_core/rules/source_authority_registry.json": {
+    "scripts/live_behavioral_shards.py": {
       "category": "rule_semantics",
       "operations": [
-        "source-authority-publication"
+        "canonical-deployment-behavioral-shard-selectors"
       ],
       "selected_families": [],
-      "rationale": "Activate the retained Cult of Blood source on both December World Eaters catalogs.",
-      "source_obligation": "Keep the original December roster and identify the reviewed detachment and MFM source.",
-      "unchanged_work": "Existing catalog, provenance and unit price validation still run during muster."
+      "rationale": "Redistribute covered shard 11 work after two timeouts and guard both receivers together.",
+      "source_obligation": "Keep each selected node exactly once and keep isolated games and shared fixtures together.",
+      "unchanged_work": "Only scheduling changes. The set of measured test bodies, samples, selected rules and performance workloads is unchanged."
     },
-    "src/warhammer40k_core/rules/source_authority_registry.py": {
+    "scripts/run_complete_covered_profile.py": {
       "category": "rule_semantics",
       "operations": [
-        "source-authority-publication"
+        "scoped-shard-allocation"
       ],
       "selected_families": [],
-      "rationale": "Activate the retained Cult of Blood source on both December World Eaters catalogs.",
-      "source_obligation": "Keep the original December roster and identify the reviewed detachment and MFM source.",
-      "unchanged_work": "Existing catalog, provenance and unit price validation still run during muster."
+      "rationale": "Keep the separate local profile time limits and require the revised branch floor.",
+      "source_obligation": "Approve successful covered jobs through 2700 seconds, terminate only above 3000 seconds and require 72 percent combined branch coverage.",
+      "unchanged_work": "The same profile uses its original 2400 and 2700 second limits, test inventory and branch calculation."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/we-cult.json": {
+    "tests/code_quality/test_behavioral_deadline.py": {
       "category": "rule_semantics",
       "operations": [
-        "source-record"
+        "covered-shard-deadline-regression"
       ],
       "selected_families": [],
-      "rationale": "Activate the retained Cult of Blood source on both December World Eaters catalogs.",
-      "source_obligation": "Keep the original December roster and identify the reviewed detachment and MFM source.",
-      "unchanged_work": "Existing catalog, provenance and unit price validation still run during muster."
+      "rationale": "Check the revised hosted limits, coverage gate or enclosing workflow guard in test_behavioral_deadline.py.",
+      "source_obligation": "Approve successful covered jobs through 2700 seconds, terminate only above 3000 seconds and require 72 percent combined branch coverage.",
+      "unchanged_work": "Only the quality regression changes. Runtime and performance observation boundaries remain unchanged."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
+    "tests/code_quality/test_ci_performance_gates.py": {
       "category": "rule_semantics",
       "operations": [
-        "source-record"
+        "ci-source-index-deadline-guard",
+        "ci78-cutover-owners-2bec45eb6ecc7574f5395711c9381e101ae612cb57b1a0e433c8a508aa991453",
+        "milli-inch-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Activate the retained Cult of Blood source on both December World Eaters catalogs.",
-      "source_obligation": "Keep the original December roster and identify the reviewed detachment and MFM source.",
-      "unchanged_work": "Existing catalog, provenance and unit price validation still run during muster."
+      "rationale": "Check the revised hosted limits, coverage gate or enclosing workflow guard in test_ci_performance_gates.py.",
+      "source_obligation": "Approve successful covered jobs through 2700 seconds, terminate only above 3000 seconds and require 72 percent combined branch coverage.",
+      "unchanged_work": "Only the quality regression changes. Runtime and performance observation boundaries remain unchanged."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_cult_of_blood_v1008.py": {
+    "tests/code_quality/test_complete_covered_reporting.py": {
       "category": "rule_semantics",
       "operations": [
-        "source-record"
+        "scoped-shard-allocation"
       ],
       "selected_families": [],
-      "rationale": "Activate the retained Cult of Blood source on both December World Eaters catalogs.",
-      "source_obligation": "Keep the original December roster and identify the reviewed detachment and MFM source.",
-      "unchanged_work": "Existing catalog, provenance and unit price validation still run during muster."
+      "rationale": "Check the revised hosted limits, coverage gate or enclosing workflow guard in test_complete_covered_reporting.py.",
+      "source_obligation": "Approve successful covered jobs through 2700 seconds, terminate only above 3000 seconds and require 72 percent combined branch coverage.",
+      "unchanged_work": "Only the quality regression changes. Runtime and performance observation boundaries remain unchanged."
     },
-    "tests/factions/world_eaters/cult_of_blood_battle_smoke.py": {
+    "tests/code_quality/test_parallel_pr_validation.py": {
       "category": "rule_semantics",
       "operations": [
-        "queue7-cult-battle-helper"
+        "canonical-deployment-behavioral-shard-selectors"
       ],
       "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in cult_of_blood_battle_smoke.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
+      "rationale": "Redistribute covered shard 11 work after two timeouts and guard both receivers together.",
+      "source_obligation": "Keep each selected node exactly once and keep isolated games and shared fixtures together.",
+      "unchanged_work": "Only scheduling changes. The set of measured test bodies, samples, selected rules and performance workloads is unchanged."
     },
-    "tests/factions/world_eaters/integration/test_cult_destruction.py": {
+    "tests/code_quality/test_quality_runtime.py": {
       "category": "rule_semantics",
       "operations": [
-        "queue7-cult-december-qualification"
+        "ci69-qualification-791593bfe3358a4b2494de163105067ce4a8b0311cd0f91b15629ec6395d030a"
       ],
       "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in test_cult_destruction.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
+      "rationale": "Check the revised hosted limits, coverage gate or enclosing workflow guard in test_quality_runtime.py.",
+      "source_obligation": "Approve successful covered jobs through 2700 seconds, terminate only above 3000 seconds and require 72 percent combined branch coverage.",
+      "unchanged_work": "Only the quality regression changes. Runtime and performance observation boundaries remain unchanged."
     },
-    "tests/factions/world_eaters/integration/test_cult_of_blood_two_rounds.py": {
+    "tests/code_quality/test_section08_native_mission_source.py": {
       "category": "rule_semantics",
       "operations": [
-        "queue7-cult-cult-proof"
+        "covered-source-history-guard-regression"
       ],
       "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in test_cult_of_blood_two_rounds.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
-    },
-    "tests/factions/world_eaters/integration/test_cult_paid.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "queue7-cult-december-qualification"
-      ],
-      "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in test_cult_paid.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
-    },
-    "tests/factions/world_eaters/integration/test_cult_prince.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "queue7-cult-december-qualification"
-      ],
-      "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in test_cult_prince.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
-    },
-    "tests/factions/world_eaters/integration/test_cult_redeploy.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "queue7-cult-december-qualification"
-      ],
-      "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in test_cult_redeploy.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
-    },
-    "tests/factions/world_eaters/integration/test_cult_shadow.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "queue7-cult-december-qualification"
-      ],
-      "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in test_cult_shadow.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
-    },
-    "tests/factions/world_eaters/integration/test_december_forgefiend.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "queue7-forgefiend-goremongers-december-proof"
-      ],
-      "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in test_december_forgefiend.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
-    },
-    "tests/factions/world_eaters/integration/test_december_goremongers.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "queue7-forgefiend-goremongers-december-proof"
-      ],
-      "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in test_december_goremongers.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
-    },
-    "tests/factions/world_eaters/integration/test_december_maulerfiend.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "queue7-maulerfiend-december-proof"
-      ],
-      "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in test_december_maulerfiend.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
-    },
-    "tests/factions/world_eaters/unit/test_cult_mechanics.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "queue7-cult-mechanics-proof"
-      ],
-      "selected_families": [],
-      "rationale": "Test World Eaters activation, range, payment or eligibility in test_cult_mechanics.py.",
-      "source_obligation": "Exercise legal rosters and decisions on the current tournament layout.",
-      "unchanged_work": "Only test code changes here. No measured driver or sample changes."
+      "rationale": "Check the revised hosted limits, coverage gate or enclosing workflow guard in test_section08_native_mission_source.py.",
+      "source_obligation": "Approve successful covered jobs through 2700 seconds, terminate only above 3000 seconds and require 72 percent combined branch coverage.",
+      "unchanged_work": "Only the quality regression changes. Runtime and performance observation boundaries remain unchanged."
     }
   },
   "milestone": "ordinary",
-  "comparisons": {
-    "fight": "docs/performance/current/we-cult-5cb6caf5-b53127-fight.json",
-    "objective_control": "docs/performance/current/we-cult-5cb6caf5-b53127-objective_control.json",
-    "reconstruction": "docs/performance/current/we-cult-5cb6caf5-b53127-reconstruction.json",
-    "roster": "docs/performance/current/we-cult-5cb6caf5-b53127-roster.json",
-    "shock_reconstruction": "docs/performance/current/we-cult-5cb6caf5-b53127-shock_reconstruction.json"
-  },
+  "comparisons": {},
   "full_game": null
 }

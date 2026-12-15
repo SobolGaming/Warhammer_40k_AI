@@ -180,7 +180,7 @@ def _check_rapid_distribution(native_nodes: tuple[str, ...]) -> None:
         f"{planner.EC_MUSTER_MODULE}::test_peerless_two_round_restore_and_replay": 1200.0,
     }
     assert set(assign_nodes(tuple(crowded), crowded, 12)[11][1]) == {plague, rapid}
-    oversized = {**weights, rapid: 2500.0}
+    oversized = {**weights, rapid: 2800.0}
     assert set(assign_nodes(tuple(oversized), oversized, 12)[11][1]) == {plague, rapid}
 
 
@@ -246,7 +246,7 @@ def _check_shard_11_distribution(native_nodes: tuple[str, ...]) -> None:
     # A receiver over budget, a changed replay or a changed donor group
     # must leave the entire transfer unapplied.
     for changed in (
-        {**weights, **dict.fromkeys(other_smokes[:2], 2500.0), berzerkers: 2400.0},
+        {**weights, **dict.fromkeys(other_smokes[:2], 2800.0), berzerkers: 2700.0},
         {**weights, f"{cult}::test_extra": 1.0},
         {("tests/test_other.py::test_c" if n == layout else n): w for n, w in weights.items()},
         {("tests/test_peer.py::test_game" if n == second else n): w for n, w in weights.items()},

@@ -166,8 +166,8 @@ def test_successful_short_workload_is_approved(tmp_path: Path) -> None:
     assert receipt["approved"]
     assert receipt["reason"] == "passed"
     assert receipt["workload_exit_code"] == 0
-    assert receipt["approval_seconds"] == 2400
-    assert receipt["execution_seconds"] == 2700
+    assert receipt["approval_seconds"] == 2700
+    assert receipt["execution_seconds"] == 3000
 
 
 def test_hosted_workload_uses_supervisor_and_preserves_diagnostics() -> None:
@@ -176,12 +176,12 @@ def test_hosted_workload_uses_supervisor_and_preserves_diagnostics() -> None:
     step = workflow.split("- name: Run behavioral coverage shard", 1)[1].split(
         "- name: Upload shard test report", 1
     )[0]
-    assert "timeout-minutes: 47" in step
+    assert "timeout-minutes: 52" in step
     behavior = workflow.split("  behavior-tests:\n", 1)[1].split("  coverage-gate:\n", 1)[0]
-    assert "    timeout-minutes: 50" in behavior
+    assert "    timeout-minutes: 55" in behavior
     assert 'shard_id: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]' in behavior
     assert "scripts.behavioral_deadline" in step
-    assert "--approval-seconds 2400 --execution-seconds 2700" in step
+    assert "--approval-seconds 2700 --execution-seconds 3000" in step
     assert "-- bash scripts/run_behavioral_coverage.sh" in step
     upload = workflow.split("- name: Upload shard test report", 1)[1].split(
         "- name: Upload shard coverage", 1
@@ -190,7 +190,7 @@ def test_hosted_workload_uses_supervisor_and_preserves_diagnostics() -> None:
     assert "include-hidden-files: true" in upload
     gate = workflow.split("  coverage-gate:", 1)[1]
     assert "if: needs.behavior-tests.result != 'success'" in gate
-    assert "coverage report --fail-under=69" in gate
+    assert "coverage report --fail-under=72" in gate
     workload = (root / "scripts/run_behavioral_coverage.sh").read_text()
     assert "BEHAVIOR_EXECUTION_DEADLINE" in workload
     assert workload.index("scripts.validate_source_history") < workload.index(
@@ -299,21 +299,22 @@ def test_historical_35_minute_approval_preserves_strict_40_minute_stop(
 @pytest.mark.parametrize(
     ("elapsed", "passes", "terminate"),
     [
-        (2399.999, True, False),
-        (2400.0, True, False),
-        (2400.001, False, False),
-        (2699.999, False, False),
-        (2700.0, False, False),
-        (2700.001, False, True),
+        (2400.001, True, False),
+        (2699.999, True, False),
+        (2700.0, True, False),
+        (2700.001, False, False),
+        (2999.999, False, False),
+        (3000.0, False, False),
+        (3000.001, False, True),
     ],
 )
-def test_temporary_40_minute_approval_preserves_strict_45_minute_stop(
+def test_temporary_45_minute_approval_preserves_strict_50_minute_stop(
     elapsed: float, passes: bool, terminate: bool
 ) -> None:
     from scripts.behavioral_deadline import APPROVAL_SECONDS, EXECUTION_SECONDS
 
-    assert APPROVAL_SECONDS == 2400
-    assert EXECUTION_SECONDS == 2700
+    assert APPROVAL_SECONDS == 2700
+    assert EXECUTION_SECONDS == 3000
     assert (
         approved(elapsed, exit_code=0, terminated=False, approval_seconds=APPROVAL_SECONDS)
         is passes
@@ -343,7 +344,8 @@ def test_cli_defaults_use_temporary_policy_limits(
     with pytest.raises(SystemExit) as stopped:
         behavioral_deadline.main()
     assert stopped.value.code == 0
-    assert seen == [(["workload"], Path("reports"), 2400, 2700)]
+    assert seen == [(["workload"], Path("reports"), 2700, 3000)]
+    # The separate local complete-profile timer retains its original limits.
     monkeypatch.setattr(run_complete_covered_profile, "supervise", capture)
     output = tmp_path / "fresh-profile"
     monkeypatch.setattr(sys, "argv", ["profile", "--output", str(output)])

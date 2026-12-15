@@ -39960,7 +39960,8 @@
         "test_cli_defaults_use_temporary_policy_limits",
         "test_cli_defaults_use_temporary_policy_limits.capture",
         "test_historical_35_minute_approval_preserves_strict_40_minute_stop",
-        "test_temporary_40_minute_approval_preserves_strict_45_minute_stop"
+        "test_temporary_40_minute_approval_preserves_strict_45_minute_stop",
+        "test_temporary_45_minute_approval_preserves_strict_50_minute_stop"
       ],
       "families": [],
       "sensitive": false,
@@ -46108,7 +46109,10 @@
         "_estimated_parallel_wall",
         "_final_assignments",
         "_validate_assignments",
-        "_check_final_planner_constraints"
+        "_check_final_planner_constraints",
+        "_check_rapid_distribution",
+        "_check_shard_11_distribution",
+        "_shard_11_transfers"
       ],
       "families": [],
       "mandatory": true,

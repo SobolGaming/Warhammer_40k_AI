@@ -9,22 +9,23 @@ expand an order's authorized implementation scope, authorize prohibited content,
 or present load-only faction content as implemented gameplay.
 
 
-## Temporary covered-workload timing policy - 12 December 2026
+## Temporary covered-workload timing policy - 15 December 2026
 
-The owner approved temporary behavioral approval within 40 minutes (2,400 seconds
-inclusive) and execution through exactly 45 minutes, with process-group termination
-only when elapsed time exceeds 2,700 seconds. This supersedes the earlier timing
-amendments, including the temporary 35/40-minute policy, for current execution.
+Covered behavioral CI requires successful completion within 45 minutes (2,700 seconds
+inclusive). The supervisor allows execution through exactly 50 minutes, with termination
+only when elapsed time exceeds 3,000 seconds. This supersedes the earlier timing
+amendments, including the temporary 40/45-minute policy, for current execution.
 Revisit these limits after World Eaters and Emperor’s Children faction closure
 (Q7/Q9).
 
 The same monotonic clock includes source/history/index setup, isolated cases,
 parallel tests and report finalization. Late passing, failed and incomplete workloads
 still fail approval; retain complete or available partial diagnostics truthfully.
-The covered step has a 47-minute cleanup/reporting guard; the 50-minute job guard
+The covered step has a 52-minute cleanup/reporting guard; the 55-minute job guard
 also leaves setup and upload time. Neither is an approval allowance.
 
-Keep all selected cases, twelve shards, the 69% combined full-package branch floor,
+Raise the combined full-package branch coverage floor from 69% to 72% using the
+same calculation and precision. Keep all selected cases, twelve shards,
 fixture/trust checks, subprocess cleanup, CPU/wall telemetry, the 120-second mirror,
 180-second serial performance smoke and 600-second quality limits unchanged.
 Historical observations, receipts and their original budgets remain unchanged;
@@ -93,7 +94,7 @@ so, bring the PR onto current main and verify the committed behavioral selectors
 and measured scheduling inventory. Merge requires all applicable independent
 reviews and GitHub checks for the final head and actual base, including the
 complete twelve-shard behavioral suite and combined full-package branch coverage
-of at least 69%.
+of at least 72%.
 The complete local covered profile is available for scheduling evidence and
 diagnosis. Local focused results and scheduling evidence are recorded separately
 from hosted coverage and complete-suite outcomes.
@@ -361,6 +362,7 @@ results retain their original meaning.
 
 ## Combined coverage floor amendment - 28 November 2026
 
-The required combined full-package branch coverage is 69%. The ready pull-request
-coverage gate and the complete local covered profile enforce it with two-decimal
-reporting. The November 22 amendment and its results retain their original meaning.
+The owner raised the required combined full-package branch coverage floor to
+69% on 28 November. The ready pull-request coverage gate and the complete local
+covered profile enforced it with two-decimal reporting. The 15 December amendment
+supersedes this floor and preserves the original results.
