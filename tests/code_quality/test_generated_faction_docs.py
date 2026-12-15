@@ -30,6 +30,7 @@ from tools.generate_ability_support_matrix import (
     _chaos_daemons_datasheet_review_groups,  # pyright: ignore[reportPrivateUsage]
     _detachment_rule_support_rows_for_faction,  # pyright: ignore[reportPrivateUsage]
     _faction_support_markdown,  # pyright: ignore[reportPrivateUsage]
+    _guide_units,  # pyright: ignore[reportPrivateUsage]
     _world_eaters_detachment_options,  # pyright: ignore[reportPrivateUsage]
     datasheet_support_rows,
     faction_support_markdown_files,
@@ -155,6 +156,32 @@ def _verify_december_carnival_owner_and_capture_drift() -> None:
 
 
 def _verify_december_ec_support(document: str) -> None:
+    # Keep the evidence checks independent of the short, public guide.
+    faction = next(
+        f for f in faction_detachments_2026_27.faction_rows() if f.faction_id == "emperors-children"
+    )
+    semantic = cross_source_semantic_audit()
+    components = datasheet_support_rows()
+    evidence = _faction_support_markdown(
+        faction,
+        audit=True,
+        datasheet_support_rows=tuple(r for r in components if r.faction_id == faction.faction_id),
+        ability_rows_by_id={},
+        leader_attachment_evidence_datasheet_ids=frozenset(),
+        semantic_audit=semantic,
+        maulerfiend_support=maulerfiend_cross_faction_support(
+            datasheet_support_rows=components, semantic_audit=semantic
+        ),
+    )
+    assert (
+        tuple(line[3:] for line in evidence.splitlines() if line.startswith("## "))
+        == FACTION_SUPPORT_SECTION_TITLES
+    )
+    assert "65 exact source rows" in evidence
+    assert "ec_detachments_v1008_2026_12_14.ax.json" in evidence
+    assert "Frenzied Host | Yes | Physical PDF page 3 | `reconnaissance`" in evidence
+    assert "exclusive HOST" not in evidence
+    assert evidence.count("Implemented (v1008 opt-in)") == 2
     _verify_december_exact_inventory_and_costs()
     _verify_december_carnival_owner_and_capture_drift()
     matrix = (ROOT / "docs/ABILITY_SUPPORT_MATRIX_V2.md").read_text(encoding="utf-8")
@@ -182,6 +209,7 @@ def _verify_december_ec_support(document: str) -> None:
     assert "| [Enhancements](#enhancements) | 22 | 0 | 12 |" in document
     assert "| [Stratagems](#stratagems) | 34 | 0 | 17 |" in document
     assert "emperor_s_children-o6qrh1sdv7-x6x4lzlllh.pdf" in document
+    assert "ec-additional-detachments.json" in document
     assert "MFM v1.7" in document
     assert "v1008 opt-in" in document
     assert "Sensational Performance<br>Master of the Pageant" in document
@@ -233,7 +261,22 @@ def test_generated_faction_documents_share_one_section_structure(
         line.removeprefix("## ") for line in document.splitlines() if line.startswith("## ")
     )
 
-    expected = FACTION_SUPPORT_SECTION_TITLES
+    expected: tuple[str, ...] = (
+        "At a glance",
+        "Source",
+        "Detachments",
+        "Detachment rules",
+        "Enhancements",
+        "Stratagems",
+        "Unit datasheets",
+    )
+    if filename == "aeldari.md":
+        assert "| [Detachment rules](#detachment-rules) | 3 | 0 | 14 |" in document
+        assert "Relentless Raiders<br>Veterans of the Void" in document
+        assert "Veterans of the Void<br>Yriel's Own" in document
+        component = next(r for r in datasheet_support_rows() if r.faction_id == "aeldari")
+        with pytest.raises(ValueError, match="identity drifted"):
+            _guide_units("aeldari", (replace(component, datasheet_name="Drifted"),))
     if filename in {"chaos-daemons.md", "world-eaters.md", "emperors-children.md"}:
         expected = (*expected[:2], "Playing the December lists", *expected[2:])
     assert section_titles == expected
