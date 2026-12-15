@@ -32,6 +32,20 @@ EC_MUSTER_MODULE = "tests/factions/emperors_children/integration/test_december_m
 EC_MUSTER_REPLAY = f"{EC_MUSTER_MODULE}::test_december_ec_muster_two_rounds_and_exact_replay"
 EC_RAPID_REPLAY = f"{EC_MUSTER_MODULE}::test_rapid_two_round_restore_and_replay"
 
+EC_COURT_MODULE = "tests/factions/emperors_children/integration/test_december_court.py"
+EC_COURT_REPLAY = f"{EC_COURT_MODULE}::test_december_court_of_slaughter_two_rounds_and_replay"
+EC_COURT_CASES = frozenset(
+    {
+        EC_COURT_REPLAY,
+        f"{EC_COURT_MODULE}::test_december_court_setup_views_and_replay",
+        f"{EC_COURT_MODULE}::test_december_punishment_through_first_turn_and_exact_replay",
+    }
+)
+CULT_MODULE = "tests/factions/world_eaters/integration/test_cult_destruction.py"
+CULT_CASES = frozenset(
+    f"{CULT_MODULE}::test_paid_destruction_window[{case}]" for case in ("drawn", "vengeance")
+)
+
 # These games have short internal deadlines and timed out under worker contention.
 COURT_SPECTACLE_SMOKE_CASE = (
     "tests/factions/emperors_children/integration/test_court_spectacle_two_rounds.py"
@@ -352,19 +366,18 @@ def _shard_11_transfers(
     if len(assignments) != 12:
         return ()
     source = assignments[10]
-    cult = "tests/factions/world_eaters/integration/test_cult_destruction.py"
+    cult = CULT_MODULE
     anchors = {
         f"{EC_MUSTER_MODULE}::test_december_ec_second_layout_restore_and_replay",
         _MONO_GOD_SCINTILLATING_CASE,
         _DAEMONS_MONSTER_MASH_CAVALCADE_CASE,
         cult,
     }
-    paid = {f"{cult}::test_paid_destruction_window[{case}]" for case in ("drawn", "vengeance")}
     if (
         not anchors.issubset(source)
         or BERZERKERS_MEATGRINDER_SMOKE_CASE not in assignments[3]
         or BRAZEN_BUTCHERS_SMOKE_CASE not in assignments[7]
-        or set(groups[cult]) != paid
+        or set(groups[cult]) != CULT_CASES
     ):
         return ()
 
@@ -381,12 +394,50 @@ def _shard_11_transfers(
     return ((3, bindings + layout_c), (7, (*training, cult)))
 
 
+def court_collision(
+    assignments: list[list[str]], groups: dict[str, list[str]], hints: dict[str, float]
+) -> bool:
+    """Recognize the unmeasured Court/Cult collision after ordinary packing."""
+    if len(assignments) != 12:
+        return False
+    donor, receiver = assignments[6], assignments[11]
+    return (
+        {EC_COURT_MODULE, CULT_MODULE, PRESERVE_SCENARIO_REPLAY_CASE}.issubset(donor)
+        and set(groups[EC_COURT_MODULE]) == EC_COURT_CASES
+        and set(groups[CULT_MODULE]) == CULT_CASES
+        and (EC_COURT_CASES | CULT_CASES).isdisjoint(hints)
+        and _MONO_GOD_PLAGUE_CASE in receiver
+        and (ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}).isdisjoint(receiver)
+        and not any(name.startswith(f"{EC_MUSTER_MODULE}::") for name in receiver)
+        and all(EC_COURT_MODULE not in group for group in FIXTURE_REUSE_GROUPS)
+    )
+
+
+def court_priority(
+    selectors: list[str], nodes: tuple[str, ...], hints: dict[str, float], workers: int
+) -> str | None:
+    # Only the guarded move emits Court ahead of an earlier selector. A normally
+    # sorted manifest containing Court on shard 12 must retain ordinary dispatch.
+    if (
+        workers == BEHAVIORAL_CI_WORKERS
+        and selectors[:1] == [EC_COURT_MODULE]
+        and min(selectors) < EC_COURT_MODULE
+        and _MONO_GOD_PLAGUE_CASE in nodes
+        and {n for n in nodes if n.startswith(f"{EC_COURT_MODULE}::")} == EC_COURT_CASES
+        and (EC_COURT_CASES | CULT_CASES).isdisjoint(hints)
+        and CULT_CASES.isdisjoint(nodes)
+    ):
+        return EC_COURT_REPLAY
+    return None
+
+
 def _final_assignments(
     groups: dict[str, list[str]],
     seconds: dict[str, float],
     peaks: dict[str, float],
     shard_count: int,
-) -> list[list[str]]:
+    hints: dict[str, float],
+) -> tuple[list[list[str]], bool]:
     """Place constrained bundles once, then LPT-fill without breaking constraints."""
     cohort = covered_native_checkpoint_cohort()
     smokes = sorted(ISOLATED_TIMED_SMOKE_CASES.intersection(groups), key=lambda n: (-seconds[n], n))
@@ -511,7 +562,19 @@ def _final_assignments(
             for name in batch:
                 assignments[10].remove(name)
             assignments[target].extend(batch)
-    return assignments
+    # Keep the three Court cases together. Moving them alone leaves the
+    # two-round replay behind a long prefix in its initial worksteal chunk.
+    court = (EC_COURT_MODULE,)
+    moved = (
+        court_collision(assignments, groups, hints)
+        and any(name < EC_COURT_MODULE for name in assignments[11])
+        and allowed(court, 11)
+        and score(court, 11)[0] < APPROVAL_SECONDS
+    )
+    if moved:
+        assignments[6].remove(EC_COURT_MODULE)
+        assignments[11].extend(court)
+    return assignments, moved
 
 
 def assign_nodes(
@@ -544,7 +607,7 @@ def assign_nodes(
     peaks = {
         selector: max(weights[node] for node in members) for selector, members in groups.items()
     }
-    assignments = _final_assignments(groups, seconds, peaks, shard_count)
+    assignments, moved = _final_assignments(groups, seconds, peaks, shard_count, hints)
     _validate_assignments(assignments, set(groups))
     plan: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
     for assignment in assignments:
@@ -560,6 +623,10 @@ def assign_nodes(
                 selectors.extend(groups[selector])
             else:
                 selectors.append(selector)
+        if moved and EC_COURT_MODULE in selectors:
+            # The runner passes this explicit priority through pytest's path arguments.
+            selectors.remove(EC_COURT_MODULE)
+            selectors.insert(0, EC_COURT_MODULE)
         plan.append((tuple(selectors), tuple(sorted(members))))
     if sorted(node for _, members in plan for node in members) != sorted(nodes):
         raise ValueError("Behavioral shard plan does not cover every collected node exactly once.")

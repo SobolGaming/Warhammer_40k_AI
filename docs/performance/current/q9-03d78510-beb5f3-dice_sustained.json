@@ -1,0 +1,104 @@
+{
+  "policy": "rules-engine-performance-v3",
+  "family": "dice_sustained",
+  "workload_id": "order96-sustained-d3-optional-wound-rerolls-v1",
+  "base_revision": "03d7851089ef481e466e904164f7d42b087b3aea",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:beb5f31f7ad91ea2f02fb55ed75cbeba57feae23a879bee52287aab85d200e25",
+  "head_input_digest": "91e050859192822c93afb1c76154dba46758feee95b3d9bed874ecf17a86caf3",
+  "budget_profile": "current-change-relative-v1",
+  "historical_failures": [],
+  "base": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b531276e99206ebc4caa07025128c9e2ba87f3619236bb3b50925c5ce0817bf6",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 137327259648,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.5",
+      "logical_cpus": 64,
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "workload_sha256": "fc4fe1423d4864d251bf8f5b2c1eaf305b4f21a358cc668c8b5a20c166f75daf",
+    "fixture_sha256": "4dbf35be3f9e0db0511a866a14dcbdee65cf69cb4d82c6e5e24ecfd539e405ce",
+    "samples": {
+      "shooting/false": [
+        2.4998934000032023,
+        2.4429167000344023,
+        2.3956429999670945,
+        2.4193792999722064,
+        2.4366970999981277
+      ],
+      "shooting/true": [
+        2.4998539999942295,
+        2.4617660000221804,
+        2.4580509000224993,
+        2.490690399950836,
+        2.474898700020276
+      ],
+      "fight/false": [
+        3.67855429998599,
+        3.7071725000278093,
+        3.6705784000223503,
+        3.6918949999962933,
+        3.7625313999596983
+      ],
+      "fight/true": [
+        4.0579184999805875,
+        4.343678699980956,
+        4.0399312999797985,
+        4.356255799997598,
+        3.9610833000042476
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false
+  },
+  "head": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:beb5f31f7ad91ea2f02fb55ed75cbeba57feae23a879bee52287aab85d200e25",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 137327259648,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.5",
+      "logical_cpus": 64,
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "workload_sha256": "fc4fe1423d4864d251bf8f5b2c1eaf305b4f21a358cc668c8b5a20c166f75daf",
+    "fixture_sha256": "4dbf35be3f9e0db0511a866a14dcbdee65cf69cb4d82c6e5e24ecfd539e405ce",
+    "samples": {
+      "shooting/false": [
+        2.5312327000428922,
+        2.4122407999821007,
+        2.4119191999780014,
+        2.4377444999990985,
+        2.3984196000383236
+      ],
+      "shooting/true": [
+        2.445221000001766,
+        2.435357699985616,
+        2.4574231000151485,
+        2.440059599990491,
+        2.455560099973809
+      ],
+      "fight/false": [
+        3.70070519996807,
+        3.6605819000396878,
+        3.683381700015161,
+        3.6385810000356287,
+        3.666438299987931
+      ],
+      "fight/true": [
+        4.055750600004103,
+        4.027243599994108,
+        4.073174199962523,
+        3.9727565000066534,
+        3.977546500042081
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false
+  }
+}

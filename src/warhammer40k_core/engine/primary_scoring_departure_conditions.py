@@ -30,13 +30,19 @@ PRIMARY_SCORING_DEPARTURE_CONDITIONS = frozenset(
 )
 
 
-def condemned_selection_source_identity() -> tuple[str, str]:
+def condemned_selection_source_identity(
+    mission_setup: MissionSetup | None = None,
+) -> tuple[str, str]:
     from warhammer40k_core.engine.mission_action_policies import (
         primary_mission_choice_rule_for_id,
+        primary_progress_pack,
     )
     from warhammer40k_core.engine.primary_mission_choices import PUNISHMENT_CHOICE_RULE_ID
 
-    descriptor = primary_mission_choice_rule_for_id(PUNISHMENT_CHOICE_RULE_ID)
+    descriptor = primary_mission_choice_rule_for_id(
+        PUNISHMENT_CHOICE_RULE_ID,
+        pack=primary_progress_pack(mission_setup),
+    )
     return (descriptor.source_id, descriptor.choice_rule_id)
 
 
@@ -128,7 +134,7 @@ def _active_condemned_selection(
     active_player_id: str,
     turn_order: tuple[str, ...],
 ) -> PrimaryCondemnedSelectionState | None:
-    catalog_identity = condemned_selection_source_identity()
+    catalog_identity = condemned_selection_source_identity(mission_setup)
     mission_id = mission_setup.primary_mission_id_for_player(player_id)
     matches: list[PrimaryCondemnedSelectionState] = []
     for selection in progress.condemned_selections:

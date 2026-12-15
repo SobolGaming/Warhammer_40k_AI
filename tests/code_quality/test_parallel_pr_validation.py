@@ -138,6 +138,64 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     _check_final_planner_constraints(nodes)
     _check_rapid_distribution(native_nodes)
     _check_shard_11_distribution(native_nodes)
+    _check_court_distribution()
+
+
+def _check_court_distribution() -> None:
+    from scripts.build_test_shards import duration_worksteal_order
+
+    court = planner.EC_COURT_MODULE
+    cult = planner.CULT_MODULE
+    replay = planner.EC_COURT_REPLAY
+    plague = (
+        "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py"
+        "::test_mono_god_legions_play_two_rounds_on_official_layout[plague-vs-excess]"
+    )
+    groups = {court: sorted(planner.EC_COURT_CASES), cult: sorted(planner.CULT_CASES)}
+    plan: list[list[str]] = [[] for _ in range(12)]
+    plan[6] = [court, cult, planner.PRESERVE_SCENARIO_REPLAY_CASE]
+    plan[11] = [plague, "tests/a.py"]
+    assert planner.court_collision(plan, groups, {})
+    assert not planner.court_collision(plan[:-1], groups, {})
+    for index in (6, 11):
+        for anchor in plan[index]:
+            if anchor == "tests/a.py":
+                continue
+            changed = plan.copy()
+            changed[index] = [s for s in plan[index] if s != anchor]
+            assert not planner.court_collision(changed, groups, {})
+    for module, cases in groups.items():
+        assert not planner.court_collision(plan, groups | {module: cases[:-1]}, {})
+        assert not planner.court_collision(plan, groups | {module: [*cases, "extra"]}, {})
+        assert not planner.court_collision(plan, groups, {cases[0]: planner.DEFAULT_CASE_SECONDS})
+    for conflict in (planner.EC_RAPID_REPLAY, SERIAL_BEHAVIORAL_CASE):
+        assert not planner.court_collision([*plan[:-1], [plague, conflict]], groups, {})
+
+    selectors = [court, *sorted(plan[11])]
+    peers = tuple(f"tests/a.py::test_{i}" for i in range(19))
+    nodes = (*groups[court], plague, *peers)
+    hints = dict.fromkeys((*peers, plague), 10.0)
+    priority = planner.court_priority(selectors, nodes, hints, 4)
+    assert priority == replay
+    assert planner.court_priority(sorted(selectors), nodes, hints, 4) is None
+    assert planner.court_priority(selectors, nodes, hints, 3) is None
+    assert planner.court_priority(selectors, nodes[1:], hints, 4) is None
+    assert planner.court_priority(selectors, nodes, hints | {replay: 0.0}, 4) is None
+    weights = case_weights(nodes, hints)
+    normal = duration_worksteal_order(nodes, workers=4, selector_seconds=weights)
+    promoted = duration_worksteal_order(
+        nodes, workers=4, selector_seconds=weights, priority=priority
+    )
+    start = 0
+    assert normal != promoted
+    for remaining in range(4, 0, -1):
+        end = start + (len(nodes) - start) // remaining
+        chunk = list(normal[start:end])
+        if nodes.index(replay) in chunk:
+            chunk.remove(nodes.index(replay))
+            chunk.insert(0, nodes.index(replay))
+        assert list(promoted[start:end]) == chunk
+        start = end
 
 
 def _check_rapid_distribution(native_nodes: tuple[str, ...]) -> None:

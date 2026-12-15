@@ -9,7 +9,7 @@ from tests.phase11c_command_phase_helpers import (
     default_unit_selection,
     with_model_offsets,
 )
-from warhammer40k_core.core.missions import ObjectiveMarkerRole
+from warhammer40k_core.core.missions import MissionPackDefinition, ObjectiveMarkerRole
 from warhammer40k_core.engine.actions import MissionActionState
 from warhammer40k_core.engine.attached_unit_formation import AttachedUnitFormation
 from warhammer40k_core.engine.battlefield_state import (
@@ -97,6 +97,7 @@ from warhammer40k_core.rules.mission_pack_import import (
 
 def phase17n_event_setup(
     *,
+    mission_pack: MissionPackDefinition | None = None,
     layout_id: str,
     attacker_force_disposition_id: str,
     defender_force_disposition_id: str,
@@ -104,7 +105,9 @@ def phase17n_event_setup(
     defender_player_id: str = "player-b",
 ) -> MissionSetup:
     return MissionSetup.from_mission_pack(
-        mission_pack=warhammer_event_companion_2026_07_mission_pack(),
+        mission_pack=mission_pack
+        if mission_pack is not None
+        else warhammer_event_companion_2026_07_mission_pack(),
         mission_pool_entry_id=f"mission-{layout_id}",
         terrain_layout_id=layout_id,
         attacker_player_id=attacker_player_id,
@@ -615,12 +618,15 @@ def phase17n_direct_action_pending_fixture() -> tuple[
     return state, decisions, status.decision_request
 
 
-def phase17n_locate_pending_fixture() -> tuple[
+def phase17n_locate_pending_fixture(
+    *, mission_pack: MissionPackDefinition | None = None
+) -> tuple[
     GameState,
     DecisionController,
     DecisionRequest,
 ]:
     setup = phase17n_event_setup(
+        mission_pack=mission_pack,
         layout_id="disruption-vs-priority-assets-layout-1",
         attacker_force_disposition_id="disruption",
         defender_force_disposition_id="priority-assets",
@@ -642,6 +648,7 @@ def phase17n_locate_pending_fixture() -> tuple[
 
 def phase17n_punishment_pending_fixture(
     *,
+    mission_pack: MissionPackDefinition | None = None,
     attacker_player_id: str = "player-a",
     defender_player_id: str = "player-b",
     owner_player_id: str = "player-a",
@@ -655,6 +662,7 @@ def phase17n_punishment_pending_fixture(
     DecisionRequest,
 ]:
     setup = phase17n_event_setup(
+        mission_pack=mission_pack,
         layout_id="purge-the-foe-vs-disruption-layout-1",
         attacker_force_disposition_id="purge-the-foe",
         defender_force_disposition_id="disruption",
@@ -815,9 +823,13 @@ def _attach_first_two_enemy_units(state: GameState, *, enemy_player_id: str) -> 
 
 
 def phase17n_consecrate_turn_end_fixture(
-    *, subjects: int = 1, capture_boundary: bool = True
+    *,
+    mission_pack: MissionPackDefinition | None = None,
+    subjects: int = 1,
+    capture_boundary: bool = True,
 ) -> tuple[GameState, DecisionController]:
     setup = phase17n_event_setup(
+        mission_pack=mission_pack,
         layout_id="purge-the-foe-vs-reconnaissance-layout-1",
         attacker_force_disposition_id="purge-the-foe",
         defender_force_disposition_id="reconnaissance",
@@ -901,8 +913,10 @@ def phase17n_consecrate_turn_end_fixture(
     return state, decisions
 
 
-def phase17n_consecrate_pending_fixture() -> tuple[GameState, DecisionController, DecisionRequest]:
-    state, decisions = phase17n_consecrate_turn_end_fixture()
+def phase17n_consecrate_pending_fixture(
+    *, mission_pack: MissionPackDefinition | None = None
+) -> tuple[GameState, DecisionController, DecisionRequest]:
+    state, decisions = phase17n_consecrate_turn_end_fixture(mission_pack=mission_pack)
     request = consecrate_choice_request(state=state, decisions=decisions)
     assert request is not None
     decisions.request_decision(request)

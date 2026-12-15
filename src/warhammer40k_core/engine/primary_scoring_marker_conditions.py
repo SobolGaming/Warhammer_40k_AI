@@ -35,13 +35,19 @@ PRIMARY_SCORING_MARKER_CONDITIONS = frozenset(
 )
 
 
-def consecrated_marker_source_identity() -> tuple[str, str]:
+def consecrated_marker_source_identity(
+    mission_setup: MissionSetup | None = None,
+) -> tuple[str, str]:
     from warhammer40k_core.engine.mission_action_policies import (
         primary_mission_choice_rule_for_id,
+        primary_progress_pack,
     )
     from warhammer40k_core.engine.primary_mission_choices import CONSECRATE_CHOICE_RULE_ID
 
-    descriptor = primary_mission_choice_rule_for_id(CONSECRATE_CHOICE_RULE_ID)
+    descriptor = primary_mission_choice_rule_for_id(
+        CONSECRATE_CHOICE_RULE_ID,
+        pack=primary_progress_pack(mission_setup),
+    )
     return (descriptor.source_id, descriptor.choice_rule_id)
 
 
@@ -71,7 +77,7 @@ def active_consecrated_objective_ids(
         player_id=player_id,
         mission_id=mission_id,
         mission_setup=mission_setup,
-        source_identity=consecrated_marker_source_identity(),
+        source_identity=consecrated_marker_source_identity(mission_setup),
         require_consecrated_designation=True,
     )
 

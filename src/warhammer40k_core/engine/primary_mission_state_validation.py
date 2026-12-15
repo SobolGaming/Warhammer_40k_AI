@@ -548,7 +548,7 @@ def _choice_descriptor(
     mission_id: str,
     graph: _StateGraph,
 ) -> PrimaryMissionChoiceRuleDescriptor:
-    descriptor = primary_mission_choice_rule_for_id(descriptor_id)
+    descriptor = primary_mission_choice_rule_for_id(descriptor_id, pack=graph.mission_pack)
     if (
         descriptor.source_id != source_rule_id
         or descriptor.primary_mission_id != mission_id
@@ -569,7 +569,7 @@ def _state_descriptor(
     mission_id: str,
     graph: _StateGraph,
 ) -> PrimaryMissionStateRuleDescriptor:
-    descriptor = primary_mission_state_rule_for_id(descriptor_id)
+    descriptor = primary_mission_state_rule_for_id(descriptor_id, pack=graph.mission_pack)
     if (
         descriptor.source_id != source_rule_id
         or descriptor.primary_mission_id != mission_id
@@ -610,7 +610,9 @@ def _choice_descriptor_for_source(
 ) -> PrimaryMissionChoiceRuleDescriptor:
     matches = tuple(
         descriptor
-        for descriptor in primary_mission_choice_rules_for_mission(mission_id)
+        for descriptor in primary_mission_choice_rules_for_mission(
+            mission_id, pack=graph.mission_pack
+        )
         if descriptor.source_id == source_rule_id
         and primary_mission_uses_source_package(
             graph.mission_pack,
@@ -1075,7 +1077,9 @@ def _validate_consecration_choice(
 ) -> None:
     descriptors = tuple(
         descriptor
-        for descriptor in primary_mission_choice_rules_for_mission(designation.mission_id)
+        for descriptor in primary_mission_choice_rules_for_mission(
+            designation.mission_id, pack=graph.mission_pack
+        )
         if descriptor.effect_descriptor in _CONSECRATION_CHOICE_EFFECTS
         and primary_mission_uses_source_package(
             graph.mission_pack,

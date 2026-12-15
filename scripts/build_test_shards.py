@@ -755,7 +755,11 @@ def _literal_partition_nodes(root: Path) -> tuple[str, ...]:
 
 
 def duration_worksteal_order(
-    nodeids: tuple[str, ...], *, workers: int, selector_seconds: dict[str, float]
+    nodeids: tuple[str, ...],
+    *,
+    workers: int,
+    selector_seconds: dict[str, float],
+    priority: str | None = None,
 ) -> tuple[int, ...]:
     """Balance initial worksteal chunks, then retain module fixtures within each."""
     if type(workers) is not int or workers < 1 or len(nodeids) != len(set(nodeids)):
@@ -799,6 +803,11 @@ def duration_worksteal_order(
         for index in bucket:
             modules.setdefault(nodeids[index].split("::", 1)[0], []).append(index)
         bucket[:] = [index for group in modules.values() for index in group]
+        if priority is not None:
+            for position, index in enumerate(bucket):
+                if nodeids[index] == priority:
+                    bucket.insert(0, bucket.pop(position))
+                    break
     return tuple(index for bucket in buckets for index in bucket)
 
 

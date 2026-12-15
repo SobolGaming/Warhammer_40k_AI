@@ -370,6 +370,29 @@ def _attack_pools_or_validation(
             message="Out-of-phase shooting declaration target is not allowed by its source.",
             field="declarations",
         )
+    if proposal_target_unit_ids:
+        from warhammer40k_core.engine.rules_units import rules_unit_views_from_armies
+
+        # Component lookups resolve to their parent. Reject aliases before the
+        # weapon inventory combines submitted IDs with canonical enemy IDs.
+        views = rules_unit_views_from_armies(armies=tuple(state.army_definitions))
+        canonical_ids = {view.unit_instance_id for view in views}
+        for target_id in proposal_target_unit_ids:
+            if target_id in canonical_ids:
+                continue
+            if any(target_id in view.component_unit_instance_ids for view in views):
+                return ShootingProposalValidationResult.invalid(
+                    proposal_request_id=proposal.proposal_request_id,
+                    violation_code="target_not_canonical_rules_unit",
+                    message="Shooting declarations must target the complete rules unit.",
+                    field="declarations",
+                )
+            return ShootingProposalValidationResult.invalid(
+                proposal_request_id=proposal.proposal_request_id,
+                violation_code="unknown_target_unit",
+                message="Shooting declaration target is unknown.",
+                field="declarations",
+            )
     from warhammer40k_core.engine.fight_activation_target_history import (
         retained_fight_shooting_target_ids,
     )
