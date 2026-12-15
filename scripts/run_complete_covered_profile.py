@@ -1,4 +1,4 @@
-"""One cold complete local profile, supervised at the current behavioral limits.
+"""One cold complete local profile, with its own time limits.
 
 This measures all selected behavior once with coverage: one cold mirror producer,
 then 32 work-stealing workers sharing its source-bound command checkpoint.
@@ -17,7 +17,7 @@ import time
 import uuid
 from pathlib import Path
 
-from scripts.behavioral_deadline import APPROVAL_SECONDS, EXECUTION_SECONDS, supervise
+from scripts.behavioral_deadline import supervise
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -82,7 +82,7 @@ def coverage_report_command(output: Path) -> list[str]:
         "-m",
         "coverage",
         "json",
-        "--fail-under=69",
+        "--fail-under=72",
         "-o",
         str(output / "coverage.json"),
     ]
@@ -254,8 +254,9 @@ def main() -> int:
             str(output),
         ],
         report_dir=output / "supervisor",
-        approval_seconds=APPROVAL_SECONDS,
-        execution_seconds=EXECUTION_SECONDS,
+        # The hosted CI extension does not change this local profile budget.
+        approval_seconds=40 * 60,
+        execution_seconds=45 * 60,
     )
 
 

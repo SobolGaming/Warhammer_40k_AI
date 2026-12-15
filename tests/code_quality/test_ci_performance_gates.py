@@ -489,7 +489,16 @@ def test_coverage_gate_is_a_fail_closed_behavior_aggregate(tmp_path: Path) -> No
     combine = "coverage combine coverage-data/behavior-coverage-*"
     assert coverage_gate.index(validator) < coverage_gate.index(combine)
 
-    for invalid in (None, "missing", "extra", "wrong-name", "empty", "extra-file", "directory"):
+    for invalid in (
+        None,
+        "missing",
+        "extra",
+        "wrong-name",
+        "empty",
+        "extra-file",
+        "directory",
+        "partial",
+    ):
         root = tmp_path / str(invalid)
         expected = tuple(
             root / f"behavior-coverage-{shard}" / f".coverage.{shard}" for shard in range(1, 13)
@@ -511,6 +520,10 @@ def test_coverage_gate_is_a_fail_closed_behavior_aggregate(tmp_path: Path) -> No
             expected[0].write_bytes(b"")
         elif invalid == "extra-file":
             expected[0].with_name(".coverage.extra").write_bytes(b"unexpected input")
+        elif invalid == "partial":
+            partial = expected[0].parent / "partial-coverage"
+            partial.mkdir()
+            expected[0].rename(partial / expected[0].name)
         elif invalid == "directory":
             expected[0].unlink()
             expected[0].mkdir()
@@ -730,14 +743,14 @@ def test_quality_gate_requires_every_independent_lane_even_when_skipped(
     assert "BEHAVIORAL_EXPECTED_NODES:" in behavior
     coverage = workflow.partition("\n  coverage-gate:\n")[2]
     assert "scripts/check_shard_coverage.py coverage-data --shard-count 12" in coverage
-    assert "uv run --no-sync coverage report --fail-under=69" in coverage
+    assert "uv run --no-sync coverage report --fail-under=72" in coverage
     configuration = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     coverage_config = configuration["tool"]["coverage"]
     assert coverage_config["run"] == {"branch": True, "source": ["warhammer40k_core"]}
     assert coverage_config["report"] == {
         "show_missing": True,
         "skip_covered": True,
-        "fail_under": 69,
+        "fail_under": 72,
         "precision": 2,
     }
     assert "scripts/build_test_shards.py --check --shard-count 12" in workflow
@@ -757,7 +770,7 @@ def test_quality_gate_requires_every_independent_lane_even_when_skipped(
         "prefix = ''.join(source.read_text().splitlines(keepends=True)[:int(sys.argv[2])])\n"
         "exec(compile(prefix, str(source), 'exec'))\n"
     )
-    for covered, expected_status in ((6899, 2), (6900, 0), (6901, 0)):
+    for covered, expected_status in ((7199, 2), (7200, 0), (7201, 0)):
         data_file = tmp_path / f".coverage.{covered}"
         executed = subprocess.run(
             [
@@ -780,7 +793,7 @@ def test_quality_gate_requires_every_independent_lane_even_when_skipped(
         )
         assert executed.returncode == 0, executed.stdout + executed.stderr
         # Exercise both config-default local reporting and CI's explicit override.
-        for override in ([], ["--fail-under=69"]):
+        for override in ([], ["--fail-under=72"]):
             result = subprocess.run(
                 [
                     sys.executable,
@@ -1549,7 +1562,7 @@ def test_cold_source_index_overlaps_startup_inside_the_unchanged_deadline() -> N
     step = workflow.split("- name: Run behavioral coverage shard", 1)[1].split(
         "- name: Upload shard test report", 1
     )[0]
-    assert "timeout-minutes: 47" in step
+    assert "timeout-minutes: 52" in step
     step = (ROOT / "scripts/run_behavioral_coverage.sh").read_text()
     assert "BEHAVIOR_EXECUTION_DEADLINE" in step
     assert step.index("scripts.validate_source_history") < step.index("scripts.ci_source_index")
@@ -1558,4 +1571,4 @@ def test_cold_source_index_overlaps_startup_inside_the_unchanged_deadline() -> N
     assert step.count('"${source_index_args[@]}"') == 2
     assert step.index("source_index_pid=$!") < step.index("uv run --no-sync python -m pytest")
     assert "finish_source_index_build" in step
-    assert "coverage report --fail-under=69" in workflow
+    assert "coverage report --fail-under=72" in workflow

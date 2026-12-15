@@ -65,12 +65,15 @@ MERCURIAL_COTERIE_SMOKE_CASE = (
     "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py"
     "::test_mercurial_and_coterie_play_two_rounds_on_official_layout"
 )
+BRAZEN_BUTCHERS_SMOKE_CASE = (
+    "tests/factions/world_eaters/integration/test_brazen_butchers_two_rounds.py"
+    "::test_daemon_engine_terminator_strike_force_plays_two_rounds"
+)
 ISOLATED_TIMED_SMOKE_CASES = frozenset(
     {
         *QUEUE6_FULL_ROSTER_SMOKE_CASES,
         BERZERKERS_MEATGRINDER_SMOKE_CASE,
-        "tests/factions/world_eaters/integration/test_brazen_butchers_two_rounds.py"
-        "::test_daemon_engine_terminator_strike_force_plays_two_rounds",
+        BRAZEN_BUTCHERS_SMOKE_CASE,
         COURT_SPECTACLE_SMOKE_CASE,
         PRESERVE_SCENARIO_REPLAY_CASE,
         MERCURIAL_COTERIE_SMOKE_CASE,
@@ -340,6 +343,44 @@ def _validate_assignments(assignments: list[list[str]], expected: set[str]) -> N
             raise ValueError("Behavioral plan split a shared fixture group.")
 
 
+def _shard_11_transfers(
+    assignments: list[list[str]], groups: dict[str, list[str]]
+) -> tuple[tuple[int, tuple[str, ...]], ...]:
+    # Both attempts of 49501740805 expired on shard 11. Keep the long games
+    # and shared fixtures in place. Only move the donor's existing slices
+    # when the same games and isolated receivers coincide after packing.
+    if len(assignments) != 12:
+        return ()
+    source = assignments[10]
+    cult = "tests/factions/world_eaters/integration/test_cult_destruction.py"
+    anchors = {
+        f"{EC_MUSTER_MODULE}::test_december_ec_second_layout_restore_and_replay",
+        _MONO_GOD_SCINTILLATING_CASE,
+        _DAEMONS_MONSTER_MASH_CAVALCADE_CASE,
+        cult,
+    }
+    paid = {f"{cult}::test_paid_destruction_window[{case}]" for case in ("drawn", "vengeance")}
+    if (
+        not anchors.issubset(source)
+        or BERZERKERS_MEATGRINDER_SMOKE_CASE not in assignments[3]
+        or BRAZEN_BUTCHERS_SMOKE_CASE not in assignments[7]
+        or set(groups[cult]) != paid
+    ):
+        return ()
+
+    def on_donor(module: str) -> tuple[str, ...]:
+        return tuple(name for name in source if name.startswith(f"{module}::"))
+
+    bindings = on_donor("tests/factions/chaos_daemons/unit/test_mono_god_legion_bindings.py")
+    layout_c = on_donor(
+        "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_c.py"
+    )
+    training = on_donor("tests/infrastructure/adapters/test_training_admission.py")
+    if not bindings or not layout_c or not training:
+        return ()
+    return ((3, bindings + layout_c), (7, (*training, cult)))
+
+
 def _final_assignments(
     groups: dict[str, list[str]],
     seconds: dict[str, float],
@@ -461,6 +502,15 @@ def _final_assignments(
     ):
         assignments[donor].remove(EC_RAPID_REPLAY)
         assignments[receiver].extend(rapid)
+    transfers = _shard_11_transfers(assignments, groups)
+    if transfers and all(
+        allowed(batch, target) and score(batch, target)[0] < APPROVAL_SECONDS
+        for target, batch in transfers
+    ):
+        for target, batch in transfers:
+            for name in batch:
+                assignments[10].remove(name)
+            assignments[target].extend(batch)
     return assignments
 
 

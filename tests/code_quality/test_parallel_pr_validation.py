@@ -137,6 +137,7 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
 
     _check_final_planner_constraints(nodes)
     _check_rapid_distribution(native_nodes)
+    _check_shard_11_distribution(native_nodes)
 
 
 def _check_rapid_distribution(native_nodes: tuple[str, ...]) -> None:
@@ -179,8 +180,78 @@ def _check_rapid_distribution(native_nodes: tuple[str, ...]) -> None:
         f"{planner.EC_MUSTER_MODULE}::test_peerless_two_round_restore_and_replay": 1200.0,
     }
     assert set(assign_nodes(tuple(crowded), crowded, 12)[11][1]) == {plague, rapid}
-    oversized = {**weights, rapid: 2500.0}
+    oversized = {**weights, rapid: 2800.0}
     assert set(assign_nodes(tuple(oversized), oversized, 12)[11][1]) == {plague, rapid}
+
+
+def _check_shard_11_distribution(native_nodes: tuple[str, ...]) -> None:
+    # Reproduce the run 49501740805 collision with synthetic weights. The three
+    # filler modules equalize the parallel lanes before the small selectors land.
+    brazen = planner.BRAZEN_BUTCHERS_SMOKE_CASE
+    berzerkers = planner.BERZERKERS_MEATGRINDER_SMOKE_CASE
+    other_smokes = sorted(ISOLATED_TIMED_SMOKE_CASES - {brazen, berzerkers})
+    second = f"{planner.EC_MUSTER_MODULE}::test_december_ec_second_layout_restore_and_replay"
+    training = "tests/infrastructure/adapters/test_training_admission.py"
+    binding = "tests/factions/chaos_daemons/unit/test_mono_god_legion_bindings.py::test_binding"
+    layout = (
+        "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_c.py::test_c"
+    )
+    cult = "tests/factions/world_eaters/integration/test_cult_destruction.py"
+    paid = {f"{cult}::test_paid_destruction_window[{case}]" for case in ("drawn", "vengeance")}
+    to_four = {binding, layout}
+    to_eight = {f"{training}::test_a", f"{training}::test_b", *paid}
+    mono = "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py"
+    game = f"{mono}::test_mono_god_legions_play_two_rounds_on_official_layout"
+    weights = {
+        **dict.fromkeys(native_nodes, 5.0),
+        SERIAL_BEHAVIORAL_CASE: 1300.0,
+        **dict.fromkeys(other_smokes[:2], 1600.0),
+        **dict.fromkeys(other_smokes[2:], 1300.0),
+        berzerkers: 1400.0,
+        brazen: 1200.0,
+        **dict.fromkeys(planner.FIXTURE_REUSE_GROUPS[0] | planner.FIXTURE_REUSE_GROUPS[1], 750.0),
+        f"{game}[plague-vs-excess]": 620.0,
+        f"{game}[scintillating-vs-excess]": 625.0,
+        (
+            "tests/factions/chaos_daemons/integration/test_daemons_two_rounds.py"
+            "::test_monster_mash_and_cavalcade_play_two_rounds"
+        ): 520.0,
+        (
+            "tests/infrastructure/adapters/test_normal_move_scenario.py"
+            "::test_normal_move_json_restore_exact_replay_and_closed_receipt"
+        ): 580.0,
+        (
+            "tests/infrastructure/adapters/test_opposing_shooter_scenario.py"
+            "::test_exact_pair_shooter_diagnostics_and_ordinary_opposing_attack_replay"
+        ): 580.0,
+        second: 700.0,
+        **{f"tests/test_fill_{i}.py::test_x": 600.0 for i in range(3)},
+        **dict.fromkeys(to_four | to_eight, 1.0),
+    }
+    before = {**weights, brazen: 1400.0, berzerkers: 1200.0}
+    original = assign_nodes(tuple(before), before, 12)
+    moved = to_four | to_eight
+    assert moved <= set(original[10][1])
+    plan = assign_nodes(tuple(weights), weights, 12)
+    assert plan == assign_nodes(tuple(reversed(weights)), weights, 12)
+    assert sorted(n for _, members in plan for n in members) == sorted(weights)
+    assert set(plan[3][1]) == {berzerkers, *to_four}
+    assert set(plan[7][1]) == {brazen, *to_eight}
+    assert cult in plan[7][0]
+    assert paid.isdisjoint(plan[7][0])
+    assert set(plan[10][1]) == set(original[10][1]) - moved
+    for index in set(range(12)) - {3, 7, 10}:
+        assert plan[index] == original[index]
+
+    # A receiver over budget, a changed replay or a changed donor group
+    # must leave the entire transfer unapplied.
+    for changed in (
+        {**weights, **dict.fromkeys(other_smokes[:2], 2800.0), berzerkers: 2700.0},
+        {**weights, f"{cult}::test_extra": 1.0},
+        {("tests/test_other.py::test_c" if n == layout else n): w for n, w in weights.items()},
+        {("tests/test_peer.py::test_game" if n == second else n): w for n, w in weights.items()},
+    ):
+        assert moved.intersection(changed) <= set(assign_nodes(tuple(changed), changed, 12)[10][1])
 
 
 def _check_final_planner_constraints(nodes: tuple[str, ...]) -> None:

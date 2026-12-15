@@ -1527,7 +1527,7 @@
   "authenticated_inputs": {
     "AGENTS.md": "5ff46cff51b364562dfbb37f840bf9a3b42c27f354509dbdc98fbe7995ed0f2e",
     "README.md": "f0a5e79289340dbba865c0eaf0d7201616660446a877f9a1b2d68d6b27c59c36",
-    "pyproject.toml": "940706b80095e4588181dfe6d351a65dcfe384bcc0e4f849f16b851e00d7a771",
+    "pyproject.toml": "5787c735843ae9253c855e84e8e748171c98f5987a1c42ddcdb57cfe49237e56",
     "data/source_audits/order97/selected-sources.json": "1b6a31629e6e004e5386842608af953e96113d6fd3eb5ffd2ad6fa349ca26464",
     "data/source_audits/order97/categories/07.json": "52a349cc268a3c3e9cb0348ac9bb101a2c9a4d83ccde60f99a3d2ad071adc80d",
     "data/source_audits/order135/retained-current-sources.json": "a473e270f76d9556c25e68477abf040bc8a7f1a6c21c1fd9d9a0fa960edd627f",

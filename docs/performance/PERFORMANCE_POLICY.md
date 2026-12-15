@@ -62,8 +62,8 @@ This retention does not certify the historical probe on a new runtime or host.
 
 ## Temporary covered-workload limits
 
-The owner’s 12 December 2026 amendment temporarily sets behavioral approval to
-2,400 seconds inclusive and termination strictly above 2,700 seconds. Revisit this
+The owner’s 15 December 2026 amendment temporarily sets behavioral approval to
+2,700 seconds inclusive and termination strictly above 3,000 seconds. Revisit this
 after World Eaters and Emperor’s Children faction closure (Q7/Q9). See
 `../SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md` for scope, diagnostic grace and preserved
 gates. This changes neither the serial performance smoke nor historical evidence.

@@ -391,7 +391,7 @@ review and the single ready PR slot.
 
 GitHub runs the full behavioral suite with coverage when the draft is marked ready.
 Merge requires successful completion of every shard, combined full-package branch
-coverage of at least 69%, the hosted quality lanes and every other required check.
+coverage of at least 72%, the hosted quality lanes and every other required check.
 Use the complete local covered profile for diagnosis or to produce scheduling
 evidence when needed. This optional profile requires POSIX process groups; on
 Windows, run it in WSL:
@@ -405,25 +405,25 @@ PATH="${HOME}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:
 Choose a new output path for each qualification; the controller refuses to overwrite
 an earlier run. It performs cold source-history/index checks, the isolated mirror,
 all remaining cases on 32 workers, combined branch-enabled coverage and the
-current temporary 2,400/2,700-second supervisor.
+separate local 40/45-minute supervisor.
 
 The `PATH` prefix exposes the Node.js runtime bundled with Codex desktop to the executable
 viewer-renderer regressions. It is safe when that directory is absent: an independently installed
 `node` later on the existing `PATH` remains available. Keep this prefix on full-suite runs so those
 tests do not fail only because the desktop shell omitted the bundled runtime.
 
-CI shards this same behavioral suite, combines branch coverage, and applies the temporary 69%
+CI shards this same behavioral suite, combines branch coverage, and applies the temporary 72%
 gate after every shard succeeds. Hosted quality remains required. Full type checking
 and architecture checks also run in the configured `pre-push` hook, alongside a
 local code-quality check, when that hook is installed and triggered. Commit-time
 hooks run Ruff check and format.
 
-Each covered behavioral shard must temporarily finish successfully within 40 minutes
-(2,400 seconds, inclusive) for approval. Timing alone does not terminate it then:
-the supervisor permits execution through exactly 45 minutes and terminates the
-workload process group only after 2,700 seconds. A passing workload that finishes
-after 40 minutes still fails the gate while retaining its complete results.
-The owner approved this temporary policy on 12 December 2026; revisit it after
+Each covered behavioral shard must temporarily finish successfully within 45 minutes
+(2,700 seconds, inclusive) for approval. Timing alone does not terminate it then:
+the supervisor permits execution through exactly 50 minutes and terminates the
+workload process group only after 3,000 seconds. A passing workload that finishes
+after 45 minutes still fails the gate while retaining its complete results.
+The owner approved this temporary policy on 15 December 2026; revisit it after
 World Eaters and Emperor’s Children faction closure (Q7/Q9). It does not reclassify
 older runs or their original limits and outcomes.
 Source-history validation, cold index construction, the isolated mirror, parallel
@@ -435,7 +435,7 @@ Approval uses observed workload completion; later supervisor log replay and
 diagnostic copying have a separately recorded elapsed time. Abnormal exit or
 controller cancellation also cleans up the owned process group and fails approval.
 
-The workflow's 47-minute covered-step guard and 50-minute job guard leave
+The workflow's 52-minute covered-step guard and 55-minute job guard leave
 cleanup/reporting and setup/upload grace beyond
 the controller's execution allowance; it is not an approval threshold. Reports
 always include the supervisor's elapsed time, exit status and termination reason,
@@ -446,12 +446,12 @@ files. Missing complete coverage and any late/failed shard keep the combined gat
 failed. No complete result is fabricated for a terminated process.
 
 The isolated mirror's existing 120-second bound, separate 180-second performance
-command, 600-second quality limits, twelve shards, and 69% branch floor remain
+command, 600-second quality limits, twelve shards, and 72% branch floor remain
 in force. Record actual observed completion times separately from configured
 limits. Historical fifteen-minute timeout receipts remain historical failures;
 their configured limit is not an unobserved test completion duration.
 
-The current owner-approved coverage floor is 69%; later coverage work must restore 85%. The full
+The current owner-approved coverage floor is 72%; later coverage work must restore 85%. The full
 warhammer40k_core package and branch metric remain unchanged, with no added coverage
 omissions or exclusions. This policy change does not claim either threshold has passed;
 all required tests and other gates must still succeed. See the
@@ -482,7 +482,7 @@ commit, or PR.
 Grouped LPT keeps the isolated mirror and both native checkpoint consumers in
 one shard. The mirror runs first under the original 42-decision and 120-second
 limits, and the consumers require its source-bound checkpoint. Covered shards
-use the temporary 2,400-second approval and 2,700-second execution limits.
+use the temporary 2,700-second approval and 3,000-second execution limits.
 Preflight validates fixed source history and builds the selected-source index.
 
 The live planner keeps timed smokes on separate runners and validates the final
@@ -551,8 +551,8 @@ ceilings of 1,076/1,054/1,050 seconds remain part of the retained historical mod
 The current-only planning policy `native-serial-current-planning-v2` uses a
 1,620-second ceiling for all ten projections, including the separately measured native
 serial context, while retaining the existing assignment. This empirical forecast guard
-matches actual approval and leaves no planning gap; it is not a runtime guarantee.
-Actual covered approval remains 1,620 seconds inclusive, with termination only above
+matched the then-current approval limit.
+Covered approval at that time was 1,620 seconds inclusive, with termination only above
 1,800 seconds.
 Original historical scores and partial unknowns remain separate; additions have no
 historical observations. No offline allocation search runs in CI, and planning
@@ -1146,12 +1146,12 @@ polling, per-test instrumentation or CPU approval gate is added.
 Four-worker behavioral CI reads the current run's timing hints to distribute
 collected cases across xdist's initial worker chunks. Invalid supplied weights
 fail validation. Missing weights use the 2.5-second default. Shard allocation
-charges the isolated mirror separately and the temporary 40-minute approval
+charges the isolated mirror separately and the temporary 45-minute approval
 deadline applies to all twelve jobs.
 
 Behavioral lanes log keyed cold-index start/completion and elapsed construction time.
 A case exceeding three minutes emits thread stacks and continues under the existing
-temporary forty-five-minute execution allowance.
+temporary fifty-minute execution allowance.
 
 Both Python CI lanes upload JUnit, slowest-test output, and per-worker JSON timing
 artifacts containing collection node IDs, collection time, setup/call/teardown times,
