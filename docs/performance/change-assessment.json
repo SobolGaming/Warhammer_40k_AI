@@ -1,535 +1,63 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "03d7851089ef481e466e904164f7d42b087b3aea",
+  "base": "af855ff4fb35872f8393238c20909b8080390427",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:beb5f31f7ad91ea2f02fb55ed75cbeba57feae23a879bee52287aab85d200e25",
-  "operation_map_sha256": "52e424a13ee1dcbdb62e7dd6ea568ea44e47b3f4ff52c888140a2b7ab73f2034",
+  "operation_map_sha256": "51031a38bb1c63825b8c77e57d4c9d44f507004dba4ba600bdd3c47dc802111f",
   "changes": {
-    "docs/performance/current/q9-03d78510-beb5f3-dice.json": {
-      "before_sha256": null,
-      "after_sha256": "8d9e679da03549244cb27e7d7274c479645abacd7894ffc58bdacf2448a6fb88",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "8d9e679da03549244cb27e7d7274c479645abacd7894ffc58bdacf2448a6fb88"
-        }
-      }
-    },
-    "docs/performance/current/q9-03d78510-beb5f3-dice_sustained.json": {
-      "before_sha256": null,
-      "after_sha256": "15d66262039cde34f7ff5d2c7dc16c07963626e8ab39ee3821d696bc20549326",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "15d66262039cde34f7ff5d2c7dc16c07963626e8ab39ee3821d696bc20549326"
-        }
-      }
-    },
     "docs/performance/policy-v3/operation-map.json": {
-      "before_sha256": "02ab621b2f828bc1539882bbb64a4eaf385df389fe1fad45e123863295a94ce2",
-      "after_sha256": "e18ba38a66f8d18e799fa9e3df5cb3827925b2c787a96fc68efd156d27947ccf",
+      "before_sha256": "e18ba38a66f8d18e799fa9e3df5cb3827925b2c787a96fc68efd156d27947ccf",
+      "after_sha256": "fddddfa52803209e603292fac400a530a1bced095417ebcae3cce8f3f7f22cc8",
       "owners": {
         "@document": {
-          "before": "02ab621b2f828bc1539882bbb64a4eaf385df389fe1fad45e123863295a94ce2",
-          "after": "e18ba38a66f8d18e799fa9e3df5cb3827925b2c787a96fc68efd156d27947ccf"
+          "before": "e18ba38a66f8d18e799fa9e3df5cb3827925b2c787a96fc68efd156d27947ccf",
+          "after": "fddddfa52803209e603292fac400a530a1bced095417ebcae3cce8f3f7f22cc8"
         }
       }
     },
-    "scripts/build_test_shards.py": {
-      "before_sha256": "37bd14331c8e64494e710e7e1ddc018eb5b63b5c9e97afefe1a32202027b7946",
-      "after_sha256": "cf4d142c95f54e3100c735beb81b3a7c488fa39a8d0fe9cfefd68e2da6ce4e73",
-      "owners": {
-        "duration_worksteal_order": {
-          "before": "8553a24550e92b44259760b0412aded2e55240f499e6b34206bbbfc4e53bbb5c",
-          "after": "44e07f853c4ec405aef4587cff4525f42b3bee56d554a8af6e64795d54e947b2"
-        }
-      }
-    },
-    "scripts/live_behavioral_shards.py": {
-      "before_sha256": "372d68d379af8169721a54439f60d008236c90cede8b15ff80193b0f4b2df833",
-      "after_sha256": "e9656328f72375a9049821c66ad01f306aadbdc795c39268e8fa443ff215e679",
-      "owners": {
-        "@module": {
-          "before": "ca519c53159c7ab04d25ffbe2651c5f3a3c48199fde2a18dfb6463bb08cec4fa",
-          "after": "6f1e65f84facef9b082442c8d05ee262d62f5e387e9ff2aaf9ee460ba10bc149"
-        },
-        "_final_assignments": {
-          "before": "86f02cd9ea3984618b70c17c517ebd71a92f60fb7c9df951f4c0f044c94a92ad",
-          "after": "fac512ac37cfe518ffe6a56ccc65820d37ecc55841ce9c4ce1be5d383b0e825e"
-        },
-        "_shard_11_transfers": {
-          "before": "3c3d5e8090c20eb6354ac2146473e19e22407f7cdf3525d79f91b8d9f0d9cce8",
-          "after": "98b28acfe4414507c38ca95321d95dd6d3cb6833c64d54b0dd6d6ca24c48af95"
-        },
-        "assign_nodes": {
-          "before": "10c2c593cebae6b486fcc9782a347ef534812ffeef44f03014b10be484bee8fd",
-          "after": "cb6be3f64a4d0d2f41060924855141f466cfd4e979df9ab89a5d22479831599e"
-        },
-        "court_collision": {
-          "before": null,
-          "after": "9b3be346f54a6794b64ba4c02c33e887a9775d2abeec9b6f2791a7c63f258a97"
-        },
-        "court_priority": {
-          "before": null,
-          "after": "123b8c9d75789a2e04df07e69aaa2a0e847989d628b323048f178baa45ccef30"
-        }
-      }
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "before_sha256": "5a8fc212893c215b54cd5a5302ec2a791b8f9c8724a3dbb0ee2f6cca48c40505",
-      "after_sha256": "a1e619b047320add7aeb4355ad61e6b8ea3b67520dae14d1470d3d0adbf76aa3",
-      "owners": {
-        "@document": {
-          "before": "5a8fc212893c215b54cd5a5302ec2a791b8f9c8724a3dbb0ee2f6cca48c40505",
-          "after": "a1e619b047320add7aeb4355ad61e6b8ea3b67520dae14d1470d3d0adbf76aa3"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/lifecycle.py": {
-      "before_sha256": "b504589b9abfdc821390eaefcf59e5869d3ab97c0d458bdd48143becefa7795c",
-      "after_sha256": "b230be06a123a7642d594e2daae0921a6e7923cda9440411e1e30e94af93819b",
-      "owners": {
-        "GameLifecycle._refresh_runtime_content_bundle_if_armies_mustered": {
-          "before": "cdd5c763ee55739b8c67173190f0e6230b882d0b63c46de9c5828f3f385264f1",
-          "after": "8c3b82e857fa8e4d99d8c35b2e16718c14e198739d07e549b725ddff1c35b8b4"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/mission_action_policies.py": {
-      "before_sha256": "4f775a5a83b77ee72aa3b3dcb94a2dbaf8966984eb67bd55e42259f33039abaf",
-      "after_sha256": "2a3d96656582cec499c3fe6f6ccad89bb88315a5377654689c52a38c5cd799db",
-      "owners": {
-        "@module": {
-          "before": "7173fd1c37783d42d76f339ff046fdd250a16024876cec2ea2dc6a9c6d4eb6e4",
-          "after": "ebb5e07833d2a720704ba86b21ffdf281d158ee44c5eeb0f02bdddfc1d21c0aa"
-        },
-        "_uses_december_rules": {
-          "before": null,
-          "after": "975ed025550581bb7f0460204766f5f023f686d897f4dafbd2d6ba11dba69f1e"
-        },
-        "mission_action_policy_for_pack": {
-          "before": "98cf75fba9fe03a38a24a47263420fe10fbd76d05566b08f39c3a953ed3effba",
-          "after": "01b99e23b3b0881693706fe92f97539a0230f56d8ca0f9589f223880f230a7a9"
-        },
-        "mission_action_policy_for_setup": {
-          "before": "87d9833468b570437cc066941f289f01676fc8fcaf3bd30c3cacff57e50f8ff9",
-          "after": "ae9b9793893e2d0fa9455fbc33baa5e955e69589008e55e14316ebaf5c7a15f5"
-        },
-        "primary_mission_choice_rule_for_id": {
-          "before": "a9c9d63457594ea2c5be48008bc5539cd0e95014fd8adbdbcb8fe308952730a0",
-          "after": "de0ace385b42289af802dcb12809644dd8ca8bacb52382a998778239c342504f"
-        },
-        "primary_mission_choice_rules_for_mission": {
-          "before": "9e135ea60ae27bf1e6b50813e892e18188a4328763c7e8df36ae2bd8d5a676dc",
-          "after": "130b3816794cb05874a3b2e52d50bc3229c7d0dfc4308b715bd7012d56bc4e1f"
-        },
-        "primary_mission_state_rule_for_id": {
-          "before": "09f7da2f2a3a4541b9e2ffbc56c96ec255298eee34dc58c7c67a8608ebead6e7",
-          "after": "1e7b37421c84fbfeb6f4fceb9516dd7352fe21d381d229a1dedeec0a154dbe63"
-        },
-        "primary_progress_pack": {
-          "before": null,
-          "after": "3f54e48e4057e812525019b04a47b938152ee54641a9357e22e845ad28d122e6"
-        },
-        "primary_rule_pack": {
-          "before": null,
-          "after": "ddd1e9b5ab2b6bbf960fa2b91a8b4d61b8c95d1d4051c2be9a0c6333dff58bad"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/shooting_declaration_validation.py": {
-      "before_sha256": "1ac159041cb117b31033fa00787f21b55a277f3a7368d6a6c5e70fc3a6a7d06f",
-      "after_sha256": "a6e7932cd49fd7b2a11987a0b5290122bbd725069209d245861a7a641d97c101",
-      "owners": {
-        "_attack_pools_or_validation": {
-          "before": "93acd12c3d5d119235173304a78e29868d32484c47a8c080b999d93b2d2b5745",
-          "after": "f9713b7ff8271d689ee9725684a12c552d66c3528fa91203ea0a1580a81203aa"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/primary_mission_choices.py": {
-      "before_sha256": "b44eddf0fc90cf5db9fff7dfcb55d216f03ef61af9e4252ca0e7d5a77c5a9149",
-      "after_sha256": "ee3a9cd635ee9faf3f2553565b5d7f8bb66595db7655c196679c76d778e20540",
-      "owners": {
-        "@module": {
-          "before": "836e04d78ebe708f07406f468e4281a728599c7f0c94bc1ad18158dc72835e45",
-          "after": "1072f8cb9da1c4a5d433b35a736e02e4673d1e0d31db3296e0dfeb75876c028c"
-        },
-        "_apply_consecrate_choice": {
-          "before": "20121eb0780369b6a65176cc618831ca7a884e043a2e7fc9b018ab9726aea995",
-          "after": "c4262f6ccc75ca8f224cbe9e13f48ef80f076fd0b4c8531279184843cc17c0f0"
-        },
-        "_apply_locate_choice": {
-          "before": "5ae0c7ad6233ee980fd0e8c861e9d2fdda8ee6200aa4904d7fca4c7ea04fc4a1",
-          "after": "14118eeb7585e86d03ff8d5dcaf2b9fabcd8aa6568dd6cd9ed7e11f7f73e5be4"
-        },
-        "_apply_punishment_choice": {
-          "before": "4bbc9f8802b824858fb8f12956ceb9340d19cc13437febe26a96e3f6c08de227",
-          "after": "5d72f7e03e7e0ac55be3b780169bac736e8016f93464c83dbe2233567f25c3ff"
-        },
-        "_authoritative_choice_request": {
-          "before": "c51607b8e1bc570ab38e8adc5e4c40c669c2cf73be1ecf0a357a6b3f5ed12d88",
-          "after": "2374155921be5ad2877050ccef9700fdc04b238acb4135c71b4daabf17e6b0df"
-        },
-        "_consecrate_descriptor": {
-          "before": "1afa8a001ca8ccb3fae0668bbe76aa12e8326ebafc3ed944373791719ca260aa",
-          "after": "293ee629e24d397d3649d285933688b4bd2c2f8136def1c04aea0581b737db34"
-        },
-        "_locate_descriptor": {
-          "before": "0a006f6a7b3fea824837f1b952ad536cc20ee3e5ab677701eee81466911c2095",
-          "after": "1b8a2f9b2e916c3616391fce97239d0ccf343116d4c797c2381bfad8a2ca4788"
-        },
-        "_punishment_descriptor": {
-          "before": "0b105d41b72d09822ef6bca651ea9b8940f0d8bbe2ec165359090f0ad4afa4bc",
-          "after": "21c6921252b67c8645e85363185485ecceef1fbabd8c3df92e37276a9acfc6ed"
-        },
-        "consecrate_choice_request_for_designation": {
-          "before": "eae68f94cb2a8b8078a8e613bfa867e5ef7c893a1c6c5072c2562fe4f1fc061a",
-          "after": "c6eeadde5d81b78103345aba005e7fe64514c873eae2ef4c445490caa33a6ddd"
-        },
-        "locate_and_deny_setup_choice_request": {
-          "before": "621ac11021b3d01c95f5717ae07e000f27970983249076cb002629b71448e57c",
-          "after": "94146b4f746b9434267aa020ebd3b4737498dd808b136ee1030d69180c7d44e0"
-        },
-        "locate_and_deny_start_battle_binding": {
-          "before": "60d47e7eb5cbf1a113da35921764f752ce5562935bd0092d1bc784a7b7f7584e",
-          "after": "bccbc8c06d9f00ad71aca3cc7c4ff85fecee16ffd0f9c1629c7975bf1ee07897"
-        },
-        "pending_consecration_designations": {
-          "before": "880ac83f55f77333a961dfac1c50b570bfbe2aa9836a44d7ea4b067b8751b311",
-          "after": "b136e7d0ea998a3c2c45483149d16122524d38fa99d7831b77afd15ee7abf14c"
-        },
-        "punishment_choice_request": {
-          "before": "003ec91e79fccd0acac4add244504384b2d7ee4c5a9ff88192f7dc350e14f388",
-          "after": "d7ef54682643e9fd054977b56049dbc3ecd0cc41f44e3058691e7f89130dd756"
-        },
-        "punishment_timing_candidates": {
-          "before": "f561fd69130cb018fdf20596271958a440f15f3a8056a7b545eb8943fb10372c",
-          "after": "2050461651c149e4654976053a04ce14a692ad1adc2374d8796c53b4aa5f27fc"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/primary_mission_consecrate_integrity.py": {
-      "before_sha256": "7692a5030c8b98750696a6ee61478c1eabe4aeacdd340b77aec29bf3942f38da",
-      "after_sha256": "968d5871211a8e596e3db28b4a74b720676c3676e7a19dfe2ddbc7eee8c2b743",
-      "owners": {
-        "@module": {
-          "before": "d4e2a73d3592979ced2f3b34f3bcd6325d6aec1a1594dab63f5c43525b047046",
-          "after": "e98d0cc4adacc9af03b8fbd308bd7e5ee4a02776a9fa919d7d0aca99d87bb9a2"
-        },
-        "_validate_designation_reverse_closure": {
-          "before": "e2395ca11a093b44180bb899833afb5596c09cbdd8a9824d785749e227d26acc",
-          "after": "de3080c7277acd8a8a970ec12ead68476f308c0d7e6886cd7720c622551bef28"
-        },
-        "validate_primary_mission_consecrate_integrity": {
-          "before": "d6792fb0ae37fdb25eabd074b17870445540b33a2941fdcab34dc70af233e5d8",
-          "after": "1ab844b97116f9ff0270dd82c57da2990c42060bf1246a6cbd6798ae8d0ee590"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/primary_mission_state_runtime.py": {
-      "before_sha256": "fe54006150fbde95623ff02e376c9069d5721f0479dc996f38cf4c7c1e7b2ea5",
-      "after_sha256": "c7693f14c521cb26e5ddfe71b6c075e45ef65ed721d01ae6ea8e7523aec23901",
-      "owners": {
-        "@module": {
-          "before": "061e30a8d93159e4c258794f0cfaafc0abb04647ef6317cbf39e53d28dd9fee9",
-          "after": "bfeadfe709ad38576d70b92e995e1fd47e2392cd6eb72b017465db263f1e5fdb"
-        },
-        "record_consecration_designation_for_destruction": {
-          "before": "1d39f64cab204b7ba584c4f583c4661534ca87821f1b7a8276c38ca5dcf4b0d2",
-          "after": "ca8ee2fccb18d741a0e19036453e4fe59e1f55c45499931457a3c50df63e84db"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/primary_mission_state_validation.py": {
-      "before_sha256": "14b8b541b2dcfe22768d5cfaa7c23c709b4734603f2f6d151de245fc31f0c9ce",
-      "after_sha256": "a3e1ac5de3cbae20fab4e5011c8385dc5527e2d882c724650d3a63b85306d8d8",
-      "owners": {
-        "_choice_descriptor": {
-          "before": "068c2d817cef8528399f1853309df0465646faf5a45ffa5ac3cf2794b204be51",
-          "after": "3f13d1cb61f8a7845cc70a6fb23b04ffd6483d13f3cb0f8955abb19bdc0511e8"
-        },
-        "_choice_descriptor_for_source": {
-          "before": "86b60fb47e43e044deac8dad3aa39902be2b73842c79f43d155fb432634019f4",
-          "after": "3baa68e964e0709368dd899cd9dbbe8743b09faff470115fa3f38d7697f43ff8"
-        },
-        "_state_descriptor": {
-          "before": "d557195079adbefaff7de5d77c7359d571e3064edd64e2108a2873ace5787988",
-          "after": "ad24413221e89d2042b86169c3b9ab7e1d620766b6d748294fa2f4aa92dbcd3a"
-        },
-        "_validate_consecration_choice": {
-          "before": "09078a3f14a32109ad0066c9b8b471cf4413ea8bb2de579fcb121909fdcb902c",
-          "after": "f5c293cd8ad6cd712a41ae14b1cac09d92e678b306fbe0fd865a85eaddb6dadc"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/primary_scoring_departure_conditions.py": {
-      "before_sha256": "8e28502b523c92a3e8acbfe87cd1625e0c93a849584ceaf991df7e0dbbefa5ee",
-      "after_sha256": "892adb19ec936e18522d01dbfabf7c53d316706c66185857d10abc7df76a881a",
-      "owners": {
-        "_active_condemned_selection": {
-          "before": "1aae251b1236ff956d10e873fb3744c3d273b90b5d14face9cff0997c46b7bd0",
-          "after": "b9f9886201efccafcd57e9e437c6ff9e1b47ea61b890166e17af6fa6646b022a"
-        },
-        "condemned_selection_source_identity": {
-          "before": "6a8f150878792781f03bb1a65a4788f43807704e7f4c717ac0971657d8ebebc7",
-          "after": "0a1d8701134bd16c107969afa9a49db488a78abb8702948b209f14320dc0f8ad"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/primary_scoring_marker_conditions.py": {
-      "before_sha256": "771d65ce05bed3d9e6cf3eaaff424b70c36574782085f79e9206ab2de1dc10e9",
-      "after_sha256": "f2a1cabd5185c449353deda06de342e678fe100729666a1d64cbbf8807dbaad1",
-      "owners": {
-        "active_consecrated_objective_ids": {
-          "before": "d0782aaffaecf59447844d60982ae0f22182d9c9326b1777a600a9e996cc9396",
-          "after": "0f916395e3f8e58784029ac2cca08cf2b3186e81fd09efc95076745a9a8c6f08"
-        },
-        "consecrated_marker_source_identity": {
-          "before": "137ed4d6c56a7b564b4b4e70e8153343cbb7f09f9f715b954e07f5cb67614674",
-          "after": "4de13d581b53d03bed1d30c082676a3d0dda34ce500645e9f8221bc93a8c4aa5"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/primary_scoring_operation_marker_conditions.py": {
-      "before_sha256": "b0209d032fde78b24c06223137af7739d84ee544c907ccc02c16844ddd62be45",
-      "after_sha256": "5e22a4674ffe9142478808f810f5f97d777651e3ef132188a18644d34089434b",
-      "owners": {
-        "locate_and_deny_marker_source_identity": {
-          "before": "9f60de86a9c899fe08c8bcd69e525fef5a5507939987a2629398a50b1fa707ee",
-          "after": "f7b05d010ca4b20187730a750d28f7b4a481b4335e8289508afdf1508a276541"
-        }
-      }
-    },
-    "tests/code_quality/test_parallel_pr_validation.py": {
-      "before_sha256": "ef8a6e82b8c098dd3e55e90e00a49948172f43492e57802e053b513b1c1ea665",
-      "after_sha256": "6ec53a7fa5d1fc023e09631f1e1d769db3b82d32279fcac21dbba4f78029707d",
-      "owners": {
-        "_check_court_distribution": {
-          "before": null,
-          "after": "c28337f7931be6a9556e9f8ad362a47b484e89de22bed7f835b68e22dc6b7d34"
-        },
-        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
-          "before": "54417e5651ab513466a7aad08f5ad89507fd3d6a5e128bb08e7c1a5eae3c32a7",
-          "after": "45e26eb4151a0ea5a0ec431a6b561e5a20e2fa0b484d7fcbf3f26a502d6e6900"
-        }
-      }
-    },
-    "tests/conftest.py": {
-      "before_sha256": "c76fed3ac702fee1cc2751f44f6c3b4847c5a45b2306ac0790addbb6c29b117d",
-      "after_sha256": "3fa680e71214d3a8d64298b03eb08a3e2c1a0fcf30269480a1d033adb10f9317",
-      "owners": {
-        "pytest_collection_modifyitems": {
-          "before": "4e6932c94a5aa89ba24640223c67b9a1e2faa0b3fdf94e235cfe8d9fce870ad1",
-          "after": "35952c80b3c4512e71de138e3e40fd6769c5353965ca915c6126a5e1af978d3a"
-        }
-      }
-    },
-    "tests/factions/emperors_children/integration/test_december_court.py": {
+    "scripts/ci_static_preflight.py": {
       "before_sha256": null,
-      "after_sha256": "6488d4c363f8b8e68605801104d23a6591e8ce53f12ca730f86ca6e81d71892e",
+      "after_sha256": "b54bc3b1efefbb31f7247690a8e4efa716d52ef530a4a9df47a5347866818f91",
       "owners": {
         "@module": {
           "before": null,
-          "after": "29a8a452126d6346efdcd051054dae71ab678dadd755600fed4e0eba25e45fda"
+          "after": "0b01bfdecfb4915ebad5105f7083877d062f73a1a01a9c13ce87bd48cbdb851a"
         },
-        "_court_session": {
+        "main": {
           "before": null,
-          "after": "f31aaa7210d26b4cad4a6e5c6f85b76b2977cb2739df41a05440207e26b8ce09"
-        },
-        "_tormentors": {
-          "before": null,
-          "after": "c8ef7295eab2a4d95fdb9969c202446fecb227f03f0e6894d5c91d6470b81e14"
-        },
-        "_verify_views_and_replay": {
-          "before": null,
-          "after": "aa58bd4a6a1872258912751bc8c7dc687225614d428b66b0edc1968ece1f77dc"
-        },
-        "test_december_court_of_slaughter_two_rounds_and_replay": {
-          "before": null,
-          "after": "edf62851fcf7eebfc8aaccecdfbd8f9f1cefd54a6c83a6ef7b79f59b2dc93f1a"
-        },
-        "test_december_court_setup_views_and_replay": {
-          "before": null,
-          "after": "16fb94eaa3a22f12833f687446925fc2e18d35ced791f2ab8504ef5b7c0b9ef5"
-        },
-        "test_december_punishment_through_first_turn_and_exact_replay": {
-          "before": null,
-          "after": "6ac4e9b4532f8d0278ff8e4aa8806d6458dd17bd7ee34d894ccc71957736a252"
+          "after": "b0bb62289c82170b8aa8e2d3406820414468caccc3aa0fc2be5a51fd2644afa4"
         }
       }
     },
-    "tests/factions/emperors_children/integration/test_december_kakophonist.py": {
+    "scripts/section07_live_inputs.py": {
       "before_sha256": null,
-      "after_sha256": "488ff4eb3502271aa1349a5b0864b1afc99d859fb688918238b204bb33af1675",
+      "after_sha256": "206e4e99592e72d3e73fde9738c7e714bf3e0395ba4dd7d48038635a72ffc747",
       "owners": {
         "@module": {
           "before": null,
-          "after": "9a4e0633975c7f2d600f7e0927eed7883fda5697df48d4c76047a4d463c62c3e"
+          "after": "8a50e6e34e138e9128d33b993bf4237fd254800bc3fb66fb602ac6ee23813471"
         },
-        "test_obsessive_annunciation": {
+        "verify_live_inputs": {
           "before": null,
-          "after": "65801580b3facd6a4e9c22d7514a056b776413a9cbc9f1504de936f6b2e33411"
+          "after": "16dc3e12ae2fba918aaadf09aa3f6022403cad406dcb0a6ae6d7af4edd6fce95"
         }
       }
     },
-    "tests/factions/emperors_children/integration/test_december_lucius.py": {
-      "before_sha256": null,
-      "after_sha256": "3a66c1c09f9e0954a166d9db141a2147d8f018dd9135946ae3f739ab7b9a3c32",
+    "tests/rules/section07/test_coverage_map.py": {
+      "before_sha256": "cb80595263c37e6a45898e24f1754c3d9cfa8cc3748d1745f2f0ba3ed85dfd12",
+      "after_sha256": "2485999f89d7d2998b7068cac3ce2e916d75ccb70dad604cad165e4338d63de4",
       "owners": {
         "@module": {
-          "before": null,
-          "after": "674ce299a01bcaee8463f5791f03c52575cf6947a539fa11908e10183f9e820c"
+          "before": "9d8b83070f47779f841fd6f3d30d52b6479f4289cd5ed61659e49fe3ce441fa7",
+          "after": "e33c722b33d7cc7687fee21c19b30bccbbff9d9b543b76138267b25b057fc9b1"
         },
-        "_definitions": {
-          "before": null,
-          "after": "3653dc70d3f8ad7dc94f01b71ef91f5e8f0378580c95867a50a17d0776c87621"
-        },
-        "test_lucius_infantry_protects_only_nearby_prince": {
-          "before": null,
-          "after": "f54f7d3bbd21bc5a0d0ad2deba122510a60cf0d101fa78a47e8db00b75ab5ec3"
-        },
-        "test_lucius_lash_against_monster": {
-          "before": null,
-          "after": "3e08bf00d9877fb501c37ae604c21211a51040cddd780e8f96cd76c060e76b8e"
-        },
-        "test_lucius_lone_operative_in_shooting": {
-          "before": null,
-          "after": "20063e8c9b0e74d47edc9af3ffb5014f19b4bc2a3c4ca264fb15240a6bb7ee37"
-        }
-      }
-    },
-    "tests/factions/emperors_children/integration/test_december_perfectionists.py": {
-      "before_sha256": null,
-      "after_sha256": "2e1950f3ac90ffa5e9b4b1ae5aa679765bd062edc42dfe9a9a3ee9acdbaaddc0",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "94d1e1353986dc0f22972a6ee00e2b38994354c848b70225913d33c3b234ee31"
-        },
-        "test_perfectionists": {
-          "before": null,
-          "after": "503ccebf44329a4fc8ae15dd6d332bb7ff92070b39618f26caabd429bc459b6d"
-        }
-      }
-    },
-    "tests/factions/emperors_children/integration/test_shooting_target_identity.py": {
-      "before_sha256": null,
-      "after_sha256": "2c54f03374fcbd03eeca66e436ae3c25cc6f47b2c146922e6464aec2fa5d68ac",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "c0ee2afbdf66bd1a926801c7a581f3e930cfb878fd5f0a8b67352b119588e22a"
-        },
-        "_attached_enemy_session": {
-          "before": null,
-          "after": "a3bdac6a71ac8da785104103fd5c8e20fc0528abc6aea0b823810ec67d96c47a"
-        },
-        "test_component_and_unknown_targets_leave_canonical_retry_intact": {
-          "before": null,
-          "after": "61f1244fe8a9a1c6596b39656fb56e4635b991ed52753afd17e7fc5cbde78322"
-        }
-      }
-    },
-    "tests/factions/emperors_children/unit/test_december_datasheet_admission.py": {
-      "before_sha256": null,
-      "after_sha256": "fa76a5b234614c3bdfbed7baadc5977e6f4c1e7dc1f0be7c24462bad7ac3fc89",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "7fa0688ec9accf75e5b59c95eff3d6696dd027616f1c5d4de6693a52f180d27e"
-        },
-        "test_court_does_not_admit_a_legions_sheet_by_price": {
-          "before": null,
-          "after": "518dc8dbbed78bc4bae9ab7af00dfed197e097b528edf8d6ee12ada86eb8b068"
-        },
-        "test_court_rejects_native_daemons_even_when_their_real_profiles_are_loaded": {
-          "before": null,
-          "after": "e932d70fa0ae0d251861ffd60470aa6f57059dadfb9bd8224ce22fb669e13e80"
-        },
-        "test_december_host_prices_attachments_and_fielded_profiles": {
-          "before": null,
-          "after": "045f28f45694a4bce35d85dcdb461e542abfba172ebcd2527d95ec9e1d364bb0"
-        },
-        "test_december_vehicles_spawn_and_defiler_options": {
-          "before": null,
-          "after": "e27e822fbe8aa71dd548411b4f68e2d6ecc2ff24e995bf0b6365eef38fc5a3d5"
-        },
-        "test_winged_prince_card_and_repeat_price_are_independent_of_the_foot_profile": {
-          "before": null,
-          "after": "5992a0354b35063d9977f59791bfe0892458efa840edacc79129d305d6661c23"
-        }
-      }
-    },
-    "tests/infrastructure/missions/unit/test_december_primary_choices.py": {
-      "before_sha256": null,
-      "after_sha256": "ac1168c95481022fdd93b970b7f9e7ff938e85edfbe88c914a8c071ce3ff790d",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "4fad9db8d9be0864a5cd474853565cfd4df81f00928fd34ac86c4861e8fb4a44"
-        },
-        "test_chapter_approved_without_companion_choices_has_no_active_rule": {
-          "before": null,
-          "after": "72420537e696ecd2ae53dbccc794b1398a8a77745c6ae5396fc48bde8238866e"
-        },
-        "test_choice_result_authenticates_only_the_assigned_release": {
-          "before": null,
-          "after": "64c0087fd2fc361cab1f7dcf579ea42d000a801dcdac3e546b5dd2ad437f7d6c"
-        },
-        "test_reviewed_primary_choice_sources": {
-          "before": null,
-          "after": "a74bbccb19b5a398c5690924d0fbce772b6721d0e7e50de9c4a183f9416c6fde"
-        }
-      }
-    },
-    "tests/phase17n_primary_mission_helpers.py": {
-      "before_sha256": "002f09328cf3c4d26c9f19d14f3ef98a19e9e9b3ecd9afb083a109593450caff",
-      "after_sha256": "47b60419b11b357bc12fd84b7b1ead17cd208a1966ff9632329ae994213a5fcd",
-      "owners": {
-        "@module": {
-          "before": "e8a5d841e84c066aced4149897b98176bf34f9f08a06c480f75db62a83cc26e2",
-          "after": "2728864b7de8bd66590490b7e6e3522dd4a12018c2d8a19afb534d39343bd933"
-        },
-        "phase17n_consecrate_pending_fixture": {
-          "before": "77f6f3ab12e25119c00ce189cf2ca1b2bbd01fd4a957d476eed4d1fb87a6ed6c",
-          "after": "0451770191f2f163ab642d35f0d4e58b5f9d6a564307d24d24947783c615ff97"
-        },
-        "phase17n_consecrate_turn_end_fixture": {
-          "before": "42d213167c310440d2a603c51f5fd36584e9447def1ff962d431c9d968e168ba",
-          "after": "699f76b16141c8dba81f8ef11093f14af192d3891a03be9ac8b546e57ae9f40e"
-        },
-        "phase17n_event_setup": {
-          "before": "e5de531c3348cd90fe9bfeee455418285994027d33b7f4963b9f8c48ea87c697",
-          "after": "1832a7474bd9b458856a5e1163530bce653c558f7186dc53e3de0a99df1214d5"
-        },
-        "phase17n_locate_pending_fixture": {
-          "before": "2c44ec95ffabe33e210b3cfef9503ebd24918c9848589bf0fa1d3453a3b123fe",
-          "after": "7f54bafa071b069835f821a99ea66a135726ae2b9c94082974820745ef5239c2"
-        },
-        "phase17n_punishment_pending_fixture": {
-          "before": "9e3dd3b4644b3f7a5fbc1c16a922350804a7d70708449bf9ab9dc7fe507c484a",
-          "after": "85fcbc5989bfe3119802b52b9bde279e5e398251b61cdd65df87336ea81d9d6d"
+        "test_complete_hierarchy_blocks_and_current_raw_capture_are_authenticated": {
+          "before": "c14f983ad48409ff60d5249fa01572c315c8df320470b7772bc3d773986d683a",
+          "after": "8a86a461244d533c2c0cd32b0dc93be9f397e58870eb03e31643aa12b7d3cfb4"
         }
       }
     }
   },
   "rows": {
-    "docs/performance/current/q9-03d78510-beb5f3-dice.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain new matched reroll measurements for the exact Q9 candidate and parent.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/q9-03d78510-beb5f3-dice_sustained.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain new matched reroll measurements for the exact Q9 candidate and parent.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
       "operations": [
@@ -540,256 +68,42 @@
         "world-eaters-fight-qualification"
       ],
       "selected_families": [],
-      "rationale": "Register exact December primary choice and EC test paths and owners for performance review.",
-      "source_obligation": "Bind each changed owner to its reviewed operation without excluding active work.",
-      "unchanged_work": "Keep all existing mandatory registrations, comparison families, smoke requirements and thresholds."
+      "rationale": "Register only the two new exact opt-in diagnostic scripts.",
+      "source_obligation": "Require exact live fingerprints, generated engine identity, and ordered test inventory evidence; retain pinned historical checks.",
+      "unchanged_work": "No runtime module, engine source, dependency, behavior or quality inventory, workflow, or performance requirement changes."
     },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
+    "scripts/ci_static_preflight.py": {
       "category": "rule_semantics",
       "operations": [
-        "cavalcade-authority-admission",
-        "paid-fall-back-reaction-source",
-        "phase-end-healing-source-and-report"
+        "ci-opt-in-static-inventory-and-identity"
       ],
       "selected_families": [],
-      "rationale": "Regenerate runtime identity for the current mission and shooting validator resources.",
-      "source_obligation": "Require a matching build fingerprint at import and on persistence boundaries.",
-      "unchanged_work": "The manifest builder and verification algorithm remain unchanged."
+      "rationale": "Add an explicit local inventory and engine identity diagnostic.",
+      "source_obligation": "Require exact live fingerprints, generated engine identity, and ordered test inventory evidence; retain pinned historical checks.",
+      "unchanged_work": "No runtime module, engine source, dependency, behavior or quality inventory, workflow, or performance requirement changes."
     },
-    "src/warhammer40k_core/engine/lifecycle.py": {
+    "scripts/section07_live_inputs.py": {
       "category": "rule_semantics",
       "operations": [
-        "order135-gathered-attack-steps"
-      ],
-      "selected_families": [
-        "dice",
-        "dice_sustained"
-      ],
-      "rationale": "Supply the current mission setup to the Locate and Deny start-battle binding.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "No change to attack timing, reroll work, dice decisions or the bundle refresh schedule."
-    },
-    "src/warhammer40k_core/engine/mission_action_policies.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-primary-action-provenance"
+        "ci-section07-live-source-fingerprints"
       ],
       "selected_families": [],
-      "rationale": "Use the active mission source in choice construction, scoring and evidence validation.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "No change to points, timing windows, dice order or persisted choice shape."
+      "rationale": "Share exact live fingerprint validation between test and local diagnostic.",
+      "source_obligation": "Require exact live fingerprints, generated engine identity, and ordered test inventory evidence; retain pinned historical checks.",
+      "unchanged_work": "No runtime module, engine source, dependency, behavior or quality inventory, workflow, or performance requirement changes."
     },
-    "src/warhammer40k_core/engine/phases/shooting_declaration_validation.py": {
+    "tests/rules/section07/test_coverage_map.py": {
       "category": "rule_semantics",
       "operations": [
-        "d10-physical-profile-validation",
-        "native-ranged-attack-count-reroll"
+        "qualification40-exact-72171d8beac75ab6"
       ],
       "selected_families": [],
-      "rationale": "Check the current rules-unit inventory once per targeted declaration before resolving profiles.",
-      "source_obligation": "Do not accept a leader or bodyguard alias as a complete enemy unit or mutate the queue on rejection.",
-      "unchanged_work": "Adds one inventory enumeration for targeted proposals. Profile selection, dice draws and damage resolution remain unchanged."
-    },
-    "src/warhammer40k_core/engine/primary_mission_choices.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-primary-action-provenance"
-      ],
-      "selected_families": [],
-      "rationale": "Use the active mission source in choice construction, scoring and evidence validation.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "No change to points, timing windows, dice order or persisted choice shape."
-    },
-    "src/warhammer40k_core/engine/primary_mission_consecrate_integrity.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-primary-action-provenance",
-        "stage4-pickup-layout-registration"
-      ],
-      "selected_families": [],
-      "rationale": "Use the active mission source in choice construction, scoring and evidence validation.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "No change to points, timing windows, dice order or persisted choice shape."
-    },
-    "src/warhammer40k_core/engine/primary_mission_state_runtime.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-primary-action-provenance"
-      ],
-      "selected_families": [],
-      "rationale": "Use the active mission source in choice construction, scoring and evidence validation.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "No change to points, timing windows, dice order or persisted choice shape."
-    },
-    "src/warhammer40k_core/engine/primary_mission_state_validation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-primary-action-provenance",
-        "stage4-pickup-layout-registration"
-      ],
-      "selected_families": [],
-      "rationale": "Use the active mission source in choice construction, scoring and evidence validation.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "No change to points, timing windows, dice order or persisted choice shape."
-    },
-    "src/warhammer40k_core/engine/primary_scoring_departure_conditions.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-primary-action-provenance"
-      ],
-      "selected_families": [],
-      "rationale": "Use the active mission source in choice construction, scoring and evidence validation.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "No change to points, timing windows, dice order or persisted choice shape."
-    },
-    "src/warhammer40k_core/engine/primary_scoring_marker_conditions.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-primary-action-provenance"
-      ],
-      "selected_families": [],
-      "rationale": "Use the active mission source in choice construction, scoring and evidence validation.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "No change to points, timing windows, dice order or persisted choice shape."
-    },
-    "src/warhammer40k_core/engine/primary_scoring_operation_marker_conditions.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-primary-action-provenance"
-      ],
-      "selected_families": [],
-      "rationale": "Use the active mission source in choice construction, scoring and evidence validation.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "No change to points, timing windows, dice order or persisted choice shape."
-    },
-    "tests/factions/emperors_children/integration/test_december_court.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-ec-admission-leaders-and-targets-regression"
-      ],
-      "selected_families": [],
-      "rationale": "Check Court legality, issued leader decisions and canonical shooting targets through the admitted December catalog.",
-      "source_obligation": "Preserve source-specific EC roster identities and reject illegal selections before consuming decisions.",
-      "unchanged_work": "Only test inputs and assertions change. No new runtime registration or exception to the coverage gate."
-    },
-    "tests/factions/emperors_children/integration/test_december_kakophonist.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-ec-admission-leaders-and-targets-regression"
-      ],
-      "selected_families": [],
-      "rationale": "Check Court legality, issued leader decisions and canonical shooting targets through the admitted December catalog.",
-      "source_obligation": "Preserve source-specific EC roster identities and reject illegal selections before consuming decisions.",
-      "unchanged_work": "Only test inputs and assertions change. No new runtime registration or exception to the coverage gate."
-    },
-    "tests/factions/emperors_children/integration/test_december_lucius.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-ec-admission-leaders-and-targets-regression"
-      ],
-      "selected_families": [],
-      "rationale": "Check Court legality, issued leader decisions and canonical shooting targets through the admitted December catalog.",
-      "source_obligation": "Preserve source-specific EC roster identities and reject illegal selections before consuming decisions.",
-      "unchanged_work": "Only test inputs and assertions change. No new runtime registration or exception to the coverage gate."
-    },
-    "tests/factions/emperors_children/integration/test_december_perfectionists.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-ec-admission-leaders-and-targets-regression"
-      ],
-      "selected_families": [],
-      "rationale": "Check Court legality, issued leader decisions and canonical shooting targets through the admitted December catalog.",
-      "source_obligation": "Preserve source-specific EC roster identities and reject illegal selections before consuming decisions.",
-      "unchanged_work": "Only test inputs and assertions change. No new runtime registration or exception to the coverage gate."
-    },
-    "tests/factions/emperors_children/integration/test_shooting_target_identity.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-ec-admission-leaders-and-targets-regression"
-      ],
-      "selected_families": [],
-      "rationale": "Check Court legality, issued leader decisions and canonical shooting targets through the admitted December catalog.",
-      "source_obligation": "Preserve source-specific EC roster identities and reject illegal selections before consuming decisions.",
-      "unchanged_work": "Only test inputs and assertions change. No new runtime registration or exception to the coverage gate."
-    },
-    "tests/factions/emperors_children/unit/test_december_datasheet_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-ec-admission-leaders-and-targets-regression"
-      ],
-      "selected_families": [],
-      "rationale": "Check Court legality, issued leader decisions and canonical shooting targets through the admitted December catalog.",
-      "source_obligation": "Preserve source-specific EC roster identities and reject illegal selections before consuming decisions.",
-      "unchanged_work": "Only test inputs and assertions change. No new runtime registration or exception to the coverage gate."
-    },
-    "tests/infrastructure/missions/unit/test_december_primary_choices.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-primary-action-regression"
-      ],
-      "selected_families": [],
-      "rationale": "Exercise December and July choice provenance through the native mission fixtures.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "Only test inputs and assertions change. No new runtime registration or exception to the coverage gate."
-    },
-    "tests/phase17n_primary_mission_helpers.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-primary-action-regression",
-        "order110-action-regressions"
-      ],
-      "selected_families": [],
-      "rationale": "Exercise December and July choice provenance through the native mission fixtures.",
-      "source_obligation": "Resolve the retained December Companion primary choice by registered pack and preserve July provenance.",
-      "unchanged_work": "Only test inputs and assertions change. No new runtime registration or exception to the coverage gate."
-    },
-    "scripts/build_test_shards.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "behavioral-worksteal-dispatch"
-      ],
-      "selected_families": [],
-      "rationale": "Bring one explicitly identified case to the front of its assigned chunk after normal balancing.",
-      "source_obligation": "Schedule each selected node once with the same fixtures, eligible workers, coverage and deadlines.",
-      "unchanged_work": "Only the initial placement changes. Test selection, gameplay, timing weights, benchmark workloads and source reuse are unchanged."
-    },
-    "scripts/live_behavioral_shards.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "canonical-deployment-behavioral-shard-selectors"
-      ],
-      "selected_families": [],
-      "rationale": "Separate the exact unmeasured Court and Cult collision after packing and signal priority in the shard 12 selector order.",
-      "source_obligation": "Schedule each selected node once with the same fixtures, eligible workers, coverage and deadlines.",
-      "unchanged_work": "Only the initial placement changes. Test selection, gameplay, timing weights, benchmark workloads and source reuse are unchanged."
-    },
-    "tests/code_quality/test_parallel_pr_validation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "canonical-deployment-behavioral-shard-selectors"
-      ],
-      "selected_families": [],
-      "rationale": "Check the exact placement guards and preserve every initial worker membership and every other relative order.",
-      "source_obligation": "Schedule each selected node once with the same fixtures, eligible workers, coverage and deadlines.",
-      "unchanged_work": "Only the initial placement changes. Test selection, gameplay, timing weights, benchmark workloads and source reuse are unchanged."
-    },
-    "tests/conftest.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "behavioral-worksteal-dispatch",
-        "speedup-test-admission",
-        "ci79-ordering-e52e4ddd58b7ef887ab03c04116e676f6280b824ab7469d5d3080e5cba4f2128"
-      ],
-      "selected_families": [],
-      "rationale": "Honor the Court priority only in the live shard 12 worksteal path after normal pytest filtering.",
-      "source_obligation": "Schedule each selected node once with the same fixtures, eligible workers, coverage and deadlines.",
-      "unchanged_work": "Only the initial placement changes. Test selection, gameplay, timing weights, benchmark workloads and source reuse are unchanged."
+      "rationale": "Use the same live fingerprint helper while retaining historical pinned-byte verification.",
+      "source_obligation": "Require exact live fingerprints, generated engine identity, and ordered test inventory evidence; retain pinned historical checks.",
+      "unchanged_work": "No runtime module, engine source, dependency, behavior or quality inventory, workflow, or performance requirement changes."
     }
   },
   "milestone": "ordinary",
-  "comparisons": {
-    "dice": "docs/performance/current/q9-03d78510-beb5f3-dice.json",
-    "dice_sustained": "docs/performance/current/q9-03d78510-beb5f3-dice_sustained.json"
-  },
+  "comparisons": {},
   "full_game": null
 }

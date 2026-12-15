@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from scripts.section07_live_inputs import HISTORICAL_INPUTS, verify_live_inputs
 from tools.core_rules_order84_capture import capture_literals, source_inventory
 
 from tests.code_quality.tool_input_history import projection_input
@@ -56,13 +57,12 @@ def test_complete_hierarchy_blocks_and_current_raw_capture_are_authenticated() -
     assert mapping["unadopted_gaps"] == []
     # These two digests record the governance prose reviewed with this evidence.
     # Continue authenticating current configuration and rule-source bytes directly.
-    for filename, expected in mapping["authenticated_inputs"].items():
-        raw_bytes = (
-            projection_input(ROOT, filename)
-            if filename in {"AGENTS.md", "README.md"}
-            else (ROOT / filename).read_bytes()
-        )
-        assert hashlib.sha256(raw_bytes).hexdigest() == expected, filename
+    fingerprints = mapping["authenticated_inputs"]
+    verify_live_inputs(ROOT, fingerprints)
+    for filename in sorted(HISTORICAL_INPUTS):
+        assert (
+            hashlib.sha256(projection_input(ROOT, filename)).hexdigest() == fingerprints[filename]
+        ), filename
 
 
 def test_all_original_obligations_keep_qualifications_and_real_assertion_bodies() -> None:
