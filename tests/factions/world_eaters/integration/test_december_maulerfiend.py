@@ -19,7 +19,9 @@ from tests.psychic_modifier_helpers import pending_request, submit_fixture_reque
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.ruleset_descriptor import MovementMode
+from warhammer40k_core.core.weapon_profiles import AbilityKind
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest, WarlordSelection
+from warhammer40k_core.engine.attack_completion_authority import completed_attack_sequence
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
 from warhammer40k_core.engine.direct_mortal_wound_application import (
@@ -54,6 +56,7 @@ from warhammer40k_core.engine.player_army_list import (
 )
 from warhammer40k_core.engine.rules_unit_geometry import present_geometry_models_for_rules_unit
 from warhammer40k_core.engine.wargear_selections import WargearBearerAssignment, WargearSelection
+from warhammer40k_core.engine.weapon_abilities import weapon_ability_int_value
 from warhammer40k_core.geometry.measurement import DistanceMeasurementContext
 from warhammer40k_core.geometry.pathing import PathWitness
 from warhammer40k_core.geometry.pose import Pose
@@ -71,6 +74,9 @@ SOURCE = "faction-app:world-eaters:datasheet:maulerfiend"
 JULY = "gw-11e-world-eaters-maulerfiend-datasheet-2026-07:datasheet:000002639"
 CUTTER = "000002639:magma-cutter"
 FISTS = "000002639:maulerfiend-fists:standard"
+LASHERS = "000002639:lasher-tendrils:standard"
+INFANTRY = "cult-a:khorne-berzerkers-1"
+TALONS = "talons-of-butchery"
 
 
 def test_maulerfiend_compiled_rules_against_december_card() -> None:
@@ -143,7 +149,7 @@ def test_maulerfiend_compiled_rules_against_december_card() -> None:
                 }
 
 
-def _config(seed: str) -> GameConfig:
+def _config(seed: str, *, talons: bool = False) -> GameConfig:
     cfg = config_for_cult(titanic=True)
     assert cfg.army_catalog is not None
     base = player_army_list_from_json_bytes(prices.roster_bytes("vehicle-zerkers"))
@@ -154,17 +160,24 @@ def _config(seed: str) -> GameConfig:
         bearer_assignments=(WargearBearerAssignment(CUTTER, 1, 1),),
     )
     requests: list[ArmyMusterRequest] = []
-    for side, ids in (("a", ("angron",)), ("b", ("kharn-the-betrayer", "maulerfiend-1"))):
+    defenders = ("kharn-the-betrayer", "khorne-berzerkers-1") if talons else ("angron",)
+    disposition = "purge-the-foe" if talons else "priority-assets"
+    for side, ids in (("a", defenders), ("b", ("kharn-the-betrayer", "maulerfiend-1"))):
         units = tuple(
             replace(
                 u, selection=replace(u.selection, wargear_selections=(swap,)), declared_points=140
             )
-            if u.selection.datasheet_id == "000002639"
+            if not talons and u.selection.datasheet_id == "000002639"
             else u
             for u in base.units
             if u.selection.unit_selection_id in ids
         )
         (leader,) = (u for u in units if u.selection.unit_selection_id == ids[0])
+        upgrades = tuple(
+            x
+            for x in base.enhancement_assignments
+            if talons and side == "b" and x.enhancement_id == TALONS
+        )
         army = replace(
             base,
             army_list_id=f"cult-mauler-{side}",
@@ -172,11 +185,15 @@ def _config(seed: str) -> GameConfig:
             declared_total_points=sum(u.declared_points for u in units),
             attachment_declarations=(),
             dedicated_transport_manifests=(),
-            enhancement_assignments=(),
+            enhancement_assignments=upgrades,
             detachment_selection=replace(
-                base.detachment_selection, detachment_ids=(cult.DETACHMENT,), enhancement_ids=()
+                base.detachment_selection,
+                detachment_ids=base.detachment_selection.detachment_ids
+                if talons
+                else (cult.DETACHMENT,),
+                enhancement_ids=tuple(x.enhancement_id for x in upgrades),
             ),
-            force_disposition_id="priority-assets",
+            force_disposition_id=disposition,
             warlord_selection=WarlordSelection(
                 leader.selection.model_profile_selections[0].model_profile_id,
                 1,
@@ -194,7 +211,7 @@ def _config(seed: str) -> GameConfig:
                 player_id=f"player-{side}",
             )
         )
-    layout = "priority-assets-vs-priority-assets-layout-3"
+    layout = f"{disposition}-vs-{disposition}-layout-3"
     return replace(
         cfg,
         private_rng_seed=seed * 32,
@@ -204,9 +221,9 @@ def _config(seed: str) -> GameConfig:
             mission_pool_entry_id=f"mission-{layout}",
             terrain_layout_id=layout,
             attacker_player_id="player-a",
-            attacker_force_disposition_id="priority-assets",
+            attacker_force_disposition_id=disposition,
             defender_player_id="player-b",
-            defender_force_disposition_id="priority-assets",
+            defender_force_disposition_id=disposition,
         ),
     )
 
@@ -269,7 +286,9 @@ def _shooting_payload(request: DecisionRequest) -> JsonValue:
 
 def _deployment(i: int, player: str, model: str) -> Pose:
     if player == "player-a":
-        return Pose.at(12, 58)
+        if model.startswith(INFANTRY + ":"):
+            return Pose.at(13.0 - 1.5 * (i % 5), 58 - 1.5 * (i // 5))
+        return Pose.at(12, 58) if model.startswith(TARGET + ":") else Pose.at(2.5, 3)
     if ":maulerfiend-" in model:
         return Pose.at(38.55, 58)
     return Pose.at(41.5, 3)
@@ -278,12 +297,14 @@ def _deployment(i: int, player: str, model: str) -> Pose:
 def _attack(
     session: LocalGameSession,
     seed: str,
-    wounds: int,
+    wounds: int | None,
     *,
     remaining: int | None = None,
     gap: float | None = None,
+    talons: bool = False,
 ) -> None:
-    session.start(_config(seed))
+    target = INFANTRY if talons else TARGET
+    session.start(_config(seed, talons=talons))
     state = session.lifecycle.state
     assert state is not None
     choices = ContinuationChoices()
@@ -328,11 +349,14 @@ def _attack(
             option = SETUP[family]
         elif isinstance(request.payload, dict) and request.payload.get("hook_id") == rule.HOOK:
             option = f"{rule.HOOK}:decline"
+        elif talons and family == "select_faction_rule_fight_phase_start_option":
+            # Decline Rampaging Terrors before testing the two melee profiles.
+            option = choices.choose_option(request=request)
         elif family == "select_movement_unit":
             option = ids[0]
             mover = option
         elif family == "select_movement_action":
-            option = "normal_move" if mover in (MAULER, TARGET) else "remain_stationary"
+            option = "normal_move" if mover in (MAULER, target) else "remain_stationary"
         elif (
             family == "submit_movement_proposal"
             and state.current_battle_phase == BattlePhase.MOVEMENT
@@ -340,7 +364,9 @@ def _attack(
             move = MovementProposalRequest.from_decision_request_payload(request.payload)
             assert move.unit_instance_id == mover
             path = straight_line_witness_for_unit(
-                session.lifecycle, unit_instance_id=mover, dx={TARGET: 8.0, MAULER: advance}[mover]
+                session.lifecycle,
+                unit_instance_id=mover,
+                dx={target: 6.0 if talons else 8.0, MAULER: advance}[mover],
             )
             payload = validate_json_value(
                 MovementProposalPayload(
@@ -354,16 +380,17 @@ def _attack(
                 ).to_payload()
             )
 
-        elif family == "select_shooting_unit" and MAULER in ids and not shot:
+        elif family == "select_shooting_unit" and MAULER in ids and not shot and not talons:
             option = MAULER if remaining is None else "complete_shooting_phase"
             shot = remaining is None
         elif family == "submit_shooting_declaration":
             payload = _shooting_payload(request)
         elif family == "select_charging_unit":
             if remaining is not None and MAULER in ids:
+                assert wounds is not None
                 # Isolate roll thresholds without depending on random cutter damage.
                 for army, uid, hp in (
-                    (state.army_definitions[0], TARGET, wounds),
+                    (state.army_definitions[0], target, wounds),
                     (state.army_definitions[1], MAULER, remaining),
                 ):
                     (recipient,) = army.source_unit_by_id(uid).own_models
@@ -375,7 +402,7 @@ def _attack(
                         source_context={"source_kind": "fixture_preexisting_casualties"},
                         destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
                             state=state,
-                            destroying_player_id="player-b" if uid == TARGET else "player-a",
+                            destroying_player_id="player-b" if uid == target else "player-a",
                             source_rules_unit_instance_id=None,
                             source_model_instance_id=None,
                             destruction_source_kind=DestructionSourceKind.ABILITY,
@@ -386,7 +413,7 @@ def _attack(
                         mortal_wounds=recipient.initial_wounds - hp,
                     )
                     assert (
-                        state.army_definitions[0 if uid == TARGET else 1]
+                        state.army_definitions[0 if uid == target else 1]
                         .source_unit_by_id(uid)
                         .own_models[0]
                         .current_wounds
@@ -394,27 +421,28 @@ def _attack(
                     )
             option = MAULER if MAULER in ids else "complete_charge_phase"
         elif family == "select_charge_targets":
-            assert shot or remaining is not None
+            assert talons or shot or remaining is not None
             assert request.actor_id == "player-b"
-            assert (
-                state.army_definitions[0].source_unit_by_id(TARGET).own_models[0].wounds_remaining
-                == wounds
-            )
+            enemy = state.army_definitions[0].source_unit_by_id(target)
+            if talons:
+                assert len(enemy.alive_own_models()) == 10
+            else:
+                assert enemy.own_models[0].wounds_remaining == wounds
             assert "decline_charge_targets" in ids
             (choice,) = (o for o in request.options if o.option_id != "decline_charge_targets")
             assert isinstance(choice.payload, dict)
-            assert choice.payload["target_ids"] == [TARGET]
+            assert choice.payload["target_ids"] == [target]
             with pytest.raises(DecisionError, match="finite action space"):
                 session.submit_option(
                     request_id=request.request_id,
                     result_id="invalid-target",
                     option_id="charge-targets:0001",
                 )
-            request = select_targets(session, request, (TARGET,), result_id="cult-target")
+            request = select_targets(session, request, (target,), result_id="cult-target")
             assert state.battlefield_state is not None
             (model,) = state.battlefield_state.unit_placement_by_id(MAULER).model_placements
             # Contact along the modeled major axis, allowing for floating-point rounding.
-            contact = Pose.at(20 + 110 / 25.4 + 1e-12, 58)
+            contact = Pose.at((19 + 76 / 25.4 if talons else 20 + 110 / 25.4) + 1e-12, 58)
             payload = validate_json_value(
                 ChargeMoveProposal(
                     proposal_request_id=request.request_id,
@@ -422,7 +450,7 @@ def _attack(
                     unit_instance_id=MAULER,
                     movement_phase_action="charge_move",
                     movement_mode=MovementMode.CHARGE,
-                    charge_target_unit_instance_ids=(TARGET,),
+                    charge_target_unit_instance_ids=(target,),
                     witness=PathWitness.for_paths(
                         ((model.model_instance_id, (model.pose, contact)),)
                     ),
@@ -433,10 +461,12 @@ def _attack(
             option = "decline_stratagem_window"
         elif family == "submit_melee_declaration":
             assert request.actor_id == "player-b"
-            assert (
-                state.army_definitions[0].source_unit_by_id(TARGET).own_models[0].wounds_remaining
-                == wounds
-            )
+            enemy = state.army_definitions[0].source_unit_by_id(target)
+            if talons:
+                assert len(enemy.alive_own_models()) == 10
+                submit_fixture_request(session, request)
+                continue
+            assert enemy.own_models[0].wounds_remaining == wounds
             payload = _melee_payload(request)
         elif (
             state.current_battle_phase in (BattlePhase.FIGHT, BattlePhase.SHOOTING)
@@ -572,3 +602,85 @@ def test_savage_below_half_with_attacker_damage(remaining: int, hit: int) -> Non
     session = LocalGameSession()
     _attack(session, "02", 7, remaining=remaining)
     _check_combat(session, 2, hit, 1)
+
+
+def test_vehicle_zerkers_talons_and_savage_exaltation_between_melee_pools() -> None:
+    """Cleave counts living defenders at declaration. Savage rechecks the target later."""
+    (card,) = (o for o in prices.vehicle_audit().observations if o.source_id == SOURCE)
+    assert card.app_version == "1008"
+    assert "This model is equipped with: lasher tendrils; Maulerfiend fists." in card.operative_text
+    assert "Lasher tendrils\nEXTRA ATTACKS\n6\n3+\n7\n-1\n1" in card.operative_text
+    assert "Maulerfiend fists\n8\n3+\n14\n-2\nD6+1" in card.operative_text
+    session = LocalGameSession()
+    _attack(session, "02", None, talons=True)
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.fight_phase_state is not None
+    _check_charge(session, 0)
+    _check_talons(session)
+    # Both abilities remain bound. Only the Fight activation and its pools expire.
+    for _ in range(80):
+        request = pending_request(session)
+        if state.battle_round == 2:
+            break
+        if request.decision_type == "use_stratagem":
+            status = session.submit_option(
+                request_id=request.request_id,
+                result_id=f"{request.request_id}:decline",
+                option_id="decline_stratagem_window",
+            )
+            assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+        else:
+            submit_fixture_request(session, request)
+    final = session.lifecycle.state
+    assert final is not None
+    assert final.battle_round == 2
+    assert final.fight_phase_state is None
+    assert len([e for e in final.persisting_effects if e.source_rule_id == f"{JULY}:4"]) == 2
+    assert_exact_replay(session)
+
+
+def _check_talons(session: LocalGameSession) -> None:
+    records = session.lifecycle.decision_controller.event_log.records
+    (completion,) = (
+        e.payload for e in records if e.event_type == "attack_sequence_completion_state_recorded"
+    )
+    assert isinstance(completion, dict)
+    sequence_id = completion["sequence_id"]
+    assert isinstance(sequence_id, str)
+    sequence = completed_attack_sequence(event_records=records, sequence_id=sequence_id)
+    assert sequence.attacking_unit_instance_id == MAULER
+    assert sequence.source_phase == BattlePhase.FIGHT
+    assert len(sequence.attack_pools) == 2
+    pools = {p.weapon_profile_id: p for p in sequence.attack_pools}
+    fists, lashers = pools[FISTS], pools[LASHERS]
+    assert fists.target_unit_instance_id == lashers.target_unit_instance_id == INFANTRY
+    # Relentless Rage supplies one attack to each profile. Only fists gain Cleave.
+    assert fists.weapon_profile.attack_profile.fixed_attacks == 9
+    assert weapon_ability_int_value(fists.weapon_profile, AbilityKind.CLEAVE) == 2
+    assert "weapon-ability:cleave:4" in fists.targeting_rule_ids
+    assert fists.attacks == 13
+    assert lashers.weapon_profile.attack_profile.fixed_attacks == 7
+    assert weapon_ability_int_value(lashers.weapon_profile, AbilityKind.CLEAVE) is None
+    assert lashers.attacks == 7
+    hits: list[tuple[str, int]] = []
+    wounds: list[tuple[str, int]] = []
+    for event in records:
+        if event.event_type != "attack_sequence_step":
+            continue
+        row = event.payload
+        assert isinstance(row, dict)
+        if row["step"] not in ("hit", "wound"):
+            continue
+        assert row["sequence_id"] == sequence_id
+        data = row["payload"]
+        assert isinstance(data, dict)
+        profile_id = data["weapon_profile_id"]
+        modifier = data["modifier"]
+        assert isinstance(profile_id, str)
+        assert isinstance(modifier, int)
+        assert data["capped_modifier"] == modifier
+        (hits if row["step"] == "hit" else wounds).append((profile_id, modifier))
+    # The target starts at ten. Fist casualties turn on +1 to hit but not +1 to wound.
+    assert hits == [(FISTS, 0)] * 13 + [(LASHERS, 1)] * 7
+    assert wounds == [(FISTS, 0)] * 9 + [(LASHERS, 0)] * 6

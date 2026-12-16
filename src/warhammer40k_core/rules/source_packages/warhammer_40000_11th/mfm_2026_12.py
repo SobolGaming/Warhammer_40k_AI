@@ -40,7 +40,7 @@ _DIGESTS = {
     "observations": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679",
     "mfm": "b5aad50a572784fe23bf6b455743fbdeddd2c730cf983ec885e286228d71ef53",
     "anvanth-11th": "016e2286ca7a12d7c60cd77f77e33e4080a487cf0eca167ace569d457c41c083",
-    "berzerkers": "f997d472fb781cd8591b0a3ac9bf33575d746012f41a2458505ccab0a7fcb05e",
+    "berzerkers": "d297bc92505c92de39f63d67de236c9ac981745f87bc63976c0e029b024808f0",
     "court-of-slaughter": "dbaa0b579be26861536e023bf971130bacb4c52c286c422e6ac9bc66e5bdf51b",
     "cavalcade-shadow-bloodthirster": (
         "4b4a1002440dd0caaa279e350d2b8c01e4a286dbe10bc52efc64c94f1cd41c16"

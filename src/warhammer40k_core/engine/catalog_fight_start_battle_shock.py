@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import partial
 from typing import TYPE_CHECKING, cast
 
@@ -68,6 +68,7 @@ RESOLVED_EVENT_TYPES = ("battle_shock_test_resolved",)
 class FightStartBattleShock:
     record: AbilityCatalogRecord
     spec: FightStartBattleShockSpec
+    bearer_model_id: str | None = None
 
     @property
     def source_id(self) -> str:
@@ -105,6 +106,31 @@ def bindings(
     )
 
 
+def _instances(
+    rule: FightStartBattleShock, player_id: str, units: tuple[RulesUnitView, ...]
+) -> tuple[FightStartBattleShock, ...]:
+    if not rule.spec.individual_bearer:
+        return (rule,)
+    definition = rule.record.definition
+    bearers = sorted(
+        model.model_instance_id
+        for unit in units
+        if unit.owner_player_id == player_id
+        for component in unit.components
+        if component.unit.datasheet_id == rule.record.datasheet_id
+        and any(
+            ability.ability_id == definition.ability_id
+            and ability.source_id == definition.source_id
+            for ability in component.unit.datasheet_abilities
+        )
+        for model in component.unit.own_models
+        if model.is_alive
+    )
+    if len(bearers) != len(set(bearers)):
+        raise GameLifecycleError("Duplicate Fight-start Battle-shock bearer.")
+    return tuple(replace(rule, bearer_model_id=model_id) for model_id in bearers)
+
+
 def _candidates(
     indexes: Mapping[str, AbilityCatalogIndex],
     by_player: Mapping[str, tuple[FightStartBattleShock, ...]],
@@ -116,7 +142,11 @@ def _candidates(
     window_id = phase_start_context(state).timing_window.window_id
     candidates: list[TimingRuleCandidate] = []
     for player_id, rules in sorted(by_player.items()):
-        for rule in rules:
+        for rule in (
+            instance
+            for descriptor in rules
+            for instance in _instances(descriptor, player_id, units)
+        ):
             key = _batch_key(window_id, player_id, rule)
             recorded = _batch_event(context.decisions.event_log.records, key)
             targets = (
@@ -166,11 +196,12 @@ def _targets_for_rule(
             if component.unit.datasheet_id == rule.record.datasheet_id
             for model in component.unit.own_models
             if model.is_alive
+            and (not rule.spec.individual_bearer or model.model_instance_id == rule.bearer_model_id)
         }
         if not bearer_ids:
             continue
         models = geometry(unit.unit_instance_id)
-        if bearer_range is not None:
+        if bearer_range is not None or rule.spec.individual_bearer:
             models = tuple(model for model in models if model.model_id in bearer_ids)
         if models:
             sources.append(models)
@@ -227,7 +258,11 @@ def _resolve(
     if active_player_id is None:
         raise GameLifecycleError("Fight-start Battle-shock requires an active player.")
     window_id = phase_start_context(state).timing_window.window_id
+    bearer = (
+        {"source_model_instance_id": rule.bearer_model_id} if rule.spec.individual_bearer else {}
+    )
     evidence = {
+        **bearer,
         "batch_id": key,
         "timing_window_id": window_id,
         "source_player_id": player_id,
@@ -267,6 +302,7 @@ def _resolve(
             passed_state_policy=BattleShockPassedStatePolicy.PRESERVE,
             source_kind=SOURCE_KIND,
             source_payload={
+                **bearer,
                 "batch_id": key,
                 "target_unit_instance_id": target_id,
             },
@@ -343,6 +379,7 @@ def validate_occurrence(
             "phase",
             "batch_id",
             "target_unit_instance_id",
+            *({"source_model_instance_id"} if "source_model_instance_id" in base else set()),
         }
         or type(key) is not str
         or base.get("phase") != BattlePhase.FIGHT.value
@@ -354,6 +391,15 @@ def validate_occurrence(
     batch = _batch_event(prior_events, key)
     if batch is None:
         raise GameLifecycleError("Fight-start Battle-shock target lacks batch authority.")
+    if "source_model_instance_id" in base or "source_model_instance_id" in batch:
+        bearer = batch.get("source_model_instance_id")
+        if (
+            type(bearer) is not str
+            or not bearer
+            or base.get("source_model_instance_id") != bearer
+            or not key.endswith(f":bearer:{bearer}")
+        ):
+            raise GameLifecycleError("Fight-start Battle-shock bearer identity drifted.")
     targets = _target_ids(batch)
     completed = _completed_targets(prior_events, key)
     if len(completed) >= len(targets) or targets[: len(completed) + 1] != (*completed, target_id):
@@ -378,7 +424,18 @@ def validate_loaded_rule(
     )
     if len(matches) != 1:
         raise GameLifecycleError("Fight-start Battle-shock lacks its loaded descriptor.")
-    rule = matches[0]
+    descriptor = matches[0]
+    units = historical.all_rules_units()
+    if descriptor.spec.individual_bearer != ("source_model_instance_id" in batch):
+        raise GameLifecycleError("Fight-start Battle-shock bearer scope drifted.")
+    instances = tuple(
+        instance
+        for instance in _instances(descriptor, player_id, units)
+        if instance.bearer_model_id == batch.get("source_model_instance_id")
+    )
+    if len(instances) != 1:
+        raise GameLifecycleError("Fight-start Battle-shock bearer lacks historical authority.")
+    rule = instances[0]
     window_id = (
         f"timing-window:{request.game_id}:round-{request.battle_round:02d}:"
         f"turn:{historical.active_player_id}:phase:fight:start"
@@ -390,7 +447,7 @@ def validate_loaded_rule(
         != _targets_for_rule(
             rule,
             player_id,
-            historical.all_rules_units(),
+            units,
             historical.geometry_models,
             historical.ruleset_descriptor,
         )
@@ -440,7 +497,12 @@ def _target_ids(batch: dict[str, JsonValue]) -> tuple[str, ...]:
 
 
 def _batch_key(window_id: str, player_id: str, rule: FightStartBattleShock) -> str:
-    return f"{window_id}:{CONSUMER_ID}:{player_id}:{rule.record.record_id}"
+    key = f"{window_id}:{CONSUMER_ID}:{player_id}:{rule.record.record_id}"
+    if not rule.spec.individual_bearer:
+        return key
+    if not rule.bearer_model_id:
+        raise GameLifecycleError("Fight-start Battle-shock requires a bearer.")
+    return f"{key}:bearer:{rule.bearer_model_id}"
 
 
 def _test_id(key: str, target_id: str) -> str:

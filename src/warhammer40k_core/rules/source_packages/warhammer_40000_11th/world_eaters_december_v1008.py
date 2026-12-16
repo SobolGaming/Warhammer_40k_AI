@@ -17,6 +17,9 @@ from warhammer40k_core.core.datasheet import (
     DatasheetAbilityDescriptor,
     DatasheetDefinition,
 )
+from warhammer40k_core.rules.fight_start_battle_shock_parser import (
+    compile_fight_start_bearer_engagement,
+)
 from warhammer40k_core.rules.objective_terminology import ObjectiveRuleScope
 from warhammer40k_core.rules.parsed_tokens import TextSpan
 from warhammer40k_core.rules.rule_compiler import compile_rule_source_text
@@ -49,11 +52,14 @@ class WorldEatersDecemberBindingError(ValueError):
 WORLD_EATERS_RHINO_ID = "000002640"
 WORLD_EATERS_DEFILER_ID = "000004207"
 WORLD_EATERS_FOOT_PRINCE_ID = "000002624"
+WORLD_EATERS_WINGED_PRINCE_ID = "000002757"
+WORLD_EATERS_MOUNTED_LORD_ID = "000002625"
 
 _ARMY_SOURCE = "faction-app:world-eaters:army-rules"
 RHINO_SOURCE = "faction-app:world-eaters:datasheet:chaos-rhino"
 DEFILER_SOURCE = "faction-app:world-eaters:datasheet:defiler"
 _FOOT_PRINCE_SOURCE = "faction-app:world-eaters:datasheet:daemon-prince-of-khorne"
+_WINGED_PRINCE_SOURCE = f"{_FOOT_PRINCE_SOURCE}-with-wings"
 _MOVE_REACTION_ABILITY_ID = f"{WORLD_EATERS_RHINO_ID}:meet-any-challenge"
 _SETUP_REACTION_ABILITY_ID = f"{WORLD_EATERS_DEFILER_ID}:unleash-wrath"
 _OLD_PRINCE_DISCOUNT_ID = f"{WORLD_EATERS_FOOT_PRINCE_ID}:direct-the-slaughter"
@@ -67,6 +73,10 @@ class WorldEatersDecemberBindings:
     tactical_leader: DatasheetAbilityDescriptor
     lord_of_murder: DatasheetAbilityDescriptor
     devastating_assault: DatasheetAbilityDescriptor
+    bloodied_terror: DatasheetAbilityDescriptor
+    swooping_predator: DatasheetAbilityDescriptor
+    aggressive_advance: DatasheetAbilityDescriptor
+    crush_all: DatasheetAbilityDescriptor
 
     def bind_catalog(self, catalog: ArmyCatalog) -> ArmyCatalog:
         """Apply the reviewed ability deltas to the owning sheets in this catalog."""
@@ -80,6 +90,14 @@ class WorldEatersDecemberBindings:
             return _replace_ability(sheet, _MOVE_REACTION_ABILITY_ID, (self.meet_any_challenge,))
         if sheet.datasheet_id == WORLD_EATERS_DEFILER_ID:
             return _replace_ability(sheet, _SETUP_REACTION_ABILITY_ID, (self.unleash_wrath,))
+        if sheet.datasheet_id == WORLD_EATERS_MOUNTED_LORD_ID:
+            for replacement in (self.aggressive_advance, self.crush_all):
+                sheet = _replace_ability(sheet, replacement.ability_id, (replacement,))
+            return sheet
+        if sheet.datasheet_id == WORLD_EATERS_WINGED_PRINCE_ID:
+            for replacement in (self.swooping_predator, self.bloodied_terror):
+                sheet = _replace_ability(sheet, replacement.ability_id, (replacement,))
+            return sheet
         if sheet.datasheet_id == WORLD_EATERS_FOOT_PRINCE_ID:
             for replacement in (self.lord_of_murder, self.devastating_assault):
                 sheet = _replace_ability(sheet, replacement.ability_id, (replacement,))
@@ -97,6 +115,18 @@ def bindings_from_source_package(package: RuleSourcePackage) -> WorldEatersDecem
     defiler = _reviewed_lines(package, DEFILER_SOURCE)
     army = _reviewed_lines(package, _ARMY_SOURCE)
     prince = _reviewed_lines(package, _FOOT_PRINCE_SOURCE)
+    lord = _reviewed_lines(package, AGGRESSIVE_ADVANCE.source_id)
+    if (
+        _clause(lord, "Aggressive Advance", following="Crush All Who Stand Before Us")
+        != AGGRESSIVE_ADVANCE.effect_description
+    ):
+        raise WorldEatersDecemberBindingError("The mounted Lord's leading clause drifted.")
+    if (
+        _clause(lord, "Crush All Who Stand Before Us", following="STATS")
+        != CRUSH_ALL.effect_description
+    ):
+        raise WorldEatersDecemberBindingError("The mounted Lord's Fight clause drifted.")
+    wings = _reviewed_lines(package, _WINGED_PRINCE_SOURCE)
     prince_grants = _section(prince, "FACTION ABILITIES", following="UNIT ABILITIES")
     if "STRATEGIC COMMANDER" not in prince_grants or "Direct the Slaughter" in prince:
         raise WorldEatersDecemberBindingError(
@@ -116,6 +146,14 @@ def bindings_from_source_package(package: RuleSourcePackage) -> WorldEatersDecem
     leader_text = _clause(prince, leader_heading, following="STATS")
 
     return WorldEatersDecemberBindings(
+        aggressive_advance=AGGRESSIVE_ADVANCE,
+        crush_all=CRUSH_ALL,
+        bloodied_terror=_bloodied_terror(
+            _clause(wings, "Bloodied Terror", following="Swooping Predator")
+        ),
+        swooping_predator=_swooping_predator(
+            _clause(wings, "Swooping Predator", following="STATS")
+        ),
         lord_of_murder=_prince_ability(
             "lord-of-murder",
             "Lord of Murder",
@@ -250,6 +288,94 @@ def _prince_ability(slug: str, name: str, text: str) -> DatasheetAbilityDescript
     )
 
 
+def _bloodied_terror(text: str) -> DatasheetAbilityDescriptor:
+    clauses = compile_fight_start_bearer_engagement(
+        source_id=_WINGED_PRINCE_SOURCE, normalized_text=text
+    )
+    if clauses is None:
+        raise WorldEatersDecemberBindingError("The December Bloodied Terror clause drifted.")
+    return _descriptor(
+        f"{WORLD_EATERS_WINGED_PRINCE_ID}:bloodied-terror",
+        "Bloodied Terror",
+        _WINGED_PRINCE_SOURCE,
+        text,
+        RuleIR(
+            rule_id=f"{_WINGED_PRINCE_SOURCE}:bloodied-terror",
+            source_id=_WINGED_PRINCE_SOURCE,
+            parser_version="reviewed-v1008",
+            normalized_text=text,
+            clauses=clauses,
+        ),
+        support=CatalogAbilitySupport.GENERIC_RULE_IR,
+    )
+
+
+def _swooping_predator(text: str) -> DatasheetAbilityDescriptor:
+    """The December trigger allows Normal moves only, including out-of-phase moves."""
+    trigger = "Each time this model ends a Normal move"
+    target = "one enemy unit that it moved over during that move"
+    effect = "roll six D6: for each 4+, that enemy unit suffers 1 mortal wound."
+    if text != f"{trigger}, you can select {target} and {effect}":
+        raise WorldEatersDecemberBindingError("Unreviewed Swooping Predator clause.")
+
+    def span(fragment: str) -> TextSpan:
+        start = text.index(fragment)
+        return TextSpan(text=fragment, start=start, end=start + len(fragment))
+
+    ability_id = f"{WORLD_EATERS_WINGED_PRINCE_ID}:swooping-predator"
+    clause = RuleClause(
+        clause_id=ability_id,
+        template_id="phase17k:move-crossing-mortal-wounds",
+        source_span=span(text),
+        trigger=RuleTrigger(
+            RuleTriggerKind.TIMING_WINDOW,
+            span(trigger),
+            (
+                RuleParameter("actions", ("normal_move",)),
+                RuleParameter("edge", "after"),
+                RuleParameter("optional", True),
+                RuleParameter("phase", "any"),
+                RuleParameter("subject", "this_model"),
+                RuleParameter("timing_window", "move_end"),
+            ),
+        ),
+        target=RuleTargetSpec(
+            RuleTargetKind.ENEMY_UNIT, span(target), (RuleParameter("predicate", "moved_over"),)
+        ),
+        effects=(
+            RuleEffectSpec(
+                RuleEffectKind.INFLICT_MORTAL_WOUNDS,
+                span(effect),
+                (
+                    RuleParameter("damage_kind", "mortal_wounds"),
+                    RuleParameter("mortal_wounds_expression", "1"),
+                    RuleParameter("roll_count", 6),
+                    RuleParameter("roll_count_scope", "fixed"),
+                    RuleParameter("roll_expression", "D6"),
+                    RuleParameter("success_threshold", 4),
+                    RuleParameter("target_scope", "selected_enemy_unit"),
+                ),
+            ),
+        ),
+        duration=RuleDuration(RuleDurationKind.IMMEDIATE, span(effect)),
+    )
+    rule = RuleIR(
+        rule_id=f"{_WINGED_PRINCE_SOURCE}:swooping-predator",
+        source_id=_WINGED_PRINCE_SOURCE,
+        parser_version="reviewed-v1008",
+        normalized_text=text,
+        clauses=(clause,),
+    )
+    return _descriptor(
+        ability_id,
+        "Swooping Predator",
+        _WINGED_PRINCE_SOURCE,
+        text,
+        rule,
+        support=CatalogAbilitySupport.GENERIC_RULE_IR,
+    )
+
+
 def _reviewed_lines(package: RuleSourcePackage, source_id: str) -> tuple[str, ...]:
     records = package.source_evidence_catalog.records_for_source_id(source_id)
     if not any(
@@ -339,6 +465,85 @@ MEET_ANY_CHALLENGE = _descriptor(
     "In your opponent's Movement phase, when an enemy unit ends a "
     f'move within {MEET_ANY_CHALLENGE_RANGE_INCHES}" of this model, units embarked within '
     "this model can make a disembark move using the rapid disembark mode.",
+)
+
+
+AGGRESSIVE_ADVANCE_MOVE = 10
+
+
+def _aggressive_advance() -> DatasheetAbilityDescriptor:
+    """The existing transit consumer owns paths, the movement budget binding owns M."""
+    source = "faction-app:world-eaters:datasheet:lord-on-juggernaut"
+    ability_id = f"{WORLD_EATERS_MOUNTED_LORD_ID}:aggressive-advance"
+    transit = (
+        "each time a model in that unit makes a Normal, Advance, Fall Back or Charge move, "
+        "it can move horizontally through terrain features."
+    )
+    text = (
+        "While this model is leading a unit, models in that unit have a Move characteristic "
+        f'of {AGGRESSIVE_ADVANCE_MOVE}" and {transit}'
+    )
+    span = TextSpan(text=text, start=0, end=len(text))
+    clause = RuleClause(
+        clause_id=ability_id + ":terrain",
+        template_id="phase17n:while-leading-unit-effects",
+        source_span=span,
+        trigger=RuleTrigger(
+            RuleTriggerKind.TIMING_WINDOW,
+            span,
+            (
+                RuleParameter("timing_window", "passive_query"),
+                RuleParameter("subject", "living_attached_leader"),
+            ),
+        ),
+        target=RuleTargetSpec(RuleTargetKind.THIS_UNIT, span),
+        effects=(
+            RuleEffectSpec(
+                RuleEffectKind.MOVEMENT_TRANSIT_PERMISSION,
+                TextSpan(text=transit, start=text.index(transit), end=len(text)),
+                (
+                    RuleParameter("permission", "move_horizontally_through_terrain_features"),
+                    RuleParameter("movement_modes", ("normal", "advance", "fall_back", "charge")),
+                    RuleParameter("terrain_features", True),
+                ),
+            ),
+        ),
+        duration=RuleDuration(
+            RuleDurationKind.WHILE_CONDITION_TRUE,
+            span,
+            (RuleParameter("condition", "leading_with_a_bodyguard"),),
+        ),
+    )
+    ir = RuleIR(
+        rule_id=f"{source}:aggressive-advance",
+        source_id=source,
+        normalized_text=text,
+        parser_version="reviewed-v1008",
+        clauses=(clause,),
+    )
+    return _descriptor(
+        ability_id,
+        "Aggressive Advance",
+        source,
+        text,
+        ir,
+        support=CatalogAbilitySupport.GENERIC_RULE_IR,
+    )
+
+
+AGGRESSIVE_ADVANCE = _aggressive_advance()
+
+
+CRUSH_DISTANCE_INCHES = 3
+CRUSH_ALL = _descriptor(
+    f"{WORLD_EATERS_MOUNTED_LORD_ID}:crush-all-who-stand-before-us",
+    "Crush All Who Stand Before Us",
+    AGGRESSIVE_ADVANCE.source_id,
+    "Each time this model's unit is selected to fight, you can use this ability. "
+    "When determining which models in this unit are eligible to fight, any models in it "
+    f'that are within {CRUSH_DISTANCE_INCHES}" of one or more enemy models are eligible to fight. '
+    "When resolving those attacks, such models can target one of those enemy units that is "
+    f'within {CRUSH_DISTANCE_INCHES}" of them and within Engagement Range of their unit.',
 )
 
 

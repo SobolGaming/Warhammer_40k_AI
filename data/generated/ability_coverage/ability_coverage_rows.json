@@ -3452,6 +3452,7 @@
     "datasheet_name": "Maulerfiend",
     "diagnostic_reasons": [],
     "runtime_consumer_ids": [
+      "000002625:crush-all-who-stand-before-us",
       "warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne",
       "warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:rage_fuelled_invigoration",
       "warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:total_carnage",
@@ -5384,6 +5385,7 @@
     "datasheet_name": "Defiler",
     "diagnostic_reasons": [],
     "runtime_consumer_ids": [
+      "000002625:crush-all-who-stand-before-us",
       "warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne",
       "warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:rage_fuelled_invigoration",
       "warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:total_carnage",
@@ -5682,6 +5684,7 @@
     "datasheet_name": "World Eaters",
     "diagnostic_reasons": [],
     "runtime_consumer_ids": [
+      "000002625:crush-all-who-stand-before-us",
       "warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne",
       "warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:rage_fuelled_invigoration",
       "warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:total_carnage",

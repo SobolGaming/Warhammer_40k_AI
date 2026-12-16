@@ -246,7 +246,7 @@
         "faction_interaction_status": "Partial",
         "model_geometry_status": "Full",
         "overall": "Playable",
-        "tests_evidence": "Runtime consumers: `catalog-ir:charge-roll-modifier`, `catalog-ir:hit-roll-modifier`, `catalog-ir:wound-roll-modifier`, `descriptor:destruction-reaction:deadly-demise-resolution`, `descriptor:destruction-reaction:deadly-demise-source`, `warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne`, `warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:rage_fuelled_invigoration`, `warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:total_carnage`, `warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:unbridled_bloodlust:charge_roll`, `warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:weapon-profile-keywords`; coverage artifact only",
+        "tests_evidence": "Runtime consumers: `000002625:crush-all-who-stand-before-us`, `catalog-ir:charge-roll-modifier`, `catalog-ir:hit-roll-modifier`, `catalog-ir:wound-roll-modifier`, `descriptor:destruction-reaction:deadly-demise-resolution`, `descriptor:destruction-reaction:deadly-demise-source`, `warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne`, `warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:rage_fuelled_invigoration`, `warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:total_carnage`, `warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:unbridled_bloodlust:charge_roll`, `warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne:weapon-profile-keywords`; coverage artifact only",
         "wargear_status": "Full",
         "weapon_keyword_status": "Full"
       },

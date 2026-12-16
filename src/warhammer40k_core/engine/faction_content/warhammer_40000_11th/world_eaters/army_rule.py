@@ -5,7 +5,8 @@ from enum import StrEnum
 from itertools import combinations
 from typing import TYPE_CHECKING
 
-from warhammer40k_core.core.modifiers import RollModifier
+from warhammer40k_core.core.datasheet import CatalogAbilitySourceKind
+from warhammer40k_core.core.modifiers import ModifierOperation, ModifierTerm, RollModifier
 from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.core.weapon_ability_sources import grant_weapon_ability
@@ -33,7 +34,10 @@ from warhammer40k_core.engine.effects import (
     EffectExpirationKind,
     PersistingEffect,
 )
-from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
+from warhammer40k_core.engine.enhancement_bearers import (
+    assigned_enhancement_bearer_model_ids,
+    enhancement_bearer_unit,
+)
 from warhammer40k_core.engine.event_log import EventLog, JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.faction_content.common import (
@@ -59,6 +63,7 @@ from warhammer40k_core.engine.rules_unit_effects import (
     rules_unit_effect_applications_from_inventory,
 )
 from warhammer40k_core.engine.rules_units import (
+    RulesUnitView,
     rules_unit_view_by_id,
     rules_unit_views_from_armies,
 )
@@ -66,6 +71,8 @@ from warhammer40k_core.engine.runtime_modifiers import (
     AttackRerollPermissionBinding,
     ChargeRollModifierBinding,
     ChargeRollModifierContext,
+    MovementBudgetModifierBinding,
+    MovementBudgetModifierContext,
     WeaponProfileModifierBinding,
     WeaponProfileModifierContext,
 )
@@ -89,6 +96,12 @@ RAGE_FUELLED_INVIGORATION_HOOK_ID = f"{HOOK_ID}:rage_fuelled_invigoration"
 TOTAL_CARNAGE_HOOK_ID = f"{HOOK_ID}:total_carnage"
 SOURCE_RULE_ID = "phase17f:phase17e:world-eaters:army-rule"
 BLESSINGS_OF_KHORNE_SOURCE_ABILITY_ID = "000008428"
+_BLESSINGS_APP_SOURCE = "faction-app:world-eaters:army-rules"
+_DISCIPLE_SOURCE = (
+    "gw-11e-mfm-2026-12:faction:world-eaters:detachment:khorne-daemonkin:"
+    "enhancement:disciple-of-khorne"
+)
+_DISCIPLE_LEADER_SOURCE = f"{_DISCIPLE_SOURCE}:leader"
 WORLD_EATERS_FACTION_ID = "world-eaters"
 WORLD_EATERS_FACTION_KEYWORD = "WORLD EATERS"
 BLESSINGS_OF_KHORNE_EFFECT_KIND = "world_eaters_blessings_of_khorne"
@@ -190,7 +203,74 @@ BLESSING_DEFINITIONS: tuple[BlessingDefinition, ...] = (
 _DEFINITIONS_BY_BLESSING = {definition.blessing: definition for definition in BLESSING_DEFINITIONS}
 
 
+def _leading_move_modifier(context: MovementBudgetModifierContext) -> tuple[ModifierTerm, ...]:
+    """Set the formation's Move before other movement and Advance adjustments."""
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_december_v1008 as december,
+    )
+
+    if not any(
+        context.unit_instance_id == formation.attached_unit_instance_id
+        or context.unit_instance_id in formation.component_unit_instance_ids
+        for army in context.state.army_definitions
+        for formation in army.attached_units
+    ):
+        return ()
+    view = rules_unit_view_by_id(state=context.state, unit_instance_id=context.unit_instance_id)
+    if (
+        view.is_attached_rules_unit
+        and any(c.role == "bodyguard" for c in view.living_components)
+        and any(
+            c.role == "leader"
+            and c.unit.datasheet_id == december.WORLD_EATERS_MOUNTED_LORD_ID
+            and december.AGGRESSIVE_ADVANCE in c.unit.datasheet_abilities
+            for c in view.living_components
+        )
+        and any(m.model_instance_id == context.model_instance_id for m in view.alive_models())
+    ):
+        return (ModifierTerm(ModifierOperation.SET, december.AGGRESSIVE_ADVANCE_MOVE),)
+    return ()
+
+
+def _activation_melee_reach(
+    context: FightActivationAbilityContext,
+) -> FightActivationAbilityOption | None:
+    """Grant proximity for this selection only. The melee resolver checks both ranges."""
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_december_v1008 as december,
+    )
+
+    view = rules_unit_view_by_id(state=context.state, unit_instance_id=context.unit_instance_id)
+    ability = december.CRUSH_ALL
+    if (
+        context.state.current_battle_phase is not BattlePhase.FIGHT
+        or view.owner_player_id != context.player_id
+        or not any(
+            c.unit.datasheet_id == december.WORLD_EATERS_MOUNTED_LORD_ID
+            and ability in c.unit.datasheet_abilities
+            for c in view.living_components
+        )
+    ):
+        return None
+    return FightActivationAbilityOption(
+        hook_id=ability.ability_id,
+        source_id=ability.source_id,
+        ability_id=ability.ability_id,
+        enhancement_id=ability.ability_id,
+        model_proximity_inches=december.CRUSH_DISTANCE_INCHES,
+        replay_payload={
+            "source_rule_id": ability.source_id,
+            "ability_id": ability.ability_id,
+            "unit_instance_id": view.unit_instance_id,
+            "model_proximity_inches": december.CRUSH_DISTANCE_INCHES,
+        },
+    )
+
+
 def runtime_contribution() -> RuntimeContentContribution:
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_december_v1008 as december,
+    )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         world_eaters_faction_pack_2026_09 as wrathful_source,
     )
@@ -216,6 +296,13 @@ def runtime_contribution() -> RuntimeContentContribution:
                 handler=wrathful_presence.driven_reroll,
             ),
         ),
+        movement_budget_modifier_bindings=(
+            MovementBudgetModifierBinding(
+                modifier_id=december.AGGRESSIVE_ADVANCE.ability_id + ":move",
+                source_id=december.AGGRESSIVE_ADVANCE.source_id,
+                handler=_leading_move_modifier,
+            ),
+        ),
         charge_roll_modifier_bindings=(
             ChargeRollModifierBinding(
                 modifier_id=UNBRIDLED_BLOODLUST_CHARGE_MODIFIER_ID,
@@ -224,6 +311,11 @@ def runtime_contribution() -> RuntimeContentContribution:
             ),
         ),
         fight_activation_ability_hook_bindings=(
+            FightActivationAbilityHookBinding(
+                hook_id=december.CRUSH_ALL.ability_id,
+                source_id=december.CRUSH_ALL.source_id,
+                handler=_activation_melee_reach,
+            ),
             FightActivationAbilityHookBinding(
                 hook_id=RAGE_FUELLED_INVIGORATION_HOOK_ID,
                 source_id=SOURCE_RULE_ID,
@@ -711,9 +803,8 @@ def active_blessings_for_unit(
 ) -> tuple[BlessingOfKhorne, ...]:
     _validate_game_state(state)
     unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
-    if not any(
-        _unit_has_blessings_of_khorne(component.unit) for component in unit.rules_present_components
-    ):
+    army = _world_eaters_army_for_player(state, player_id=unit.owner_player_id)
+    if not rules_unit_has_blessings(unit, army):
         return ()
     overlays = _archslaughterer_grants(state, player_id=unit.owner_player_id)
     if overlays and rules_unit_effect_applications_from_inventory(
@@ -1030,10 +1121,67 @@ def eligible_blessings_unit_ids_for_army(army: ArmyDefinition) -> tuple[str, ...
     return tuple(
         unit.unit_instance_id
         for unit in rules_unit_views_from_armies(armies=(army,))
-        if any(
-            _unit_has_blessings_of_khorne(component.unit)
-            for component in unit.rules_present_components
-        )
+        if rules_unit_has_blessings(unit, army)
+    )
+
+
+def rules_unit_has_blessings(view: RulesUnitView, army: ArmyDefinition | None) -> bool:
+    """Resolve a rules view against the owning army before applying a Leader grant."""
+    for component in view.rules_present_components:
+        unit = component.unit
+        if (
+            len(unit.own_models) == 1
+            and _DISCIPLE_SOURCE in unit.own_models[0].keyword_assignment.source_ids
+        ):
+            if (
+                army is None
+                or view.owner_player_id != army.player_id
+                or not _disciple_has_blessings(unit, army)
+            ):
+                continue
+            # The bearer retains its own ability. Only the authenticated Leader
+            # link can carry that ability to a bodyguard (December FAQ, p. 9).
+            if not view.is_attached_rules_unit:
+                return True
+            formation = view.attached_unit
+            if (
+                component.role == "leader"
+                and formation is not None
+                and unit.unit_instance_id in formation.leader_unit_instance_ids
+                and _DISCIPLE_LEADER_SOURCE in formation.attachment_source_ids
+            ):
+                return True
+            continue
+        if _unit_has_blessings_of_khorne(unit):
+            return True
+    return False
+
+
+def _disciple_has_blessings(unit: UnitInstance, army: ArmyDefinition) -> bool:
+    selection = army.detachment_selection
+    if (
+        selection.faction_id != WORLD_EATERS_FACTION_ID
+        or "khorne-daemonkin" not in selection.detachment_ids
+        or "disciple-of-khorne" not in selection.enhancement_ids
+    ):
+        return False
+    if not any(
+        ability.ability_id == BLESSINGS_OF_KHORNE_SOURCE_ABILITY_ID
+        and ability.source_id == _BLESSINGS_APP_SOURCE
+        and ability.source_kind is CatalogAbilitySourceKind.FACTION
+        for ability in unit.datasheet_abilities
+    ):
+        return False
+    # The single-model component must still own the selected roster model.
+    # A retained casualty may remain rules-present after its death.
+    (bearer,) = unit.own_models
+    return bearer.is_alive and any(
+        assignment.source_id == _DISCIPLE_SOURCE
+        and assignment.enhancement_id == "disciple-of-khorne"
+        and assignment.model_profile_id == bearer.model_profile_id
+        and assignment.model_index == 1
+        and enhancement_bearer_unit(army, assignment=assignment) == unit
+        for assignment in army.enhancement_assignments
     )
 
 
