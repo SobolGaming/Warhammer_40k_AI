@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import json
-from dataclasses import replace
+from dataclasses import dataclass, replace
+from hashlib import sha256
 from pathlib import Path
 from typing import cast
 
@@ -13,6 +14,7 @@ from tests.support.cross_worker_fixture_cache import (
 )
 from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.adapters.projection import GameViewPayload
 from warhammer40k_core.ai.canonical_deployment import canonical_deployment_config
 from warhammer40k_core.ai.followthrough_scenario import (
     FOLLOWTHROUGH_DEFINITION_HASH,
@@ -23,37 +25,112 @@ from warhammer40k_core.ai.followthrough_scenario import (
 from warhammer40k_core.ai.player_policy import PlayerDecisionContext, payload_digest
 from warhammer40k_core.ai.preserve_scenario import EXPLOITER_UNIT_ID, SCREEN_UNIT_ID
 from warhammer40k_core.ai.training_admission import TrainingAdmissionError
-from warhammer40k_core.engine.event_log import JsonValue, canonical_json
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.phase import LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
+
+
+@dataclass(frozen=True, slots=True)
+class _EndpointObservation:
+    checkpoint: str
+    record_count: int
+    accepted_records: str
+    views: tuple[str, str]
+
+
+@dataclass(frozen=True, slots=True)
+class _FollowthroughFixture:
+    endpoints: tuple[_EndpointObservation, _EndpointObservation]
+    admission: FollowthroughPairAdmission
+
+
+def _accepted_records(session: LocalGameSession) -> str:
+    return canonical_json(
+        validate_json_value(
+            [record.to_payload() for record in session.lifecycle.decision_controller.records]
+        )
+    )
+
+
+def _player_views(session: LocalGameSession) -> tuple[str, str]:
+    return (
+        canonical_json(session.view(viewer_player_id="player-a")),
+        canonical_json(session.view(viewer_player_id="player-b")),
+    )
+
+
+def _capture_endpoint(session: LocalGameSession) -> dict[str, JsonValue]:
+    return {
+        "checkpoint": canonical_json(session.to_persistence_payload()),
+        "record_count": session.decision_record_count(),
+        "accepted_records": _accepted_records(session),
+        "views": list(_player_views(session)),
+    }
+
+
+def _load_endpoint(raw: JsonValue, *, branch: JsonValue, count: int) -> _EndpointObservation:
+    assert isinstance(raw, dict)
+    assert set(raw) == {"checkpoint", "record_count", "accepted_records", "views"}
+    checkpoint = raw["checkpoint"]
+    records = raw["accepted_records"]
+    views = raw["views"]
+    assert isinstance(checkpoint, str)
+    assert isinstance(records, str)
+    assert type(raw["record_count"]) is int
+    assert raw["record_count"] == count
+    assert isinstance(views, list)
+    assert len(views) == 2
+    first, second = views
+    assert isinstance(first, str)
+    assert isinstance(second, str)
+    assert isinstance(branch, dict)
+    origin = branch["origin"]
+    assert isinstance(origin, dict)
+    assert type(origin["prefix_record_count"]) is int
+    assert origin["prefix_record_count"] == count
+    expected_checkpoint = origin["origin_checkpoint_hash"]
+    assert isinstance(expected_checkpoint, str)
+    # The covered producer strictly verifies the origin before recording this hash.
+    # Comparing fields within its receipt does not authenticate an untrusted cache.
+    if sha256(checkpoint.encode("utf-8")).hexdigest() != expected_checkpoint:
+        raise ValueError("Followthrough cached checkpoint differs from its admitted branch origin.")
+    assert records == canonical_json(branch["accepted_records"])
+    return _EndpointObservation(checkpoint, count, records, (first, second))
 
 
 @pytest.fixture(scope="module")
 def pair(
     tmp_path_factory: pytest.TempPathFactory,
     pytestconfig: pytest.Config,
-) -> tuple[LocalGameSession, LocalGameSession, FollowthroughPairAdmission]:
+) -> _FollowthroughFixture:
     def _build() -> JsonValue:
         stationary, moved = reproduce_followthrough_pair()
         admission = FollowthroughPairAdmission.from_sessions(stationary, moved)
         return {
-            "stationary": stationary.to_persistence_payload(),
-            "moved": moved.to_persistence_payload(),
+            "stationary": _capture_endpoint(stationary),
+            "moved": _capture_endpoint(moved),
             "admission": admission.to_payload(),
         }
 
-    def _restore(
-        raw: JsonValue,
-    ) -> tuple[LocalGameSession, LocalGameSession, FollowthroughPairAdmission]:
-        data = cast(dict[str, JsonValue], raw)
-        return (
-            LocalGameSession.from_persistence_payload(data["stationary"]),
-            LocalGameSession.from_persistence_payload(data["moved"]),
-            rehydrate_payload_receipt(FollowthroughPairAdmission, data["admission"]),
+    def _restore(raw: JsonValue) -> _FollowthroughFixture:
+        assert isinstance(raw, dict)
+        assert set(raw) == {"stationary", "moved", "admission"}
+        admission = raw["admission"]
+        assert isinstance(admission, dict)
+        assert admission["definition_hash"] == FOLLOWTHROUGH_DEFINITION_HASH
+        branches = admission["branches"]
+        assert isinstance(branches, dict)
+        assert set(branches) == {"stationary", "normal_move"}
+        return _FollowthroughFixture(
+            (
+                _load_endpoint(raw["stationary"], branch=branches["stationary"], count=22),
+                _load_endpoint(raw["moved"], branch=branches["normal_move"], count=23),
+            ),
+            rehydrate_payload_receipt(FollowthroughPairAdmission, admission),
         )
 
     return load_or_build_json_fixture(
-        key="followthrough-pair-v1",
+        key="followthrough-pair-observations-v3",
         source_files=(Path(__file__),),
         tmp_path_factory=tmp_path_factory,
         pytestconfig=pytestconfig,
@@ -63,25 +140,23 @@ def pair(
 
 
 def test_matched_exploiter_movement_and_engine_rejected_opponent_shooter(
-    pair: tuple[LocalGameSession, LocalGameSession, FollowthroughPairAdmission],
+    pair: _FollowthroughFixture,
 ) -> None:
-    stationary, moved, admission = pair
+    stationary, moved = pair.endpoints
     assert payload_digest(followthrough_definition()) == FOLLOWTHROUGH_DEFINITION_HASH
-    payload = admission.to_payload()
+    payload = pair.admission.to_payload()
     branches = cast(dict[str, dict[str, JsonValue]], payload["branches"])
-    for name, session, count, screen_action in (
+    for name, endpoint, count, screen_action in (
         ("stationary", stationary, 22, "remain_stationary"),
         ("normal_move", moved, 23, "normal_move"),
     ):
         branch = branches[name]
-        assert session.decision_record_count() == count
-        assert branch["accepted_records"] == [
-            record.to_payload() for record in session.lifecycle.decision_controller.records
-        ]
+        assert endpoint.record_count == count
+        assert canonical_json(branch["accepted_records"]) == endpoint.accepted_records
         assert branch["unobserved_required_routes"] == []
-        context = PlayerDecisionContext.from_view(
-            session.view(viewer_player_id="player-b"), choice_seed=7
-        )
+        view = cast(GameViewPayload, json.loads(endpoint.views[1]))
+        assert view["viewer_player_id"] == "player-b"
+        context = PlayerDecisionContext.from_view(view, choice_seed=7)
         assert context.route.actor_id == "player-b"
         assert context.route.decision_type == "submit_stratagem_target_proposal"
         assert context.route.battle_phase == "movement"
@@ -128,23 +203,22 @@ def test_matched_exploiter_movement_and_engine_rejected_opponent_shooter(
 
 
 def test_pair_json_replay_closed_receipt_and_declined_reaction_continuation(
-    pair: tuple[LocalGameSession, LocalGameSession, FollowthroughPairAdmission],
+    pair: _FollowthroughFixture,
 ) -> None:
-    sessions = pair[:2]
     restored: list[LocalGameSession] = []
-    for index, session in enumerate(sessions):
-        before = canonical_json(session.to_persistence_payload())
-        clone = LocalGameSession.from_persistence_payload(json.loads(before))
-        assert canonical_json(clone.to_persistence_payload()) == before
+    for index, endpoint in enumerate(pair.endpoints):
+        clone = LocalGameSession.from_persistence_payload(json.loads(endpoint.checkpoint))
+        assert canonical_json(clone.to_persistence_payload()) == endpoint.checkpoint
+        assert clone.decision_record_count() == endpoint.record_count
+        assert _accepted_records(clone) == endpoint.accepted_records
+        assert _player_views(clone) == endpoint.views
         assert (
             ReplayRunner.from_payload(clone.replay_artifact(artifact_id=f"followthrough:{index}"))
             .run()
             .reproduced_exactly
         )
-        for actor in ("player-a", "player-b"):
-            assert clone.view(viewer_player_id=actor) == session.view(viewer_player_id=actor)
         restored.append(clone)
-    receipt = pair[2]
+    receipt = pair.admission
     assert (
         FollowthroughPairAdmission.from_payload(
             json.loads(canonical_json(receipt.to_payload())), restored[0], restored[1]
