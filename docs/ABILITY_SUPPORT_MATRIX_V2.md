@@ -265,6 +265,8 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 
 | Hook / consumer | Abilities / rules |
 | --- | --- |
+| `000002625:aggressive-advance:move` | Move |
+| `000002625:crush-all-who-stand-before-us` | Blessings of Khorne<br>Crush All Who Stand Before Us |
 | `40k-app-v1008:emperors-children:elegant-brutes:cacophonic-accompaniment` | Cacophonic Accompaniment |
 | `40k-app-v1008:emperors-children:elegant-brutes:eager-to-kill` | Eager To Kill |
 | `40k-app-v1008:emperors-children:elegant-brutes:frenzied-ferocity` | Frenzied Ferocity |

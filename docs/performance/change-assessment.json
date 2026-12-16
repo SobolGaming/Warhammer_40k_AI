@@ -1133,6 +1133,66 @@
           "after": "1aa7094a700be8a5942eba0e4080bd37470046daf8375dff5f3582a93e98d623"
         }
       }
+    },
+    "docs/CORE_RULES_REMEDIATION_ROADMAP.md": {
+      "before_sha256": "0b7e71a88bc1ee0c8a1010126cc5ccbb0fe1209d038579615f1cebb645b9de34",
+      "after_sha256": "2ec3f0928d000b90cf9c4a16a4b84822d0fce4c0f052c9e84a785b19425a296a",
+      "owners": {
+        "@document": {
+          "before": "0b7e71a88bc1ee0c8a1010126cc5ccbb0fe1209d038579615f1cebb645b9de34",
+          "after": "2ec3f0928d000b90cf9c4a16a4b84822d0fce4c0f052c9e84a785b19425a296a"
+        }
+      }
+    },
+    "data/generated/ability_coverage/ability_coverage_rows.json": {
+      "before_sha256": "9a39774dbe4b138887aee7843ff970cc6eec7ac659e7b6dcd8dbf6af281a858d",
+      "after_sha256": "95c3599d9eb195f9b95354215eca6ff0500a22bd3476239519b57e3f54762857",
+      "owners": {
+        "@document": {
+          "before": "9a39774dbe4b138887aee7843ff970cc6eec7ac659e7b6dcd8dbf6af281a858d",
+          "after": "95c3599d9eb195f9b95354215eca6ff0500a22bd3476239519b57e3f54762857"
+        }
+      }
+    },
+    "data/generated/ability_coverage/ability_support_category_rows.json": {
+      "before_sha256": "e5ec02b494fe92fd8a25e7ba6ecbbadf3fdc392f1d4cb557963b7e68a9947135",
+      "after_sha256": "73e7d936bb0dbc1cb27297747e245673b4cfeef1ea23345f019d003f9e09fc98",
+      "owners": {
+        "@document": {
+          "before": "e5ec02b494fe92fd8a25e7ba6ecbbadf3fdc392f1d4cb557963b7e68a9947135",
+          "after": "73e7d936bb0dbc1cb27297747e245673b4cfeef1ea23345f019d003f9e09fc98"
+        }
+      }
+    },
+    "data/generated/ability_coverage/datasheet_support_rows.json": {
+      "before_sha256": "a5343d45188e019a9a120cc49408afe41ed3f1d5435e46474221ab63aa4a5c69",
+      "after_sha256": "cb35ce743920d0030e5df4eaacda06fb3399baa2bf1dfe7cec7282f5451e5295",
+      "owners": {
+        "@document": {
+          "before": "a5343d45188e019a9a120cc49408afe41ed3f1d5435e46474221ab63aa4a5c69",
+          "after": "cb35ce743920d0030e5df4eaacda06fb3399baa2bf1dfe7cec7282f5451e5295"
+        }
+      }
+    },
+    "data/generated/ability_coverage/maulerfiend_cross_faction_support.json": {
+      "before_sha256": "4a46fc50353ec60c378bbf05bb54f10f1de9a78067b1aa64123043200ab5d2c5",
+      "after_sha256": "1221812547749faa2b334c58f09ee07bbe314573ca8bd057c82b3a8c1508f646",
+      "owners": {
+        "@document": {
+          "before": "4a46fc50353ec60c378bbf05bb54f10f1de9a78067b1aa64123043200ab5d2c5",
+          "after": "1221812547749faa2b334c58f09ee07bbe314573ca8bd057c82b3a8c1508f646"
+        }
+      }
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "before_sha256": "406f0956606a40b1545efb36131ce8ff3d9362f9891951460e679bacf05b9af8",
+      "after_sha256": "c176246b78a727ca0c667eaa48b90382f8a1221ccbd48d854eb95888aed525a6",
+      "owners": {
+        "@document": {
+          "before": "406f0956606a40b1545efb36131ce8ff3d9362f9891951460e679bacf05b9af8",
+          "after": "c176246b78a727ca0c667eaa48b90382f8a1221ccbd48d854eb95888aed525a6"
+        }
+      }
     }
   },
   "rows": {
@@ -1634,6 +1694,65 @@
       "rationale": "Retain the exact paired reconstruction measurements selected by the reviewed runtime and workload changes.",
       "source_obligation": null,
       "unchanged_work": null
+    },
+    "docs/CORE_RULES_REMEDIATION_ROADMAP.md": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the strict Land Raider muster and bearer-specific Fight checks in the Q7 Orders row.",
+      "source_obligation": "Keep the reviewed v1008 World Eaters bindings distinct from conditional ally evidence. Preserve the existing support classifications.",
+      "unchanged_work": "Only the roadmap and generated references change. Source rules, measured workloads, fixtures, runtime and nine paired comparisons keep their measured bytes."
+    },
+    "data/generated/ability_coverage/ability_coverage_rows.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-vyper-source-title-binding"
+      ],
+      "selected_families": [],
+      "rationale": "Reproduce the December World Eaters consumer and test references in ability_coverage_rows.json with the existing support generator.",
+      "source_obligation": "Keep the reviewed v1008 World Eaters bindings distinct from conditional ally evidence. Preserve the existing support classifications.",
+      "unchanged_work": "Only the roadmap and generated references change. Source rules, measured workloads, fixtures, runtime and nine paired comparisons keep their measured bytes."
+    },
+    "data/generated/ability_coverage/ability_support_category_rows.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-vyper-source-title-binding"
+      ],
+      "selected_families": [],
+      "rationale": "Reproduce the December World Eaters consumer and test references in ability_support_category_rows.json with the existing support generator.",
+      "source_obligation": "Keep the reviewed v1008 World Eaters bindings distinct from conditional ally evidence. Preserve the existing support classifications.",
+      "unchanged_work": "Only the roadmap and generated references change. Source rules, measured workloads, fixtures, runtime and nine paired comparisons keep their measured bytes."
+    },
+    "data/generated/ability_coverage/datasheet_support_rows.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemons-mono-god-generated-datasheet-summary",
+        "supported-vyper-source-title-binding"
+      ],
+      "selected_families": [],
+      "rationale": "Reproduce the December World Eaters consumer and test references in datasheet_support_rows.json with the existing support generator.",
+      "source_obligation": "Keep the reviewed v1008 World Eaters bindings distinct from conditional ally evidence. Preserve the existing support classifications.",
+      "unchanged_work": "Only the roadmap and generated references change. Source rules, measured workloads, fixtures, runtime and nine paired comparisons keep their measured bytes."
+    },
+    "data/generated/ability_coverage/maulerfiend_cross_faction_support.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-defiler-generated-owner-locator"
+      ],
+      "selected_families": [],
+      "rationale": "Reproduce the December World Eaters consumer and test references in maulerfiend_cross_faction_support.json with the existing support generator.",
+      "source_obligation": "Keep the reviewed v1008 World Eaters bindings distinct from conditional ally evidence. Preserve the existing support classifications.",
+      "unchanged_work": "Only the roadmap and generated references change. Source rules, measured workloads, fixtures, runtime and nine paired comparisons keep their measured bytes."
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-catalog-and-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Reproduce the December World Eaters consumer and test references in ABILITY_SUPPORT_MATRIX_V2.md with the existing support generator.",
+      "source_obligation": "Keep the reviewed v1008 World Eaters bindings distinct from conditional ally evidence. Preserve the existing support classifications.",
+      "unchanged_work": "Only the roadmap and generated references change. Source rules, measured workloads, fixtures, runtime and nine paired comparisons keep their measured bytes."
     }
   },
   "milestone": "ordinary",
