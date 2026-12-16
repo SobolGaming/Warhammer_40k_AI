@@ -49628,7 +49628,6 @@
         "@module",
         "_arrive",
         "_battle",
-        "_definitions",
         "_fight_choice",
         "_finish_reactive_attack",
         "_pick_reserve",
@@ -49638,6 +49637,18 @@
         "_window_id",
         "test_unleash_wrath_completed_charge_grants_fights_first",
         "test_unleash_wrath_only_after_this_phases_ingress"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-berzerkers-scene-fixture": {
+      "paths": [
+        "tests/factions/world_eaters/december_berzerkers.py"
+      ],
+      "owners": [
+        "@module",
+        "december_berzerkers_definitions"
       ],
       "families": [],
       "mandatory": true,

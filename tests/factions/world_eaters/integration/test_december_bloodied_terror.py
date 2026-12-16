@@ -6,9 +6,7 @@ from typing import cast
 
 import pytest
 from tests.factions.world_eaters.berzerkers_battle_smoke import ContinuationChoices
-from tests.factions.world_eaters.integration.test_december_defiler import (
-    _definitions,  # pyright: ignore[reportPrivateUsage]
-)
+from tests.factions.world_eaters.december_berzerkers import december_berzerkers_definitions
 from tests.support.faction_batch01 import Scene, anchor, events, locate, request, scene, selection
 from tests.support.section04_fixtures import weapon_rows
 from tests.support.section12_fixtures import melee_payload, submit_move
@@ -59,7 +57,7 @@ def test_bloodied_terror_exact_bearer_clause() -> None:
     page = next(p for p in prices.source_audit().observations if p.source_id == PAGE)
     assert page.app_version == "1008"
     assert page.capture_sha256 == "9b2c8c8730a73badd0079dc31c055399072fa28ab9b9577b2233aea4a021a843"
-    wing = _definitions().package.army_catalog.datasheet_by_id(WINGS)
+    wing = december_berzerkers_definitions().package.army_catalog.datasheet_by_id(WINGS)
     ability = next(a for a in wing.abilities if a.ability_id == WINGS + ":bloodied-terror")
     assert (
         ability == december.bindings_from_source_package(prices.faction_package()).bloodied_terror
@@ -80,7 +78,7 @@ def test_bloodied_terror_exact_bearer_clause() -> None:
 
 
 def _scene(*, both: bool) -> Scene:
-    d = _definitions()
+    d = december_berzerkers_definitions()
     s = scene(
         d,
         (selection(d, WINGS, "wing"), selection(d, WINGS, "other")),
@@ -297,7 +295,7 @@ def _sweep(pending: DecisionRequest) -> JsonValue:
 
 
 def test_living_bearer_repeats_only_in_opponents_fight_window() -> None:
-    d = _definitions()
+    d = december_berzerkers_definitions()
     s = scene(
         d,
         (selection(d, WINGS, "wing"),),

@@ -11,10 +11,9 @@ Fights First until turn end, with eligibility and order in 24.13 and 12.04.
 
 import json
 import math
-from dataclasses import replace
-from hashlib import sha256
 
 import pytest
+from tests.factions.world_eaters.december_berzerkers import december_berzerkers_definitions
 from tests.fire_overwatch_helpers import finish_overwatch
 from tests.phase13b_shooting_declaration_helpers import _proposal_from_request
 from tests.support.faction_batch01 import (
@@ -27,10 +26,8 @@ from tests.support.faction_batch01 import (
     selection,
     unit_placement,
 )
-from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section04_fixtures import finish_attacks
 from tests.support.section11_fixtures import propose, witness
-from tools.generate_december_berzerkers_prince import ROSTER
 
 from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.event_stream import EventStreamCursor
@@ -82,11 +79,7 @@ from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
 from warhammer40k_core.engine.reserve_arrival_requirements import reposition_destruction_policy
 from warhammer40k_core.engine.reserves import ReserveKind, ReserveState
 from warhammer40k_core.engine.sequencing import SEQUENCING_DECISION_TYPE
-from warhammer40k_core.engine.tournament import current_tournament_muster
 from warhammer40k_core.geometry.pose import Pose
-from warhammer40k_core.rules.catalog_package import CanonicalCatalogPackage
-from warhammer40k_core.rules.data_package import CatalogVersion, DataPackageId
-from warhammer40k_core.rules.source_catalog import SourceArtifactHash
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_december_v1008 as december,
 )
@@ -95,34 +88,8 @@ OFFER = "select_catalog_setup_reactive_shoot_charge"
 UID = december.WORLD_EATERS_DEFILER_ID
 
 
-def _definitions() -> Section02Definitions:
-    named = current_tournament_muster("berzerkers", army_id="own", player_id="owner")
-    catalog = replace(
-        named.catalog,
-        detachments=tuple(
-            replace(d, force_disposition_ids=(*d.force_disposition_ids, "take-and-hold"))
-            if d.detachment_id == "berzerker-warband"
-            else d
-            for d in named.catalog.detachments
-        ),
-    )
-    return Section02Definitions(
-        CanonicalCatalogPackage(
-            package_id=DataPackageId("fixture", "december-defiler", "v1008"),
-            catalog_version=CatalogVersion("v1008", "2026-12-09"),
-            source_edition="warhammer-40000-11th",
-            source_artifacts=(
-                SourceArtifactHash(ROSTER.name, sha256(ROSTER.read_bytes()).hexdigest()),
-            ),
-            army_catalog=catalog,
-            model_geometries=named.model_geometries,
-        ),
-        0.0,
-    )
-
-
 def _battle(seed_label: str | None = None, *, engaged_control: bool = False) -> Scene:
-    d = _definitions()
+    d = december_berzerkers_definitions()
     wings = december.WORLD_EATERS_WINGED_PRINCE_ID
     own = (selection(d, UID, "walker"),)
     control = selection(d, december.WORLD_EATERS_FOOT_PRINCE_ID, "ordinary")
