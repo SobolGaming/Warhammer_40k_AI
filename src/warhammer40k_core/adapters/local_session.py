@@ -35,6 +35,9 @@ from warhammer40k_core.adapters.replay import submit_replay_record
 from warhammer40k_core.adapters.support_profile import SupportProfilePayload, build_support_profile
 from warhammer40k_core.adapters.viewer_identity import ViewerIdentityError, ViewerIdentityMap
 from warhammer40k_core.core.rng import RandomSource, RandomSourceError, RandomSourcePayload
+from warhammer40k_core.engine.catalog_setup_reactive_charge_move import (
+    is_catalog_setup_reactive_charge_move_request,
+)
 from warhammer40k_core.engine.decision import DiceRollManager
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.decision_request import DecisionError
@@ -461,6 +464,20 @@ class LocalGameSession(AdapterGameSession):
         authoritative_id, identities = self._viewer_submission_map(
             viewer=viewer, request_id=request_id
         )
+        pending = self.lifecycle.pending_decision_request()
+        if (
+            pending is not None
+            and is_catalog_setup_reactive_charge_move_request(pending)
+            and not _setup_charge_client_fields(payload)
+        ):
+            state = self.lifecycle.state
+            if state is None:
+                raise GameLifecycleError("Viewer submission requires a started game.")
+            return LifecycleStatus.invalid(
+                stage=state.stage,
+                message="Unexpected field in setup charge move submission.",
+                payload={"viewer_submission_validation": "unexpected_charge_move_field"},
+            )
         try:
             authoritative_payload = identities.resolve(payload)
         except ViewerIdentityError as exc:
@@ -653,6 +670,40 @@ def _validate_viewer_player_id(
     if viewer not in state.player_ids:
         raise GameLifecycleError("viewer_player_id must be a player in this game.")
     return viewer
+
+
+# Only client-authored fields in ChargeMoveProposalPayload and its optional path.
+# Required values, legality and identities remain with the normal validators.
+_SETUP_CHARGE_FIELDS = {
+    "proposal": frozenset(
+        {
+            "proposal_request_id",
+            "proposal_kind",
+            "unit_instance_id",
+            "movement_phase_action",
+            "movement_mode",
+            "charge_target_unit_instance_ids",
+            "witness",
+        }
+    ),
+    "witness": frozenset({"model_paths"}),
+    "model_paths": frozenset({"model_id", "poses"}),
+    "poses": frozenset({"position", "facing"}),
+    "position": frozenset({"x", "y", "z"}),
+    "facing": frozenset({"degrees"}),
+}
+
+
+def _setup_charge_client_fields(value: JsonValue, parent: str = "proposal") -> bool:
+    if isinstance(value, list):
+        return all(_setup_charge_client_fields(item, parent) for item in value)
+    if isinstance(value, dict):
+        allowed = _SETUP_CHARGE_FIELDS.get(parent)
+        return allowed is not None and all(
+            key in allowed and _setup_charge_client_fields(child, key)
+            for key, child in value.items()
+        )
+    return True
 
 
 def _lifecycle_payload_copy(lifecycle: GameLifecycle) -> GameLifecyclePayload:

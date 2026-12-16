@@ -3,15 +3,14 @@
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.factions.world_eaters.berzerkers_battle_smoke import ContinuationChoices
 from tests.factions.world_eaters.cult_of_blood_battle_smoke import SETUP, assert_exact_replay
+from tests.factions.world_eaters.vehicle_zerkers import config_for_vehicles
 from tests.movement_submission_helpers import straight_line_witness_for_unit
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
-from warhammer40k_core.core.ruleset_descriptor import MovementMode, RulesetDescriptor
+from warhammer40k_core.core.ruleset_descriptor import MovementMode
 from warhammer40k_core.core.weapon_profiles import AbilityKind
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
-from warhammer40k_core.engine.game_state import GameConfig
-from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.movement_keyword_effects import movement_keywords_granted_by_effects
 from warhammer40k_core.engine.movement_proposals import (
     MOVEMENT_PROPOSAL_DECISION_TYPE,
@@ -21,46 +20,11 @@ from warhammer40k_core.engine.movement_proposals import (
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage, LifecycleStatusKind
 from warhammer40k_core.engine.phases.movement import MovementPhaseActionKind
 from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
-from warhammer40k_core.engine.tournament import current_tournament_muster
 from warhammer40k_core.engine.weapon_abilities import weapon_ability_int_value
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_brazen_butchers_v995 as brazen,
 )
-
-LAYOUT = "purge-the-foe-vs-purge-the-foe-layout-2"
-
-
-def config_for_vehicles() -> GameConfig:
-    first, second = (
-        current_tournament_muster(
-            "vehicle-zerkers", army_id="vehicles-" + side, player_id="player-" + side
-        )
-        for side in ("a", "b")
-    )
-    return GameConfig(
-        game_id="vehicle-zerkers",
-        private_rng_seed="b4" * 32,
-        ruleset_descriptor=RulesetDescriptor.warhammer_40000_eleventh_chapter_approved_2026_27(
-            descriptor_version="world-eaters-v1008"
-        ),
-        army_catalog=first.catalog,
-        model_geometries=first.model_geometries,
-        army_muster_requests=(first.request, second.request),
-        player_ids=("player-a", "player-b"),
-        turn_order=("player-a", "player-b"),
-        fixed_secondary_mission_ids=("assassination", "bring_it_down", "cleanse"),
-        mission_setup=MissionSetup.from_mission_pack(
-            mission_pack=first.mission_pack,
-            mission_pool_entry_id=f"mission-{LAYOUT}",
-            terrain_layout_id=LAYOUT,
-            attacker_player_id="player-a",
-            attacker_force_disposition_id="purge-the-foe",
-            defender_player_id="player-b",
-            defender_force_disposition_id="purge-the-foe",
-        ),
-    )
-
 
 RAIDER = "vehicles-a:chaos-land-raider"
 TRAIL = "use-stratagem:trail-of-destruction:target:" + RAIDER

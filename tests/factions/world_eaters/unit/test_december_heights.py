@@ -24,6 +24,8 @@ _EVIDENCE = Path("data/source_audits/world_eaters_2026_12/geometry.json")
 _ESTIMATES = {
     "000002622:kharn-the-betrayer-epic-hero": 48,
     "000002623:lord-invocatus-epic-hero": 90,
+    "000002624:daemon-prince-of-khorne": 80,
+    "000002625:lord-on-juggernaut": 85,
     "000002627:khorne-berzerkers": 40,
     "000002628:dishonoured": 45,
     "000002628:jakhal-pack-leader": 32,
@@ -31,9 +33,11 @@ _ESTIMATES = {
     "000002630:eightbound": 52,
     "000002631:exalted-eightbound": 55,
     "000002640:chaos-rhino": 75,
+    "000002757:daemon-prince-of-khorne-with-wings": 127,
     "000004076:blood-herald": 44,
     "000004076:goremongers": 38,
     "000004103:slaughterbound": 58,
+    "000004207:defiler": 120,
 }
 _RETAINED = {
     "000002621:angron-epic-hero": 175,
@@ -139,13 +143,9 @@ def test_estimates_cover_current_unit_ids_without_admitting_missing_geometry() -
         "chaos-predator-destructor": 78,
         "chaos-spawn": 60,
         "chaos-terminators": 48,
-        "daemon-prince-of-khorne": 80,
-        "daemon-prince-of-khorne-with-wings": 127,
-        "defiler": 120,
         "helbrute": 80,
         "heldrake": 130,
         "khorne-lord-of-skulls": 180,
-        "lord-on-juggernaut": 85,
         "master-of-executions": 48,
         "maulerfiend": 115,
     }

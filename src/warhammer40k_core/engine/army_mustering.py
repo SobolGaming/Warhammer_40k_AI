@@ -15,7 +15,7 @@ from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRe
 from warhammer40k_core.core.ruleset import RulesetError, RulesetId, RulesetIdPayload
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine import attachment_mustering_validation as _attachment_mustering
-from warhammer40k_core.engine import roster_points
+from warhammer40k_core.engine import list_validation, roster_points
 from warhammer40k_core.engine.attached_unit_formation import (
     AttachedUnitFormation,
     AttachedUnitFormationPayload,
@@ -1211,8 +1211,13 @@ def muster_army(
         catalog=catalog, request=request, model_geometries=model_geometries
     )
     assert_construction_legal(roster_legality_report)
-    if request.roster_legality_required:
+    access = list_validation.default_datasheet_faction_access_registry().selected_ally_access(
+        faction, selected_detachments
+    )
+    if request.roster_legality_required or access:
         roster_legality_report.assert_legal()
+    for policy in access:
+        resolved_units = policy.apply_validated_conversion(request, resolved_units)
     resolved_units = apply_warlord_keyword_if_selected(
         request=request,
         units=resolved_units,
@@ -1406,6 +1411,17 @@ def validate_roster_legality(
         enhancement_limit=policy.enhancement_limit,
         violations=violations,
     )
+    for access in list_validation.default_datasheet_faction_access_registry().selected_ally_access(
+        faction, detachments
+    ):
+        violations.extend(
+            RosterLegalityViolation(
+                violation_code=code, message=message, source_id=access.source_id
+            )
+            for code, message in access.admission_failures(
+                catalog, request, datasheets_by_selection_id
+            )
+        )
     _append_daemonic_pact_violations(
         request=request,
         faction=faction,
@@ -2420,6 +2436,10 @@ def _append_dedicated_transport_manifest_violations(
     datasheets_by_selection_id: dict[str, DatasheetDefinition],
     violations: list[RosterLegalityViolation],
 ) -> None:
+    from warhammer40k_core.engine.faction_content.starting_transport_profiles import (
+        optional_starting_transport_profile,
+    )
+
     manifest_by_transport_id = {
         manifest.transport_unit_selection_id: manifest
         for manifest in request.dedicated_transport_manifests
@@ -2461,11 +2481,21 @@ def _append_dedicated_transport_manifest_violations(
                     source_id=manifest.source_id,
                 )
             )
-        if not datasheet_has_keyword(transport_datasheet, "DEDICATED TRANSPORT"):
+        # Core 18.01 distinguishes the permission to start aboard any eligible
+        # Transport from the obligation to fill a Dedicated Transport. The
+        # existing manifest wire format carries both predeclared cargo lists.
+        if not datasheet_has_keyword(transport_datasheet, "DEDICATED TRANSPORT") and not (
+            request.roster_legality_required
+            and manifest.embarked_unit_selection_ids
+            and datasheet_has_keyword(transport_datasheet, "TRANSPORT")
+            and manifest.source_id == manifest.capacity_profile.source_id
+            and manifest.capacity_profile
+            == optional_starting_transport_profile(catalog, transport_datasheet.datasheet_id)
+        ):
             violations.append(
                 RosterLegalityViolation(
                     violation_code="transport_manifest_dedicated_transport_required",
-                    message="DedicatedTransportManifest requires a DEDICATED TRANSPORT unit.",
+                    message="Starting cargo requires a Dedicated Transport or approved profile.",
                     unit_selection_id=manifest.transport_unit_selection_id,
                     source_id=manifest.source_id,
                 )

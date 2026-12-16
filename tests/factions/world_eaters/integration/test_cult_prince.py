@@ -1,4 +1,4 @@
-"""Current MFM Cult assignments on the provisional foot Prince used by test_december_prince."""
+"""Cult assignments on the ordinary December foot Prince with provisional height."""
 
 from dataclasses import replace
 
@@ -11,12 +11,6 @@ from tests.factions.world_eaters.cult_of_blood_battle_smoke import (
     config_for_cult,
     cult_deployment_pose,
 )
-from tests.factions.world_eaters.unit.vessels_enhancements_scenarios import (
-    FOOT,
-    build_prince_rows,
-    build_v995_roster,
-    build_vessels_package,
-)
 from tests.psychic_modifier_helpers import pending_request
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
@@ -28,17 +22,19 @@ from warhammer40k_core.engine.army_mustering import (
     muster_army,
     validate_roster_legality,
 )
-from warhammer40k_core.engine.army_points import catalog_with_mfm_points
 from warhammer40k_core.engine.enhancement_effects import restore_mustered_enhancement_grants
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.cult_of_blood import (  # noqa: E501
     reactions,
     rule,
 )
+from warhammer40k_core.engine.list_validation import UnitMusterSelection
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.player_army_list import (
+    PlayerArmyListUnit,
     army_muster_request_from_player_army_list,
     player_army_list_from_json_bytes,
 )
+from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     mfm_2026_12 as prices,
@@ -49,6 +45,8 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_december_v1008 as december,
 )
+
+FOOT = december.WORLD_EATERS_FOOT_PRINCE_ID
 
 
 def _prince_pose(index: int, player: str, model: str) -> Pose:
@@ -91,52 +89,26 @@ def _choose_idol(session: LocalGameSession) -> None:
 
 
 def test_cult_prince_uses_december_price_grants_and_bearer_restrictions() -> None:
-    # Reuse the existing provisional sculpt and profiles only. Reprice both armies below.
-    old = build_v995_roster()
-    rows = build_prince_rows(old)
-    package = build_vessels_package(old, rows)
-    bindings = december.bindings_from_source_package(prices.faction_package())
-    bound = bindings.bind_catalog(package.army_catalog)
-    prince = bound.datasheet_by_id(FOOT)
     config = config_for_cult()
-    base = config.army_catalog
-    assert base is not None
-    catalog = catalog_with_mfm_points(
-        catalog=replace(
-            base,
-            datasheets=(*base.datasheets, prince),
-            wargear=(
-                *base.wargear,
-                *(w for w in bound.wargear if w.wargear_id.startswith(FOOT + ":")),
-            ),
-            detachments=tuple(
-                replace(d, unit_datasheet_ids=(*d.unit_datasheet_ids, FOOT))
-                if d.detachment_id == cult.DETACHMENT
-                else d
-                for d in base.detachments
-            ),
-        ),
-        faction_id=cult.FACTION,
-        source_package=prices.source_package(),
-    )
-    (leader,) = (u for u in rows if u.selection.datasheet_id == FOOT)
-    (profile,) = leader.selection.model_profile_selections
-    (geometry,) = (
-        g for g in package.model_geometries if g.model_profile_id == profile.model_profile_id
-    )
-    assert config.model_geometries is not None
-    geometries = (*config.model_geometries, geometry)
+    catalog = config.army_catalog
+    assert catalog is not None
+    geometries = config.model_geometries
+    assert geometries is not None
+    (prince,) = catalog.datasheet_by_id(FOOT).model_profiles
+    profile = ModelProfileSelection(prince.model_profile_id, 1)
+    selection_id = "daemon-prince-of-khorne"
     roster = player_army_list_from_json_bytes(prices.roster_bytes("berzerkers"))
     (escort,) = (u for u in roster.units if u.selection.unit_selection_id == "jakhals")
     faction = prices.source_package().faction_by_id(cult.FACTION)
     (detachment,) = (d for d in faction.detachments if d.detachment_id == cult.DETACHMENT)
-    (cost,) = (u for u in faction.units if u.unit_id == leader.selection.unit_selection_id)
+    (cost,) = (u for u in faction.units if u.unit_id == selection_id)
     points = cost.cost_brackets[0].rows[0].points
     assert points == 180
+    leader = PlayerArmyListUnit(UnitMusterSelection(selection_id, FOOT, (profile,)), points)
     requests: list[ArmyMusterRequest] = []
     for side, key in (("a", cult.CHOSEN), ("b", cult.FORM)):
         (upgrade,) = (e for e in detachment.enhancements if e.enhancement_id == key)
-        selection = leader.selection.unit_selection_id
+        selection = selection_id
         model = profile.model_profile_id
         army = replace(
             roster,
@@ -187,7 +159,7 @@ def test_cult_prince_uses_december_price_grants_and_bearer_restrictions() -> Non
             ),
         )
         report = validate_roster_legality(
-            catalog=base, request=invalid, model_geometries=config.model_geometries
+            catalog=catalog, request=invalid, model_geometries=config.model_geometries
         )
         assert {(v.violation_code, v.unit_selection_id) for v in report.violations} == {
             ("epic_hero_enhancement_forbidden", "angron")
@@ -205,7 +177,7 @@ def test_cult_prince_uses_december_price_grants_and_bearer_restrictions() -> Non
     state = session.lifecycle.state
     assert state is not None
     for definition, expected in zip(state.army_definitions, (10, 11), strict=True):
-        unit = definition.unit_by_id(f"{definition.army_id}:{leader.selection.unit_selection_id}")
+        unit = definition.unit_by_id(f"{definition.army_id}:{selection_id}")
         (bearer,) = unit.own_models
         assert "MONSTER" in bearer.keywords
         assert "EPIC HERO" not in bearer.keywords

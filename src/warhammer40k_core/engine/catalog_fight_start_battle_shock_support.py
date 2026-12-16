@@ -8,6 +8,8 @@ from warhammer40k_core.rules.fight_start_battle_shock_parser import (
     FIGHT_START_BATTLE_SHOCK_TRIGGER,
     FIGHT_START_BEARER_AURA_BATTLE_SHOCK_TEMPLATE,
     FIGHT_START_BEARER_AURA_TARGET,
+    FIGHT_START_BEARER_ENGAGEMENT_TARGET,
+    FIGHT_START_BEARER_ENGAGEMENT_TEMPLATE,
 )
 from warhammer40k_core.rules.rule_ir import (
     RuleClause,
@@ -26,6 +28,7 @@ class FightStartBattleShockSpec:
     below_half_strength_delta: int
     bearer_range_inches: int | None = None
     excluded_keywords: tuple[str, ...] = ()
+    individual_bearer: bool = False
 
 
 def fight_start_battle_shock_spec(clause: RuleClause) -> FightStartBattleShockSpec | None:
@@ -58,6 +61,12 @@ def fight_start_battle_shock_spec(clause: RuleClause) -> FightStartBattleShockSp
         and delta in {0, -1}
     ):
         return FightStartBattleShockSpec(below_half_strength_delta=delta)
+    if (
+        clause.template_id == FIGHT_START_BEARER_ENGAGEMENT_TEMPLATE
+        and parameters == dict(FIGHT_START_BEARER_ENGAGEMENT_TARGET)
+        and delta == -1
+    ):
+        return FightStartBattleShockSpec(below_half_strength_delta=delta, individual_bearer=True)
     distance = parameters.get("distance_inches")
     exclusions = parameters.get("excluded_keywords")
     if (

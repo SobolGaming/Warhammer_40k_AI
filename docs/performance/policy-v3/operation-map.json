@@ -49490,6 +49490,413 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "queue7-december-ally-identity-and-conversion": {
+      "paths": [
+        "src/warhammer40k_core/engine/datasheet_faction_access.py"
+      ],
+      "owners": [
+        "@module",
+        "ConversionCapDisposition",
+        "DatasheetFactionAccessRegistry",
+        "DatasheetFactionAccessRegistry.__post_init__",
+        "DatasheetFactionAccessRegistry.claims_ally",
+        "DatasheetFactionAccessRegistry.selected_ally_access",
+        "DetachmentAllyAccess",
+        "DetachmentAllyAccess.__post_init__",
+        "DetachmentAllyAccess.admission_failures",
+        "DetachmentAllyAccess.apply_validated_conversion",
+        "DetachmentAllyAccess.claims"
+      ],
+      "families": [
+        "reconstruction",
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-december-activated-melee-reach": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py"
+      ],
+      "owners": [
+        "_activation_melee_reach"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-december-leader-movement": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py"
+      ],
+      "owners": [
+        "_leading_move_modifier"
+      ],
+      "families": [
+        "movement"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-december-attached-blessings": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py"
+      ],
+      "owners": [
+        "_disciple_has_blessings",
+        "_rules_unit_has_blessings"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "movement"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-december-disciple-ally-subtotal": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/disciple.py"
+      ],
+      "owners": [
+        "@module",
+        "disciple_cap_disposition"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-december-detachment-ally-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/list_validation.py"
+      ],
+      "owners": [
+        "validate_detachment_selection",
+        "validate_unit_selection_for_army"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-december-aggressive-advance-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_aggressive_advance.py"
+      ],
+      "owners": [
+        "@module",
+        "_attempt",
+        "_definitions",
+        "_start",
+        "test_crush_selection_extends_only_engaged_targets_for_one_activation",
+        "test_formation_crosses_at_ten_inches_and_replays",
+        "test_invalid_moves_and_living_leader_scope"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-bloodied-terror-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_bloodied_terror.py"
+      ],
+      "owners": [
+        "@module",
+        "_check_history",
+        "_check_invalid_sources",
+        "_scene",
+        "_sweep",
+        "test_bloodied_terror_exact_bearer_clause",
+        "test_each_living_engaged_bearer_tests_once",
+        "test_living_bearer_repeats_only_in_opponents_fight_window"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-defiler-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_defiler.py"
+      ],
+      "owners": [
+        "@module",
+        "_arrive",
+        "_battle",
+        "_definitions",
+        "_fight_choice",
+        "_finish_reactive_attack",
+        "_pick_reserve",
+        "_reaction_views",
+        "_resolve_claws",
+        "_viewer_charge",
+        "_window_id",
+        "test_unleash_wrath_completed_charge_grants_fights_first",
+        "test_unleash_wrath_only_after_this_phases_ingress"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-great-cleaver-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_great_cleaver.py"
+      ],
+      "owners": [
+        "@module",
+        "_cleaver",
+        "_declare",
+        "_fight",
+        "_wounds",
+        "test_great_cleaver_strike",
+        "test_great_cleaver_sweep_excludes_simultaneous_strike"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-jakhals-slaughterbound-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_jakhals_slaughterbound.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_melee_damage",
+        "_assert_sources",
+        "_assert_takeover",
+        "_combat_deployment",
+        "_config",
+        "_normal_move",
+        "_pose",
+        "_profile",
+        "test_possessed_lord_deals_mortal_wounds_in_melee",
+        "test_ravaged_and_possessed_lord"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-kharn-return-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_kharn_return.py"
+      ],
+      "owners": [
+        "@module",
+        "_config",
+        "_pose",
+        "_volley",
+        "test_kharn_returns_after_ectoplasma_volley_and_replays"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-lord-of-skulls-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_lord_of_skulls.py"
+      ],
+      "owners": [
+        "@module",
+        "_check_card",
+        "_check_threshold",
+        "_config",
+        "_damage",
+        "_pose",
+        "_reach",
+        "_volley",
+        "test_lord_of_skulls_damaged_control_and_skullhurler"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-maulerfiend-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_maulerfiend.py"
+      ],
+      "owners": [
+        "_check_talons",
+        "test_vehicle_zerkers_talons_and_savage_exaltation_between_melee_pools"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-swooping-predator-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_swooping_predator.py"
+      ],
+      "owners": [
+        "@module",
+        "_bridge",
+        "_definitions",
+        "_move",
+        "_start",
+        "test_exact_december_move_window",
+        "test_no_offer_after_non_crossing_or_advance",
+        "test_normal_move_over_monster_optional_six_dice"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-daemonkin-admission-prototype-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_daemonkin_admission_prototype.py"
+      ],
+      "owners": [
+        "@module",
+        "_blessings_session",
+        "_charge_bonus",
+        "_codes",
+        "_data",
+        "_equivalent_components",
+        "_geometry",
+        "_owner_request",
+        "_request",
+        "_shell",
+        "catalog",
+        "test_attached",
+        "test_attachment_requires_specific_grant_and_target",
+        "test_bearer_needs_native_source_and_exact_payment",
+        "test_cap",
+        "test_daemonkin_text_matches_do_not_admit_incompatible_profiles",
+        "test_disciple_exclusion_requires_exact_origin_and_ledger",
+        "test_disciple_owner_v1008_strike_force_cap",
+        "test_disciple_round_activation_charge_and_expiry",
+        "test_invalid_blessing_or_attachment_cannot_extend_to_allies",
+        "test_ledger_cannot_discount_away_overage",
+        "test_lookalike_sheet_and_detachment_denied",
+        "test_matching_id_native_daemons_profile_cannot_substitute",
+        "test_native_muster_unchanged",
+        "test_no_binding_no_admission",
+        "test_ordinary_catalog_daemonkin_source_boundary",
+        "test_owner_v1008_strike_force_cap_negative",
+        "test_requires_detachment_and_army_faction",
+        "test_synthetic_equivalent_components_reprice_and_keep_bearers_distinct",
+        "test_unbound_conversion_remains_unresolved",
+        "test_warlord_independent_of_attachment"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-defiler-points-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_defiler_points.py"
+      ],
+      "owners": [
+        "@module",
+        "_walker",
+        "test_defiler_repeat_cost_and_both_paid_slots_in_ordinary_muster"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-kharn-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_kharn.py"
+      ],
+      "owners": [
+        "@module",
+        "test_attached_kharn_first_destruction_only"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-land-raider-manifest-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_land_raider_manifest.py"
+      ],
+      "owners": [
+        "@module",
+        "test_dedicated_rhino_still_requires_a_manifest_even_when_declared_empty",
+        "test_optional_manifest_through_strict_vehicle_muster",
+        "test_optional_transport_rejects_invalid_cargo_and_untrusted_capacity"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-native-profiles-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_native_profiles.py"
+      ],
+      "owners": [
+        "@module",
+        "_retained",
+        "test_december_native_profile_reuse_boundaries",
+        "test_ordinary_lord_and_winged_prince_in_december_berzerkers",
+        "test_ordinary_prince_in_december_berzerkers_with_provisional_height"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-vehicle-variant-admission-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_vehicle_variant_admission.py"
+      ],
+      "owners": [
+        "@module",
+        "_equip",
+        "_muster",
+        "test_december_alternate_guns_retain_card_stats_and_range_bonuses",
+        "test_december_vehicle_conflicting_replacements_rejected",
+        "test_december_vehicle_loadouts_keep_prices_equipment_and_bearers",
+        "test_december_vehicle_repeat_prices_and_stale_declared_costs"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-vehicle-zerkers-proof": {
+      "paths": [
+        "tests/factions/world_eaters/vehicle_zerkers.py"
+      ],
+      "owners": [
+        "@module",
+        "config_for_vehicles"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-reaction-projection-proof": {
+      "paths": [
+        "tests/infrastructure/adapters/test_reaction_projection.py"
+      ],
+      "owners": [
+        "@module",
+        "test_reaction_projection_keeps_other_fields_and_rejects_unknown_authority"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-berzerkers-catalog-generation": {
+      "paths": [
+        "tools/generate_december_berzerkers_prince.py"
+      ],
+      "owners": [
+        "@module",
+        "Card",
+        "Card.page",
+        "Card.profile",
+        "_sculpts",
+        "generate",
+        "main"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

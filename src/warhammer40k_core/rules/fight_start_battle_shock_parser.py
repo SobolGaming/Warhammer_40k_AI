@@ -19,6 +19,17 @@ from warhammer40k_core.rules.rule_ir import (
 
 FIGHT_START_BATTLE_SHOCK_TEMPLATE = "phase17c:fight-start-engaged-enemy-battle-shock"
 FIGHT_START_BEARER_AURA_BATTLE_SHOCK_TEMPLATE = "phase17c:fight-start-bearer-aura-battle-shock"
+FIGHT_START_BEARER_ENGAGEMENT_TEMPLATE = "phase17c:fight-start-bearer-engagement-battle-shock"
+FIGHT_START_BEARER_ENGAGEMENT_TARGET = (
+    ("scope", "each_enemy_unit"),
+    ("range", "engagement_range"),
+    ("anchor", "bearer_model"),
+)
+_BEARER_ENGAGEMENT_RULE = (
+    "At the start of the Fight phase, each enemy unit within Engagement Range of this model "
+    "must take a Battle-shock test, subtracting 1 from that test if that enemy unit is "
+    "Below Half-strength."
+)
 FIGHT_START_BATTLE_SHOCK_TRIGGER = (("edge", "start"), ("phase", "fight"))
 FIGHT_START_BATTLE_SHOCK_TARGET = (
     ("scope", "each_enemy_unit"),
@@ -41,6 +52,20 @@ _ENGAGED_RULE = re.compile(
     r"(?P<penalty>, subtracting 1 from the result if that enemy unit is Below Half-strength)?\.",
     re.IGNORECASE,
 )
+
+
+def compile_fight_start_bearer_engagement(
+    *, source_id: str, normalized_text: str
+) -> tuple[RuleClause, ...] | None:
+    if normalized_text != _BEARER_ENGAGEMENT_RULE:
+        return None
+    return _compile(
+        source_id=source_id,
+        normalized_text=normalized_text,
+        template_id=FIGHT_START_BEARER_ENGAGEMENT_TEMPLATE,
+        target_parameters=FIGHT_START_BEARER_ENGAGEMENT_TARGET,
+        delta=-1,
+    )
 
 
 def compile_fight_start_engaged_enemy_battle_shock(

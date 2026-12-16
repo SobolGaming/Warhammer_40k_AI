@@ -20,7 +20,7 @@ from warhammer40k_core.core.keyword_membership import keyword_inventory_contains
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.core.wargear import Wargear
 from warhammer40k_core.engine.faction_content.datasheet_faction_access import (
-    default_datasheet_faction_access_registry,
+    default_datasheet_faction_access_registry as default_datasheet_faction_access_registry,
 )
 from warhammer40k_core.engine.list_validation_errors import ListValidationError
 from warhammer40k_core.engine.scaled_wargear_limits import (
@@ -482,6 +482,7 @@ def validate_detachment_selection(
         _catalog_detachment_by_id(catalog, detachment_id)
         for detachment_id in selection.detachment_ids
     )
+    default_datasheet_faction_access_registry().selected_ally_access(faction, detachments)
     detachment_point_costs: list[int] = []
     canonical_ids = [row.canonical_detachment_id for row in detachments]
     if len(set(canonical_ids)) != len(canonical_ids):
@@ -609,6 +610,16 @@ def validate_unit_selection_for_army(
     if type(faction) is not FactionDefinition:
         raise ListValidationError("faction must be a FactionDefinition.")
     datasheet = _catalog_datasheet_by_id(catalog, selection.datasheet_id)
+    registry = default_datasheet_faction_access_registry()
+    if registry.claims_ally(faction, datasheet):
+        owner, detachments = validate_detachment_selection(
+            catalog=catalog, selection=detachment_selection, battle_size=battle_size
+        )
+        if owner != faction or not any(
+            datasheet in row.members for row in registry.selected_ally_access(owner, detachments)
+        ):
+            raise ListValidationError("Allied datasheet lacks exact selected detachment access.")
+        return datasheet
     shares_selected_faction = bool(
         set(datasheet.keywords.faction_keywords).intersection(faction.faction_keywords)
     )
@@ -634,7 +645,7 @@ def validate_unit_selection_for_army(
         datasheet=datasheet,
         faction=faction,
     )
-    source_bound_faction_access_allowed = default_datasheet_faction_access_registry().allows(
+    source_bound_faction_access_allowed = registry.allows(
         datasheet=datasheet,
         faction=faction,
     )
@@ -654,28 +665,9 @@ def validate_unit_selection_for_army(
         and not shadow_legion_thralls_allowed
     ):
         raise ListValidationError("UnitMusterSelection datasheet is not legal for faction.")
-    _selected_faction, detachments = validate_detachment_selection(
-        catalog=catalog,
-        selection=detachment_selection,
-        battle_size=battle_size,
+    validate_detachment_selection(
+        catalog=catalog, selection=detachment_selection, battle_size=battle_size
     )
-    allowed_datasheet_ids = {
-        datasheet_id for detachment in detachments for datasheet_id in detachment.unit_datasheet_ids
-    }
-    if (
-        datasheet.datasheet_id not in allowed_datasheet_ids
-        and not shares_selected_faction
-        and not daemonic_pact_allowed
-        and not dreadblades_allowed
-        and not cult_of_dark_gods_allowed
-        and not drukhari_corsairs_allowed
-        and not freeblades_allowed
-        and not source_bound_faction_access_allowed
-        and not shadow_legion_thralls_allowed
-    ):
-        raise ListValidationError(
-            "UnitMusterSelection datasheet is not provided by selected detachments."
-        )
     return datasheet
 
 

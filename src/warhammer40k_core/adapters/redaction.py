@@ -1036,7 +1036,10 @@ def _without_internal_authority_commitments(value: JsonValue) -> JsonValue:
         return {
             key: _without_internal_authority_commitments(nested)
             for key, nested in value.items()
-            if key
+            # Reaction continuation belongs to the authoritative queue. Viewers
+            # join the window by its projected ID and submit the issued request.
+            if key != "resume_token"
+            and key
             not in (
                 _INTERNAL_MODEL_DESTRUCTION_AUTHORITY_KEYS
                 | _INTERNAL_PSYCHIC_AUTHORITY_KEYS
