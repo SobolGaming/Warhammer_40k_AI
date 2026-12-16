@@ -249,10 +249,10 @@ def test_unleash_wrath_only_after_this_phases_ingress() -> None:
     game = s.session
     step = _pick_reserve(game)
     before = game.to_persistence_payload()
-    for extra in (0.01, 0.0):
+    for extra in (0.01, -3.99, 0.0):
         game = LocalGameSession.from_persistence_payload(before)
         end = _arrive(s, game, step, extra)
-        if extra:
+        if extra > 0:
             assert end.decision_type != OFFER
             continue
         assert end.decision_type == OFFER, end.decision_type
@@ -266,6 +266,11 @@ def test_unleash_wrath_only_after_this_phases_ingress() -> None:
         assert p["target_unit_instance_id"] == "foe:incoming"
         assert p["range_limit_inches"] == 12
         assert isinstance(p["distance_inches"], float)
+        if extra < 0:
+            # The actual winged Prince made a Deep Strike ingress beyond 8"
+            # and inside 9". Section 20 exercises the exact excluded edge.
+            assert math.isclose(p["distance_inches"], 8.01)
+            continue
         assert math.isclose(p["distance_inches"], 12)
         saved = game.to_persistence_payload()
         for action in ("decline", "shoot", "charge"):
@@ -685,31 +690,38 @@ def _resolve_claws(game: LocalGameSession, attack: MeleeDeclarationProposalReque
     assert [step["step"] for step in steps if step["step"] in ("save", "damage")] == [
         "save",
         "damage",
-    ]
-    # The two mandatory Fight-start tests precede this attack in the RNG history.
-    # This seed now yields one unsaved D6+1 strike. Check the die against the
-    # native allocation and both Princes rather than assuming the target died.
-    (step,) = (row for row in steps if row["step"] == "damage")
-    data = step["payload"]
-    assert isinstance(data, dict)
-    assert data["weapon_profile_id"] == strike
-    damage = data["damage_application"]
-    assert isinstance(damage, dict)
-    assert damage["target_unit_instance_id"] == target
+    ] * 3
+    # Pin every native D6+1 allocation after the two Fight-start tests.
+    # Excess damage from the killing blow cannot reach the other Prince.
     records = game.lifecycle.decision_controller.event_log.records
-    index = next(
-        i
-        for i, row in enumerate(records)
-        if row.event_type == "attack_sequence_step" and row.payload == step
-    )
-    die = next(row.payload for row in reversed(records[:index]) if row.event_type == "dice_rolled")
-    assert isinstance(die, dict)
-    assert die["source"] == "rng"
-    values = die["values"]
-    assert isinstance(values, list)
-    (face,) = values
-    assert type(face) is int
-    assert 1 <= face <= 6
-    assert damage["requested_damage"] == damage["wounds_lost"] == face + 1
-    assert damage["final_wounds_remaining"] == 10 - (face + 1)
-    assert wounds() == (10 - (face + 1), 10)
+    remaining = 10
+    for step, expected in zip(
+        (row for row in steps if row["step"] == "damage"), (4, 3, 4), strict=True
+    ):
+        data = step["payload"]
+        assert isinstance(data, dict)
+        assert data["weapon_profile_id"] == strike
+        damage = data["damage_application"]
+        assert isinstance(damage, dict)
+        assert damage["target_unit_instance_id"] == target
+        index = next(
+            i
+            for i, row in enumerate(records)
+            if row.event_type == "attack_sequence_step" and row.payload == step
+        )
+        die = next(
+            row.payload for row in reversed(records[:index]) if row.event_type == "dice_rolled"
+        )
+        assert isinstance(die, dict)
+        assert die["source"] == "rng"
+        assert die["values"] == [expected]
+        assert damage["starting_wounds_remaining"] == remaining
+        requested = expected + 1
+        lost = min(remaining, requested)
+        assert damage["requested_damage"] == requested
+        assert damage["wounds_lost"] == lost
+        assert damage["excess_damage_lost"] == requested - lost
+        remaining -= lost
+        assert damage["final_wounds_remaining"] == remaining
+        assert damage["destroyed"] is (remaining == 0)
+    assert wounds() == (0, 10)

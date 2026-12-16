@@ -61,6 +61,15 @@ def test_defiler_repeat_cost_and_both_paid_slots_in_ordinary_muster() -> None:
     assert ability == december.bindings_from_source_package(prices.faction_package()).unleash_wrath
     (clause,) = RuleIR.from_payload(cast(RuleIRPayload, ability.rule_ir_payload)).clauses
     assert setup_charge_suppression(clause) is False
+    sheet = catalog.datasheet_by_id(UID)
+    (scuttling,) = (a for a in sheet.abilities if a.ability_id == UID + ":scuttling-walker")
+    (damage,) = sheet.damaged_effects
+    rule = RuleIR.from_payload(cast(RuleIRPayload, scuttling.rule_ir_payload))
+    assert scuttling.source_id == rule.source_id == damage.source_id == december.DEFILER_SOURCE
+    assert rule.rule_id == december.DEFILER_SOURCE + ":scuttling-walker"
+    assert rule.is_supported
+    assert rule.normalized_text == scuttling.effect_description
+    assert (damage.wounds_min, damage.wounds_max, damage.modifier) == (1, 6, -1)
     roster = player_army_list_from_json_bytes(prices.roster_bytes("berzerkers"))
     omitted = {
         "eightbound-1",

@@ -23,6 +23,11 @@ from warhammer40k_core.engine.player_army_list import (
 )
 from warhammer40k_core.engine.tournament import current_tournament_muster
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
+from warhammer40k_core.rules import core_deep_strike_successor
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    core_abilities,
+    core_abilities_2026_09,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     mfm_2026_12 as prices,
 )
@@ -293,6 +298,7 @@ def test_december_native_profile_reuse_boundaries() -> None:
     assert {s["id"]: s["faction_id"] for s in _retained("Datasheets")} == dict.fromkeys(
         _CARDS, "WE"
     )
+    catalog, _ = prices.roster_catalog("berzerkers")
     changed: set[tuple[str, str]] = set()
     for uid, (slug, costs, height, count, digest) in _CARDS.items():
         card = pages["faction-app:world-eaters:datasheet:" + slug]
@@ -309,6 +315,43 @@ def test_december_native_profile_reuse_boundaries() -> None:
             }
         (m,) = (r for r in models if r["datasheet_id"] == uid)
         text = card.operative_text
+        sheet = catalog.datasheet_by_id(uid)
+        assert sheet.keywords.faction_keywords == ("WORLD EATERS",)
+        assert set(sheet.keywords.keywords) == set(
+            text.split("\nKEYWORDS\n")[1].split("\nCOSTS\n")[0].splitlines()
+        )
+        grants = {a.ability_id: a for a in sheet.abilities}
+        if uid == "000002625":
+            (leader,) = (
+                r for r in core_abilities.core_ability_rows() if r.ability_id == "core-leader"
+            )
+            assert grants["000008346"].source_id == leader.source_id
+            assert grants["000008346"].effect_description == leader.effect_descriptor
+        else:
+            demise = core_abilities_2026_09.source_rule_record()
+            assert grants["000008339"].source_id == demise.source_id
+            assert grants["000008339"].effect_description == demise.source_text
+            assert grants["000008339"].parameter_tokens == ("D6" if uid == "000004207" else "D3",)
+        if uid == "000002757":
+            strike = grants[core_deep_strike_successor.ABILITY_ID]
+            assert strike.source_id == core_deep_strike_successor.SOURCE_ID
+            assert strike.effect_description == core_deep_strike_successor.CURRENT_TEXT
+            assert 'more than 8" horizontally' in strike.effect_description
+            assert core_deep_strike_successor.DEPENDENCY_ID in catalog.source_ids
+        assert card.source_id in sheet.source_ids
+        assert card.source_id in sheet.model_profiles[0].source_ids
+        assert all(card.source_id in opt.source_ids for opt in sheet.wargear_options)
+        for link in sheet.attachment_eligibilities:
+            for target in link.targets:
+                assert card.source_id in target.source_ids
+        profiles = [
+            p
+            for item in catalog.wargear
+            if item.wargear_id.startswith(uid + ":")
+            for p in item.weapon_profiles
+        ]
+        assert len(profiles) == count
+        assert all(card.source_id in p.source_ids for p in profiles)
         statline = "\n".join(m[k] for k in ("M", "T", "Sv", "W", "Ld", "OC"))
         assert f"Invulnerable save: {m['inv_sv']}+\n\n{statline}\nRANGED WEAPONS" in text
         if uid == "000002625":

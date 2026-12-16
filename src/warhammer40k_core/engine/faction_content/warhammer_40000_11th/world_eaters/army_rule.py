@@ -804,7 +804,7 @@ def active_blessings_for_unit(
     _validate_game_state(state)
     unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
     army = _world_eaters_army_for_player(state, player_id=unit.owner_player_id)
-    if not _rules_unit_has_blessings(unit, army):
+    if not rules_unit_has_blessings(unit, army):
         return ()
     overlays = _archslaughterer_grants(state, player_id=unit.owner_player_id)
     if overlays and rules_unit_effect_applications_from_inventory(
@@ -1121,11 +1121,12 @@ def eligible_blessings_unit_ids_for_army(army: ArmyDefinition) -> tuple[str, ...
     return tuple(
         unit.unit_instance_id
         for unit in rules_unit_views_from_armies(armies=(army,))
-        if _rules_unit_has_blessings(unit, army)
+        if rules_unit_has_blessings(unit, army)
     )
 
 
-def _rules_unit_has_blessings(view: RulesUnitView, army: ArmyDefinition | None) -> bool:
+def rules_unit_has_blessings(view: RulesUnitView, army: ArmyDefinition | None) -> bool:
+    """Resolve a rules view against the owning army before applying a Leader grant."""
     for component in view.rules_present_components:
         unit = component.unit
         if (

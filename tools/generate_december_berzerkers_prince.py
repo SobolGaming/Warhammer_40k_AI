@@ -9,6 +9,7 @@ import json
 from dataclasses import dataclass, replace
 from hashlib import sha256
 from pathlib import Path
+from typing import cast
 
 from tools.generate_berzerkers_development_catalog import (
     GEOMETRY_PATH,
@@ -17,6 +18,14 @@ from tools.generate_berzerkers_development_catalog import (
     retained_source_rows,
 )
 from warhammer40k_core.core.army_catalog import ArmyCatalog
+from warhammer40k_core.core.datasheet import (
+    CatalogAbilitySourceKind,
+    CatalogJsonObject,
+    DamagedEffectDefinition,
+    DamagedEffectKind,
+    DatasheetAbilityDescriptor,
+    DatasheetDefinition,
+)
 from warhammer40k_core.core.model_geometry_catalog import (
     GeometryEvidenceKind,
     GeometryReviewStatus,
@@ -30,7 +39,17 @@ from warhammer40k_core.engine.player_army_list import (
     player_army_list_from_json_bytes,
 )
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
+from warhammer40k_core.rules import core_deep_strike_successor
 from warhammer40k_core.rules.catalog_generation import build_canonical_catalog_report
+from warhammer40k_core.rules.objective_terminology import ObjectiveRuleScope
+from warhammer40k_core.rules.rule_compiler import compile_rule_source_text
+from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRPayload
+from warhammer40k_core.rules.source_data import RuleSourceText
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    core_abilities,
+    core_abilities_2026_09,
+    datasheet_keyword_lexicon_2026_06_14,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     event_companion_2026_12 as companion,
 )
@@ -42,6 +61,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 from warhammer40k_core.rules.wahapedia_bridge import build_wahapedia_canonical_bridge_artifacts
 from warhammer40k_core.rules.wahapedia_bridge_defaults import ModelHeightOverride
+from warhammer40k_core.rules.wahapedia_bridge_rows import SelectedSourceRows
 
 ROOT = Path(__file__).resolve().parents[1]
 ROSTER = (
@@ -108,7 +128,7 @@ CARDS = (
 )
 
 
-def _sculpts() -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]:
+def _sculpts() -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...], frozenset[str]]:
     pages = {p.source_id: p for p in prices.source_audit().observations}
     estimates = json.loads((ROOT / HEIGHTS).read_bytes())
     if (estimates["reviewer_status"], estimates["evidence_kind"]) != (
@@ -194,13 +214,152 @@ def _sculpts() -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]:
     bound = december.bindings_from_source_package(prices.faction_package()).bind_catalog(
         package.army_catalog
     )
-    return bound, package.model_geometries
+    # Historical mirror rows remain auditable in the generator input. Only the
+    # four selected sheets can project their canonical bridge records here.
+    for card in CARDS:
+        _verify_profile(
+            card, bound.datasheet_by_id(card.uid), rows, pages[card.page].operative_text
+        )
+    ids = {card.uid for card in CARDS}
+    historical = frozenset(
+        row.stable_source_id()
+        for _, table in rows.tables
+        for row in table
+        if row.source_row_id.partition(":")[0] in ids
+    )
+    return bound, package.model_geometries, historical
+
+
+def _verify_profile(
+    card: Card, sheet: DatasheetDefinition, rows: SelectedSourceRows, page: str
+) -> None:
+    """Require the reviewed profile and every weapon mode before reusing bridge data."""
+    tables = dict(rows.tables)
+    (model,) = (
+        dict(row.fields)
+        for row in tables["Datasheets_models"]
+        if dict(row.fields)["datasheet_id"] == card.uid
+    )
+    stats = "\n".join(model[key] for key in ("M", "T", "Sv", "W", "Ld", "OC"))
+    (composition,) = sheet.composition
+    if (
+        f"Invulnerable save: {model['inv_sv']}+\n\n{stats}\nRANGED WEAPONS" not in page
+        or sheet.keywords.faction_keywords != ("WORLD EATERS",)
+        or tuple(page.split("\nKEYWORDS\n")[1].split("\nCOSTS\n")[0].splitlines())
+        != sheet.keywords.keywords
+        or (composition.min_models, composition.max_models) != (1, 1)
+        or composition.model_profile_id != card.profile
+    ):
+        raise ValueError(f"December profile or keyword drift for {card.uid}.")
+    weapons = [
+        dict(row.fields)
+        for row in tables["Datasheets_wargear"]
+        if dict(row.fields)["datasheet_id"] == card.uid
+    ]
+    if len(weapons) != {FOOT: 3, WINGS: 3, LORD: 4, DEFILER: 12}[card.uid]:
+        raise ValueError(f"December weapon inventory drift for {card.uid}.")
+    for weapon in weapons:
+        name, _, mode = weapon["name"].partition(" - ")
+        header = f"➤ {name} ({mode})" if mode else name
+        tags = weapon["description"].upper().split(", ") if weapon["description"] else []
+        reach = [weapon["range"] + '"'] if weapon["type"] == "Ranged" else []
+        skill = weapon["BS_WS"] + "+" if weapon["BS_WS"].isdigit() else "-"
+        block = "\n".join(
+            (header, *tags, *reach, weapon["A"], skill, weapon["S"], weapon["AP"], weapon["D"])
+        )
+        if "\n" + block + "\n" not in page:
+            raise ValueError(f"December weapon drift for {card.uid} {header}.")
+
+
+def _defiler_sources(sheet: DatasheetDefinition) -> DatasheetDefinition:
+    """Recompile from the reviewed page and prove the bridge has identical semantics."""
+    source = december.DEFILER_SOURCE
+    page = prices.faction_package().source_catalog.source_text_by_id(source)
+    lines = page.normalized_text.splitlines()
+    (walker,) = (a for a in sheet.abilities if a.ability_id == DEFILER + ":scuttling-walker")
+    (damage,) = sheet.damaged_effects
+    start = lines.index("Scuttling Walker") + 1
+    text = " ".join(lines[start : lines.index("Unleash Wrath", start)])
+    start = lines.index("DAMAGED: 1-6 WOUNDS REMAINING") + 1
+    penalty = " ".join(lines[start : lines.index("STATS", start)])
+    current_damage = DamagedEffectDefinition(
+        damaged_effect_id=DEFILER + ":damaged:001",
+        model_profile_id=None,
+        wounds_min=1,
+        wounds_max=6,
+        effect_kind=DamagedEffectKind.HIT_ROLL_MODIFIER,
+        source_id=source,
+        modifier=-1,
+    )
+    if (
+        text != walker.effect_description
+        or penalty
+        != "While this model has 1-6 wounds remaining, each time this model makes "
+        "an attack, subtract 1 from the Hit roll."
+        or replace(damage, source_id=source) != current_damage
+    ):
+        raise ValueError("December Defiler movement or damaged effect drift.")
+    previous = RuleIR.from_payload(cast(RuleIRPayload, walker.rule_ir_payload))
+    rule_id = source + ":scuttling-walker"
+    compiled = compile_rule_source_text(
+        RuleSourceText.from_raw(
+            source_id=rule_id, raw_text=text, objective_scope=ObjectiveRuleScope.NON_CORE_RULES
+        ),
+        source_keyword_sequence_parts=(
+            datasheet_keyword_lexicon_2026_06_14.canonical_datasheet_keyword_sequence_parts()
+        ),
+    ).rule_ir
+    if compiled.diagnostics or compiled.semantic_hash() != previous.semantic_hash():
+        raise ValueError("Scuttling Walker no longer matches the canonical movement rule.")
+    active = replace(compiled, source_id=source)
+    descriptor = replace(
+        walker, source_id=source, rule_ir_payload=cast(CatalogJsonObject, active.to_payload())
+    )
+    return replace(
+        sheet,
+        abilities=tuple(descriptor if a == walker else a for a in sheet.abilities),
+        damaged_effects=(current_damage,),
+    )
+
+
+def _current_core_grant(ability: DatasheetAbilityDescriptor) -> DatasheetAbilityDescriptor:
+    """The sheet supplies the grant and parameters, Core supplies the description."""
+    if ability.source_kind is not CatalogAbilitySourceKind.CORE:
+        return ability
+    if ability.ability_id == core_deep_strike_successor.ABILITY_ID:
+        if ability.effect_description != core_deep_strike_successor.HISTORICAL_TEXT:
+            raise ValueError("Review the changed Deep Strike bridge input.")
+        return replace(
+            ability,
+            source_id=core_deep_strike_successor.SOURCE_ID,
+            effect_description=core_deep_strike_successor.CURRENT_TEXT,
+        )
+    if ability.ability_id == "000008339":
+        demise = core_abilities_2026_09.source_rule_record()
+        return replace(ability, source_id=demise.source_id, effect_description=demise.source_text)
+    if ability.ability_id == "000008346":
+        (leader,) = (r for r in core_abilities.core_ability_rows() if r.ability_id == "core-leader")
+        return replace(
+            ability, source_id=leader.source_id, effect_description=leader.effect_descriptor
+        )
+    raise ValueError(f"Unreviewed December Core grant {ability.ability_id}.")
 
 
 def generate(raw: bytes) -> bytes:
     payload = json.loads(raw)
     catalog = ArmyCatalog.from_payload(payload["catalog"])
-    bound, geometry = _sculpts()
+    bound, geometry, historical = _sculpts()
+
+    def active_sources(values: tuple[str, ...]) -> tuple[str, ...]:
+        # Keep the existing canonical identity on each typed bridge record.
+        # A historical row alone cannot supply authority in an active roster.
+        current = tuple(value for value in values if value not in historical)
+        if current != values and not any(
+            value.startswith(INTAKE_ID.stable_identity() + ":") for value in current
+        ):
+            raise ValueError("Missing canonical Berzerkers bridge identity.")
+        return current
+
     faction = prices.source_package().faction_by_id("world-eaters")
     ids = {c.uid for c in CARDS}
     sheets = [s for s in catalog.datasheets if s.datasheet_id not in ids]
@@ -215,7 +374,14 @@ def generate(raw: bytes) -> bytes:
         if a.ability_id == "000008428" and a.source_id == ARMY
     }
     commander = december.bindings_from_source_package(prices.faction_package()).strategic_commander
-    sources = set(catalog.source_ids)
+    pages = {p.source_id: p.operative_text for p in prices.source_audit().observations}
+    core = tuple(
+        ability
+        for existing in sheets
+        for ability in existing.abilities
+        if ability.source_kind is CatalogAbilitySourceKind.CORE
+    )
+    sources = set(active_sources(catalog.source_ids))
     for card in CARDS:
         sheet = bound.datasheet_by_id(card.uid)
         (profile,) = sheet.model_profiles
@@ -235,6 +401,7 @@ def generate(raw: bytes) -> bytes:
         (record,) = (g for g in geometry if g.model_profile_id == card.profile)
         height_id = f"world-eaters:2026-12:height:{card.profile}"
         if card.uid == DEFILER:
+            sheet = _defiler_sources(sheet)
             # Preserve the inherited base evidence and independently cite the
             # matched December table. It specifies no physical hull dimensions.
             record = replace(
@@ -248,7 +415,9 @@ def generate(raw: bytes) -> bytes:
             replace(
                 record,
                 source_ids=tuple(
-                    sorted({*record.source_ids, card.page, cost.source_id, height_id})
+                    sorted(
+                        {*active_sources(record.source_ids), card.page, cost.source_id, height_id}
+                    )
                 ),
             ).to_payload()
         )
@@ -260,7 +429,25 @@ def generate(raw: bytes) -> bytes:
                 *abilities,
                 replace(commander, ability_id=card.uid + ":strategic-commander"),
             )
-        source_ids = tuple(sorted({*sheet.source_ids, card.page, ARMY}))
+        # Core definitions must already be present with the same parameters
+        # in the admitted catalog. The reviewed page independently grants them.
+        text = pages[card.page]
+        granted = text.split("\nCORE ABILITIES\n")[1].split("\nFACTION ABILITIES\n")[0]
+        descriptors = tuple(a for a in abilities if a.source_kind is CatalogAbilitySourceKind.CORE)
+        if sorted(granted.splitlines()) != sorted(
+            " ".join((a.name.upper(), *a.parameter_tokens)) for a in descriptors
+        ) or any(
+            not any(replace(a, source_id=other.source_id) == other for other in core)
+            for a in descriptors
+        ):
+            raise ValueError(f"Unverified core grant for {card.uid}.")
+        abilities = tuple(_current_core_grant(a) for a in abilities)
+        sources.update(
+            a.source_id for a in abilities if a.source_kind is CatalogAbilitySourceKind.CORE
+        )
+        if card.uid == WINGS:
+            sources.add(core_deep_strike_successor.DEPENDENCY_ID)
+        source_ids = tuple(sorted({*active_sources(sheet.source_ids), card.page, ARMY}))
         sources.update(source_ids)
         if card.uid == LORD:
             # Bind roster origin to the exact reviewed card. Retain the intake
@@ -270,11 +457,27 @@ def generate(raw: bytes) -> bytes:
         sheet = replace(
             sheet,
             abilities=abilities,
+            wargear_options=tuple(
+                replace(option, source_ids=(*active_sources(option.source_ids), card.page))
+                for option in sheet.wargear_options
+            ),
+            attachment_eligibilities=tuple(
+                replace(
+                    link,
+                    targets=tuple(
+                        replace(target, source_ids=(*active_sources(target.source_ids), card.page))
+                        for target in link.targets
+                    ),
+                )
+                for link in sheet.attachment_eligibilities
+            ),
             model_profiles=(
                 replace(
                     profile,
                     requires_geometry_record=True,
-                    source_ids=tuple(sorted({*profile.source_ids, card.page, cost.source_id})),
+                    source_ids=tuple(
+                        sorted({*active_sources(profile.source_ids), card.page, cost.source_id})
+                    ),
                 ),
             ),
             source_ids=source_ids,
@@ -283,9 +486,10 @@ def generate(raw: bytes) -> bytes:
         items.extend(
             replace(
                 w,
-                source_ids=(*w.source_ids, card.page),
+                source_ids=(*active_sources(w.source_ids), card.page),
                 weapon_profiles=tuple(
-                    replace(p, source_ids=(*p.source_ids, card.page)) for p in w.weapon_profiles
+                    replace(p, source_ids=(*active_sources(p.source_ids), card.page))
+                    for p in w.weapon_profiles
                 ),
             )
             for w in bound.wargear

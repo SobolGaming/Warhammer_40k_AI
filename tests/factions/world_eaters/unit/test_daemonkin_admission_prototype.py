@@ -54,9 +54,6 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters 
     army_rule,
     disciple,
 )
-from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.army_rule import (
-    _rules_unit_has_blessings,
-)
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import (
@@ -838,45 +835,41 @@ def test_disciple_round_activation_charge_and_expiry(
     assert _charge_bonus(restored, "we:u3") == ()
 
 
-def test_disciple_requires_the_current_living_bearer(catalog: ArmyCatalog) -> None:
+def test_invalid_blessing_or_attachment_cannot_extend_to_allies(catalog: ArmyCatalog) -> None:
     request = _request(catalog, BattleSize.STRIKE_FORCE, (J, C), disciple=True, attach=True)
     army = muster_army(catalog=catalog, request=request, model_geometries=_geometry())
     uid = army.attached_units[0].attached_unit_instance_id
     original = rules_unit_view_from_armies(armies=(army,), unit_instance_id=uid)
     lord = army.unit_by_id("we:u1")
-    (bearer,) = lord.own_models
-    assert _rules_unit_has_blessings(original, army)
+    (model,) = lord.own_models
+    assert army_rule.rules_unit_has_blessings(original, army)
     foreign = muster_army(
         catalog=catalog,
         request=replace(request, army_id="other", player_id="player-b"),
         model_geometries=_geometry(),
     )
-    assert not _rules_unit_has_blessings(original, foreign)
-    assert not _rules_unit_has_blessings(original, replace(army, player_id="player-b"))
+    assert not army_rule.rules_unit_has_blessings(original, foreign)
+    assert not army_rule.rules_unit_has_blessings(original, replace(army, player_id="player-b"))
     (assignment,) = army.enhancement_assignments
-    for wrong in (
+    for wrong_assignment in (
         replace(assignment, model_index=2),
         replace(assignment, model_profile_id="foreign-profile"),
     ):
-        assert not _rules_unit_has_blessings(
-            original, replace(army, enhancement_assignments=(wrong,))
+        assert not army_rule.rules_unit_has_blessings(
+            original, replace(army, enhancement_assignments=(wrong_assignment,))
         )
 
-    dead = replace(lord, own_models=(replace(bearer, wounds_remaining=0),))
+    dead = replace(lord, own_models=(replace(model, wounds_remaining=0),))
     after = replace(army, units=tuple(dead if u == lord else u for u in army.units))
-    assert not _rules_unit_has_blessings(original, after)
+    assert not army_rule.rules_unit_has_blessings(original, after)
     # Retention preserves a component for other rules, but cannot keep its bearer alive.
     retained = rules_unit_view_with_retained_models(
         view=rules_unit_view_from_armies(armies=(after,), unit_instance_id=uid),
-        retained_model_ids=(bearer.model_instance_id,),
+        retained_model_ids=(model.model_instance_id,),
     )
     assert any(c.unit == dead for c in retained.rules_present_components)
-    assert not _rules_unit_has_blessings(retained, after)
+    assert not army_rule.rules_unit_has_blessings(retained, after)
 
-
-def test_invalid_blessing_or_attachment_cannot_extend_to_allies(catalog: ArmyCatalog) -> None:
-    request = _request(catalog, BattleSize.STRIKE_FORCE, (J, C), disciple=True, attach=True)
-    army = muster_army(catalog=catalog, request=request, model_geometries=_geometry())
     (formation,) = army.attached_units
     bearer = army.source_unit_by_id("we:u1")
     (ability,) = (a for a in bearer.datasheet_abilities if a.ability_id == "000008428")
