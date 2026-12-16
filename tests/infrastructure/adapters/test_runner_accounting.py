@@ -428,47 +428,63 @@ def admit(report: RunReport, before: LocalGameSession, after: LocalGameSession) 
     )
 
 
+def _build_split_dataset(index: int) -> DeploymentDatasetAdmission:
+    session = LocalGameSession()
+    session.start(
+        replace(
+            canonical_setup_prebattle_smoke_config(),
+            private_rng_seed=f"{index % 3 + 1:02x}" * 32,
+        )
+    )
+    session.advance_until_decision_or_terminal()
+    if index == 3:
+        # Same ordinary startup as dataset 0, but a different replayed prefix.
+        session = step(session).after
+    before = session.fork()
+    with pytest.raises(RunnerError) as caught:
+        BoundedPolicyRunner(
+            session=session,
+            router=PolicyRouter(()),
+            limits=RunLimits(13 + index, 1, 1e-12 if index == 2 else 120),
+        ).run()
+    receipt = admit(caught.value.report, before, session)
+    return DeploymentDatasetAdmission.from_runs((receipt,))
+
+
 @pytest.fixture(scope="module")
 def split_datasets(
     tmp_path_factory: pytest.TempPathFactory,
     pytestconfig: pytest.Config,
 ) -> tuple[DeploymentDatasetAdmission, ...]:
     def _build() -> JsonValue:
-        datasets: list[DeploymentDatasetAdmission] = []
-        for index in range(4):
-            session = LocalGameSession()
-            session.start(
-                replace(
-                    canonical_setup_prebattle_smoke_config(),
-                    private_rng_seed=f"{index % 3 + 1:02x}" * 32,
-                )
-            )
-            session.advance_until_decision_or_terminal()
-            if index == 3:
-                # Same ordinary startup as dataset 0, but a different replayed prefix.
-                session = step(session).after
-            before = session.fork()
-            with pytest.raises(RunnerError) as caught:
-                BoundedPolicyRunner(
-                    session=session,
-                    router=PolicyRouter(()),
-                    limits=RunLimits(13 + index, 1, 1e-12 if index == 2 else 120),
-                ).run()
-            receipt = admit(caught.value.report, before, session)
-            datasets.append(DeploymentDatasetAdmission.from_runs((receipt,)))
-        return [dataset.to_payload() for dataset in datasets]
+        return [_build_split_dataset(index).to_payload() for index in range(3)]
 
     def _restore(raw: JsonValue) -> tuple[DeploymentDatasetAdmission, ...]:
         items = cast(list[JsonValue], raw)
         return tuple(rehydrate_payload_receipt(DeploymentDatasetAdmission, item) for item in items)
 
     return load_or_build_json_fixture(
-        key="runner-accounting-split-datasets-v1",
+        key="runner-accounting-split-datasets-v2",
         source_files=(Path(__file__),),
         tmp_path_factory=tmp_path_factory,
         pytestconfig=pytestconfig,
         build_payload=_build,
         restore_value=_restore,
+    )
+
+
+@pytest.fixture(scope="module")
+def split_prefix_dataset(
+    tmp_path_factory: pytest.TempPathFactory,
+    pytestconfig: pytest.Config,
+) -> DeploymentDatasetAdmission:
+    return load_or_build_json_fixture(
+        key="runner-accounting-replayed-prefix-v1",
+        source_files=(Path(__file__),),
+        tmp_path_factory=tmp_path_factory,
+        pytestconfig=pytestconfig,
+        build_payload=lambda: _build_split_dataset(3).to_payload(),
+        restore_value=lambda raw: rehydrate_payload_receipt(DeploymentDatasetAdmission, raw),
     )
 
 
@@ -577,9 +593,18 @@ def test_split_rejects_independent_declared_group_leakage(
 @pytest.mark.parametrize("prefix", [False, True])
 @pytest.mark.parametrize("change", ["partition", "family", "geometry"])
 def test_split_keeps_duplicate_and_replayed_prefix_trajectories_together(
-    split_datasets: tuple[DeploymentDatasetAdmission, ...], prefix: bool, change: str
+    split_datasets: tuple[DeploymentDatasetAdmission, ...],
+    prefix: bool,
+    change: str,
+    request: pytest.FixtureRequest,
 ) -> None:
-    datasets = (split_datasets[0], split_datasets[3 if prefix else 0])
+    # Only the replayed-prefix cases need a fourth native runner admission.
+    other = (
+        cast(DeploymentDatasetAdmission, request.getfixturevalue("split_prefix_dataset"))
+        if prefix
+        else split_datasets[0]
+    )
+    datasets = (split_datasets[0], other)
     first = _split_assignments()[0]
     second = replace(first, dataset_occurrence=1)
     positive = DeploymentDatasetSplit.from_datasets(datasets, assignments=(first, second))
