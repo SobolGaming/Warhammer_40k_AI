@@ -1,9 +1,49 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "444a451b31ae787975cff93048e1816d915a82b9",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d091fab9bf8496b637ca47dec1e0e4b3a55a1938f8b04ac99d066187a72f8294",
-  "operation_map_sha256": "28de308326f074fa2f43ed3fcad065a4a206a61cf3ff25fe85d880fec5aca0a6",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c139c8bdc39f37182b4576e6ea98460087b13c38b18527e4be47be538956e75f",
+  "operation_map_sha256": "39638b59ea673719c620acbc239fc96c781ee84c08289db0bfd74c2e622a4da7",
   "changes": {
+    "data/generated/ability_coverage/ability_coverage_rows.json": {
+      "before_sha256": "9a39774dbe4b138887aee7843ff970cc6eec7ac659e7b6dcd8dbf6af281a858d",
+      "after_sha256": "95c3599d9eb195f9b95354215eca6ff0500a22bd3476239519b57e3f54762857",
+      "owners": {
+        "@document": {
+          "before": "9a39774dbe4b138887aee7843ff970cc6eec7ac659e7b6dcd8dbf6af281a858d",
+          "after": "95c3599d9eb195f9b95354215eca6ff0500a22bd3476239519b57e3f54762857"
+        }
+      }
+    },
+    "data/generated/ability_coverage/ability_support_category_rows.json": {
+      "before_sha256": "e5ec02b494fe92fd8a25e7ba6ecbbadf3fdc392f1d4cb557963b7e68a9947135",
+      "after_sha256": "73e7d936bb0dbc1cb27297747e245673b4cfeef1ea23345f019d003f9e09fc98",
+      "owners": {
+        "@document": {
+          "before": "e5ec02b494fe92fd8a25e7ba6ecbbadf3fdc392f1d4cb557963b7e68a9947135",
+          "after": "73e7d936bb0dbc1cb27297747e245673b4cfeef1ea23345f019d003f9e09fc98"
+        }
+      }
+    },
+    "data/generated/ability_coverage/datasheet_support_rows.json": {
+      "before_sha256": "a5343d45188e019a9a120cc49408afe41ed3f1d5435e46474221ab63aa4a5c69",
+      "after_sha256": "cb35ce743920d0030e5df4eaacda06fb3399baa2bf1dfe7cec7282f5451e5295",
+      "owners": {
+        "@document": {
+          "before": "a5343d45188e019a9a120cc49408afe41ed3f1d5435e46474221ab63aa4a5c69",
+          "after": "cb35ce743920d0030e5df4eaacda06fb3399baa2bf1dfe7cec7282f5451e5295"
+        }
+      }
+    },
+    "data/generated/ability_coverage/maulerfiend_cross_faction_support.json": {
+      "before_sha256": "4a46fc50353ec60c378bbf05bb54f10f1de9a78067b1aa64123043200ab5d2c5",
+      "after_sha256": "1221812547749faa2b334c58f09ee07bbe314573ca8bd057c82b3a8c1508f646",
+      "owners": {
+        "@document": {
+          "before": "4a46fc50353ec60c378bbf05bb54f10f1de9a78067b1aa64123043200ab5d2c5",
+          "after": "1221812547749faa2b334c58f09ee07bbe314573ca8bd057c82b3a8c1508f646"
+        }
+      }
+    },
     "data/source_audits/world_eaters_2026_12/geometry.json": {
       "before_sha256": "5a0c7d78ae85ebfcb9e62981a17e01c8a07004e5ff130421af233750eae50e57",
       "after_sha256": "2a69c56e1084b104d39f73e3a5a62e5e4949a239cb50ab25f71e376a617e5648",
@@ -14,113 +54,133 @@
         }
       }
     },
-    "docs/performance/current/we-december-444a451b-d091fab9-dice.json": {
-      "before_sha256": null,
-      "after_sha256": "0b369c18233e8f56aa219753a5d3280ebb3c1655862dbc665f1d70b6afd48dfb",
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "before_sha256": "406f0956606a40b1545efb36131ce8ff3d9362f9891951460e679bacf05b9af8",
+      "after_sha256": "c176246b78a727ca0c667eaa48b90382f8a1221ccbd48d854eb95888aed525a6",
       "owners": {
         "@document": {
-          "before": null,
-          "after": "0b369c18233e8f56aa219753a5d3280ebb3c1655862dbc665f1d70b6afd48dfb"
+          "before": "406f0956606a40b1545efb36131ce8ff3d9362f9891951460e679bacf05b9af8",
+          "after": "c176246b78a727ca0c667eaa48b90382f8a1221ccbd48d854eb95888aed525a6"
         }
       }
     },
-    "docs/performance/current/we-december-444a451b-d091fab9-dice_sustained.json": {
-      "before_sha256": null,
-      "after_sha256": "40abb6f8b4a206033e1d4302234465c91fe6ecb827d111df997d8b4f304dfc3d",
+    "docs/CORE_RULES_REMEDIATION_ROADMAP.md": {
+      "before_sha256": "0b7e71a88bc1ee0c8a1010126cc5ccbb0fe1209d038579615f1cebb645b9de34",
+      "after_sha256": "2ec3f0928d000b90cf9c4a16a4b84822d0fce4c0f052c9e84a785b19425a296a",
       "owners": {
         "@document": {
-          "before": null,
-          "after": "40abb6f8b4a206033e1d4302234465c91fe6ecb827d111df997d8b4f304dfc3d"
+          "before": "0b7e71a88bc1ee0c8a1010126cc5ccbb0fe1209d038579615f1cebb645b9de34",
+          "after": "2ec3f0928d000b90cf9c4a16a4b84822d0fce4c0f052c9e84a785b19425a296a"
         }
       }
     },
-    "docs/performance/current/we-december-444a451b-d091fab9-fight.json": {
+    "docs/performance/current/we-december-444a451b-c139c8bd-dice.json": {
       "before_sha256": null,
-      "after_sha256": "09c6683430d4f0430e9f7c578c4ed11118ffd7a9ab9d4d5b1865d97ecf3efc7e",
+      "after_sha256": "aa6bb553d7b5bbd2df3165c0ef5bd356e2629fffa7368d691717b1b8bc6709d7",
       "owners": {
         "@document": {
           "before": null,
-          "after": "09c6683430d4f0430e9f7c578c4ed11118ffd7a9ab9d4d5b1865d97ecf3efc7e"
+          "after": "aa6bb553d7b5bbd2df3165c0ef5bd356e2629fffa7368d691717b1b8bc6709d7"
         }
       }
     },
-    "docs/performance/current/we-december-444a451b-d091fab9-movement.json": {
+    "docs/performance/current/we-december-444a451b-c139c8bd-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "5589ac82105365e3c5e82b0b738e3ea6471d021bd61b6491c2178b75c9229407",
+      "after_sha256": "c1ff9a622ffa041fa10a173f7b72e9579ca24fee362c9c70452c801b1aba5e4e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "5589ac82105365e3c5e82b0b738e3ea6471d021bd61b6491c2178b75c9229407"
+          "after": "c1ff9a622ffa041fa10a173f7b72e9579ca24fee362c9c70452c801b1aba5e4e"
         }
       }
     },
-    "docs/performance/current/we-december-444a451b-d091fab9-player_boundary.json": {
+    "docs/performance/current/we-december-444a451b-c139c8bd-fight.json": {
       "before_sha256": null,
-      "after_sha256": "b5e11cd5f9dc249e48da5e39c5861ce453a344f66ff3a362b189eb47e6b4e3aa",
+      "after_sha256": "af15917565532c81596246a8d4cd004a18c206be1fd435de489ac0e7862670ff",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b5e11cd5f9dc249e48da5e39c5861ce453a344f66ff3a362b189eb47e6b4e3aa"
+          "after": "af15917565532c81596246a8d4cd004a18c206be1fd435de489ac0e7862670ff"
         }
       }
     },
-    "docs/performance/current/we-december-444a451b-d091fab9-reconstruction.json": {
+    "docs/performance/current/we-december-444a451b-c139c8bd-movement.json": {
       "before_sha256": null,
-      "after_sha256": "56e8f981635d52c8983cabf9a8308eba3e1da59c0f718cd9a413b3842ec5b3bf",
+      "after_sha256": "0bcdc82b0d8e253ff015751062a3bcb3422bc134a39ca6d2c816b6b68231bf92",
       "owners": {
         "@document": {
           "before": null,
-          "after": "56e8f981635d52c8983cabf9a8308eba3e1da59c0f718cd9a413b3842ec5b3bf"
+          "after": "0bcdc82b0d8e253ff015751062a3bcb3422bc134a39ca6d2c816b6b68231bf92"
         }
       }
     },
-    "docs/performance/current/we-december-444a451b-d091fab9-roster.json": {
+    "docs/performance/current/we-december-444a451b-c139c8bd-player_boundary.json": {
       "before_sha256": null,
-      "after_sha256": "4589b3d81be5516fb9b7399e4c4d0edce155e0a3c20abdc9dcb128cdc9b9350b",
+      "after_sha256": "98014ff521164dca781c65dc495a0d5806ed89143f2186cee6740796e8a51d7e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "4589b3d81be5516fb9b7399e4c4d0edce155e0a3c20abdc9dcb128cdc9b9350b"
+          "after": "98014ff521164dca781c65dc495a0d5806ed89143f2186cee6740796e8a51d7e"
         }
       }
     },
-    "docs/performance/current/we-december-444a451b-d091fab9-setup.json": {
+    "docs/performance/current/we-december-444a451b-c139c8bd-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "e3db1986166d0159e40af44ccaac6360d182f712659dd453dea7e1efa7929823",
+      "after_sha256": "48589cf44cb62a2e95787323e83d3a96957fd1309860729a31d3cb407ca4b922",
       "owners": {
         "@document": {
           "before": null,
-          "after": "e3db1986166d0159e40af44ccaac6360d182f712659dd453dea7e1efa7929823"
+          "after": "48589cf44cb62a2e95787323e83d3a96957fd1309860729a31d3cb407ca4b922"
         }
       }
     },
-    "docs/performance/current/we-december-444a451b-d091fab9-shock_reconstruction.json": {
+    "docs/performance/current/we-december-444a451b-c139c8bd-roster.json": {
       "before_sha256": null,
-      "after_sha256": "c3b0f08ea1ace7be24f637ef5db211c912ee7220223ebfec4338d798a8936462",
+      "after_sha256": "07c0c327de4c287d5bc3c97765ff2aee8e42c9471358e1e0386746d39b6c698a",
       "owners": {
         "@document": {
           "before": null,
-          "after": "c3b0f08ea1ace7be24f637ef5db211c912ee7220223ebfec4338d798a8936462"
+          "after": "07c0c327de4c287d5bc3c97765ff2aee8e42c9471358e1e0386746d39b6c698a"
+        }
+      }
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-setup.json": {
+      "before_sha256": null,
+      "after_sha256": "96e77ff064ca524fd3fe9fb7a03aada67893d4315a642740369da3c41fc63a73",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "96e77ff064ca524fd3fe9fb7a03aada67893d4315a642740369da3c41fc63a73"
+        }
+      }
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-shock_reconstruction.json": {
+      "before_sha256": null,
+      "after_sha256": "fbc31db4577ca3fc3aea35caa367596288af96f0a4e31df6404f1b8f4fb731c2",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "fbc31db4577ca3fc3aea35caa367596288af96f0a4e31df6404f1b8f4fb731c2"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "fddddfa52803209e603292fac400a530a1bced095417ebcae3cce8f3f7f22cc8",
-      "after_sha256": "efc772a4da1cd2f12145334db035c7d6226817d87585f23c44099eec774b4924",
+      "after_sha256": "350cb255c63d4e71ac91ac16737379448eccfce7037149986b0abf0641130885",
       "owners": {
         "@document": {
           "before": "fddddfa52803209e603292fac400a530a1bced095417ebcae3cce8f3f7f22cc8",
-          "after": "efc772a4da1cd2f12145334db035c7d6226817d87585f23c44099eec774b4924"
+          "after": "350cb255c63d4e71ac91ac16737379448eccfce7037149986b0abf0641130885"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "a1e619b047320add7aeb4355ad61e6b8ea3b67520dae14d1470d3d0adbf76aa3",
-      "after_sha256": "49b4602303c60505fdfcd8353326f6c27be542bcd0fc4ebb276c68f68f2728a0",
+      "after_sha256": "e071f5667b5a744ce84713343087249d43f474294b4d1808c0039dca8085ec13",
       "owners": {
         "@document": {
           "before": "a1e619b047320add7aeb4355ad61e6b8ea3b67520dae14d1470d3d0adbf76aa3",
-          "after": "49b4602303c60505fdfcd8353326f6c27be542bcd0fc4ebb276c68f68f2728a0"
+          "after": "e071f5667b5a744ce84713343087249d43f474294b4d1808c0039dca8085ec13"
         }
       }
     },
@@ -300,11 +360,11 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
       "before_sha256": "8a3059fd088dff004be46a0546bb5beb846485697550db4a767224527dee90fb",
-      "after_sha256": "9a5ca9d613ba08b51b37da7935e143d4df5d857b385b68d9eada1f83b04825c5",
+      "after_sha256": "e5e7f53de762db5d024e924688682144fdb4a4ac167dfcef7252880466c19629",
       "owners": {
         "@module": {
           "before": "26183e1e8c907d62a200a5f00398be2959060504ec6987bb18792a8b9b4178ee",
-          "after": "f52a103186a9ebb2b1c4e5770f116dfb30e35ce50a2ebc6fa4560b61361d8a17"
+          "after": "5a2b0023281e32499458fd5c8a2d0f950fec2185ea28aef628419d24bd522b67"
         },
         "_activation_melee_reach": {
           "before": null,
@@ -312,23 +372,23 @@
         },
         "_disciple_has_blessings": {
           "before": null,
-          "after": "5e8656fcc67bcbc8a718e5e52069847f7ac7a6ef5f72a845d40246bddab8ef13"
+          "after": "873e05d173beb620dc16ca003065ba1159a38ae45662aa77e214de84cb60494b"
         },
         "_leading_move_modifier": {
           "before": null,
           "after": "e9b9750c792cc6a2461f29efaad1b7930c7f6d05da559a43cc5e1efb7f366f73"
         },
-        "_rules_unit_has_blessings": {
-          "before": null,
-          "after": "948100ee0a64a784755ee78393307d59f5fa5c73e9ea383c410c12a3142d63f4"
-        },
         "active_blessings_for_unit": {
           "before": "85a71f15f86800d941b72275a9adbb7029be7c9e52add4e958bb2aa7cf4f3903",
-          "after": "d0cd16cc26c81d7f751d8f06ba049f4133c1559946d629a905829e3ddca83a7f"
+          "after": "cf58d26558c9dd4754a8f4c034df85cd316d30e6c40a7f657bc708890d7179ce"
         },
         "eligible_blessings_unit_ids_for_army": {
           "before": "a02de31c7a241896dc936b15ce18a4fcc337a6dd0efa63bf62bfb5747e232e9a",
-          "after": "63a7128e593a7c997fd3fbc9898d3b3d14ba66542d6990a326b438aabcd5f2b7"
+          "after": "a354835a06c3f4b4c78f36df9d91e9e27959b8abc45fa8b55fb21fb82f81f264"
+        },
+        "rules_unit_has_blessings": {
+          "before": null,
+          "after": "5b49572e7c4d7a84f06b27c4ba37487b02ac77617c514bdff649010fe3b53597"
         },
         "runtime_contribution": {
           "before": "56b7d6c8d4f84e3490f176418751527783f57bb0b04fe89f2ee3a5a279b6c082",
@@ -384,21 +444,21 @@
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/berzerkers.json": {
       "before_sha256": "f997d472fb781cd8591b0a3ac9bf33575d746012f41a2458505ccab0a7fcb05e",
-      "after_sha256": "203439ed4f5401cd15241cc3de42fdeccaf8b802440fe62d0451e4712d6da69b",
+      "after_sha256": "d297bc92505c92de39f63d67de236c9ac981745f87bc63976c0e029b024808f0",
       "owners": {
         "@document": {
           "before": "f997d472fb781cd8591b0a3ac9bf33575d746012f41a2458505ccab0a7fcb05e",
-          "after": "203439ed4f5401cd15241cc3de42fdeccaf8b802440fe62d0451e4712d6da69b"
+          "after": "d297bc92505c92de39f63d67de236c9ac981745f87bc63976c0e029b024808f0"
         }
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
       "before_sha256": "6e38f219cbca61a6dae36267bcca8570a881a03a6385957b7ce8198d6e55137e",
-      "after_sha256": "285280dfadd8da455aea322eb04942d4e6ef116830b62f41ef2fac1e35fd6dc7",
+      "after_sha256": "7bbe5bbe7fcac4fa1908ecb8bc40fa2f6dc286a83ab57be44c6bb1bd5397f397",
       "owners": {
         "@module": {
           "before": "07fa187bf60b31b189349b8269ad5104e39ae40de0ed8c7c3b8c0fe196cccad8",
-          "after": "64e991d631664ef5829177309f9dc9afa46f797aee7f9cae37d402641d8f00c6"
+          "after": "08dd681bcaa6d950e38aedae3071a604df47cc7c7fb276a01cd72178d33e4435"
         }
       }
     },
@@ -433,6 +493,20 @@
         "bindings_from_source_package": {
           "before": "2eb5f8443ce44b1b67aecb0291cc28f034b9d01da1989c6945af49dedad468bb",
           "after": "34dda2dd712ffe2eb4999ed314b813f3a3a4b2d056825eb4ef4947adcb61bd14"
+        }
+      }
+    },
+    "tests/factions/world_eaters/december_berzerkers.py": {
+      "before_sha256": null,
+      "after_sha256": "4ec6195b8bf0f63cd6f0edd070f31ee1c1baf60c29f043c026d5c3ca01b011d5",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "ff9c20a6e91f8979f84e5111bc44d0fd7c1a47e788c643a0281c0c542d971cdf"
+        },
+        "december_berzerkers_definitions": {
+          "before": null,
+          "after": "21c2c3b86be148e071c144203f47c4c1a845ddd60894127bd118aff18d76af26"
         }
       }
     },
@@ -486,11 +560,11 @@
     },
     "tests/factions/world_eaters/integration/test_december_bloodied_terror.py": {
       "before_sha256": null,
-      "after_sha256": "3d9b48eefa94138d70d58529a493a8aa265c785867427215270d4fc2cf7ae209",
+      "after_sha256": "d13459e802b4b79ac757b88f789cee92e6500207dff5db816759fe022bb55d05",
       "owners": {
         "@module": {
           "before": null,
-          "after": "44a83d779e8a8c5d64b904bb0aa03af9e1ff3ae478206b4c3037cf3d5ae338c6"
+          "after": "ce105b9003c270d6ae734119d54985bb88320f5ed131235294aa6dc50a3e5989"
         },
         "_check_history": {
           "before": null,
@@ -502,7 +576,7 @@
         },
         "_scene": {
           "before": null,
-          "after": "d022f53320338f0d331a5995773f74bbf2107e460b417e38d101ea4e4d6c68b2"
+          "after": "4c75e87d2d5b5379d1b1bb5ce45f997cae87d4bbc881f39e8da632a920ac9fa4"
         },
         "_sweep": {
           "before": null,
@@ -510,7 +584,7 @@
         },
         "test_bloodied_terror_exact_bearer_clause": {
           "before": null,
-          "after": "0588db85d72ee446aeedb581d65f80d9b0400f1ad7ccc5dc38787ee2ec8d474f"
+          "after": "c6ecfca712735eb5aa5fd5ca015058eedc6f154b0e13621f14f2452d97250a13"
         },
         "test_each_living_engaged_bearer_tests_once": {
           "before": null,
@@ -518,17 +592,17 @@
         },
         "test_living_bearer_repeats_only_in_opponents_fight_window": {
           "before": null,
-          "after": "a9d4c96e8bb2a0d37b30b32144251f533d4a2c227979f9c889fa169ac802a0e2"
+          "after": "011f06d7d51eafa48655cd59c233a420903789263fba59cf3c0648b45dbff21f"
         }
       }
     },
     "tests/factions/world_eaters/integration/test_december_defiler.py": {
       "before_sha256": null,
-      "after_sha256": "1a3f7e6c735d32f11ffe51110878ecbbc1f9b437b0f9ab73e63448b4025eb761",
+      "after_sha256": "3b8e0241bd0c387ca37659c0152a19b44712a6f3f510dd31dd2e5804bccffdba",
       "owners": {
         "@module": {
           "before": null,
-          "after": "85a6765ab81dcb536d1d5174628c1acb34a1ffc6e499f8bdedbc74a9d44a7712"
+          "after": "0ab7447e757ec6da9e65cc65f899e786c2d8672012688175dd9336545592cf15"
         },
         "_arrive": {
           "before": null,
@@ -536,11 +610,7 @@
         },
         "_battle": {
           "before": null,
-          "after": "8fba2b479100cb71a7a2783f466677e16fbc3ac00e99730d48014a0c1b044cb9"
-        },
-        "_definitions": {
-          "before": null,
-          "after": "5c1f295807a82aa17912aaff4dfaadbc3e3c3bb4f9646d172ac691248b1476ad"
+          "after": "2b499fa96116299c7852ce263c897ffad13c786a370d0a48d577342222bd68d6"
         },
         "_fight_choice": {
           "before": null,
@@ -560,7 +630,7 @@
         },
         "_resolve_claws": {
           "before": null,
-          "after": "28a6259cd419b2041eaf5ad1f268e0c7d85cd2bfe0b62da7f781bd97b80028b9"
+          "after": "32ccb3b5c3235616a0b2ff19831e8983aa51b01e56cfa7f74f969165d3213990"
         },
         "_viewer_charge": {
           "before": null,
@@ -576,7 +646,7 @@
         },
         "test_unleash_wrath_only_after_this_phases_ingress": {
           "before": null,
-          "after": "d097686111a7b0bd476ed556a5eeac696ea89b8a9b780c637df2f2c2250c344f"
+          "after": "c543862871b5539aaf59578624bbcdc0cee6339d133658c4df0849027b1085ca"
         }
       }
     },
@@ -816,11 +886,11 @@
     },
     "tests/factions/world_eaters/unit/test_daemonkin_admission_prototype.py": {
       "before_sha256": null,
-      "after_sha256": "b97a18636d446b1188836e8813467b5e8679e3e1e67ebde922cd3aef3526cf28",
+      "after_sha256": "69f34741f1223a64083da1e72d88f5db90de24b55d5325658e20d75fb5e5e993",
       "owners": {
         "@module": {
           "before": null,
-          "after": "6802a6baf59b86190a179ef2c43eb9fa4e6e3ca696c14667f40baa76836e32d5"
+          "after": "0f19f20331f056e99b2f603183790ec4f825c0eddf93fcdf237bd446c6324a5e"
         },
         "_blessings_session": {
           "before": null,
@@ -896,7 +966,7 @@
         },
         "test_invalid_blessing_or_attachment_cannot_extend_to_allies": {
           "before": null,
-          "after": "fbb8b25059f6d02510f7f7b9c919fce3bcc4c66a26da56ff5dbd5bdd91f00bcd"
+          "after": "26fcb58f766059087716322a60857985b913690554052bbc7e31786ad8df20a1"
         },
         "test_ledger_cannot_discount_away_overage": {
           "before": null,
@@ -946,7 +1016,7 @@
     },
     "tests/factions/world_eaters/unit/test_december_defiler_points.py": {
       "before_sha256": null,
-      "after_sha256": "18ce51b41ded8f539220ff59faf3b03ec7f4694f943d1155e4bb579a197527e5",
+      "after_sha256": "17c042f8a512a6ef81de77bfb6574d46b325338a525999d0a747d80c820f54c5",
       "owners": {
         "@module": {
           "before": null,
@@ -958,7 +1028,7 @@
         },
         "test_defiler_repeat_cost_and_both_paid_slots_in_ordinary_muster": {
           "before": null,
-          "after": "ac396309bf45ed3f640ab263f46ca5acb8a795a38e07b73c4f228a141522036b"
+          "after": "6b138612fce448d293f416dbf1973170f279ae3157add9ff559993f29f6312c0"
         }
       }
     },
@@ -1014,11 +1084,11 @@
     },
     "tests/factions/world_eaters/unit/test_december_native_profiles.py": {
       "before_sha256": null,
-      "after_sha256": "8db585670aee8bbd1e440dae447b497464775e14f8565eb631e7434f1a75a5b3",
+      "after_sha256": "5b99ba90e1eb88485ddf4a62a83d0ee09b9fef159fc5a7ac59794e77f1c515cb",
       "owners": {
         "@module": {
           "before": null,
-          "after": "afbc824da3863ef4fdd5b400466413927d4abd0ab219e4d5acc403f096ca71ac"
+          "after": "0e69fcc8d1a555b9aab2846a0be54f08fcb22faaa94e04f68af976fa0c42de8f"
         },
         "_retained": {
           "before": null,
@@ -1026,7 +1096,7 @@
         },
         "test_december_native_profile_reuse_boundaries": {
           "before": null,
-          "after": "0192926ba5d7de07f19f6f4b9975a0c05ee7e0867a311c5ed8d980437bb0ec7e"
+          "after": "f95ff16f37944d9d62c00431eee57718024b5f0646b4fcaf0d78117998564fc3"
         },
         "test_ordinary_lord_and_winged_prince_in_december_berzerkers": {
           "before": null,
@@ -1102,11 +1172,11 @@
     },
     "tools/generate_december_berzerkers_prince.py": {
       "before_sha256": null,
-      "after_sha256": "24de66cbfe484e0256896aa4b47d4a28f9b6330c9bf8448b113321ab2b1d6793",
+      "after_sha256": "c9903b0df6b98cafe9ee2954e6377ac0afd6bce69e06bc638b152e1fdd1c2d14",
       "owners": {
         "@module": {
           "before": null,
-          "after": "81e5fb949e4177244063ab38b0dcb1abf69ed7f30926250913c423ff55cde423"
+          "after": "491796dcdefc3edf15aca3b7064658738f064355e5d2a028b1c912d9a24cfa30"
         },
         "Card": {
           "before": null,
@@ -1120,77 +1190,29 @@
           "before": null,
           "after": "cd42256a51fb79c8cb6eb9168cf12c1dd7ee23016ceffe4628521cc5e3814352"
         },
+        "_current_core_grant": {
+          "before": null,
+          "after": "77fac919d5596f63bd6f23c4f1d2cec8eb112a7d3a2d4c66097cb7cb21c17689"
+        },
+        "_defiler_sources": {
+          "before": null,
+          "after": "e9f96fe5cdf9973d64996746285403a64b2ac3daa95f542dde57f8723895a708"
+        },
         "_sculpts": {
           "before": null,
-          "after": "025ef8e201eb489d64e41da32db331dd10bdb3b7700309367f62ea17e5b60319"
+          "after": "e03b92c72424c2444b1f581199d8fa723f21dce2f4da6ca14044453c0ed2e696"
+        },
+        "_verify_profile": {
+          "before": null,
+          "after": "800af09dfa48949bb58fb1a7cc8418db67da6ba99ee3402ca9e5a8a64ff7e57f"
         },
         "generate": {
           "before": null,
-          "after": "5a68d9c36d767f5a62eef55da50ddeaf1205de4eba558d9ccc06cc211034b0a6"
+          "after": "9cdb242ca53ab751239ef823f96640fc16a518bdd70140c9d46fbb34c386a12d"
         },
         "main": {
           "before": null,
           "after": "1aa7094a700be8a5942eba0e4080bd37470046daf8375dff5f3582a93e98d623"
-        }
-      }
-    },
-    "docs/CORE_RULES_REMEDIATION_ROADMAP.md": {
-      "before_sha256": "0b7e71a88bc1ee0c8a1010126cc5ccbb0fe1209d038579615f1cebb645b9de34",
-      "after_sha256": "2ec3f0928d000b90cf9c4a16a4b84822d0fce4c0f052c9e84a785b19425a296a",
-      "owners": {
-        "@document": {
-          "before": "0b7e71a88bc1ee0c8a1010126cc5ccbb0fe1209d038579615f1cebb645b9de34",
-          "after": "2ec3f0928d000b90cf9c4a16a4b84822d0fce4c0f052c9e84a785b19425a296a"
-        }
-      }
-    },
-    "data/generated/ability_coverage/ability_coverage_rows.json": {
-      "before_sha256": "9a39774dbe4b138887aee7843ff970cc6eec7ac659e7b6dcd8dbf6af281a858d",
-      "after_sha256": "95c3599d9eb195f9b95354215eca6ff0500a22bd3476239519b57e3f54762857",
-      "owners": {
-        "@document": {
-          "before": "9a39774dbe4b138887aee7843ff970cc6eec7ac659e7b6dcd8dbf6af281a858d",
-          "after": "95c3599d9eb195f9b95354215eca6ff0500a22bd3476239519b57e3f54762857"
-        }
-      }
-    },
-    "data/generated/ability_coverage/ability_support_category_rows.json": {
-      "before_sha256": "e5ec02b494fe92fd8a25e7ba6ecbbadf3fdc392f1d4cb557963b7e68a9947135",
-      "after_sha256": "73e7d936bb0dbc1cb27297747e245673b4cfeef1ea23345f019d003f9e09fc98",
-      "owners": {
-        "@document": {
-          "before": "e5ec02b494fe92fd8a25e7ba6ecbbadf3fdc392f1d4cb557963b7e68a9947135",
-          "after": "73e7d936bb0dbc1cb27297747e245673b4cfeef1ea23345f019d003f9e09fc98"
-        }
-      }
-    },
-    "data/generated/ability_coverage/datasheet_support_rows.json": {
-      "before_sha256": "a5343d45188e019a9a120cc49408afe41ed3f1d5435e46474221ab63aa4a5c69",
-      "after_sha256": "cb35ce743920d0030e5df4eaacda06fb3399baa2bf1dfe7cec7282f5451e5295",
-      "owners": {
-        "@document": {
-          "before": "a5343d45188e019a9a120cc49408afe41ed3f1d5435e46474221ab63aa4a5c69",
-          "after": "cb35ce743920d0030e5df4eaacda06fb3399baa2bf1dfe7cec7282f5451e5295"
-        }
-      }
-    },
-    "data/generated/ability_coverage/maulerfiend_cross_faction_support.json": {
-      "before_sha256": "4a46fc50353ec60c378bbf05bb54f10f1de9a78067b1aa64123043200ab5d2c5",
-      "after_sha256": "1221812547749faa2b334c58f09ee07bbe314573ca8bd057c82b3a8c1508f646",
-      "owners": {
-        "@document": {
-          "before": "4a46fc50353ec60c378bbf05bb54f10f1de9a78067b1aa64123043200ab5d2c5",
-          "after": "1221812547749faa2b334c58f09ee07bbe314573ca8bd057c82b3a8c1508f646"
-        }
-      }
-    },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "before_sha256": "406f0956606a40b1545efb36131ce8ff3d9362f9891951460e679bacf05b9af8",
-      "after_sha256": "c176246b78a727ca0c667eaa48b90382f8a1221ccbd48d854eb95888aed525a6",
-      "owners": {
-        "@document": {
-          "before": "406f0956606a40b1545efb36131ce8ff3d9362f9891951460e679bacf05b9af8",
-          "after": "c176246b78a727ca0c667eaa48b90382f8a1221ccbd48d854eb95888aed525a6"
         }
       }
     }
@@ -1623,78 +1645,6 @@
       "source_obligation": "Retain the reviewed roster and correct catalog and geometry provenance.",
       "unchanged_work": "No measurement driver, policy gate or previous source record is replaced."
     },
-    "docs/performance/current/we-december-444a451b-d091fab9-roster.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain the exact paired roster measurements selected by the reviewed runtime and workload changes.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/we-december-444a451b-d091fab9-shock_reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain the exact paired shock_reconstruction measurements selected by the reviewed runtime and workload changes.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/we-december-444a451b-d091fab9-movement.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain the exact paired movement measurements selected by the reviewed runtime and workload changes.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/we-december-444a451b-d091fab9-dice.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain the exact paired dice measurements selected by the reviewed runtime and workload changes.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/we-december-444a451b-d091fab9-dice_sustained.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain the exact paired dice_sustained measurements selected by the reviewed runtime and workload changes.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/we-december-444a451b-d091fab9-setup.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain the exact paired setup measurements selected by the reviewed runtime and workload changes.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/we-december-444a451b-d091fab9-fight.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain the exact paired fight measurements selected by the reviewed runtime and workload changes.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/we-december-444a451b-d091fab9-player_boundary.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain the exact paired player_boundary measurements selected by the reviewed runtime and workload changes.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/we-december-444a451b-d091fab9-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Retain the exact paired reconstruction measurements selected by the reviewed runtime and workload changes.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
     "docs/CORE_RULES_REMEDIATION_ROADMAP.md": {
       "category": "governance",
       "operations": [],
@@ -1753,19 +1703,101 @@
       "rationale": "Reproduce the December World Eaters consumer and test references in ABILITY_SUPPORT_MATRIX_V2.md with the existing support generator.",
       "source_obligation": "Keep the reviewed v1008 World Eaters bindings distinct from conditional ally evidence. Preserve the existing support classifications.",
       "unchanged_work": "Only the roadmap and generated references change. Source rules, measured workloads, fixtures, runtime and nine paired comparisons keep their measured bytes."
+    },
+    "tests/factions/world_eaters/december_berzerkers.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue7-december-berzerkers-scene-fixture"
+      ],
+      "selected_families": [],
+      "rationale": "Use one December roster fixture for the Defiler and Bloodied Terror native cases.",
+      "source_obligation": "Use the authenticated ordinary roster and retain provisional geometry provenance.",
+      "unchanged_work": "Existing runtime consumers and tests retain their native decision paths."
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-roster.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the exact paired roster measurements selected by the reviewed runtime and workload changes.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-shock_reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the exact paired shock_reconstruction measurements selected by the reviewed runtime and workload changes.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-movement.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the exact paired movement measurements selected by the reviewed runtime and workload changes.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-dice.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the exact paired dice measurements selected by the reviewed runtime and workload changes.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-dice_sustained.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the exact paired dice_sustained measurements selected by the reviewed runtime and workload changes.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the exact paired setup measurements selected by the reviewed runtime and workload changes.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the exact paired fight measurements selected by the reviewed runtime and workload changes.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-player_boundary.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the exact paired player_boundary measurements selected by the reviewed runtime and workload changes.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/we-december-444a451b-c139c8bd-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the exact paired reconstruction measurements selected by the reviewed runtime and workload changes.",
+      "source_obligation": null,
+      "unchanged_work": null
     }
   },
   "milestone": "ordinary",
   "comparisons": {
-    "dice": "docs/performance/current/we-december-444a451b-d091fab9-dice.json",
-    "dice_sustained": "docs/performance/current/we-december-444a451b-d091fab9-dice_sustained.json",
-    "fight": "docs/performance/current/we-december-444a451b-d091fab9-fight.json",
-    "movement": "docs/performance/current/we-december-444a451b-d091fab9-movement.json",
-    "player_boundary": "docs/performance/current/we-december-444a451b-d091fab9-player_boundary.json",
-    "reconstruction": "docs/performance/current/we-december-444a451b-d091fab9-reconstruction.json",
-    "roster": "docs/performance/current/we-december-444a451b-d091fab9-roster.json",
-    "setup": "docs/performance/current/we-december-444a451b-d091fab9-setup.json",
-    "shock_reconstruction": "docs/performance/current/we-december-444a451b-d091fab9-shock_reconstruction.json"
+    "dice": "docs/performance/current/we-december-444a451b-c139c8bd-dice.json",
+    "dice_sustained": "docs/performance/current/we-december-444a451b-c139c8bd-dice_sustained.json",
+    "fight": "docs/performance/current/we-december-444a451b-c139c8bd-fight.json",
+    "movement": "docs/performance/current/we-december-444a451b-c139c8bd-movement.json",
+    "player_boundary": "docs/performance/current/we-december-444a451b-c139c8bd-player_boundary.json",
+    "reconstruction": "docs/performance/current/we-december-444a451b-c139c8bd-reconstruction.json",
+    "roster": "docs/performance/current/we-december-444a451b-c139c8bd-roster.json",
+    "setup": "docs/performance/current/we-december-444a451b-c139c8bd-setup.json",
+    "shock_reconstruction": "docs/performance/current/we-december-444a451b-c139c8bd-shock_reconstruction.json"
   },
   "full_game": null
 }
