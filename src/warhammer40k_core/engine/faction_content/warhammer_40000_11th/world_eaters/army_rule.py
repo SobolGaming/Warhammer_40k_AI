@@ -34,7 +34,10 @@ from warhammer40k_core.engine.effects import (
     EffectExpirationKind,
     PersistingEffect,
 )
-from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
+from warhammer40k_core.engine.enhancement_bearers import (
+    assigned_enhancement_bearer_model_ids,
+    enhancement_bearer_unit,
+)
 from warhammer40k_core.engine.event_log import EventLog, JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.faction_content.common import (
@@ -1129,7 +1132,11 @@ def _rules_unit_has_blessings(view: RulesUnitView, army: ArmyDefinition | None) 
             len(unit.own_models) == 1
             and _DISCIPLE_SOURCE in unit.own_models[0].keyword_assignment.source_ids
         ):
-            if army is None or not _disciple_has_blessings(unit, army):
+            if (
+                army is None
+                or view.owner_player_id != army.player_id
+                or not _disciple_has_blessings(unit, army)
+            ):
                 continue
             # The bearer retains its own ability. Only the authenticated Leader
             # link can carry that ability to a bodyguard (December FAQ, p. 9).
@@ -1164,13 +1171,15 @@ def _disciple_has_blessings(unit: UnitInstance, army: ArmyDefinition) -> bool:
         for ability in unit.datasheet_abilities
     ):
         return False
-    bearer = unit.own_models[0]
-    return any(
+    # The single-model component must still own the selected roster model.
+    # A retained casualty may remain rules-present after its death.
+    (bearer,) = unit.own_models
+    return bearer.is_alive and any(
         assignment.source_id == _DISCIPLE_SOURCE
         and assignment.enhancement_id == "disciple-of-khorne"
         and assignment.model_profile_id == bearer.model_profile_id
         and assignment.model_index == 1
-        and f"{army.army_id}:{assignment.target_unit_selection_id}" == unit.unit_instance_id
+        and enhancement_bearer_unit(army, assignment=assignment) == unit
         for assignment in army.enhancement_assignments
     )
 

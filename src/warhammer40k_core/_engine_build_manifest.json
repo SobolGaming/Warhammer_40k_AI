@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d091fab9bf8496b637ca47dec1e0e4b3a55a1938f8b04ac99d066187a72f8294",
-  "fingerprint": "d091fab9bf8496b637ca47dec1e0e4b3a55a1938f8b04ac99d066187a72f8294",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:322c77b1091776a9b485fa83a893e44b46354268c06deb9c978d1d919741780f",
+  "fingerprint": "322c77b1091776a9b485fa83a893e44b46354268c06deb9c978d1d919741780f",
   "resource_count": 3480,
   "resources": [
     {
@@ -10405,9 +10405,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 56015,
+      "byte_length": 56302,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
-      "sha256": "9a5ca9d613ba08b51b37da7935e143d4df5d857b385b68d9eada1f83b04825c5"
+      "sha256": "297439e6d14ca78baa823db318045845ff8e0487a81721f78cdd0cfe83c9fe42"
     },
     {
       "byte_length": 18616,

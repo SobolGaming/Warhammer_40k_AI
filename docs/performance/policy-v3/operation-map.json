@@ -49768,6 +49768,7 @@
         "test_daemonkin_text_matches_do_not_admit_incompatible_profiles",
         "test_disciple_exclusion_requires_exact_origin_and_ledger",
         "test_disciple_owner_v1008_strike_force_cap",
+        "test_disciple_requires_the_current_living_bearer",
         "test_disciple_round_activation_charge_and_expiry",
         "test_invalid_blessing_or_attachment_cannot_extend_to_allies",
         "test_ledger_cannot_discount_away_overage",
