@@ -1,0 +1,88 @@
+{
+  "policy": "rules-engine-performance-v3",
+  "family": "shock_reconstruction",
+  "workload_id": "v963-shock-reconstruction-v1",
+  "base_revision": "444a451b31ae787975cff93048e1816d915a82b9",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d091fab9bf8496b637ca47dec1e0e4b3a55a1938f8b04ac99d066187a72f8294",
+  "head_input_digest": "5eb0849fe1ec992b01bebd9304e381f54d63b2ec054f091c2f0625c8c92aa94b",
+  "budget_profile": "current-change-relative-v1",
+  "base": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:beb5f31f7ad91ea2f02fb55ed75cbeba57feae23a879bee52287aab85d200e25",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 67359350784,
+      "logical_cpus": 64,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "workload_sha256": "f9a750bddeacecac6dca0a3d3e4c5c03a3ac6347596fa4d8ae827d0b5f5638d5",
+    "fixture_sha256": "4b0f58b658d885c2ae8e3ab7a62521053fd68df4bddf770e87517c04082326e3",
+    "samples": {
+      "active_shock/restore": [
+        0.5230164609999974,
+        0.5182802659999908,
+        0.41967011699999546
+      ],
+      "active_shock/replay": [
+        0.11480267899999319,
+        0.11470032999999091,
+        0.11508957600000258
+      ],
+      "expired_shock/restore": [
+        1.132027423000011,
+        1.124374391999993,
+        1.1257127910000122
+      ],
+      "expired_shock/replay": [
+        0.6378408629999939,
+        0.5341558930000048,
+        0.6424271170000111
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false
+  },
+  "head": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d091fab9bf8496b637ca47dec1e0e4b3a55a1938f8b04ac99d066187a72f8294",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 67359350784,
+      "logical_cpus": 64,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "workload_sha256": "f9a750bddeacecac6dca0a3d3e4c5c03a3ac6347596fa4d8ae827d0b5f5638d5",
+    "fixture_sha256": "4b0f58b658d885c2ae8e3ab7a62521053fd68df4bddf770e87517c04082326e3",
+    "samples": {
+      "active_shock/restore": [
+        0.5181397089999962,
+        0.5183829660000043,
+        0.41914095500000315
+      ],
+      "active_shock/replay": [
+        0.1143941460000093,
+        0.11420327499999416,
+        0.11501718600000288
+      ],
+      "expired_shock/restore": [
+        1.1207119910000074,
+        1.1161816369999968,
+        1.1162395449999991
+      ],
+      "expired_shock/replay": [
+        0.643251339999992,
+        0.5338007779999998,
+        0.6467440769999939
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false
+  },
+  "historical_failures": []
+}
