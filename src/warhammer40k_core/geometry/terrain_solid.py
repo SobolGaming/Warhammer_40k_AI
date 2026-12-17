@@ -23,7 +23,7 @@ if TYPE_CHECKING:
         TerrainWallDefinition,
     )
 
-from warhammer40k_core.geometry.base import RectangularBase
+from warhammer40k_core.geometry.base import CircularBase, OvalBase, RectangularBase
 from warhammer40k_core.geometry.pose import Point3, Pose
 from warhammer40k_core.geometry.terrain_classification import TerrainAreaClassification
 from warhammer40k_core.geometry.volume import Model
@@ -164,6 +164,7 @@ def solid_endpoint_intersection(model: Model, feature: TerrainFeatureDefinition)
     """All model parts obey Solid even when their support base sits on a floor."""
     from warhammer40k_core.geometry.physical_model import physical_prisms
     from warhammer40k_core.geometry.physical_predicates import physical_footprints_overlap
+    from warhammer40k_core.geometry.placement_predicates import rational
 
     if feature.classification not in {
         TerrainAreaClassification.DENSE,
@@ -179,6 +180,24 @@ def solid_endpoint_intersection(model: Model, feature: TerrainFeatureDefinition)
             bottom, part_top = part.volume.vertical_interval(part.pose)
             if bottom >= top or part_top <= volume.bottom_center.z:
                 continue
+            # For either world axis, |cos| and |sin| are at most one. The
+            # sum of half-extents thus bounds even a rotated rectangle or oval.
+            # Use the solver's rationals and each prism's own (offset) centre.
+            base = part.base
+            if type(base) is CircularBase:
+                reach = rational(base.radius)
+            elif isinstance(base, OvalBase | RectangularBase):
+                reach = (rational(base.length) + rational(base.width)) / 2
+            else:
+                reach = None
+            if reach is not None:
+                bound = reach + (rational(volume.width) + rational(volume.depth)) / 2
+                position = part.pose.position
+                if (
+                    abs(rational(position.x) - rational(volume.bottom_center.x)) > bound
+                    or abs(rational(position.y) - rational(volume.bottom_center.y)) > bound
+                ):
+                    continue
             if physical_footprints_overlap(
                 part.base,
                 part.pose,

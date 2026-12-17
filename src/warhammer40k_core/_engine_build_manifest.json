@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2cc44beb2170ea67425cb23f5818cc344de6de1e7f7ceb0a29393274012ef210",
-  "fingerprint": "2cc44beb2170ea67425cb23f5818cc344de6de1e7f7ceb0a29393274012ef210",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bd1757109c0a597ea074d64a76f58cbe9c48194c86f3e3271decc000c121e73f",
+  "fingerprint": "bd1757109c0a597ea074d64a76f58cbe9c48194c86f3e3271decc000c121e73f",
   "resource_count": 3480,
   "resources": [
     {
@@ -14700,9 +14700,9 @@
       "sha256": "5c2b712f1b1ef6dcf83e85bee003979d4cd831126dee87924d2376f2bcebcfab"
     },
     {
-      "byte_length": 8808,
+      "byte_length": 9857,
       "path": "warhammer40k_core/geometry/terrain_solid.py",
-      "sha256": "ceb03ad6f5381c137cb1cdc390e1bef5c46b8547f94363ce52d610383254132d"
+      "sha256": "e4bec3d560560e18d5f22e3e99d4dbb7dcc053d30cb91ff9cb2cebfb7dfadde1"
     },
     {
       "byte_length": 17307,
