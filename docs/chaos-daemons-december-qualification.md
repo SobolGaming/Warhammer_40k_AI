@@ -29,7 +29,8 @@ uv run --no-sync pytest --no-cov \
 
 ## Follow-up work
 
-The stock Pink profile does not authorize replacement models. Split, terminal handoff
+The Pink source remains authenticated. Its December stock profile and leader links
+are deferred with the replacement models. Split, terminal handoff
 and Exploding Horrors need separate history and placement checks. Epidemius's Tally
 case still depends on its matching handler and restoration roster fixture. The
 Syll’Esske gathered attack, Changeling targeting and restore work, Hellflayers

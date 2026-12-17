@@ -1191,3 +1191,66 @@ def test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_sour
     ):
         with pytest.raises(ValueError, match="Exact registered edition provenance"):
             before_pr2_comparison_provenance(changed)
+
+
+def test_daemons_comparison_projects_only_reviewed_snapshot_keys(tmp_path: Path) -> None:
+    relative = "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json"
+    source = ROOT / relative
+    raw = source.read_bytes()
+    path = tmp_path / relative
+    path.parent.mkdir(parents=True)
+    path.write_bytes(raw)
+    pin_relative = "docs/performance/daemons-v1008-external-contract.sha256"
+    pin = tmp_path / pin_relative
+
+    def project(data: bytes) -> str:
+        result = provenance.registered_provenance_text(
+            tmp_path, path, data, historical_snapshot_inputs
+        )
+        assert result is not None
+        return result
+
+    with pytest.raises(ValueError, match="exact reviewed bytes"):
+        project(raw)
+    pin.write_bytes((ROOT / pin_relative).read_bytes())
+    expected = json.loads(raw)
+    common = expected["input_binding"]["common"]
+    historical = historical_snapshot_inputs()
+    keys = sorted(historical.keys() & common.keys())
+    assert [Path(key).name for key in keys] == [
+        "Abilities.json",
+        "Datasheets.json",
+        "Datasheets_abilities.json",
+        "Datasheets_keywords.json",
+        "Datasheets_leader.json",
+    ]
+    for key in keys:
+        assert common.pop(key) == historical[key]
+    assert json.loads(project(raw)) == expected
+    assert (
+        provenance.registered_provenance_text(
+            tmp_path, tmp_path / "other.json", raw, historical_snapshot_inputs
+        )
+        is None
+    )
+    with pytest.raises(ValueError, match="exact reviewed bytes"):
+        project(raw + b"\n")
+
+    def repin(value: dict[str, Any]) -> bytes:
+        data = json.dumps(value).encode()
+        pin.write_text(hashlib.sha256(data).hexdigest() + "\n", encoding="ascii", newline="\n")
+        return data
+
+    changed = json.loads(raw)
+    binding = changed["input_binding"]
+    binding["common"][keys[0]] = "0" * 64
+    binding["common_sha256"] = inputs.digest(binding["common"])
+    with pytest.raises(ValueError, match="historical inventory path/hash changed"):
+        project(repin(changed))
+    pin.write_bytes((ROOT / pin_relative).read_bytes())
+    adjacent = json.loads(raw)
+    adjacent["active_identity"] = keys[0]
+    with pytest.raises(ValueError, match="exact reviewed bytes"):
+        project(json.dumps(adjacent).encode())
+    assert json.loads(project(repin(adjacent))) == dict(expected, active_identity=keys[0])
+    assert source.read_bytes() == raw

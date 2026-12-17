@@ -26,7 +26,7 @@ from . import chaos_daemons_december as prince
 from . import chaos_daemons_sources_v1008 as sources
 from . import chaos_daemons_thralls_2026_12 as thralls
 
-_PROFILES = "3a170b8c19a977b55b762aa72e0225abfbc4f702ac2ea09d62a5eac8c6bf9d6f"
+_PROFILES = "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8"
 
 type RosterCatalog = tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]
 

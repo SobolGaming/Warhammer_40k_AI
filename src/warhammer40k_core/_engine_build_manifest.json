@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:09d5f2cfe49fb709cd8e34f3ebd95d34a0c8945791c0c9bb071463e0a3d7aca0",
-  "fingerprint": "09d5f2cfe49fb709cd8e34f3ebd95d34a0c8945791c0c9bb071463e0a3d7aca0",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:298abb6aebc2d04af2562cd0b9bb47c20c407a374174f51a8efdffe59d53d5b4",
+  "fingerprint": "298abb6aebc2d04af2562cd0b9bb47c20c407a374174f51a8efdffe59d53d5b4",
   "resource_count": 3494,
   "resources": [
     {
@@ -15237,7 +15237,7 @@
     {
       "byte_length": 7076,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_admission_v1008.py",
-      "sha256": "d57af1b4fe81f264e070ba7d77c4851ddff5cb3cc77a47d6c135bbec8af465ad"
+      "sha256": "0584e329c51aea4ae41a7142fdb4c3ef21ad38a94fb31147252ff9dce29f4504"
     },
     {
       "byte_length": 2767,
@@ -16155,9 +16155,9 @@
       "sha256": "682b9c33e4f62561b67a126af8643407293f6459d9aab631384f688a1839309a"
     },
     {
-      "byte_length": 317000,
+      "byte_length": 292340,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-reviewed-profiles.json",
-      "sha256": "3a170b8c19a977b55b762aa72e0225abfbc4f702ac2ea09d62a5eac8c6bf9d6f"
+      "sha256": "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8"
     },
     {
       "byte_length": 57750,
