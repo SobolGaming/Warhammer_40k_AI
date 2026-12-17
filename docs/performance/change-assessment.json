@@ -1,6 +1,26 @@
 {
   "base": "c343c5b43614dfe6b2c42a50818c38dbdf8d98d1",
   "changes": {
+    "ci/quality_shards/all.txt": {
+      "after_sha256": "dd0ef7dceab2e4ec70dc14552adf2a2630b978643d8b0bae24a32f3991d3f0bf",
+      "before_sha256": "df0a8d02ea30e8fa49866c57f7ef1c95b8567c7134010c32656356b4b23baadf",
+      "owners": {
+        "@document": {
+          "after": "dd0ef7dceab2e4ec70dc14552adf2a2630b978643d8b0bae24a32f3991d3f0bf",
+          "before": "df0a8d02ea30e8fa49866c57f7ef1c95b8567c7134010c32656356b4b23baadf"
+        }
+      }
+    },
+    "ci/quality_shards/shard-4.txt": {
+      "after_sha256": "f293e1ae92fd8dda6c8102e74098dff0be9bf3d27de70cabff06a5655b511665",
+      "before_sha256": "94dcb80df3c8a0f5fd67128f219731f727f099d8ba8446ad049cca774419616b",
+      "owners": {
+        "@document": {
+          "after": "f293e1ae92fd8dda6c8102e74098dff0be9bf3d27de70cabff06a5655b511665",
+          "before": "94dcb80df3c8a0f5fd67128f219731f727f099d8ba8446ad049cca774419616b"
+        }
+      }
+    },
     "docs/chaos-daemons-december-qualification.md": {
       "after_sha256": "f4b5c499eca6d3e732eb1da6da4842a8e07709d6075e8b80bb6f7fad94892792",
       "before_sha256": null,
@@ -607,6 +627,22 @@
   "operation_map_sha256": "eeb48af69556d5e4874e95ca0054a3090a882db6a3049ec27d57d9c245b84e10",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "ci/quality_shards/all.txt": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed snapshot-key provenance regression in its existing quality module and preserve every prior assignment.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "ci/quality_shards/shard-4.txt": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed snapshot-key provenance regression in its existing quality module and preserve every prior assignment.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "docs/chaos-daemons-december-qualification.md": {
       "category": "governance",
       "operations": [],
