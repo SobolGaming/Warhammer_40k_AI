@@ -69,7 +69,7 @@ def build_runtime_content_bundle_for_armies(
             *retained_attack_stratagem_records(),
         ),
         **candidate_runtime_content(
-            source_package_id=config.army_catalog.source_package_id,
+            catalog=config.army_catalog,
             selected_detachment_ids=activation.selected_detachment_ids,
             selected_datasheet_ids=activation.selected_datasheet_ids,
             rules_overlay_ids=config.ruleset_descriptor.rules_overlay_ids,

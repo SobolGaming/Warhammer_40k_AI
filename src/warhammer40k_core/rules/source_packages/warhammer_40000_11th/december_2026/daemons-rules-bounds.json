@@ -1,0 +1,126 @@
+{
+  "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+  "audit_sha256": "14dbf3974b078e47290ca1b39d5b0980756b7f1eb3b1e4c79791163981453852",
+  "records": [
+    {
+      "capture_sha256": "ec08786c99936e6a29e4ee757f79f4f5400b15cbf250b88300bbbcea51272caf",
+      "end": 1619,
+      "observed_at": "2026-12-15T02:52:36.328Z",
+      "rules_sha256": "cba49c9a5f6ab74e72eb8c8ec1c5d9f4956202ee5be75e6864181c5cb443ce16",
+      "source_id": "faction-app:chaos-daemons:datasheet:blue-horrors",
+      "start": 62,
+      "trailer_sha256": "0b65d54134e42b2288e9a798e7d45b23a9005fc59f11383e47bb66efaa237e6d",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/blue-horrors"
+    },
+    {
+      "capture_sha256": "b8f51a615f7a697844bfa44065d8caaf001d1a958fc4f5ca25222fba88f6d62c",
+      "end": 1058,
+      "observed_at": "2026-12-15T05:13:10.278Z",
+      "rules_sha256": "3744932a34ece200c260c4293640a191b7e17e22f40fa28932316c04f19f1240",
+      "source_id": "faction-app:chaos-daemons:datasheet:changecaster",
+      "start": 62,
+      "trailer_sha256": "cc6269e792802966203ff4fae1821ddeba2c4ef76b532d0eb0f3febeaadf5b7d",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/changecaster"
+    },
+    {
+      "capture_sha256": "b6dd95fed966817a31d81752971753689338b3706555f445500220fce8f21365",
+      "end": 1234,
+      "observed_at": "2026-12-14T22:10:15.598Z",
+      "rules_sha256": "d29763fa4421cc5a49bece7c8ca5591f57e0a6fa93407134b7093e2054c4b7fe",
+      "source_id": "faction-app:chaos-daemons:datasheet:contorted-epitome",
+      "start": 67,
+      "trailer_sha256": "44248baf62586d11cb762cdf29b633bf492761a3ba726a24bdb43d4ba5594df9",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/contorted-epitome"
+    },
+    {
+      "capture_sha256": "a3d60c122c2d99b6ff723d058eafcce0b73a7ee315bc96234a78114c38999c9d",
+      "end": 923,
+      "observed_at": "2026-12-15T05:49:05.355Z",
+      "rules_sha256": "5cfb153d5164cb5a650c280255e71b2ce01d2d3ec01d5ba5c8f2eb7784a89df2",
+      "source_id": "faction-app:chaos-daemons:datasheet:epidemius",
+      "start": 59,
+      "trailer_sha256": "ff419d1235a91eef39de6976a40da91689c64877d9e4a0cdf6cd6bc8ad2e6bf1",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/epidemius"
+    },
+    {
+      "capture_sha256": "f3818c25a515f97668e8e1c7f4b360f3ff25aaff46805fec39e2f8c4af218018",
+      "end": 1010,
+      "observed_at": "2026-12-15T02:52:18.148Z",
+      "rules_sha256": "845a3441f5b8042afb249897525ef4c1b7bc1b3b30c16e3d65214507861b8b0e",
+      "source_id": "faction-app:chaos-daemons:datasheet:fluxmaster",
+      "start": 60,
+      "trailer_sha256": "7a7f299302044d6cf1d401f5c4376f33e83e41c4169e8ebaee7272be1c75a00a",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/fluxmaster"
+    },
+    {
+      "capture_sha256": "04bb0b50e14a6e9e560418747f6489f76ee008cbcd264248c47980c7447d1345",
+      "end": 1235,
+      "observed_at": "2026-12-15T02:52:32.526Z",
+      "rules_sha256": "63267565b266a6bfb2837d00d11a832b5d2dc9a41ca665514237f6e7e9f45ef2",
+      "source_id": "faction-app:chaos-daemons:datasheet:horticulous-slimux",
+      "start": 68,
+      "trailer_sha256": "0ba2ffb9c97f62118d8ebd43b3791d3f6071eed84929db64d44fa5c51d806bd0",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/horticulous-slimux"
+    },
+    {
+      "capture_sha256": "2c39ee86e424f45f9df34521bcb109d8f16b87bdb6cda8c907d41f1f64377718",
+      "end": 1019,
+      "observed_at": "2026-12-15T05:49:10.394Z",
+      "rules_sha256": "bb9b8136168db5bc86671c14b2436891aee76b8e15154e2c0f1cd62719d5bddd",
+      "source_id": "faction-app:chaos-daemons:datasheet:infernal-enrapturess",
+      "start": 70,
+      "trailer_sha256": "58b5728cf52e6741746be7b0fff5d381b570a3cc4df047451e659f22239e39c2",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/infernal-enrapturess"
+    },
+    {
+      "capture_sha256": "30aa5546adfefdb06cab4214f8e490dfba796455311b6b4b64e79d1e75bbbd05",
+      "end": 1327,
+      "observed_at": "2026-12-15T05:49:10.764Z",
+      "rules_sha256": "55785c8e0d1b91ac5e5cb04f6d833437a6a9f4091a0fd81a966bcd406fbaf757",
+      "source_id": "faction-app:chaos-daemons:datasheet:syllesske",
+      "start": 62,
+      "trailer_sha256": "6f1a378f50304b357a6ad15dc04b1482e37f88901aa41fb25bc0ab35b365e1ed",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/syllesske"
+    },
+    {
+      "capture_sha256": "a14fc1a61c4275a0f0b9b1befe4beb295a6534b48ceef656dd4c0a3a318c915c",
+      "end": 982,
+      "observed_at": "2026-12-14T22:10:10.921Z",
+      "rules_sha256": "9c02a7dca1aab573a8498994e73fa633480a26ee4b3a77d7c7550d78bf67af7b",
+      "source_id": "faction-app:chaos-daemons:datasheet:the-blue-scribes",
+      "start": 66,
+      "trailer_sha256": "f8d125a058830085afdd1e1377123a8f988e3b18e25468656c3271c3b5ff1bbf",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/the-blue-scribes"
+    },
+    {
+      "capture_sha256": "2609174cda95cba094892acf48a4590b94934cf4a12ab12eea8615bf1014620d",
+      "end": 1346,
+      "observed_at": "2026-12-14T22:10:19.099Z",
+      "rules_sha256": "7a1043f98eecdcaf4bd84804781051784e8951a3df5bf5451b5d741d8b34f178",
+      "source_id": "faction-app:chaos-daemons:datasheet:the-changeling",
+      "start": 64,
+      "trailer_sha256": "e8a9a3ba9e528ef3e1871e95258be0a2c5f4f930e5fbd8ea5004658f772830fc",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/the-changeling"
+    },
+    {
+      "capture_sha256": "062a87bf856e9cbf6cfaee70d4c5e2e4547178bce9a70a815cfe541b91ff3d2e",
+      "end": 1223,
+      "observed_at": "2026-12-14T22:24:18.556Z",
+      "rules_sha256": "89d6dc806c913e643a2254bcefa520486c91d726cab94558ac37197e2b4e4e6b",
+      "source_id": "faction-app:chaos-daemons:datasheet:tormentbringer",
+      "start": 64,
+      "trailer_sha256": "be48fe50aa86b2840f8349d728f4f78c03e6f256d00af009e589e9c88e2b74d6",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/tormentbringer"
+    },
+    {
+      "capture_sha256": "8764b747d36878495f01dc34fdff77ec7e05212927c1520ad98b166f66c1ee99",
+      "end": 1099,
+      "observed_at": "2026-12-16T01:15:26.621Z",
+      "rules_sha256": "1912f5be9d559ee6325ca3148107690250df8b8d632e9523bf9681b2345e4386",
+      "source_id": "faction-app:chaos-space-marines:datasheet:sorcerer",
+      "start": 64,
+      "trailer_sha256": "ff9e61776ab3e86c5eae3b283051bd9cadacc2ec8941946b6a4d5e64b12ae692",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/sorcerer"
+    }
+  ]
+}

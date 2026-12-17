@@ -127,6 +127,7 @@ def fight_lifecycle(
         armies=armies,
         battlefield_width_inches=mission.battlefield_width_inches,
         battlefield_depth_inches=mission.battlefield_depth_inches,
+        terrain_features=mission.terrain_features,
     )
     units = {
         unit.unit_instance_id.split(":", maxsplit=1)[1]: unit

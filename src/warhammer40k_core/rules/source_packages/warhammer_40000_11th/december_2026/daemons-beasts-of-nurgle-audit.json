@@ -1,0 +1,74 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
+  "audit_schema": "core-v2-faction-source-audit-v3",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "3e34f0d35afc00ee970561e418a2a3031a9daa50816c7853258aae9818731a67",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nBeasts of Nurgle\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nBeast of Nurgle 60mm\n\nInvulnerable save: 5+\n\n6\"\n9\n6+\n7\n7+\n3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nPutrid appendages\nDEVASTATING WOUNDS\n6\n4+\n6\n-1\n2\nKEYWORDS\nBEAST\nBEASTS OF NURGLE\nCHAOS\nDAEMON\nNURGLE\nCOSTS\n1 model\n80 pts\n2 models\n150 pts\nUNIT COMPOSITION\n1-2 Beasts of Nurgle\n\nEvery model is equipped with: putrid appendages.\n\nLed by\nHORTICULOUS SLIMUX\nCORE ABILITIES\nDEADLY DEMISE 1\nDEEP STRIKE\nSCOUTS 6\"\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nGrotesque Regeneration\n\nAt the end of each phase, if a Beasts of Nurgle model in this unit has lost any wounds but is not destroyed, that model regains all of its lost wounds.\n\nSTATS\n20%\nof Chaos Daemons lists, 1.4 per list\n#13\nmost-taken in faction\n25%\nfrom 21% since last update\nIN ARMY LISTS\nPopular detachments\nPLAGUE LEGION\nWARPTIDE\nSHADOW LEGION\nMost often led by\nHORTICULOUS SLIMUX\nOften taken with\nPLAGUEBEARERS\nGREAT UNCLEAN ONE\nNURGLINGS\nPOXBRINGER\nSLOPPITY BILEPIPER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Beast of Nurgle 60mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Beast of Nurgle",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:beasts-of-nurgle:app-data-1008",
+      "observed_at": "2026-12-16T17:46:33.364Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nBeast of Nurgle 60mm\n\nInvulnerable save: 5+\n\n6\"\n9\n6+\n7\n7+\n3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nPutrid appendages\nDEVASTATING WOUNDS\n6\n4+\n6\n-1\n2\nKEYWORDS\nBEAST\nBEASTS OF NURGLE\nCHAOS\nDAEMON\nNURGLE\nCOSTS\n1 model\n80 pts\n2 models\n150 pts\nUNIT COMPOSITION\n1-2 Beasts of Nurgle\n\nEvery model is equipped with: putrid appendages.\n\nLed by\nHORTICULOUS SLIMUX\nCORE ABILITIES\nDEADLY DEMISE 1\nDEEP STRIKE\nSCOUTS 6\"\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nGrotesque Regeneration\n\nAt the end of each phase, if a Beasts of Nurgle model in this unit has lost any wounds but is not destroyed, that model regains all of its lost wounds.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:beasts-of-nurgle",
+      "source_observation_sha256": "137c1b0ea63e50ea4bcef427381b47cbc96c3724331aca7ad60278c4c44378ae",
+      "source_title": "Beasts of Nurgle Datasheet & Points \u2013 Chaos Daemons | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/beasts-of-nurgle",
+      "transcription_sha256": "86f97dc08dbca3f2140b224e51861e82ebab94511be9d4e26588bf714eb639fc"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-chaos-daemons-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:chaos-daemons:datasheet:beasts-of-nurgle"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-16T17:46:41.172Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

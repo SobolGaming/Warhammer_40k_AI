@@ -94,7 +94,11 @@ class FactionSourceObservation(msgspec.Struct, frozen=True, forbid_unknown_field
 
 
 class FactionSourceAudit(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
-    audit_schema: Literal["core-v2-faction-source-audit-v1", "core-v2-faction-source-audit-v2"]
+    audit_schema: Literal[
+        "core-v2-faction-source-audit-v1",
+        "core-v2-faction-source-audit-v2",
+        "core-v2-faction-source-audit-v3",
+    ]
     audit_id: str
     policy_id: str
     edition: Literal["warhammer_40000_11th"]
@@ -168,6 +172,14 @@ def validate_faction_source_audit_bytes(raw: bytes) -> FactionSourceAudit:
             raise FactionSourceError("Faction historical primary provenance is invalid.")
         _validate_relative_artifact_path(split.path.removeprefix("/"))
         _validate_relative_artifact_path(official.artifact_path)
+    if audit.audit_schema == "core-v2-faction-source-audit-v3" or audit.audit_id in {
+        "december-v1008-daemons-and-thralls-2026-12-16",
+        "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
+        "december-v1008-daemons-pink-horrors-2026-12-16",
+    }:
+        from warhammer40k_core.rules.faction_source_bounds import validate_reviewed_bounds
+
+        validate_reviewed_bounds(audit, raw)
     for observation in audit.observations:
         _validate_observation(observation, audit)
     _validate_agreement(audit.observations)
@@ -221,7 +233,18 @@ def authorize_faction_observation(
         if identity != (source_id, transcription_sha256, source_title, observed_at, app_version):
             raise FactionSourceError("Faction evidence does not match its retained observation.")
         return
-    if audit_id == "december-v1008-we-cult-2026-12-14":
+    if audit_id in {
+        "december-v1008-daemons-and-thralls-2026-12-16",
+        "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
+        "december-v1008-daemons-pink-horrors-2026-12-16",
+        "december-v1008-daemons-gnarlmaw-2026-12-15",
+    }:
+        from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+            chaos_daemons_sources_v1008,
+        )
+
+        audit = chaos_daemons_sources_v1008.source_audit(audit_id)
+    elif audit_id == "december-v1008-we-cult-2026-12-14":
         from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
 
         audit = mfm_2026_12.cult_audit()
@@ -357,9 +380,9 @@ def _validate_observation(row: FactionSourceObservation, audit: FactionSourceAud
         raise FactionSourceError("Faction source ownership or page identity drifted.")
     _hash_matches(row.captured_text, row.capture_sha256)
     _hash_matches(row.operative_text, row.transcription_sha256)
-    if (
-        row.captured_text.count(row.operative_start) != 1
-        or row.operative_text != row.captured_text[row.captured_text.index(row.operative_start) :]
+    if row.captured_text.count(row.operative_start) != 1 or (
+        audit.audit_schema != "core-v2-faction-source-audit-v3"
+        and row.operative_text != row.captured_text[row.captured_text.index(row.operative_start) :]
     ):
         raise FactionSourceError("Faction operative text must retain its complete reviewed scope.")
     _unique(row.official_source_ids, "historical primary links")

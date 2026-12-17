@@ -73,7 +73,11 @@ def faction_source_catalog(
                         objective_scope=ObjectiveRuleScope.NON_CORE_RULES,
                         normalization_mode=(
                             SourceTextNormalizationMode.STRUCTURED_LINES
-                            if audit.audit_schema == "core-v2-faction-source-audit-v2"
+                            if audit.audit_schema
+                            in (
+                                "core-v2-faction-source-audit-v2",
+                                "core-v2-faction-source-audit-v3",
+                            )
                             else SourceTextNormalizationMode.FLAT
                         ),
                     ),
