@@ -66,7 +66,20 @@ def source_package() -> MfmSourcePackage:
 
 @cache
 def roster_catalog(name: str) -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]:
-    """Only admitted geometry records are present. Mustering does not establish fieldability."""
+    """Use reviewed faction extensions for the ordinary December entry points."""
+    original = retained_roster_catalog(name)
+    if name in {"monster-mash", "cavalcade-shadow-bloodthirster"}:
+        from .chaos_daemons_admission_v1008 import with_reviewed_daemons
+
+        return with_reviewed_daemons(original)
+    return original
+
+
+@cache
+def retained_roster_catalog(
+    name: str,
+) -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]:
+    """Load the pinned roster before extensions, including for isolated fixture composition."""
     if "army-list-" + name not in _ROSTER_DIGESTS:
         raise SourcePackageArtifactError("A roster catalog is required.")
     faction_package()

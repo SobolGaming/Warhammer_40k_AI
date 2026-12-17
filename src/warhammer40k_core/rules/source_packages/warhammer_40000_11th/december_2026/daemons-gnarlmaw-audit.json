@@ -1,0 +1,74 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-daemons-gnarlmaw-2026-12-15",
+  "audit_schema": "core-v2-faction-source-audit-v2",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "1c5b070fa9c4d561556b13c6d1f5bf0b9cd6173fdc028a16f79fd7d39bad22a7",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nFeculent Gnarlmaw\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nFeculent Gnarlmaw Hull\n-\n9\n4+\n9\n7+\n0\nKEYWORDS\nCHAOS\nDAEMON\nFECULENT GNARLMAW\nFORTIFICATION\nFRAME\nNURGLE\nCOSTS\n1 model\n100 pts\nUNIT COMPOSITION\n1 Feculent Gnarlmaw\n\nThis model is equipped with: nothing\n\nCORE ABILITIES\nINFILTRATORS\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nShroud of Flies\n\nWhile a friendly NURGLE LEGIONES DAEMONICA unit is within 6\" of this FORTIFICATION, models in that unit have the Stealth ability.\n\nDiseased Cover\n\nEach time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this FORTIFICATION, that model has the Benefit of Cover against that attack.\n\nFortification\n\nWhile an enemy unit is only within Engagement Range of one or more FORTIFICATIONS from your army:\n\nThat unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll.\nModels in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Feculent Gnarlmaw Hull",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Feculent Gnarlmaw",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:feculent-gnarlmaw:app-data-1008",
+      "observed_at": "2026-12-15T05:49:10.063Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nFeculent Gnarlmaw Hull\n-\n9\n4+\n9\n7+\n0\nKEYWORDS\nCHAOS\nDAEMON\nFECULENT GNARLMAW\nFORTIFICATION\nFRAME\nNURGLE\nCOSTS\n1 model\n100 pts\nUNIT COMPOSITION\n1 Feculent Gnarlmaw\n\nThis model is equipped with: nothing\n\nCORE ABILITIES\nINFILTRATORS\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nShroud of Flies\n\nWhile a friendly NURGLE LEGIONES DAEMONICA unit is within 6\" of this FORTIFICATION, models in that unit have the Stealth ability.\n\nDiseased Cover\n\nEach time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this FORTIFICATION, that model has the Benefit of Cover against that attack.\n\nFortification\n\nWhile an enemy unit is only within Engagement Range of one or more FORTIFICATIONS from your army:\n\nThat unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll.\nModels in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:feculent-gnarlmaw",
+      "source_observation_sha256": "a714551da25c0f6beaa159077f1bb37f653c23af5445ec66cc25a1957a359150",
+      "source_title": "Feculent Gnarlmaw",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/feculent-gnarlmaw",
+      "transcription_sha256": "fe68690c55519f385907323252ae964a54f2919107923f0646255670f9d458bb"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-chaos-daemons-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:chaos-daemons:datasheet:feculent-gnarlmaw"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-12T17:13:22.738Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

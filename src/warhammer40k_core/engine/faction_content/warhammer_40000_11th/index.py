@@ -46,7 +46,7 @@ def runtime_content_module_index() -> RuntimeContentModuleIndex:
 
 def candidate_runtime_content(
     *,
-    source_package_id: str,
+    catalog: ArmyCatalog,
     selected_detachment_ids: tuple[str, ...],
     selected_datasheet_ids: tuple[str, ...],
     rules_overlay_ids: tuple[str, ...],
@@ -60,6 +60,15 @@ def candidate_runtime_content(
         faction_execution_2026_27,
         mfm_2026_12,
     )
+
+    from .chaos_daemons.july_2026_updates import (
+        FLUXMASTER_DATASHEET_ID,
+        select_fluxmaster_defences,
+    )
+
+    source_package_id = catalog.source_package_id
+    if FLUXMASTER_DATASHEET_ID in selected_datasheet_ids:
+        contributions = select_fluxmaster_defences(catalog=catalog, contributions=contributions)
 
     if (
         chaos_daemons_december.PRINCE_ID in selected_datasheet_ids

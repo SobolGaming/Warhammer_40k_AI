@@ -216,7 +216,21 @@ def registered_provenance_text(
     current = current_ec_overlay_provenance(root, path, raw)
     if current is not None:
         return current
+    # The report hashes this module. Its separately reviewed byte pin must
+    # remain outside those inputs so refreshing evidence cannot hash itself.
+    daemons_report = (
+        "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json"
+    )
+    if relative == daemons_report:
+        pin = root / "docs/performance/daemons-v1008-external-contract.sha256"
+        if (
+            pin.is_symlink()
+            or not pin.is_file()
+            or pin.read_bytes() != hashlib.sha256(raw).hexdigest().encode("ascii") + b"\n"
+        ):
+            raise ValueError("Daemon comparison requires its exact reviewed bytes.")
     if relative in {
+        daemons_report,
         "docs/performance/current/"
         "court-spectacle-v995-requalified-external_contract_source_reuse.json",
         "docs/performance/current/pre-wave2-hygiene-external-contract-source-reuse.json",

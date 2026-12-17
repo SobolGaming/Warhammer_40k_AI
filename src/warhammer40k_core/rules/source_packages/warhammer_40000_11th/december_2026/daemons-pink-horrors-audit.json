@@ -1,0 +1,90 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-daemons-pink-horrors-2026-12-16",
+  "audit_schema": "core-v2-faction-source-audit-v3",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "00ff646e79b2170d43c73d04b57c27ab4b84ec4b28e4bfa7e570b52ebf156ebe",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nPink Horrors\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nPink Horror 32mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n1\n7+\n2\nBrimstone Horror 32mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n1\n8+\n1\nBlue Horror 32mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n1\n8+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCoruscating pink flames (Coruscating Pink Flames)\nPSYCHIC\nPISTOL\n18\"\n2\n3+\n4\n-1\n1\nCoruscating yellow flames\nPSYCHIC\nPISTOL\n18\"\n2\n5+\n2\n-1\n1\nCoruscating blue flames\nPSYCHIC\nPISTOL\n18\"\n2\n4+\n3\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nPink claws\n1\n4+\n3\n0\n1\nYellow claws\n2\n5+\n2\n0\n1\nBlue claws\n1\n5+\n3\n0\n1\nKEYWORDS\nBATTLELINE\nBLUE\nBRIMSTONE\nCHAOS\nDAEMON\nHORRORS\nINFANTRY\nPINK\nTZEENTCH\nCOSTS\n10 models\n150 pts\nUNIT COMPOSITION\n10 Pink Horrors\n\nEvery Pink Horror is equipped with: Coruscating Pink Flames; pink claws. Every Blue Horror added to this unit using the Split ability is equipped with: Coruscating Blue Flames; blue claws. Every Brimstone Horror added to this unit using the Split ability is equipped with: Coruscating Yellow Flames; yellow claws.\n\nLed by\nCHANGECASTER\nFLUXMASTER\nWARGEAR OPTIONS\n1 Pink Horror that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.\n1 Pink Horror that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.\nWARGEAR\nDaemonic Icon\n\nModels in the bearer\u2019s unit have a Leadership characteristic of 6+.\n\nInstrument of Chaos\n\nAdd 1 to Charge rolls made for the bearer\u2019s unit.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nSplit\n\nEach time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit.\n\nHORRORS ARE PINK. HORRORS ARE BLUE. WHERE ONCE THERE WAS ONE, NOW THERE ARE TWO.\n\nIf, at any point, this unit contains no PINK HORROR models, use the BLUE HORRORS datasheet for this unit.\n\nDesigner\u2019s Note: While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit.\n\nSTATS\n21%\nof Chaos Daemons lists, 1.6 per list\n#10\nmost-taken in faction\n25%\nfrom 20% since last update\nIN ARMY LISTS\nPopular detachments\nSCINTILLATING LEGION\nDAEMONIC INCURSION\nWARPTIDE\nMost often led by\nFLUXMASTER\nCHANGECASTER\nOften taken with\nLORD OF CHANGE\nSCREAMERS\nFLAMERS\nKAIROS FATEWEAVER\nFLUXMASTER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Pink Horror 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Pink Horror",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Brimstone Horror 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Brimstone Horror",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Blue Horror 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Blue Horror",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:pink-horrors:app-data-1008",
+      "observed_at": "2026-12-16T16:40:44.296Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nPink Horror 32mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n1\n7+\n2\nBrimstone Horror 32mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n1\n8+\n1\nBlue Horror 32mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n1\n8+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCoruscating pink flames (Coruscating Pink Flames)\nPSYCHIC\nPISTOL\n18\"\n2\n3+\n4\n-1\n1\nCoruscating yellow flames\nPSYCHIC\nPISTOL\n18\"\n2\n5+\n2\n-1\n1\nCoruscating blue flames\nPSYCHIC\nPISTOL\n18\"\n2\n4+\n3\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nPink claws\n1\n4+\n3\n0\n1\nYellow claws\n2\n5+\n2\n0\n1\nBlue claws\n1\n5+\n3\n0\n1\nKEYWORDS\nBATTLELINE\nBLUE\nBRIMSTONE\nCHAOS\nDAEMON\nHORRORS\nINFANTRY\nPINK\nTZEENTCH\nCOSTS\n10 models\n150 pts\nUNIT COMPOSITION\n10 Pink Horrors\n\nEvery Pink Horror is equipped with: Coruscating Pink Flames; pink claws. Every Blue Horror added to this unit using the Split ability is equipped with: Coruscating Blue Flames; blue claws. Every Brimstone Horror added to this unit using the Split ability is equipped with: Coruscating Yellow Flames; yellow claws.\n\nLed by\nCHANGECASTER\nFLUXMASTER\nWARGEAR OPTIONS\n1 Pink Horror that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.\n1 Pink Horror that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.\nWARGEAR\nDaemonic Icon\n\nModels in the bearer\u2019s unit have a Leadership characteristic of 6+.\n\nInstrument of Chaos\n\nAdd 1 to Charge rolls made for the bearer\u2019s unit.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nSplit\n\nEach time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit.\n\nHORRORS ARE PINK. HORRORS ARE BLUE. WHERE ONCE THERE WAS ONE, NOW THERE ARE TWO.\n\nIf, at any point, this unit contains no PINK HORROR models, use the BLUE HORRORS datasheet for this unit.\n\nDesigner\u2019s Note: While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Matched-play Pink Horrors datasheet. List analytics are excluded. Model geometry and gameplay require separate evidence.",
+      "source_id": "faction-app:chaos-daemons:datasheet:pink-horrors",
+      "source_observation_sha256": "333bd34f2ce2cd3ce9d2d48435e5b72350f9d372a6a1f0f24ccdc12000303669",
+      "source_title": "Pink Horrors",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/pink-horrors",
+      "transcription_sha256": "35ce3a445d997a8be78c3cdd48d68518d8230ebce5d6a5eda3f30f271ab41969"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-chaos-daemons-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:chaos-daemons:datasheet:pink-horrors"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-16T16:41:02.427Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

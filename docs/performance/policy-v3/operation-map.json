@@ -281,6 +281,109 @@
     }
   },
   "operations": {
+    "daemons-v1008-fluxmaster-source-selection": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/july_2026_updates.py"
+      ],
+      "owners": [
+        "@module",
+        "_fluxmaster_ir",
+        "_fluxmaster_rule_ir",
+        "select_fluxmaster_defences"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-v1008-bounded-observations": {
+      "paths": [
+        "src/warhammer40k_core/rules/faction_source_bounds.py"
+      ],
+      "owners": [
+        "@module",
+        "_Range",
+        "_Review",
+        "_check_range",
+        "_review",
+        "validate_reviewed_bounds"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-v1008-fixture-catalog": {
+      "paths": [
+        "tests/factions/chaos_daemons/december_game.py"
+      ],
+      "owners": [
+        "@module",
+        "december_config",
+        "events",
+        "exact_restore"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-v1008-prince-regression": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_december_prince_allegiance.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_strike_faces",
+        "_config",
+        "_unit",
+        "test_daemonic_lord_near_beast_with_infantry_outside_three",
+        "test_foot_prince_allegiance_has_december_sources",
+        "test_foot_prince_cannon_resolves_one_hit_roll_per_attack",
+        "test_foot_prince_modifiers_and_cannon_declaration",
+        "test_foot_prince_normal_move_uses_elected_allegiance",
+        "test_foot_prince_requires_one_allegiance",
+        "test_foot_prince_strike_wound_boundary",
+        "test_same_id_different_infernal_cannon_amount_cannot_authorize_allegiance"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-v1008-fluxmaster-regression": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_fluxmaster_unit_defences.py"
+      ],
+      "owners": [
+        "@module",
+        "_compact",
+        "_defences",
+        "_keep",
+        "_only_object",
+        "_source",
+        "_verify_source",
+        "test_fluxmaster_attached_stealth_gives_one_cover_adjustment",
+        "test_fluxmaster_defences_follow_attachment"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-v1008-package-regression": {
+      "paths": [
+        "tests/factions/chaos_daemons/unit/test_december_source_packages.py"
+      ],
+      "owners": [
+        "@module",
+        "test_december_audits_bind_one_registered_catalog",
+        "test_december_owner_catalogs_keep_their_identity_and_isolate_berzerkers"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
     "queue8-starfang-predecessor-test": {
       "paths": [
         "tests/code_quality/test_starfang_source_policy.py"
