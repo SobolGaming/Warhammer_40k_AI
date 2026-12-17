@@ -79,7 +79,9 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 
 _ROOT = Path(__file__).resolve().parents[2]
-_COURT_PATH = _ROOT / "data" / "army_lists" / "court-of-slaughter.json"
+_COURT_PATH = (
+    _ROOT / "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-v925.json"
+)
 _ANVANTH_PATH = _ROOT / "data" / "army_lists" / "anvanth-11th.json"
 
 _COURT_SELECTION_IDS = (

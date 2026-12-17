@@ -1,0 +1,66 @@
+{
+  "schema": "explicit-provisional-model-geometry-v1",
+  "datasheet_id": "000004093",
+  "model_profile_id": "000004093:chaos-rhino",
+  "model_profile_name": "Chaos Rhino",
+  "sculpt": "Stock GW Warhammer 40,000 multipart plastic Chaos Rhino",
+  "configuration": "Raised Havoc launcher, two combi-bolters and armoured tracks. No other variant is inferred.",
+  "shape": "rectangular",
+  "length_mm": 115,
+  "width_mm": 75,
+  "bare_chassis_height_mm": 50,
+  "height_mm": 75,
+  "maximum_local_exhaust_span_mm_approx": 85,
+  "measurement_origin": "Chassis footprint center at table surface, z up, no support base.",
+  "measurement_endpoint": "Nominal front to back and side to side over the hull. Vertical from table to chassis roof (50 mm) and highest point of raised Havoc launcher (75 mm total). Maximum reported lateral span at exhausts only.",
+  "method": "Owner measured a World Eaters stock Rhino and authorized simulation approximations for this stock configuration. Shared dimensions only. The v1008 EC transport remains 000004093.",
+  "provider_identity": "Project owner, physical model report and explicit nominal simulation authorization",
+  "observation_date": "2026-12-17",
+  "reviewer_status": "provisional_estimate",
+  "confidence": "No official tabulated hull dimensions or quantitative error bound. Another build differs by 5 mm in each plan dimension. The overall proxy can overstate visibility or interfere with elevated clearance away from the launcher and omit exhaust contacts at the sides.",
+  "replacement_policy": "Replace with reviewed, dimensioned measurements of the exact sculpt and equipment, retaining this historical observation. Regenerate affected geometry and package identities and verify against fresh scene origins.",
+  "limits": "Centered rectangular envelope. Do not apply 85 mm across the hull. No position, extent or orientation is assigned to exhausts, pintle or launcher. No inference for a 30k chassis, modified hull or other roof layout.",
+  "references": [
+    {
+      "url": "https://jediarchives.store/product/games-workshop/40k/warhammer-40k-chaos-rhino/",
+      "evidence": "Retailer lists a common 40k Chaos Rhino kit SKU 99120102168 for World Eaters and Emperor's Children, among others. This supports kit equivalence only, with no dimensions."
+    },
+    {
+      "url": "https://bolterandchainsword.com/topic/355077-mortian-hbt-is-available-again/",
+      "evidence": "Community report of 11.5 x 7.5 x 5 cm chassis."
+    },
+    {
+      "url": "https://www.reddit.com/r/ThousandSons/comments/1qg9mx0/question_about_rhinos/",
+      "evidence": "January 19, 2026. Community observation 120 x 80 x 50 mm plus 25 mm launcher. Preserve the different footprint and do not average."
+    },
+    {
+      "url": "https://www.reddit.com/r/deathguard40k/comments/1kwakad",
+      "evidence": "May 27, 2025. Owner reports 85 mm at the widest point including exhausts, distinguishing the 30k kit. No placement data."
+    }
+  ],
+  "related_geometry": [
+    {
+      "document": "data/source_audits/berzerkers_v995/geometry-development.json",
+      "profile": "000002640:chaos-rhino",
+      "evidence": "Historic community footprint and chassis 115 x 75 x 50 mm. Historical photo estimate 70 mm overall, range 60 to 80 mm. Preserve the older build."
+    },
+    {
+      "document": "data/source_audits/world_eaters_2026_12/geometry.json",
+      "source_id": "world-eaters:2026-12:height:000002640:chaos-rhino",
+      "height_mm": 75,
+      "evidence": "World Eaters only. This is a corroborating dimension, not an EC source ID."
+    }
+  ],
+  "ec_evidence": [
+    {
+      "evidence_id": "000004093:chaos-rhino:footprint",
+      "source_id": "berzerkers-v995:geometry:rhino-chassis",
+      "evidence_kind": "crowd_sourced_measurement"
+    },
+    {
+      "evidence_id": "000004093:chaos-rhino:height:2026-12",
+      "source_id": "emperors-children:2026-12:height:000004093:chaos-rhino",
+      "evidence_kind": "user_supplied_estimate"
+    }
+  ]
+}

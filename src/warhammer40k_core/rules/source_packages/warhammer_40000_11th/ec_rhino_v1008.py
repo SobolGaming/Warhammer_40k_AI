@@ -21,7 +21,7 @@ RHINO = "000004093"
 MODEL = f"{RHINO}:chaos-rhino"
 SOURCE = "faction-app:emperors-children:datasheet:chaos-rhino"
 _AUDIT = "380214bd63fe7c66d727a399e8864966fcca622fa516d4d337a9fcca4c62f89e"
-_CATALOG = "e9fd3e098e7a036df3d52a19b6ce45aef46a944cab82b8446ece1786bd4611b7"
+_CATALOG = "bca2213fd0528ab21ad75073fa458fc28126539c49e589b29f704b25cd2ff5b1"
 
 
 def _artifact(name: str, digest: str) -> bytes:
