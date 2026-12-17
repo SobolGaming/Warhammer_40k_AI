@@ -1,4 +1,4 @@
-"""Source-bound capacity for predeclared, non-Dedicated Transport cargo."""
+"""Source-bound capacity for predeclared Transport cargo."""
 
 from __future__ import annotations
 
@@ -13,6 +13,26 @@ if TYPE_CHECKING:
 _RAIDER = "000002634"
 _SOURCE = "faction-app:world-eaters:datasheet:chaos-land-raider"
 _CAPTURE = "c4105c4d299e7136137f65d4543c2d0a78a95e457dc04b70ae32a33861193b91"
+
+
+def matches_dedicated_transport_profile(
+    catalog: ArmyCatalog, datasheet_id: str, profile: DedicatedTransportCapacityProfile
+) -> bool:
+    """Fence the reviewed Rhino independently of capacity supplied by a player list."""
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008 as rhino
+
+    if datasheet_id != rhino.RHINO:
+        return True
+    admitted, _ = mfm_2026_12.roster_catalog("court-of-slaughter")
+    return (
+        catalog.datasheet_by_id(datasheet_id) == admitted.datasheet_by_id(datasheet_id)
+        and profile.source_id == rhino.SOURCE
+        and profile.max_model_count == 12
+        and not profile.allowed_keywords
+        and set(profile.required_keywords) == {"INFANTRY", "EMPEROR'S CHILDREN"}
+        and set(profile.excluded_keywords) == {"TERMINATOR", "FLAWLESS BLADE", "FLAWLESS BLADES"}
+        and profile.model_capacity is None
+    )
 
 
 def optional_starting_transport_profile(

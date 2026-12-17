@@ -68,6 +68,11 @@ def source_package() -> MfmSourcePackage:
 def roster_catalog(name: str) -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]:
     """Use reviewed faction extensions for the ordinary December entry points."""
     original = retained_roster_catalog(name)
+    if name == "court-of-slaughter":
+        from .ec_rhino_v1008 import with_rhino
+
+        catalog, hull = with_rhino(original[0])
+        return catalog, (*original[1], hull)
     if name in {"monster-mash", "cavalcade-shadow-bloodthirster"}:
         from .chaos_daemons_admission_v1008 import with_reviewed_daemons
 

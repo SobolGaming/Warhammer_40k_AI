@@ -26,10 +26,10 @@ Eager Patrons on two separate Flawless Blades units. Fulgrim is the Warlord.
 
 | Scope | Qualification |
 | --- | --- |
-| Import and pricing | Load the player file with `load_player_army_list`. Extend the December `roster_catalog("court-of-slaughter")` with `ec_rhino_v1008.with_rhino` and append the returned hull to the geometries. Use the December points source. The packaged default remains a separate historical list. |
+| Import and pricing | Load the player file with `load_player_army_list`. The December `roster_catalog("court-of-slaughter")` now includes the Rhino and its hull. Use the December points source. The packaged default remains a separate historical list. |
 | Deployment | Pending the player's starting passenger selection. Supply a legal Dedicated Transport manifest before muster. The [capacity checks](tests/factions/emperors_children/integration/test_december_court_export.py) use synthetic passengers only. |
 | Lord Exultant | [Formation checks](tests/factions/emperors_children/unit/test_lord_of_the_host_formation.py) cover deployment grants and replay, plus Perfectionists weapon profiles with and without an attached leader. The profile check stops before attack resolution. |
-| Chaos Rhino | Partial. The [raised-launcher estimate](data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json) uses a 115 × 75 × 75 mm envelope. The launcher position and wider exhausts are unresolved. Strict restoration after destruction of an empty carrier remains open. |
+| Chaos Rhino | The v1008 Court loadout has armoured tracks, two combi-bolters and a Havoc launcher. Empty and occupied destruction support strict restore. The [provisional 115 × 75 × 75 mm envelope](data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json) approximates the raised launcher. The 50 mm chassis roof and roughly 85 mm span at the exhausts have no separate collision volumes. |
 
 The bounded Stage 2 AI operator fixtures now include a
 [witnessed Normal Move alternative](docs/AI_POLICY_INTERFACE.md#witnessed-normal-move-prefix-admission)

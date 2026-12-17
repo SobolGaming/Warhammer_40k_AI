@@ -254,7 +254,7 @@ def rapid_transport_config(
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import ec_rhino_v1008 as rhino
 
     base_catalog, geometries = december.roster_catalog("court-of-slaughter")
-    catalog, hull = rhino.with_rhino(additional.detachment_catalog(base_catalog))
+    catalog = additional.detachment_catalog(base_catalog)
     base = player_army_list_from_json_bytes(december.roster_bytes("court-of-slaughter"))
     units = _bare_units(base, catalog)
     units["chaos-rhino"] = PlayerArmyListUnit(
@@ -305,6 +305,4 @@ def rapid_transport_config(
     )
     if not focused:
         assert roster.declared_total_points == 1990
-    return _mission_config(
-        RAPID_LAYOUT, catalog, (*geometries, hull), (roster, roster), "rapid-transport"
-    )
+    return _mission_config(RAPID_LAYOUT, catalog, geometries, (roster, roster), "rapid-transport")

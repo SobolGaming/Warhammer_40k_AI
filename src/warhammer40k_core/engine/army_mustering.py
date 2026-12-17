@@ -2437,6 +2437,7 @@ def _append_dedicated_transport_manifest_violations(
     violations: list[RosterLegalityViolation],
 ) -> None:
     from warhammer40k_core.engine.faction_content.starting_transport_profiles import (
+        matches_dedicated_transport_profile,
         optional_starting_transport_profile,
     )
 
@@ -2505,6 +2506,17 @@ def _append_dedicated_transport_manifest_violations(
                 RosterLegalityViolation(
                     violation_code="transport_manifest_capacity_datasheet_drift",
                     message="DedicatedTransportManifest capacity profile datasheet drift.",
+                    unit_selection_id=manifest.transport_unit_selection_id,
+                    source_id=manifest.capacity_profile.source_id,
+                )
+            )
+        elif not matches_dedicated_transport_profile(
+            catalog, transport_datasheet.datasheet_id, manifest.capacity_profile
+        ):
+            violations.append(
+                RosterLegalityViolation(
+                    violation_code="transport_manifest_capacity_profile_drift",
+                    message="Starting capacity differs from the admitted Transport profile.",
                     unit_selection_id=manifest.transport_unit_selection_id,
                     source_id=manifest.capacity_profile.source_id,
                 )

@@ -66,6 +66,20 @@ def remove_destroyed_model_from_battlefield(*, state: GameState, model_instance_
     if battlefield is None:
         raise GameLifecycleError("Destroyed model removal requires battlefield_state.")
     try:
-        state.replace_battlefield_state(battlefield.with_removed_models((model_instance_id,)))
+        updated_board = battlefield.with_removed_models((model_instance_id,))
+        state.replace_battlefield_state(updated_board)
     except PlacementError as exc:
         raise GameLifecycleError("Destroyed model removal failed.") from exc
+
+    # Occupied carriers retire their record after resolving the passengers.
+    # An empty carrier skips that continuation. Retire its live record only
+    # after the last placement has been removed successfully.
+    if state.transport_cargo_states:
+        unit_id = battlefield.model_placement_by_id(model_instance_id).unit_instance_id
+        cargo = state.transport_cargo_state_for_transport(unit_id)
+        if (
+            cargo is not None
+            and not cargo.embarked_unit_instance_ids
+            and not updated_board.is_unit_placed(unit_id)
+        ):
+            state.remove_transport_cargo_state(unit_id)

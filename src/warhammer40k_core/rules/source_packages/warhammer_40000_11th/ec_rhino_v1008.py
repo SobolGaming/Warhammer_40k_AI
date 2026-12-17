@@ -1,4 +1,4 @@
-"""Opt-in EC Chaos Rhino with the reviewed v1008 card and provisional kit geometry."""
+"""December EC Chaos Rhino with the reviewed v1008 card and provisional kit geometry."""
 
 import hashlib
 import json
