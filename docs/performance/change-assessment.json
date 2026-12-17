@@ -2,51 +2,71 @@
   "base": "c343c5b43614dfe6b2c42a50818c38dbdf8d98d1",
   "changes": {
     "docs/chaos-daemons-december-qualification.md": {
-      "after_sha256": "808489e6a40a1f2cdfadb82e13c329b388935e0617f23406583582b0589f63d7",
+      "after_sha256": "f4b5c499eca6d3e732eb1da6da4842a8e07709d6075e8b80bb6f7fad94892792",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "808489e6a40a1f2cdfadb82e13c329b388935e0617f23406583582b0589f63d7",
+          "after": "f4b5c499eca6d3e732eb1da6da4842a8e07709d6075e8b80bb6f7fad94892792",
           "before": null
         }
       }
     },
+    "docs/factions/chaos-daemons.md": {
+      "after_sha256": "9ef53cee1f340b9c9fe65aef1cb46d87c28c9faea7c55b66f683463891ab2ff8",
+      "before_sha256": "f1265069d9e63bf0cf704bd4837e8bb616a76a5d7da79c7db81701321183706f",
+      "owners": {
+        "@document": {
+          "after": "9ef53cee1f340b9c9fe65aef1cb46d87c28c9faea7c55b66f683463891ab2ff8",
+          "before": "f1265069d9e63bf0cf704bd4837e8bb616a76a5d7da79c7db81701321183706f"
+        }
+      }
+    },
     "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json": {
-      "after_sha256": "3cbda74b430e6365c90c74c8d7527f2d163fd44552e5474351c90ee7d9b50b84",
+      "after_sha256": "50823b780a619d81bd6a55381c69ada5bb26c255633a4855e23f0158ce1d9075",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3cbda74b430e6365c90c74c8d7527f2d163fd44552e5474351c90ee7d9b50b84",
+          "after": "50823b780a619d81bd6a55381c69ada5bb26c255633a4855e23f0158ce1d9075",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-v1008-a55a2870/fight.json": {
-      "after_sha256": "fa3909878edbf4ac2cb4ca7b828649b2275363f9babb626a1b595c95411ae576",
+      "after_sha256": "af82e31dc691d3f44ad66f4315b4d173e772bad99a2d39e2f7e8b66011c5c94b",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "fa3909878edbf4ac2cb4ca7b828649b2275363f9babb626a1b595c95411ae576",
+          "after": "af82e31dc691d3f44ad66f4315b4d173e772bad99a2d39e2f7e8b66011c5c94b",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-v1008-a55a2870/reconstruction.json": {
-      "after_sha256": "a652fa4edd46d65884c10ab6ef6d9423c60c0d1020ccee34975742589ce067ee",
+      "after_sha256": "13fde9c85df3ef579044865ec4d8bc05ebeab71120c1bf2bc1e6d5407a9761c0",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a652fa4edd46d65884c10ab6ef6d9423c60c0d1020ccee34975742589ce067ee",
+          "after": "13fde9c85df3ef579044865ec4d8bc05ebeab71120c1bf2bc1e6d5407a9761c0",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-v1008-a55a2870/setup.json": {
-      "after_sha256": "b9490ca3a4b6ee8fbd0481bf6da72f3ad5ee428e4a711813c023b02b09ad6ceb",
+      "after_sha256": "c9887b258861f5ef1581f32325c61e3446f8e06034f2111caa447ab794941638",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b9490ca3a4b6ee8fbd0481bf6da72f3ad5ee428e4a711813c023b02b09ad6ceb",
+          "after": "c9887b258861f5ef1581f32325c61e3446f8e06034f2111caa447ab794941638",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/daemons-v1008-external-contract.sha256": {
+      "after_sha256": "61584b108abd52d2bb9a4f0e959c577d08701c5406fbc0f0cb5e44bcca002a6b",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "61584b108abd52d2bb9a4f0e959c577d08701c5406fbc0f0cb5e44bcca002a6b",
           "before": null
         }
       }
@@ -62,11 +82,11 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "64bb6c5f55337fab9fb970236e0d9b1cc455d7aa1cc3da1876b4e860eff6778f",
+      "after_sha256": "51705c808edfe981815f28c5a17fd4efd9acf134e371dd01a24c12d30d76cfe4",
       "before_sha256": "e071f5667b5a744ce84713343087249d43f474294b4d1808c0039dca8085ec13",
       "owners": {
         "@document": {
-          "after": "64bb6c5f55337fab9fb970236e0d9b1cc455d7aa1cc3da1876b4e860eff6778f",
+          "after": "51705c808edfe981815f28c5a17fd4efd9acf134e371dd01a24c12d30d76cfe4",
           "before": "e071f5667b5a744ce84713343087249d43f474294b4d1808c0039dca8085ec13"
         }
       }
@@ -196,11 +216,11 @@
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_admission_v1008.py": {
-      "after_sha256": "d57af1b4fe81f264e070ba7d77c4851ddff5cb3cc77a47d6c135bbec8af465ad",
+      "after_sha256": "0584e329c51aea4ae41a7142fdb4c3ef21ad38a94fb31147252ff9dce29f4504",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "9a21004e8721b0cf57e652e74a08e36d0f29366822b142e6bc6abc4504c7e1bf",
+          "after": "8c0729f1421331549d6cffaa069936068d2a91482c5f9c33ee8560043e1f4ea5",
           "before": null
         },
         "component_package_id": {
@@ -356,11 +376,11 @@
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-reviewed-profiles.json": {
-      "after_sha256": "3a170b8c19a977b55b762aa72e0225abfbc4f702ac2ea09d62a5eac8c6bf9d6f",
+      "after_sha256": "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3a170b8c19a977b55b762aa72e0225abfbc4f702ac2ea09d62a5eac8c6bf9d6f",
+          "after": "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8",
           "before": null
         }
       }
@@ -406,6 +426,16 @@
         "roster_catalog": {
           "after": "43a69fb2b0b3a1bbbc404504092b4d9e5f7527a623d6ee4de68faa95d8c36efd",
           "before": "7243815ccc79d8782765f1afd3325bf643028908a22cb6e85158ab2b7c6d9bdb"
+        }
+      }
+    },
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "after_sha256": "e68c45795c382d5255940cacd5330f508c8dbea606ea84027ece92fcb068aad5",
+      "before_sha256": "9acda48569f2c136ade4fb355747a1d2d8fc0e5a26022764de59bdad4c3a8857",
+      "owners": {
+        "test_daemons_comparison_projects_only_reviewed_snapshot_keys": {
+          "after": "d4f98d3fb32c194b2cecbf80f58ba2c62b62c4eff9511a43c864c5f9d3d9dbfb",
+          "before": null
         }
       }
     },
@@ -554,6 +584,16 @@
           "before": "06b7522b05b02391d1ed81702c5da2bd83dcc89b6984d5e7d352e2703ab1ecba"
         }
       }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "5d45773d72949036ad9b6d8fa72598e6b893da58217506dfab2e769d00754faf",
+      "before_sha256": "781b92a97fee39f09a7642c138f808013dcac2ed8d81f4f31d9d4bd91f41140e",
+      "owners": {
+        "registered_provenance_text": {
+          "after": "ede08bfe8e46375c6ed40484946bdd8438c38cec207826377330d8e1e87466fc",
+          "before": "ce012bd97555565101f4396a0c44b81f7c8387ac42002ab5f80a1f22f4b11b78"
+        }
+      }
     }
   },
   "comparisons": {
@@ -574,6 +614,14 @@
       "selected_families": [],
       "source_obligation": "Identify the changed Daemons operations and the limits of the verified rule coverage.",
       "unchanged_work": "Existing operations, comparison families, budgets and checks remain in force."
+    },
+    "docs/factions/chaos-daemons.md": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the six unresolved clauses from the unchanged generator without a change to support counts.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json": {
       "category": "governance",
@@ -603,6 +651,14 @@
       "category": "governance",
       "operations": [],
       "rationale": "Preserve the fresh serial setup comparison at the frozen release inputs.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/daemons-v1008-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact serial external-contract comparison bytes for the edition identity check.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -907,6 +963,14 @@
       "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
       "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
     },
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Reject altered provenance bytes and historical digests while preserving adjacent identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "tests/factions/chaos_daemons/december_game.py": {
       "category": "rule_semantics",
       "operations": [
@@ -958,7 +1022,19 @@
       ],
       "source_obligation": "Battlefield construction must carry the same terrain as the configured mission.",
       "unchanged_work": "Keep real deployment geometry, Fight decisions, allocation, restore and exact replay."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Authenticate only the five snapshot keys in the exact Daemons comparison.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Retain historical identity checks and scan the complete remainder of the comparison.",
+      "unchanged_work": "The external contract paths, inputs, output checks and comparison workload remain unchanged."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:09d5f2cfe49fb709cd8e34f3ebd95d34a0c8945791c0c9bb071463e0a3d7aca0"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:298abb6aebc2d04af2562cd0b9bb47c20c407a374174f51a8efdffe59d53d5b4"
 }

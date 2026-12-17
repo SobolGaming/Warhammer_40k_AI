@@ -7,7 +7,7 @@
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359358976,
+      "memory_bytes": 67359371264,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c139c8bdc39f37182b4576e6ea98460087b13c38b18527e4be47be538956e75f",
     "samples": {
       "orphan-write-independent-check": [
-        92.753,
-        91.464,
-        91.401
+        91.072,
+        90.991,
+        90.802
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
@@ -46,24 +46,24 @@
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359358976,
+      "memory_bytes": 67359371264,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
     },
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:09d5f2cfe49fb709cd8e34f3ebd95d34a0c8945791c0c9bb071463e0a3d7aca0",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:298abb6aebc2d04af2562cd0b9bb47c20c407a374174f51a8efdffe59d53d5b4",
     "samples": {
       "orphan-write-independent-check": [
-        91.3,
-        91.448,
-        91.256
+        90.518,
+        90.692,
+        90.302
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "head_input_digest": "1ddab83123ede2feae3bb93d409c97041e3efdb7e3ff0b5535d78e72c4e18e4f",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:09d5f2cfe49fb709cd8e34f3ebd95d34a0c8945791c0c9bb071463e0a3d7aca0",
+  "head_input_digest": "6fb475c33e2baae691d8ab5e2605149aabd11d89b65ca01e1135af786116a7ee",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:298abb6aebc2d04af2562cd0b9bb47c20c407a374174f51a8efdffe59d53d5b4",
   "historical_failures": [],
   "input_binding": {
     "common": {
@@ -89,10 +89,10 @@
       "head": "b0ea0858af6d65359751168063612a41b5dbd1ff12ffa5f8ffe748098984fb24"
     },
     "family": "external_contract_source_reuse",
-    "head_input_digest": "1ddab83123ede2feae3bb93d409c97041e3efdb7e3ff0b5535d78e72c4e18e4f",
+    "head_input_digest": "6fb475c33e2baae691d8ab5e2605149aabd11d89b65ca01e1135af786116a7ee",
     "inventories_sha256": {
       "base": "a74cbef5e9872ef33b96d913606e9a2ec5e5af6679eeac44926fedab65da8e97",
-      "head": "dfa370f74462c97c39364f4091068964edf2f4bbf1cae260de6b92ddbf746b6c"
+      "head": "63fb6ce6824f604be23fef53858b90b064739127f3cfaae1631fa9ff36950c16"
     },
     "schema": "tool-input-content-v1"
   },
