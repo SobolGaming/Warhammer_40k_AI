@@ -1,0 +1,16 @@
+{
+  "audit_id": "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
+  "audit_sha256": "c0b84098a7c07065cec32457403ddfd8440b530f817d57a7475c0041ddb89409",
+  "records": [
+    {
+      "capture_sha256": "3e34f0d35afc00ee970561e418a2a3031a9daa50816c7853258aae9818731a67",
+      "end": 710,
+      "observed_at": "2026-12-16T17:46:33.364Z",
+      "rules_sha256": "86f97dc08dbca3f2140b224e51861e82ebab94511be9d4e26588bf714eb639fc",
+      "source_id": "faction-app:chaos-daemons:datasheet:beasts-of-nurgle",
+      "start": 66,
+      "trailer_sha256": "f776d44f82e51e2952bc72bc876ad80d79ee54002039f523164b3755cd87fccc",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/beasts-of-nurgle"
+    }
+  ]
+}

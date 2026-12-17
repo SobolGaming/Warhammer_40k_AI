@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
+from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.engine.abilities import (
     GENERIC_RULE_IR_ABILITY_HANDLER_ID,
     AbilityCatalogRecord,
@@ -316,6 +319,93 @@ def _kairos_rule_ir(row: JulyChaosDaemonsRuntimeRow) -> RuleIR:
     )
 
 
+_FLUXMASTER_PAGE = "40k-app:v1008:chaos-daemons:fluxmaster"
+
+
+def select_fluxmaster_defences(
+    *,
+    catalog: ArmyCatalog,
+    contributions: tuple[RuntimeContentContribution, ...],
+) -> tuple[RuntimeContentContribution, ...]:
+    """Resolve the selected sheet before merging its two distinct timing windows."""
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        chaos_daemons_admission_v1008,
+        mfm_2026_12,
+    )
+
+    from .july_2026 import CONTRIBUTION_ID as owner_id
+
+    sheet = catalog.datasheet_by_id(FLUXMASTER_DATASHEET_ID)
+    if catalog.source_package_id != (
+        mfm_2026_12.faction_package().source_catalog.package_id.stable_identity()
+    ):
+        if _FLUXMASTER_PAGE in sheet.source_ids or any(
+            a.source_id.startswith(_FLUXMASTER_PAGE + ":") for a in sheet.abilities
+        ):
+            raise GameLifecycleError("Fluxmaster page requires the December package.")
+        return contributions
+
+    reviewed, _ = chaos_daemons_admission_v1008.expanded_catalog()
+    expected = reviewed.datasheet_by_id(FLUXMASTER_DATASHEET_ID)
+    (defence,) = tuple(a for a in expected.abilities if a.ability_id == FLUXMASTER_ABILITY_ID)
+    if (
+        sheet.source_ids != (_FLUXMASTER_PAGE,)
+        or _FLUXMASTER_PAGE not in catalog.source_ids
+        or defence.source_id != f"{_FLUXMASTER_PAGE}:{FLUXMASTER_ABILITY_ID}"
+        or defence.effect_description != (
+            "This unit has Stealth.\nMelee attacks that target this unit have -1 to hit rolls."
+        )
+        or tuple(
+            a for a in sheet.abilities
+            if a.ability_id == FLUXMASTER_ABILITY_ID or a.source_id == defence.source_id
+        ) != (defence,)
+    ):
+        raise GameLifecycleError("Fluxmaster requires its exact reviewed defence descriptor.")
+
+    legacy = _fluxmaster_records()
+    ir = _fluxmaster_ir(source_id=defence.source_id, text=defence.effect_description)
+    records = {
+        old.record_id: replace(
+            old,
+            record_id=f"{defence.source_id}:record:{old.definition.timing.trigger_kind.value}",
+            definition=replace(
+                old.definition,
+                name=defence.name,
+                source_id=defence.source_id,
+                effect_descriptor=defence.effect_description,
+                replay_payload=validate_json_value(
+                    {"rule_ir": ir.to_payload(), "runtime_clause_id": clause.clause_id}
+                ),
+            ),
+        )
+        for old, clause in zip(legacy, ir.clauses, strict=True)
+    }
+    reserved = {*records, *(r.record_id for r in records.values())}
+    sources = {legacy[0].definition.source_id, defence.source_id}
+    found = tuple(
+        (part.contribution_id, row)
+        for part in contributions
+        for row in part.ability_records
+        if row.definition.ability_id == FLUXMASTER_ABILITY_ID
+        or row.definition.source_id in sources
+        or row.record_id in reserved
+    )
+    if (
+        sum(part.contribution_id == owner_id for part in contributions) != 1
+        or found != tuple((owner_id, row) for row in legacy)
+    ):
+        raise GameLifecycleError("Fluxmaster requires exactly one canonical defence pair.")
+    return tuple(
+        replace(
+            part,
+            ability_records=tuple(records.get(r.record_id, r) for r in part.ability_records),
+        )
+        if part.contribution_id == owner_id
+        else part
+        for part in contributions
+    )
+
+
 def _fluxmaster_records() -> tuple[AbilityCatalogRecord, ...]:
     row = _runtime_row("chaos-daemons:fluxmaster:fluxmaster")
     rule_ir = _fluxmaster_rule_ir(row)
@@ -343,9 +433,11 @@ def _fluxmaster_records() -> tuple[AbilityCatalogRecord, ...]:
 
 
 def _fluxmaster_rule_ir(row: JulyChaosDaemonsRuntimeRow) -> RuleIR:
-    text = row.normalized_rule_text
+    return _fluxmaster_ir(source_id=row.source_row_id, text=row.normalized_rule_text)
+
+
+def _fluxmaster_ir(*, source_id: str, text: str) -> RuleIR:
     span = _full_span(text)
-    source_id = row.source_row_id
     duration = RuleDuration(
         kind=RuleDurationKind.WHILE_CONDITION_TRUE,
         source_span=span,

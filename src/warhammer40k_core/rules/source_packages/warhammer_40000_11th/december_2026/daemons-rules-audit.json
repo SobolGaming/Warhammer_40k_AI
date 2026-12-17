@@ -1,0 +1,520 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+  "audit_schema": "core-v2-faction-source-audit-v3",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "ec08786c99936e6a29e4ee757f79f4f5400b15cbf250b88300bbbcea51272caf",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nBlue Horrors\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nBrimstone Horror 25mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n1\n8+\n1\nBlue Horror 25mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n1\n8+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCoruscating yellow flames\nPSYCHIC\nPISTOL\n18\"\n2\n5+\n2\n-1\n1\nCoruscating blue flames\nPSYCHIC\nPISTOL\n18\"\n2\n4+\n3\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nYellow claws\n2\n5+\n2\n0\n1\nBlue claws\n1\n5+\n3\n0\n1\nKEYWORDS\nBATTLELINE\nBLUE\nBRIMSTONE\nCHAOS\nDAEMON\nHORRORS\nINFANTRY\nTZEENTCH\nCOSTS\n10 models\n115 pts\nUNIT COMPOSITION\n10 Blue Horrors\n\nEvery Blue Horror is equipped with: Coruscating Blue Flames; blue claws. Every Brimstone Horror added to this unit using the Split ability is equipped with: Coruscating Yellow Flames; yellow claws.\n\nLed by\nFLUXMASTER\nCHANGECASTER\nCORE ABILITIES\nDEEP STRIKE\nINFILTRATORS\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nSplit\n\nEach time a BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, add one BRIMSTONE HORROR model to this unit.\n\nSullen Malevolence\n\nWhile an enemy unit is within 6\" of this unit, if this unit contains one or more BLUE HORROR models, worsen the Leadership characteristic of models in that enemy unit by 1.\n\nExploding Horrors\n\nEach time this unit is selected to fight, you can select one enemy unit within Engagement Range of it, then select one or more BRIMSTONE HORROR models in this unit. For each BRIMSTONE HORROR model you select, roll one D6: on a 4+, that model is destroyed and that enemy unit suffers 1 mortal wound.\n\nSTATS\n7%\nof Chaos Daemons lists, 1.5 per list\n#36\nmost-taken in faction\n11%\nfrom 7% since last update\nIN ARMY LISTS\nPopular detachments\nSCINTILLATING LEGION\nDAEMONIC INCURSION\nWARPTIDE\nOften taken with\nFLAMERS\nPINK HORRORS\nLORD OF CHANGE\nSCREAMERS\nBE\u2019LAKOR",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Blue Horror 25mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Blue Horror",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Brimstone Horror 25mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Brimstone Horror",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:blue-horrors:app-data-1008",
+      "observed_at": "2026-12-15T02:52:36.328Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nBrimstone Horror 25mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n1\n8+\n1\nBlue Horror 25mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n1\n8+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCoruscating yellow flames\nPSYCHIC\nPISTOL\n18\"\n2\n5+\n2\n-1\n1\nCoruscating blue flames\nPSYCHIC\nPISTOL\n18\"\n2\n4+\n3\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nYellow claws\n2\n5+\n2\n0\n1\nBlue claws\n1\n5+\n3\n0\n1\nKEYWORDS\nBATTLELINE\nBLUE\nBRIMSTONE\nCHAOS\nDAEMON\nHORRORS\nINFANTRY\nTZEENTCH\nCOSTS\n10 models\n115 pts\nUNIT COMPOSITION\n10 Blue Horrors\n\nEvery Blue Horror is equipped with: Coruscating Blue Flames; blue claws. Every Brimstone Horror added to this unit using the Split ability is equipped with: Coruscating Yellow Flames; yellow claws.\n\nLed by\nFLUXMASTER\nCHANGECASTER\nCORE ABILITIES\nDEEP STRIKE\nINFILTRATORS\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nSplit\n\nEach time a BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, add one BRIMSTONE HORROR model to this unit.\n\nSullen Malevolence\n\nWhile an enemy unit is within 6\" of this unit, if this unit contains one or more BLUE HORROR models, worsen the Leadership characteristic of models in that enemy unit by 1.\n\nExploding Horrors\n\nEach time this unit is selected to fight, you can select one enemy unit within Engagement Range of it, then select one or more BRIMSTONE HORROR models in this unit. For each BRIMSTONE HORROR model you select, roll one D6: on a 4+, that model is destroyed and that enemy unit suffers 1 mortal wound.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:blue-horrors",
+      "source_observation_sha256": "58c467828c42c4bb1539eacf2ebfbf22f6db9bb38b6f016fd2bf4c7480fb8d7e",
+      "source_title": "Blue Horrors",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/blue-horrors",
+      "transcription_sha256": "cba49c9a5f6ab74e72eb8c8ec1c5d9f4956202ee5be75e6864181c5cb443ce16"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "b8f51a615f7a697844bfa44065d8caaf001d1a958fc4f5ca25222fba88f6d62c",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nChangecaster\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nChangecaster 32mm\n\nInvulnerable save: 4+\n\n6\"\n3\n6+\n3\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Arcane Fireball (witchfire)\nPSYCHIC\n18\"\n3\n3+\n5\n-1\nD3\n\u27a4 Arcane Fireball (focused witchfire)\nDEVASTATING WOUNDS\nHAZARDOUS\nPSYCHIC\n18\"\n3\n3+\n6\n-2\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHerald combat weapon\nPSYCHIC\n3\n4+\n4\n-1\n1\nKEYWORDS\nCHANGECASTER\nCHAOS\nCHARACTER\nDAEMON\nINFANTRY\nPSYKER\nTZEENTCH\nCOSTS\n1 model\n60 pts\nUNIT COMPOSITION\n1 Changecaster\n\nThis model is equipped with: Arcane Fireball; Herald combat weapon.\n\nLeads\nPINK HORRORS\nBLUE HORRORS\nBecome a supporter and remove ads\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nChangecaster\n\nWhile this model is leading a unit, ranged weapons equipped by models in that unit have the [SUSTAINED HITS 1] ability.\n\nStorm of Mutating Sorcery\n\nIn your Shooting phase, after this model has shot, select one enemy INFANTRY unit hit by one or more of those attacks. That unit must take a Battle-shock test.\n\nSTATS\n7%\nof Chaos Daemons lists\n#40\nmost-taken in faction\n8%\nfrom 5% since last update\nIN ARMY LISTS\nPopular detachments\nDAEMONIC INCURSION\nSCINTILLATING LEGION\nWARPTIDE\nMost often leads\nPINK HORRORS\nOften taken with\nPINK HORRORS\nFLAMERS\nBURNING CHARIOT\nLORD OF CHANGE\nSCREAMERS",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Changecaster 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Changecaster",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:changecaster:app-data-1008",
+      "observed_at": "2026-12-15T05:13:10.278Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nChangecaster 32mm\n\nInvulnerable save: 4+\n\n6\"\n3\n6+\n3\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Arcane Fireball (witchfire)\nPSYCHIC\n18\"\n3\n3+\n5\n-1\nD3\n\u27a4 Arcane Fireball (focused witchfire)\nDEVASTATING WOUNDS\nHAZARDOUS\nPSYCHIC\n18\"\n3\n3+\n6\n-2\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHerald combat weapon\nPSYCHIC\n3\n4+\n4\n-1\n1\nKEYWORDS\nCHANGECASTER\nCHAOS\nCHARACTER\nDAEMON\nINFANTRY\nPSYKER\nTZEENTCH\nCOSTS\n1 model\n60 pts\nUNIT COMPOSITION\n1 Changecaster\n\nThis model is equipped with: Arcane Fireball; Herald combat weapon.\n\nLeads\nPINK HORRORS\nBLUE HORRORS\nBecome a supporter and remove ads\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nChangecaster\n\nWhile this model is leading a unit, ranged weapons equipped by models in that unit have the [SUSTAINED HITS 1] ability.\n\nStorm of Mutating Sorcery\n\nIn your Shooting phase, after this model has shot, select one enemy INFANTRY unit hit by one or more of those attacks. That unit must take a Battle-shock test.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:changecaster",
+      "source_observation_sha256": "36e3437249e07d1be4e6ac5d200de286ff2f045a65fa81fc2fcdc0b4b1252d3c",
+      "source_title": "Changecaster",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/changecaster",
+      "transcription_sha256": "3744932a34ece200c260c4293640a191b7e17e22f40fa28932316c04f19f1240"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "b6dd95fed966817a31d81752971753689338b3706555f445500220fce8f21365",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nContorted Epitome\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nContorted Epitome 75 x 42mm Oval Base\n\nInvulnerable save: 4+\n\n9\"\n6\n5+\n8\n7+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nCoiled tentacles\nEXTRA ATTACKS\nD6\n4+\n5\n-1\n2\nRavaging claws\nDEVASTATING WOUNDS\n8\n2+\n4\n-1\n1\nKEYWORDS\nCHAOS\nCHARACTER\nCONTORTED EPITOME\nINFANTRY\nPSYKER\nSLAANESH\nCOSTS\n1 model\n100 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Contorted Epitome\n\nThis model is equipped with: coiled tentacles; ravaging claws.\n\nLeads\nDAEMONETTES\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFIGHTS FIRST\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nSwallow Energy\n\nWhile this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against mortal wounds and Psychic Attacks.\n\nHorrible Fascination\n\nAt the start of your opponent\u2019s Shooting phase, one PSYKER model from your army with this ability can use it. If it does, select one enemy unit within 12\" of and visible to that PSYKER model and roll one D6: on a 1, that PSYKER model suffers D3 mortal wounds; on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, that enemy unit is not eligible to shoot this phase.\n\nSTATS\n4%\nof Chaos Daemons lists, 1.3 per list\n#48\nmost-taken in faction\n11%\nfrom 4% since last update\nIN ARMY LISTS\nPopular detachments\nLEGION OF EXCESS\nLORDS OF THE WARP\nWARPTIDE\nMost often leads\nDAEMONETTES\nOften taken with\nDAEMONETTES\nINFERNAL ENRAPTURESS\nKEEPER OF SECRETS\nSEEKERS\nSYLL\u2019ESSKE",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Contorted Epitome 75 x 42mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Contorted Epitome",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:contorted-epitome:app-data-1008",
+      "observed_at": "2026-12-14T22:10:15.598Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nContorted Epitome 75 x 42mm Oval Base\n\nInvulnerable save: 4+\n\n9\"\n6\n5+\n8\n7+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nCoiled tentacles\nEXTRA ATTACKS\nD6\n4+\n5\n-1\n2\nRavaging claws\nDEVASTATING WOUNDS\n8\n2+\n4\n-1\n1\nKEYWORDS\nCHAOS\nCHARACTER\nCONTORTED EPITOME\nINFANTRY\nPSYKER\nSLAANESH\nCOSTS\n1 model\n100 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Contorted Epitome\n\nThis model is equipped with: coiled tentacles; ravaging claws.\n\nLeads\nDAEMONETTES\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFIGHTS FIRST\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nSwallow Energy\n\nWhile this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against mortal wounds and Psychic Attacks.\n\nHorrible Fascination\n\nAt the start of your opponent\u2019s Shooting phase, one PSYKER model from your army with this ability can use it. If it does, select one enemy unit within 12\" of and visible to that PSYKER model and roll one D6: on a 1, that PSYKER model suffers D3 mortal wounds; on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, that enemy unit is not eligible to shoot this phase.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:contorted-epitome",
+      "source_observation_sha256": "39d5a08405951b0db80f79ef035d10a2b1916690d52612b99e1d16ed048870ef",
+      "source_title": "Contorted Epitome",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/contorted-epitome",
+      "transcription_sha256": "d29763fa4421cc5a49bece7c8ca5591f57e0a6fa93407134b7093e2054c4b7fe"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "a3d60c122c2d99b6ff723d058eafcce0b73a7ee315bc96234a78114c38999c9d",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nEpidemius\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nEpidemius 60mm\n\nInvulnerable save: 5+\n\n5\"\n5\n6+\n8\n7+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nBalesword and Nurgling attendants\nLETHAL HITS\nD6+3\n3+\n5\n-2\n2\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nEPIDEMIUS\nINFANTRY\nNURGLE\nCOSTS\n1 model\n80 pts\nUNIT COMPOSITION\n1 Epidemius \u2013 EPIC HERO\n\nThis model is equipped with: balesword and Nurgling attendants.\n\nLeads\nPLAGUEBEARERS\nBecome a supporter and remove ads\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nBlessed by the Plague God\n\nWhile this model is leading a unit, models in that unit have a 4+ invulnerable save.\n\nTally of Pestilence\n\nKeep a tally of how many enemy models are destroyed by NURGLE LEGIONES DAEMONICA models from your army during the battle. At the start of your Command phase, if this tally is 7 or more, you gain 1CP and the tally is reset to 0.\n\nSTATS\n4%\nof Chaos Daemons lists\n#47\nmost-taken in faction\n6%\nfrom 1% since last update\nIN ARMY LISTS\nPopular detachments\nPLAGUE LEGION\nWARPTIDE\nLORDS OF THE WARP\nMost often leads\nPLAGUEBEARERS\nOften taken with\nPLAGUEBEARERS\nGREAT UNCLEAN ONE\nROTIGUS\nPOXBRINGER\nNURGLINGS",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Epidemius 60mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Epidemius",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:epidemius:app-data-1008",
+      "observed_at": "2026-12-15T05:49:05.355Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nEpidemius 60mm\n\nInvulnerable save: 5+\n\n5\"\n5\n6+\n8\n7+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nBalesword and Nurgling attendants\nLETHAL HITS\nD6+3\n3+\n5\n-2\n2\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nEPIDEMIUS\nINFANTRY\nNURGLE\nCOSTS\n1 model\n80 pts\nUNIT COMPOSITION\n1 Epidemius \u2013 EPIC HERO\n\nThis model is equipped with: balesword and Nurgling attendants.\n\nLeads\nPLAGUEBEARERS\nBecome a supporter and remove ads\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nBlessed by the Plague God\n\nWhile this model is leading a unit, models in that unit have a 4+ invulnerable save.\n\nTally of Pestilence\n\nKeep a tally of how many enemy models are destroyed by NURGLE LEGIONES DAEMONICA models from your army during the battle. At the start of your Command phase, if this tally is 7 or more, you gain 1CP and the tally is reset to 0.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:epidemius",
+      "source_observation_sha256": "76ae9665b5d09383e9a9abf92ab30aabfc6b88cd51b368a613addd6ea3869708",
+      "source_title": "Epidemius",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/epidemius",
+      "transcription_sha256": "5cfb153d5164cb5a650c280255e71b2ce01d2d3ec01d5ba5c8f2eb7784a89df2"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "f3818c25a515f97668e8e1c7f4b360f3ff25aaff46805fec39e2f8c4af218018",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nFluxmaster\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nFluxmaster Large Flying Base\n\nInvulnerable save: 4+\n\n12\"\n4\n6+\n4\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Arcane Fireball (witchfire)\nPSYCHIC\n18\"\n3\n3+\n5\n-1\nD3\n\u27a4 Arcane Fireball (focused witchfire)\nDEVASTATING WOUNDS\nHAZARDOUS\nPSYCHIC\n18\"\n3\n3+\n6\n-2\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHerald combat weapon\nPSYCHIC\n3\n4+\n4\n-1\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nFLUXMASTER\nFLY\nMOUNTED\nPSYKER\nTZEENTCH\nCOSTS\n1 model\n70 pts\nUNIT COMPOSITION\n1 Fluxmaster\n\nThis model is equipped with: Arcane Fireball; Herald combat weapon.\n\nLeads\nBLUE HORRORS\nPINK HORRORS\nBecome a supporter and remove ads\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nFluxmaster\nThis unit has Stealth.\nMelee attacks that target this unit have -1 to hit rolls.\nAltered Reality\n\nOnce per battle round, after a Hit roll, a Wound roll, or a saving throw is made for this model, you can change the result of that roll to an unmodified 6.\n\nSTATS\n8%\nof Chaos Daemons lists, 1.2 per list\n#32\nmost-taken in faction\nIN ARMY LISTS\nPopular detachments\nSCINTILLATING LEGION\nDAEMONIC INCURSION\nLORDS OF THE WARP\nMost often leads\nPINK HORRORS\nOften taken with\nPINK HORRORS\nKAIROS FATEWEAVER\nLORD OF CHANGE\nTHE CHANGELING\nFLAMERS",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Fluxmaster Large Flying Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Fluxmaster",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:fluxmaster:app-data-1008",
+      "observed_at": "2026-12-15T02:52:18.148Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nFluxmaster Large Flying Base\n\nInvulnerable save: 4+\n\n12\"\n4\n6+\n4\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Arcane Fireball (witchfire)\nPSYCHIC\n18\"\n3\n3+\n5\n-1\nD3\n\u27a4 Arcane Fireball (focused witchfire)\nDEVASTATING WOUNDS\nHAZARDOUS\nPSYCHIC\n18\"\n3\n3+\n6\n-2\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHerald combat weapon\nPSYCHIC\n3\n4+\n4\n-1\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nFLUXMASTER\nFLY\nMOUNTED\nPSYKER\nTZEENTCH\nCOSTS\n1 model\n70 pts\nUNIT COMPOSITION\n1 Fluxmaster\n\nThis model is equipped with: Arcane Fireball; Herald combat weapon.\n\nLeads\nBLUE HORRORS\nPINK HORRORS\nBecome a supporter and remove ads\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nFluxmaster\nThis unit has Stealth.\nMelee attacks that target this unit have -1 to hit rolls.\nAltered Reality\n\nOnce per battle round, after a Hit roll, a Wound roll, or a saving throw is made for this model, you can change the result of that roll to an unmodified 6.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:fluxmaster",
+      "source_observation_sha256": "3c03e54a55d71e1ebc8dbbf27c57c843ca546e49a41254e7ed36b93f6f0e344a",
+      "source_title": "Fluxmaster",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/fluxmaster",
+      "transcription_sha256": "845a3441f5b8042afb249897525ef4c1b7bc1b3b30c16e3d65214507861b8b0e"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "04bb0b50e14a6e9e560418747f6489f76ee008cbcd264248c47980c7447d1345",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nHorticulous Slimux\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nHorticulous Slimux 105 x 70mm Oval Base\n\nInvulnerable save: 4+\n\n6\"\n10\n3+\n10\n7+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAcidic maw\nDEVASTATING WOUNDS\nEXTRA ATTACKS\n2\n4+\n7\n-4\n3\nLopping shears\nLETHAL HITS\n4\n3+\n6\n-2\n3\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nHORTICULOUS SLIMUX\nMOUNTED\nNURGLE\nCOSTS\n1 model\n120 pts\nUNIT COMPOSITION\n1 Horticulous Slimux \u2013 EPIC HERO\n\nThis model is equipped with: acidic maw; lopping shears.\n\nLeads\nBEASTS OF NURGLE\nBecome a supporter and remove ads\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nBeast Handler\n\nWhile this model is leading a unit, you can re-roll charge rolls made for that unit. In addition, once per battle, you can target this unit with the Heroic Intervention stratagem, regardless of any other uses of that stratagem this phase. If you do:\n\nThat use is -1 CP.\nThat use does not prevent any uses of that stratagem on other units this phase.\nSeed the Garden of Nurgle\n\nAt the end of your Movement phase, if this model is within one AREA TERRAIN Feature, until the end of the battle, that AREA TERRAIN feature is considered to be within your army\u2019s Shadow of Chaos.\n\nSTATS\n6%\nof Chaos Daemons lists\n#43\nmost-taken in faction\nIN ARMY LISTS\nPopular detachments\nPLAGUE LEGION\nWARPTIDE\nDAEMONIC INCURSION\nMost often leads\nBEASTS OF NURGLE\nOften taken with\nBEASTS OF NURGLE\nGREAT UNCLEAN ONE\nPLAGUEBEARERS\nROTIGUS\nNURGLINGS",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Horticulous Slimux 105 x 70mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Horticulous Slimux",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:horticulous-slimux:app-data-1008",
+      "observed_at": "2026-12-15T02:52:32.526Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nHorticulous Slimux 105 x 70mm Oval Base\n\nInvulnerable save: 4+\n\n6\"\n10\n3+\n10\n7+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAcidic maw\nDEVASTATING WOUNDS\nEXTRA ATTACKS\n2\n4+\n7\n-4\n3\nLopping shears\nLETHAL HITS\n4\n3+\n6\n-2\n3\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nHORTICULOUS SLIMUX\nMOUNTED\nNURGLE\nCOSTS\n1 model\n120 pts\nUNIT COMPOSITION\n1 Horticulous Slimux \u2013 EPIC HERO\n\nThis model is equipped with: acidic maw; lopping shears.\n\nLeads\nBEASTS OF NURGLE\nBecome a supporter and remove ads\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nBeast Handler\n\nWhile this model is leading a unit, you can re-roll charge rolls made for that unit. In addition, once per battle, you can target this unit with the Heroic Intervention stratagem, regardless of any other uses of that stratagem this phase. If you do:\n\nThat use is -1 CP.\nThat use does not prevent any uses of that stratagem on other units this phase.\nSeed the Garden of Nurgle\n\nAt the end of your Movement phase, if this model is within one AREA TERRAIN Feature, until the end of the battle, that AREA TERRAIN feature is considered to be within your army\u2019s Shadow of Chaos.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:horticulous-slimux",
+      "source_observation_sha256": "487f448df3d15e2db07c0b71f24eefd637094420a8f96e7c370818380d88307b",
+      "source_title": "Horticulous Slimux",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/horticulous-slimux",
+      "transcription_sha256": "63267565b266a6bfb2837d00d11a832b5d2dc9a41ca665514237f6e7e9f45ef2"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "2c39ee86e424f45f9df34521bcb109d8f16b87bdb6cda8c907d41f1f64377718",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nInfernal Enrapturess\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nInfernal Enrapturess 60 x 35.5mm Oval Base\n\nInvulnerable save: 5+\n\n9\"\n3\n7+\n3\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Heartstring lyre (cacophonous melody)\nASSAULT\n18\"\n6\n3+\n6\n0\n1\n\u27a4 Heartstring lyre (euphonic blast)\nASSAULT\n24\"\n1\n3+\n12\n-3\nD6+1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nRavaging claws\nDEVASTATING WOUNDS\n5\n2+\n4\n-1\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nINFANTRY\nINFERNAL ENRAPTURESS\nSLAANESH\nCOSTS\n1 model\n60 pts\nUNIT COMPOSITION\n1 Infernal Enrapturess\n\nThis model is equipped with: heartstring lyre; ravaging claws.\n\nLeads\nDAEMONETTES\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFIGHTS FIRST\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nHarmonic Alignment\n\nWhile this model is leading a unit, in your Command phase, you can return D3 destroyed Bodyguard models to that unit.\n\nDiscordant Disruption\n\nWhile an enemy PSYKER unit is within 12\" of this model, Psychic weapons equipped by models in that unit have the [HAZARDOUS] ability.\n\nSTATS\n7%\nof Chaos Daemons lists, 1.5 per list\n#39\nmost-taken in faction\n11%\nfrom 10% since last update\nIN ARMY LISTS\nPopular detachments\nLEGION OF EXCESS\nWARPTIDE\nDAEMONIC INCURSION\nMost often leads\nDAEMONETTES\nOften taken with\nDAEMONETTES\nKEEPER OF SECRETS\nSEEKERS\nCONTORTED EPITOME\nSHALAXI HELBANE",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Infernal Enrapturess 60 x 35.5mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Infernal Enrapturess",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:infernal-enrapturess:app-data-1008",
+      "observed_at": "2026-12-15T05:49:10.394Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nInfernal Enrapturess 60 x 35.5mm Oval Base\n\nInvulnerable save: 5+\n\n9\"\n3\n7+\n3\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Heartstring lyre (cacophonous melody)\nASSAULT\n18\"\n6\n3+\n6\n0\n1\n\u27a4 Heartstring lyre (euphonic blast)\nASSAULT\n24\"\n1\n3+\n12\n-3\nD6+1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nRavaging claws\nDEVASTATING WOUNDS\n5\n2+\n4\n-1\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nINFANTRY\nINFERNAL ENRAPTURESS\nSLAANESH\nCOSTS\n1 model\n60 pts\nUNIT COMPOSITION\n1 Infernal Enrapturess\n\nThis model is equipped with: heartstring lyre; ravaging claws.\n\nLeads\nDAEMONETTES\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFIGHTS FIRST\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nHarmonic Alignment\n\nWhile this model is leading a unit, in your Command phase, you can return D3 destroyed Bodyguard models to that unit.\n\nDiscordant Disruption\n\nWhile an enemy PSYKER unit is within 12\" of this model, Psychic weapons equipped by models in that unit have the [HAZARDOUS] ability.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:infernal-enrapturess",
+      "source_observation_sha256": "730d72346f6d7672109834ce3b5c1d4484305617468db6f74e09bd21e74d13e4",
+      "source_title": "Infernal Enrapturess",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/infernal-enrapturess",
+      "transcription_sha256": "bb9b8136168db5bc86671c14b2436891aee76b8e15154e2c0f1cd62719d5bddd"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "30aa5546adfefdb06cab4214f8e490dfba796455311b6b4b64e79d1e75bbbd05",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nSyll\u2019Esske\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nSyll\u2019Esske 50mm\n\nInvulnerable save: 4+\n\n9\"\n6\n6+\n9\n6+\n2\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Cacophonic choir (witchfire)\nDEVASTATING WOUNDS\nIGNORES COVER\nPSYCHIC\nTORRENT\n12\"\nD6\n-\n6\n-1\n1\n\u27a4 Cacophonic choir (focused witchfire)\nPSYCHIC\nHAZARDOUS\nIGNORES COVER\nDEVASTATING WOUNDS\nTORRENT\n12\"\n2D6\n-\n6\n-1\n1\nScourging whip (Ranged)\nASSAULT\n9\"\n6\n3+\n4\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAxe of Dominion\n6\n3+\n7\n-2\n3\nScourging whip (Melee)\nEXTRA ATTACKS\n6\n2+\n4\n-1\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nMONSTER\nPSYKER\nSLAANESH\nSYLL\u2019ESSKE\nCOSTS\n1 model\n120 pts\nUNIT COMPOSITION\n1 Syll\u2019Esske \u2013 EPIC HERO\n\nThis model is equipped with: Cacophonic Choir; scourging whip; Axe of Dominion.\n\nLeads\nDAEMONETTES\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nPrince of Slaanesh\n\nWhile this model is leading a unit, each time a model in that unit makes a melee attack, a successful unmodified Wound roll of 5+ scores a Critical Wound.\n\nDelightful Agonies\n\nThe first time this model is destroyed, roll one D6 at the end of the phase. On a 2+, set this model back up on the battlefield, as close as possible to where it was destroyed and not within Engagement Range of any enemy units, with its full wounds remaining.\n\nSTATS\n6%\nof Chaos Daemons lists\n#42\nmost-taken in faction\n11%\nfrom 7% since last update\nIN ARMY LISTS\nPopular detachments\nLEGION OF EXCESS\nWARPTIDE\nDAEMONIC INCURSION\nMost often leads\nDAEMONETTES\nOften taken with\nDAEMONETTES\nKEEPER OF SECRETS\nTHE MASQUE OF SLAANESH\nSHALAXI HELBANE\nINFERNAL ENRAPTURESS",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Syll\u2019Esske 50mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Syll\u2019Esske",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:syllesske:app-data-1008",
+      "observed_at": "2026-12-15T05:49:10.764Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nSyll\u2019Esske 50mm\n\nInvulnerable save: 4+\n\n9\"\n6\n6+\n9\n6+\n2\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Cacophonic choir (witchfire)\nDEVASTATING WOUNDS\nIGNORES COVER\nPSYCHIC\nTORRENT\n12\"\nD6\n-\n6\n-1\n1\n\u27a4 Cacophonic choir (focused witchfire)\nPSYCHIC\nHAZARDOUS\nIGNORES COVER\nDEVASTATING WOUNDS\nTORRENT\n12\"\n2D6\n-\n6\n-1\n1\nScourging whip (Ranged)\nASSAULT\n9\"\n6\n3+\n4\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAxe of Dominion\n6\n3+\n7\n-2\n3\nScourging whip (Melee)\nEXTRA ATTACKS\n6\n2+\n4\n-1\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nMONSTER\nPSYKER\nSLAANESH\nSYLL\u2019ESSKE\nCOSTS\n1 model\n120 pts\nUNIT COMPOSITION\n1 Syll\u2019Esske \u2013 EPIC HERO\n\nThis model is equipped with: Cacophonic Choir; scourging whip; Axe of Dominion.\n\nLeads\nDAEMONETTES\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nPrince of Slaanesh\n\nWhile this model is leading a unit, each time a model in that unit makes a melee attack, a successful unmodified Wound roll of 5+ scores a Critical Wound.\n\nDelightful Agonies\n\nThe first time this model is destroyed, roll one D6 at the end of the phase. On a 2+, set this model back up on the battlefield, as close as possible to where it was destroyed and not within Engagement Range of any enemy units, with its full wounds remaining.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:syllesske",
+      "source_observation_sha256": "3696ae7c7d26c8a6db6ab5c6b60db7c9c8abd57c335721f080a84fc16f8f98f8",
+      "source_title": "Syll\u2019Esske",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/syllesske",
+      "transcription_sha256": "55785c8e0d1b91ac5e5cb04f6d833437a6a9f4091a0fd81a966bcd406fbaf757"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "a14fc1a61c4275a0f0b9b1befe4beb295a6534b48ceef656dd4c0a3a318c915c",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nThe Blue Scribes\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nThe Blue Scribes Large Flying Base\n\nInvulnerable save: 4+\n\n12\"\n4\n6+\n6\n8+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nSharp quills\nANTI-PSYKER 2+\n4\n5+\n2\n0\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nFLY\nMOUNTED\nTHE BLUE SCRIBES\nTZEENTCH\nCOSTS\n1 model\n75 pts\nUNIT COMPOSITION\n1 The Blue Scribes \u2013 EPIC HERO\n\nThis model is equipped with: sharp quills.\n\nBecome a supporter and remove ads\nCORE ABILITIES\nDEEP STRIKE\nLONE OPERATIVE\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nP\u2019tarix\u2019s Sorcerous Syphon\n\nWhile an enemy unit is within 12\" of this model, each time a model in that unit makes a Psychic Attack, subtract 1 from the Wound roll.\n\nXirat\u2019p\u2019s Sorcerous Barrages\n\nAt the end of your Movement phase, roll one D6 for each enemy unit within 6\" of this model: on a 2-3, that unit suffers 1 mortal wound; on a 4-5, that unit suffers D3 mortal wounds; on a 6, that unit suffers D6 mortal wounds.\n\nSTATS\n3%\nof Chaos Daemons lists\n#49\nmost-taken in faction\n2%\nfrom 3% since last update\nIN ARMY LISTS\nPopular detachments\nSCINTILLATING LEGION\nWARPTIDE\nCAVALCADE OF CHAOS\nOften taken with\nKAIROS FATEWEAVER\nTHE CHANGELING\nLORD OF CHANGE\nPINK HORRORS\nFATESKIMMER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "The Blue Scribes Large Flying Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "The Blue Scribes",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:the-blue-scribes:app-data-1008",
+      "observed_at": "2026-12-14T22:10:10.921Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nThe Blue Scribes Large Flying Base\n\nInvulnerable save: 4+\n\n12\"\n4\n6+\n6\n8+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nSharp quills\nANTI-PSYKER 2+\n4\n5+\n2\n0\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nFLY\nMOUNTED\nTHE BLUE SCRIBES\nTZEENTCH\nCOSTS\n1 model\n75 pts\nUNIT COMPOSITION\n1 The Blue Scribes \u2013 EPIC HERO\n\nThis model is equipped with: sharp quills.\n\nBecome a supporter and remove ads\nCORE ABILITIES\nDEEP STRIKE\nLONE OPERATIVE\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nP\u2019tarix\u2019s Sorcerous Syphon\n\nWhile an enemy unit is within 12\" of this model, each time a model in that unit makes a Psychic Attack, subtract 1 from the Wound roll.\n\nXirat\u2019p\u2019s Sorcerous Barrages\n\nAt the end of your Movement phase, roll one D6 for each enemy unit within 6\" of this model: on a 2-3, that unit suffers 1 mortal wound; on a 4-5, that unit suffers D3 mortal wounds; on a 6, that unit suffers D6 mortal wounds.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:the-blue-scribes",
+      "source_observation_sha256": "35e108f2daccf9646fe0b12afe2a4df03e549fb322f9f68c2e8e0d1e980a44f7",
+      "source_title": "The Blue Scribes",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/the-blue-scribes",
+      "transcription_sha256": "9c02a7dca1aab573a8498994e73fa633480a26ee4b3a77d7c7550d78bf67af7b"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "2609174cda95cba094892acf48a4590b94934cf4a12ab12eea8615bf1014620d",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nThe Changeling\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nThe Changeling 40mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n5\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Infernal Flames (witchfire)\nIGNORES COVER\nPSYCHIC\nTORRENT\n12\"\nD6\n-\n6\n-1\n1\n\u27a4 Infernal Flames (focused witchfire)\nIGNORES COVER\nHAZARDOUS\nPSYCHIC\nTORRENT\n12\"\nD6+3\n-\n6\n-1\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nThe Trickster\u2019s Staff\nPSYCHIC\n3\n4+\n4\n-1\nD3\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nINFANTRY\nPSYKER\nTHE CHANGELING\nTZEENTCH\nCOSTS\n1 model\n95 pts\nUNIT COMPOSITION\n1 The Changeling \u2013 EPIC HERO\n\nThis model is equipped with: Infernal Flames; the Trickster\u2019s Staff.\n\nCORE ABILITIES\nDEEP STRIKE\nLONE OPERATIVE\nSTEALTH\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nFormless Horror\n\nEach time an enemy unit wishes to select this model as the target of an attack, that unit must first take a Battle-shock test. If that test is failed, in addition to being Battle-shocked, that enemy unit cannot target this model this phase.\n\nMischief and Confusion\n\nAt the start of your opponent\u2019s Shooting phase, select one enemy unit within 12\" of and visible to this model and roll one D6: on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, that enemy unit is not eligible to shoot this phase.\n\nSTATS\n8%\nof Chaos Daemons lists\n#31\nmost-taken in faction\nIN ARMY LISTS\nPopular detachments\nSCINTILLATING LEGION\nLORDS OF THE WARP\nDAEMONIC INCURSION\nOften taken with\nPINK HORRORS\nKAIROS FATEWEAVER\nLORD OF CHANGE\nFLAMERS\nFLUXMASTER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "The Changeling 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "The Changeling",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:the-changeling:app-data-1008",
+      "observed_at": "2026-12-14T22:10:19.099Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nThe Changeling 40mm\n\nInvulnerable save: 4+\n\n6\"\n3\n7+\n5\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Infernal Flames (witchfire)\nIGNORES COVER\nPSYCHIC\nTORRENT\n12\"\nD6\n-\n6\n-1\n1\n\u27a4 Infernal Flames (focused witchfire)\nIGNORES COVER\nHAZARDOUS\nPSYCHIC\nTORRENT\n12\"\nD6+3\n-\n6\n-1\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nThe Trickster\u2019s Staff\nPSYCHIC\n3\n4+\n4\n-1\nD3\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nINFANTRY\nPSYKER\nTHE CHANGELING\nTZEENTCH\nCOSTS\n1 model\n95 pts\nUNIT COMPOSITION\n1 The Changeling \u2013 EPIC HERO\n\nThis model is equipped with: Infernal Flames; the Trickster\u2019s Staff.\n\nCORE ABILITIES\nDEEP STRIKE\nLONE OPERATIVE\nSTEALTH\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nFormless Horror\n\nEach time an enemy unit wishes to select this model as the target of an attack, that unit must first take a Battle-shock test. If that test is failed, in addition to being Battle-shocked, that enemy unit cannot target this model this phase.\n\nMischief and Confusion\n\nAt the start of your opponent\u2019s Shooting phase, select one enemy unit within 12\" of and visible to this model and roll one D6: on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, that enemy unit is not eligible to shoot this phase.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:the-changeling",
+      "source_observation_sha256": "ca1f8ace61698d3bbc3b58c54623460cd50d3ecadf0fa8325554305dc31aed81",
+      "source_title": "The Changeling",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/the-changeling",
+      "transcription_sha256": "7a1043f98eecdcaf4bd84804781051784e8951a3df5bf5451b5d741d8b34f178"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "062a87bf856e9cbf6cfaee70d4c5e2e4547178bce9a70a815cfe541b91ff3d2e",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nTormentbringer\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nTormentbringer 120 x 92mm Oval Base\n\nInvulnerable save: 4+\n\n14\"\n6\n5+\n12\n7+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nLashes of torment (ranged)\nANTI-INFANTRY 3+\nASSAULT\nPISTOL\n12\"\n6\n2+\n4\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nLashes of torment (melee)\nANTI-INFANTRY 3+\nEXTRA ATTACKS\n6\n2+\n4\n-1\n2\nSeeker tongues\nEXTRA ATTACKS\nLETHAL HITS\n4\n4+\n4\n0\n1\nSlashing claws\nDEVASTATING WOUNDS\n8\n3+\n4\n-1\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nMOUNTED\nPSYKER\nSLAANESH\nTORMENTBRINGER ON EXALTED SEEKER CHARIOT\nCOSTS\n1 model\n135 pts\nUNIT COMPOSITION\n1 Tormentbringer\n\nThis model is equipped with: lashes of torment; Seeker tongues; slashing claws.\n\nLeads\nHELLFLAYERS\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nTormentbringer\n\nWhile a friendly SLAANESH LEGIONES DAEMONICA unit is within 6\" of this model, melee weapons in that unit have the [SUSTAINED HITS 1] ability.\n\nHysterical Frenzy\n\nEach time a model in this model\u2019s unit is destroyed, if that model has not fought this phase, do not remove it from play. The destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.\n\nSTATS\n3%\nof Chaos Daemons lists, 1.2 per list\n#51\nmost-taken in faction\n0%\nfrom 5% since last update\nIN ARMY LISTS\nPopular detachments\nLEGION OF EXCESS\nCAVALCADE OF CHAOS\nLORDS OF THE WARP\nMost often leads\nHELLFLAYERS\nOften taken with\nDAEMONETTES\nHELLFLAYERS\nKEEPER OF SECRETS\nSHALAXI HELBANE\nBEASTS OF NURGLE",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Tormentbringer 120 x 92mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Tormentbringer",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:tormentbringer:app-data-1008",
+      "observed_at": "2026-12-14T22:24:18.556Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nTormentbringer 120 x 92mm Oval Base\n\nInvulnerable save: 4+\n\n14\"\n6\n5+\n12\n7+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nLashes of torment (ranged)\nANTI-INFANTRY 3+\nASSAULT\nPISTOL\n12\"\n6\n2+\n4\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nLashes of torment (melee)\nANTI-INFANTRY 3+\nEXTRA ATTACKS\n6\n2+\n4\n-1\n2\nSeeker tongues\nEXTRA ATTACKS\nLETHAL HITS\n4\n4+\n4\n0\n1\nSlashing claws\nDEVASTATING WOUNDS\n8\n3+\n4\n-1\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nMOUNTED\nPSYKER\nSLAANESH\nTORMENTBRINGER ON EXALTED SEEKER CHARIOT\nCOSTS\n1 model\n135 pts\nUNIT COMPOSITION\n1 Tormentbringer\n\nThis model is equipped with: lashes of torment; Seeker tongues; slashing claws.\n\nLeads\nHELLFLAYERS\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nTormentbringer\n\nWhile a friendly SLAANESH LEGIONES DAEMONICA unit is within 6\" of this model, melee weapons in that unit have the [SUSTAINED HITS 1] ability.\n\nHysterical Frenzy\n\nEach time a model in this model\u2019s unit is destroyed, if that model has not fought this phase, do not remove it from play. The destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-daemons:datasheet:tormentbringer",
+      "source_observation_sha256": "9b0ed39a0c23c650272b463612e9494187147bfb7816ac3ad77426da06b64076",
+      "source_title": "Tormentbringer",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/tormentbringer",
+      "transcription_sha256": "89d6dc806c913e643a2254bcefa520486c91d726cab94558ac37197e2b4e4e6b"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "8764b747d36878495f01dc34fdff77ec7e05212927c1520ad98b166f66c1ee99",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nSorcerer\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nSorcerer 40mm\n6\"\n5\n3+\n4\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\n\u27a4 Infernal Gaze (witchfire)\nPSYCHIC\n24\"\nD6\n3+\n5\n-1\nD3\n\u27a4 Infernal Gaze (focused witchfire)\nDEVASTATING WOUNDS\nHAZARDOUS\nPSYCHIC\n24\"\nD6\n3+\n6\n-2\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nForce weapon\nPSYCHIC\n4\n3+\n6\n-1\nD3\nKEYWORDS\nCHAOS\nCHARACTER\nGRENADES\nINFANTRY\nPSYKER\nSORCERER\nCOSTS\n1 model\n65 pts\nUNIT COMPOSITION\n1 Sorcerer\n\nThis model is equipped with: bolt pistol; Infernal Gaze; force weapon.\n\nLeads\nNEMESIS CLAW\nLEGIONARIES\nRED CORSAIRS RAIDERS\nCHOSEN\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nPrescience\n\nWhile this model is leading a unit, each time an attack targets that unit, subtract 1 from the Hit roll.\n\nGift of Chaos\n\nEach time this model is selected to shoot or fight, after resolving its attacks, select one enemy unit hit by one or more of those attacks that had the [PSYCHIC] ability. That unit must take a Leadership test: if that test is failed, that unit suffers D3 mortal wounds.\n\nSTATS\n8%\nof Chaos Space Marines lists\n#39\nmost-taken in faction\n10%\nfrom 8% since last update\nIN ARMY LISTS\nPopular detachments\nCABAL OF CHAOS\nVETERANS OF THE LONG WAR\nDEVOTEES OF DESTRUCTION\nMost often leads\nLEGIONARIES\nCHOSEN\nNEMESIS CLAW\nOften taken with\nLEGIONARIES\nCULTIST MOB\nCHAOS TERMINATOR SQUAD\nCHOSEN\nCHAOS LORD",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Sorcerer 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Sorcerer",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:sorcerer:app-data-1008",
+      "observed_at": "2026-12-16T01:15:26.621Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nSorcerer 40mm\n6\"\n5\n3+\n4\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\n\u27a4 Infernal Gaze (witchfire)\nPSYCHIC\n24\"\nD6\n3+\n5\n-1\nD3\n\u27a4 Infernal Gaze (focused witchfire)\nDEVASTATING WOUNDS\nHAZARDOUS\nPSYCHIC\n24\"\nD6\n3+\n6\n-2\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nForce weapon\nPSYCHIC\n4\n3+\n6\n-1\nD3\nKEYWORDS\nCHAOS\nCHARACTER\nGRENADES\nINFANTRY\nPSYKER\nSORCERER\nCOSTS\n1 model\n65 pts\nUNIT COMPOSITION\n1 Sorcerer\n\nThis model is equipped with: bolt pistol; Infernal Gaze; force weapon.\n\nLeads\nNEMESIS CLAW\nLEGIONARIES\nRED CORSAIRS RAIDERS\nCHOSEN\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nPrescience\n\nWhile this model is leading a unit, each time an attack targets that unit, subtract 1 from the Hit roll.\n\nGift of Chaos\n\nEach time this model is selected to shoot or fight, after resolving its attacks, select one enemy unit hit by one or more of those attacks that had the [PSYCHIC] ability. That unit must take a Leadership test: if that test is failed, that unit suffers D3 mortal wounds.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review confirmed the matched-play datasheet. List analytics are excluded. Gameplay and geometry are separate.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:sorcerer",
+      "source_observation_sha256": "268f45bc4515e84c58c90e0feb4181543a2d3035a2ba5070e7a7cf9133e8025c",
+      "source_title": "Sorcerer Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/sorcerer",
+      "transcription_sha256": "1912f5be9d559ee6325ca3148107690250df8b8d632e9523bf9681b2345e4386"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-chaos-daemons-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf"
+    },
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_chaos_space_marines-att4ehoaum-8mmiunajyf.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "407dd6f175a7c27e0cb20bc95f68675ab0f9250883f08660cd2f16ef6d9f4998",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-chaos-space-marines-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_chaos_space_marines-att4ehoaum-8mmiunajyf.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:chaos-daemons:datasheet:blue-horrors",
+    "faction-app:chaos-daemons:datasheet:changecaster",
+    "faction-app:chaos-daemons:datasheet:contorted-epitome",
+    "faction-app:chaos-daemons:datasheet:epidemius",
+    "faction-app:chaos-daemons:datasheet:fluxmaster",
+    "faction-app:chaos-daemons:datasheet:horticulous-slimux",
+    "faction-app:chaos-daemons:datasheet:infernal-enrapturess",
+    "faction-app:chaos-daemons:datasheet:syllesske",
+    "faction-app:chaos-daemons:datasheet:the-blue-scribes",
+    "faction-app:chaos-daemons:datasheet:the-changeling",
+    "faction-app:chaos-daemons:datasheet:tormentbringer",
+    "faction-app:chaos-space-marines:datasheet:sorcerer"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-12T17:13:22.738Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

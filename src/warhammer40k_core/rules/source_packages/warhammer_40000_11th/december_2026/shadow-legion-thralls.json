@@ -1,0 +1,629 @@
+{
+  "cost": {
+    "cost_brackets": [
+      {
+        "label": "YOUR UNIT COSTS",
+        "raw_label": "YOUR UNIT COSTS",
+        "rows": [
+          {
+            "additional_model_count": null,
+            "additional_model_id": null,
+            "additional_model_name": null,
+            "label": "1 model",
+            "model_component_counts": [],
+            "model_component_ids": [],
+            "model_component_names": [],
+            "model_count": 1,
+            "model_id": null,
+            "model_name": null,
+            "points": 65,
+            "raw_label": "1 model",
+            "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:unit:units-sorcerer:cost:your-unit-costs:1"
+          }
+        ],
+        "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:unit:units-sorcerer:cost:your-unit-costs",
+        "unit_number_max": null,
+        "unit_number_min": 1
+      }
+    ],
+    "leader_allowance": {
+      "allowed_bodyguard_names": [
+        "CHOSEN",
+        "LEGIONARIES",
+        "NEMESIS CLAW",
+        "RED CORSAIRS RAIDERS"
+      ],
+      "allowed_bodyguard_unit_ids": [
+        "chosen",
+        "legionaries",
+        "nemesis-claw",
+        "red-corsairs-raiders"
+      ],
+      "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:unit:units-sorcerer:leader"
+    },
+    "name": "SORCERER",
+    "raw_name": "SORCERER",
+    "record_id": "units-sorcerer",
+    "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:unit:units-sorcerer",
+    "source_section_id": "units",
+    "source_section_name": "UNITS",
+    "support_allowance": null,
+    "unit_id": "sorcerer",
+    "wargear_costs": []
+  },
+  "datasheet": {
+    "abilities": [
+      {
+        "ability_id": "000008346",
+        "effect_description": "LEADER",
+        "name": "Leader",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "40k-app:v1008:chaos-space-marines:sorcerer",
+        "source_kind": "core",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000008359",
+        "effect_description": "DARK PACTS",
+        "name": "Dark Pacts",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "40k-app:v1008:chaos-space-marines:sorcerer",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000000938:prescience",
+        "effect_description": "While this model is leading a unit, each time an attack targets that unit, subtract 1 from the Hit roll.",
+        "name": "Prescience",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "40k-app:v1008:chaos-space-marines:sorcerer",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000000938:gift-of-chaos",
+        "effect_description": "Each time this model is selected to shoot or fight, after resolving its attacks, select one enemy unit hit by one or more of those attacks that had the [PSYCHIC] ability. That unit must take a Leadership test: if that test is failed, that unit suffers D3 mortal wounds.",
+        "name": "Gift of Chaos",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "40k-app:v1008:chaos-space-marines:sorcerer",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    ],
+    "attachment_eligibilities": [],
+    "composition": [
+      {
+        "max_models": 1,
+        "min_models": 1,
+        "model_profile_id": "000000938:sorcerer"
+      }
+    ],
+    "content_scope": "matched_play",
+    "damaged_effects": [],
+    "datasheet_id": "000000938",
+    "keywords": {
+      "faction_keywords": [
+        "HERETIC ASTARTES"
+      ],
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "GRENADES",
+        "INFANTRY",
+        "PSYKER",
+        "SORCERER"
+      ]
+    },
+    "model_profiles": [
+      {
+        "base_size": {
+          "diameter_mm": 40.0,
+          "kind": "circular",
+          "length_mm": null,
+          "width_mm": null
+        },
+        "characteristics": [
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "ballistic_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "invulnerable_save",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "leadership",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "movement",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 1,
+            "characteristic": "objective_control",
+            "final": 1,
+            "raw": 1,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "save",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "toughness",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "weapon_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 4,
+            "characteristic": "wounds",
+            "final": 4,
+            "raw": 4,
+            "value_kind": "numeric"
+          }
+        ],
+        "model_profile_id": "000000938:sorcerer",
+        "name": "Sorcerer",
+        "requires_geometry_record": true,
+        "source_ids": [
+          "40k-app:v1008:chaos-space-marines:sorcerer"
+        ]
+      }
+    ],
+    "mustering_options": [],
+    "name": "Sorcerer",
+    "source_ids": [
+      "40k-app:v1008:chaos-space-marines:sorcerer"
+    ],
+    "wargear_options": [
+      {
+        "allowed_wargear_ids": [
+          "000000938:bolt-pistol"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000000938:bolt-pistol"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000000938:sorcerer",
+        "option_id": "000000938:bolt-pistol:default",
+        "source_ids": [
+          "40k-app:v1008:chaos-space-marines:sorcerer"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000000938:force-weapon"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000000938:force-weapon"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000000938:sorcerer",
+        "option_id": "000000938:force-weapon:default",
+        "source_ids": [
+          "40k-app:v1008:chaos-space-marines:sorcerer"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000000938:infernal-gaze"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000000938:infernal-gaze"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000000938:sorcerer",
+        "option_id": "000000938:infernal-gaze:default",
+        "source_ids": [
+          "40k-app:v1008:chaos-space-marines:sorcerer"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "base_page": 69,
+    "card_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/sorcerer",
+    "eligibility": "https://www.40k.app/1008/factions/chaos-daemons/detachments/shadow-legion",
+    "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nSorcerer 40mm\n6\"\n5\n3+\n4\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\n➤ Infernal Gaze (witchfire)\nPSYCHIC\n24\"\nD6\n3+\n5\n-1\nD3\n➤ Infernal Gaze (focused witchfire)\nDEVASTATING WOUNDS\nHAZARDOUS\nPSYCHIC\n24\"\nD6\n3+\n6\n-2\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nForce weapon\nPSYCHIC\n4\n3+\n6\n-1\nD3\nKEYWORDS\nCHAOS\nCHARACTER\nGRENADES\nINFANTRY\nPSYKER\nSORCERER\nCOSTS\n1 model\n65 pts\nUNIT COMPOSITION\n1 Sorcerer\n\nThis model is equipped with: bolt pistol; Infernal Gaze; force weapon.\n\nLeads\nNEMESIS CLAW\nLEGIONARIES\nRED CORSAIRS RAIDERS\nCHOSEN\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nPrescience\n\nWhile this model is leading a unit, each time an attack targets that unit, subtract 1 from the Hit roll.\n\nGift of Chaos\n\nEach time this model is selected to shoot or fight, after resolving its attacks, select one enemy unit hit by one or more of those attacks that had the [PSYCHIC] ability. That unit must take a Leadership test: if that test is failed, that unit suffers D3 mortal wounds.\n",
+    "pack_pages": [
+      5,
+      6
+    ],
+    "price_row": "SORCERER YOUR UNIT COSTS 1 model 65 pts LEADER CHOSEN, LEGIONARIES, NEMESIS CLAW, RED CORSAIRS RAIDERS",
+    "price_url": "https://40k-rules.warhammer-community.com/en/chaos-space-marines",
+    "release": "2026-12-09",
+    "release_url": "https://40k-rules.warhammer-community.com/en/update-log",
+    "source_digests": {
+      "csm-mfm.html": "d3e4b91a625567d82405bbcc63da461e5653186f64388c3fee8402a0d26ec7b7",
+      "eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf": "0e26f6586929e7ec4c50c6a17d240ed794bb7b6c654d1d9664fb908abc606a19",
+      "geometry.json": "e816092e57ac7aea294a2628781605bc21baf3f34f1d1cec8d6b0536ec81182c",
+      "gw-update-log.html": "d3e8ea029d8b93c24d93564362931adff9c8da3519de9becfa3caf0484447540",
+      "pack.pdf": "f260c49b87bb07bc0e11c42aa8dcf6bdfffd5dab9e938742bab011d20a80a834",
+      "sorcerer-v1008.txt": "46442fbc316804ad83b0cfedfbc96b2741267a47eb0d4221fd48773b048cf474"
+    },
+    "version": "v1.7"
+  },
+  "geometry": {
+    "evidence": [
+      {
+        "canonical_dimensions": {
+          "diameter": 1.5748031496062993
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "docs/source_rules/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+        "evidence_id": "000000938:sorcerer:footprint",
+        "evidence_kind": "official_base_size",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "accepted",
+        "source_dimensions": {
+          "diameter": 40.0
+        },
+        "source_id": "gw-11e-warhammer-event-companion-v1-1-2026-07:base-size:page-69-chaos-space-marines-sorcerer",
+        "source_units": "millimeters",
+        "url": null
+      },
+      {
+        "canonical_dimensions": {
+          "height": 2.5590551181102366
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "data/source_audits/sorcerer_2026_11/geometry.json",
+        "evidence_id": "000000938:sorcerer:height",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "height",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "height": 65.0
+        },
+        "source_id": "provisional-geometry:2026-11-01:sorcerer-plastic-foot:overall-height",
+        "source_units": "millimeters",
+        "url": null
+      }
+    ],
+    "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "000000938:sorcerer:footprint",
+      "footprint_id": "000000938:sorcerer:footprint",
+      "footprint_kind": "circular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "000000938:sorcerer:footprint",
+          "footprint_kind": "circular",
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "origin": "footprint_center_table_surface",
+          "part_id": "base",
+          "radius_x_inches": 0.7874015748031497,
+          "radius_y_inches": 0.7874015748031497,
+          "source_units": "millimeters"
+        }
+      ],
+      "source_units": "millimeters"
+    },
+    "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "000000938:sorcerer:height",
+      "height_inches": 2.5590551181102366,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+    },
+    "model_geometry_id": "000000938:sorcerer",
+    "model_profile_id": "000000938:sorcerer",
+    "rules_footprint_policy": "use_footprint",
+    "source_ids": [
+      "40k-app:v1008:chaos-space-marines:sorcerer",
+      "gw-11e-warhammer-event-companion-v1-1-2026-07:base-size:page-69-chaos-space-marines-sorcerer",
+      "pdf:warhammer40000-event-companion:2026-06-12:base-size-guide",
+      "provisional-geometry:2026-11-01:sorcerer-plastic-foot:overall-height"
+    ],
+    "support_base": null,
+    "z_offset": null
+  },
+  "wargear": [
+    {
+      "name": "Bolt pistol",
+      "source_ids": [
+        "40k-app:v1008:chaos-space-marines:sorcerer"
+      ],
+      "wargear_id": "000000938:bolt-pistol",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 1
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Pistol"
+          ],
+          "name": "Bolt pistol",
+          "profile_id": "000000938:bolt-pistol:standard",
+          "range_profile": {
+            "distance_inches": 12,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "ballistic_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:sorcerer"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Force weapon",
+      "source_ids": [
+        "40k-app:v1008:chaos-space-marines:sorcerer"
+      ],
+      "wargear_id": "000000938:force-weapon",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 4
+          },
+          "damage_profile": {
+            "dice_expression": {
+              "modifier": 0,
+              "quantity": 1,
+              "sides": 3
+            },
+            "fixed_damage": null
+          },
+          "keywords": [
+            "Psychic"
+          ],
+          "name": "Force weapon",
+          "profile_id": "000000938:force-weapon:standard",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "weapon_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:sorcerer"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "strength",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Infernal Gaze",
+      "source_ids": [
+        "40k-app:v1008:chaos-space-marines:sorcerer"
+      ],
+      "wargear_id": "000000938:infernal-gaze",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": {
+              "modifier": 0,
+              "quantity": 1,
+              "sides": 6
+            },
+            "fixed_attacks": null
+          },
+          "damage_profile": {
+            "dice_expression": {
+              "modifier": 0,
+              "quantity": 1,
+              "sides": 3
+            },
+            "fixed_damage": null
+          },
+          "keywords": [
+            "Psychic"
+          ],
+          "name": "Infernal Gaze - witchfire",
+          "profile_id": "000000938:infernal-gaze:witchfire",
+          "range_profile": {
+            "distance_inches": 24,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "ballistic_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:sorcerer"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        },
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -2,
+            "characteristic": "armor_penetration",
+            "final": -2,
+            "raw": -2,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": {
+              "modifier": 0,
+              "quantity": 1,
+              "sides": 6
+            },
+            "fixed_attacks": null
+          },
+          "damage_profile": {
+            "dice_expression": {
+              "modifier": 0,
+              "quantity": 1,
+              "sides": 3
+            },
+            "fixed_damage": null
+          },
+          "keywords": [
+            "Devastating Wounds",
+            "Hazardous",
+            "Psychic"
+          ],
+          "name": "Infernal Gaze - focused witchfire",
+          "profile_id": "000000938:infernal-gaze:focused-witchfire",
+          "range_profile": {
+            "distance_inches": 24,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "ballistic_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:sorcerer"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "strength",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    }
+  ]
+}

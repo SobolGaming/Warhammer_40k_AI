@@ -2741,6 +2741,156 @@
           "row_id": "faction-app:world-eaters:detachment:cult-of-blood:app-data-1008",
           "source_observation_sha256": "9fbc48e55840e43d79a41f62052fd6f2d715d2e7b186cc8c522958257ccf71bf",
           "source_url": "https://www.40k.app/1008/factions/world-eaters/detachments/cult-of-blood"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-15T02:52:36.328Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:blue-horrors:app-data-1008",
+          "source_observation_sha256": "58c467828c42c4bb1539eacf2ebfbf22f6db9bb38b6f016fd2bf4c7480fb8d7e",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/blue-horrors"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-15T05:13:10.278Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:changecaster:app-data-1008",
+          "source_observation_sha256": "36e3437249e07d1be4e6ac5d200de286ff2f045a65fa81fc2fcdc0b4b1252d3c",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/changecaster"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-14T22:10:15.598Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:contorted-epitome:app-data-1008",
+          "source_observation_sha256": "39d5a08405951b0db80f79ef035d10a2b1916690d52612b99e1d16ed048870ef",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/contorted-epitome"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-15T05:49:05.355Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:epidemius:app-data-1008",
+          "source_observation_sha256": "76ae9665b5d09383e9a9abf92ab30aabfc6b88cd51b368a613addd6ea3869708",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/epidemius"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-15T02:52:18.148Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:fluxmaster:app-data-1008",
+          "source_observation_sha256": "3c03e54a55d71e1ebc8dbbf27c57c843ca546e49a41254e7ed36b93f6f0e344a",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/fluxmaster"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-15T02:52:32.526Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:horticulous-slimux:app-data-1008",
+          "source_observation_sha256": "487f448df3d15e2db07c0b71f24eefd637094420a8f96e7c370818380d88307b",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/horticulous-slimux"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-15T05:49:10.394Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:infernal-enrapturess:app-data-1008",
+          "source_observation_sha256": "730d72346f6d7672109834ce3b5c1d4484305617468db6f74e09bd21e74d13e4",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/infernal-enrapturess"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-15T05:49:10.764Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:syllesske:app-data-1008",
+          "source_observation_sha256": "3696ae7c7d26c8a6db6ab5c6b60db7c9c8abd57c335721f080a84fc16f8f98f8",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/syllesske"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-14T22:10:10.921Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:the-blue-scribes:app-data-1008",
+          "source_observation_sha256": "35e108f2daccf9646fe0b12afe2a4df03e549fb322f9f68c2e8e0d1e980a44f7",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/the-blue-scribes"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-14T22:10:19.099Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:the-changeling:app-data-1008",
+          "source_observation_sha256": "ca1f8ace61698d3bbc3b58c54623460cd50d3ecadf0fa8325554305dc31aed81",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/the-changeling"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-14T22:24:18.556Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:tormentbringer:app-data-1008",
+          "source_observation_sha256": "9b0ed39a0c23c650272b463612e9494187147bfb7816ac3ad77426da06b64076",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/tormentbringer"
+        },
+        {
+          "audit_id": "december-v1008-daemons-and-thralls-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T01:15:26.621Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:sorcerer:app-data-1008",
+          "source_observation_sha256": "268f45bc4515e84c58c90e0feb4181543a2d3035a2ba5070e7a7cf9133e8025c",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/sorcerer"
+        },
+        {
+          "audit_id": "december-v1008-daemons-gnarlmaw-2026-12-15",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-15T05:49:10.063Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:feculent-gnarlmaw:app-data-1008",
+          "source_observation_sha256": "a714551da25c0f6beaa159077f1bb37f653c23af5445ec66cc25a1957a359150",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/feculent-gnarlmaw"
+        },
+        {
+          "audit_id": "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T17:46:33.364Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:beasts-of-nurgle:app-data-1008",
+          "source_observation_sha256": "137c1b0ea63e50ea4bcef427381b47cbc96c3724331aca7ad60278c4c44378ae",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/beasts-of-nurgle"
+        },
+        {
+          "audit_id": "december-v1008-daemons-pink-horrors-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T16:40:44.296Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-daemons:datasheet:pink-horrors:app-data-1008",
+          "source_observation_sha256": "333bd34f2ce2cd3ce9d2d48435e5b72350f9d372a6a1f0f24ccdc12000303669",
+          "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/pink-horrors"
         }
       ],
       "corpus": "matched_play_factions_detachments_datasheets",
@@ -2888,6 +3038,53 @@
           "namespace": "core-v2-reviewed-app-mirror",
           "package_name": "reviewed-december-v1008-we-cult",
           "version": "app-data-1008-observed-2026-12-14"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:chaos-daemons:datasheet:blue-horrors",
+            "faction-app:chaos-daemons:datasheet:changecaster",
+            "faction-app:chaos-daemons:datasheet:contorted-epitome",
+            "faction-app:chaos-daemons:datasheet:epidemius",
+            "faction-app:chaos-daemons:datasheet:fluxmaster",
+            "faction-app:chaos-daemons:datasheet:horticulous-slimux",
+            "faction-app:chaos-daemons:datasheet:infernal-enrapturess",
+            "faction-app:chaos-daemons:datasheet:syllesske",
+            "faction-app:chaos-daemons:datasheet:the-blue-scribes",
+            "faction-app:chaos-daemons:datasheet:the-changeling",
+            "faction-app:chaos-daemons:datasheet:tormentbringer",
+            "faction-app:chaos-space-marines:datasheet:sorcerer"
+          ],
+          "catalog_sha256": "2d62aace84b7ef993472646535b488e31603a65f53f013245c1129cf79666253",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "reviewed-december-v1008-daemons-and-thralls",
+          "version": "app-data-1008-observed-2026-12-16"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:chaos-daemons:datasheet:feculent-gnarlmaw"
+          ],
+          "catalog_sha256": "269a9d7fd30e97ce55a3a46b52c3dbd63950fb51beac66975289a1be99abb7aa",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "reviewed-december-v1008-daemons-gnarlmaw",
+          "version": "app-data-1008-observed-2026-12-15"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:chaos-daemons:datasheet:beasts-of-nurgle"
+          ],
+          "catalog_sha256": "6694a2b9a10d766765ff317b2d80e7248721daed9b828da312083f6a0bbec6cd",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "reviewed-december-v1008-daemons-beasts-of-nurgle",
+          "version": "app-data-1008-observed-2026-12-16"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:chaos-daemons:datasheet:pink-horrors"
+          ],
+          "catalog_sha256": "22cbd8938b182a7b0e2884046678763bc21fe72522f47fd395d7b032208b64f4",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "reviewed-december-v1008-daemons-pink-horrors",
+          "version": "app-data-1008-observed-2026-12-16"
         }
       ]
     }

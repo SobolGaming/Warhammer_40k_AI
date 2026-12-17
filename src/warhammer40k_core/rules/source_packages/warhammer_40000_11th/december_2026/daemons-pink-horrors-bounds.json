@@ -1,0 +1,16 @@
+{
+  "audit_id": "december-v1008-daemons-pink-horrors-2026-12-16",
+  "audit_sha256": "114d9fcb0791c642c5dfc5777ce94f8c57bb35ccc0418abced9a4a1c37193e40",
+  "records": [
+    {
+      "capture_sha256": "00ff646e79b2170d43c73d04b57c27ab4b84ec4b28e4bfa7e570b52ebf156ebe",
+      "end": 2248,
+      "observed_at": "2026-12-16T16:40:44.296Z",
+      "rules_sha256": "35ce3a445d997a8be78c3cdd48d68518d8230ebce5d6a5eda3f30f271ab41969",
+      "source_id": "faction-app:chaos-daemons:datasheet:pink-horrors",
+      "start": 62,
+      "trailer_sha256": "a5c71733e9de9034572d33a64f28123738b550ea9c5ea17e13b70565a40df00d",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/pink-horrors"
+    }
+  ]
+}
