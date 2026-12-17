@@ -1,700 +1,303 @@
 {
-  "base": "c343c5b43614dfe6b2c42a50818c38dbdf8d98d1",
+  "base": "14295fb13e9624eabdf556f7e148e8d4d1d2a4c7",
   "changes": {
-    "ci/quality_shards/all.txt": {
-      "after_sha256": "dd0ef7dceab2e4ec70dc14552adf2a2630b978643d8b0bae24a32f3991d3f0bf",
-      "before_sha256": "df0a8d02ea30e8fa49866c57f7ef1c95b8567c7134010c32656356b4b23baadf",
+    "README.md": {
+      "after_sha256": "cd455ecbcd482c3c5df79bbf622956f6b5795ca1bcf1ae074543eea38c6721d7",
+      "before_sha256": "8b5cbcfb01eb46b444d9542edcf526e84b6363ee9f86c2d8ad9465fdbed6e470",
       "owners": {
         "@document": {
-          "after": "dd0ef7dceab2e4ec70dc14552adf2a2630b978643d8b0bae24a32f3991d3f0bf",
-          "before": "df0a8d02ea30e8fa49866c57f7ef1c95b8567c7134010c32656356b4b23baadf"
+          "after": "cd455ecbcd482c3c5df79bbf622956f6b5795ca1bcf1ae074543eea38c6721d7",
+          "before": "8b5cbcfb01eb46b444d9542edcf526e84b6363ee9f86c2d8ad9465fdbed6e470"
         }
       }
     },
-    "ci/quality_shards/shard-4.txt": {
-      "after_sha256": "f293e1ae92fd8dda6c8102e74098dff0be9bf3d27de70cabff06a5655b511665",
-      "before_sha256": "94dcb80df3c8a0f5fd67128f219731f727f099d8ba8446ad049cca774419616b",
+    "data/army_lists/court-of-slaughter.json": {
+      "after_sha256": "3d7a5ccf63e10a2631eb134365425c621fd89a71388c4ed6e82ff6de02918ada",
+      "before_sha256": "daae42d3a5f4ae25271f804f7a1492f12a0059ea5f75de4311c9f437b0c63235",
       "owners": {
         "@document": {
-          "after": "f293e1ae92fd8dda6c8102e74098dff0be9bf3d27de70cabff06a5655b511665",
-          "before": "94dcb80df3c8a0f5fd67128f219731f727f099d8ba8446ad049cca774419616b"
+          "after": "3d7a5ccf63e10a2631eb134365425c621fd89a71388c4ed6e82ff6de02918ada",
+          "before": "daae42d3a5f4ae25271f804f7a1492f12a0059ea5f75de4311c9f437b0c63235"
         }
       }
     },
-    "docs/chaos-daemons-december-qualification.md": {
-      "after_sha256": "f4b5c499eca6d3e732eb1da6da4842a8e07709d6075e8b80bb6f7fad94892792",
+    "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json": {
+      "after_sha256": "529e41d5146425fc5988e6bb0c6b74f4136f28fc4c0d14a8ecbf95909affed6c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f4b5c499eca6d3e732eb1da6da4842a8e07709d6075e8b80bb6f7fad94892792",
+          "after": "529e41d5146425fc5988e6bb0c6b74f4136f28fc4c0d14a8ecbf95909affed6c",
           "before": null
         }
       }
     },
-    "docs/factions/chaos-daemons.md": {
-      "after_sha256": "9ef53cee1f340b9c9fe65aef1cb46d87c28c9faea7c55b66f683463891ab2ff8",
-      "before_sha256": "f1265069d9e63bf0cf704bd4837e8bb616a76a5d7da79c7db81701321183706f",
-      "owners": {
-        "@document": {
-          "after": "9ef53cee1f340b9c9fe65aef1cb46d87c28c9faea7c55b66f683463891ab2ff8",
-          "before": "f1265069d9e63bf0cf704bd4837e8bb616a76a5d7da79c7db81701321183706f"
-        }
-      }
-    },
-    "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json": {
-      "after_sha256": "50823b780a619d81bd6a55381c69ada5bb26c255633a4855e23f0158ce1d9075",
+    "docs/performance/current/ec-court-863-909a6678/movement.json": {
+      "after_sha256": "bb0626f6d9a4c599515c3f2c59c454e0eb0a10c0dbf21f8976d134e3a1d1e4ef",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "50823b780a619d81bd6a55381c69ada5bb26c255633a4855e23f0158ce1d9075",
+          "after": "bb0626f6d9a4c599515c3f2c59c454e0eb0a10c0dbf21f8976d134e3a1d1e4ef",
           "before": null
         }
       }
     },
-    "docs/performance/current/daemons-v1008-a55a2870/fight.json": {
-      "after_sha256": "af82e31dc691d3f44ad66f4315b4d173e772bad99a2d39e2f7e8b66011c5c94b",
+    "docs/performance/current/ec-court-863-909a6678/setup.json": {
+      "after_sha256": "8460ca6cd10b2649a27fca5e2d469dd58da394806b446e461f390c58e9f94146",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "af82e31dc691d3f44ad66f4315b4d173e772bad99a2d39e2f7e8b66011c5c94b",
+          "after": "8460ca6cd10b2649a27fca5e2d469dd58da394806b446e461f390c58e9f94146",
           "before": null
         }
       }
     },
-    "docs/performance/current/daemons-v1008-a55a2870/reconstruction.json": {
-      "after_sha256": "13fde9c85df3ef579044865ec4d8bc05ebeab71120c1bf2bc1e6d5407a9761c0",
+    "docs/performance/current/ec-court-863-909a6678/visibility.json": {
+      "after_sha256": "1cb40a3ef44072a266e667cb3c2edc8fd39182b7d4a93dcd743f31d103aa26bb",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "13fde9c85df3ef579044865ec4d8bc05ebeab71120c1bf2bc1e6d5407a9761c0",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/daemons-v1008-a55a2870/setup.json": {
-      "after_sha256": "c9887b258861f5ef1581f32325c61e3446f8e06034f2111caa447ab794941638",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "c9887b258861f5ef1581f32325c61e3446f8e06034f2111caa447ab794941638",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/daemons-v1008-external-contract.sha256": {
-      "after_sha256": "61584b108abd52d2bb9a4f0e959c577d08701c5406fbc0f0cb5e44bcca002a6b",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "61584b108abd52d2bb9a4f0e959c577d08701c5406fbc0f0cb5e44bcca002a6b",
+          "after": "1cb40a3ef44072a266e667cb3c2edc8fd39182b7d4a93dcd743f31d103aa26bb",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "5b2960c9ec30a7ce55f71f87a09c4db0a38e276bedcc9b1b59f8cfe2d2c68dfe",
-      "before_sha256": "350cb255c63d4e71ac91ac16737379448eccfce7037149986b0abf0641130885",
+      "after_sha256": "21c03c43714b3a45ec93c91c6bc619c068fbde6ba60a4d26729222f90883a795",
+      "before_sha256": "5b2960c9ec30a7ce55f71f87a09c4db0a38e276bedcc9b1b59f8cfe2d2c68dfe",
       "owners": {
         "@document": {
-          "after": "5b2960c9ec30a7ce55f71f87a09c4db0a38e276bedcc9b1b59f8cfe2d2c68dfe",
-          "before": "350cb255c63d4e71ac91ac16737379448eccfce7037149986b0abf0641130885"
+          "after": "21c03c43714b3a45ec93c91c6bc619c068fbde6ba60a4d26729222f90883a795",
+          "before": "5b2960c9ec30a7ce55f71f87a09c4db0a38e276bedcc9b1b59f8cfe2d2c68dfe"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "51705c808edfe981815f28c5a17fd4efd9acf134e371dd01a24c12d30d76cfe4",
-      "before_sha256": "e071f5667b5a744ce84713343087249d43f474294b4d1808c0039dca8085ec13",
+      "after_sha256": "a51078f8d574d0cecd5326ee3436f034fc3828952ca296d1ce73026051dc130f",
+      "before_sha256": "51705c808edfe981815f28c5a17fd4efd9acf134e371dd01a24c12d30d76cfe4",
       "owners": {
         "@document": {
-          "after": "51705c808edfe981815f28c5a17fd4efd9acf134e371dd01a24c12d30d76cfe4",
-          "before": "e071f5667b5a744ce84713343087249d43f474294b4d1808c0039dca8085ec13"
+          "after": "a51078f8d574d0cecd5326ee3436f034fc3828952ca296d1ce73026051dc130f",
+          "before": "51705c808edfe981815f28c5a17fd4efd9acf134e371dd01a24c12d30d76cfe4"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/runtime.py": {
-      "after_sha256": "48988e3797333c3bbeaeb4e0fcea521e58d5221e2c528025ac0fbc1bd29dbcb5",
-      "before_sha256": "53fc1cb964c47c80ce7faa2d247216d06ed04c090d03c25551cc4db1cf62d8c9",
-      "owners": {
-        "build_runtime_content_bundle_for_armies": {
-          "after": "545fc53252fb1fde3b9732d4274dc99b40a42acd0d52e0ec6b85b83fa90daa36",
-          "before": "ce9d811e822d6c87deb1d26f2d699070e2241c118d3d628b3c86270314c84cad"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/july_2026_updates.py": {
-      "after_sha256": "6c5ec5bf6bf6761ba8bb98937287e38c356aec00228ad3a3c8919f7cccb23aaf",
-      "before_sha256": "7d71e15352937ee90ac94cc9636e33db7123a8b3a3680d05d1ef37f16d6c95dc",
+    "src/warhammer40k_core/geometry/terrain_solid.py": {
+      "after_sha256": "e4bec3d560560e18d5f22e3e99d4dbb7dcc053d30cb91ff9cb2cebfb7dfadde1",
+      "before_sha256": "ceb03ad6f5381c137cb1cdc390e1bef5c46b8547f94363ce52d610383254132d",
       "owners": {
         "@module": {
-          "after": "c7fd08f7081c5c257bccc2f58347fcf27de288f52fd3aa7862d49b19d0c51bcd",
-          "before": "d2b3fa2464b6b4d32b8d981a9b4ce76fe33f23cb9f9d36b353c27cd737147ebb"
+          "after": "5ffc9e9a3a16cee98cb00ac724d24d7a869279ed483667cda4600ad3c517f0ab",
+          "before": "bdb06a7a590ed8b361dbff6998c74992b048d2c2ca323238eb066911e0f49524"
         },
-        "_fluxmaster_ir": {
-          "after": "a8a7c669279878de48dc623de8d46e5ee5df6c02fd381816c405850fc7911ae6",
-          "before": null
-        },
-        "_fluxmaster_rule_ir": {
-          "after": "08fd1bd6f543b984d5564092d01d55043eb87cdecf3983a8178b8b455c768092",
-          "before": "a4105a5abdbce904c540cbe72efef6d36e7fe208e6fe895b1b4fe569b7d5c8c2"
-        },
-        "select_fluxmaster_defences": {
-          "after": "a92cc281195c789fc765571f313edf120b6082835d369d233001f612997aee24",
-          "before": null
+        "solid_endpoint_intersection": {
+          "after": "eaa2ecc7edc2ef0c5db703eb02bf574d1046288abc7dd3c1bde7aa4c5a8c3a9c",
+          "before": "eb480c4f235f91923d0a5ec36a9c549708914bef7193f52ae12aa116af5c971a"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py": {
-      "after_sha256": "639144a43f6162ab0801c817984e0cd346e35fe0d62c8a1a22f779d80133d5b6",
-      "before_sha256": "5adac01376d2676ceffa836cdf19fd2a9b8863edf0580a491e5e961d82a33b20",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-rhino-catalog.json": {
+      "after_sha256": "bca2213fd0528ab21ad75073fa458fc28126539c49e589b29f704b25cd2ff5b1",
+      "before_sha256": "e9fd3e098e7a036df3d52a19b6ce45aef46a944cab82b8446ece1786bd4611b7",
       "owners": {
-        "candidate_runtime_content": {
-          "after": "48f4d54c7ae89369ac527de99c7184bc4e152f67ee2b3c3e977923c0a4469f1d",
-          "before": "c5c9b6beee51461b2ef819aa5dfd85edc0c8d16f6538687dd4b9e1fa0dad1150"
+        "@document": {
+          "after": "bca2213fd0528ab21ad75073fa458fc28126539c49e589b29f704b25cd2ff5b1",
+          "before": "e9fd3e098e7a036df3d52a19b6ce45aef46a944cab82b8446ece1786bd4611b7"
         }
       }
     },
-    "src/warhammer40k_core/rules/faction_source_bounds.py": {
-      "after_sha256": "2c7b2b1919d976e900f406e6b6ccbfb859cf8e3879c5872a20ddc037fd680cef",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_rhino_v1008.py": {
+      "after_sha256": "b1a66a55ef281c147f494bd3bc42ac80cb7ba8c0bdbb40de9c025854208581b1",
+      "before_sha256": "64559ac7a05cb298f4e43addfeb2f94b8058210714f41dddca2932f44e874f73",
+      "owners": {
+        "@module": {
+          "after": "f7905b2e6e82b0fbfbeca34ba57483d1bbbb62339a84e6e8b96bff6dfc7b106c",
+          "before": "397966405083540eee255f2f2aa447ef339edc85a4db65ba2c11adcda9459db7"
+        }
+      }
+    },
+    "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-v925.json": {
+      "after_sha256": "daae42d3a5f4ae25271f804f7a1492f12a0059ea5f75de4311c9f437b0c63235",
       "before_sha256": null,
       "owners": {
-        "@module": {
-          "after": "da6851ad981f6bf6a2abc725e5c47357d7af387e11e675755982ebedaf23907c",
-          "before": null
-        },
-        "_Range": {
-          "after": "654e5d7f73c916b59b02afae8183ab2c1c7aec4f23ab1c54fa4aecfd2dc8bc34",
-          "before": null
-        },
-        "_Review": {
-          "after": "2d8cf208e0eac599cad179abf4112d87e8d4010c96f1aff3ef46c95944e03166",
-          "before": null
-        },
-        "_check_range": {
-          "after": "ec8d39e4ae7992380941db58afdc505e6ad86bb75fc01fdec9c78502412a9e70",
-          "before": null
-        },
-        "_review": {
-          "after": "d460b7f8a9441ea62272ad8a972d5413b89e518176483d80dcc88ab1b62a8a57",
-          "before": null
-        },
-        "validate_reviewed_bounds": {
-          "after": "8691fafd7e3536b9c14cd468b62d9c3d82853dc59f74a4e508f6a0659068b01f",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/faction_source_governance.py": {
-      "after_sha256": "8b2e0220f7b9e293d5f407c7dd8fc82114ba29822d2f21d7e0b873e6140cbb24",
-      "before_sha256": "5bb29f5f8fb87ac0c8def109d3bee9972ee1af3384009c7e9dcb1ef0a100130b",
-      "owners": {
-        "FactionSourceAudit": {
-          "after": "b4039ffcce3b5173c6e3809c8bf5cf8f0b544858268ded46f5ab5e3970f21a66",
-          "before": "dd9c81fe6fc0ecda1a578f64b5e62d2ee83393b9c718d88abebe8a7e8149d469"
-        },
-        "_validate_observation": {
-          "after": "b136890f9e9da227929edf60d2c2f2fec97bda870a0965a7e1df1c5effbed08c",
-          "before": "bc22fb8f208875dbaf6dab62ce98ae0761844a4dd4489ce34ba06ffd9caecd82"
-        },
-        "authorize_faction_observation": {
-          "after": "316eb91047849a6749af768cdd5f50884bace3aa02cb907690038f07f20c79f3",
-          "before": "239ae90513d1d1317bf9bdf27e939a491776c962937d5e74cfac3a77f19be899"
-        },
-        "validate_faction_source_audit_bytes": {
-          "after": "079b33552210f7d7f5a3b50119f3ee5ae11cf1a41ec3cabf9ef37d9b91f79fca",
-          "before": "eb546f612cadaa7bad4d8519a33dbf8a7a6ad94dc4d893292e8d0d0c7166e874"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/faction_source_package.py": {
-      "after_sha256": "1caf462ba88980bec937ebff6c364664c61bfd3aa230a6533ed45fed35052d98",
-      "before_sha256": "213226223efad60920bcf7022ee6d4267c97b2332dee9464f33aaf2f70c4a931",
-      "owners": {
-        "faction_source_catalog": {
-          "after": "b0d3c55beb66fb4d05a13670754891dcc03ad5a8cbedf05974423a0e5802807b",
-          "before": "ec980fd2c4ad16ef886f9dbf23be17e9b8bceb656bd3fa393acb25ec5e106c71"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_authority_registry.json": {
-      "after_sha256": "5fa9c83f8a27f0033f4d0092db709d74c03ab0702a33852d5c9cfad97302f187",
-      "before_sha256": "ff882977ca38ce2d8b804e932ef2e4f1b0a21aa7a098ef8f1736bd72f43acce8",
-      "owners": {
         "@document": {
-          "after": "5fa9c83f8a27f0033f4d0092db709d74c03ab0702a33852d5c9cfad97302f187",
-          "before": "ff882977ca38ce2d8b804e932ef2e4f1b0a21aa7a098ef8f1736bd72f43acce8"
+          "after": "daae42d3a5f4ae25271f804f7a1492f12a0059ea5f75de4311c9f437b0c63235",
+          "before": null
         }
       }
     },
-    "src/warhammer40k_core/rules/source_authority_registry.py": {
-      "after_sha256": "fdd9b41415df06b668a234978cbbb794d93310d5263304c807c503b75b101957",
-      "before_sha256": "80c71a58c4f1ec702579e45e08bda03bb6dd257418ae7e932256619c2444f9f3",
+    "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py": {
+      "after_sha256": "faee9a72923d037531f289357c664cea91b0db50550b5972ce2f1a1008f06519",
+      "before_sha256": "0d0ff3035ba1a348da7c3f86ed35f12e97cb319e26b56564ab1c4ede87c654b7",
       "owners": {
         "@module": {
-          "after": "4e6662a293ef65bbb537d6eecc5ebb1409530131d3b90a6c9cffc2f4747120e0",
-          "before": "a890dec40b69636bbf82d0e326c4784f4ea06e7f8d585003bc9a33bb55e6dd7a"
+          "after": "a772c046e237edab83bdb7dd7304267730f83ea347c702e4fd2e78282b97b5ec",
+          "before": "199f83f32a5fe20a8bb6897114c6e72ccb1c241817143a6ddc3693eb229626f9"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_admission_v1008.py": {
-      "after_sha256": "0584e329c51aea4ae41a7142fdb4c3ef21ad38a94fb31147252ff9dce29f4504",
+    "tests/factions/emperors_children/integration/test_december_court_export.py": {
+      "after_sha256": "f23c953bfa883b8c2aa282060a5b95d9377269945f8974a225efb76c9bbde0f9",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "8c0729f1421331549d6cffaa069936068d2a91482c5f9c33ee8560043e1f4ea5",
+          "after": "9c37d0cc295b242d05be10c0f1fb7ddb75d659c0d3a2374f79a05d538571cd6d",
           "before": null
         },
-        "component_package_id": {
-          "after": "f98d9c5dd932801af3e0b66df898cbb4788c8f074ad69f92d89882dd1a0f8f65",
+        "_inputs": {
+          "after": "da459f1c87d8fa1e576be09388bf1676f7fb9fec8c4a6d8dbf6524388a08da67",
           "before": null
         },
-        "expanded_catalog": {
-          "after": "33457d4f0f9af01765909eb862bc3dfe14f18411b390b7965110d6f68e6c89e2",
+        "_test_manifest": {
+          "after": "4a10955a9f442995b7a92461f8cc4db9d0017c634414e4dcfedbeeaf8c879d43",
           "before": null
         },
-        "with_reviewed_daemons": {
-          "after": "db2ee49ce551da1c7bf5acb990b0b150496a975370e2243de310a199a8aeb88e",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_december.py": {
-      "after_sha256": "4f0e06cdc73e48a1dda04d12860cac3cfc7d14d675d0425e7b3ee72bde8691d1",
-      "before_sha256": "f2d6135b93d2bddc538676265adbbc0df39624ec8f9721cfcf008817ef16ee06",
-      "owners": {
-        "@module": {
-          "after": "44fbf7fd893576f53266cf6d8c66a208d680b08634c710816766538a561dd6c3",
-          "before": "8497b5f87a14f8aca11490013d2324706aabba49ac2b399b7a42951ea25c67d8"
-        },
-        "_defensive_rules": {
-          "after": "349457ca0767cb05955f838ebbb6b08bfdb1e4284bf017317f74ba44ea1eda43",
+        "test_export_prices_each_assignment_and_requires_a_starting_manifest": {
+          "after": "457470bccf16ae9b72837947d53f6a12299119ce2655f58dc736a20c01ef41f5",
           "before": null
         },
-        "prince_catalog": {
-          "after": "0f7168ef30d077c307833fa563cb4c32962f3c03690a33ab1cbfe82156c3768c",
-          "before": "6d16a3547a4d3f634d8de6a0db650924cc4cb0251c39f4c03f7bf39a384aebdf"
+        "test_fixture_at_capacity_retains_exact_equipment_and_geometry_evidence": {
+          "after": "088c8fec7142d5f932d9285c2e245294ee40eb384c70866fa6747edf06d1bf5a",
+          "before": null
         },
-        "reviewed_rules": {
-          "after": "bf612f322e24cfe09b01bb9007a5c625e84481077ea6b225b2b3d282f8a8aaa4",
+        "test_invalid_test_manifests": {
+          "after": "b26ee50c86dc5c9aaec857afc1a343519aa44b35fc9ceeeb59f610ebb4468c42",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_prince_allegiance_v1008.py": {
-      "after_sha256": "b29ccfaf69a3f988c9070904fd3e9fc8b3324060d4e747c9b04ff0448cb80757",
+    "tests/factions/emperors_children/unit/test_lord_of_the_host_formation.py": {
+      "after_sha256": "34972cccefdf5a2319f8dab6df828360b469c3cae083b1971a62f5c8bf3d363a",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "1fe1226b22e7557db6f3ddc0343bd7db90f747b8da7c8d0adbb0836860e0d741",
+          "after": "3f7a8e0c0173bb4388f821ba7eb00a34538656ad271ef6e2d71c9a20f7944570",
           "before": null
         },
-        "_ability": {
-          "after": "c4c68c61bcb19f6f257fbad765ca4b266eee8060d39e9ce22678d29476e91f7b",
+        "_assert_formation": {
+          "after": "36a6cdd500458d2e60bd4953270cac1459b93652929f2d5214fbb62c551afad5",
           "before": null
         },
-        "allegiance": {
-          "after": "d83234a5da2b6cca605ad2a933be2d270f8ae7fa348673d75e42911463959224",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_sources_v1008.py": {
-      "after_sha256": "25184e85e0d106256bb528eef03711f1042b2c0d70a345a4640f19b44f08e37e",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "d206aff063be064ee0303dda18b5b3219c283b9b5acb24ec4d6660ca52898029",
-          "before": null
-        },
-        "load_audit_bytes": {
-          "after": "f1ebba27d808763f5f3baf21ec7671aa2a4332ba0dfc592c917e214f050992c2",
-          "before": null
-        },
-        "source_audit": {
-          "after": "cf5f0c536701e08ba09d9c5e720749050959a6fad60addb29cf1342fa71e7cf4",
-          "before": null
-        },
-        "source_package": {
-          "after": "e0d78623c63ace2761bd01810055dee93e5220fdcdb550ae7ebe86443d6eb36f",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_thralls_2026_12.py": {
-      "after_sha256": "9f95ac0555fcf4617cc1266fa3e9af173fda8d88a0481f7599519d215dae3f9f",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "c4836c14dee47ba665f8585852b0959bf995a10e1863de3f38eb88f0d16c7166",
-          "before": null
-        },
-        "_verified_bytes": {
-          "after": "0f96803e1f1d5b925ab43e4e74b489a08563dad82a4a890257d28d0d262fbb28",
-          "before": null
-        },
-        "component": {
-          "after": "ec5f8da9c0f3515d9938d531f95fa36e68e4fe7cf505524232f0e32b78cd1219",
-          "before": null
-        },
-        "reviewed_text": {
-          "after": "aef0d4874d7f541f6062fc136fc1957d6f2148555b9709cabeacd270c3760aea",
-          "before": null
-        },
-        "thralls_catalog": {
-          "after": "b3ebb3c6562dfe9cc753ec16d37087d216188c44b1a722b9b67608c6e31109e5",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-beasts-of-nurgle-audit.json": {
-      "after_sha256": "c0b84098a7c07065cec32457403ddfd8440b530f817d57a7475c0041ddb89409",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "c0b84098a7c07065cec32457403ddfd8440b530f817d57a7475c0041ddb89409",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-beasts-of-nurgle-bounds.json": {
-      "after_sha256": "2c23e222bc00a89fc8ebbd1d33289044400700ab55e73f4a04883419c087f43d",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "2c23e222bc00a89fc8ebbd1d33289044400700ab55e73f4a04883419c087f43d",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-gnarlmaw-audit.json": {
-      "after_sha256": "1f95841fa4553337012253f93ef059496cc6790f8113715ae1c81c7d733c8dc1",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "1f95841fa4553337012253f93ef059496cc6790f8113715ae1c81c7d733c8dc1",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-pink-horrors-audit.json": {
-      "after_sha256": "114d9fcb0791c642c5dfc5777ce94f8c57bb35ccc0418abced9a4a1c37193e40",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "114d9fcb0791c642c5dfc5777ce94f8c57bb35ccc0418abced9a4a1c37193e40",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-pink-horrors-bounds.json": {
-      "after_sha256": "682b9c33e4f62561b67a126af8643407293f6459d9aab631384f688a1839309a",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "682b9c33e4f62561b67a126af8643407293f6459d9aab631384f688a1839309a",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-reviewed-profiles.json": {
-      "after_sha256": "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-rules-audit.json": {
-      "after_sha256": "14dbf3974b078e47290ca1b39d5b0980756b7f1eb3b1e4c79791163981453852",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "14dbf3974b078e47290ca1b39d5b0980756b7f1eb3b1e4c79791163981453852",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-rules-bounds.json": {
-      "after_sha256": "62ef2b150f6b7cb6bdfa5a3f66175b834dfdd3e11b3f69bead9273498289bdff",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "62ef2b150f6b7cb6bdfa5a3f66175b834dfdd3e11b3f69bead9273498289bdff",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/shadow-legion-thralls.json": {
-      "after_sha256": "9eb976b914b4544cf312bfe1ebfe856bb9efcdc6bb7c3f923493a9c3936d8055",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "9eb976b914b4544cf312bfe1ebfe856bb9efcdc6bb7c3f923493a9c3936d8055",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
-      "after_sha256": "caedac6677901d11b453cf1d544b0ef4ac2b356dd0935c4a57610f06183568ac",
-      "before_sha256": "7bbe5bbe7fcac4fa1908ecb8bc40fa2f6dc286a83ab57be44c6bb1bd5397f397",
-      "owners": {
-        "retained_roster_catalog": {
-          "after": "c73646a8e97fa0360898c3b6cd9854c2214d98d118824ad7e1a1b9a7189c04ad",
-          "before": null
-        },
-        "roster_catalog": {
-          "after": "43a69fb2b0b3a1bbbc404504092b4d9e5f7527a623d6ee4de68faa95d8c36efd",
-          "before": "7243815ccc79d8782765f1afd3325bf643028908a22cb6e85158ab2b7c6d9bdb"
-        }
-      }
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "e68c45795c382d5255940cacd5330f508c8dbea606ea84027ece92fcb068aad5",
-      "before_sha256": "9acda48569f2c136ade4fb355747a1d2d8fc0e5a26022764de59bdad4c3a8857",
-      "owners": {
-        "test_daemons_comparison_projects_only_reviewed_snapshot_keys": {
-          "after": "d4f98d3fb32c194b2cecbf80f58ba2c62b62c4eff9511a43c864c5f9d3d9dbfb",
-          "before": null
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/december_game.py": {
-      "after_sha256": "f852826c5ab79564274a172d8925d661fd1750262d07fd5a26103a631258b972",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "af8c69eb364d05774d29743ece8c0ddb12275a45ea0ed30a62511d89bbd5696b",
-          "before": null
-        },
-        "december_config": {
-          "after": "56e366641083f45b8f166868acdb41b4688eb2040b3f7aae081ff1141b4fe75e",
-          "before": null
-        },
-        "events": {
-          "after": "62cfb6f6642f6ec78fffd1ffcfe2a9ed0b2641ff958f857fe300cac8d8f7e5a7",
-          "before": null
-        },
-        "exact_restore": {
-          "after": "d79074ed137ba4de890f7c9e6a975eaebd0e5478a202a01659f64b6f8e9a192a",
-          "before": null
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_december_prince_allegiance.py": {
-      "after_sha256": "67d14a7589ca3b1a6750cfd926ce68851732aba49cf16e3101dcae3cf4e07b3b",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "f132b950bac2f30b7974fe0cb18157405e349fede2bcb51b83f194b7cbaaf2ab",
-          "before": null
-        },
-        "_assert_strike_faces": {
-          "after": "48d50e117061dba000f42aa16effda3e7c48861330760492f9dcd815999f2976",
+        "_assert_lord_source": {
+          "after": "536e4f09a6c953c0dacfa8c84a6e47442853b9c2271525f8b5368c2cea3b1f55",
           "before": null
         },
         "_config": {
-          "after": "cb71e660376e67ec05724f4ba3427bd90bbcb462aa1dd061f5495ffd28072f1b",
+          "after": "ae170a9f3c7b9aa0a46c05e70c5ada6d636c42ada082d665b23c7e2b9901c8d1",
           "before": null
         },
-        "_unit": {
-          "after": "519b777c9222189be7ceb37dc6872f91a3317a102ee7cc78b138d94fa7a485b1",
+        "_placed": {
+          "after": "e0307f3b669d0a336ad19f8a51c383b477faad97b33bc3d3cc98f7f33a9a6b36",
           "before": null
         },
-        "test_daemonic_lord_near_beast_with_infantry_outside_three": {
-          "after": "cd1f4505240d56fe9b4d8c6cc7edee7d526f126736444a58c9cc94eb8483c708",
+        "_request": {
+          "after": "cc82c046fb1ba945258578704b8cc374e0b02b0df31b284da9395858e8f95e6f",
           "before": null
         },
-        "test_foot_prince_allegiance_has_december_sources": {
-          "after": "23ec383c4691ca0fdc48844370305f5ca9e8657931a98c00493beb79fb39e5c5",
+        "test_lord_of_the_host_uses_every_model_at_deployment": {
+          "after": "43e6bd0f2b8955d875bb3e486579d6a23ac3a4243686dcacbedcc64ba5922c96",
           "before": null
         },
-        "test_foot_prince_cannon_resolves_one_hit_roll_per_attack": {
-          "after": "ac6c28c097677d78652deff43d2569043c4f13eb31b8c5088d5e86c748fa41a8",
-          "before": null
-        },
-        "test_foot_prince_modifiers_and_cannon_declaration": {
-          "after": "79da4dfaebbfea83165b991c67197d7b55eb9a84f6ffd1680240fc7958fa08d9",
-          "before": null
-        },
-        "test_foot_prince_normal_move_uses_elected_allegiance": {
-          "after": "86e5c5e41a9d0749d1f0f82dc77f37e579a11ab9d02ddf9ae91023a246fc1976",
-          "before": null
-        },
-        "test_foot_prince_requires_one_allegiance": {
-          "after": "b21f8f1334d7524f56d7e4eae041860f93f23a25646f6fda82a81ba116df17ca",
-          "before": null
-        },
-        "test_foot_prince_strike_wound_boundary": {
-          "after": "702a4daca1259239c86c098fd9dc1b6a2c1a28d1f63fa5c70cc79f34bf344439",
-          "before": null
-        },
-        "test_same_id_different_infernal_cannon_amount_cannot_authorize_allegiance": {
-          "after": "4a2a511b09d62c81c13242cfe1439aeef3ccae167f9b62f847050a484217a543",
+        "test_perfectionists_profiles_require_a_leading_lord": {
+          "after": "fcd545d46f9733f2accb4592776832b857ab0597780f49d551a18a18ef97f0b1",
           "before": null
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_fluxmaster_unit_defences.py": {
-      "after_sha256": "ff8db9561ee51cf474759330c9587ef86f9304643f0c271c1d30ebcdb51d632c",
-      "before_sha256": null,
+    "tests/integration/test_court_of_slaughter_anvanth_army_lists.py": {
+      "after_sha256": "76b0af4483f3f764aae0c07f10de07eecb2c7cb88ca837f033cd0641abddaf5f",
+      "before_sha256": "9dfccedf0428b958c52d60cfca69d6fe45c94b41736326cea8b02a4d57876ded",
       "owners": {
         "@module": {
-          "after": "82d44047801985bf55b26396435f861382a23973bb1e6e489eb1243315169c44",
-          "before": null
-        },
-        "_compact": {
-          "after": "bc9262050befe26716abca6def50823e1a88e6627cfa9ba5a448013688cd171e",
-          "before": null
-        },
-        "_defences": {
-          "after": "2026ef96140c30a935c2a3baa338a19644ceed11e13cde75464cb8296447d80a",
-          "before": null
-        },
-        "_keep": {
-          "after": "9af5d04bfe53b932f4bbd6affb088f4cdb8ea748ea0646c68784971f0672f2e3",
-          "before": null
-        },
-        "_only_object": {
-          "after": "2a3d672af308c153d1ab07001f78fc278d73d20e19ad378830b860a7ca91420f",
-          "before": null
-        },
-        "_source": {
-          "after": "e9384dccf4cdc04be06244f0331e050e5161b82180ed92c462be49502de52be9",
-          "before": null
-        },
-        "_verify_source": {
-          "after": "d966b8f12ebbdb98de00d7a65ec617bd1a8625b591a4cec2a19c5a554af9451b",
-          "before": null
-        },
-        "test_fluxmaster_attached_stealth_gives_one_cover_adjustment": {
-          "after": "367c67c6d8de27149905b27cf1e46d362ebc7404c17e191c3e20d08a9233a081",
-          "before": null
-        },
-        "test_fluxmaster_defences_follow_attachment": {
-          "after": "e02ac958e4a198c5a99e42af0d247ddc543d2d38c54555726ace21b40ddd7fbd",
-          "before": null
+          "after": "b095908059ec19197397cde041f1e8e884d5912d8b73b94fdac362481275063e",
+          "before": "2efcad6bc7a9ca0ab49f4db2677ffc11dee00baeee929d5afa7c24872d4af535"
         }
       }
     },
-    "tests/factions/chaos_daemons/unit/test_december_source_packages.py": {
-      "after_sha256": "e39e7e4ff8f614dc9e15e1c6fd42c01562644f6fb25460faced07606139584a4",
-      "before_sha256": null,
+    "tests/rules/section03/test_terrain_and_budgets.py": {
+      "after_sha256": "d25e102e5e4ef12fda5cc1ec83a950cfe065046a7e67455188d7c859c77985ef",
+      "before_sha256": "fbd733274e65387c61d56b791fe7defe2ecbb87d845fba52319e6ff36ac90552",
       "owners": {
         "@module": {
-          "after": "dd9237ca2551e6be406101be3dec456e14c8ad63940ebefcf382e952ea890601",
+          "after": "4836aa670bff02904960a4bdffdcd58b31c801953f9286c6833c7db29f6fb564",
+          "before": "66f30b05b8935dd8c2a2f7e89cbff6b140b8750c9752e73cc7c16354d2e3c241"
+        },
+        "_solid_wall": {
+          "after": "a45eced3267243f53cdc49514dd689bf938e70c9df9e16e5ed6d0a1d52e4605a",
           "before": null
         },
-        "test_december_audits_bind_one_registered_catalog": {
-          "after": "dbbc0bcf49e1ea526e1eaf2913e86ca2f976130bff56e1d52971894d26b0f048",
+        "test_solid_bound_only_prunes_strict_separation": {
+          "after": "689e83678c8441d813eb5488e75690cdad83cb92e07a377e0d7f629816351ed8",
           "before": null
         },
-        "test_december_owner_catalogs_keep_their_identity_and_isolate_berzerkers": {
-          "after": "acd1baa5e1e262633788e4ddbec013d8a18a89418d8c402f49eaf9ae187e2bc7",
+        "test_solid_rotated_offset_preserves_first_vertical_blocker": {
+          "after": "7a35ddde231fe13b9b001ee87c7b87cb2bf6c8588b0377093d02cdbd81fcc911",
           "before": null
-        }
-      }
-    },
-    "tests/phase15c_fight_order_helpers.py": {
-      "after_sha256": "109a5956f7c63fe7c5269cc2e4fb3a6cafd03775224850e4cd8e2f45196bce1f",
-      "before_sha256": "39b29de2366e763fc1b6e10471a90cb4c0a83c2f63aad897b4958a7e20551726",
-      "owners": {
-        "fight_lifecycle": {
-          "after": "7b3ee5702a5361ad3624d387965a4512624f6dea14626c1b5372a6647e1db2d4",
-          "before": "06b7522b05b02391d1ed81702c5da2bd83dcc89b6984d5e7d352e2703ab1ecba"
-        }
-      }
-    },
-    "tools/source_scope_provenance.py": {
-      "after_sha256": "5d45773d72949036ad9b6d8fa72598e6b893da58217506dfab2e769d00754faf",
-      "before_sha256": "781b92a97fee39f09a7642c138f808013dcac2ed8d81f4f31d9d4bd91f41140e",
-      "owners": {
-        "registered_provenance_text": {
-          "after": "ede08bfe8e46375c6ed40484946bdd8438c38cec207826377330d8e1e87466fc",
-          "before": "ce012bd97555565101f4396a0c44b81f7c8387ac42002ab5f80a1f22f4b11b78"
+        },
+        "test_solid_wall_respects_rotated_footprints_and_offset_parts": {
+          "after": "22b4a99c8b23da0cf05ea7454f5dd3af4609bde2becb64a4543c5240569e578f",
+          "before": null
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json",
-    "fight": "docs/performance/current/daemons-v1008-a55a2870/fight.json",
-    "reconstruction": "docs/performance/current/daemons-v1008-a55a2870/reconstruction.json",
-    "setup": "docs/performance/current/daemons-v1008-a55a2870/setup.json"
+    "movement": "docs/performance/current/ec-court-863-909a6678/movement.json",
+    "setup": "docs/performance/current/ec-court-863-909a6678/setup.json",
+    "visibility": "docs/performance/current/ec-court-863-909a6678/visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "eeb48af69556d5e4874e95ca0054a3090a882db6a3049ec27d57d9c245b84e10",
+  "operation_map_sha256": "df681806903992935b0db5d8211fc244d2c256d1b54d12dd52fd7947422432e0",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "ci/quality_shards/all.txt": {
+    "README.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed snapshot-key provenance regression in its existing quality module and preserve every prior assignment.",
+      "rationale": "Explain the difference between the exported v1008 roster and the reviewed packaged default.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "ci/quality_shards/shard-4.txt": {
+    "data/army_lists/court-of-slaughter.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-muster-and-card-tests"
+      ],
+      "rationale": "Replace the exported opponent roster with the 1980-point Disruption list.",
+      "selected_families": [],
+      "source_obligation": "Preserve v1008 upgrades, duplicate formations, wargear and the absence of starting cargo.",
+      "unchanged_work": "The packaged default and registered benchmark workloads continue using their separate pinned inputs."
+    },
+    "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-ec-source-fixture-controls"
+      ],
+      "rationale": "Record provisional stock Chaos Rhino measurements, uncertainty and provenance.",
+      "selected_families": [],
+      "source_obligation": "Reference the EC model separately from the shared physical kit estimate.",
+      "unchanged_work": "The engine still uses the same rectangular dimensions and has no new exhaust placement geometry."
+    },
+    "docs/performance/current/ec-court-863-909a6678/movement.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed snapshot-key provenance regression in its existing quality module and preserve every prior assignment.",
+      "rationale": "Preserve the fresh serial movement comparison against the exact post-Daemons base.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/chaos-daemons-december-qualification.md": {
+    "docs/performance/current/ec-court-863-909a6678/setup.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "chaos-daemons-december-qualification.md is in the December source and defensive qualification cut.",
-      "selected_families": [],
-      "source_obligation": "Identify the changed Daemons operations and the limits of the verified rule coverage.",
-      "unchanged_work": "Existing operations, comparison families, budgets and checks remain in force."
-    },
-    "docs/factions/chaos-daemons.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the six unresolved clauses from the unchanged generator without a change to support counts.",
+      "rationale": "Preserve the fresh serial setup comparison against the exact post-Daemons base.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json": {
+    "docs/performance/current/ec-court-863-909a6678/visibility.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Preserve the fresh serial external_contract_source_reuse comparison at the frozen release inputs.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/daemons-v1008-a55a2870/fight.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Preserve the fresh serial fight comparison at the frozen release inputs.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/daemons-v1008-a55a2870/reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Preserve the fresh serial reconstruction comparison at the frozen release inputs.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/daemons-v1008-a55a2870/setup.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Preserve the fresh serial setup comparison at the frozen release inputs.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/daemons-v1008-external-contract.sha256": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Pin the exact serial external-contract comparison bytes for the edition identity check.",
+      "rationale": "Preserve the fresh serial visibility comparison against the exact post-Daemons base.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -708,10 +311,10 @@
         "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "operation-map.json is in the December source and defensive qualification cut.",
+      "rationale": "Bind the exact changed EC fixture and terrain test owners to their existing operations. Retain the five mandatory whole-document matches.",
       "selected_families": [],
-      "source_obligation": "Declare only the six Daemons-owned operation entries arising in this change.",
-      "unchanged_work": "Preserve every previous operation, sensitivity bit, comparison workload and budget."
+      "source_obligation": "Declare the changed EC source fixtures, roster and formation controls and solid endpoint regression owners.",
+      "unchanged_work": "No Daemons or World Eaters operations, sensitivity flags, budgets or registered workloads change."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -720,357 +323,105 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "_engine_build_manifest.json is in the December source and defensive qualification cut.",
+      "rationale": "Regenerate the full runtime identity after the endpoint optimization and Rhino reference correction.",
       "selected_families": [],
-      "source_obligation": "Record the generated identity for the exact admitted source and runtime changes.",
-      "unchanged_work": "The standard generator and build identity verification paths are unchanged."
+      "source_obligation": "Bind the exact source inventory and geometry implementation to the generated engine identity.",
+      "unchanged_work": "The generator and verification logic are unchanged. Endpoint work is assessed under geometry-search."
     },
-    "src/warhammer40k_core/engine/faction_content/runtime.py": {
-      "category": "rule_semantics",
+    "src/warhammer40k_core/geometry/terrain_solid.py": {
+      "category": "algorithm_or_search",
       "operations": [
-        "runtime-manifest-build-reuse"
+        "geometry-search"
       ],
-      "rationale": "runtime.py is in the December source and defensive qualification cut.",
+      "rationale": "Reject only provably disjoint solid endpoints by a conservative rational bound before exact shape intersection.",
       "selected_families": [
-        "reconstruction"
+        "movement",
+        "setup",
+        "visibility"
       ],
-      "source_obligation": "Select the authenticated December rule contribution without duplicate historical grants.",
-      "unchanged_work": "Historical source and single-contribution checks remain active at runtime assembly."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/july_2026_updates.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemons-v1008-fluxmaster-source-selection"
-      ],
-      "rationale": "july_2026_updates.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "reconstruction",
-        "setup"
-      ],
-      "source_obligation": "Use exactly the two defense clauses from the chosen package for Fluxmaster.",
-      "unchanged_work": "Keep existing July records intact and reject foreign or competing contributions."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-faction-runtime-assembly"
-      ],
-      "rationale": "index.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "reconstruction",
-        "setup"
-      ],
-      "source_obligation": "Select the authenticated December rule contribution without duplicate historical grants.",
-      "unchanged_work": "Historical source and single-contribution checks remain active at runtime assembly."
-    },
-    "src/warhammer40k_core/rules/faction_source_bounds.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemons-v1008-bounded-observations"
-      ],
-      "rationale": "faction_source_bounds.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/faction_source_governance.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "aeldari-current-exact-09",
-        "december-versioned-observations",
-        "world-eaters-december-vehicle-authority"
-      ],
-      "rationale": "faction_source_governance.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/faction_source_package.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "aeldari-current-exact-10"
-      ],
-      "rationale": "faction_source_package.py is in the December source and defensive qualification cut.",
-      "selected_families": [],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_authority_registry.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-authority-publication"
-      ],
-      "rationale": "source_authority_registry.json is in the December source and defensive qualification cut.",
-      "selected_families": [],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_authority_registry.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-authority-publication"
-      ],
-      "rationale": "source_authority_registry.py is in the December source and defensive qualification cut.",
-      "selected_families": [],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_admission_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "chaos_daemons_admission_v1008.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_december.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "chaos_daemons_december.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_prince_allegiance_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "chaos_daemons_prince_allegiance_v1008.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_sources_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "chaos_daemons_sources_v1008.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_thralls_2026_12.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "chaos_daemons_thralls_2026_12.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-beasts-of-nurgle-audit.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "daemons-beasts-of-nurgle-audit.json is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-beasts-of-nurgle-bounds.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "daemons-beasts-of-nurgle-bounds.json is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-gnarlmaw-audit.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "daemons-gnarlmaw-audit.json is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-pink-horrors-audit.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "daemons-pink-horrors-audit.json is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-pink-horrors-bounds.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "daemons-pink-horrors-bounds.json is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-reviewed-profiles.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "daemons-reviewed-profiles.json is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-rules-audit.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "daemons-rules-audit.json is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-rules-bounds.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "daemons-rules-bounds.json is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/shadow-legion-thralls.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "shadow-legion-thralls.json is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "mfm_2026_12.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Admit only exact December source records and typed catalog components in ordinary setup.",
-      "unchanged_work": "Existing source hashes, authority checks and roster validation remain mandatory."
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Reject altered provenance bytes and historical digests while preserving adjacent identities.",
-      "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/factions/chaos_daemons/december_game.py": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-rhino-catalog.json": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-v1008-fixture-catalog"
+        "source-record"
       ],
-      "rationale": "december_game.py is in the December source and defensive qualification cut.",
+      "rationale": "Pin the EC Chaos Rhino height to the matching provisional evidence document.",
       "selected_families": [],
-      "source_obligation": "Exercise the ordinary source, combat and roster constraints with legal mission terrain.",
-      "unchanged_work": "Behavioral selection, real decisions, resolver and replay requirements remain unchanged."
+      "source_obligation": "Keep the stock raised-launcher variant distinct and retain measured dimensions and uncertainty.",
+      "unchanged_work": "Catalog dimensions, model identity, movement and transport rules and lookup algorithm are unchanged."
     },
-    "tests/factions/chaos_daemons/integration/test_december_prince_allegiance.py": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_rhino_v1008.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-v1008-prince-regression"
+        "source-record"
       ],
-      "rationale": "test_december_prince_allegiance.py is in the December source and defensive qualification cut.",
+      "rationale": "Pin the EC Chaos Rhino height to the matching provisional evidence document.",
       "selected_families": [],
-      "source_obligation": "Exercise the ordinary source, combat and roster constraints with legal mission terrain.",
-      "unchanged_work": "Behavioral selection, real decisions, resolver and replay requirements remain unchanged."
+      "source_obligation": "Keep the stock raised-launcher variant distinct and retain measured dimensions and uncertainty.",
+      "unchanged_work": "Catalog dimensions, model identity, movement and transport rules and lookup algorithm are unchanged."
     },
-    "tests/factions/chaos_daemons/integration/test_fluxmaster_unit_defences.py": {
+    "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-v925.json": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-v1008-fluxmaster-regression"
+        "supported-ec-source-fixture-controls"
       ],
-      "rationale": "test_fluxmaster_unit_defences.py is in the December source and defensive qualification cut.",
+      "rationale": "Preserve the original v925 export byte for byte for historical roster assertions.",
       "selected_families": [],
-      "source_obligation": "Exercise the ordinary source, combat and roster constraints with legal mission terrain.",
-      "unchanged_work": "Behavioral selection, real decisions, resolver and replay requirements remain unchanged."
+      "source_obligation": "Regression obligation \u2014 Preserve the original v925 export byte for byte for historical roster assertions.",
+      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
     },
-    "tests/factions/chaos_daemons/unit/test_december_source_packages.py": {
+    "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-v1008-package-regression"
+        "court-spectacle-test-court-spectacle-baseline"
       ],
-      "rationale": "test_december_source_packages.py is in the December source and defensive qualification cut.",
+      "rationale": "Use the original Court fixture for the historical repricing and variant checks.",
       "selected_families": [],
-      "source_obligation": "Exercise the ordinary source, combat and roster constraints with legal mission terrain.",
-      "unchanged_work": "Behavioral selection, real decisions, resolver and replay requirements remain unchanged."
+      "source_obligation": "Regression obligation \u2014 Use the original Court fixture for the historical repricing and variant checks.",
+      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
     },
-    "tests/phase15c_fight_order_helpers.py": {
+    "tests/factions/emperors_children/integration/test_december_court_export.py": {
       "category": "rule_semantics",
       "operations": [
-        "fixture-fight"
+        "queue9-ec-muster-and-card-tests"
       ],
-      "rationale": "phase15c_fight_order_helpers.py is in the December source and defensive qualification cut.",
-      "selected_families": [
-        "fight"
-      ],
-      "source_obligation": "Battlefield construction must carry the same terrain as the configured mission.",
-      "unchanged_work": "Keep real deployment geometry, Fight decisions, allocation, restore and exact replay."
+      "rationale": "Validate v1008 costs, model equipment and capacity using explicit test manifests.",
+      "selected_families": [],
+      "source_obligation": "Regression obligation \u2014 Validate v1008 costs, model equipment and capacity using explicit test manifests.",
+      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
     },
-    "tools/source_scope_provenance.py": {
+    "tests/factions/emperors_children/unit/test_lord_of_the_host_formation.py": {
       "category": "rule_semantics",
       "operations": [
-        "registered-source-provenance-projection"
+        "december-ec-admission-leaders-and-targets-regression"
       ],
-      "rationale": "Authenticate only the five snapshot keys in the exact Daemons comparison.",
-      "selected_families": [
-        "external_contract_source_reuse"
+      "rationale": "Verify the personal deployment grants and leading-only Lethal Hits profiles against actual attachments.",
+      "selected_families": [],
+      "source_obligation": "Regression obligation \u2014 Verify the personal deployment grants and leading-only Lethal Hits profiles against actual attachments.",
+      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
+    },
+    "tests/integration/test_court_of_slaughter_anvanth_army_lists.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-ec-source-fixture-controls"
       ],
-      "source_obligation": "Retain historical identity checks and scan the complete remainder of the comparison.",
-      "unchanged_work": "The external contract paths, inputs, output checks and comparison workload remain unchanged."
+      "rationale": "Pin the old paired fixture in the inactive legacy module without changing its quarantine.",
+      "selected_families": [],
+      "source_obligation": "Regression obligation \u2014 Pin the old paired fixture in the inactive legacy module without changing its quarantine.",
+      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
+    },
+    "tests/rules/section03/test_terrain_and_budgets.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "qualification40-exact-bc810722f74755e3"
+      ],
+      "rationale": "Exercise strict separation boundaries, exact fallback, offsets and the first vertical blocker.",
+      "selected_families": [],
+      "source_obligation": "Regression obligation \u2014 Exercise strict separation boundaries, exact fallback, offsets and the first vertical blocker.",
+      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:298abb6aebc2d04af2562cd0b9bb47c20c407a374174f51a8efdffe59d53d5b4"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bb819a70d68885981ade33dc987e152f58a0efa10a65326b4cd40d7e4933539a"
 }
