@@ -23797,13 +23797,9 @@
       ],
       "owners": [
         "@module",
-        "_solid_wall",
         "test_actual_base_must_fit_entire_transit_space",
         "test_constructed_mixed_m_characteristics_keep_each_physical_model_budget",
-        "test_native_model_cannot_end_embedded_in_terrain",
-        "test_solid_bound_only_prunes_strict_separation",
-        "test_solid_rotated_offset_preserves_first_vertical_blocker",
-        "test_solid_wall_respects_rotated_footprints_and_offset_parts"
+        "test_native_model_cannot_end_embedded_in_terrain"
       ],
       "families": [],
       "sensitive": false,
@@ -34826,9 +34822,6 @@
     },
     "supported-ec-source-fixture-controls": {
       "paths": [
-        "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json",
-        "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-v925.json",
-        "tests/integration/test_court_of_slaughter_anvanth_army_lists.py",
         "tests/rules/section05/coverage.json",
         "tests/rules/section18/coverage.json",
         "tests/rules/section02/test_02_04_01_constructed_contract.py",
@@ -49042,6 +49035,35 @@
         "visibility"
       ],
       "sensitive": true,
+      "mandatory": true
+    },
+    "solid-endpoint-separation-regression": {
+      "paths": [
+        "tests/rules/section03/test_solid_endpoint_separation.py"
+      ],
+      "owners": [
+        "@module",
+        "_solid_wall",
+        "test_solid_bound_only_prunes_strict_separation",
+        "test_solid_rotated_offset_preserves_first_vertical_blocker",
+        "test_solid_wall_respects_rotated_footprints_and_offset_parts"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "ec-court-export-source-fixtures": {
+      "paths": [
+        "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json",
+        "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-v925.json",
+        "tests/integration/test_court_of_slaughter_anvanth_army_lists.py"
+      ],
+      "owners": [
+        "@document",
+        "@module"
+      ],
+      "families": [],
+      "sensitive": false,
       "mandatory": true
     },
     "queue9-ec-muster-and-card-tests": {
