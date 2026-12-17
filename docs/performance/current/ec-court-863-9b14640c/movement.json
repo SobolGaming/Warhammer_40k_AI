@@ -1,0 +1,68 @@
+{
+  "base": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "c17146cd43aa85976652327911b0e03f990d70106bee20d03515881a0a32fdbe",
+    "host": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpus": 9,
+      "memory_bytes": 10451402752,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:298abb6aebc2d04af2562cd0b9bb47c20c407a374174f51a8efdffe59d53d5b4",
+    "samples": {
+      "finite": [
+        1.994768696000051,
+        2.043821568999988,
+        2.0850874629999225
+      ],
+      "parameterized": [
+        1.861456262000047,
+        2.0411360379999905,
+        1.8785988380000163
+      ]
+    },
+    "workload_sha256": "1af0bb7fa3733e4e31b8fa73f35839956e2ef5d2e952e6e378c2639ea9dd0427"
+  },
+  "base_revision": "14295fb13e9624eabdf556f7e148e8d4d1d2a4c7",
+  "budget_profile": "current-change-relative-v1",
+  "family": "movement",
+  "head": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "c17146cd43aa85976652327911b0e03f990d70106bee20d03515881a0a32fdbe",
+    "host": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpus": 9,
+      "memory_bytes": 10451402752,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bb819a70d68885981ade33dc987e152f58a0efa10a65326b4cd40d7e4933539a",
+    "samples": {
+      "finite": [
+        2.1102292360000092,
+        2.1583566660000315,
+        2.0331679660000646
+      ],
+      "parameterized": [
+        1.84503276800001,
+        1.839157402000069,
+        1.8359795909999548
+      ]
+    },
+    "workload_sha256": "1af0bb7fa3733e4e31b8fa73f35839956e2ef5d2e952e6e378c2639ea9dd0427"
+  },
+  "head_input_digest": "047225e047d488eba12b2bbe2260ee509a5854038091a68d1981d066be44d5b7",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bb819a70d68885981ade33dc987e152f58a0efa10a65326b4cd40d7e4933539a",
+  "historical_failures": [],
+  "policy": "rules-engine-performance-v3",
+  "workload_id": "order80-normal-move-occurrence-v1"
+}

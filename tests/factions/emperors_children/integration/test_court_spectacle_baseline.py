@@ -196,7 +196,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     mfm_2026_10,
 )
 
-_ROSTER = Path(__file__).resolve().parents[4] / "data/army_lists/court-of-slaughter.json"
+_ROSTER = Path(__file__).resolve().parent / "fixtures/court-of-slaughter-v925.json"
 
 
 @pytest.mark.parametrize(

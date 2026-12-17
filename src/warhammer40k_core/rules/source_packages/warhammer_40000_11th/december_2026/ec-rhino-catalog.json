@@ -339,7 +339,7 @@
         },
         "canonical_units": "inches",
         "coordinate_frame": "model_centered_z_up",
-        "document_reference": "data/source_audits/world_eaters_2026_12/geometry.json",
+        "document_reference": "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json",
         "evidence_id": "000004093:chaos-rhino:height:2026-12",
         "evidence_kind": "user_supplied_estimate",
         "measurement_kind": "height",
@@ -348,7 +348,7 @@
         "source_dimensions": {
           "height": 75.0
         },
-        "source_id": "world-eaters:2026-12:height:000004093:chaos-rhino",
+        "source_id": "emperors-children:2026-12:height:000004093:chaos-rhino",
         "source_units": "millimeters",
         "url": null
       }
@@ -390,7 +390,7 @@
     "rules_footprint_policy": "use_hull",
     "source_ids": [
       "berzerkers-v995:geometry:rhino-chassis",
-      "world-eaters:2026-12:height:000004093:chaos-rhino"
+      "emperors-children:2026-12:height:000004093:chaos-rhino"
     ],
     "support_base": null,
     "z_offset": null

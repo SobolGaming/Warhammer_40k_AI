@@ -48279,6 +48279,7 @@
     "december-ec-admission-leaders-and-targets-regression": {
       "paths": [
         "tests/factions/emperors_children/integration/test_december_court.py",
+        "tests/factions/emperors_children/unit/test_lord_of_the_host_formation.py",
         "tests/factions/emperors_children/integration/test_december_kakophonist.py",
         "tests/factions/emperors_children/integration/test_december_lucius.py",
         "tests/factions/emperors_children/integration/test_december_perfectionists.py",
@@ -48287,9 +48288,14 @@
       ],
       "owners": [
         "@module",
+        "_assert_formation",
+        "_assert_lord_source",
         "_attached_enemy_session",
+        "_config",
         "_court_session",
         "_definitions",
+        "_placed",
+        "_request",
         "_tormentors",
         "_verify_views_and_replay",
         "test_component_and_unknown_targets_leave_canonical_retry_intact",
@@ -48300,11 +48306,13 @@
         "test_december_host_prices_attachments_and_fielded_profiles",
         "test_december_punishment_through_first_turn_and_exact_replay",
         "test_december_vehicles_spawn_and_defiler_options",
+        "test_lord_of_the_host_uses_every_model_at_deployment",
         "test_lucius_infantry_protects_only_nearby_prince",
         "test_lucius_lash_against_monster",
         "test_lucius_lone_operative_in_shooting",
         "test_obsessive_annunciation",
         "test_perfectionists",
+        "test_perfectionists_profiles_require_a_leading_lord",
         "test_winged_prince_card_and_repeat_price_are_independent_of_the_foot_profile"
       ],
       "families": [],
@@ -49029,14 +49037,46 @@
       "sensitive": true,
       "mandatory": true
     },
+    "solid-endpoint-separation-regression": {
+      "paths": [
+        "tests/rules/section03/test_solid_endpoint_separation.py"
+      ],
+      "owners": [
+        "@module",
+        "_solid_wall",
+        "test_solid_bound_only_prunes_strict_separation",
+        "test_solid_rotated_offset_preserves_first_vertical_blocker",
+        "test_solid_wall_respects_rotated_footprints_and_offset_parts"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "ec-court-export-source-fixtures": {
+      "paths": [
+        "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json",
+        "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-v925.json",
+        "tests/integration/test_court_of_slaughter_anvanth_army_lists.py"
+      ],
+      "owners": [
+        "@document",
+        "@module"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "queue9-ec-muster-and-card-tests": {
       "paths": [
+        "data/army_lists/court-of-slaughter.json",
         "tests/factions/emperors_children/december_muster.py",
+        "tests/factions/emperors_children/integration/test_december_court_export.py",
         "tests/factions/emperors_children/integration/test_december_muster.py",
         "tests/factions/emperors_children/unit/test_december_cards.py",
         "tests/factions/emperors_children/unit/test_december_rosters.py"
       ],
       "owners": [
+        "@document",
         "@module",
         "Table",
         "Table.attack",
@@ -49048,6 +49088,7 @@
         "_check_rise_origin",
         "_complete_rapid_disembark",
         "_from_config",
+        "_inputs",
         "_mark_charged",
         "_mission_config",
         "_paid",
@@ -49057,6 +49098,7 @@
         "_pose",
         "_staged_positions",
         "_table",
+        "_test_manifest",
         "elegant_brutes",
         "frenzied_host",
         "muster_config",
@@ -49083,10 +49125,13 @@
         "test_eager_to_kill_turn_and_setup_scope",
         "test_enhancement_scopes",
         "test_exact_card_provenance",
+        "test_export_prices_each_assignment_and_requires_a_starting_manifest",
         "test_faultless_opportunist_attached_bearer_modes_and_phase_uses",
+        "test_fixture_at_capacity_retains_exact_equipment_and_geometry_evidence",
         "test_frantic_focus_selection_and_attached_model_exclusion",
         "test_hidden_history",
         "test_incessant_violence_window_and_engagement_budget",
+        "test_invalid_test_manifests",
         "test_kakophonist_cannot_join_the_upgraded_squad",
         "test_native_rapid_transport",
         "test_no_charge_bonus_preserves_history_and_independent_grants",
