@@ -35,15 +35,16 @@ from warhammer40k_core.engine.player_army_list import (
 )
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.rules_unit_geometry import placed_alive_geometry_models_for_rules_unit
-from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionContext
 from warhammer40k_core.engine.runtime_modifiers import (
     UnitCharacteristicModifierContext,
     WeaponProfileModifierContext,
 )
+from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionContext
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.engine.weapon_declaration import RangedAttackPool
 from warhammer40k_core.engine.weapon_instances import equipped_weapon_profile_instances_for_model
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.geometry.volume import Model as GeometryModel
 from warhammer40k_core.rules.source_packages.artifact_loader import SourcePackageArtifactError
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_december as source,
@@ -490,7 +491,8 @@ def test_foot_prince_strike_wound_boundary(
         )
         assert wound["modifier"] == 0
         value = wound["unmodified_roll"]
-        assert type(value) is int and 1 <= value <= 6
+        assert type(value) is int
+        assert 1 <= value <= 6
         assert wound["final_roll"] == value
         assert wound["critical"] is (value == 6)
         assert wound["successful"] is (value >= target)
@@ -576,9 +578,11 @@ def _assert_strike_faces(
             attack_context_id=context,
             critical_threshold=CriticalRollThreshold(),
         )
-        assert manager.rng.draw_count == 0 and roll.roll_state == fixed
+        assert manager.rng.draw_count == 0
+        assert roll.roll_state == fixed
         assert (roll.strength, roll.toughness, roll.target_number) == (strength, toughness, target)
-        assert roll.modifier == 0 and roll.unmodified_roll == roll.final_roll == face
+        assert roll.modifier == 0
+        assert roll.unmodified_roll == roll.final_roll == face
         assert roll.critical is (face == 6)
         assert roll.successful is (face >= target)
         with pytest.raises(GameLifecycleError, match="success flag does not match roll semantics"):
@@ -669,7 +673,8 @@ def _unit(key: str, profile: str, points: int) -> PlayerArmyListUnit:
             model_profile_selections=(ModelProfileSelection(profile, 1),),
             mustering_option_selections=(
                 (MusteringOptionSelection("000001149:daemonic-allegiance:nurgle"),)
-                if key == "prince" else ()
+                if key == "prince"
+                else ()
             ),
         ),
     )
@@ -701,6 +706,7 @@ def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
     cav = player_army_list_from_json_bytes(prices.roster_bytes("cavalcade-shadow-bloodthirster"))
     selected = {u.selection.unit_selection_id: u for u in cav.units}
     enemy = (selected["belakor"], selected["lord-of-change-1"])
+    assert cav.warlord_selection is not None
     theirs = replace(
         cav,
         army_list_id="enemy-shooter",
@@ -722,12 +728,21 @@ def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
     )
     config = replace(config, game_id="prince-defenses", army_muster_requests=requests)
     # Relative to the inside control only the Changecaster starts 0.05" farther west.
-    xs = {"prince": 22, "changecaster": 17.15, "beast": 26, "belakor": 6.9, "lord-of-change-1": 37.2}
+    xs = {
+        "prince": 22,
+        "changecaster": 17.15,
+        "beast": 26,
+        "belakor": 6.9,
+        "lord-of-change-1": 37.2,
+    }
     y = 57.5
+    assert config.mission_setup is not None
     for unit in (*ours.units, *theirs.units):
         x = xs[unit.selection.unit_selection_id]
         sheet = catalog.datasheet_by_id(unit.selection.datasheet_id)
-        radius = sheet.model_profiles[0].base_size.diameter_mm / 50.8
+        diameter = sheet.model_profiles[0].base_size.diameter_mm
+        assert diameter is not None
+        radius = diameter / 50.8
         assert radius < min(x, y, 44 - x, 60 - y)
         for feature in config.mission_setup.terrain_features:
             dx = abs(x - feature.footprint_center_x_inches) - feature.footprint_width_inches / 2
@@ -743,6 +758,7 @@ def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
         battle_phase=BattlePhase.SHOOTING,
         turn_player_id="player-b",
     )
+    assert life.state is not None
     assert all(a.roster_legality_report.is_legal for a in life.state.army_definitions)
     ids = {key: unit.unit_instance_id for key, unit in units.items()}
     models = {key: unit.own_models[0] for key, unit in units.items()}
@@ -751,28 +767,32 @@ def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
     assert "INFANTRY" not in models["beast"].keywords
     for key in ("changecaster", "beast"):
         assert "LEGIONES DAEMONICA" in models[key].faction_keywords
-    positions = {}
+    positions: dict[str, GeometryModel] = {}
     for key, uid in ids.items():
         (positions[key],) = placed_alive_geometry_models_for_rules_unit(
             state=life.state, unit_instance_id=uid
         )
     gap = {key: positions["prince"].range_to(positions[key]) for key in xs if key != "prince"}
-    assert 3 < gap["changecaster"] < 3.05 and 0 < gap["beast"] < 3
+    assert 3 < gap["changecaster"] < 3.05
+    assert 0 < gap["beast"] < 3
     assert 12 < gap["lord-of-change-1"] < 12.1
     print("measured", gap)
     session = LocalGameSession(lifecycle=life)
     q = begin(session)
     if q.decision_type == "select_faction_rule_shooting_phase_start_option":
         assert q.actor_id == "player-b"
-        assert q.payload["source_rule_id"] == (
+        assert payload_object(q.payload)["source_rule_id"] == (
             "data-package:core-v2:chaos-daemons-roster-bridge:2026-07:Datasheets_abilities:000001120:5"
         )
         (spell,) = [o for o in q.options if o.option_id.endswith("_sustained_hits_d3")]
         q = choose(session, spell.option_id, result_id="magicks")
     assert q.decision_type == "select_catalog_any_phase_once_per_battle_ability"
-    assert q.actor_id == "player-a" and q.payload["active_player_id"] == "player-b"
-    assert q.payload["source_rule_id"] == source.PAGE_ID + ":unholy-vigour:v1008"
-    assert q.payload["source_model_instance_id"] == models["prince"].model_instance_id
+    assert q.actor_id == "player-a"
+    assert payload_object(q.payload)["active_player_id"] == "player-b"
+    assert payload_object(q.payload)["source_rule_id"] == source.PAGE_ID + ":unholy-vigour:v1008"
+    assert (
+        payload_object(q.payload)["source_model_instance_id"] == models["prince"].model_instance_id
+    )
     (decline,) = [o.option_id for o in q.options if o.option_id.endswith(":decline")]
     choose(session, decline, result_id="decline-vigour")
     for i in range(4):
@@ -785,12 +805,14 @@ def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
         }[q.decision_type]
         assert option in [o.option_id for o in q.options]
         choose(session, option, result_id=f"lead-{i}")
-    assert q.decision_type == "select_shooting_unit" and q.actor_id == "player-b"
+    assert q.decision_type == "select_shooting_unit"
+    assert q.actor_id == "player-b"
     data = session.to_persistence_payload()
     restored = LocalGameSession.from_persistence_payload(data)
     assert restored.to_persistence_payload() == data
     for current in (session, restored):
         state = current.lifecycle.state
+        assert state is not None
         assert state.current_battle_phase == BattlePhase.SHOOTING
         context = ShootingTargetRestrictionContext(
             state=state,
@@ -800,7 +822,7 @@ def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
             target_unit_instance_id=ids["prince"],
             attacker_model_instance_id=models["lord-of-change-1"].model_instance_id,
         )
-        bundle = current.lifecycle._require_runtime_content_bundle()
+        bundle = runtime_content_bundle(current.lifecycle)
         registry = bundle.shooting_target_restriction_hook_registry
         assert any(
             binding.hook_id == "catalog-ir:conditional-ability:lone-operative"

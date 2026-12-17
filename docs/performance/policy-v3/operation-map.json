@@ -361,6 +361,7 @@
         "_compact",
         "_defences",
         "_keep",
+        "_only_object",
         "_source",
         "_verify_source",
         "test_fluxmaster_attached_stealth_gives_one_cover_adjustment",

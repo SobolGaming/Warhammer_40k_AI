@@ -352,13 +352,14 @@ def select_fluxmaster_defences(
         sheet.source_ids != (_FLUXMASTER_PAGE,)
         or _FLUXMASTER_PAGE not in catalog.source_ids
         or defence.source_id != f"{_FLUXMASTER_PAGE}:{FLUXMASTER_ABILITY_ID}"
-        or defence.effect_description != (
-            "This unit has Stealth.\nMelee attacks that target this unit have -1 to hit rolls."
-        )
+        or defence.effect_description
+        != ("This unit has Stealth.\nMelee attacks that target this unit have -1 to hit rolls.")
         or tuple(
-            a for a in sheet.abilities
+            a
+            for a in sheet.abilities
             if a.ability_id == FLUXMASTER_ABILITY_ID or a.source_id == defence.source_id
-        ) != (defence,)
+        )
+        != (defence,)
     ):
         raise GameLifecycleError("Fluxmaster requires its exact reviewed defence descriptor.")
 
@@ -390,9 +391,8 @@ def select_fluxmaster_defences(
         or row.definition.source_id in sources
         or row.record_id in reserved
     )
-    if (
-        sum(part.contribution_id == owner_id for part in contributions) != 1
-        or found != tuple((owner_id, row) for row in legacy)
+    if sum(part.contribution_id == owner_id for part in contributions) != 1 or found != tuple(
+        (owner_id, row) for row in legacy
     ):
         raise GameLifecycleError("Fluxmaster requires exactly one canonical defence pair.")
     return tuple(

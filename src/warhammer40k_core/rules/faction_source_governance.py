@@ -172,14 +172,11 @@ def validate_faction_source_audit_bytes(raw: bytes) -> FactionSourceAudit:
             raise FactionSourceError("Faction historical primary provenance is invalid.")
         _validate_relative_artifact_path(split.path.removeprefix("/"))
         _validate_relative_artifact_path(official.artifact_path)
-    if (
-        audit.audit_schema == "core-v2-faction-source-audit-v3"
-        or audit.audit_id in {
-            "december-v1008-daemons-and-thralls-2026-12-16",
-            "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
-            "december-v1008-daemons-pink-horrors-2026-12-16",
-        }
-    ):
+    if audit.audit_schema == "core-v2-faction-source-audit-v3" or audit.audit_id in {
+        "december-v1008-daemons-and-thralls-2026-12-16",
+        "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
+        "december-v1008-daemons-pink-horrors-2026-12-16",
+    }:
         from warhammer40k_core.rules.faction_source_bounds import validate_reviewed_bounds
 
         validate_reviewed_bounds(audit, raw)

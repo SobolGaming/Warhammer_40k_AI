@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:95a914e8136efe5e953a19bbd9781b9b80f272837767c00486341899c4cf7179",
-  "fingerprint": "95a914e8136efe5e953a19bbd9781b9b80f272837767c00486341899c4cf7179",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:09d5f2cfe49fb709cd8e34f3ebd95d34a0c8945791c0c9bb071463e0a3d7aca0",
+  "fingerprint": "09d5f2cfe49fb709cd8e34f3ebd95d34a0c8945791c0c9bb071463e0a3d7aca0",
   "resource_count": 3494,
   "resources": [
     {
@@ -5245,9 +5245,9 @@
       "sha256": "ba3fbbb4b21cb0792759d73edcaf129180706d5b9122503759b55d9182da9cf4"
     },
     {
-      "byte_length": 21010,
+      "byte_length": 21006,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/july_2026_updates.py",
-      "sha256": "bb1c36d777aa2f98ec540071cccf67ed86e971d6f58aaedf5fa891334bebe8be"
+      "sha256": "6c5ec5bf6bf6761ba8bb98937287e38c356aec00228ad3a3c8919f7cccb23aaf"
     },
     {
       "byte_length": 769,
@@ -14910,9 +14910,9 @@
       "sha256": "2c7b2b1919d976e900f406e6b6ccbfb859cf8e3879c5872a20ddc037fd680cef"
     },
     {
-      "byte_length": 20522,
+      "byte_length": 20482,
       "path": "warhammer40k_core/rules/faction_source_governance.py",
-      "sha256": "1ffaac5d22c80d18880bda384643257be2a1a5ed5991af9160aebb3a818a5f5a"
+      "sha256": "8b2e0220f7b9e293d5f407c7dd8fc82114ba29822d2f21d7e0b873e6140cbb24"
     },
     {
       "byte_length": 15466,
