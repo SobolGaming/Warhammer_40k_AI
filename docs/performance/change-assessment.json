@@ -31,42 +31,42 @@
         }
       }
     },
-    "docs/performance/current/ec-court-863-909a6678/movement.json": {
-      "after_sha256": "bb0626f6d9a4c599515c3f2c59c454e0eb0a10c0dbf21f8976d134e3a1d1e4ef",
+    "docs/performance/current/ec-court-863-9b14640c/movement.json": {
+      "after_sha256": "b0147c7474989aee07c64926cac1bc2286f5f3b30d1b18fde3f9d1d4c089fa3e",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "bb0626f6d9a4c599515c3f2c59c454e0eb0a10c0dbf21f8976d134e3a1d1e4ef",
+          "after": "b0147c7474989aee07c64926cac1bc2286f5f3b30d1b18fde3f9d1d4c089fa3e",
           "before": null
         }
       }
     },
-    "docs/performance/current/ec-court-863-909a6678/setup.json": {
-      "after_sha256": "8460ca6cd10b2649a27fca5e2d469dd58da394806b446e461f390c58e9f94146",
+    "docs/performance/current/ec-court-863-9b14640c/setup.json": {
+      "after_sha256": "805c59e689162a73ab2c4bf29b525623b6f01a07ffe26b7737c3f10521968158",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8460ca6cd10b2649a27fca5e2d469dd58da394806b446e461f390c58e9f94146",
+          "after": "805c59e689162a73ab2c4bf29b525623b6f01a07ffe26b7737c3f10521968158",
           "before": null
         }
       }
     },
-    "docs/performance/current/ec-court-863-909a6678/visibility.json": {
-      "after_sha256": "1cb40a3ef44072a266e667cb3c2edc8fd39182b7d4a93dcd743f31d103aa26bb",
+    "docs/performance/current/ec-court-863-9b14640c/visibility.json": {
+      "after_sha256": "941593a4833b3c45bf9e768a709cbbf31375c8984f3f1c68b18f277ef20e9450",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "1cb40a3ef44072a266e667cb3c2edc8fd39182b7d4a93dcd743f31d103aa26bb",
+          "after": "941593a4833b3c45bf9e768a709cbbf31375c8984f3f1c68b18f277ef20e9450",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "21c03c43714b3a45ec93c91c6bc619c068fbde6ba60a4d26729222f90883a795",
+      "after_sha256": "fdca76d1590e865cc523d2c1bcc4a724f6af2fde746b6a7856e112afb283aec6",
       "before_sha256": "5b2960c9ec30a7ce55f71f87a09c4db0a38e276bedcc9b1b59f8cfe2d2c68dfe",
       "owners": {
         "@document": {
-          "after": "21c03c43714b3a45ec93c91c6bc619c068fbde6ba60a4d26729222f90883a795",
+          "after": "fdca76d1590e865cc523d2c1bcc4a724f6af2fde746b6a7856e112afb283aec6",
           "before": "5b2960c9ec30a7ce55f71f87a09c4db0a38e276bedcc9b1b59f8cfe2d2c68dfe"
         }
       }
@@ -213,13 +213,13 @@
         }
       }
     },
-    "tests/rules/section03/test_terrain_and_budgets.py": {
-      "after_sha256": "d25e102e5e4ef12fda5cc1ec83a950cfe065046a7e67455188d7c859c77985ef",
-      "before_sha256": "fbd733274e65387c61d56b791fe7defe2ecbb87d845fba52319e6ff36ac90552",
+    "tests/rules/section03/test_solid_endpoint_separation.py": {
+      "after_sha256": "c20e1efca936818dd7d5900b454c69f0fef366cf48243a8cef7f037ec9f692c0",
+      "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "4836aa670bff02904960a4bdffdcd58b31c801953f9286c6833c7db29f6fb564",
-          "before": "66f30b05b8935dd8c2a2f7e89cbff6b140b8750c9752e73cc7c16354d2e3c241"
+          "after": "bdc65dd15c3652e795baca7b315efba211fb40880219dd8ffd75dcecd1ecde86",
+          "before": null
         },
         "_solid_wall": {
           "after": "a45eced3267243f53cdc49514dd689bf938e70c9df9e16e5ed6d0a1d52e4605a",
@@ -241,13 +241,13 @@
     }
   },
   "comparisons": {
-    "movement": "docs/performance/current/ec-court-863-909a6678/movement.json",
-    "setup": "docs/performance/current/ec-court-863-909a6678/setup.json",
-    "visibility": "docs/performance/current/ec-court-863-909a6678/visibility.json"
+    "movement": "docs/performance/current/ec-court-863-9b14640c/movement.json",
+    "setup": "docs/performance/current/ec-court-863-9b14640c/setup.json",
+    "visibility": "docs/performance/current/ec-court-863-9b14640c/visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "df681806903992935b0db5d8211fc244d2c256d1b54d12dd52fd7947422432e0",
+  "operation_map_sha256": "63cb9b79aeefb212c2cbcfe3ff3f32511b8ef968679287d371fdc477069ca32f",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "README.md": {
@@ -271,14 +271,14 @@
     "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json": {
       "category": "rule_semantics",
       "operations": [
-        "supported-ec-source-fixture-controls"
+        "ec-court-export-source-fixtures"
       ],
       "rationale": "Record provisional stock Chaos Rhino measurements, uncertainty and provenance.",
       "selected_families": [],
       "source_obligation": "Reference the EC model separately from the shared physical kit estimate.",
       "unchanged_work": "The engine still uses the same rectangular dimensions and has no new exhaust placement geometry."
     },
-    "docs/performance/current/ec-court-863-909a6678/movement.json": {
+    "docs/performance/current/ec-court-863-9b14640c/movement.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Preserve the fresh serial movement comparison against the exact post-Daemons base.",
@@ -286,7 +286,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/ec-court-863-909a6678/setup.json": {
+    "docs/performance/current/ec-court-863-9b14640c/setup.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Preserve the fresh serial setup comparison against the exact post-Daemons base.",
@@ -294,7 +294,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/ec-court-863-909a6678/visibility.json": {
+    "docs/performance/current/ec-court-863-9b14640c/visibility.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Preserve the fresh serial visibility comparison against the exact post-Daemons base.",
@@ -311,7 +311,7 @@
         "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Bind the exact changed EC fixture and terrain test owners to their existing operations. Retain the five mandatory whole-document matches.",
+      "rationale": "Bind the exact changed EC fixture and terrain test owners while retaining the historical Starfang operations. Retain the five mandatory whole-document matches.",
       "selected_families": [],
       "source_obligation": "Declare the changed EC source fixtures, roster and formation controls and solid endpoint regression owners.",
       "unchanged_work": "No Daemons or World Eaters operations, sensitivity flags, budgets or registered workloads change."
@@ -365,7 +365,7 @@
     "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-v925.json": {
       "category": "rule_semantics",
       "operations": [
-        "supported-ec-source-fixture-controls"
+        "ec-court-export-source-fixtures"
       ],
       "rationale": "Preserve the original v925 export byte for byte for historical roster assertions.",
       "selected_families": [],
@@ -405,17 +405,17 @@
     "tests/integration/test_court_of_slaughter_anvanth_army_lists.py": {
       "category": "rule_semantics",
       "operations": [
-        "supported-ec-source-fixture-controls"
+        "ec-court-export-source-fixtures"
       ],
       "rationale": "Pin the old paired fixture in the inactive legacy module without changing its quarantine.",
       "selected_families": [],
       "source_obligation": "Regression obligation \u2014 Pin the old paired fixture in the inactive legacy module without changing its quarantine.",
       "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
     },
-    "tests/rules/section03/test_terrain_and_budgets.py": {
+    "tests/rules/section03/test_solid_endpoint_separation.py": {
       "category": "rule_semantics",
       "operations": [
-        "qualification40-exact-bc810722f74755e3"
+        "solid-endpoint-separation-regression"
       ],
       "rationale": "Exercise strict separation boundaries, exact fallback, offsets and the first vertical blocker.",
       "selected_families": [],
