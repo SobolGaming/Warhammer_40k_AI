@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:282e0b703f6771b59d5a4c8aeca92db8711ee54617d4e6f5130cf770cfcc7a1c",
-  "fingerprint": "282e0b703f6771b59d5a4c8aeca92db8711ee54617d4e6f5130cf770cfcc7a1c",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:28b00179d7f38d1a7609a6b1ff4a35dd102a8dc87ede41089c1c90e47277b395",
+  "fingerprint": "28b00179d7f38d1a7609a6b1ff4a35dd102a8dc87ede41089c1c90e47277b395",
   "resource_count": 3509,
   "resources": [
     {
@@ -15220,9 +15220,9 @@
       "sha256": "99bafe0091b515cd766b2679322c3dcd698a1ff42cbce5ba71961b15569b7030"
     },
     {
-      "byte_length": 11783,
+      "byte_length": 11757,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_harlequins_v1008.py",
-      "sha256": "6bc6a6f9dda8d9cbaa80f29ece4045c803be7945789a3d4270660999833debda"
+      "sha256": "ac7c4af1809e4fd71dcf7dc4df3264491a118d6fc105a72673d45feb569a3677"
     },
     {
       "byte_length": 1334,

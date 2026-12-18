@@ -76,7 +76,7 @@ def wargear() -> tuple[Wargear, ...]:
             (WeaponKeyword.ASSAULT, WeaponKeyword.PISTOL),
         ),
         _melee(BLADE, "Harlequin's blade", 5, 3, 3, -1, 1, (WeaponKeyword.DEVASTATING_WOUNDS,)),
-        _ranged(CANNON, "Shuriken cannon", 24, 3, 3, 6, -1, 2, (WeaponKeyword.LETHAL_HITS,)),
+        _ranged(CANNON, "Shuriken cannon", 24, 3, 3, 6, -1, 2, ()),
         _melee(CLOSE, "Close combat weapon", 4, 3, 3, 0, 1, ()),
     )
 
