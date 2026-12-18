@@ -806,7 +806,7 @@ _DETACHMENT_RULE_SUPPORT_OVERRIDES: dict[tuple[str, str], SupportSectionRow] = {
         subject="Twilight Flickers",
         engine=(
             "Dance of Distortion Stealth grant, Shadowfall Masks Fights First, Prelude Performer "
-            "Scouts 6\", Presaged Rehearsal Lance, Captivating Performance secured objective, "
+            'Scouts 6", Presaged Rehearsal Lance, Captivating Performance secured objective, '
             "and Phantasmal Mirage move"
         ),
         documentation="December 2026 faction pack v1.5 page 5 and generated matrix",
