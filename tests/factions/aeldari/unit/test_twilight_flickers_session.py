@@ -41,6 +41,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 
 RANGERS = "000000592"
 INFRACTORS = "000004080"
+WAYLEAPER = "000002759"
 OWNER = "own:body"
 ENEMY = "foe:enemy"
 
@@ -58,24 +59,7 @@ def test_presaged_rehearsal_spends_one_cp_and_decline_does_not(accept: bool) -> 
     pending = _advance_to_stratagem(battle.session)
     (option,) = (row for row in pending.options if ":presaged-rehearsal:" in row.option_id)
     assert option.option_id.endswith(f":target:{OWNER}")
-    saved = json.loads(json.dumps(battle.session.to_persistence_payload()))
-    restored = LocalGameSession.from_persistence_payload(saved)
-    assert restored.to_persistence_payload() == saved
-    status = restored.submit_option(
-        request_id=pending.request_id,
-        option_id=option.option_id if accept else "decline_stratagem_window",
-        result_id=f"presaged:{accept}",
-    )
-    assert status.status_kind is not LifecycleStatusKind.INVALID
-    state = restored.lifecycle.state
-    assert state is not None
-    assert state.command_point_total("owner") == int(not accept)
-    assert len(events(restored, "stratagem_used")) == int(accept)
-    assert len(state.persisting_effects_for_unit(OWNER)) == int(accept)
-    if accept:
-        assert "Lance" in json.dumps(state.persisting_effects_for_unit(OWNER)[0].to_payload())
-    replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="presaged")).run()
-    assert replay.reproduced_exactly, replay.to_payload()
+    _spend_or_decline(battle.session, pending, "presaged-rehearsal", accept, "Lance")
 
 
 @pytest.mark.parametrize("accept", [True, False])
@@ -151,19 +135,163 @@ def test_presaged_rehearsal_is_not_offered_to_a_non_troupe() -> None:
     assert battle.state.command_point_total("owner") == 1
 
 
+def test_v1008_twilight_roster_is_legal_and_plays_two_rounds() -> None:
+    definitions = _definitions()
+    roster = _legal_roster(definitions)
+    army = muster_army(
+        catalog=definitions.package.army_catalog,
+        request=roster,
+        model_geometries=definitions.package.model_geometries,
+    )
+    assert army.detachment_selection.detachment_ids == ("twilight-flickers",)
+    assert sum(row.points for row in roster.unit_points) == 215
+    battle = scene(
+        definitions,
+        (
+            selection(definitions, WAYLEAPER, "wayleaper"),
+            selection(definitions, harlequins.TROUPE, "troupe"),
+            selection(definitions, harlequins.STARWEAVER, "starweaver"),
+        ),
+        (selection(definitions, INFRACTORS, "enemy"),),
+        detachment_id_by_faction={"aeldari": "twilight-flickers"},
+        phase=BattlePhase.COMMAND,
+        seed="twilight-two-round",
+    )
+    anchor(battle)
+    session = battle.session
+    last = "start"
+    for index in range(300):
+        state = session.lifecycle.state
+        assert state is not None
+        if state.battle_round >= 2:
+            assert index > 0
+            assert state.battle_round == 2
+            spends = [
+                item
+                for item in state.command_point_ledger_for_player("owner").transactions
+                if item.source_kind is CommandPointSourceKind.STRATAGEM_SPEND
+            ]
+            assert spends == []
+            return
+        status = session.advance_until_decision_or_terminal()
+        pending = status.decision_request
+        assert pending is not None, status
+        last = pending.decision_type
+        _smoke_answer(session, pending, index)
+    raise AssertionError(last)
+
+
 def test_second_acrobatic_detachment_fails_legal_mustering() -> None:
     definitions = _definitions()
     catalog = definitions.package.army_catalog
-    legal = _muster(definitions, ("twilight-flickers",))
-    assert legal.detachment_selection.detachment_ids == ("twilight-flickers",)
+    legal = _legal_roster(definitions)
+    army = muster_army(
+        catalog=catalog,
+        request=legal,
+        model_geometries=definitions.package.model_geometries,
+    )
+    assert army.detachment_selection.detachment_ids == ("twilight-flickers",)
     with pytest.raises(ArmyMusteringError, match="construction"):
         muster_army(
             catalog=catalog,
             request=replace(
-                _request(definitions, ("twilight-flickers", "fateful-performance")),
+                legal,
+                detachment_selection=DetachmentSelection(
+                    "aeldari", ("twilight-flickers", "fateful-performance")
+                ),
             ),
             model_geometries=definitions.package.model_geometries,
         )
+
+
+def _legal_roster(definitions: Section02Definitions) -> ArmyMusterRequest:
+    from warhammer40k_core.engine.army_mustering import (
+        DedicatedTransportCapacityProfile,
+        DedicatedTransportManifest,
+        WarlordSelection,
+    )
+    from warhammer40k_core.engine.army_points import mfm_roster_unit_point_values
+    from warhammer40k_core.engine.list_validation import BattleSize
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+    catalog = definitions.package.army_catalog
+    wayleaper = selection(definitions, WAYLEAPER, "wayleaper")
+    request = ArmyMusterRequest(
+        army_id="own",
+        player_id="owner",
+        catalog_id=catalog.catalog_id,
+        source_package_id=catalog.source_package_id,
+        ruleset_id=catalog.ruleset_id,
+        detachment_selection=DetachmentSelection("aeldari", ("twilight-flickers",)),
+        force_disposition_id="take-and-hold",
+        unit_selections=(
+            wayleaper,
+            selection(definitions, harlequins.TROUPE, "troupe"),
+            selection(definitions, harlequins.STARWEAVER, "starweaver"),
+        ),
+        warlord_selection=WarlordSelection(
+            unit_selection_id="wayleaper",
+            source_id="core:muster-warlord-selection",
+            model_profile_id=wayleaper.model_profile_selections[0].model_profile_id,
+            model_index=1,
+        ),
+        dedicated_transport_manifests=(
+            DedicatedTransportManifest(
+                transport_unit_selection_id="starweaver",
+                embarked_unit_selection_ids=("troupe",),
+                capacity_profile=DedicatedTransportCapacityProfile(
+                    transport_datasheet_id=harlequins.STARWEAVER,
+                    max_model_count=6,
+                    required_keywords=("HARLEQUINS", "INFANTRY"),
+                    source_id=harlequins.STARWEAVER_URL,
+                ),
+                source_id=harlequins.STARWEAVER_URL,
+            ),
+        ),
+        roster_legality_required=True,
+        battle_size=BattleSize.INCURSION,
+    )
+    points = mfm_roster_unit_point_values(
+        catalog=catalog,
+        request=request,
+        source_package=mfm_2026_12.source_package(),
+    )
+    return replace(
+        request,
+        points_source_package_id=mfm_2026_12.source_package().source_package_id,
+        unit_points=points,
+    )
+
+
+def _smoke_answer(session: LocalGameSession, pending: DecisionRequest, index: int) -> None:
+    from warhammer40k_core.engine.stratagems import stratagem_decline_payload
+
+    if pending.decision_type == "submit_stratagem_target_proposal":
+        status = session.submit_parameterized_payload(
+            request_id=pending.request_id,
+            result_id=f"twilight-smoke:{index}",
+            payload=stratagem_decline_payload(),
+        )
+    elif pending.decision_type == "submit_movement_proposal":
+        status = submit_move(session, identity=f"smoke-{index}")
+    else:
+        preferred = {
+            "select_movement_action": "remain_stationary",
+            "select_shooting_unit": "complete_shooting_phase",
+            "select_charging_unit": "complete_charge_phase",
+            "select_fight_activation": "decline",
+            "use_stratagem": "decline_stratagem_window",
+        }.get(pending.decision_type)
+        option_id = next(
+            (row.option_id for row in pending.options if row.option_id == preferred),
+            pending.options[0].option_id,
+        )
+        status = session.submit_option(
+            request_id=pending.request_id,
+            option_id=option_id,
+            result_id=f"twilight-smoke:{index}",
+        )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, (pending.decision_type, status)
 
 
 def _definitions() -> Section02Definitions:
@@ -346,27 +474,3 @@ def _advance_to_stratagem(session: LocalGameSession):
             raise AssertionError(pending.decision_type)
         assert status.status_kind is not LifecycleStatusKind.INVALID
     raise AssertionError(None if pending is None else pending.decision_type)
-
-
-def _muster(definitions: Section02Definitions, detachment_ids: tuple[str, ...]):
-    return muster_army(
-        catalog=definitions.package.army_catalog,
-        request=_request(definitions, detachment_ids),
-        model_geometries=definitions.package.model_geometries,
-    )
-
-
-def _request(
-    definitions: Section02Definitions, detachment_ids: tuple[str, ...]
-) -> ArmyMusterRequest:
-    catalog = definitions.package.army_catalog
-    return ArmyMusterRequest(
-        army_id="own",
-        player_id="owner",
-        catalog_id=catalog.catalog_id,
-        source_package_id=catalog.source_package_id,
-        ruleset_id=catalog.ruleset_id,
-        detachment_selection=DetachmentSelection("aeldari", detachment_ids),
-        force_disposition_id="take-and-hold",
-        unit_selections=(selection(definitions, RANGERS, "body"),),
-    )
