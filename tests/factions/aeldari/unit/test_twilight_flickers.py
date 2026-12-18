@@ -1,6 +1,7 @@
 """December pack Twilight Flickers: Stealth, enhancements, and stratagem effects."""
 
 import importlib
+from typing import cast
 
 import pytest
 
@@ -25,10 +26,12 @@ from warhammer40k_core.engine.battlefield_state import (
     UnitPlacement,
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.effects import PersistingEffect
 from warhammer40k_core.engine.enhancement_effects import (
     EnhancementEffectContext,
     apply_enhancement_effects,
 )
+from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.faction_content.activation import (
     RuntimeContentActivation,
     RuntimeEnhancementAssignment,
@@ -50,7 +53,7 @@ from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 from warhammer40k_core.engine.unit_state import StartingStrengthRecord
 from warhammer40k_core.geometry.model_geometry import ModelGeometry
 from warhammer40k_core.geometry.pose import Pose
-from warhammer40k_core.rules.rule_ir import RuleIR
+from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRPayload
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     aeldari_acrobatic_detachments as acrobatic,
 )
@@ -128,7 +131,7 @@ def test_shadowfall_masks_and_prelude_performer_grant_core_abilities() -> None:
     assert scouts_distance_inches_from_descriptor(scouts[0]) == 6.0
 
 
-def _granted_unit(enhancement_id: str, source_id: str) -> object:
+def _granted_unit(enhancement_id: str, source_id: str) -> UnitInstance:
     assignment = EnhancementAssignment(
         model_profile_id="troupe-profile",
         model_index=1,
@@ -184,8 +187,7 @@ def test_stratagems_cost_one_and_apply_lance_secure_and_move() -> None:
     effect = state.persisting_effects_for_unit(TROUPE_ID)[0]
     restored = type(effect).from_payload(effect.to_payload())
     assert restored.to_payload() == effect.to_payload()
-    parameters = effect.effect_payload["effect"]["parameters"]
-    parameter_map = {row["key"]: row["value"] for row in parameters}
+    parameter_map = _effect_parameters(effect)
     assert parameter_map["weapon_ability"] == "Lance"
     profile = rule_ir_weapon_ability_granted_profile(
         parameters=parameter_map,
@@ -203,9 +205,7 @@ def test_stratagems_cost_one_and_apply_lance_secure_and_move() -> None:
         TROUPE_ID,
     )
     secured = state.persisting_effects_for_unit(TROUPE_ID)[0]
-    secured_parameters = {
-        row["key"]: row["value"] for row in secured.effect_payload["effect"]["parameters"]
-    }
+    secured_parameters = _effect_parameters(secured)
     assert secured_parameters["sticky_effect_kind"] == "secured"
     assert secured.expiration.expiration_kind.value == "end_of_battle"
 
@@ -217,19 +217,45 @@ def test_stratagems_cost_one_and_apply_lance_secure_and_move() -> None:
         VEHICLE_ID,
     )
     kinds = {
-        row["value"]
+        value
         for effect in state.persisting_effects_for_unit(VEHICLE_ID)
-        for row in effect.effect_payload["effect"]["parameters"]
-        if row["key"] in {"ability", "effect_kind"}
+        for key, value in _effect_parameters(effect).items()
+        if key in {"ability", "effect_kind"}
     }
     assert "triggered_normal_move" in kinds
     assert "phantasmal_mirage_charge_forbidden" in kinds
 
 
+def _effect_parameters(effect: PersistingEffect) -> dict[str, JsonValue]:
+    payload = _json_object(effect.effect_payload, "persisting effect")
+    rule_effect = _json_object(payload.get("effect"), "effect")
+    raw_parameters = rule_effect.get("parameters")
+    if not isinstance(raw_parameters, list):
+        raise TypeError("generic RuleIR effect must include parameters")
+    parameters: dict[str, JsonValue] = {}
+    for raw_parameter in raw_parameters:
+        if not isinstance(raw_parameter, dict):
+            raise TypeError("generic RuleIR effect parameter must be an object")
+        key = raw_parameter.get("key")
+        if type(key) is not str:
+            raise AssertionError("generic RuleIR effect parameter requires key")
+        parameters[key] = raw_parameter.get("value")
+    return parameters
+
+
+def _json_object(value: JsonValue | None, label: str) -> dict[str, JsonValue]:
+    if not isinstance(value, dict):
+        raise TypeError(f"{label} must be an object")
+    return value
+
+
 def _execute(
-    state: GameState, decisions: DecisionController, payload: object, unit_id: str
+    state: GameState, decisions: DecisionController, payload: JsonValue, unit_id: str
 ) -> None:
-    rule_ir = RuleIR.from_payload(payload["rule_ir"])
+    rule_payload = _json_object(payload, "stratagem effect").get("rule_ir")
+    if not isinstance(rule_payload, dict):
+        raise TypeError("stratagem effect requires rule_ir")
+    rule_ir = RuleIR.from_payload(cast(RuleIRPayload, rule_payload))
     execute_rule_ir(
         rule_ir=rule_ir,
         context=RuleExecutionContext(
