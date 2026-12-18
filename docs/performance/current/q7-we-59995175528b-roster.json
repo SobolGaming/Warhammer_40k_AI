@@ -1,0 +1,102 @@
+{
+  "policy": "rules-engine-performance-v3",
+  "family": "roster",
+  "workload_id": "order68-roster-validation-v1",
+  "base_revision": "4b4c9426bd8fa5fcbeb1cf7bdc660af24a973514",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:45cfa0e6f841b0d22e0262f0936b32faf285f4d438f4c45acaa28c3141c69b31",
+  "head_input_digest": "f01a2ebc61bf63794dcba03852897f3110fb613c2b30364c5ef8453a5eb98829",
+  "budget_profile": "current-change-relative-v1",
+  "historical_failures": [],
+  "base": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:220e5ff5e662dc5c9b59dfff7c5a469db173f5f2b4747f19c546609000ab1fa3",
+    "host": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpus": 9,
+      "memory_bytes": 10451402752,
+      "python": "3.14.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "role": "provisional"
+    },
+    "samples": {
+      "2": [
+        0.03424036699993849,
+        0.028052147999915178,
+        0.023532327999873814,
+        0.025723505999849294,
+        0.026346074000002773,
+        0.029561912999952256,
+        0.03160864799997398
+      ],
+      "4": [
+        0.03441115800001171,
+        0.041174750999971366,
+        0.033793818000049214,
+        0.03204447100006291,
+        0.03117390800002795,
+        0.03223882800011779,
+        0.03683976799993616
+      ],
+      "20": [
+        0.07715027900007954,
+        0.07120819300007497,
+        0.08826652000016111,
+        0.08489638399987598,
+        0.09755498799995621,
+        0.07119975000000522,
+        0.06984865899994475
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "fixture_sha256": "5703d5b80c6c4d8d43ca8b87c69c5a7333ec00093108dbe7ead5637f8871a00d",
+    "workload_sha256": "aa9ef50a607044c756347e11193a6ea1a2e56ffe406c3fdd8ec15aad9ff43890"
+  },
+  "head": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:45cfa0e6f841b0d22e0262f0936b32faf285f4d438f4c45acaa28c3141c69b31",
+    "host": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpus": 9,
+      "memory_bytes": 10451402752,
+      "python": "3.14.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "role": "provisional"
+    },
+    "samples": {
+      "2": [
+        0.03042436300006557,
+        0.029277544000024136,
+        0.02554987999997138,
+        0.029238286000008884,
+        0.02949565500011886,
+        0.030692879000071116,
+        0.024321389999840903
+      ],
+      "4": [
+        0.03201347499998519,
+        0.03539202399997521,
+        0.032954201000165995,
+        0.03292961499982994,
+        0.033057713999824045,
+        0.0329215839999506,
+        0.030516810000108308
+      ],
+      "20": [
+        0.07117443300012383,
+        0.07144420999998147,
+        0.07209945499994319,
+        0.07409451599983186,
+        0.07742899899994882,
+        0.07465009399993505,
+        0.07516841699998622
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "fixture_sha256": "5703d5b80c6c4d8d43ca8b87c69c5a7333ec00093108dbe7ead5637f8871a00d",
+    "workload_sha256": "aa9ef50a607044c756347e11193a6ea1a2e56ffe406c3fdd8ec15aad9ff43890"
+  }
+}
