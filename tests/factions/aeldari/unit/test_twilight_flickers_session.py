@@ -30,6 +30,9 @@ from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     aeldari_acrobatic_detachments as acrobatic,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    aeldari_harlequins_v1008 as harlequins,
+)
 
 RANGERS = "000000592"
 INFRACTORS = "000004080"
@@ -126,20 +129,23 @@ def _definitions() -> Section02Definitions:
             "serpents-brood",
         )
     )
+    catalog = harlequins.install(replace(catalog, detachments=(*catalog.detachments, *added)))
     return Section02Definitions(
         replace(
             base.package,
-            army_catalog=replace(catalog, detachments=(*catalog.detachments, *added)),
+            army_catalog=catalog,
+            model_geometries=(*base.package.model_geometries, *harlequins.geometries()),
         ),
         0.0,
     )
 
 
 def _battle(phase: BattlePhase, *, troupe: bool) -> Scene:
-    definitions = _publish_troupe_keywords(_definitions()) if troupe else _definitions()
+    definitions = _definitions()
+    own = selection(definitions, harlequins.TROUPE if troupe else RANGERS, "body")
     battle = scene(
         definitions,
-        (selection(definitions, RANGERS, "body"),),
+        (own,),
         (selection(definitions, INFRACTORS, "enemy"),),
         detachment_id_by_faction={"aeldari": "twilight-flickers"},
         phase=phase,
@@ -184,29 +190,6 @@ def _advance_to_stratagem(session: LocalGameSession):
             raise AssertionError(pending.decision_type)
         assert status.status_kind is not LifecycleStatusKind.INVALID
     raise AssertionError(None if pending is None else pending.decision_type)
-
-
-def _publish_troupe_keywords(definitions: Section02Definitions) -> Section02Definitions:
-    catalog = definitions.package.army_catalog
-    sheet = catalog.datasheet_by_id(RANGERS)
-    published = replace(
-        sheet.keywords,
-        keywords=tuple(dict.fromkeys((*sheet.keywords.keywords, "TROUPE"))),
-        faction_keywords=tuple(dict.fromkeys((*sheet.keywords.faction_keywords, "HARLEQUINS"))),
-    )
-    updated = replace(sheet, keywords=published)
-    return Section02Definitions(
-        replace(
-            definitions.package,
-            army_catalog=replace(
-                catalog,
-                datasheets=tuple(
-                    updated if row.datasheet_id == RANGERS else row for row in catalog.datasheets
-                ),
-            ),
-        ),
-        definitions.preparation_seconds,
-    )
 
 
 def _muster(definitions: Section02Definitions, detachment_ids: tuple[str, ...]):
