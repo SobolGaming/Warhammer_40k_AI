@@ -34,6 +34,16 @@
         }
       }
     },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "before_sha256": "c176246b78a727ca0c667eaa48b90382f8a1221ccbd48d854eb95888aed525a6",
+      "after_sha256": "e28807cdb55374aaea25c1e7d72e83ea13e1ff946f9c63e59937c3786adba3cf",
+      "owners": {
+        "@document": {
+          "before": "c176246b78a727ca0c667eaa48b90382f8a1221ccbd48d854eb95888aed525a6",
+          "after": "e28807cdb55374aaea25c1e7d72e83ea13e1ff946f9c63e59937c3786adba3cf"
+        }
+      }
+    },
     "docs/CULT_OF_BLOOD_DECEMBER.md": {
       "before_sha256": "7195b3f3ef387da77a129e75c02b9ccf36d4c9276993eed7c65cb3a082e49946",
       "after_sha256": "71a15e8e06adec3612ea0c0457154d6bc9b8635b09ab94b3cc83f23bbca8b26d",
@@ -44,33 +54,33 @@
         }
       }
     },
-    "docs/performance/current/q7-we-59995175528b-reconstruction.json": {
+    "docs/performance/current/q7-we-3d35feff2841-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "6cc808d3c024962ea7931c4989e46f73fb8e1aaba093f0323b7a8010899ff4e9",
+      "after_sha256": "867bcf04c2b65b1bf8a6a98cec7d2feb83930edd3fc4383e15883f1ef5c5201f",
       "owners": {
         "@document": {
           "before": null,
-          "after": "6cc808d3c024962ea7931c4989e46f73fb8e1aaba093f0323b7a8010899ff4e9"
+          "after": "867bcf04c2b65b1bf8a6a98cec7d2feb83930edd3fc4383e15883f1ef5c5201f"
         }
       }
     },
-    "docs/performance/current/q7-we-59995175528b-roster.json": {
+    "docs/performance/current/q7-we-3d35feff2841-roster.json": {
       "before_sha256": null,
-      "after_sha256": "d40d266ef2a49f8c2d6fdf468a662202cb643e3da8084c6ba68e6d6cdc4d519c",
+      "after_sha256": "0b62202b53532302a24f4baeba69dac8b67ab93268d49390c543ba8083e9d775",
       "owners": {
         "@document": {
           "before": null,
-          "after": "d40d266ef2a49f8c2d6fdf468a662202cb643e3da8084c6ba68e6d6cdc4d519c"
+          "after": "0b62202b53532302a24f4baeba69dac8b67ab93268d49390c543ba8083e9d775"
         }
       }
     },
-    "docs/performance/current/q7-we-59995175528b-setup.json": {
+    "docs/performance/current/q7-we-3d35feff2841-setup.json": {
       "before_sha256": null,
-      "after_sha256": "36f016202927ee1776ad010543032d5d6cbdf04779c25880ba3fc7f2b8baa7b2",
+      "after_sha256": "407bbc9de0a9b626ca65f7820e9f28945b465aab9f67afb318006f0180d7b372",
       "owners": {
         "@document": {
           "before": null,
-          "after": "36f016202927ee1776ad010543032d5d6cbdf04779c25880ba3fc7f2b8baa7b2"
+          "after": "407bbc9de0a9b626ca65f7820e9f28945b465aab9f67afb318006f0180d7b372"
         }
       }
     },
@@ -131,6 +141,36 @@
         "@document": {
           "before": null,
           "after": "212d2ccb99ba941e50b7b4e68579b9c04951414a2cb8fa38366d1fb5cb9239a1"
+        }
+      }
+    },
+    "docs/performance/historical/q7-we-c89ffdce/q7-we-59995175528b-reconstruction.json": {
+      "before_sha256": null,
+      "after_sha256": "6cc808d3c024962ea7931c4989e46f73fb8e1aaba093f0323b7a8010899ff4e9",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "6cc808d3c024962ea7931c4989e46f73fb8e1aaba093f0323b7a8010899ff4e9"
+        }
+      }
+    },
+    "docs/performance/historical/q7-we-c89ffdce/q7-we-59995175528b-roster.json": {
+      "before_sha256": null,
+      "after_sha256": "d40d266ef2a49f8c2d6fdf468a662202cb643e3da8084c6ba68e6d6cdc4d519c",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "d40d266ef2a49f8c2d6fdf468a662202cb643e3da8084c6ba68e6d6cdc4d519c"
+        }
+      }
+    },
+    "docs/performance/historical/q7-we-c89ffdce/q7-we-59995175528b-setup.json": {
+      "before_sha256": null,
+      "after_sha256": "36f016202927ee1776ad010543032d5d6cbdf04779c25880ba3fc7f2b8baa7b2",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "36f016202927ee1776ad010543032d5d6cbdf04779c25880ba3fc7f2b8baa7b2"
         }
       }
     },
@@ -1267,6 +1307,16 @@
           "after": "333049716928a3113037cd36dcb2bbfc4f70909162f9db9770eabaa6ed133fcf"
         }
       }
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "before_sha256": "638beec213eba9dd98bbc584cccdae2e9f00e435932247fb36a76022b645ad7b",
+      "after_sha256": "8cf498066b1c066fb6262a263679d51eef3ffd1c63d184e5a7e99b82f7b0c627",
+      "owners": {
+        "@module": {
+          "before": "fa9566a2a91c4538691f59747273bb04b8a649b8f090899e0426289e04b8cbf9",
+          "after": "a9a327b3482b309a96c417814cf65cb9977810a0698d4e4977aadfe3cfc4d3fb"
+        }
+      }
     }
   },
   "rows": {
@@ -1855,7 +1905,51 @@
       "source_obligation": "December 2026 MFM and v1008 World Eaters source observations constrain this change to generate_december_blood_legions.py.",
       "unchanged_work": "Projection is offline. Runtime reads the packaged artifacts and never invokes this generator in the timed path."
     },
-    "docs/performance/current/q7-we-59995175528b-reconstruction.json": {
+    "docs/performance/historical/q7-we-c89ffdce/q7-we-59995175528b-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the original c89ffdce matched evidence unchanged as historical measurements for the earlier generator inputs.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/historical/q7-we-c89ffdce/q7-we-59995175528b-roster.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the original c89ffdce matched evidence unchanged as historical measurements for the earlier generator inputs.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/historical/q7-we-c89ffdce/q7-we-59995175528b-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Retain the original c89ffdce matched evidence unchanged as historical measurements for the earlier generator inputs.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-audit-generate-faction-content-scaffold"
+      ],
+      "selected_families": [],
+      "rationale": "Register the stable implemented ID for the existing Khorne Daemonkin enhancement contribution in the scaffold generator.",
+      "source_obligation": "The World Eaters v1008 Disciple of Khorne card grants Deep Strike to the eligible bearer only.",
+      "unchanged_work": "No runtime, timing driver, selector or sample definition changes. The generator participates in the governed input digest."
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-catalog-and-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate the bottom effect inventory for the existing Disciple Deep Strike binding without changing semantic status.",
+      "source_obligation": "The World Eaters v1008 Disciple of Khorne card grants Deep Strike to the eligible bearer only.",
+      "unchanged_work": "No runtime, timing driver, selector or sample definition changes. The generator participates in the governed input digest."
+    },
+    "docs/performance/current/q7-we-3d35feff2841-reconstruction.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
@@ -1863,7 +1957,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/q7-we-59995175528b-roster.json": {
+    "docs/performance/current/q7-we-3d35feff2841-roster.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
@@ -1871,7 +1965,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/q7-we-59995175528b-setup.json": {
+    "docs/performance/current/q7-we-3d35feff2841-setup.json": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
@@ -1882,9 +1976,9 @@
   },
   "milestone": "ordinary",
   "comparisons": {
-    "reconstruction": "docs/performance/current/q7-we-59995175528b-reconstruction.json",
-    "roster": "docs/performance/current/q7-we-59995175528b-roster.json",
-    "setup": "docs/performance/current/q7-we-59995175528b-setup.json"
+    "reconstruction": "docs/performance/current/q7-we-3d35feff2841-reconstruction.json",
+    "roster": "docs/performance/current/q7-we-3d35feff2841-roster.json",
+    "setup": "docs/performance/current/q7-we-3d35feff2841-setup.json"
   },
   "full_game": null
 }
