@@ -220,7 +220,7 @@ def test_stratagems_cost_one_and_apply_lance_secure_and_move() -> None:
         value
         for effect in state.persisting_effects_for_unit(VEHICLE_ID)
         for key, value in _effect_parameters(effect).items()
-        if key in {"ability", "effect_kind"}
+        if key in {"ability", "effect_kind"} and type(value) is str
     }
     assert "triggered_normal_move" in kinds
     assert "phantasmal_mirage_charge_forbidden" in kinds
