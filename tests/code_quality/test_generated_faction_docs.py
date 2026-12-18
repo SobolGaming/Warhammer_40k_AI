@@ -201,8 +201,12 @@ def _verify_december_ec_support(document: str) -> None:
     assert "selected to Advance or Fall Back" in host.engine
     assert "No new HOST restriction" in host.notes
     assert "Terminators +1 to charge rolls after setup" in rules["elegant-brutes"].engine
-    assert "| [Unit datasheets](#unit-datasheets) | 14 | 4 | 5 |" in document
-    assert "| Chaos Rhino | Chaos Land Raider<br>Heldrake |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 15 | 3 | 5 |" in document
+    assert (
+        "| Chaos Rhino<br>Chaos Spawn<br>Maulerfiend<br>Defiler | None | "
+        "Chaos Land Raider<br>Heldrake |" in document
+    )
+    assert "Exhaust and launcher positions are unmodeled." in document
     assert "| Fiends<br>Seekers<br>Shalaxi Helbane |" in document
     assert "| [Detachments](#detachments) | 8 | 0 | 2 |" in document
     assert "| [Detachment rules](#detachment-rules) | 9 | 0 | 2 |" in document

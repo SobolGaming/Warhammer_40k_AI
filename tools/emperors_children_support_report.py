@@ -275,14 +275,17 @@ _DATASHEET_REVIEW_ROWS = (
         group=_VEHICLES_GROUP,
         datasheet="Chaos Rhino",
         datasheet_id="000004093",
-        ir_coverage="December opt-in",
+        ir_coverage="All consumed",
         supported_semantics=(
             "Deadly Demise D3, Firing Deck 2, Thrill Seekers and the Frame keyword. "
             "Assault Vehicle allows post-Advance Rapid Disembark without charge permission. "
-            "The accepted placement counts as a Normal move for the passenger."
+            "The passenger counts as having made a Normal move. The Court catalog admits "
+            "12 eligible infantry and retains the disembarkation history after carrier removal."
         ),
-        semantics_needed="None for the tested December Assault Vehicle rule.",
-        catalog_blockers="The December opt-in uses provisional raised-launcher geometry.",
+        semantics_needed="None for the reviewed December Court loadout.",
+        catalog_blockers=(
+            "The raised-launcher envelope is provisional. Select actual starting cargo."
+        ),
     ),
     EmperorsChildrenDatasheetReviewRow(
         group=_VEHICLES_GROUP,
@@ -662,7 +665,10 @@ def december_source_summary(detachments: tuple[tuple[str, str], ...]) -> list[st
                 "Mechanised Murder and Ceaseless Onslaught. "
                 "[Chaos Rhino](https://www.40k.app/1008/"
                 "factions/emperors-children/units/chaos-rhino) "
-                "uses provisional kit geometry."
+                "is also in the ordinary Court catalog. Its [provisional kit geometry]"
+                "(../../data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json) "
+                "uses a 115 \u00d7 75 mm footprint and 75 mm overall height. Exhaust and launcher "
+                "positions are unmodeled. Choose eligible starting passengers before muster."
             ),
             "carnival-of-excess": "Source only. Requires allied mustering and Empowered effects.",
             "slaaneshs-chosen": (

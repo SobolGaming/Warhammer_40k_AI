@@ -47221,6 +47221,33 @@
       "sensitive": true,
       "mandatory": true
     },
+    "terminal-transport-cargo-removal": {
+      "paths": [
+        "src/warhammer40k_core/engine/destruction_removal.py"
+      ],
+      "owners": [
+        "remove_destroyed_model_from_battlefield"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "terminal-transport-cargo-tests": {
+      "paths": [
+        "tests/rules/section18/test_terminal_removal.py"
+      ],
+      "owners": [
+        "@module",
+        "test_only_empty_terminal_carrier_loses_live_cargo_record",
+        "test_pending_occupied_carrier_keeps_passengers"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "december-transport-manifest-capacity": {
       "paths": [
         "src/warhammer40k_core/engine/army_mustering.py"
@@ -49112,6 +49139,7 @@
         "test_blinding_speed_once_per_bearer_and_phase",
         "test_candidate_bearer_is_restricted",
         "test_changed_capture_fails_closed",
+        "test_court_import_cannot_rewrite_the_rhino_capacity",
         "test_cruel_bladesman_requires_charge_before_selection",
         "test_cut_down_the_weak_requires_trigger_without_restricting_extra_targets",
         "test_death_ecstasy_paid_grant_tracks_each_unfought_model",

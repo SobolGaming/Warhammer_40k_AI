@@ -37,8 +37,7 @@ _NOISE_PAIR = ("lord-kakophonist-1", "noise-marines-1")
 
 def _inputs() -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...], ArmyMusterRequest]:
     roster = load_player_army_list(_EXPORT)
-    base, models = december.roster_catalog(roster.army_list_id)
-    catalog, hull = rhino.with_rhino(base)
+    catalog, models = december.roster_catalog(roster.army_list_id)
     request = army_muster_request_from_player_army_list(
         catalog=catalog,
         army_list=roster,
@@ -46,7 +45,7 @@ def _inputs() -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...], Army
         army_id="court",
         player_id="player-a",
     )
-    return catalog, (*models, hull), request
+    return catalog, models, request
 
 
 def _test_manifest(cargo: tuple[str, ...]) -> DedicatedTransportManifest:
@@ -142,6 +141,10 @@ def test_fixture_at_capacity_retains_exact_equipment_and_geometry_evidence() -> 
     ("cargo", "code"),
     [
         (
+            (*_NOISE_PAIR, "lord-exultant", "infractors"),
+            "transport_manifest_capacity_exceeded",
+        ),
+        (
             (*_NOISE_PAIR, "lord-kakophonist-2", "noise-marines-2"),
             "transport_manifest_capacity_exceeded",
         ),
@@ -157,3 +160,31 @@ def test_invalid_test_manifests(cargo: tuple[str, ...], code: str) -> None:
         request=replace(request, dedicated_transport_manifests=(_test_manifest(cargo),)),
     )
     assert code in {v.violation_code for v in report.violations}
+
+
+def test_court_import_cannot_rewrite_the_rhino_capacity() -> None:
+    catalog, models, _ = _inputs()
+    roster = load_player_army_list(_EXPORT)
+    manifest = _test_manifest((*_NOISE_PAIR, "lord-exultant", "infractors"))
+    profile = manifest.capacity_profile
+    for altered in (
+        replace(profile, max_model_count=13),
+        replace(profile, required_keywords=("INFANTRY",)),
+        replace(profile, excluded_keywords=()),
+        replace(profile, source_id="fixture:foreign-card"),
+    ):
+        submitted = replace(
+            roster,
+            dedicated_transport_manifests=(replace(manifest, capacity_profile=altered),),
+        )
+        request = army_muster_request_from_player_army_list(
+            catalog=catalog,
+            army_list=type(roster).from_payload(submitted.to_payload()),
+            points_source_package=december.source_package(),
+            army_id="court",
+            player_id="player-a",
+        )
+        report = validate_roster_legality(catalog=catalog, request=request, model_geometries=models)
+        assert "transport_manifest_capacity_profile_drift" in {
+            v.violation_code for v in report.violations
+        }

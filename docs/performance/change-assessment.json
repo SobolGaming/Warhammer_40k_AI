@@ -1,303 +1,266 @@
 {
-  "base": "14295fb13e9624eabdf556f7e148e8d4d1d2a4c7",
+  "base": "cd384e04a0cac1e67e23b81f47d7a4467417d55b",
   "changes": {
     "README.md": {
-      "after_sha256": "cd455ecbcd482c3c5df79bbf622956f6b5795ca1bcf1ae074543eea38c6721d7",
-      "before_sha256": "8b5cbcfb01eb46b444d9542edcf526e84b6363ee9f86c2d8ad9465fdbed6e470",
+      "after_sha256": "f20f0970c853424a0e31ad6e2b4aba37b2161e1df6f5477a16104941eea95e7d",
+      "before_sha256": "cd455ecbcd482c3c5df79bbf622956f6b5795ca1bcf1ae074543eea38c6721d7",
       "owners": {
         "@document": {
-          "after": "cd455ecbcd482c3c5df79bbf622956f6b5795ca1bcf1ae074543eea38c6721d7",
-          "before": "8b5cbcfb01eb46b444d9542edcf526e84b6363ee9f86c2d8ad9465fdbed6e470"
+          "after": "f20f0970c853424a0e31ad6e2b4aba37b2161e1df6f5477a16104941eea95e7d",
+          "before": "cd455ecbcd482c3c5df79bbf622956f6b5795ca1bcf1ae074543eea38c6721d7"
         }
       }
     },
-    "data/army_lists/court-of-slaughter.json": {
-      "after_sha256": "3d7a5ccf63e10a2631eb134365425c621fd89a71388c4ed6e82ff6de02918ada",
-      "before_sha256": "daae42d3a5f4ae25271f804f7a1492f12a0059ea5f75de4311c9f437b0c63235",
+    "docs/factions/emperors-children.md": {
+      "after_sha256": "a67ddc121560e64129b55063c7e4227db33b8cd470341426ffb15e70656d416c",
+      "before_sha256": "06396692ae27d7ddf845cec7d986be77ebfb878f8fc840e30e6136e338601b95",
       "owners": {
         "@document": {
-          "after": "3d7a5ccf63e10a2631eb134365425c621fd89a71388c4ed6e82ff6de02918ada",
-          "before": "daae42d3a5f4ae25271f804f7a1492f12a0059ea5f75de4311c9f437b0c63235"
+          "after": "a67ddc121560e64129b55063c7e4227db33b8cd470341426ffb15e70656d416c",
+          "before": "06396692ae27d7ddf845cec7d986be77ebfb878f8fc840e30e6136e338601b95"
         }
       }
     },
-    "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json": {
-      "after_sha256": "529e41d5146425fc5988e6bb0c6b74f4136f28fc4c0d14a8ecbf95909affed6c",
+    "docs/performance/current/ec-rhino-cd384e04-fight.json": {
+      "after_sha256": "5a2723579ddd64d62c3203697f9ee794f5b22d2aa37c3a6a37b175309254553d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "529e41d5146425fc5988e6bb0c6b74f4136f28fc4c0d14a8ecbf95909affed6c",
+          "after": "5a2723579ddd64d62c3203697f9ee794f5b22d2aa37c3a6a37b175309254553d",
           "before": null
         }
       }
     },
-    "docs/performance/current/ec-court-863-9b14640c/movement.json": {
-      "after_sha256": "b0147c7474989aee07c64926cac1bc2286f5f3b30d1b18fde3f9d1d4c089fa3e",
+    "docs/performance/current/ec-rhino-cd384e04-reconstruction.json": {
+      "after_sha256": "8d740cf0de1f89146837b3436b9114e4bab25c6ad5500b5e0b3adaf136e8c56d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b0147c7474989aee07c64926cac1bc2286f5f3b30d1b18fde3f9d1d4c089fa3e",
+          "after": "8d740cf0de1f89146837b3436b9114e4bab25c6ad5500b5e0b3adaf136e8c56d",
           "before": null
         }
       }
     },
-    "docs/performance/current/ec-court-863-9b14640c/setup.json": {
-      "after_sha256": "805c59e689162a73ab2c4bf29b525623b6f01a07ffe26b7737c3f10521968158",
+    "docs/performance/current/ec-rhino-cd384e04-roster.json": {
+      "after_sha256": "7c0dde64491574e5d8b67d3b0160343638f939cf483ce64b13ff9591b915ff95",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "805c59e689162a73ab2c4bf29b525623b6f01a07ffe26b7737c3f10521968158",
+          "after": "7c0dde64491574e5d8b67d3b0160343638f939cf483ce64b13ff9591b915ff95",
           "before": null
         }
       }
     },
-    "docs/performance/current/ec-court-863-9b14640c/visibility.json": {
-      "after_sha256": "941593a4833b3c45bf9e768a709cbbf31375c8984f3f1c68b18f277ef20e9450",
+    "docs/performance/current/ec-rhino-cd384e04-setup.json": {
+      "after_sha256": "f5ac474cde5ced91235a0186b5b27489cbe53ff04b9e72c9406b83bf7078967d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "941593a4833b3c45bf9e768a709cbbf31375c8984f3f1c68b18f277ef20e9450",
+          "after": "f5ac474cde5ced91235a0186b5b27489cbe53ff04b9e72c9406b83bf7078967d",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "fdca76d1590e865cc523d2c1bcc4a724f6af2fde746b6a7856e112afb283aec6",
-      "before_sha256": "5b2960c9ec30a7ce55f71f87a09c4db0a38e276bedcc9b1b59f8cfe2d2c68dfe",
+      "after_sha256": "35dda03e4d41166ad2061230ab2b22ecf61c574f692273208b231198e766bd0d",
+      "before_sha256": "fdca76d1590e865cc523d2c1bcc4a724f6af2fde746b6a7856e112afb283aec6",
       "owners": {
         "@document": {
-          "after": "fdca76d1590e865cc523d2c1bcc4a724f6af2fde746b6a7856e112afb283aec6",
-          "before": "5b2960c9ec30a7ce55f71f87a09c4db0a38e276bedcc9b1b59f8cfe2d2c68dfe"
+          "after": "35dda03e4d41166ad2061230ab2b22ecf61c574f692273208b231198e766bd0d",
+          "before": "fdca76d1590e865cc523d2c1bcc4a724f6af2fde746b6a7856e112afb283aec6"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "a51078f8d574d0cecd5326ee3436f034fc3828952ca296d1ce73026051dc130f",
-      "before_sha256": "51705c808edfe981815f28c5a17fd4efd9acf134e371dd01a24c12d30d76cfe4",
+      "after_sha256": "41e9a20380b0fabc9e52cc7362970e8f2431cbfd447d06c251964be6249edb32",
+      "before_sha256": "a51078f8d574d0cecd5326ee3436f034fc3828952ca296d1ce73026051dc130f",
       "owners": {
         "@document": {
-          "after": "a51078f8d574d0cecd5326ee3436f034fc3828952ca296d1ce73026051dc130f",
-          "before": "51705c808edfe981815f28c5a17fd4efd9acf134e371dd01a24c12d30d76cfe4"
+          "after": "41e9a20380b0fabc9e52cc7362970e8f2431cbfd447d06c251964be6249edb32",
+          "before": "a51078f8d574d0cecd5326ee3436f034fc3828952ca296d1ce73026051dc130f"
         }
       }
     },
-    "src/warhammer40k_core/geometry/terrain_solid.py": {
-      "after_sha256": "e4bec3d560560e18d5f22e3e99d4dbb7dcc053d30cb91ff9cb2cebfb7dfadde1",
-      "before_sha256": "ceb03ad6f5381c137cb1cdc390e1bef5c46b8547f94363ce52d610383254132d",
+    "src/warhammer40k_core/engine/army_mustering.py": {
+      "after_sha256": "80576b7303463bcb970357e42fc6012e00ad1a21412a61ad769a9878bb5346cc",
+      "before_sha256": "5703c17bd38274becf2c73cc50c65b4ad0d93ea8f871349004b2dad920b15cef",
+      "owners": {
+        "_append_dedicated_transport_manifest_violations": {
+          "after": "b5e633a00d9312e85a9cd28641c0f70de1d00c1038f5c2c828fcc82a67c5721c",
+          "before": "95286c3450d9e3cca73f3a201a32a6ed6c979dd6d77f8222a3f83d22d919488d"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/destruction_removal.py": {
+      "after_sha256": "076ee91fe1bcd2ef35097a562e184e1c895b530a156dd48c99e2868aa64471a3",
+      "before_sha256": "c7e38ddac2d86db689752489008101b9ae83a37c9c00db6684b0fc55e7a74168",
+      "owners": {
+        "remove_destroyed_model_from_battlefield": {
+          "after": "c93158e3530e3a107926685672f16e5d91c9b3a42a3771101b7fe231c5148145",
+          "before": "3608ffc7adbb7ee91b0dce52f8e5573c3d6ff0bb4fdd5ca64afe10bd0383caa6"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/starting_transport_profiles.py": {
+      "after_sha256": "3b75ae1aa073f221422a9e3a656434bf8fa95c5fff612d7f8e5f32c414372b2f",
+      "before_sha256": "61f914a8d1305023af97f3328fbd98367d63fb5b50ecf9c578b4211ef402ca8d",
       "owners": {
         "@module": {
-          "after": "5ffc9e9a3a16cee98cb00ac724d24d7a869279ed483667cda4600ad3c517f0ab",
-          "before": "bdb06a7a590ed8b361dbff6998c74992b048d2c2ca323238eb066911e0f49524"
+          "after": "23a21a687855a97d053bd35dfa88a6197e8245f6f14d29a680696d6bc9e8e348",
+          "before": "0362a04613f0689adda48c789b2277242bf5a9dbdd57e91ea8444e3d46dcc0ec"
         },
-        "solid_endpoint_intersection": {
-          "after": "eaa2ecc7edc2ef0c5db703eb02bf574d1046288abc7dd3c1bde7aa4c5a8c3a9c",
-          "before": "eb480c4f235f91923d0a5ec36a9c549708914bef7193f52ae12aa116af5c971a"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-rhino-catalog.json": {
-      "after_sha256": "bca2213fd0528ab21ad75073fa458fc28126539c49e589b29f704b25cd2ff5b1",
-      "before_sha256": "e9fd3e098e7a036df3d52a19b6ce45aef46a944cab82b8446ece1786bd4611b7",
-      "owners": {
-        "@document": {
-          "after": "bca2213fd0528ab21ad75073fa458fc28126539c49e589b29f704b25cd2ff5b1",
-          "before": "e9fd3e098e7a036df3d52a19b6ce45aef46a944cab82b8446ece1786bd4611b7"
+        "matches_dedicated_transport_profile": {
+          "after": "462b5084cebad47f98787de9474f39466af2da135a35de2205068a338ae31f31",
+          "before": null
         }
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_rhino_v1008.py": {
-      "after_sha256": "b1a66a55ef281c147f494bd3bc42ac80cb7ba8c0bdbb40de9c025854208581b1",
-      "before_sha256": "64559ac7a05cb298f4e43addfeb2f94b8058210714f41dddca2932f44e874f73",
+      "after_sha256": "3553158eb55cc4dd9dcfb00c800dd54356b7e94ffa9df7bf3309898f68d2c8e3",
+      "before_sha256": "b1a66a55ef281c147f494bd3bc42ac80cb7ba8c0bdbb40de9c025854208581b1",
       "owners": {
         "@module": {
-          "after": "f7905b2e6e82b0fbfbeca34ba57483d1bbbb62339a84e6e8b96bff6dfc7b106c",
-          "before": "397966405083540eee255f2f2aa447ef339edc85a4db65ba2c11adcda9459db7"
+          "after": "3d0e1e343549d447c4ddc08787fb474b2692ff1ee4b6041c1d6b135d0eaf31e6",
+          "before": "f7905b2e6e82b0fbfbeca34ba57483d1bbbb62339a84e6e8b96bff6dfc7b106c"
         }
       }
     },
-    "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-v925.json": {
-      "after_sha256": "daae42d3a5f4ae25271f804f7a1492f12a0059ea5f75de4311c9f437b0c63235",
-      "before_sha256": null,
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
+      "after_sha256": "9e108dad058de08b0060f4774b47c8588285771b68ded1ea9e09ec6ede6ddce6",
+      "before_sha256": "caedac6677901d11b453cf1d544b0ef4ac2b356dd0935c4a57610f06183568ac",
       "owners": {
-        "@document": {
-          "after": "daae42d3a5f4ae25271f804f7a1492f12a0059ea5f75de4311c9f437b0c63235",
-          "before": null
+        "roster_catalog": {
+          "after": "d3cdaed57bb71be853ef912370d70ab6212561ea77298eacb3c26c899c4eee7c",
+          "before": "43a69fb2b0b3a1bbbc404504092b4d9e5f7527a623d6ee4de68faa95d8c36efd"
         }
       }
     },
-    "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py": {
-      "after_sha256": "faee9a72923d037531f289357c664cea91b0db50550b5972ce2f1a1008f06519",
-      "before_sha256": "0d0ff3035ba1a348da7c3f86ed35f12e97cb319e26b56564ab1c4ede87c654b7",
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "after_sha256": "c42e994761f802a76bddec8523fda83be2cb24871ed88290052d49bdff19dc0e",
+      "before_sha256": "4109bb9a76aa58588b95d0851d09baab8cb053f933f331ae6be4be6b2974b378",
       "owners": {
-        "@module": {
-          "after": "a772c046e237edab83bdb7dd7304267730f83ea347c702e4fd2e78282b97b5ec",
-          "before": "199f83f32a5fe20a8bb6897114c6e72ccb1c241817143a6ddc3693eb229626f9"
+        "_verify_december_ec_support": {
+          "after": "d817f0ee212c8b39fe2a918a830fbc45c5c4161abeb17e531eb2d81c0e402a3d",
+          "before": "819c6cc5781526f8d114a884cdd938d245ecfda1816eeb359777c34261c62de3"
+        }
+      }
+    },
+    "tests/factions/emperors_children/december_muster.py": {
+      "after_sha256": "c26777a7a8c0979e5e262d0b8074939e707d64a5fb5b46e0f5907dcf9226d132",
+      "before_sha256": "6d0766c3e3c9283dae80731128f4e6d101f5a61f34469ab4b3b9302d1e0a4941",
+      "owners": {
+        "rapid_transport_config": {
+          "after": "11f3f496ca5ed77d73d946e050a4afdc2407dded7de6eccd5f086fb800a1631b",
+          "before": "c9924994ff8f6ae5950f665fa49a4d0e299c9522c3d907bb5f522a129b7b303e"
         }
       }
     },
     "tests/factions/emperors_children/integration/test_december_court_export.py": {
-      "after_sha256": "f23c953bfa883b8c2aa282060a5b95d9377269945f8974a225efb76c9bbde0f9",
-      "before_sha256": null,
+      "after_sha256": "ee1d20a846e5d8ad7f8f3d0eb29799b9c2cbf21a26d2b269ed46fec84d726097",
+      "before_sha256": "f23c953bfa883b8c2aa282060a5b95d9377269945f8974a225efb76c9bbde0f9",
       "owners": {
-        "@module": {
-          "after": "9c37d0cc295b242d05be10c0f1fb7ddb75d659c0d3a2374f79a05d538571cd6d",
-          "before": null
-        },
         "_inputs": {
-          "after": "da459f1c87d8fa1e576be09388bf1676f7fb9fec8c4a6d8dbf6524388a08da67",
-          "before": null
+          "after": "0dbf4336599d3def61d6949e6d66ed3d742b7f7745b7d30775abc8a329ae39e4",
+          "before": "da459f1c87d8fa1e576be09388bf1676f7fb9fec8c4a6d8dbf6524388a08da67"
         },
-        "_test_manifest": {
-          "after": "4a10955a9f442995b7a92461f8cc4db9d0017c634414e4dcfedbeeaf8c879d43",
-          "before": null
-        },
-        "test_export_prices_each_assignment_and_requires_a_starting_manifest": {
-          "after": "457470bccf16ae9b72837947d53f6a12299119ce2655f58dc736a20c01ef41f5",
-          "before": null
-        },
-        "test_fixture_at_capacity_retains_exact_equipment_and_geometry_evidence": {
-          "after": "088c8fec7142d5f932d9285c2e245294ee40eb384c70866fa6747edf06d1bf5a",
+        "test_court_import_cannot_rewrite_the_rhino_capacity": {
+          "after": "24e8116e166a7fe19d5ca47027935edf32bd4e4da7c5cc8f45f23b3f39d648cd",
           "before": null
         },
         "test_invalid_test_manifests": {
-          "after": "b26ee50c86dc5c9aaec857afc1a343519aa44b35fc9ceeeb59f610ebb4468c42",
-          "before": null
+          "after": "ae15de08285dbe6269d4e6d4b843115387dcc96e2d0c961d04534bf78b5e57d3",
+          "before": "b26ee50c86dc5c9aaec857afc1a343519aa44b35fc9ceeeb59f610ebb4468c42"
         }
       }
     },
-    "tests/factions/emperors_children/unit/test_lord_of_the_host_formation.py": {
-      "after_sha256": "34972cccefdf5a2319f8dab6df828360b469c3cae083b1971a62f5c8bf3d363a",
+    "tests/rules/section18/test_terminal_removal.py": {
+      "after_sha256": "10297646f080c392f2e9f18ffea478502e3070a8e4046d2166c70ba28ee36981",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "3f7a8e0c0173bb4388f821ba7eb00a34538656ad271ef6e2d71c9a20f7944570",
+          "after": "0536536d0479382c64342fe23f64d0acd59d09956fc107c1a4234faf49564974",
           "before": null
         },
-        "_assert_formation": {
-          "after": "36a6cdd500458d2e60bd4953270cac1459b93652929f2d5214fbb62c551afad5",
+        "test_only_empty_terminal_carrier_loses_live_cargo_record": {
+          "after": "32c9ee675aec2e234ff9758d24d7a7cf32adbcab6a87c7935f17a808f61880d4",
           "before": null
         },
-        "_assert_lord_source": {
-          "after": "536e4f09a6c953c0dacfa8c84a6e47442853b9c2271525f8b5368c2cea3b1f55",
-          "before": null
-        },
-        "_config": {
-          "after": "ae170a9f3c7b9aa0a46c05e70c5ada6d636c42ada082d665b23c7e2b9901c8d1",
-          "before": null
-        },
-        "_placed": {
-          "after": "e0307f3b669d0a336ad19f8a51c383b477faad97b33bc3d3cc98f7f33a9a6b36",
-          "before": null
-        },
-        "_request": {
-          "after": "cc82c046fb1ba945258578704b8cc374e0b02b0df31b284da9395858e8f95e6f",
-          "before": null
-        },
-        "test_lord_of_the_host_uses_every_model_at_deployment": {
-          "after": "43e6bd0f2b8955d875bb3e486579d6a23ac3a4243686dcacbedcc64ba5922c96",
-          "before": null
-        },
-        "test_perfectionists_profiles_require_a_leading_lord": {
-          "after": "fcd545d46f9733f2accb4592776832b857ab0597780f49d551a18a18ef97f0b1",
+        "test_pending_occupied_carrier_keeps_passengers": {
+          "after": "2370461003ad6f5470d546895154a49f8f99e1d2061d7bd45be6ccff809068f6",
           "before": null
         }
       }
     },
-    "tests/integration/test_court_of_slaughter_anvanth_army_lists.py": {
-      "after_sha256": "76b0af4483f3f764aae0c07f10de07eecb2c7cb88ca837f033cd0641abddaf5f",
-      "before_sha256": "9dfccedf0428b958c52d60cfca69d6fe45c94b41736326cea8b02a4d57876ded",
+    "tools/emperors_children_support_report.py": {
+      "after_sha256": "d92fe05befd93de9b8be5aec2fa136824afcb783107b47d34ab756b32ef9d396",
+      "before_sha256": "fa5b0b462e9c44ca0f4cfc59fb5c17abb099c147d641ffe190d6184515ec1ac4",
       "owners": {
         "@module": {
-          "after": "b095908059ec19197397cde041f1e8e884d5912d8b73b94fdac362481275063e",
-          "before": "2efcad6bc7a9ca0ab49f4db2677ffc11dee00baeee929d5afa7c24872d4af535"
-        }
-      }
-    },
-    "tests/rules/section03/test_solid_endpoint_separation.py": {
-      "after_sha256": "c20e1efca936818dd7d5900b454c69f0fef366cf48243a8cef7f037ec9f692c0",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "bdc65dd15c3652e795baca7b315efba211fb40880219dd8ffd75dcecd1ecde86",
-          "before": null
+          "after": "73c9665474cd182244528cc8e2ef3f4baaacc775cfe342c7871c2e156f34b451",
+          "before": "36bac6f15368078668e3ae6bdc4278f4e7d1b1b9081fb089faacdccdc1a64fbd"
         },
-        "_solid_wall": {
-          "after": "a45eced3267243f53cdc49514dd689bf938e70c9df9e16e5ed6d0a1d52e4605a",
-          "before": null
-        },
-        "test_solid_bound_only_prunes_strict_separation": {
-          "after": "689e83678c8441d813eb5488e75690cdad83cb92e07a377e0d7f629816351ed8",
-          "before": null
-        },
-        "test_solid_rotated_offset_preserves_first_vertical_blocker": {
-          "after": "7a35ddde231fe13b9b001ee87c7b87cb2bf6c8588b0377093d02cdbd81fcc911",
-          "before": null
-        },
-        "test_solid_wall_respects_rotated_footprints_and_offset_parts": {
-          "after": "22b4a99c8b23da0cf05ea7454f5dd3af4609bde2becb64a4543c5240569e578f",
-          "before": null
+        "december_source_summary": {
+          "after": "4dcddc0256088088f5da30ed489133314c16f7f807214c7c91d1e4bf5dfe4aa8",
+          "before": "6951edb12d1feabc27600267d7155f4a273b91bdb9a85a41f03c28354ec2181f"
         }
       }
     }
   },
   "comparisons": {
-    "movement": "docs/performance/current/ec-court-863-9b14640c/movement.json",
-    "setup": "docs/performance/current/ec-court-863-9b14640c/setup.json",
-    "visibility": "docs/performance/current/ec-court-863-9b14640c/visibility.json"
+    "fight": "docs/performance/current/ec-rhino-cd384e04-fight.json",
+    "reconstruction": "docs/performance/current/ec-rhino-cd384e04-reconstruction.json",
+    "roster": "docs/performance/current/ec-rhino-cd384e04-roster.json",
+    "setup": "docs/performance/current/ec-rhino-cd384e04-setup.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "63cb9b79aeefb212c2cbcfe3ff3f32511b8ef968679287d371fdc477069ca32f",
+  "operation_map_sha256": "1ea18c8852d6cf832a9319994b9559623e805e188cb64e0bdc5f6c6ac90ed5d1",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "README.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Explain the difference between the exported v1008 roster and the reviewed packaged default.",
+      "rationale": "Use the ordinary Court catalog and explain the provisional raised-launcher proxy and unknown passenger selection.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "data/army_lists/court-of-slaughter.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "queue9-ec-muster-and-card-tests"
-      ],
-      "rationale": "Replace the exported opponent roster with the 1980-point Disruption list.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 upgrades, duplicate formations, wargear and the absence of starting cargo.",
-      "unchanged_work": "The packaged default and registered benchmark workloads continue using their separate pinned inputs."
-    },
-    "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "ec-court-export-source-fixtures"
-      ],
-      "rationale": "Record provisional stock Chaos Rhino measurements, uncertainty and provenance.",
-      "selected_families": [],
-      "source_obligation": "Reference the EC model separately from the shared physical kit estimate.",
-      "unchanged_work": "The engine still uses the same rectangular dimensions and has no new exhaust placement geometry."
-    },
-    "docs/performance/current/ec-court-863-9b14640c/movement.json": {
+    "docs/factions/emperors-children.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Preserve the fresh serial movement comparison against the exact post-Daemons base.",
+      "rationale": "Publish the generated December unit rules classification for the reviewed Chaos Rhino and state physical approximation limits.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/ec-court-863-9b14640c/setup.json": {
+    "docs/performance/current/ec-rhino-cd384e04-fight.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Preserve the fresh serial setup comparison against the exact post-Daemons base.",
+      "rationale": "Retain fresh paired results for the exact-base transport qualification workload.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/ec-court-863-9b14640c/visibility.json": {
+    "docs/performance/current/ec-rhino-cd384e04-reconstruction.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Preserve the fresh serial visibility comparison against the exact post-Daemons base.",
+      "rationale": "Retain fresh paired results for the exact-base transport qualification workload.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/ec-rhino-cd384e04-roster.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Retain fresh paired results for the exact-base transport qualification workload.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/ec-rhino-cd384e04-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Retain fresh paired results for the exact-base transport qualification workload.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -311,10 +274,10 @@
         "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Bind the exact changed EC fixture and terrain test owners while retaining the historical Starfang operations. Retain the five mandatory whole-document matches.",
+      "rationale": "Add only the terminal removal owner, its two tests, and the Court manifest integrity regression. Keep existing document matches.",
       "selected_families": [],
-      "source_obligation": "Declare the changed EC source fixtures, roster and formation controls and solid endpoint regression owners.",
-      "unchanged_work": "No Daemons or World Eaters operations, sensitivity flags, budgets or registered workloads change."
+      "source_obligation": "EC v1008 000004093 and Core 18. Add only the terminal removal owner, its two tests, and the Court manifest integrity regression. Keep existing document matches.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -323,105 +286,119 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Regenerate the full runtime identity after the endpoint optimization and Rhino reference correction.",
+      "rationale": "Regenerate the standard runtime identity for the new removal and December admission paths.",
       "selected_families": [],
-      "source_obligation": "Bind the exact source inventory and geometry implementation to the generated engine identity.",
-      "unchanged_work": "The generator and verification logic are unchanged. Endpoint work is assessed under geometry-search."
+      "source_obligation": "EC v1008 000004093 and Core 18. Regenerate the standard runtime identity for the new removal and December admission paths.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
     },
-    "src/warhammer40k_core/geometry/terrain_solid.py": {
-      "category": "algorithm_or_search",
-      "operations": [
-        "geometry-search"
-      ],
-      "rationale": "Reject only provably disjoint solid endpoints by a conservative rational bound before exact shape intersection.",
-      "selected_families": [
-        "movement",
-        "setup",
-        "visibility"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-rhino-catalog.json": {
+    "src/warhammer40k_core/engine/army_mustering.py": {
       "category": "rule_semantics",
       "operations": [
-        "source-record"
+        "december-transport-manifest-capacity"
       ],
-      "rationale": "Pin the EC Chaos Rhino height to the matching provisional evidence document.",
+      "rationale": "Reject altered dedicated cargo profiles before a player list can override the source capacity or eligibility rules.",
+      "selected_families": [
+        "roster",
+        "setup"
+      ],
+      "source_obligation": "EC v1008 000004093 and Core 18. Reject altered dedicated cargo profiles before a player list can override the source capacity or eligibility rules.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
+    },
+    "src/warhammer40k_core/engine/destruction_removal.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "terminal-transport-cargo-removal"
+      ],
+      "rationale": "Retire empty active cargo for the removed carrier only after its last physical placement is gone.",
+      "selected_families": [
+        "fight",
+        "reconstruction"
+      ],
+      "source_obligation": "EC v1008 000004093 and Core 18. Retire empty active cargo for the removed carrier only after its last physical placement is gone.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
+    },
+    "src/warhammer40k_core/engine/faction_content/starting_transport_profiles.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "transport-rule-branch"
+      ],
+      "rationale": "Resolve EC Rhino eligibility from its review-bound datasheet and capacity independent of manifest claims.",
       "selected_families": [],
-      "source_obligation": "Keep the stock raised-launcher variant distinct and retain measured dimensions and uncertainty.",
-      "unchanged_work": "Catalog dimensions, model identity, movement and transport rules and lookup algorithm are unchanged."
+      "source_obligation": "EC v1008 000004093 and Core 18. Resolve EC Rhino eligibility from its review-bound datasheet and capacity independent of manifest claims.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/ec_rhino_v1008.py": {
       "category": "rule_semantics",
       "operations": [
         "source-record"
       ],
-      "rationale": "Pin the EC Chaos Rhino height to the matching provisional evidence document.",
+      "rationale": "Describe the December catalog status without modifying its existing source or geometry digest.",
       "selected_families": [],
-      "source_obligation": "Keep the stock raised-launcher variant distinct and retain measured dimensions and uncertainty.",
-      "unchanged_work": "Catalog dimensions, model identity, movement and transport rules and lookup algorithm are unchanged."
+      "source_obligation": "EC v1008 000004093 and Core 18. Describe the December catalog status without modifying its existing source or geometry digest.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
     },
-    "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-v925.json": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
       "category": "rule_semantics",
       "operations": [
-        "ec-court-export-source-fixtures"
+        "source-record"
       ],
-      "rationale": "Preserve the original v925 export byte for byte for historical roster assertions.",
+      "rationale": "Expose the reviewed EC Rhino and hull through the ordinary Court roster selector while retaining separate historical roster bytes.",
       "selected_families": [],
-      "source_obligation": "Regression obligation \u2014 Preserve the original v925 export byte for byte for historical roster assertions.",
-      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
+      "source_obligation": "EC v1008 000004093 and Core 18. Expose the reviewed EC Rhino and hull through the ordinary Court roster selector while retaining separate historical roster bytes.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
     },
-    "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py": {
+    "tests/code_quality/test_generated_faction_docs.py": {
       "category": "rule_semantics",
       "operations": [
-        "court-spectacle-test-court-spectacle-baseline"
+        "skulls-exact-source-and-native-qualification",
+        "speedup-test-admission"
       ],
-      "rationale": "Use the original Court fixture for the historical repricing and variant checks.",
+      "rationale": "Verify the new EC unit tally, supported group and explicit geometry limits in the generated guide.",
       "selected_families": [],
-      "source_obligation": "Regression obligation \u2014 Use the original Court fixture for the historical repricing and variant checks.",
-      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
+      "source_obligation": "EC v1008 000004093 and Core 18. Verify the new EC unit tally, supported group and explicit geometry limits in the generated guide.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
+    },
+    "tests/factions/emperors_children/december_muster.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue9-ec-muster-and-card-tests"
+      ],
+      "rationale": "Use the standard December Court transport catalog exactly once in the existing Rapid fixtures.",
+      "selected_families": [],
+      "source_obligation": "EC v1008 000004093 and Core 18. Use the standard December Court transport catalog exactly once in the existing Rapid fixtures.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
     },
     "tests/factions/emperors_children/integration/test_december_court_export.py": {
       "category": "rule_semantics",
       "operations": [
         "queue9-ec-muster-and-card-tests"
       ],
-      "rationale": "Validate v1008 costs, model equipment and capacity using explicit test manifests.",
+      "rationale": "Check the actual import of the Court export with no passengers and synthetic capacity and altered card controls.",
       "selected_families": [],
-      "source_obligation": "Regression obligation \u2014 Validate v1008 costs, model equipment and capacity using explicit test manifests.",
-      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
+      "source_obligation": "EC v1008 000004093 and Core 18. Check the actual import of the Court export with no passengers and synthetic capacity and altered card controls.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
     },
-    "tests/factions/emperors_children/unit/test_lord_of_the_host_formation.py": {
+    "tests/rules/section18/test_terminal_removal.py": {
       "category": "rule_semantics",
       "operations": [
-        "december-ec-admission-leaders-and-targets-regression"
+        "terminal-transport-cargo-tests"
       ],
-      "rationale": "Verify the personal deployment grants and leading-only Lethal Hits profiles against actual attachments.",
+      "rationale": "Check the occupied pending boundary, other carrier preservation, terminal retirement and stale input rejection.",
       "selected_families": [],
-      "source_obligation": "Regression obligation \u2014 Verify the personal deployment grants and leading-only Lethal Hits profiles against actual attachments.",
-      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
+      "source_obligation": "EC v1008 000004093 and Core 18. Check the occupied pending boundary, other carrier preservation, terminal retirement and stale input rejection.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
     },
-    "tests/integration/test_court_of_slaughter_anvanth_army_lists.py": {
+    "tools/emperors_children_support_report.py": {
       "category": "rule_semantics",
       "operations": [
-        "ec-court-export-source-fixtures"
+        "ec-current-source-exact-07",
+        "queue9-ec-december-report"
       ],
-      "rationale": "Pin the old paired fixture in the inactive legacy module without changing its quarantine.",
+      "rationale": "Distinguish reviewed EC datasheet abilities from the limits of the provisional physical envelope.",
       "selected_families": [],
-      "source_obligation": "Regression obligation \u2014 Pin the old paired fixture in the inactive legacy module without changing its quarantine.",
-      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
-    },
-    "tests/rules/section03/test_solid_endpoint_separation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "solid-endpoint-separation-regression"
-      ],
-      "rationale": "Exercise strict separation boundaries, exact fallback, offsets and the first vertical blocker.",
-      "selected_families": [],
-      "source_obligation": "Regression obligation \u2014 Exercise strict separation boundaries, exact fallback, offsets and the first vertical blocker.",
-      "unchanged_work": "Only regression fixtures or assertions change here. No registered measurement case, sample count or driver changes."
+      "source_obligation": "EC v1008 000004093 and Core 18. Distinguish reviewed EC datasheet abilities from the limits of the provisional physical envelope.",
+      "unchanged_work": "No change to dice, placement geometry, replay validation or any performance budget. Existing passenger resolution precedes physical departure."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bb819a70d68885981ade33dc987e152f58a0efa10a65326b4cd40d7e4933539a"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:220e5ff5e662dc5c9b59dfff7c5a469db173f5f2b4747f19c546609000ab1fa3"
 }
