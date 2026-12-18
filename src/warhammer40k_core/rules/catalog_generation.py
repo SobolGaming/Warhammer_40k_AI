@@ -128,6 +128,9 @@ from warhammer40k_core.rules.data_package import CatalogVersion, DataPackageId
 from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRError, RuleIRPayload
 from warhammer40k_core.rules.source_catalog import SourceArtifactHash
 from warhammer40k_core.rules.source_overlay import OverlaySourceArtifact
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    aeldari_acrobatic_detachments as _aeldari_acrobatic,
+)
 from warhammer40k_core.rules.source_patch import PatchedSourceArtifact
 from warhammer40k_core.rules.wahapedia_schema import NormalizedSourceRow, WahapediaJsonArtifact
 from warhammer40k_core.rules.weapon_profile_names import WEAPON_PROFILE_SUFFIX_RE
@@ -1013,6 +1016,10 @@ def _detachment_from_row(row: NormalizedSourceRow) -> DetachmentDefinition:
         ),
         stratagem_ids=_required_split_field(row=row, column_name="stratagem_ids", allow_empty=True),
         source_ids=_source_ids_from_row(row),
+        construction_constraints=_aeldari_acrobatic.construction_constraints_for(
+            faction_id=_required_field(row=row, column_name="faction_id"),
+            detachment_id=row.source_row_id,
+        ),
     )
 
 

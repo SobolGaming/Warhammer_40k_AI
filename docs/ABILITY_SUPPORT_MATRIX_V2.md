@@ -27,12 +27,12 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Family | Placeholder | Partial | Implemented |
 | --- | ---: | ---: | ---: |
 | Faction | 5 | 23 | 0 |
-| Detachment | 203 | 41 | 22 |
+| Detachment | 202 | 41 | 23 |
 
 | Faction | Faction semantic status | Placeholder detachments | Partial detachments | Implemented detachments |
 | --- | --- | ---: | ---: | ---: |
 | Orks | `partial` | 9 | 2 | 1 |
-| Aeldari | `partial` | 13 | 0 | 2 |
+| Aeldari | `partial` | 12 | 0 | 3 |
 | Drukhari | `partial` | 9 | 0 | 0 |
 | Tyranids | `partial` | 8 | 2 | 0 |
 | Genestealer Cults | `partial` | 7 | 2 | 0 |
@@ -194,7 +194,7 @@ Faction-specific Detachment Rule, Enhancement, and Stratagem rows are split into
 | Faction | Detachments | Implemented | Partial | Source-only | Executable exact rules | File |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Orks | 12 | 1 | 0 | 11 | 14 | [orks](factions/orks.md) |
-| Aeldari | 15 | 2 | 0 | 13 | 18 | [aeldari](factions/aeldari.md) |
+| Aeldari | 15 | 3 | 0 | 12 | 24 | [aeldari](factions/aeldari.md) |
 | Drukhari | 9 | 0 | 0 | 9 | 1 | [drukhari](factions/drukhari.md) |
 | Tyranids | 10 | 0 | 0 | 10 | 3 | [tyranids](factions/tyranids.md) |
 | Genestealer Cults | 9 | 0 | 0 | 9 | 3 | [genestealer-cults](factions/genestealer-cults.md) |
@@ -489,7 +489,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `descriptor:prebattle:scouts` | Scouts |
 | `descriptor:reserve-declaration:deep-strike` | Deep Strike |
 | `descriptor:shooting-target:lone-operative` | Lone Operative |
-| `generic:rule-ir` | A Trophy for the Throne<br>ABSOLUTE SENSORY OVERLOAD<br>AGONISED CACOPHONY<br>ARCHAGONISTS<br>ARMOUR OF ABHORRENCE<br>Aggressive Disembarkation<br>Apoplectic Clarity<br>Apoplectic Frenzy<br>Archslaughterer<br>Aspire to Infamy<br>BINDING SHADOW<br>Battle-lust<br>Berzerker's Wrath<br>Bilious Blessing<br>Blood Offering<br>CALL DAT DAKKA?<br>CAPRICIOUS REACTIONS<br>CATALYTIC STIMULUS<br>CEASELESS ONSLAUGHT<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>COMBAT STIMMS<br>CONTEMPTUOUS DISREGARD<br>CRUEL BLADESMAN<br>CRUEL RAIDERS<br>CUT DOWN THE WEAK<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DARK VIGOUR<br>DEATH DENIED<br>DEATH ECSTASY<br>DEFT PARRY<br>DELIGHT IN AGONY<br>DELIRIUM UNMADE<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Daemonic Resistance<br>Daemonic Strength<br>Denizens of the Warp<br>Draught of Terror<br>EMBRACE THE PAIN<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FATEBORNE NIGHTMARES<br>FOOLS' FLIGHT<br>Fluxmaster<br>Focused Ferocity<br>Frenzied Resilience<br>From Beyond the Veil<br>Fury Unleashed<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>Goaded to Fury<br>HONOUR IS FOR FOOLS<br>HONOUR THE PRINCE<br>HUGE SHOW-OFFS<br>Hack and Slash<br>Horrifying Violence<br>INCESSANT VIOLENCE<br>INTOXICATED BY TRIUMPH<br>Immortal Fury<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>MARTIAL PERFECTION<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>OVERWHELMING EXCESS<br>One Head Looks Back<br>Outcast Ambush<br>PHANTASMAL LONGING<br>POSSESSIVE MANIA<br>PRIDEFUL SUPERIORITY<br>PROTECTION OF THE DARK PRINCE<br>PSYCHEDELIC SOULFLAME<br>Pirates' Due<br>Punish the Craven<br>ROT AND RENEWAL<br>Rapid Manifestation<br>SEEPING VIRULENCE<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Scorn the Witch<br>Skirling Magicks<br>Smash Through<br>Smokescreen<br>Soulseeing<br>Soulstain Made Manifest<br>TERRIFYING SPECTACLE<br>Terror of Khorne<br>The Realm of Chaos<br>Trail of Destruction<br>UNBOUND ARROGANCE<br>UNSHAKEABLE OPPONENTS<br>Unrelenting Advance<br>VIOLENT EXCESS<br>Vengeful Sorrow<br>WARP PLUNGE<br>WRATH UNDENIABLE<br>Warp Stalkers<br>Warp Surge<br>Warp-Riders<br>Wrath Beyond Reason |
+| `generic:rule-ir` | A Trophy for the Throne<br>ABSOLUTE SENSORY OVERLOAD<br>AGONISED CACOPHONY<br>ARCHAGONISTS<br>ARMOUR OF ABHORRENCE<br>Aggressive Disembarkation<br>Apoplectic Clarity<br>Apoplectic Frenzy<br>Archslaughterer<br>Aspire to Infamy<br>BINDING SHADOW<br>Battle-lust<br>Berzerker's Wrath<br>Bilious Blessing<br>Blood Offering<br>CALL DAT DAKKA?<br>CAPRICIOUS REACTIONS<br>CATALYTIC STIMULUS<br>CEASELESS ONSLAUGHT<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>COMBAT STIMMS<br>CONTEMPTUOUS DISREGARD<br>CRUEL BLADESMAN<br>CRUEL RAIDERS<br>CUT DOWN THE WEAK<br>Call to Murder<br>Captivating Performance<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DARK VIGOUR<br>DEATH DENIED<br>DEATH ECSTASY<br>DEFT PARRY<br>DELIGHT IN AGONY<br>DELIRIUM UNMADE<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Daemonic Resistance<br>Daemonic Strength<br>Denizens of the Warp<br>Draught of Terror<br>EMBRACE THE PAIN<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FATEBORNE NIGHTMARES<br>FOOLS' FLIGHT<br>Fluxmaster<br>Focused Ferocity<br>Frenzied Resilience<br>From Beyond the Veil<br>Fury Unleashed<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>Goaded to Fury<br>HONOUR IS FOR FOOLS<br>HONOUR THE PRINCE<br>HUGE SHOW-OFFS<br>Hack and Slash<br>Horrifying Violence<br>INCESSANT VIOLENCE<br>INTOXICATED BY TRIUMPH<br>Immortal Fury<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>MARTIAL PERFECTION<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>OVERWHELMING EXCESS<br>One Head Looks Back<br>Outcast Ambush<br>PHANTASMAL LONGING<br>POSSESSIVE MANIA<br>PRIDEFUL SUPERIORITY<br>PROTECTION OF THE DARK PRINCE<br>PSYCHEDELIC SOULFLAME<br>Phantasmal Mirage<br>Pirates' Due<br>Presaged Rehearsal<br>Punish the Craven<br>ROT AND RENEWAL<br>Rapid Manifestation<br>SEEPING VIRULENCE<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Scorn the Witch<br>Skirling Magicks<br>Smash Through<br>Smokescreen<br>Soulseeing<br>Soulstain Made Manifest<br>TERRIFYING SPECTACLE<br>Terror of Khorne<br>The Realm of Chaos<br>Trail of Destruction<br>UNBOUND ARROGANCE<br>UNSHAKEABLE OPPONENTS<br>Unrelenting Advance<br>VIOLENT EXCESS<br>Vengeful Sorrow<br>WARP PLUNGE<br>WRATH UNDENIABLE<br>Warp Stalkers<br>Warp Surge<br>Warp-Riders<br>Wrath Beyond Reason |
 | `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:infernal-puppeteer:selected-to-shoot` | Selected To Shoot |
 | `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:neverblade:hit-roll` | Hit Roll |
 | `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:neverblade:melee-profile` | Melee Profile |
@@ -564,6 +564,9 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `warhammer_40000_11th:aeldari:detachment:corsair_coterie:relentless_raiders` | Relentless Raiders |
 | `warhammer_40000_11th:aeldari:detachment:corsair_coterie:void_thieves` | Void Thieves |
 | `warhammer_40000_11th:aeldari:path_of_the_outcast:far_reaching_doom:selected_shooting_unit` | Far-reaching Doom |
+| `warhammer_40000_11th:aeldari:twilight_flickers:dance_of_distortion:stealth` | Stealth |
+| `warhammer_40000_11th:aeldari:twilight_flickers:prelude_performer` | Prelude Performer |
+| `warhammer_40000_11th:aeldari:twilight_flickers:shadowfall_masks` | Shadowfall Masks |
 | `warhammer_40000_11th:astra_militarum:army_rule:voice_of_command` | Voice of Command |
 | `warhammer_40000_11th:astra_militarum:army_rule:voice_of_command:battle-shock` | Voice of Command |
 | `warhammer_40000_11th:astra_militarum:army_rule:voice_of_command:movement` | Voice of Command - Move! Move! Move! |

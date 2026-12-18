@@ -99,6 +99,9 @@ AELDARI_DETACHMENT_RULE_RUNTIME_CONSUMER_IDS_BY_DETACHMENT_ID = {
     "path-of-the-outcast": (
         "warhammer_40000_11th:aeldari:path_of_the_outcast:far_reaching_doom:selected_shooting_unit",
     ),
+    "twilight-flickers": (
+        "warhammer_40000_11th:aeldari:twilight_flickers:dance_of_distortion:stealth",
+    ),
 }
 AELDARI_BATTLE_FOCUS_RUNTIME_CONSUMER_IDS = (
     "warhammer_40000_11th:aeldari:army_rule:fade_back",

@@ -105,9 +105,9 @@ def test_faction_support_renderer_preserves_section_order() -> None:
     assert "Corsair Coterie — Relentless Raiders" in aeldari
     assert "Armoured Warhost — Skilled Crews" in aeldari
     assert "15 detachments, 52 Enhancements, and 78 Stratagems" in aeldari
-    assert "| Detachment rules | 15 | 2 | 0 | 13 |" in aeldari
-    assert "| Enhancements | 52 | 6 | 0 | 46 |" in aeldari
-    assert "| Stratagems | 78 | 9 | 0 | 69 |" in aeldari
+    assert "| Detachment rules | 15 | 3 | 0 | 12 |" in aeldari
+    assert "| Enhancements | 52 | 8 | 0 | 44 |" in aeldari
+    assert "| Stratagems | 78 | 12 | 0 | 66 |" in aeldari
     assert "https://39k.pro/faction/-utUCEwvtbI" in aeldari
     assert aeldari.count("https://39k.pro/detachment/") == 15
     assert "Guileful Strategist" not in aeldari
