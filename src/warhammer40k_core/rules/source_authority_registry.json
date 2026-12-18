@@ -2891,6 +2891,116 @@
           "row_id": "faction-app:chaos-daemons:datasheet:pink-horrors:app-data-1008",
           "source_observation_sha256": "333bd34f2ce2cd3ce9d2d48435e5b72350f9d372a6a1f0f24ccdc12000303669",
           "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/pink-horrors"
+        },
+        {
+          "audit_id": "december-v1008-blood-legions-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:33:10.986Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:blood-legions:detachment:khorne-daemonkin:app-data-1008",
+          "source_observation_sha256": "362b78fe7cc519dba0b1f6a21da1eb7b40a29956de429014b0a885c15aaf649e",
+          "source_url": "https://www.40k.app/1008/factions/blood-legions/detachments/khorne-daemonkin"
+        },
+        {
+          "audit_id": "december-v1008-blood-legions-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:33:11.369Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:blood-legions:army-rules:app-data-1008",
+          "source_observation_sha256": "df34d8f4de6fe440a0686a36bbf8d8e649abe7d1c0028bade4d2f836dd0de4a3",
+          "source_url": "https://www.40k.app/1008/factions/blood-legions/army-rules"
+        },
+        {
+          "audit_id": "december-v1008-blood-legions-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:33:13.054Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:blood-legions:datasheet:bloodcrushers:app-data-1008",
+          "source_observation_sha256": "13f982c203b761112955cbb9ccbf2e99c2139c12579fe6d77f82bca05316fe47",
+          "source_url": "https://www.40k.app/1008/factions/blood-legions/units/bloodcrushers"
+        },
+        {
+          "audit_id": "december-v1008-blood-legions-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:33:14.510Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:blood-legions:datasheet:bloodletters:app-data-1008",
+          "source_observation_sha256": "501048653f654c87b513c4cc44979f9535a7fc9fca22386bff7e87a6f0f5112d",
+          "source_url": "https://www.40k.app/1008/factions/blood-legions/units/bloodletters"
+        },
+        {
+          "audit_id": "december-v1008-blood-legions-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:33:15.968Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:blood-legions:datasheet:bloodthirster:app-data-1008",
+          "source_observation_sha256": "bc226c160356d000cb3af8b7450c1adf54448367249f6fe108ab5546a5761cac",
+          "source_url": "https://www.40k.app/1008/factions/blood-legions/units/bloodthirster"
+        },
+        {
+          "audit_id": "december-v1008-blood-legions-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:33:18.417Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:blood-legions:datasheet:flesh-hounds:app-data-1008",
+          "source_observation_sha256": "6689b565be31f43460e55561c62f225833f6613b1ec76e44bef8d9a5972d0a5b",
+          "source_url": "https://www.40k.app/1008/factions/blood-legions/units/flesh-hounds"
+        },
+        {
+          "audit_id": "december-v1008-blood-legions-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:33:21.466Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:blood-legions:datasheet:skarbrand:app-data-1008",
+          "source_observation_sha256": "5f319a2a3b58557821538775c243ed5cc38acba4b9630b7c22b196a8914e176b",
+          "source_url": "https://www.40k.app/1008/factions/blood-legions/units/skarbrand"
+        },
+        {
+          "audit_id": "december-v1008-we-wave2-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:39:40.412Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:chaos-terminators:app-data-1008",
+          "source_observation_sha256": "c1cd3bb99375ac80a9e3697385002521ffface5410e8cdc3a6228bcb35c13db1",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/chaos-terminators"
+        },
+        {
+          "audit_id": "december-v1008-we-wave2-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:39:55.679Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:detachment:butchers-of-khorne:app-data-1008",
+          "source_observation_sha256": "97a2633aae4c02d047d2f47e5f4f58d2eaa08abeea409f5d3939565244dfc54f",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/detachments/butchers-of-khorne"
+        },
+        {
+          "audit_id": "december-v1008-we-wave2-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:39:36.314Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:master-of-executions:app-data-1008",
+          "source_observation_sha256": "4d383db9f66e4cc9ba019148a2b45bc5316c006c3d88b67206a75f288c22a4ab",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/master-of-executions"
+        },
+        {
+          "audit_id": "december-v1008-we-wave2-2026-12-16",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-16T11:39:44.756Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:world-eaters:datasheet:helbrute:app-data-1008",
+          "source_observation_sha256": "e7c1df99f158155d727c3b42b319891b56290a93b45074c1afa60551d071d415",
+          "source_url": "https://www.40k.app/1008/factions/world-eaters/units/helbrute"
         }
       ],
       "corpus": "matched_play_factions_detachments_datasheets",
@@ -3084,6 +3194,49 @@
           "catalog_sha256": "22cbd8938b182a7b0e2884046678763bc21fe72522f47fd395d7b032208b64f4",
           "namespace": "core-v2-reviewed-app-mirror",
           "package_name": "reviewed-december-v1008-daemons-pink-horrors",
+          "version": "app-data-1008-observed-2026-12-16"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:blood-legions:army-rules",
+            "faction-app:blood-legions:datasheet:bloodcrushers",
+            "faction-app:blood-legions:datasheet:bloodletters",
+            "faction-app:blood-legions:datasheet:bloodthirster",
+            "faction-app:blood-legions:datasheet:flesh-hounds",
+            "faction-app:blood-legions:datasheet:skarbrand",
+            "faction-app:blood-legions:detachment:khorne-daemonkin"
+          ],
+          "catalog_sha256": "970bc6c75ed3e91e644839ee593e7b16852657578c8379fd74274c78d7c06265",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "december-v1008-blood-legions",
+          "version": "app-data-1008-observed-2026-12-16"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:world-eaters:datasheet:chaos-terminators",
+            "faction-app:world-eaters:detachment:butchers-of-khorne"
+          ],
+          "catalog_sha256": "7ca0282f659b4be82f8fe7e4615c04f37ec84e57e655a46126c0425331342469",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "december-v1008-we-butchers",
+          "version": "app-data-1008-observed-2026-12-16"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:world-eaters:datasheet:master-of-executions"
+          ],
+          "catalog_sha256": "c7d1c766e74547576c49dcb6b151903f922aaac9d2a434201afcc67ee4bb8771",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "december-v1008-we-master-of-executions",
+          "version": "app-data-1008-observed-2026-12-16"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:world-eaters:datasheet:helbrute"
+          ],
+          "catalog_sha256": "1d6d79925479313daeceb4f6244b1f9e28bf5d4239cab04d8c76b3fadda39208",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "december-v1008-we-helbrute",
           "version": "app-data-1008-observed-2026-12-16"
         }
       ]

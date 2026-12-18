@@ -201,7 +201,7 @@ def cult_deployment_pose(index: int, player: str, model: str, *, forward: bool) 
     return _pose(index, player, model)
 
 
-def _titanic_pose(index: int, player: str, model: str) -> Pose:
+def cult_titanic_pose(index: int, player: str, model: str) -> Pose:
     # The provisional 7.5 by 5 inch footprint extends 3.75 inches to the right.
     edge = 4.4 + 3.75
     if ":khorne-lord-of-skulls:" in model:
@@ -250,7 +250,7 @@ def play_cult(
                 deployment_placement_payload_for_request(
                     session.lifecycle,
                     request=request,
-                    pose_factory=_titanic_pose
+                    pose_factory=cult_titanic_pose
                     if titanic
                     else lambda i, p, m: cult_deployment_pose(i, p, m, forward=forward),
                 )

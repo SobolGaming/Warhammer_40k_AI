@@ -1,0 +1,102 @@
+{
+  "policy": "rules-engine-performance-v3",
+  "family": "setup",
+  "workload_id": "order101-failed-setup-restore-view-replay-v1",
+  "base_revision": "c343c5b43614dfe6b2c42a50818c38dbdf8d98d1",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b64a1e996659de1658e4b8e17bc1813c0b834d2ced172fb8ea0cea154fad98e1",
+  "head_input_digest": "68f4df11e80b79f8ff1ff13ead8aeb8cadc635b2227af31e5399da3dbdf17b4b",
+  "budget_profile": "current-change-relative-v1",
+  "historical_failures": [],
+  "base": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c139c8bdc39f37182b4576e6ea98460087b13c38b18527e4be47be538956e75f",
+    "host": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpus": 9,
+      "memory_bytes": 10451402752,
+      "python": "3.14.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "role": "provisional"
+    },
+    "samples": {
+      "cargo-5": [
+        0.9112475090005319,
+        1.1682992130008643,
+        0.7794176550014527,
+        1.228019434005546,
+        0.8394409009997617,
+        1.0387009229962132,
+        0.7026868339962675
+      ],
+      "cargo-100": [
+        0.8268758970007184,
+        0.9726571620049071,
+        1.0726340460023494,
+        1.1125785730037023,
+        0.8836526840022998,
+        0.9798725300061051,
+        0.7873314620010206
+      ],
+      "loaded-deep-strike": [
+        1.4036193109932356,
+        1.4115890149987536,
+        1.2815660039996146,
+        1.2471195379985147,
+        1.421255322995421,
+        1.4297003289975692,
+        1.4092884129931917
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "fixture_sha256": "2604cfcb3fa7fdaccb05986da81357ea542b20584b311f33a9ed8722278d43a6",
+    "workload_sha256": "aa2a5bdaaaf26d8746cb800c482e3403092d7fa37741809abe5caba1741b6069"
+  },
+  "head": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b64a1e996659de1658e4b8e17bc1813c0b834d2ced172fb8ea0cea154fad98e1",
+    "host": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpus": 9,
+      "memory_bytes": 10451402752,
+      "python": "3.14.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "role": "provisional"
+    },
+    "samples": {
+      "cargo-5": [
+        0.9361419319975539,
+        1.1624430689989822,
+        0.7373002820022521,
+        0.9621678859984968,
+        0.8337394699992728,
+        1.009657706003054,
+        0.6834506899976986
+      ],
+      "cargo-100": [
+        0.7172729619996971,
+        0.9383563119990868,
+        0.7175283250035136,
+        1.1379885650021606,
+        0.7194500640034676,
+        0.9018930270030978,
+        0.6898291879988392
+      ],
+      "loaded-deep-strike": [
+        1.352556892001303,
+        1.3219970830032253,
+        1.3031468890039832,
+        1.061592442994879,
+        1.0303238359992974,
+        1.3419511590036564,
+        1.4982873639964964
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "fixture_sha256": "2604cfcb3fa7fdaccb05986da81357ea542b20584b311f33a9ed8722278d43a6",
+    "workload_sha256": "aa2a5bdaaaf26d8746cb800c482e3403092d7fa37741809abe5caba1741b6069"
+  }
+}

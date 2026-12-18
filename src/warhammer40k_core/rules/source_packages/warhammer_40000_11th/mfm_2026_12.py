@@ -65,8 +65,29 @@ def source_package() -> MfmSourcePackage:
 
 
 @cache
-def roster_catalog(name: str) -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]:
-    """Use reviewed faction extensions for the ordinary December entry points."""
+def roster_catalog(
+    name: str, *, detachment_id: str | None = None
+) -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]:
+    """Only admitted geometry records are present. Mustering does not establish fieldability."""
+    if "army-list-" + name not in _ROSTER_DIGESTS:
+        raise SourcePackageArtifactError("A roster catalog is required.")
+    if detachment_id is not None:
+        from . import world_eaters_butchers_v1008 as butchers
+        from .world_eaters_daemonkin_v1008 import DETACHMENT, with_daemonkin
+        from .world_eaters_helbrute_v1008 import with_warband
+
+        supplements = {
+            ("berzerkers", "berzerker-warband"): with_warband,
+            ("vehicle-zerkers", "berzerker-warband"): with_warband,
+            ("berzerkers", butchers.DETACHMENT): butchers.with_butchers,
+            ("vehicle-zerkers", butchers.DETACHMENT): butchers.with_butchers,
+            ("berzerkers", DETACHMENT): with_daemonkin,
+            ("vehicle-zerkers", DETACHMENT): with_daemonkin,
+        }
+        compose = supplements.get((name, detachment_id))
+        if compose is None:
+            raise SourcePackageArtifactError("No December detachment supplement for this roster.")
+        return compose(roster_catalog(name))
     original = retained_roster_catalog(name)
     if name == "court-of-slaughter":
         from .ec_rhino_v1008 import with_rhino

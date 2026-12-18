@@ -1,0 +1,112 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-we-wave2-2026-12-16",
+  "audit_schema": "core-v2-faction-source-audit-v2",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nChaos Terminators\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nWorld Eaters Terminator Champion 40mm\n\nInvulnerable save: 4+\n\n7\"\n6\n2+\n3\n6+\n1\nWorld Eaters Terminator 40mm\n\nInvulnerable save: 4+\n\n7\"\n6\n2+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHeavy flamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n5\n-1\n1\nReaper autocannon\nDEVASTATING WOUNDS\nRAPID FIRE 2\nSUSTAINED HITS 1\n36\"\n4\n4+\n7\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nChainfist\nANTI-VEHICLE 3+\n3\n4+\n8\n-3\n2\nPaired accursed weapons\nTWIN-LINKED\n5\n3+\n5\n-2\n1\nPower fist\n3\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nINFANTRY\nKHORNE\nTERMINATOR\nTERMINATOR SQUAD\nCOSTS\n5 models\n175 pts\n10 models\n350 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Terminator Champion\n4-9 Chaos Terminators\n\nEvery model is equipped with: combi-bolter; accursed weapon.\n\nWARGEAR OPTIONS\nFor every 5 models in this unit, 1 Chaos Terminator\u2019s combi-bolter can be replaced with one of the following: \u25e6 1 heavy flamer \u25e6 1 reaper autocannon\nAny number of models can each have their combi-bolter replaced with 1 combi-weapon.\nFor every 5 models in this unit, 1 model\u2019s combi-bolter and accursed weapon can be replaced with 1 paired accursed weapons.\nFor every 5 models in this unit, up to 3 models can each have their accursed weapon replaced with 1 power fist.\nFor every 5 models in this unit, 1 model\u2019s accursed weapon can be replaced with 1 chainfist.\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nBloody Fury\n\nThis unit\u2019s ranged attacks that target the closest eligible target can re-roll hit rolls. When this unit declares a charge, you can use this part of this ability. If you do: This unit can re-roll that charge roll. This unit must end that charge move engaged with the closest charge target.\n\nSTATS\n22%\nof World Eaters lists, 1.4 per list\n#14\nmost-taken in faction\n24%\nfrom 23% since last update\nIN ARMY LISTS\nPopular detachments\nBUTCHERS OF KHORNE\nBERZERKER WARBAND\nKHORNE DAEMONKIN\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nANGRON\nKH\u00c2RN THE BETRAYER\nCHAOS RHINO",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "World Eaters Terminator Champion 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "World Eaters Terminator Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "World Eaters Terminator 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "World Eaters Terminator",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:chaos-terminators:app-data-1008",
+      "observed_at": "2026-12-16T11:39:40.412Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nWorld Eaters Terminator Champion 40mm\n\nInvulnerable save: 4+\n\n7\"\n6\n2+\n3\n6+\n1\nWorld Eaters Terminator 40mm\n\nInvulnerable save: 4+\n\n7\"\n6\n2+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHeavy flamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n5\n-1\n1\nReaper autocannon\nDEVASTATING WOUNDS\nRAPID FIRE 2\nSUSTAINED HITS 1\n36\"\n4\n4+\n7\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nChainfist\nANTI-VEHICLE 3+\n3\n4+\n8\n-3\n2\nPaired accursed weapons\nTWIN-LINKED\n5\n3+\n5\n-2\n1\nPower fist\n3\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nINFANTRY\nKHORNE\nTERMINATOR\nTERMINATOR SQUAD\nCOSTS\n5 models\n175 pts\n10 models\n350 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Terminator Champion\n4-9 Chaos Terminators\n\nEvery model is equipped with: combi-bolter; accursed weapon.\n\nWARGEAR OPTIONS\nFor every 5 models in this unit, 1 Chaos Terminator\u2019s combi-bolter can be replaced with one of the following: \u25e6 1 heavy flamer \u25e6 1 reaper autocannon\nAny number of models can each have their combi-bolter replaced with 1 combi-weapon.\nFor every 5 models in this unit, 1 model\u2019s combi-bolter and accursed weapon can be replaced with 1 paired accursed weapons.\nFor every 5 models in this unit, up to 3 models can each have their accursed weapon replaced with 1 power fist.\nFor every 5 models in this unit, 1 model\u2019s accursed weapon can be replaced with 1 chainfist.\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nBloody Fury\n\nThis unit\u2019s ranged attacks that target the closest eligible target can re-roll hit rolls. When this unit declares a charge, you can use this part of this ability. If you do: This unit can re-roll that charge roll. This unit must end that charge move engaged with the closest charge target.\n\nSTATS\n22%\nof World Eaters lists, 1.4 per list\n#14\nmost-taken in faction\n24%\nfrom 23% since last update\nIN ARMY LISTS\nPopular detachments\nBUTCHERS OF KHORNE\nBERZERKER WARBAND\nKHORNE DAEMONKIN\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nANGRON\nKH\u00c2RN THE BETRAYER\nCHAOS RHINO",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:chaos-terminators",
+      "source_observation_sha256": "c1cd3bb99375ac80a9e3697385002521ffface5410e8cdc3a6228bcb35c13db1",
+      "source_title": "Chaos Terminators Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/chaos-terminators",
+      "transcription_sha256": "82410a61c08464dc7393c95e1838438227b046da0323326fa0bac225d2cb58d1"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "ae70c738671dbd0be4ccbc22eb9354423d9d552b9852499ea3f34586593e1329",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nDETACHMENTS\nButchers of Khorne\n1DP \u00b7 Take and Hold\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nADAMANTINE AVALANCHE\n\nAt the start of the Fight phase, if a friendly TERMINATOR SQUAD unit is engaged, make a Blessings of Khorne roll and use the results to activate one Blessing of Khorne. Until the end of the phase, that Blessing of Khorne is active for friendly TERMINATOR SQUAD units in addition to any other Blessings of Khorne that are currently active.\n\nENHANCEMENTS\nGORE-STAINED VETERANS (UPGRADE)\n20 pts\n\nTERMINATOR SQUAD unit only. This unit\u2019s melee attacks have +1 WS.\n\nSANCTIFIED IN SLAUGHTER (UPGRADE)\n15 pts\n\nTERMINATOR SQUAD unit only. This unit has +1 OC.\n\nSTRATAGEMS\nWRATH BEYOND REASON\nSHOOTING PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nYour opponent\u2019s Shooting Phase, when an enemy unit targets a friendly TERMINATOR SQUAD unit.\n\nEFFECT\n\nRanged attacks that target your unit have -1 D until that enemy unit has attacked.\n\n2\nFOCUSED FEROCITY\nFIGHT PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nFight phase, when a friendly TERMINATOR SQUAD unit is selected to fight.\n\nEFFECT\n\nYour unit\u2019s melee attacks have +1 A.\n\n1\nA TROPHY FOR THE THRONE\nFIGHT PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nFight phase, when a friendly TERMINATOR SQUAD unit is selected to fight.\n\nEFFECT\n\nYour unit\u2019s attacks that target a MONSTER/VEHICLE unit have +1 to wound rolls.\n\n1",
+      "completeness": "complete_page",
+      "content_kind": "detachment",
+      "geometry": [],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:detachment:butchers-of-khorne:app-data-1008",
+      "observed_at": "2026-12-16T11:39:55.679Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "Butchers of Khorne",
+      "operative_text": "Butchers of Khorne\n1DP \u00b7 Take and Hold\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nADAMANTINE AVALANCHE\n\nAt the start of the Fight phase, if a friendly TERMINATOR SQUAD unit is engaged, make a Blessings of Khorne roll and use the results to activate one Blessing of Khorne. Until the end of the phase, that Blessing of Khorne is active for friendly TERMINATOR SQUAD units in addition to any other Blessings of Khorne that are currently active.\n\nENHANCEMENTS\nGORE-STAINED VETERANS (UPGRADE)\n20 pts\n\nTERMINATOR SQUAD unit only. This unit\u2019s melee attacks have +1 WS.\n\nSANCTIFIED IN SLAUGHTER (UPGRADE)\n15 pts\n\nTERMINATOR SQUAD unit only. This unit has +1 OC.\n\nSTRATAGEMS\nWRATH BEYOND REASON\nSHOOTING PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nYour opponent\u2019s Shooting Phase, when an enemy unit targets a friendly TERMINATOR SQUAD unit.\n\nEFFECT\n\nRanged attacks that target your unit have -1 D until that enemy unit has attacked.\n\n2\nFOCUSED FEROCITY\nFIGHT PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nFight phase, when a friendly TERMINATOR SQUAD unit is selected to fight.\n\nEFFECT\n\nYour unit\u2019s melee attacks have +1 A.\n\n1\nA TROPHY FOR THE THRONE\nFIGHT PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nFight phase, when a friendly TERMINATOR SQUAD unit is selected to fight.\n\nEFFECT\n\nYour unit\u2019s attacks that target a MONSTER/VEHICLE unit have +1 to wound rolls.\n\n1",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 detachment page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:detachment:butchers-of-khorne",
+      "source_observation_sha256": "97a2633aae4c02d047d2f47e5f4f58d2eaa08abeea409f5d3939565244dfc54f",
+      "source_title": "Butchers of Khorne \u2013 World Eaters Detachment Rules & Stratagems | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/detachments/butchers-of-khorne",
+      "transcription_sha256": "2c4b23affcc49f25f1bf628b72f001ba4c6c458d63cb0659bf957a5256de19f5"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "42d9344798c0f359f2a3fb8338d7a0adf9ad0a12751450a929b64045eff8b239",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-world-eaters-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:world-eaters:datasheet:chaos-terminators",
+    "faction-app:world-eaters:detachment:butchers-of-khorne"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-12T17:13:22.738Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

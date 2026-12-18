@@ -48728,7 +48728,8 @@
         "test_horde_measures_individual_models_against_engaged_enemy",
         "test_redeploy_shares_three_choices_across_both_keywords",
         "test_shadow_requires_selection_and_rejects_own_shooting",
-        "test_vengeance_tracks_only_killer"
+        "test_vengeance_tracks_only_killer",
+        "test_fail_checks_friendly_titanic_distance_for_the_paid_unit"
       ],
       "families": [],
       "mandatory": true,
@@ -48791,7 +48792,8 @@
         "assert_exact_replay",
         "config_for_cult",
         "cult_deployment_pose",
-        "play_cult"
+        "play_cult",
+        "cult_titanic_pose"
       ],
       "families": [],
       "mandatory": true,
@@ -49669,7 +49671,8 @@
     },
     "queue7-december-ally-identity-and-conversion": {
       "paths": [
-        "src/warhammer40k_core/engine/datasheet_faction_access.py"
+        "src/warhammer40k_core/engine/datasheet_faction_access.py",
+        "src/warhammer40k_core/engine/faction_content/datasheet_faction_access.py"
       ],
       "owners": [
         "@module",
@@ -49682,7 +49685,11 @@
         "DetachmentAllyAccess.__post_init__",
         "DetachmentAllyAccess.admission_failures",
         "DetachmentAllyAccess.apply_validated_conversion",
-        "DetachmentAllyAccess.claims"
+        "DetachmentAllyAccess.claims",
+        "DetachmentAllyProvider",
+        "DetachmentAllyProvider.__post_init__",
+        "DetachmentAllyProvider.resolve",
+        "default_datasheet_faction_access_registry"
       ],
       "families": [
         "reconstruction",
@@ -50083,6 +50090,413 @@
         "_verify_profile",
         "generate",
         "main"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-daemonkin-selected-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/daemonkin.py"
+      ],
+      "owners": [
+        "@module",
+        "ally_access"
+      ],
+      "families": [
+        "reconstruction",
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-december-master-helper": {
+      "paths": [
+        "tests/factions/world_eaters/december_master.py"
+      ],
+      "owners": [
+        "@module",
+        "roster"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-bloodthirster-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_bloodthirster.py"
+      ],
+      "owners": [
+        "@module",
+        "_checkpoint",
+        "_completed_pool",
+        "_request",
+        "_shoot",
+        "test_bloodflail_critical_wound_and_missing_descriptor_rejection",
+        "test_bloodthirster_damage_threshold",
+        "test_damaged_bloodthirster_torrent_skips_hit_rolls"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-burning-roar-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_burning_roar.py"
+      ],
+      "owners": [
+        "@module",
+        "_request",
+        "_shooting",
+        "test_burning_roar_requires_gore_hound"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-butchers-fight-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_butchers_fight.py"
+      ],
+      "owners": [
+        "@module",
+        "active",
+        "authority",
+        "charge",
+        "choose",
+        "configuration",
+        "drive",
+        "expiry",
+        "finish",
+        "living_squad",
+        "opening",
+        "stack",
+        "state_of",
+        "test_butchers_avalanche_and_focused_ferocity",
+        "test_december_sanctified_in_slaughter_objective",
+        "test_december_terminators_declare_deep_strike_once",
+        "test_december_trophy_wounds_vehicle",
+        "test_december_veterans_committed_weapon_skill",
+        "test_december_wrath_against_forgefiend",
+        "verify"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-fail-reroll-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_fail_reroll.py"
+      ],
+      "owners": [
+        "@module",
+        "_checkpoint",
+        "_first_hit",
+        "test_fail_near_friendly_monster_can_keep_or_reroll_a_non_one"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-helbrute-fight-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_helbrute_fight.py"
+      ],
+      "owners": [
+        "@module",
+        "_duel",
+        "_request",
+        "test_stock_multi_melta_half_range",
+        "test_stock_walkers_exchange_close_combat_attacks"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-master-axe-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_master_axe.py"
+      ],
+      "owners": [
+        "@module",
+        "duel",
+        "test_attached_master_axe_against_solo_character"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-shadow-prevention-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_shadow_prevention.py"
+      ],
+      "owners": [
+        "@module",
+        "_checkpoint",
+        "_declare",
+        "_resolve",
+        "test_shadow_friendly_monster_range_and_prevention"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-skarbrand-fight-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_skarbrand_fight.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_mode",
+        "_declare",
+        "_fight",
+        "_request",
+        "pre_activation",
+        "test_skarbrand_damaged_strike_budget_and_replay",
+        "test_skarbrand_damaged_sweep_budget_and_replay"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-terminator-arrival-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_terminator_arrival.py"
+      ],
+      "owners": [
+        "@module",
+        "action",
+        "arrival",
+        "configuration",
+        "pose",
+        "state_of",
+        "test_ordinary_terminator_arrivals"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-terminator-shooting-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_terminator_shooting.py"
+      ],
+      "owners": [
+        "@module",
+        "choose",
+        "configuration",
+        "fixture",
+        "obj",
+        "test_terminator_rapid_fire",
+        "test_terminator_torrent"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-blood-tithe-occurrences-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_blood_tithe_occurrences.py"
+      ],
+      "owners": [
+        "@module",
+        "_preview",
+        "_request",
+        "battle",
+        "test_committed_split_attack_once_per_enemy_rules_unit",
+        "test_forged_prior_cannot_suppress_a_roll",
+        "test_missing_or_mismatched_authority_rejected",
+        "test_scoped_receipts",
+        "test_victim_cannot_claim_destroyer_authority"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-blood-legions-catalog-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_blood_legions_catalog.py"
+      ],
+      "owners": [
+        "@module",
+        "Review",
+        "Review.muster",
+        "Review.reject",
+        "_equipped",
+        "_request",
+        "_review",
+        "review",
+        "test_access_bound_to_exact_owner_and_permission",
+        "test_actual_1005_and_wrong_bodyguard_rejected",
+        "test_axe_swap_is_atomic",
+        "test_damaged_scope_names_both_melee_modes_only",
+        "test_disciple_and_real_allies",
+        "test_expansion_cannot_be_selected_for_another_owner",
+        "test_hound_roles_and_provisional_geometry",
+        "test_muster_supplement_preserves_existing_faction_bindings",
+        "test_native_and_allied_records_cannot_substitute_even_with_daemonkin",
+        "test_only_authenticated_conversion_is_excluded",
+        "test_only_exact_detachment_and_identity",
+        "test_ordinary_exports_keep_their_identity",
+        "test_packaged_components_match_the_pinned_projection",
+        "test_player_list_import_checks_paid_costs_before_muster",
+        "test_real_allied_pricing_tiers_and_warlord_scope",
+        "test_standard_and_instrument_need_different_regular_bearers",
+        "test_unbound_candidate_rejected"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-blood-legions-sources-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_blood_legions_sources.py"
+      ],
+      "owners": [
+        "@module",
+        "_candidate",
+        "test_blood_legions_observation_ownership_and_december_permissions",
+        "test_distinct_ally_identities_profiles_and_equipment",
+        "test_faction_or_detachment_is_not_an_export",
+        "test_priced_native_daemon_in_mixed_catalog_is_rejected_at_muster",
+        "test_review_candidates_cannot_enter_exercise_rosters"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-butchers-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_butchers.py"
+      ],
+      "owners": [
+        "@module",
+        "test_optional_butchers_catalog",
+        "test_paid_muster_and_ineligible_target",
+        "test_two_original_observations_only"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-helbrute-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_helbrute.py"
+      ],
+      "owners": [
+        "@module",
+        "test_helbrute_source_scope",
+        "test_helbrute_stock"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-helbrute-melee-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_helbrute_melee.py"
+      ],
+      "owners": [
+        "@module",
+        "_swap",
+        "test_helbrute_melee_replacements"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-master-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_master.py"
+      ],
+      "owners": [
+        "@module",
+        "check",
+        "test_exact_master_source",
+        "test_master_admission"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-world-eaters-inventory-proof": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_december_world_eaters_inventory.py"
+      ],
+      "owners": [
+        "@module",
+        "_candidate",
+        "test_december_detachment_costs_and_roster_filters",
+        "test_december_native_cards_complete_the_mfm_inventory_without_admission"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-blood-legions-catalog-generation": {
+      "paths": [
+        "tools/generate_december_blood_legions.py"
+      ],
+      "owners": [
+        "@module",
+        "Candidate",
+        "CandidatePayload",
+        "Stock",
+        "Stock.base",
+        "Stock.key",
+        "_abilities",
+        "_capture",
+        "_damaged",
+        "_encode",
+        "_geometry",
+        "_models",
+        "_options",
+        "_project",
+        "_weapons",
+        "load_candidate",
+        "main"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-world-eaters-retained-observations": {
+      "paths": [
+        "data/source_audits/world_eaters_2026_12/blood-legions-catalog-v1008.json",
+        "data/source_audits/world_eaters_2026_12/blood-legions-v1008.json",
+        "data/source_audits/world_eaters_2026_12/world-eaters-wave2-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-december-disciple-deep-strike": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/khorne_daemonkin/enhancements.py"
+      ],
+      "owners": [
+        "@module",
+        "_disciple",
+        "runtime_contribution"
+      ],
+      "families": [
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-december-disciple-proof": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_december_disciple.py"
+      ],
+      "owners": [
+        "@module",
+        "_paid",
+        "test_paid_disciple_deep_strike_requires_eligible_bodyguard"
       ],
       "families": [],
       "mandatory": true,

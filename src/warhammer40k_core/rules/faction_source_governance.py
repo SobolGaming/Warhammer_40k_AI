@@ -244,6 +244,25 @@ def authorize_faction_observation(
         )
 
         audit = chaos_daemons_sources_v1008.source_audit(audit_id)
+    elif audit_id == "december-v1008-we-wave2-2026-12-16":
+        from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+            world_eaters_butchers_v1008,
+            world_eaters_helbrute_v1008,
+            world_eaters_master_v1008,
+        )
+
+        if row_id == world_eaters_helbrute_v1008.ROW:
+            audit = world_eaters_helbrute_v1008.source_audit()
+        elif row_id == world_eaters_master_v1008.ROW:
+            audit = world_eaters_master_v1008.source_audit()
+        else:
+            audit = world_eaters_butchers_v1008.source_audit()
+    elif audit_id == "december-v1008-blood-legions-2026-12-16":
+        from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+            world_eaters_daemonkin_v1008,
+        )
+
+        audit = world_eaters_daemonkin_v1008.source_audit()
     elif audit_id == "december-v1008-we-cult-2026-12-14":
         from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
 
