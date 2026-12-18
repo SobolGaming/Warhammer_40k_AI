@@ -1,0 +1,1444 @@
+{
+  "audit_sha256": "bfa28481e1524486b8caf8406f13acf43527b33aa0d737a1748fe771d6df502d",
+  "companion_sha256": "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c",
+  "gear": [
+    {
+      "name": "Accursed weapon",
+      "source_ids": [
+        "faction-app:world-eaters:datasheet:chaos-terminators",
+        "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6",
+        "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators"
+      ],
+      "wargear_id": "000002629:accursed-weapon",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -2,
+            "characteristic": "armor_penetration",
+            "final": -2,
+            "raw": -2,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 4
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [],
+          "name": "Accursed weapon",
+          "profile_id": "000002629:accursed-weapon:standard",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "weapon_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:world-eaters:datasheet:chaos-terminators",
+            "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+            "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chainfist",
+      "source_ids": [
+        "faction-app:world-eaters:datasheet:chaos-terminators",
+        "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6",
+        "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators"
+      ],
+      "wargear_id": "000002629:chainfist",
+      "weapon_profiles": [
+        {
+          "abilities": [
+            {
+              "ability_id": "anti-keyword:vehicle:3",
+              "ability_kind": "anti_keyword",
+              "condition": null,
+              "name": "Anti-Vehicle 3+",
+              "parameters": [
+                {
+                  "name": "keyword",
+                  "value": "VEHICLE"
+                },
+                {
+                  "name": "threshold",
+                  "value": 3
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -3,
+            "characteristic": "armor_penetration",
+            "final": -3,
+            "raw": -3,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 3
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 2
+          },
+          "keywords": [],
+          "name": "Chainfist",
+          "profile_id": "000002629:chainfist:standard",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 4,
+            "characteristic": "weapon_skill",
+            "final": 4,
+            "raw": 4,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:world-eaters:datasheet:chaos-terminators",
+            "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+            "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 8,
+            "characteristic": "strength",
+            "final": 8,
+            "raw": 8,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Combi-bolter",
+      "source_ids": [
+        "faction-app:world-eaters:datasheet:chaos-terminators",
+        "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6",
+        "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators"
+      ],
+      "wargear_id": "000002629:combi-bolter",
+      "weapon_profiles": [
+        {
+          "abilities": [
+            {
+              "ability_id": "rapid-fire:4",
+              "ability_kind": "rapid_fire",
+              "condition": null,
+              "name": "Rapid Fire 4",
+              "parameters": [
+                {
+                  "name": "value",
+                  "value": 4
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 2
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Rapid Fire"
+          ],
+          "name": "Combi-bolter",
+          "profile_id": "000002629:combi-bolter:standard",
+          "range_profile": {
+            "distance_inches": 24,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 4,
+            "characteristic": "ballistic_skill",
+            "final": 4,
+            "raw": 4,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:world-eaters:datasheet:chaos-terminators",
+            "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+            "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Combi-weapon",
+      "source_ids": [
+        "faction-app:world-eaters:datasheet:chaos-terminators",
+        "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6",
+        "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators"
+      ],
+      "wargear_id": "000002629:combi-weapon",
+      "weapon_profiles": [
+        {
+          "abilities": [
+            {
+              "ability_id": "anti-keyword:infantry:4",
+              "ability_kind": "anti_keyword",
+              "condition": null,
+              "name": "Anti-Infantry 4+",
+              "parameters": [
+                {
+                  "name": "keyword",
+                  "value": "INFANTRY"
+                },
+                {
+                  "name": "threshold",
+                  "value": 4
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            },
+            {
+              "ability_id": "devastating-wounds:mortal_wounds",
+              "ability_kind": "devastating_wounds",
+              "condition": null,
+              "name": "Devastating Wounds",
+              "parameters": [
+                {
+                  "name": "effect",
+                  "value": "mortal_wounds"
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            },
+            {
+              "ability_id": "rapid-fire:1",
+              "ability_kind": "rapid_fire",
+              "condition": null,
+              "name": "Rapid Fire 1",
+              "parameters": [
+                {
+                  "name": "value",
+                  "value": 1
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 1
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Devastating Wounds",
+            "Rapid Fire"
+          ],
+          "name": "Combi-weapon",
+          "profile_id": "000002629:combi-weapon:standard",
+          "range_profile": {
+            "distance_inches": 24,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 4,
+            "characteristic": "ballistic_skill",
+            "final": 4,
+            "raw": 4,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:world-eaters:datasheet:chaos-terminators",
+            "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+            "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Heavy flamer",
+      "source_ids": [
+        "faction-app:world-eaters:datasheet:chaos-terminators",
+        "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6",
+        "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators"
+      ],
+      "wargear_id": "000002629:heavy-flamer",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": {
+              "modifier": 0,
+              "quantity": 1,
+              "sides": 6
+            },
+            "fixed_attacks": null
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Ignores Cover",
+            "Torrent"
+          ],
+          "name": "Heavy flamer",
+          "profile_id": "000002629:heavy-flamer:standard",
+          "range_profile": {
+            "distance_inches": 12,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "ballistic_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          "source_ids": [
+            "faction-app:world-eaters:datasheet:chaos-terminators",
+            "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+            "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paired accursed weapons",
+      "source_ids": [
+        "faction-app:world-eaters:datasheet:chaos-terminators",
+        "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6",
+        "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators"
+      ],
+      "wargear_id": "000002629:paired-accursed-weapons",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -2,
+            "characteristic": "armor_penetration",
+            "final": -2,
+            "raw": -2,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 5
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Twin-linked"
+          ],
+          "name": "Paired accursed weapons",
+          "profile_id": "000002629:paired-accursed-weapons:standard",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "weapon_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:world-eaters:datasheet:chaos-terminators",
+            "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+            "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Power fist",
+      "source_ids": [
+        "faction-app:world-eaters:datasheet:chaos-terminators",
+        "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6",
+        "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators"
+      ],
+      "wargear_id": "000002629:power-fist",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -2,
+            "characteristic": "armor_penetration",
+            "final": -2,
+            "raw": -2,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 3
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 2
+          },
+          "keywords": [],
+          "name": "Power fist",
+          "profile_id": "000002629:power-fist:standard",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "weapon_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:world-eaters:datasheet:chaos-terminators",
+            "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+            "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 8,
+            "characteristic": "strength",
+            "final": 8,
+            "raw": 8,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reaper autocannon",
+      "source_ids": [
+        "faction-app:world-eaters:datasheet:chaos-terminators",
+        "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6",
+        "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators"
+      ],
+      "wargear_id": "000002629:reaper-autocannon",
+      "weapon_profiles": [
+        {
+          "abilities": [
+            {
+              "ability_id": "devastating-wounds:mortal_wounds",
+              "ability_kind": "devastating_wounds",
+              "condition": null,
+              "name": "Devastating Wounds",
+              "parameters": [
+                {
+                  "name": "effect",
+                  "value": "mortal_wounds"
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            },
+            {
+              "ability_id": "rapid-fire:2",
+              "ability_kind": "rapid_fire",
+              "condition": null,
+              "name": "Rapid Fire 2",
+              "parameters": [
+                {
+                  "name": "value",
+                  "value": 2
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            },
+            {
+              "ability_id": "sustained-hits:1",
+              "ability_kind": "sustained_hits",
+              "condition": null,
+              "name": "Sustained Hits 1",
+              "parameters": [
+                {
+                  "name": "value",
+                  "value": 1
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 4
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Devastating Wounds",
+            "Rapid Fire",
+            "Sustained Hits"
+          ],
+          "name": "Reaper autocannon",
+          "profile_id": "000002629:reaper-autocannon:standard",
+          "range_profile": {
+            "distance_inches": 36,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 4,
+            "characteristic": "ballistic_skill",
+            "final": 4,
+            "raw": 4,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:world-eaters:datasheet:chaos-terminators",
+            "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+            "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 7,
+            "characteristic": "strength",
+            "final": 7,
+            "raw": 7,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    }
+  ],
+  "height_sha256": "2a69c56e1084b104d39f73e3a5a62e5e4949a239cb50ab25f71e376a617e5648",
+  "models": [
+    {
+      "evidence": [
+        {
+          "canonical_dimensions": {
+            "diameter": 1.5748031496062993
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Event Companion v1.4 p. 93 sha256:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c",
+          "evidence_id": "000002629:chaos-terminators:base",
+          "evidence_kind": "official_base_size",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "accepted",
+          "source_dimensions": {
+            "diameter": 40.0
+          },
+          "source_id": "gw-11e-warhammer-event-companion-v1-4-2026-12:p93:chaos-terminators",
+          "source_units": "millimeters",
+          "url": "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf#page=93"
+        },
+        {
+          "canonical_dimensions": {
+            "height": 1.8897637795275593
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "data/source_audits/world_eaters_2026_12/geometry.json",
+          "evidence_id": "000002629:chaos-terminators:height",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "height",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "height": 48.0
+          },
+          "source_id": "world-eaters:2026-12:height:chaos-terminators",
+          "source_units": "millimeters",
+          "url": null
+        }
+      ],
+      "footprint": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "000002629:chaos-terminators:base",
+        "footprint_id": "000002629:chaos-terminators:footprint",
+        "footprint_kind": "circular",
+        "origin": "footprint_center_table_surface",
+        "parts": [
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "000002629:chaos-terminators:base",
+            "footprint_kind": "circular",
+            "offset_x_inches": 0.0,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "000002629:chaos-terminators:part",
+            "radius_x_inches": 0.7874015748031497,
+            "radius_y_inches": 0.7874015748031497,
+            "source_units": "millimeters"
+          }
+        ],
+        "source_units": "millimeters"
+      },
+      "height": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "000002629:chaos-terminators:height",
+        "height_inches": 1.8897637795275593,
+        "origin": "footprint_center_table_surface",
+        "source_units": "millimeters"
+      },
+      "model_geometry_id": "000002629:chaos-terminators:geometry",
+      "model_profile_id": "000002629:chaos-terminators",
+      "rules_footprint_policy": "use_footprint",
+      "source_ids": [
+        "gw-11e-warhammer-event-companion-v1-4-2026-12:p93:chaos-terminators",
+        "world-eaters:2026-12:height:chaos-terminators"
+      ],
+      "support_base": null,
+      "z_offset": null
+    },
+    {
+      "evidence": [
+        {
+          "canonical_dimensions": {
+            "diameter": 1.5748031496062993
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Event Companion v1.4 p. 93 sha256:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c",
+          "evidence_id": "000002629:terminator-champion:base",
+          "evidence_kind": "official_base_size",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "accepted",
+          "source_dimensions": {
+            "diameter": 40.0
+          },
+          "source_id": "gw-11e-warhammer-event-companion-v1-4-2026-12:p93:chaos-terminators",
+          "source_units": "millimeters",
+          "url": "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf#page=93"
+        },
+        {
+          "canonical_dimensions": {
+            "height": 1.8897637795275593
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "data/source_audits/world_eaters_2026_12/geometry.json",
+          "evidence_id": "000002629:terminator-champion:height",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "height",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "height": 48.0
+          },
+          "source_id": "world-eaters:2026-12:height:chaos-terminators",
+          "source_units": "millimeters",
+          "url": null
+        }
+      ],
+      "footprint": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "000002629:terminator-champion:base",
+        "footprint_id": "000002629:terminator-champion:footprint",
+        "footprint_kind": "circular",
+        "origin": "footprint_center_table_surface",
+        "parts": [
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "000002629:terminator-champion:base",
+            "footprint_kind": "circular",
+            "offset_x_inches": 0.0,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "000002629:terminator-champion:part",
+            "radius_x_inches": 0.7874015748031497,
+            "radius_y_inches": 0.7874015748031497,
+            "source_units": "millimeters"
+          }
+        ],
+        "source_units": "millimeters"
+      },
+      "height": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "000002629:terminator-champion:height",
+        "height_inches": 1.8897637795275593,
+        "origin": "footprint_center_table_surface",
+        "source_units": "millimeters"
+      },
+      "model_geometry_id": "000002629:terminator-champion:geometry",
+      "model_profile_id": "000002629:terminator-champion",
+      "rules_footprint_policy": "use_footprint",
+      "source_ids": [
+        "gw-11e-warhammer-event-companion-v1-4-2026-12:p93:chaos-terminators",
+        "world-eaters:2026-12:height:chaos-terminators"
+      ],
+      "support_base": null,
+      "z_offset": null
+    }
+  ],
+  "sheet": {
+    "abilities": [
+      {
+        "ability_id": "000002629:bloody-fury",
+        "effect_description": "This unit\u2019s ranged attacks that target the closest eligible target can re-roll hit rolls. When this unit declares a charge, you can use this part of this ability. If you do: This unit can re-roll that charge roll. This unit must end that charge move engaged with the closest charge target.",
+        "name": "Bloody Fury",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:world-eaters:datasheet:chaos-terminators",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "unsupported",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000008343",
+        "effect_description": "Each time this unit makes an ingress move (20.04), if every model in this unit has this ability, it can be set up anywhere on the battlefield that is more than 8\" horizontally from all enemy units, even if that is within your opponent\u2019s deployment zone.",
+        "name": "Deep Strike",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "gw-11e-core-abilities:core:deep-strike",
+        "source_kind": "core",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000008428",
+        "effect_description": "If your Army Faction is WORLD EATERS, at the start of the battle round, you can make a Blessings of Khorne roll. To do so, roll eight D6. You can then use those dice to activate up to two Blessings of Khorne (see below). Each Blessing of Khorne specifies the dice results it requires (where a number is specified, a double or triple of that value or higher is required). You can only activate each Blessing of Khorne once per battle round. Any unused dice from the Blessings of Khorne roll are then discarded. Once activated, each Blessing of Khorne applies to all units from your army with this ability until the end of the battle round.\n\n**Example**: Ash makes a Blessings of Khorne roll, getting the following: 1, 2, 2, 2, 3, 4, 6, 6. First they use the two 6s to activate Warp Blades (which requires a double 5+ ), leaving the following dice: 1, 2, 2, 2, 3, 4. They then use the two 2s to activate Unbridled Bloodlust. Now that two Blessings of Khorne have been activated, no more can be activated and the remaining dice are discarded.\n\nUNBRIDLED BLOODLUST\nUnbridled Bloodlust can be activated with a Blessings of Khorne roll of any double.\n\nThis unit has +1 to charge rolls.\n\nRAGE-FUELLED INVIGORATION\nRage-fuelled Invigoration can be activated with a Blessings of Khorne roll of a double 2 or higher.\n\nEach time a model in this unit makes a Pile-in or Consolidation move, it can move up to 6\" instead of up to 3\".\n\nTOTAL CARNAGE\nTotal Carnage can be activated with a Blessings of Khorne roll of a double 3 or higher.\n\nEach time a model in this unit is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 4+, do not remove it from play. The destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.\n\nMARTIAL EXCELLENCE\nMartial Excellence can be activated with a Blessings of Khorne roll of a double 4 or higher, or any triple.\n\nMelee weapons equipped by models in this unit have the [SUSTAINED HITS 1] ability.\n\nWARP BLADES\nWarp Blades can be activated with a Blessings of Khorne roll of a double 5 or higher, or a triple 2 or higher.\n\nMelee weapons equipped by models in this unit have the [LETHAL HITS] ability\n\nDECAPITATING STRIKES\nDecapitating Strikes can be activated with a Blessings of Khorne roll of a double 6, or a triple 3 or higher.\n\nEach time a model in this unit makes a melee attack that targets an INFANTRY unit, that attack has the [DEVASTATING WOUNDS] ability.",
+        "name": "Blessings of Khorne",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:world-eaters:army-rules",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    ],
+    "attachment_eligibilities": [],
+    "composition": [
+      {
+        "max_models": 9,
+        "min_models": 4,
+        "model_profile_id": "000002629:chaos-terminators"
+      },
+      {
+        "max_models": 1,
+        "min_models": 1,
+        "model_profile_id": "000002629:terminator-champion"
+      }
+    ],
+    "content_scope": "matched_play",
+    "damaged_effects": [],
+    "datasheet_id": "000002629",
+    "keywords": {
+      "faction_keywords": [
+        "WORLD EATERS"
+      ],
+      "keywords": [
+        "CHAOS",
+        "INFANTRY",
+        "KHORNE",
+        "TERMINATOR",
+        "TERMINATOR SQUAD"
+      ]
+    },
+    "max_unit_models": 10,
+    "model_profiles": [
+      {
+        "base_size": {
+          "diameter_mm": 40.0,
+          "kind": "circular",
+          "length_mm": null,
+          "width_mm": null
+        },
+        "characteristics": [
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "ballistic_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 4,
+            "characteristic": "invulnerable_save",
+            "final": 4,
+            "raw": 4,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "leadership",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 7,
+            "characteristic": "movement",
+            "final": 7,
+            "raw": 7,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 1,
+            "characteristic": "objective_control",
+            "final": 1,
+            "raw": 1,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 2,
+            "characteristic": "save",
+            "final": 2,
+            "raw": 2,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "toughness",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "weapon_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "wounds",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          }
+        ],
+        "model_profile_id": "000002629:chaos-terminators",
+        "name": "World Eaters Terminator",
+        "requires_geometry_record": true,
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "base_size": {
+          "diameter_mm": 40.0,
+          "kind": "circular",
+          "length_mm": null,
+          "width_mm": null
+        },
+        "characteristics": [
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "ballistic_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 4,
+            "characteristic": "invulnerable_save",
+            "final": 4,
+            "raw": 4,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "leadership",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 7,
+            "characteristic": "movement",
+            "final": 7,
+            "raw": 7,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 1,
+            "characteristic": "objective_control",
+            "final": 1,
+            "raw": 1,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 2,
+            "characteristic": "save",
+            "final": 2,
+            "raw": 2,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "toughness",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "weapon_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "wounds",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          }
+        ],
+        "model_profile_id": "000002629:terminator-champion",
+        "name": "World Eaters Terminator Champion",
+        "requires_geometry_record": true,
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      }
+    ],
+    "mustering_options": [],
+    "name": "Chaos Terminators",
+    "source_ids": [
+      "faction-app:world-eaters:datasheet:chaos-terminators",
+      "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+      "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+    ],
+    "wargear_options": [
+      {
+        "allowed_wargear_ids": [
+          "000002629:accursed-weapon"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000002629:accursed-weapon"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000002629:chaos-terminators",
+        "option_id": "000002629:chaos-terminators:default:accursed-weapon",
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:combi-bolter"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000002629:combi-bolter"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000002629:chaos-terminators",
+        "option_id": "000002629:chaos-terminators:default:combi-bolter",
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:chainfist"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:accursed-weapon",
+            "wargear_count": 1,
+            "wargear_id": "000002629:chainfist"
+          }
+        ],
+        "max_selections": 2,
+        "min_selections": 0,
+        "model_profile_id": "000002629:chaos-terminators",
+        "option_id": "000002629:chaos-terminators:replace:chainfist",
+        "selection_limit": {
+          "max_group_selections_per_increment": 1,
+          "max_option_selections_per_increment": 1,
+          "models_per_increment": 5,
+          "selection_group_id": "000002629:group:5"
+        },
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:combi-weapon"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:combi-bolter",
+            "wargear_count": 1,
+            "wargear_id": "000002629:combi-weapon"
+          }
+        ],
+        "max_selections": 9,
+        "min_selections": 0,
+        "model_profile_id": "000002629:chaos-terminators",
+        "option_id": "000002629:chaos-terminators:replace:combi-weapon",
+        "selection_limit": {
+          "max_group_selections_per_increment": 1,
+          "max_option_selections_per_increment": 1,
+          "models_per_increment": 1,
+          "selection_group_id": "000002629:group:2"
+        },
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:heavy-flamer"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:combi-bolter",
+            "wargear_count": 1,
+            "wargear_id": "000002629:heavy-flamer"
+          }
+        ],
+        "max_selections": 2,
+        "min_selections": 0,
+        "model_profile_id": "000002629:chaos-terminators",
+        "option_id": "000002629:chaos-terminators:replace:heavy-flamer",
+        "selection_limit": {
+          "max_group_selections_per_increment": 1,
+          "max_option_selections_per_increment": 1,
+          "models_per_increment": 5,
+          "selection_group_id": "000002629:group:1"
+        },
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:paired-accursed-weapons"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:combi-bolter",
+            "wargear_count": 1,
+            "wargear_id": "000002629:paired-accursed-weapons"
+          },
+          {
+            "kind": "remove_wargear_if_selected",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:accursed-weapon",
+            "wargear_count": 0,
+            "wargear_id": "000002629:paired-accursed-weapons"
+          }
+        ],
+        "max_selections": 2,
+        "min_selections": 0,
+        "model_profile_id": "000002629:chaos-terminators",
+        "option_id": "000002629:chaos-terminators:replace:paired-accursed-weapons",
+        "selection_limit": {
+          "max_group_selections_per_increment": 1,
+          "max_option_selections_per_increment": 1,
+          "models_per_increment": 5,
+          "selection_group_id": "000002629:group:3"
+        },
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:power-fist"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:accursed-weapon",
+            "wargear_count": 1,
+            "wargear_id": "000002629:power-fist"
+          }
+        ],
+        "max_selections": 6,
+        "min_selections": 0,
+        "model_profile_id": "000002629:chaos-terminators",
+        "option_id": "000002629:chaos-terminators:replace:power-fist",
+        "selection_limit": {
+          "max_group_selections_per_increment": 3,
+          "max_option_selections_per_increment": 3,
+          "models_per_increment": 5,
+          "selection_group_id": "000002629:group:4"
+        },
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:reaper-autocannon"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:combi-bolter",
+            "wargear_count": 1,
+            "wargear_id": "000002629:reaper-autocannon"
+          }
+        ],
+        "max_selections": 2,
+        "min_selections": 0,
+        "model_profile_id": "000002629:chaos-terminators",
+        "option_id": "000002629:chaos-terminators:replace:reaper-autocannon",
+        "selection_limit": {
+          "max_group_selections_per_increment": 1,
+          "max_option_selections_per_increment": 1,
+          "models_per_increment": 5,
+          "selection_group_id": "000002629:group:1"
+        },
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:accursed-weapon"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000002629:accursed-weapon"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000002629:terminator-champion",
+        "option_id": "000002629:terminator-champion:default:accursed-weapon",
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:combi-bolter"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000002629:combi-bolter"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000002629:terminator-champion",
+        "option_id": "000002629:terminator-champion:default:combi-bolter",
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:chainfist"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:accursed-weapon",
+            "wargear_count": 1,
+            "wargear_id": "000002629:chainfist"
+          }
+        ],
+        "max_selections": 2,
+        "min_selections": 0,
+        "model_profile_id": "000002629:terminator-champion",
+        "option_id": "000002629:terminator-champion:replace:chainfist",
+        "selection_limit": {
+          "max_group_selections_per_increment": 1,
+          "max_option_selections_per_increment": 1,
+          "models_per_increment": 5,
+          "selection_group_id": "000002629:group:5"
+        },
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:combi-weapon"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:combi-bolter",
+            "wargear_count": 1,
+            "wargear_id": "000002629:combi-weapon"
+          }
+        ],
+        "max_selections": 1,
+        "min_selections": 0,
+        "model_profile_id": "000002629:terminator-champion",
+        "option_id": "000002629:terminator-champion:replace:combi-weapon",
+        "selection_limit": {
+          "max_group_selections_per_increment": 1,
+          "max_option_selections_per_increment": 1,
+          "models_per_increment": 1,
+          "selection_group_id": "000002629:group:2"
+        },
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:paired-accursed-weapons"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:combi-bolter",
+            "wargear_count": 1,
+            "wargear_id": "000002629:paired-accursed-weapons"
+          },
+          {
+            "kind": "remove_wargear_if_selected",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:accursed-weapon",
+            "wargear_count": 0,
+            "wargear_id": "000002629:paired-accursed-weapons"
+          }
+        ],
+        "max_selections": 2,
+        "min_selections": 0,
+        "model_profile_id": "000002629:terminator-champion",
+        "option_id": "000002629:terminator-champion:replace:paired-accursed-weapons",
+        "selection_limit": {
+          "max_group_selections_per_increment": 1,
+          "max_option_selections_per_increment": 1,
+          "models_per_increment": 5,
+          "selection_group_id": "000002629:group:3"
+        },
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000002629:power-fist"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000002629:accursed-weapon",
+            "wargear_count": 1,
+            "wargear_id": "000002629:power-fist"
+          }
+        ],
+        "max_selections": 6,
+        "min_selections": 0,
+        "model_profile_id": "000002629:terminator-champion",
+        "option_id": "000002629:terminator-champion:replace:power-fist",
+        "selection_limit": {
+          "max_group_selections_per_increment": 3,
+          "max_option_selections_per_increment": 3,
+          "models_per_increment": 5,
+          "selection_group_id": "000002629:group:4"
+        },
+        "source_ids": [
+          "faction-app:world-eaters:datasheet:chaos-terminators",
+          "gw-11e-mfm-2026-12:faction:world-eaters:unit:units-chaos-terminators",
+          "v1008:sha256:15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6"
+        ]
+      }
+    ]
+  }
+}

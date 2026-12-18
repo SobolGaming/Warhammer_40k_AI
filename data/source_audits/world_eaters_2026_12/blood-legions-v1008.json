@@ -1,0 +1,314 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-blood-legions-2026-12-16",
+  "audit_schema": "core-v2-faction-source-audit-v2",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "b0b5e9cd004ed9168f6e8a6784db93d21f744ffe0ae4df0a6eb4d7213870e254",
+      "captured_text": "40K.APP\nFACTIONS\nBLOOD LEGIONS\nDETACHMENTS\nKhorne Daemonkin\n2DP \u00b7 Reconnaissance\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nRESTRICTIONS\n\nYou can include the BLOOD LEGIONS units in your army. The combined points cost of such units you can include in your army is:\n\nIncursion: Up to 500 pts Strike Force: Up to 1000 pts Onslaught: Up to 1500 pts\n\nNo BLOOD LEGIONS model from your army can be your WARLORD.\n\nBLOOD TITHE\n\nEach time a BLOOD LEGIONS or WORLD EATERS unit from your army destroys an enemy unit, roll one D6: on a 3+, you gain 1 Blood Tithe point (BTP). At the start of the Command phase, you can spend one or more of your BTP to activate one of the following abilities until the end of the battle:\n\nEnraged Abjuration [2BTP]\n\nBLOOD LEGIONS and WORLD EATERS models from your army have the Feel No Pain 5+ ability against Psychic Attacks and mortal wounds.\n\nDaemonic Rage [3BTP]\n\nMelee weapons equipped by BLOOD LEGIONS units from your army have the [LANCE] ability.\n\nBoon of Blood [4BTP]\n\nBLOOD LEGIONS units from your army have a 4+ invulnerable save.\n\nMight of Khorne [5BTP]\n\nBLOOD LEGIONS units from your army gain the Blessings of Khorne ability.\n\nENHANCEMENTS\nBLADE OF ENDLESS BLOODSHED\n30 pts\n\nWORLD EATERS model only. Add 1 to the Attacks, Strength and Damage characteristics of the bearer\u2019s melee weapons. Each time the bearer\u2019s unit destroys an enemy unit with a melee attack, do not roll to gain a Blood Tithe point, you automatically gain 1 Blood Tithe point instead.\n\nBLOOD-FORGED ARMOUR\n20 pts\n\nBLOOD LEGIONS or WORLD EATERS model only. The bearer has a Save characteristic of 2+. If the bearer is destroyed, you gain 1 Blood Tithe point.\n\nDISCIPLE OF KHORNE\n15 pts\n\nLORD ON JUGGERNAUT model only. The bearer has the Deep Strike ability and it has the BLOOD LEGIONS Faction keyword instead of the WORLD EATERS Faction keyword.\n\nICON OF WAR\n25 pts\n\nWORLD EATERS model only. While a friendly BLOOD LEGIONS unit is within 6\" of the bearer, that unit has the Blessings of Khorne ability. If the Might of Khorne ability is active for your army, then while a friendly BLOOD LEGIONS unit is within 6\" of the bearer, you can re-roll Battle-shock tests taken for that unit.\n\nSTRATAGEMS\nSUMMONED BY SLAUGHTER\nANY PHASE - STRATEGIC PLOY\nTARGET\n\nOne BLOODLETTERS unit from your army that is in Reserves.\n\nWHEN\n\nAny phase, when the last model in a unit is destroyed, before removing it from play. (If that unit is a TRANSPORT, any units embarked within that TRANSPORT model must disembark first.)\n\nEFFECT\n\nSet your unit up anywhere on the battlefield wholly within 9\" of that destroyed model and more than 6\" horizontally away from all enemy units, then remove the destroyed model from play.\n\nRESTRICTION\n\nYou cannot use this Stratagem more than once per battle round.\n\n1\nDAEMONIC FURY\nFIGHT PHASE - BATTLE TACTIC\nTARGET\n\nOne BLOOD LEGIONS unit from your army.\n\nWHEN\n\nStart of your Fight phase.\n\nEFFECT\n\nSelect one friendly WORLD EATERS unit within 6\" of your unit. Until the end of the turn, melee weapons equipped by models in your WORLD EATERS unit have the [LANCE] ability. If the Daemonic Rage ability is active for your army, then until the end of the phase those melee weapons also have the [TWIN-LINKED] ability.\n\n1\nA WORTHY SKULL\nFIGHT PHASE - EPIC DEED\nTARGET\n\nThat BLOOD LEGIONS or WORLD EATERS unit.\n\nWHEN\n\nFight phase, just after a BLOOD LEGIONS or WORLD EATERS unit from your army has fought, and one or more enemy CHARACTER or MONSTER models were destroyed as a result of those attacks.\n\nEFFECT\n\nYou gain D3BTP and you can then spend one or more BTP you have to activate one of the Blood Tithe abilities.\n\n1\nBLESSING OF BURNING BLOOD\nSHOOTING & FIGHT PHASE - BATTLE TACTIC\nTARGET\n\nOne BLOOD LEGIONS unit from your army that is within 6\" of a friendly WORLD EATERS unit that was selected as the target as one or more of the attacking unit\u2019s attacks.\n\nWHEN\n\nYour opponent\u2019s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.\n\nEFFECT\n\nUntil the end of the phase, models in your WORLD EATERS unit have a 5+ invulnerable save. If the Boon of Blood ability is active for your army, then until the end of the phase, models in your WORLD EATERS unit have a 4+ invulnerable save.\n\n1\nDAEMONTIDE\nCOMMAND PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS unit from your army.\n\nWHEN\n\nYour Command phase.\n\nEFFECT\n\nSelect one friendly BLOOD LEGIONS unit within 6\" of your unit. One destroyed MOUNTED model, up to D3 destroyed BEAST models, or up to D6 destroyed INFANTRY models are returned to that BLOOD LEGIONS unit with their full wounds remaining.\n\nRESTRICTION\n\nThis Stratagem cannot be used to return destroyed CHARACTER models to Attached units.\n\n1\nMURDER-CALL\nFIGHT PHASE - STRATEGIC PLOY\nTARGET\n\nOne BLOOD LEGIONS unit from your army that is on the battlefield and not within Engagement Range of one or more enemy units.\n\nWHEN\n\nEnd of your opponent\u2019s Fight phase.\n\nEFFECT\n\nRemove your unit from the battlefield and place it into Strategic Reserves.\n\n1",
+      "completeness": "complete_page",
+      "content_kind": "detachment",
+      "geometry": [],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:blood-legions:detachment:khorne-daemonkin:app-data-1008",
+      "observed_at": "2026-12-16T11:33:10.986Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "Khorne Daemonkin",
+      "operative_text": "Khorne Daemonkin\n2DP \u00b7 Reconnaissance\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nRESTRICTIONS\n\nYou can include the BLOOD LEGIONS units in your army. The combined points cost of such units you can include in your army is:\n\nIncursion: Up to 500 pts Strike Force: Up to 1000 pts Onslaught: Up to 1500 pts\n\nNo BLOOD LEGIONS model from your army can be your WARLORD.\n\nBLOOD TITHE\n\nEach time a BLOOD LEGIONS or WORLD EATERS unit from your army destroys an enemy unit, roll one D6: on a 3+, you gain 1 Blood Tithe point (BTP). At the start of the Command phase, you can spend one or more of your BTP to activate one of the following abilities until the end of the battle:\n\nEnraged Abjuration [2BTP]\n\nBLOOD LEGIONS and WORLD EATERS models from your army have the Feel No Pain 5+ ability against Psychic Attacks and mortal wounds.\n\nDaemonic Rage [3BTP]\n\nMelee weapons equipped by BLOOD LEGIONS units from your army have the [LANCE] ability.\n\nBoon of Blood [4BTP]\n\nBLOOD LEGIONS units from your army have a 4+ invulnerable save.\n\nMight of Khorne [5BTP]\n\nBLOOD LEGIONS units from your army gain the Blessings of Khorne ability.\n\nENHANCEMENTS\nBLADE OF ENDLESS BLOODSHED\n30 pts\n\nWORLD EATERS model only. Add 1 to the Attacks, Strength and Damage characteristics of the bearer\u2019s melee weapons. Each time the bearer\u2019s unit destroys an enemy unit with a melee attack, do not roll to gain a Blood Tithe point, you automatically gain 1 Blood Tithe point instead.\n\nBLOOD-FORGED ARMOUR\n20 pts\n\nBLOOD LEGIONS or WORLD EATERS model only. The bearer has a Save characteristic of 2+. If the bearer is destroyed, you gain 1 Blood Tithe point.\n\nDISCIPLE OF KHORNE\n15 pts\n\nLORD ON JUGGERNAUT model only. The bearer has the Deep Strike ability and it has the BLOOD LEGIONS Faction keyword instead of the WORLD EATERS Faction keyword.\n\nICON OF WAR\n25 pts\n\nWORLD EATERS model only. While a friendly BLOOD LEGIONS unit is within 6\" of the bearer, that unit has the Blessings of Khorne ability. If the Might of Khorne ability is active for your army, then while a friendly BLOOD LEGIONS unit is within 6\" of the bearer, you can re-roll Battle-shock tests taken for that unit.\n\nSTRATAGEMS\nSUMMONED BY SLAUGHTER\nANY PHASE - STRATEGIC PLOY\nTARGET\n\nOne BLOODLETTERS unit from your army that is in Reserves.\n\nWHEN\n\nAny phase, when the last model in a unit is destroyed, before removing it from play. (If that unit is a TRANSPORT, any units embarked within that TRANSPORT model must disembark first.)\n\nEFFECT\n\nSet your unit up anywhere on the battlefield wholly within 9\" of that destroyed model and more than 6\" horizontally away from all enemy units, then remove the destroyed model from play.\n\nRESTRICTION\n\nYou cannot use this Stratagem more than once per battle round.\n\n1\nDAEMONIC FURY\nFIGHT PHASE - BATTLE TACTIC\nTARGET\n\nOne BLOOD LEGIONS unit from your army.\n\nWHEN\n\nStart of your Fight phase.\n\nEFFECT\n\nSelect one friendly WORLD EATERS unit within 6\" of your unit. Until the end of the turn, melee weapons equipped by models in your WORLD EATERS unit have the [LANCE] ability. If the Daemonic Rage ability is active for your army, then until the end of the phase those melee weapons also have the [TWIN-LINKED] ability.\n\n1\nA WORTHY SKULL\nFIGHT PHASE - EPIC DEED\nTARGET\n\nThat BLOOD LEGIONS or WORLD EATERS unit.\n\nWHEN\n\nFight phase, just after a BLOOD LEGIONS or WORLD EATERS unit from your army has fought, and one or more enemy CHARACTER or MONSTER models were destroyed as a result of those attacks.\n\nEFFECT\n\nYou gain D3BTP and you can then spend one or more BTP you have to activate one of the Blood Tithe abilities.\n\n1\nBLESSING OF BURNING BLOOD\nSHOOTING & FIGHT PHASE - BATTLE TACTIC\nTARGET\n\nOne BLOOD LEGIONS unit from your army that is within 6\" of a friendly WORLD EATERS unit that was selected as the target as one or more of the attacking unit\u2019s attacks.\n\nWHEN\n\nYour opponent\u2019s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.\n\nEFFECT\n\nUntil the end of the phase, models in your WORLD EATERS unit have a 5+ invulnerable save. If the Boon of Blood ability is active for your army, then until the end of the phase, models in your WORLD EATERS unit have a 4+ invulnerable save.\n\n1\nDAEMONTIDE\nCOMMAND PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS unit from your army.\n\nWHEN\n\nYour Command phase.\n\nEFFECT\n\nSelect one friendly BLOOD LEGIONS unit within 6\" of your unit. One destroyed MOUNTED model, up to D3 destroyed BEAST models, or up to D6 destroyed INFANTRY models are returned to that BLOOD LEGIONS unit with their full wounds remaining.\n\nRESTRICTION\n\nThis Stratagem cannot be used to return destroyed CHARACTER models to Attached units.\n\n1\nMURDER-CALL\nFIGHT PHASE - STRATEGIC PLOY\nTARGET\n\nOne BLOOD LEGIONS unit from your army that is on the battlefield and not within Engagement Range of one or more enemy units.\n\nWHEN\n\nEnd of your opponent\u2019s Fight phase.\n\nEFFECT\n\nRemove your unit from the battlefield and place it into Strategic Reserves.\n\n1",
+      "owning_faction_source_id": "faction-app:blood-legions",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 detachment page for the World Eaters December review. The provider owns this page under blood-legions. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:blood-legions:detachment:khorne-daemonkin",
+      "source_observation_sha256": "362b78fe7cc519dba0b1f6a21da1eb7b40a29956de429014b0a885c15aaf649e",
+      "source_title": "Khorne Daemonkin \u2013 Blood Legions Detachment Rules & Stratagems | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/blood-legions/detachments/khorne-daemonkin",
+      "transcription_sha256": "e3dc4df1c2a04dfef082e2a29676332d609d72d75bdc8aa120416de62d2f1c24"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "ceac4b4e0402e6bcb33287bc3f9f197669ba36e05e4b7657c3e59e2cc3665bbd",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nBlood Legions\nDATASHEETS\nARMY RULES\nDETACHMENTS\nUPDATES\nCREATE LIST\nPACT OF BLOOD\n\nWhen mustering your army, unless specifically stated otherwise, you cannot select BLOOD LEGIONS as your Army Faction.\n\nBLESSINGS OF KHORNE\n\nIf your Army Faction is WORLD EATERS, at the start of the battle round, you can make a Blessings of Khorne roll. To do so, roll eight D6. You can then use those dice to activate up to two Blessings of Khorne (see below). Each Blessing of Khorne specifies the dice results it requires (where a number is specified, a double or triple of that value or higher is required). You can only activate each Blessing of Khorne once per battle round. Any unused dice from the Blessings of Khorne roll are then discarded. Once activated, each Blessing of Khorne applies to all units from your army with this ability until the end of the battle round.\n\n**Example**: Ash makes a Blessings of Khorne roll, getting the following: 1, 2, 2, 2, 3, 4, 6, 6. First they use the two 6s to activate Warp Blades (which requires a double 5+ ), leaving the following dice: 1, 2, 2, 2, 3, 4. They then use the two 2s to activate Unbridled Bloodlust. Now that two Blessings of Khorne have been activated, no more can be activated and the remaining dice are discarded.\n\nUNBRIDLED BLOODLUST\nUnbridled Bloodlust can be activated with a Blessings of Khorne roll of any double.\n\nThis unit has +1 to charge rolls.\n\nRAGE-FUELLED INVIGORATION\nRage-fuelled Invigoration can be activated with a Blessings of Khorne roll of a double 2 or higher.\n\nEach time a model in this unit makes a Pile-in or Consolidation move, it can move up to 6\" instead of up to 3\".\n\nTOTAL CARNAGE\nTotal Carnage can be activated with a Blessings of Khorne roll of a double 3 or higher.\n\nEach time a model in this unit is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 4+, do not remove it from play. The destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.\n\nMARTIAL EXCELLENCE\nMartial Excellence can be activated with a Blessings of Khorne roll of a double 4 or higher, or any triple.\n\nMelee weapons equipped by models in this unit have the [SUSTAINED HITS 1] ability.\n\nWARP BLADES\nWarp Blades can be activated with a Blessings of Khorne roll of a double 5 or higher, or a triple 2 or higher.\n\nMelee weapons equipped by models in this unit have the [LETHAL HITS] ability\n\nDECAPITATING STRIKES\nDecapitating Strikes can be activated with a Blessings of Khorne roll of a double 6, or a triple 3 or higher.\n\nEach time a model in this unit makes a melee attack that targets an INFANTRY unit, that attack has the [DEVASTATING WOUNDS] ability.\n\nSTRATEGIC COMMANDER\n\nAt the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+      "completeness": "complete_page",
+      "content_kind": "faction",
+      "geometry": [],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:blood-legions:army-rules:app-data-1008",
+      "observed_at": "2026-12-16T11:33:11.369Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "PACT OF BLOOD",
+      "operative_text": "PACT OF BLOOD\n\nWhen mustering your army, unless specifically stated otherwise, you cannot select BLOOD LEGIONS as your Army Faction.\n\nBLESSINGS OF KHORNE\n\nIf your Army Faction is WORLD EATERS, at the start of the battle round, you can make a Blessings of Khorne roll. To do so, roll eight D6. You can then use those dice to activate up to two Blessings of Khorne (see below). Each Blessing of Khorne specifies the dice results it requires (where a number is specified, a double or triple of that value or higher is required). You can only activate each Blessing of Khorne once per battle round. Any unused dice from the Blessings of Khorne roll are then discarded. Once activated, each Blessing of Khorne applies to all units from your army with this ability until the end of the battle round.\n\n**Example**: Ash makes a Blessings of Khorne roll, getting the following: 1, 2, 2, 2, 3, 4, 6, 6. First they use the two 6s to activate Warp Blades (which requires a double 5+ ), leaving the following dice: 1, 2, 2, 2, 3, 4. They then use the two 2s to activate Unbridled Bloodlust. Now that two Blessings of Khorne have been activated, no more can be activated and the remaining dice are discarded.\n\nUNBRIDLED BLOODLUST\nUnbridled Bloodlust can be activated with a Blessings of Khorne roll of any double.\n\nThis unit has +1 to charge rolls.\n\nRAGE-FUELLED INVIGORATION\nRage-fuelled Invigoration can be activated with a Blessings of Khorne roll of a double 2 or higher.\n\nEach time a model in this unit makes a Pile-in or Consolidation move, it can move up to 6\" instead of up to 3\".\n\nTOTAL CARNAGE\nTotal Carnage can be activated with a Blessings of Khorne roll of a double 3 or higher.\n\nEach time a model in this unit is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 4+, do not remove it from play. The destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.\n\nMARTIAL EXCELLENCE\nMartial Excellence can be activated with a Blessings of Khorne roll of a double 4 or higher, or any triple.\n\nMelee weapons equipped by models in this unit have the [SUSTAINED HITS 1] ability.\n\nWARP BLADES\nWarp Blades can be activated with a Blessings of Khorne roll of a double 5 or higher, or a triple 2 or higher.\n\nMelee weapons equipped by models in this unit have the [LETHAL HITS] ability\n\nDECAPITATING STRIKES\nDecapitating Strikes can be activated with a Blessings of Khorne roll of a double 6, or a triple 3 or higher.\n\nEach time a model in this unit makes a melee attack that targets an INFANTRY unit, that attack has the [DEVASTATING WOUNDS] ability.\n\nSTRATEGIC COMMANDER\n\nAt the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+      "owning_faction_source_id": "faction-app:blood-legions",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 faction page for the World Eaters December review. The provider owns this page under blood-legions. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:blood-legions:army-rules",
+      "source_observation_sha256": "df34d8f4de6fe440a0686a36bbf8d8e649abe7d1c0028bade4d2f836dd0de4a3",
+      "source_title": "Blood Legions army rules | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/blood-legions/army-rules",
+      "transcription_sha256": "6727b5dacc03d661dc21f58ecd24dca1f78c28d860730bb44c181c7d62490ad2"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "108ca66c84bb4b3785f7c48f51abaac288aac5694e9bea5a3f42d6dfda8aa01c",
+      "captured_text": "40K.APP\nFACTIONS\nBLOOD LEGIONS\nBloodcrushers\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nBloodhunter 90x52.5mm Oval Base\n\nInvulnerable save: 5+\n\n10\"\n7\n3+\n4\n7+\n2\nBloodcrusher 90x52.5mm Oval Base\n\nInvulnerable save: 5+\n\n10\"\n7\n3+\n4\n7+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHellblade\n2\n3+\n5\n-2\n2\nJuggernaut\u2019s bladed horn\nEXTRA ATTACKS\nLANCE\n4\n4+\n6\n-1\n1\nKEYWORDS\nBLOODCRUSHERS\nCHAOS\nDAEMON\nKHORNE\nMOUNTED\nSUMMONED\nCOSTS\n3 models\n95 pts\n6 models\n190 pts\n3rd+ in your army\n+20 pts\nUNIT COMPOSITION\n1 Bloodhunter\n2-5 Bloodcrushers\n\nEvery model is equipped with: hellblade; Juggernaut\u2019s bladed horn.\n\nWARGEAR OPTIONS\n1 Bloodcrusher that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.\n1 Bloodcrusher that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.\nWARGEAR\nDaemonic Icon\n\nModels in the bearer\u2019s unit have a Leadership characteristic of 6+.\n\nInstrument of Chaos\n\nAdd 1 to Charge rolls made for the bearer\u2019s unit.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nPACT OF BLOOD\nUNIT ABILITIES\nBrass Stampede\n\nEach time this unit ends a Charge move, select one enemy unit within Engagement Range of this unit and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers D3 mortal wounds.",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Bloodhunter 90x52.5mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Bloodhunter",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Bloodcrusher 90x52.5mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Bloodcrusher",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:blood-legions:datasheet:bloodcrushers:app-data-1008",
+      "observed_at": "2026-12-16T11:33:13.054Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nBloodhunter 90x52.5mm Oval Base\n\nInvulnerable save: 5+\n\n10\"\n7\n3+\n4\n7+\n2\nBloodcrusher 90x52.5mm Oval Base\n\nInvulnerable save: 5+\n\n10\"\n7\n3+\n4\n7+\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHellblade\n2\n3+\n5\n-2\n2\nJuggernaut\u2019s bladed horn\nEXTRA ATTACKS\nLANCE\n4\n4+\n6\n-1\n1\nKEYWORDS\nBLOODCRUSHERS\nCHAOS\nDAEMON\nKHORNE\nMOUNTED\nSUMMONED\nCOSTS\n3 models\n95 pts\n6 models\n190 pts\n3rd+ in your army\n+20 pts\nUNIT COMPOSITION\n1 Bloodhunter\n2-5 Bloodcrushers\n\nEvery model is equipped with: hellblade; Juggernaut\u2019s bladed horn.\n\nWARGEAR OPTIONS\n1 Bloodcrusher that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.\n1 Bloodcrusher that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.\nWARGEAR\nDaemonic Icon\n\nModels in the bearer\u2019s unit have a Leadership characteristic of 6+.\n\nInstrument of Chaos\n\nAdd 1 to Charge rolls made for the bearer\u2019s unit.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nPACT OF BLOOD\nUNIT ABILITIES\nBrass Stampede\n\nEach time this unit ends a Charge move, select one enemy unit within Engagement Range of this unit and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers D3 mortal wounds.",
+      "owning_faction_source_id": "faction-app:blood-legions",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under blood-legions. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:blood-legions:datasheet:bloodcrushers",
+      "source_observation_sha256": "13f982c203b761112955cbb9ccbf2e99c2139c12579fe6d77f82bca05316fe47",
+      "source_title": "Bloodcrushers Datasheet & Points \u2013 Blood Legions | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/blood-legions/units/bloodcrushers",
+      "transcription_sha256": "2508d38391bbed777f7ff50c8644bb42616fd5e7aacd8cd84e951f3c8aa29146"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "d040b7704e9a21facae113fc05f1c359eb2f99dcb77988b158ff74fc59334431",
+      "captured_text": "40K.APP\nFACTIONS\nBLOOD LEGIONS\nBloodletters\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nBloodreaper 32mm\n\nInvulnerable save: 5+\n\n8\"\n4\n7+\n1\n7+\n1\nBloodletter 32mm\n\nInvulnerable save: 5+\n\n8\"\n4\n7+\n1\n7+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHellblade\n2\n3+\n5\n-2\n2\nKEYWORDS\nBATTLELINE\nBLOODLETTERS\nCHAOS\nDAEMON\nINFANTRY\nKHORNE\nSUMMONED\nCOSTS\n10 models\n90 pts\nUNIT COMPOSITION\n1 Bloodreaper\n9 Bloodletters\n\nEvery model is equipped with: hellblade.\n\nWARGEAR OPTIONS\n1 Bloodletter that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.\n1 Bloodletter that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.\nWARGEAR\nDaemonic Icon\n\nModels in the bearer\u2019s unit have a Leadership characteristic of 6+.\n\nInstrument of Chaos\n\nAdd 1 to Charge rolls made for the bearer\u2019s unit.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nPACT OF BLOOD\nUNIT ABILITIES\nBane of Cowards\n\nEach time an enemy unit (excluding MONSTERS and VEHICLES) within Engagement Range of one or more units from your army with this ability Falls Back, models in that enemy unit must take Desperate Escape tests. When doing so, if that enemy unit is also Battle\u2011shocked, subtract 1 from each of those Desperate Escape tests.",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Bloodreaper 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Bloodreaper",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Bloodletter 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Bloodletter",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:blood-legions:datasheet:bloodletters:app-data-1008",
+      "observed_at": "2026-12-16T11:33:14.510Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nBloodreaper 32mm\n\nInvulnerable save: 5+\n\n8\"\n4\n7+\n1\n7+\n1\nBloodletter 32mm\n\nInvulnerable save: 5+\n\n8\"\n4\n7+\n1\n7+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHellblade\n2\n3+\n5\n-2\n2\nKEYWORDS\nBATTLELINE\nBLOODLETTERS\nCHAOS\nDAEMON\nINFANTRY\nKHORNE\nSUMMONED\nCOSTS\n10 models\n90 pts\nUNIT COMPOSITION\n1 Bloodreaper\n9 Bloodletters\n\nEvery model is equipped with: hellblade.\n\nWARGEAR OPTIONS\n1 Bloodletter that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.\n1 Bloodletter that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.\nWARGEAR\nDaemonic Icon\n\nModels in the bearer\u2019s unit have a Leadership characteristic of 6+.\n\nInstrument of Chaos\n\nAdd 1 to Charge rolls made for the bearer\u2019s unit.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nPACT OF BLOOD\nUNIT ABILITIES\nBane of Cowards\n\nEach time an enemy unit (excluding MONSTERS and VEHICLES) within Engagement Range of one or more units from your army with this ability Falls Back, models in that enemy unit must take Desperate Escape tests. When doing so, if that enemy unit is also Battle\u2011shocked, subtract 1 from each of those Desperate Escape tests.",
+      "owning_faction_source_id": "faction-app:blood-legions",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under blood-legions. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:blood-legions:datasheet:bloodletters",
+      "source_observation_sha256": "501048653f654c87b513c4cc44979f9535a7fc9fca22386bff7e87a6f0f5112d",
+      "source_title": "Bloodletters Datasheet & Points \u2013 Blood Legions | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/blood-legions/units/bloodletters",
+      "transcription_sha256": "c1cdf7e22b00b282cc76caaf920be7c97861f6bb4aca072e5bfa328fbda56fad"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "d3b2e7263ce6c637062c7976906b0fb6f52a513bb18fa8058855fa035e50e37a",
+      "captured_text": "40K.APP\nFACTIONS\nBLOOD LEGIONS\nBloodthirster\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nBloodthirster 120x92mm Oval Base\n\nInvulnerable save: 4+\n\n12\"\n11\n3+\n18\n6+\n5\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBloodflail\nDEVASTATING WOUNDS\n12\"\n1\n2+\n16\n-3\nD6+1\nHellfire breath\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n5\n-1\n1\nLash of Khorne\n12\"\n9\n2+\n8\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\n\u27a4 Axe of Khorne (strike)\n8\n2+\n14\n-4\nD3+1\n\u27a4 Axe of Khorne (sweep)\n16\n2+\n8\n-2\n1\n\u27a4 Great axe of Khorne (strike)\n7\n2+\n16\n-4\nD6+2\n\u27a4 Great axe of Khorne (sweep)\n14\n2+\n10\n-2\n2\nKEYWORDS\nBLOODTHIRSTER\nCHAOS\nCHARACTER\nDAEMON\nFLY\nKHORNE\nMONSTER\nSUMMONED\nCOSTS\n1 model\n310 pts\n3rd+ in your army\n+15 pts\nUNIT COMPOSITION\n1 Bloodthirster\n\nThis model is equipped with: hellfire breath; great axe of Khorne\n\nWARGEAR OPTIONS\nThis model\u2019s great axe of Khorne can be replaced with 1 axe of Khorne and one of the following: \u25e6 1 bloodflail \u25e6 1 lash of Khorne\nCORE ABILITIES\nDEADLY DEMISE D6\nDEEP STRIKE\nFACTION ABILITIES\nPACT OF BLOOD\nUNIT ABILITIES\nDaemon Lord of Khorne\n\nWhile a friendly BLOOD LEGIONS unit is within 6\" of this model, each time a model in that unit makes a melee attack, add 1 to the Hit roll.\n\nRelentless Carnage\n\nAt the end of the Fight phase, you can select one enemy unit within Engagement Range of this model and roll eight D6: for each 4+, that enemy unit suffers 1 mortal wound.\n\nDAMAGED: 1-6 WOUNDS REMAINING\n\nWhile this model has 1-6 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Bloodthirster 120x92mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Bloodthirster",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:blood-legions:datasheet:bloodthirster:app-data-1008",
+      "observed_at": "2026-12-16T11:33:15.968Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nBloodthirster 120x92mm Oval Base\n\nInvulnerable save: 4+\n\n12\"\n11\n3+\n18\n6+\n5\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBloodflail\nDEVASTATING WOUNDS\n12\"\n1\n2+\n16\n-3\nD6+1\nHellfire breath\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n5\n-1\n1\nLash of Khorne\n12\"\n9\n2+\n8\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\n\u27a4 Axe of Khorne (strike)\n8\n2+\n14\n-4\nD3+1\n\u27a4 Axe of Khorne (sweep)\n16\n2+\n8\n-2\n1\n\u27a4 Great axe of Khorne (strike)\n7\n2+\n16\n-4\nD6+2\n\u27a4 Great axe of Khorne (sweep)\n14\n2+\n10\n-2\n2\nKEYWORDS\nBLOODTHIRSTER\nCHAOS\nCHARACTER\nDAEMON\nFLY\nKHORNE\nMONSTER\nSUMMONED\nCOSTS\n1 model\n310 pts\n3rd+ in your army\n+15 pts\nUNIT COMPOSITION\n1 Bloodthirster\n\nThis model is equipped with: hellfire breath; great axe of Khorne\n\nWARGEAR OPTIONS\nThis model\u2019s great axe of Khorne can be replaced with 1 axe of Khorne and one of the following: \u25e6 1 bloodflail \u25e6 1 lash of Khorne\nCORE ABILITIES\nDEADLY DEMISE D6\nDEEP STRIKE\nFACTION ABILITIES\nPACT OF BLOOD\nUNIT ABILITIES\nDaemon Lord of Khorne\n\nWhile a friendly BLOOD LEGIONS unit is within 6\" of this model, each time a model in that unit makes a melee attack, add 1 to the Hit roll.\n\nRelentless Carnage\n\nAt the end of the Fight phase, you can select one enemy unit within Engagement Range of this model and roll eight D6: for each 4+, that enemy unit suffers 1 mortal wound.\n\nDAMAGED: 1-6 WOUNDS REMAINING\n\nWhile this model has 1-6 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.",
+      "owning_faction_source_id": "faction-app:blood-legions",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under blood-legions. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:blood-legions:datasheet:bloodthirster",
+      "source_observation_sha256": "bc226c160356d000cb3af8b7450c1adf54448367249f6fe108ab5546a5761cac",
+      "source_title": "Bloodthirster Datasheet & Points \u2013 Blood Legions | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/blood-legions/units/bloodthirster",
+      "transcription_sha256": "0423de49dfc12acbeab3839033369dbf86f872f1b9df5ef5cf22bd0e8872fe10"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "633fe03446772c0ebf159da87d2965f22289f22351845e956c37dacc212e2f7f",
+      "captured_text": "40K.APP\nFACTIONS\nBLOOD LEGIONS\nFlesh Hounds\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nGore Hound 60x35.5mm Oval Base\n\nInvulnerable save: 5+\n\n12\"\n4\n7+\n2\n7+\n1\nFlesh Hound 60x35.5mm Oval Base\n\nInvulnerable save: 5+\n\n12\"\n4\n7+\n2\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBurning roar\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n4\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nGore-drenched fangs\n3\n3+\n5\n-1\n1\nKEYWORDS\nBEAST\nCHAOS\nDAEMON\nFLESH HOUNDS\nKHORNE\nSUMMONED\nCOSTS\n5 models\n75 pts\n10 models\n150 pts\nUNIT COMPOSITION\n1 Gore Hound\n4-9 Flesh Hounds\n\nThe Gore Hound is equipped with: burning roar; gore-drenched fangs; collar of Khorne. Every Flesh Hound is equipped with: gore-drenched fangs; collar of Khorne.\n\nWARGEAR\nCollar of Khorne\n\nThe bearer has the Feel No Pain 3+ ability against Psychic Attacks.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nPACT OF BLOOD\nUNIT ABILITIES\nHunters from the Warp\n\nAt the end of your opponent\u2019s turn, if this unit is not within Engagement Range of one or more enemy units, you can remove it from the battlefield and place it into Strategic Reserves.",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Gore Hound 60x35.5mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Gore Hound",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Flesh Hound 60x35.5mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Flesh Hound",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:blood-legions:datasheet:flesh-hounds:app-data-1008",
+      "observed_at": "2026-12-16T11:33:18.417Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nGore Hound 60x35.5mm Oval Base\n\nInvulnerable save: 5+\n\n12\"\n4\n7+\n2\n7+\n1\nFlesh Hound 60x35.5mm Oval Base\n\nInvulnerable save: 5+\n\n12\"\n4\n7+\n2\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBurning roar\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n4\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nGore-drenched fangs\n3\n3+\n5\n-1\n1\nKEYWORDS\nBEAST\nCHAOS\nDAEMON\nFLESH HOUNDS\nKHORNE\nSUMMONED\nCOSTS\n5 models\n75 pts\n10 models\n150 pts\nUNIT COMPOSITION\n1 Gore Hound\n4-9 Flesh Hounds\n\nThe Gore Hound is equipped with: burning roar; gore-drenched fangs; collar of Khorne. Every Flesh Hound is equipped with: gore-drenched fangs; collar of Khorne.\n\nWARGEAR\nCollar of Khorne\n\nThe bearer has the Feel No Pain 3+ ability against Psychic Attacks.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nPACT OF BLOOD\nUNIT ABILITIES\nHunters from the Warp\n\nAt the end of your opponent\u2019s turn, if this unit is not within Engagement Range of one or more enemy units, you can remove it from the battlefield and place it into Strategic Reserves.",
+      "owning_faction_source_id": "faction-app:blood-legions",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under blood-legions. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:blood-legions:datasheet:flesh-hounds",
+      "source_observation_sha256": "6689b565be31f43460e55561c62f225833f6613b1ec76e44bef8d9a5972d0a5b",
+      "source_title": "Flesh Hounds Datasheet & Points \u2013 Blood Legions | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/blood-legions/units/flesh-hounds",
+      "transcription_sha256": "9d19a4142af1c0eaa4231e419eab6f752c0d7c411cec1028cb7d96ae0887179c"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "b6e3b12da4e491ec3326ab6e35abbb6802bd56dd9da1732caa4a854d074532cd",
+      "captured_text": "40K.APP\nFACTIONS\nBLOOD LEGIONS\nSkarbrand\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nSkarbrand 100mm\n\nInvulnerable save: 4+\n\n10\"\n11\n3+\n20\n6+\n5\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBellow of endless fury\nIGNORES COVER\nTORRENT\n12\"\n2D6\n-\n8\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\n\u27a4 Slaughter and Carnage (strike)\n8\n2+\n16\n-4\n6\n\u27a4 Slaughter and Carnage (sweep)\n16\n2+\n8\n-2\n2\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nKHORNE\nMONSTER\nSKARBRAND\nSUMMONED\nCOSTS\n1 model\n315 pts\nUNIT COMPOSITION\n1 Skarbrand \u2013 EPIC HERO\n\nThis model is equipped with: bellow of endless fury; Slaughter and Carnage.\n\nCORE ABILITIES\nDEADLY DEMISE D6\nDEEP STRIKE\nFACTION ABILITIES\nPACT OF BLOOD\nUNIT ABILITIES\nRage Embodied\n\nWhile a friendly BLOOD LEGIONS unit is within 6\" of this model, add 1 to the Attacks characteristic of melee weapons equipped by models in that unit.\n\nMurderlust\n\nThis unit is eligible to declare a charge in a turn in which it Advanced.\n\nDAMAGED: 1-7 WOUNDS REMAINING\n\nWhile this model has 1-7 wounds remaining, add 2 to the Attacks characteristic of this model\u2019s Slaughter and Carnage.",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Skarbrand 100mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Skarbrand",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:blood-legions:datasheet:skarbrand:app-data-1008",
+      "observed_at": "2026-12-16T11:33:21.466Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nSkarbrand 100mm\n\nInvulnerable save: 4+\n\n10\"\n11\n3+\n20\n6+\n5\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBellow of endless fury\nIGNORES COVER\nTORRENT\n12\"\n2D6\n-\n8\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\n\u27a4 Slaughter and Carnage (strike)\n8\n2+\n16\n-4\n6\n\u27a4 Slaughter and Carnage (sweep)\n16\n2+\n8\n-2\n2\nKEYWORDS\nCHAOS\nCHARACTER\nDAEMON\nEPIC HERO\nKHORNE\nMONSTER\nSKARBRAND\nSUMMONED\nCOSTS\n1 model\n315 pts\nUNIT COMPOSITION\n1 Skarbrand \u2013 EPIC HERO\n\nThis model is equipped with: bellow of endless fury; Slaughter and Carnage.\n\nCORE ABILITIES\nDEADLY DEMISE D6\nDEEP STRIKE\nFACTION ABILITIES\nPACT OF BLOOD\nUNIT ABILITIES\nRage Embodied\n\nWhile a friendly BLOOD LEGIONS unit is within 6\" of this model, add 1 to the Attacks characteristic of melee weapons equipped by models in that unit.\n\nMurderlust\n\nThis unit is eligible to declare a charge in a turn in which it Advanced.\n\nDAMAGED: 1-7 WOUNDS REMAINING\n\nWhile this model has 1-7 wounds remaining, add 2 to the Attacks characteristic of this model\u2019s Slaughter and Carnage.",
+      "owning_faction_source_id": "faction-app:blood-legions",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under blood-legions. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:blood-legions:datasheet:skarbrand",
+      "source_observation_sha256": "5f319a2a3b58557821538775c243ed5cc38acba4b9630b7c22b196a8914e176b",
+      "source_title": "Skarbrand Datasheet & Points \u2013 Blood Legions | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/blood-legions/units/skarbrand",
+      "transcription_sha256": "53179752a147a86ba6348162529b28354293607cffe65f48c405f7f1c1973ec2"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "42d9344798c0f359f2a3fb8338d7a0adf9ad0a12751450a929b64045eff8b239",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-world-eaters-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:blood-legions:detachment:khorne-daemonkin",
+    "faction-app:blood-legions:army-rules",
+    "faction-app:blood-legions:datasheet:bloodcrushers",
+    "faction-app:blood-legions:datasheet:bloodletters",
+    "faction-app:blood-legions:datasheet:bloodthirster",
+    "faction-app:blood-legions:datasheet:flesh-hounds",
+    "faction-app:blood-legions:datasheet:skarbrand"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-12T17:13:22.738Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

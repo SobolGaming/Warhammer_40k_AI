@@ -1,6 +1,6 @@
 """Ordinary catalog boundary checks and synthetic World Eaters allies.
 
-No supplemental page or Blood Legions sheet is admitted.
+Synthetic fixtures remain outside the registered December supplement.
 
 The initial shells are composition fixtures without weapons.
 The bearer uses the ordinary December Lord, including his own geometry and wargear.
@@ -619,9 +619,17 @@ def test_native_muster_unchanged(
     assert payload() == active
 
 
-def test_no_binding_no_admission() -> None:
+def test_no_binding_no_admission(monkeypatch: pytest.MonkeyPatch) -> None:
     catalog, _ = _data()
     request = _request(catalog, BattleSize.STRIKE_FORCE, (C,))
+    # The registered supplement rejects the synthetic detachment before unit selection.
+    assert "detachment_selection_invalid" in _codes(catalog, request)
+    registry = replace(
+        list_validation.default_datasheet_faction_access_registry(), detachment_bindings=()
+    )
+    monkeypatch.setattr(
+        list_validation, "default_datasheet_faction_access_registry", lambda: registry
+    )
     assert "unit_selection_invalid" in _codes(catalog, request)
 
 

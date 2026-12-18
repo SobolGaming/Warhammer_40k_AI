@@ -218,15 +218,75 @@ class DetachmentAllyAccess:
 
 
 @dataclass(frozen=True, slots=True)
+class DetachmentAllyProvider:
+    """Cold identity only. Selection must still match the complete trusted policy."""
+
+    faction_id: str
+    detachment_id: str
+    source_id: str
+    ally_keyword: str
+    member_ids: tuple[str, ...]
+    load: Callable[[], DetachmentAllyAccess]
+
+    def __post_init__(self) -> None:
+        if type(self.member_ids) is not tuple or not self.member_ids or not callable(self.load):
+            raise ListValidationError("Invalid allied provider.")
+        for key in ("faction_id", "detachment_id", "source_id", "ally_keyword"):
+            if _validate_identifier(key, getattr(self, key)) != getattr(self, key):
+                raise ListValidationError("Invalid allied provider identity.")
+        for uid in self.member_ids:
+            if _validate_identifier("datasheet_id", uid) != uid:
+                raise ListValidationError("Invalid allied provider member.")
+        if len(set(self.member_ids)) != len(self.member_ids):
+            raise ListValidationError("Duplicate allied provider member.")
+
+    def resolve(
+        self, faction: FactionDefinition, detachment: DetachmentDefinition
+    ) -> DetachmentAllyAccess:
+        if (
+            faction.faction_id != self.faction_id
+            or detachment.faction_id != self.faction_id
+            or detachment.detachment_id != self.detachment_id
+            or detachment.canonical_detachment_id != self.detachment_id
+            or self.source_id not in detachment.rule_source_ids
+            or not set(self.member_ids).issubset(detachment.unit_datasheet_ids)
+        ):
+            raise ListValidationError("Allied detachment differs from its source binding.")
+        try:
+            policy = self.load()
+        except (ImportError, OSError, ValueError, KeyError) as exc:
+            raise ListValidationError("Selected allied authority unavailable.") from exc
+        if (
+            type(policy) is not DetachmentAllyAccess
+            or policy.detachment != detachment
+            or policy.source_id != self.source_id
+            or policy.ally_keyword != self.ally_keyword
+            or tuple(s.datasheet_id for s in policy.members) != self.member_ids
+        ):
+            raise ListValidationError("Allied detachment differs from its source binding.")
+        return policy
+
+
+@dataclass(frozen=True, slots=True)
 class DatasheetFactionAccessRegistry:
     bindings: tuple[DatasheetFactionAccessBinding, ...]
-    detachment_bindings: tuple[DetachmentAllyAccess, ...] = ()
+    detachment_bindings: tuple[DetachmentAllyAccess | DetachmentAllyProvider, ...] = ()
 
     def __post_init__(self) -> None:
         if (
             type(self.detachment_bindings) is not tuple
-            or any(type(row) is not DetachmentAllyAccess for row in self.detachment_bindings)
-            or len({row.detachment.detachment_id for row in self.detachment_bindings})
+            or any(
+                type(row) not in (DetachmentAllyAccess, DetachmentAllyProvider)
+                for row in self.detachment_bindings
+            )
+            or len(
+                {
+                    row.detachment_id
+                    if isinstance(row, DetachmentAllyProvider)
+                    else row.detachment.detachment_id
+                    for row in self.detachment_bindings
+                }
+            )
             != len(self.detachment_bindings)
         ):
             raise ListValidationError("Invalid detachment access registry.")
@@ -262,6 +322,10 @@ class DatasheetFactionAccessRegistry:
         selected: list[DetachmentAllyAccess] = []
         for row in self.detachment_bindings:
             for detachment in detachments:
+                if isinstance(row, DetachmentAllyProvider):
+                    if row.detachment_id == detachment.detachment_id:
+                        selected.append(row.resolve(faction, detachment))
+                    continue
                 if row.detachment.detachment_id != detachment.detachment_id:
                     continue
                 if row.detachment != detachment or row.detachment.faction_id != faction.faction_id:
@@ -271,7 +335,15 @@ class DatasheetFactionAccessRegistry:
 
     def claims_ally(self, faction: FactionDefinition, sheet: DatasheetDefinition) -> bool:
         return any(
-            row.detachment.faction_id == faction.faction_id and row.claims(sheet)
+            (
+                row.faction_id == faction.faction_id
+                and (
+                    sheet.datasheet_id in row.member_ids
+                    or row.ally_keyword in sheet.keywords.faction_keywords
+                )
+            )
+            if isinstance(row, DetachmentAllyProvider)
+            else row.detachment.faction_id == faction.faction_id and row.claims(sheet)
             for row in self.detachment_bindings
         )
 
@@ -304,4 +376,5 @@ __all__ = (
     "DatasheetFactionAccessPredicate",
     "DatasheetFactionAccessRegistry",
     "DetachmentAllyAccess",
+    "DetachmentAllyProvider",
 )

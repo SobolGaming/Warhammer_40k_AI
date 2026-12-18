@@ -152,6 +152,9 @@ IMPLEMENTED_CONTRIBUTION_IDS_BY_MODULE_PATH = {
     f"{BASE_IMPORT_PATH}.world_eaters.detachments.goretrack_onslaught.stratagems": (
         "warhammer_40000_11th:world_eaters:detachment:goretrack_onslaught:stratagems"
     ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.khorne_daemonkin.enhancements": (
+        "warhammer_40000_11th:world_eaters:detachment:khorne_daemonkin:enhancements"
+    ),
     f"{BASE_IMPORT_PATH}.world_eaters.detachments.possessed_slaughterband.enhancements": (
         "warhammer_40000_11th:world_eaters:detachment:possessed_slaughterband:enhancements"
     ),

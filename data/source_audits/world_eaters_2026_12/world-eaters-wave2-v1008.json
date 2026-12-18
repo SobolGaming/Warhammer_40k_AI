@@ -1,0 +1,406 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-we-wave2-2026-12-16",
+  "audit_schema": "core-v2-faction-source-audit-v2",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "a17a9c2b1cd747fc087e9f70b4aaf4b0d263b5a3192da942318d8c776bc79888",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nMaster of Executions\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nMaster of Executions 40mm\n8\"\n5\n3+\n4\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n4+\n5\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAxe of dismemberment\nDEVASTATING WOUNDS\nPRECISION\n5\n2+\n7\n-2\n2\nKEYWORDS\nCHAOS\nCHARACTER\nINFANTRY\nKHORNE\nMASTER OF EXECUTIONS\nCOSTS\n1 model\n60 pts\nUNIT COMPOSITION\n1 Master of Executions\n\nThis model is equipped with: bolt pistol; axe of dismemberment.\n\nLeads\nKHORNE BERZERKERS\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nForwards, for Blood!\n\nWhile this model is leading a unit, you can re-roll Advance rolls made for that unit and each time that unit makes a Blood Surge move, you can re-roll the D6 used to determine how far models in that unit move.\n\nA Worthy Skull\n\nEach time this model makes a melee attack that targets a CHARACTER unit, you can re-roll the Hit roll and you can re-roll the Wound roll. Each time this model\u2019s unit destroys a CHARACTER model, you gain 1CP.\n\nSTATS\n53%\nof World Eaters lists, 1.2 per list\n#6\nmost-taken in faction\n64%\nfrom 56% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nKHORNE DAEMONKIN\nMost often leads\nKHORNE BERZERKERS\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nCHAOS RHINO\nKH\u00c2RN THE BETRAYER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Master of Executions 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Master of Executions",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:master-of-executions:app-data-1008",
+      "observed_at": "2026-12-16T11:39:36.314Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nMaster of Executions 40mm\n8\"\n5\n3+\n4\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n4+\n5\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAxe of dismemberment\nDEVASTATING WOUNDS\nPRECISION\n5\n2+\n7\n-2\n2\nKEYWORDS\nCHAOS\nCHARACTER\nINFANTRY\nKHORNE\nMASTER OF EXECUTIONS\nCOSTS\n1 model\n60 pts\nUNIT COMPOSITION\n1 Master of Executions\n\nThis model is equipped with: bolt pistol; axe of dismemberment.\n\nLeads\nKHORNE BERZERKERS\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nForwards, for Blood!\n\nWhile this model is leading a unit, you can re-roll Advance rolls made for that unit and each time that unit makes a Blood Surge move, you can re-roll the D6 used to determine how far models in that unit move.\n\nA Worthy Skull\n\nEach time this model makes a melee attack that targets a CHARACTER unit, you can re-roll the Hit roll and you can re-roll the Wound roll. Each time this model\u2019s unit destroys a CHARACTER model, you gain 1CP.\n\nSTATS\n53%\nof World Eaters lists, 1.2 per list\n#6\nmost-taken in faction\n64%\nfrom 56% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nKHORNE DAEMONKIN\nMost often leads\nKHORNE BERZERKERS\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nCHAOS RHINO\nKH\u00c2RN THE BETRAYER",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:master-of-executions",
+      "source_observation_sha256": "4d383db9f66e4cc9ba019148a2b45bc5316c006c3d88b67206a75f288c22a4ab",
+      "source_title": "Master of Executions Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/master-of-executions",
+      "transcription_sha256": "0d545bf3039c82ae85781ae7840717d33e7528dce8cb91e9920a592e140c9b1c"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "8bebdcd3f0dc3f9192f16769e2a27f223d945971ef702c4a44e28b41754e4d7b",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nChaos Spawn\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Spawn 50mm\n\nFeel No Pain: 5+\n\n10\"\n5\n4+\n4\n7+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHideous mutations\nD6+4\n4+\n5\n-1\n2\nKEYWORDS\nBEAST\nCHAOS\nKHORNE\nSPAWN\nCOSTS\n2 models\n95 pts\nUNIT COMPOSITION\n2 Chaos Spawn\n\nEvery model is equipped with: hideous mutations.\n\nCORE ABILITIES\nFEEL NO PAIN 5+\nSCOUTS 8\"\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nTo Slake its Rage\n\nThis unit is eligible to declare a charge in a turn in which it Advanced.\n\nSTATS\n12%\nof World Eaters lists, 1.3 per list\n#20\nmost-taken in faction\n9%\nfrom 14% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nKHORNE DAEMONKIN\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nMASTER OF EXECUTIONS\nSLAUGHTERBOUND",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Chaos Spawn 50mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chaos Spawn",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:chaos-spawn:app-data-1008",
+      "observed_at": "2026-12-16T11:39:37.912Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Spawn 50mm\n\nFeel No Pain: 5+\n\n10\"\n5\n4+\n4\n7+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHideous mutations\nD6+4\n4+\n5\n-1\n2\nKEYWORDS\nBEAST\nCHAOS\nKHORNE\nSPAWN\nCOSTS\n2 models\n95 pts\nUNIT COMPOSITION\n2 Chaos Spawn\n\nEvery model is equipped with: hideous mutations.\n\nCORE ABILITIES\nFEEL NO PAIN 5+\nSCOUTS 8\"\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nTo Slake its Rage\n\nThis unit is eligible to declare a charge in a turn in which it Advanced.\n\nSTATS\n12%\nof World Eaters lists, 1.3 per list\n#20\nmost-taken in faction\n9%\nfrom 14% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nKHORNE DAEMONKIN\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nMASTER OF EXECUTIONS\nSLAUGHTERBOUND",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:chaos-spawn",
+      "source_observation_sha256": "0a0c6562afc4d077fa4ff5ea7567b7086029f273f760ff392a4043d8644af46a",
+      "source_title": "Chaos Spawn Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/chaos-spawn",
+      "transcription_sha256": "8131a4bcb448e96713e622839d9edf235427bd91460d9b0fb7f86e0498c3a308"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "15eef2aec189856742aa250f88a402e4762138836799b07955cd9f9be3faf4e6",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nChaos Terminators\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nWorld Eaters Terminator Champion 40mm\n\nInvulnerable save: 4+\n\n7\"\n6\n2+\n3\n6+\n1\nWorld Eaters Terminator 40mm\n\nInvulnerable save: 4+\n\n7\"\n6\n2+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHeavy flamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n5\n-1\n1\nReaper autocannon\nDEVASTATING WOUNDS\nRAPID FIRE 2\nSUSTAINED HITS 1\n36\"\n4\n4+\n7\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nChainfist\nANTI-VEHICLE 3+\n3\n4+\n8\n-3\n2\nPaired accursed weapons\nTWIN-LINKED\n5\n3+\n5\n-2\n1\nPower fist\n3\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nINFANTRY\nKHORNE\nTERMINATOR\nTERMINATOR SQUAD\nCOSTS\n5 models\n175 pts\n10 models\n350 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Terminator Champion\n4-9 Chaos Terminators\n\nEvery model is equipped with: combi-bolter; accursed weapon.\n\nWARGEAR OPTIONS\nFor every 5 models in this unit, 1 Chaos Terminator\u2019s combi-bolter can be replaced with one of the following: \u25e6 1 heavy flamer \u25e6 1 reaper autocannon\nAny number of models can each have their combi-bolter replaced with 1 combi-weapon.\nFor every 5 models in this unit, 1 model\u2019s combi-bolter and accursed weapon can be replaced with 1 paired accursed weapons.\nFor every 5 models in this unit, up to 3 models can each have their accursed weapon replaced with 1 power fist.\nFor every 5 models in this unit, 1 model\u2019s accursed weapon can be replaced with 1 chainfist.\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nBloody Fury\n\nThis unit\u2019s ranged attacks that target the closest eligible target can re-roll hit rolls. When this unit declares a charge, you can use this part of this ability. If you do: This unit can re-roll that charge roll. This unit must end that charge move engaged with the closest charge target.\n\nSTATS\n22%\nof World Eaters lists, 1.4 per list\n#14\nmost-taken in faction\n24%\nfrom 23% since last update\nIN ARMY LISTS\nPopular detachments\nBUTCHERS OF KHORNE\nBERZERKER WARBAND\nKHORNE DAEMONKIN\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nANGRON\nKH\u00c2RN THE BETRAYER\nCHAOS RHINO",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "World Eaters Terminator Champion 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "World Eaters Terminator Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "World Eaters Terminator 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "World Eaters Terminator",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:chaos-terminators:app-data-1008",
+      "observed_at": "2026-12-16T11:39:40.412Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nWorld Eaters Terminator Champion 40mm\n\nInvulnerable save: 4+\n\n7\"\n6\n2+\n3\n6+\n1\nWorld Eaters Terminator 40mm\n\nInvulnerable save: 4+\n\n7\"\n6\n2+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHeavy flamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n5\n-1\n1\nReaper autocannon\nDEVASTATING WOUNDS\nRAPID FIRE 2\nSUSTAINED HITS 1\n36\"\n4\n4+\n7\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nChainfist\nANTI-VEHICLE 3+\n3\n4+\n8\n-3\n2\nPaired accursed weapons\nTWIN-LINKED\n5\n3+\n5\n-2\n1\nPower fist\n3\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nINFANTRY\nKHORNE\nTERMINATOR\nTERMINATOR SQUAD\nCOSTS\n5 models\n175 pts\n10 models\n350 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Terminator Champion\n4-9 Chaos Terminators\n\nEvery model is equipped with: combi-bolter; accursed weapon.\n\nWARGEAR OPTIONS\nFor every 5 models in this unit, 1 Chaos Terminator\u2019s combi-bolter can be replaced with one of the following: \u25e6 1 heavy flamer \u25e6 1 reaper autocannon\nAny number of models can each have their combi-bolter replaced with 1 combi-weapon.\nFor every 5 models in this unit, 1 model\u2019s combi-bolter and accursed weapon can be replaced with 1 paired accursed weapons.\nFor every 5 models in this unit, up to 3 models can each have their accursed weapon replaced with 1 power fist.\nFor every 5 models in this unit, 1 model\u2019s accursed weapon can be replaced with 1 chainfist.\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nBloody Fury\n\nThis unit\u2019s ranged attacks that target the closest eligible target can re-roll hit rolls. When this unit declares a charge, you can use this part of this ability. If you do: This unit can re-roll that charge roll. This unit must end that charge move engaged with the closest charge target.\n\nSTATS\n22%\nof World Eaters lists, 1.4 per list\n#14\nmost-taken in faction\n24%\nfrom 23% since last update\nIN ARMY LISTS\nPopular detachments\nBUTCHERS OF KHORNE\nBERZERKER WARBAND\nKHORNE DAEMONKIN\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nANGRON\nKH\u00c2RN THE BETRAYER\nCHAOS RHINO",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:chaos-terminators",
+      "source_observation_sha256": "c1cd3bb99375ac80a9e3697385002521ffface5410e8cdc3a6228bcb35c13db1",
+      "source_title": "Chaos Terminators Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/chaos-terminators",
+      "transcription_sha256": "82410a61c08464dc7393c95e1838438227b046da0323326fa0bac225d2cb58d1"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "286bf814ca847d283643fb7cf1ba4726cc63e15da0cc2eed0340249921a7cb9a",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nChaos Predator Annihilator\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Predator Annihilator Hull\n10\"\n10\n3+\n11\n6+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHavoc launcher\nBLAST\n48\"\nD6\n4+\n5\n0\n1\nHeavy bolter\nRAPID FIRE 2\nSUSTAINED HITS 1\n36\"\n3\n4+\n5\n-1\n2\nLascannon\n48\"\n1\n4+\n12\n-3\nD6+1\nPredator twin lascannon\nRAPID FIRE 2\nTWIN-LINKED\n48\"\n1\n4+\n14\n-3\nD6+1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nArmoured tracks\n6\n3+\n6\n0\n1\nKEYWORDS\nCHAOS\nFRAME\nKHORNE\nPREDATOR ANNIHILATOR\nSMOKE\nVEHICLE\nCOSTS\n1 model\n130 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Chaos Predator Annihilator\n\nThis model is equipped with: Predator twin lascannon; armoured tracks.\n\nWARGEAR OPTIONS\nThis model can be equipped with one of the following: \u25e6 2 heavy bolters \u25e6 2 lascannons\nThis model can be equipped with 1 havoc launcher.\nThis model can be equipped with one of the following: \u25e6 1 combi-bolter \u25e6 1 combi-weapon\nCORE ABILITIES\nDEADLY DEMISE D3\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nBlood-hungry Annihilator\n\nEach time this model makes a ranged attack that targets the closest eligible MONSTER or VEHICLE target within 18\", you can re-roll the Wound roll and you can re-roll the Damage roll.\n\nDAMAGED: 1-4 WOUNDS REMAINING\n\nWhile this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n1%\nof World Eaters lists\n#24\nmost-taken in faction\n1%\nfrom 2% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nOften taken with\nKHORNE BERZERKERS\nCHAOS RHINO\nMASTER OF EXECUTIONS\nCHAOS TERMINATORS\nHELBRUTE",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Chaos Predator Annihilator Hull",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chaos Predator Annihilator",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:chaos-predator-annihilator:app-data-1008",
+      "observed_at": "2026-12-16T11:39:41.881Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Predator Annihilator Hull\n10\"\n10\n3+\n11\n6+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHavoc launcher\nBLAST\n48\"\nD6\n4+\n5\n0\n1\nHeavy bolter\nRAPID FIRE 2\nSUSTAINED HITS 1\n36\"\n3\n4+\n5\n-1\n2\nLascannon\n48\"\n1\n4+\n12\n-3\nD6+1\nPredator twin lascannon\nRAPID FIRE 2\nTWIN-LINKED\n48\"\n1\n4+\n14\n-3\nD6+1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nArmoured tracks\n6\n3+\n6\n0\n1\nKEYWORDS\nCHAOS\nFRAME\nKHORNE\nPREDATOR ANNIHILATOR\nSMOKE\nVEHICLE\nCOSTS\n1 model\n130 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Chaos Predator Annihilator\n\nThis model is equipped with: Predator twin lascannon; armoured tracks.\n\nWARGEAR OPTIONS\nThis model can be equipped with one of the following: \u25e6 2 heavy bolters \u25e6 2 lascannons\nThis model can be equipped with 1 havoc launcher.\nThis model can be equipped with one of the following: \u25e6 1 combi-bolter \u25e6 1 combi-weapon\nCORE ABILITIES\nDEADLY DEMISE D3\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nBlood-hungry Annihilator\n\nEach time this model makes a ranged attack that targets the closest eligible MONSTER or VEHICLE target within 18\", you can re-roll the Wound roll and you can re-roll the Damage roll.\n\nDAMAGED: 1-4 WOUNDS REMAINING\n\nWhile this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n1%\nof World Eaters lists\n#24\nmost-taken in faction\n1%\nfrom 2% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nOften taken with\nKHORNE BERZERKERS\nCHAOS RHINO\nMASTER OF EXECUTIONS\nCHAOS TERMINATORS\nHELBRUTE",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:chaos-predator-annihilator",
+      "source_observation_sha256": "b41640b4b73be77fc0ff8f4cae5acf1652b339088924a9e1b55b864880d29359",
+      "source_title": "Chaos Predator Annihilator Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/chaos-predator-annihilator",
+      "transcription_sha256": "96a0ea83ed16cf2fc453d47645a21e81868f960632fb30f77bc8689f1b768cd5"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "9a974f4242a87cba343cebf3f2aecf1febbff8c15d14dcd7da65625c317f65f6",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nChaos Predator Destructor\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Predator Destructor Hull\n10\"\n10\n3+\n11\n6+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHavoc launcher\nBLAST\n48\"\nD6\n4+\n5\n0\n1\nHeavy bolter\nRAPID FIRE 2\nSUSTAINED HITS 1\n36\"\n3\n4+\n5\n-1\n2\nLascannon\n48\"\n1\n4+\n12\n-3\nD6+1\nPredator autocannon\nRAPID FIRE 6\n48\"\n4\n4+\n9\n-1\n3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nArmoured tracks\n6\n3+\n6\n0\n1\nKEYWORDS\nCHAOS\nFRAME\nKHORNE\nPREDATOR DESTRUCTOR\nSMOKE\nVEHICLE\nCOSTS\n1 model\n130 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Chaos Predator Destructor\n\nThis model is equipped with: Predator autocannon; armoured tracks.\n\nWARGEAR OPTIONS\nThis model can be equipped with one of the following: \u25e6 2 heavy bolters \u25e6 2 lascannons\nThis model can be equipped with one of the following: \u25e6 1 combi-bolter \u25e6 1 combi-weapon\nThis model can be equipped with 1 havoc launcher.\nCORE ABILITIES\nDEADLY DEMISE D3\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nPunishing Suppression\n\nIn your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks (excluding MONSTERS and VEHICLES). Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.\n\nDAMAGED: 1-4 WOUNDS REMAINING\n\nWhile this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n2%\nof World Eaters lists\n#23\nmost-taken in faction\n1%\nfrom 2% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nBRAZEN ENGINES\nVESSELS OF WRATH\nOften taken with\nKHORNE BERZERKERS\nMASTER OF EXECUTIONS\nJAKHALS\nCHAOS TERMINATORS\nKH\u00c2RN THE BETRAYER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Chaos Predator Destructor Hull",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chaos Predator Destructor",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:chaos-predator-destructor:app-data-1008",
+      "observed_at": "2026-12-16T11:39:43.232Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Predator Destructor Hull\n10\"\n10\n3+\n11\n6+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHavoc launcher\nBLAST\n48\"\nD6\n4+\n5\n0\n1\nHeavy bolter\nRAPID FIRE 2\nSUSTAINED HITS 1\n36\"\n3\n4+\n5\n-1\n2\nLascannon\n48\"\n1\n4+\n12\n-3\nD6+1\nPredator autocannon\nRAPID FIRE 6\n48\"\n4\n4+\n9\n-1\n3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nArmoured tracks\n6\n3+\n6\n0\n1\nKEYWORDS\nCHAOS\nFRAME\nKHORNE\nPREDATOR DESTRUCTOR\nSMOKE\nVEHICLE\nCOSTS\n1 model\n130 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Chaos Predator Destructor\n\nThis model is equipped with: Predator autocannon; armoured tracks.\n\nWARGEAR OPTIONS\nThis model can be equipped with one of the following: \u25e6 2 heavy bolters \u25e6 2 lascannons\nThis model can be equipped with one of the following: \u25e6 1 combi-bolter \u25e6 1 combi-weapon\nThis model can be equipped with 1 havoc launcher.\nCORE ABILITIES\nDEADLY DEMISE D3\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nPunishing Suppression\n\nIn your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks (excluding MONSTERS and VEHICLES). Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.\n\nDAMAGED: 1-4 WOUNDS REMAINING\n\nWhile this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n2%\nof World Eaters lists\n#23\nmost-taken in faction\n1%\nfrom 2% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nBRAZEN ENGINES\nVESSELS OF WRATH\nOften taken with\nKHORNE BERZERKERS\nMASTER OF EXECUTIONS\nJAKHALS\nCHAOS TERMINATORS\nKH\u00c2RN THE BETRAYER",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:chaos-predator-destructor",
+      "source_observation_sha256": "1873d5fa5057d30311fffd9c629da69994f641332f103d2744ae406534aaf1ec",
+      "source_title": "Chaos Predator Destructor Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/chaos-predator-destructor",
+      "transcription_sha256": "cd69d80f32b583622746c213d106e896f7e753f2bced81d9d9dfe5d1798957e9"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "dc69aa46b789ff92ebd41d0320ac6bde13ac1cd7f42ecd35c256b19c7880e112",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nHelbrute\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nHelbrute 60mm\n9\"\n9\n2+\n8\n6+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nHeavy flamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n5\n-1\n1\n\u27a4 Missile launcher (frag)\nBLAST\nRAPID FIRE 3\n48\"\nD6\n4+\n4\n0\n1\n\u27a4 Missile launcher (krak)\nRAPID FIRE 1\n48\"\n1\n4+\n9\n-2\nD6\nMulti-melta\nMELTA 2\nRAPID FIRE 1\n18\"\n2\n4+\n9\n-4\nD6\nPlasma cannon\nBLAST\nHAZARDOUS\nRAPID FIRE D3\n36\"\nD3\n4+\n8\n-3\n3\nTwin autocannon\nRAPID FIRE 2\nTWIN-LINKED\n48\"\n2\n4+\n9\n-1\n3\nTwin heavy bolter\nRAPID FIRE 2\nSUSTAINED HITS 1\nTWIN-LINKED\n36\"\n3\n4+\n5\n-1\n2\nTwin lascannon\nRAPID FIRE 1\nTWIN-LINKED\n48\"\n1\n4+\n12\n-3\nD6+1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nClose combat weapon\n6\n3+\n6\n0\n1\nHelbrute fist\n6\n3+\n12\n-2\n3\nHelbrute hammer\n6\n4+\n14\n-3\nD6+1\nPower scourge\n10\n3+\n7\n-1\n2\nKEYWORDS\nCHAOS\nHELBRUTE\nKHORNE\nVEHICLE\nWALKER\nCOSTS\n1 model\n120 pts\nUNIT COMPOSITION\n1 Helbrute\n\nThis model is equipped with: missile launcher; multi-melta; close combat weapon.\n\nWARGEAR OPTIONS\nThis model\u2019s multi-melta can be replaced with one of the following: \u25e6 1 plasma cannon \u25e6 1 twin autocannon \u25e6 1 twin heavy bolter \u25e6 1 twin lascannon \u25e6 1 Helbrute fist\nThis model\u2019s missile launcher can be replaced with one of the following: \u25e6 1 Helbrute fist \u25e6 1 Helbrute hammer \u25e6 1 power scourge\nFor each Helbrute fist this model is equipped with, it can be equipped with one of the following: \u25e6 1 combi-bolter \u25e6 1 heavy flamer\nCORE ABILITIES\nDEADLY DEMISE 1\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nDevoted to Destruction\n\nIf this model is equipped with two melee weapons in addition to its close combat weapon, add 2 to the Attacks characteristic of those two weapons.\n\nFrenzy\n\n(Once per turn, per unit) In the Fight phase, when an enemy unit targets this unit, after that unit has resolved its attacks, you can use this ability. If you do, this unit is eligible to fight (even if it has already fought this phase) and must be selected to fight next.\n\nSTATS\n20%\nof World Eaters lists, 1.3 per list\n#15\nmost-taken in faction\n19%\nfrom 20% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER\nMASTER OF EXECUTIONS",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Helbrute 60mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Helbrute",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:helbrute:app-data-1008",
+      "observed_at": "2026-12-16T11:39:44.756Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nHelbrute 60mm\n9\"\n9\n2+\n8\n6+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 4\n24\"\n2\n4+\n5\n-1\n1\nHeavy flamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n5\n-1\n1\n\u27a4 Missile launcher (frag)\nBLAST\nRAPID FIRE 3\n48\"\nD6\n4+\n4\n0\n1\n\u27a4 Missile launcher (krak)\nRAPID FIRE 1\n48\"\n1\n4+\n9\n-2\nD6\nMulti-melta\nMELTA 2\nRAPID FIRE 1\n18\"\n2\n4+\n9\n-4\nD6\nPlasma cannon\nBLAST\nHAZARDOUS\nRAPID FIRE D3\n36\"\nD3\n4+\n8\n-3\n3\nTwin autocannon\nRAPID FIRE 2\nTWIN-LINKED\n48\"\n2\n4+\n9\n-1\n3\nTwin heavy bolter\nRAPID FIRE 2\nSUSTAINED HITS 1\nTWIN-LINKED\n36\"\n3\n4+\n5\n-1\n2\nTwin lascannon\nRAPID FIRE 1\nTWIN-LINKED\n48\"\n1\n4+\n12\n-3\nD6+1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nClose combat weapon\n6\n3+\n6\n0\n1\nHelbrute fist\n6\n3+\n12\n-2\n3\nHelbrute hammer\n6\n4+\n14\n-3\nD6+1\nPower scourge\n10\n3+\n7\n-1\n2\nKEYWORDS\nCHAOS\nHELBRUTE\nKHORNE\nVEHICLE\nWALKER\nCOSTS\n1 model\n120 pts\nUNIT COMPOSITION\n1 Helbrute\n\nThis model is equipped with: missile launcher; multi-melta; close combat weapon.\n\nWARGEAR OPTIONS\nThis model\u2019s multi-melta can be replaced with one of the following: \u25e6 1 plasma cannon \u25e6 1 twin autocannon \u25e6 1 twin heavy bolter \u25e6 1 twin lascannon \u25e6 1 Helbrute fist\nThis model\u2019s missile launcher can be replaced with one of the following: \u25e6 1 Helbrute fist \u25e6 1 Helbrute hammer \u25e6 1 power scourge\nFor each Helbrute fist this model is equipped with, it can be equipped with one of the following: \u25e6 1 combi-bolter \u25e6 1 heavy flamer\nCORE ABILITIES\nDEADLY DEMISE 1\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nDevoted to Destruction\n\nIf this model is equipped with two melee weapons in addition to its close combat weapon, add 2 to the Attacks characteristic of those two weapons.\n\nFrenzy\n\n(Once per turn, per unit) In the Fight phase, when an enemy unit targets this unit, after that unit has resolved its attacks, you can use this ability. If you do, this unit is eligible to fight (even if it has already fought this phase) and must be selected to fight next.\n\nSTATS\n20%\nof World Eaters lists, 1.3 per list\n#15\nmost-taken in faction\n19%\nfrom 20% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nBRAZEN ENGINES\nOften taken with\nKHORNE BERZERKERS\nJAKHALS\nEXALTED EIGHTBOUND\nKH\u00c2RN THE BETRAYER\nMASTER OF EXECUTIONS",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:helbrute",
+      "source_observation_sha256": "e7c1df99f158155d727c3b42b319891b56290a93b45074c1afa60551d071d415",
+      "source_title": "Helbrute Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/helbrute",
+      "transcription_sha256": "331773ea39c1954e53ec44518b1d1c666d8fcbe206e3d2b9bd1af4ea4c2036a5"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "bbf93d8535dbf3e6886deaeb4096ef532e8fb0cf19c2b84a32b8c196afe43320",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nHeldrake\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Heldrake 120x92mm Oval Base\n\nInvulnerable save: 5+\n\n12\"\n9\n3+\n12\n6+\n0\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBaleflamer\nIGNORES COVER\nTORRENT\n12\"\nD6+3\n-\n6\n-1\n2\nHades autocannon\nRAPID FIRE 4\n36\"\n6\n4+\n8\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHeldrake claws\nANTI-FLY 2+\nDEVASTATING WOUNDS\n6\n3+\n7\n-1\n2\nKEYWORDS\nCHAOS\nDAEMON\nFLY\nHELDRAKE\nKHORNE\nVEHICLE\nCOSTS\n1 model\n155 pts\nUNIT COMPOSITION\n1 Chaos Heldrake\n\nThis model is equipped with: Hades autocannon; Heldrake claws.\n\nWARGEAR OPTIONS\nThis model\u2019s Hades autocannon can be replaced with 1 baleflamer.\nCORE ABILITIES\nDEADLY DEMISE D3\nHOVER\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nAirborne Predator\n\nEach time this model makes an attack that targets a unit that can FLY, add 1 to the Hit roll.\n\nDAMAGED: 1-4 WOUNDS REMAINING\n\nWhile this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n1%\nof World Eaters lists\n#25\nmost-taken in faction\n1%\nfrom 2% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nOften taken with\nKHORNE BERZERKERS\nANGRON\nEIGHTBOUND\nEXALTED EIGHTBOUND\nJAKHALS",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Chaos Heldrake 120x92mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chaos Heldrake",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:datasheet:heldrake:app-data-1008",
+      "observed_at": "2026-12-16T11:39:46.590Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Heldrake 120x92mm Oval Base\n\nInvulnerable save: 5+\n\n12\"\n9\n3+\n12\n6+\n0\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBaleflamer\nIGNORES COVER\nTORRENT\n12\"\nD6+3\n-\n6\n-1\n2\nHades autocannon\nRAPID FIRE 4\n36\"\n6\n4+\n8\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHeldrake claws\nANTI-FLY 2+\nDEVASTATING WOUNDS\n6\n3+\n7\n-1\n2\nKEYWORDS\nCHAOS\nDAEMON\nFLY\nHELDRAKE\nKHORNE\nVEHICLE\nCOSTS\n1 model\n155 pts\nUNIT COMPOSITION\n1 Chaos Heldrake\n\nThis model is equipped with: Hades autocannon; Heldrake claws.\n\nWARGEAR OPTIONS\nThis model\u2019s Hades autocannon can be replaced with 1 baleflamer.\nCORE ABILITIES\nDEADLY DEMISE D3\nHOVER\nFACTION ABILITIES\nBLESSINGS OF KHORNE\nUNIT ABILITIES\nAirborne Predator\n\nEach time this model makes an attack that targets a unit that can FLY, add 1 to the Hit roll.\n\nDAMAGED: 1-4 WOUNDS REMAINING\n\nWhile this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.\n\nSTATS\n1%\nof World Eaters lists\n#25\nmost-taken in faction\n1%\nfrom 2% since last update\nIN ARMY LISTS\nPopular detachments\nBERZERKER WARBAND\nVESSELS OF WRATH\nOften taken with\nKHORNE BERZERKERS\nANGRON\nEIGHTBOUND\nEXALTED EIGHTBOUND\nJAKHALS",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 datasheet page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:datasheet:heldrake",
+      "source_observation_sha256": "c9796fd1b9ed99dd78eda37e311eae2916eac7db118459cfb86a8d2bb991d5e9",
+      "source_title": "Heldrake Datasheet & Points \u2013 World Eaters | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/units/heldrake",
+      "transcription_sha256": "ae0e755b9f16f1014fb1636641c4aa6bd625a7c90a25ff5c54d104d8784f4fcf"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "ae70c738671dbd0be4ccbc22eb9354423d9d552b9852499ea3f34586593e1329",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nDETACHMENTS\nButchers of Khorne\n1DP \u00b7 Take and Hold\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nADAMANTINE AVALANCHE\n\nAt the start of the Fight phase, if a friendly TERMINATOR SQUAD unit is engaged, make a Blessings of Khorne roll and use the results to activate one Blessing of Khorne. Until the end of the phase, that Blessing of Khorne is active for friendly TERMINATOR SQUAD units in addition to any other Blessings of Khorne that are currently active.\n\nENHANCEMENTS\nGORE-STAINED VETERANS (UPGRADE)\n20 pts\n\nTERMINATOR SQUAD unit only. This unit\u2019s melee attacks have +1 WS.\n\nSANCTIFIED IN SLAUGHTER (UPGRADE)\n15 pts\n\nTERMINATOR SQUAD unit only. This unit has +1 OC.\n\nSTRATAGEMS\nWRATH BEYOND REASON\nSHOOTING PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nYour opponent\u2019s Shooting Phase, when an enemy unit targets a friendly TERMINATOR SQUAD unit.\n\nEFFECT\n\nRanged attacks that target your unit have -1 D until that enemy unit has attacked.\n\n2\nFOCUSED FEROCITY\nFIGHT PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nFight phase, when a friendly TERMINATOR SQUAD unit is selected to fight.\n\nEFFECT\n\nYour unit\u2019s melee attacks have +1 A.\n\n1\nA TROPHY FOR THE THRONE\nFIGHT PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nFight phase, when a friendly TERMINATOR SQUAD unit is selected to fight.\n\nEFFECT\n\nYour unit\u2019s attacks that target a MONSTER/VEHICLE unit have +1 to wound rolls.\n\n1",
+      "completeness": "complete_page",
+      "content_kind": "detachment",
+      "geometry": [],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:detachment:butchers-of-khorne:app-data-1008",
+      "observed_at": "2026-12-16T11:39:55.679Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "Butchers of Khorne",
+      "operative_text": "Butchers of Khorne\n1DP \u00b7 Take and Hold\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nADAMANTINE AVALANCHE\n\nAt the start of the Fight phase, if a friendly TERMINATOR SQUAD unit is engaged, make a Blessings of Khorne roll and use the results to activate one Blessing of Khorne. Until the end of the phase, that Blessing of Khorne is active for friendly TERMINATOR SQUAD units in addition to any other Blessings of Khorne that are currently active.\n\nENHANCEMENTS\nGORE-STAINED VETERANS (UPGRADE)\n20 pts\n\nTERMINATOR SQUAD unit only. This unit\u2019s melee attacks have +1 WS.\n\nSANCTIFIED IN SLAUGHTER (UPGRADE)\n15 pts\n\nTERMINATOR SQUAD unit only. This unit has +1 OC.\n\nSTRATAGEMS\nWRATH BEYOND REASON\nSHOOTING PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nYour opponent\u2019s Shooting Phase, when an enemy unit targets a friendly TERMINATOR SQUAD unit.\n\nEFFECT\n\nRanged attacks that target your unit have -1 D until that enemy unit has attacked.\n\n2\nFOCUSED FEROCITY\nFIGHT PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nFight phase, when a friendly TERMINATOR SQUAD unit is selected to fight.\n\nEFFECT\n\nYour unit\u2019s melee attacks have +1 A.\n\n1\nA TROPHY FOR THE THRONE\nFIGHT PHASE\nTARGET\n\nThat TERMINATOR SQUAD unit.\n\nWHEN\n\nFight phase, when a friendly TERMINATOR SQUAD unit is selected to fight.\n\nEFFECT\n\nYour unit\u2019s attacks that target a MONSTER/VEHICLE unit have +1 to wound rolls.\n\n1",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 detachment page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:detachment:butchers-of-khorne",
+      "source_observation_sha256": "97a2633aae4c02d047d2f47e5f4f58d2eaa08abeea409f5d3939565244dfc54f",
+      "source_title": "Butchers of Khorne \u2013 World Eaters Detachment Rules & Stratagems | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/detachments/butchers-of-khorne",
+      "transcription_sha256": "2c4b23affcc49f25f1bf628b72f001ba4c6c458d63cb0659bf957a5256de19f5"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "de9381b40cd106dd1186ff0e591da573fee8f5886c546eb795f7d9c8b7271b6f",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nDETACHMENTS\nGoretrack Onslaught\n2DP \u00b7 Take and Hold\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nRUSH TO THE FRAY\n\nEach time a WORLD EATERS unit from your army disembarks from a TRANSPORT, until the end of the turn, add 1 to Charge rolls made for that unit and that unit\u2019s melee weapons have the [LANCE] ability.\n\nENHANCEMENTS\nAGGRESSIVE DEPLOYMENT\n20 pts\n\nWORLD EATERS model only. In the Declare Battle Formations step, if the bearer starts the battle embarked within a DEDICATED TRANSPORT, that DEDICATED TRANSPORT has the Scouts 9\" ability.\n\nINFERNAL INFUSION\n25 pts\n\nWORLD EATERS model only. Once per battle, at the start of the Fight phase, the bearer can use this Enhancement. If it does, until the end of the phase, the bearer\u2019s unit has the Fights First ability.\n\nMURDEROUS ONSLAUGHT\n5 pts\n\nWORLD EATERS model only. If the bearer\u2019s unit disembarked from a TRANSPORT this turn, until the end of the turn, enemy units cannot use the Fire Overwatch Stratagem to shoot at the bearer\u2019s unit.\n\nUNLEASH HELL\n10 pts\n\nWORLD EATERS model only. At the start of your Shooting phase, you can select one VEHICLE model within 6\" of the bearer or, if the bearer is embarked within a TRANSPORT, you can select that TRANSPORT model. Until the end of the phase, after the selected model has shot, select one enemy unit hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.\n\nSTRATAGEMS\nENDLESS PURSUIT OF VIOLENCE\nFIGHT PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS INFANTRY unit from your army and one friendly TRANSPORT that it is able to embark within.\n\nWHEN\n\nEnd of the Fight phase.\n\nEFFECT\n\nIf your WORLD EATERS INFANTRY unit is wholly within 6\" of that TRANSPORT, it can embark within it.\n\n1\nSMASH THROUGH\nMOVEMENT PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS VEHICLE model from your army that has not been selected to move this phase.\n\nWHEN\n\nYour Movement phase.\n\nEFFECT\n\nUntil the end of the phase, each time your unit makes a Normal or Advance move, it can move horizontally through terrain features.\n\n1\nAGGRESSIVE DISEMBARKATION\nMOVEMENT PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS RHINO model from your army that has not been selected to move this phase.\n\nWHEN\n\nYour Movement phase.\n\nEFFECT\n\nOne WORLD EATERS unit embarked within your RHINO can disembark. When doing so, models in that unit can be set up anywhere on the battlefield wholly within 6\" of your RHINO and can be set up within Engagement Range of one or more enemy units.\n\n1\nFULL-THROTTLE ASSAULT\nMOVEMENT PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS RHINO model from your army that has not been selected to move this phase.\n\nWHEN\n\nYour Movement phase.\n\nEFFECT\n\nUntil the end of the phase, each time a WORLD EATERS unit disembarks from that model after it has made a Normal move, that unit is still eligible to declare a charge this turn.\n\n1\nUNRELENTING ADVANCE\nSHOOTING PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS VEHICLE model from your army that was hit by one or more of the attacking unit\u2019s attacks.\n\nWHEN\n\nYour opponent\u2019s Shooting phase, just after an enemy unit has shot.\n\nEFFECT\n\nYour model can make a Normal move of up to 6\".\n\nRESTRICTION\n\nA unit cannot be targeted by this Stratagem and the Fury Unleashed Stratagem in the same phase.\n\n1\nFURY UNLEASHED\nSHOOTING PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS RHINO model from your army that has one or more wounds remaining and was hit by one or more of the attacking unit\u2019s attacks.\n\nWHEN\n\nYour opponent\u2019s Shooting phase, just after an enemy unit has shot.\n\nEFFECT\n\nOne KHORNE BERZERKERS unit embarked within your model can make a disembark move and then make a surge move of up to D6+2\".\n\nRESTRICTION\n\nA unit cannot be targeted by this Stratagem and the Unrelenting Advance Stratagem in the same phase.\n\n1",
+      "completeness": "complete_page",
+      "content_kind": "detachment",
+      "geometry": [],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:detachment:goretrack-onslaught:app-data-1008",
+      "observed_at": "2026-12-16T11:39:56.111Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "Goretrack Onslaught",
+      "operative_text": "Goretrack Onslaught\n2DP \u00b7 Take and Hold\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nRUSH TO THE FRAY\n\nEach time a WORLD EATERS unit from your army disembarks from a TRANSPORT, until the end of the turn, add 1 to Charge rolls made for that unit and that unit\u2019s melee weapons have the [LANCE] ability.\n\nENHANCEMENTS\nAGGRESSIVE DEPLOYMENT\n20 pts\n\nWORLD EATERS model only. In the Declare Battle Formations step, if the bearer starts the battle embarked within a DEDICATED TRANSPORT, that DEDICATED TRANSPORT has the Scouts 9\" ability.\n\nINFERNAL INFUSION\n25 pts\n\nWORLD EATERS model only. Once per battle, at the start of the Fight phase, the bearer can use this Enhancement. If it does, until the end of the phase, the bearer\u2019s unit has the Fights First ability.\n\nMURDEROUS ONSLAUGHT\n5 pts\n\nWORLD EATERS model only. If the bearer\u2019s unit disembarked from a TRANSPORT this turn, until the end of the turn, enemy units cannot use the Fire Overwatch Stratagem to shoot at the bearer\u2019s unit.\n\nUNLEASH HELL\n10 pts\n\nWORLD EATERS model only. At the start of your Shooting phase, you can select one VEHICLE model within 6\" of the bearer or, if the bearer is embarked within a TRANSPORT, you can select that TRANSPORT model. Until the end of the phase, after the selected model has shot, select one enemy unit hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.\n\nSTRATAGEMS\nENDLESS PURSUIT OF VIOLENCE\nFIGHT PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS INFANTRY unit from your army and one friendly TRANSPORT that it is able to embark within.\n\nWHEN\n\nEnd of the Fight phase.\n\nEFFECT\n\nIf your WORLD EATERS INFANTRY unit is wholly within 6\" of that TRANSPORT, it can embark within it.\n\n1\nSMASH THROUGH\nMOVEMENT PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS VEHICLE model from your army that has not been selected to move this phase.\n\nWHEN\n\nYour Movement phase.\n\nEFFECT\n\nUntil the end of the phase, each time your unit makes a Normal or Advance move, it can move horizontally through terrain features.\n\n1\nAGGRESSIVE DISEMBARKATION\nMOVEMENT PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS RHINO model from your army that has not been selected to move this phase.\n\nWHEN\n\nYour Movement phase.\n\nEFFECT\n\nOne WORLD EATERS unit embarked within your RHINO can disembark. When doing so, models in that unit can be set up anywhere on the battlefield wholly within 6\" of your RHINO and can be set up within Engagement Range of one or more enemy units.\n\n1\nFULL-THROTTLE ASSAULT\nMOVEMENT PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS RHINO model from your army that has not been selected to move this phase.\n\nWHEN\n\nYour Movement phase.\n\nEFFECT\n\nUntil the end of the phase, each time a WORLD EATERS unit disembarks from that model after it has made a Normal move, that unit is still eligible to declare a charge this turn.\n\n1\nUNRELENTING ADVANCE\nSHOOTING PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS VEHICLE model from your army that was hit by one or more of the attacking unit\u2019s attacks.\n\nWHEN\n\nYour opponent\u2019s Shooting phase, just after an enemy unit has shot.\n\nEFFECT\n\nYour model can make a Normal move of up to 6\".\n\nRESTRICTION\n\nA unit cannot be targeted by this Stratagem and the Fury Unleashed Stratagem in the same phase.\n\n1\nFURY UNLEASHED\nSHOOTING PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS RHINO model from your army that has one or more wounds remaining and was hit by one or more of the attacking unit\u2019s attacks.\n\nWHEN\n\nYour opponent\u2019s Shooting phase, just after an enemy unit has shot.\n\nEFFECT\n\nOne KHORNE BERZERKERS unit embarked within your model can make a disembark move and then make a surge move of up to D6+2\".\n\nRESTRICTION\n\nA unit cannot be targeted by this Stratagem and the Unrelenting Advance Stratagem in the same phase.\n\n1",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 detachment page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:detachment:goretrack-onslaught",
+      "source_observation_sha256": "3e1bb0788fc8059676e8973a7e7a933b40ce269c1696622a29a4962f5d1a4bf7",
+      "source_title": "Goretrack Onslaught \u2013 World Eaters Detachment Rules & Stratagems | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/detachments/goretrack-onslaught",
+      "transcription_sha256": "3468945f3eb8267c527190593204636695bc42ac068ac6fafba10f56733314e7"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "d1222f4b3f71504e2b31f54cc2887df57cfc1b28a9ffe85122c36a8f658a732d",
+      "captured_text": "40K.APP\nFACTIONS\nWORLD EATERS\nDETACHMENTS\nPossessed Slaughterband\n2DP \u00b7 Purge the Foe\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nBRAZEN FURY\n\nWORLD EATERS POSSESSED units from your army have the following ability:\n\nBrazen Fury: In your opponent\u2019s Shooting phase, when an enemy unit has shot, if a model in this unit was destroyed as a result of those attacks, this unit can make a surge move of up to D6\u201d. That surge move is a Brazen Fury move.\n\nENHANCEMENTS\nFRENZIED FOCUS\n20 pts\n\nWORLD EATERS DAEMON model only. Each time a model in the bearer\u2019s unit makes an attack, a Critical Hit is scored on an unmodified Hit roll of 5+, instead of only a 6.\n\nKILLING CLARITY\n15 pts\n\nWORLD EATERS DAEMON model only. Each time the bearer\u2019s unit destroys an enemy unit, roll one D6: on a 4+, you gain 1CP.\n\nMALICIOUS VIGOUR\n30 pts\n\nSLAUGHTERBOUND model only. Each time the bearer\u2019s unit makes a Brazen Fury move, it is treated as having rolled a 6 for the distance the unit can be moved.\n\nVIOLENT DEMISE\n10 pts\n\nWORLD EATERS DAEMON model only. The bearer\u2019s Deadly Demise ability inflicts mortal wounds on a D6 roll of 2+ instead of on a 6. In addition, the bearer has the Deadly Demise D3+1 ability, instead of the Deadly Demise D3 ability.\n\nSTRATAGEMS\nDAEMONIC RESISTANCE\nSHOOTING & FIGHT PHASE - BATTLE TACTIC\nTARGET\n\nOne WORLD EATERS POSSESSED unit from your army that was selected as the target of one or more of the attacking unit\u2019s attacks.\n\nWHEN\n\nYour opponent\u2019s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.\n\nEFFECT\n\nUntil the end of the phase, each time an attack targets your unit, subtract 1 from the Wound roll.\n\n2\nDAEMONIC STRENGTH\nFIGHT PHASE - BATTLE TACTIC\nTARGET\n\nOne WORLD EATERS POSSESSED unit from your army that has not been selected to fight this phase.\n\nWHEN\n\nFight phase.\n\nEFFECT\n\nUntil the end of the phase, each time an attack made by a model in your unit is allocated to an enemy model, if your unit has the EIGHTBOUND keyword and that enemy model is not a MONSTER or VEHICLE, add 1 to the Damage characteristic of that attack. If your unit has the EXALTED EIGHTBOUND keyword and that enemy model is a MONSTER or VEHICLE, add 1 to the Damage characteristic of that attack instead.\n\n1\nIMMORTAL FURY\nFIGHT PHASE - BATTLE TACTIC\nTARGET\n\nOne WORLD EATERS POSSESSED unit from your army that was selected as the target of one or more of the attacking unit\u2019s attacks.\n\nWHEN\n\nFight phase, just after an enemy unit has selected its targets.\n\nEFFECT\n\nUntil the end of the phase, each time a model in your unit is destroyed, if that model has not fought this phase, do not remove it from play. The destroyed model can fight after the attacking model\u2019s unit has finished making its attacks, and is then removed from play.\n\n2\nRAPID MANIFESTATION\nMOVEMENT PHASE - STRATEGIC PLOY\nTARGET\n\nOne EXALTED EIGHTBOUND unit from your army that is arriving using the Deep Strike ability this phase.\n\nWHEN\n\nYour Movement phase.\n\nEFFECT\n\nYour unit can be set up anywhere on the battlefield that is more than 6\" horizontally away from all enemy units.\n\nRESTRICTION\n\nA unit targeted with this Stratagem is not eligible to declare a charge in the same turn.\n\n1\nWARP STALKERS\nMOVEMENT & CHARGE PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS POSSESSED unit from your army that has not been selected to move or declare a charge this phase.\n\nWHEN\n\nYour Movement phase or your Charge phase.\n\nEFFECT\n\nUntil the end of the phase, each time a model in your unit makes a Normal, Advance, Fall Back or Charge move, it can move through enemy models (excluding MONSTERS and VEHICLES). When doing so, it can move within Engagement Range of such models but, unless that move was a Charge move, it cannot end that move within Engagement Range of them, and any Desperate Escape test is automatically passed.\n\n1\nHORRIFYING VIOLENCE\nCOMMAND PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS POSSESSED unit from your army.\n\nWHEN\n\nYour opponent\u2019s Command phase.\n\nEFFECT\n\nEach enemy unit within Engagement Range of your unit must take a Battle-shock test, subtracting 1 from that test.\n\n1",
+      "completeness": "complete_page",
+      "content_kind": "detachment",
+      "geometry": [],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:world-eaters:detachment:possessed-slaughterband:app-data-1008",
+      "observed_at": "2026-12-16T11:39:57.547Z",
+      "official_source_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-07"
+      ],
+      "operative_start": "Possessed Slaughterband",
+      "operative_text": "Possessed Slaughterband\n2DP \u00b7 Purge the Foe\nDETACHMENT\nUNITS\nUPDATES\nCREATE LIST\nBRAZEN FURY\n\nWORLD EATERS POSSESSED units from your army have the following ability:\n\nBrazen Fury: In your opponent\u2019s Shooting phase, when an enemy unit has shot, if a model in this unit was destroyed as a result of those attacks, this unit can make a surge move of up to D6\u201d. That surge move is a Brazen Fury move.\n\nENHANCEMENTS\nFRENZIED FOCUS\n20 pts\n\nWORLD EATERS DAEMON model only. Each time a model in the bearer\u2019s unit makes an attack, a Critical Hit is scored on an unmodified Hit roll of 5+, instead of only a 6.\n\nKILLING CLARITY\n15 pts\n\nWORLD EATERS DAEMON model only. Each time the bearer\u2019s unit destroys an enemy unit, roll one D6: on a 4+, you gain 1CP.\n\nMALICIOUS VIGOUR\n30 pts\n\nSLAUGHTERBOUND model only. Each time the bearer\u2019s unit makes a Brazen Fury move, it is treated as having rolled a 6 for the distance the unit can be moved.\n\nVIOLENT DEMISE\n10 pts\n\nWORLD EATERS DAEMON model only. The bearer\u2019s Deadly Demise ability inflicts mortal wounds on a D6 roll of 2+ instead of on a 6. In addition, the bearer has the Deadly Demise D3+1 ability, instead of the Deadly Demise D3 ability.\n\nSTRATAGEMS\nDAEMONIC RESISTANCE\nSHOOTING & FIGHT PHASE - BATTLE TACTIC\nTARGET\n\nOne WORLD EATERS POSSESSED unit from your army that was selected as the target of one or more of the attacking unit\u2019s attacks.\n\nWHEN\n\nYour opponent\u2019s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.\n\nEFFECT\n\nUntil the end of the phase, each time an attack targets your unit, subtract 1 from the Wound roll.\n\n2\nDAEMONIC STRENGTH\nFIGHT PHASE - BATTLE TACTIC\nTARGET\n\nOne WORLD EATERS POSSESSED unit from your army that has not been selected to fight this phase.\n\nWHEN\n\nFight phase.\n\nEFFECT\n\nUntil the end of the phase, each time an attack made by a model in your unit is allocated to an enemy model, if your unit has the EIGHTBOUND keyword and that enemy model is not a MONSTER or VEHICLE, add 1 to the Damage characteristic of that attack. If your unit has the EXALTED EIGHTBOUND keyword and that enemy model is a MONSTER or VEHICLE, add 1 to the Damage characteristic of that attack instead.\n\n1\nIMMORTAL FURY\nFIGHT PHASE - BATTLE TACTIC\nTARGET\n\nOne WORLD EATERS POSSESSED unit from your army that was selected as the target of one or more of the attacking unit\u2019s attacks.\n\nWHEN\n\nFight phase, just after an enemy unit has selected its targets.\n\nEFFECT\n\nUntil the end of the phase, each time a model in your unit is destroyed, if that model has not fought this phase, do not remove it from play. The destroyed model can fight after the attacking model\u2019s unit has finished making its attacks, and is then removed from play.\n\n2\nRAPID MANIFESTATION\nMOVEMENT PHASE - STRATEGIC PLOY\nTARGET\n\nOne EXALTED EIGHTBOUND unit from your army that is arriving using the Deep Strike ability this phase.\n\nWHEN\n\nYour Movement phase.\n\nEFFECT\n\nYour unit can be set up anywhere on the battlefield that is more than 6\" horizontally away from all enemy units.\n\nRESTRICTION\n\nA unit targeted with this Stratagem is not eligible to declare a charge in the same turn.\n\n1\nWARP STALKERS\nMOVEMENT & CHARGE PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS POSSESSED unit from your army that has not been selected to move or declare a charge this phase.\n\nWHEN\n\nYour Movement phase or your Charge phase.\n\nEFFECT\n\nUntil the end of the phase, each time a model in your unit makes a Normal, Advance, Fall Back or Charge move, it can move through enemy models (excluding MONSTERS and VEHICLES). When doing so, it can move within Engagement Range of such models but, unless that move was a Charge move, it cannot end that move within Engagement Range of them, and any Desperate Escape test is automatically passed.\n\n1\nHORRIFYING VIOLENCE\nCOMMAND PHASE - STRATEGIC PLOY\nTARGET\n\nOne WORLD EATERS POSSESSED unit from your army.\n\nWHEN\n\nYour opponent\u2019s Command phase.\n\nEFFECT\n\nEach enemy unit within Engagement Range of your unit must take a Battle-shock test, subtracting 1 from that test.\n\n1",
+      "owning_faction_source_id": "faction-app:world-eaters",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "English matched-play v1008 detachment page for the World Eaters December review. The provider owns this page under world-eaters. Runtime admission and physical geometry are assessed separately.",
+      "source_id": "faction-app:world-eaters:detachment:possessed-slaughterband",
+      "source_observation_sha256": "b2b406868db24b9653cce8b383f0e058c49e8ace413e1510807787d5fb237ee1",
+      "source_title": "Possessed Slaughterband \u2013 World Eaters Detachment Rules & Stratagems | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/world-eaters/detachments/possessed-slaughterband",
+      "transcription_sha256": "cb417dc44cdf6ee46e27489ca2365f5811b9ef501adf0568b7baf0469d6fd010"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "42d9344798c0f359f2a3fb8338d7a0adf9ad0a12751450a929b64045eff8b239",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-world-eaters-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:world-eaters:datasheet:master-of-executions",
+    "faction-app:world-eaters:datasheet:chaos-spawn",
+    "faction-app:world-eaters:datasheet:chaos-terminators",
+    "faction-app:world-eaters:datasheet:chaos-predator-annihilator",
+    "faction-app:world-eaters:datasheet:chaos-predator-destructor",
+    "faction-app:world-eaters:datasheet:helbrute",
+    "faction-app:world-eaters:datasheet:heldrake",
+    "faction-app:world-eaters:detachment:butchers-of-khorne",
+    "faction-app:world-eaters:detachment:goretrack-onslaught",
+    "faction-app:world-eaters:detachment:possessed-slaughterband"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-12T17:13:22.738Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

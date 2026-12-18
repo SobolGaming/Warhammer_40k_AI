@@ -24,7 +24,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.
 )
 from warhammer40k_core.engine.fight_order import FightPhaseState
 from warhammer40k_core.engine.fights_first import FightsFirstRegistry
-from warhammer40k_core.engine.game_state import GameState
+from warhammer40k_core.engine.game_state import GameConfig, GameState
 from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.runtime_modifiers import AttackRerollPermissionContext
 from warhammer40k_core.engine.stratagems import (
@@ -96,8 +96,11 @@ def pay_request(
     token: str,
     request: DecisionRequest,
     decisions: DecisionController,
+    *,
+    config: GameConfig | None = None,
 ) -> StratagemUseRecord:
-    config = config_for_cult()
+    if config is None:
+        config = config_for_cult()
     assert config.army_catalog is not None
     (choice,) = (option for option in request.options if token in option.option_id)
     decisions.request_decision(request)
@@ -329,6 +332,95 @@ def move_one(state: GameState, unit_id: str, x: float, y: float) -> None:
     (model,) = before.model_placements
     updated = replace(before, model_placements=(replace(model, pose=Pose.at(x, y)),))
     state.replace_battlefield_state(field.with_unit_placement(updated))
+
+
+def test_fail_checks_friendly_titanic_distance_for_the_paid_unit() -> None:
+    from math import isclose
+
+    from tests.factions.world_eaters.cult_of_blood_battle_smoke import cult_titanic_pose
+    from tests.support.faction_batch01 import unit_placement
+
+    from warhammer40k_core.engine.army_mustering import muster_army
+    from warhammer40k_core.engine.battlefield_state import (
+        BattlefieldRuntimeState,
+        PlacedArmy,
+        UnitPlacement,
+    )
+    from warhammer40k_core.engine.phase import GameLifecycleStage
+    from warhammer40k_core.engine.rules_unit_geometry import present_geometry_models_for_rules_unit
+
+    config = config_for_cult(titanic=True)
+    assert config.army_catalog is not None
+    mission = config.mission_setup
+    assert mission is not None
+    state = GameState.from_config(config)
+    placed: list[PlacedArmy] = []
+    for req in config.army_muster_requests:
+        army = muster_army(
+            catalog=config.army_catalog, request=req, model_geometries=config.model_geometries
+        )
+        state.record_army_definition(army)
+        lord = army.source_unit_by_id(f"{army.army_id}:khorne-lord-of-skulls")
+        assert lord.datasheet_id == "000002642"
+        placements: list[UnitPlacement] = []
+        for unit in army.units:
+            poses = tuple(
+                cult_titanic_pose(i, army.player_id, model.model_instance_id)
+                for i, model in enumerate(unit.own_models)
+            )
+            placements.append(unit_placement(army.army_id, army.player_id, unit, poses))
+        placed.append(PlacedArmy(army.army_id, army.player_id, tuple(placements)))
+    state.record_battlefield_state(
+        BattlefieldRuntimeState(
+            config.game_id,
+            mission.battlefield_width_inches,
+            mission.battlefield_depth_inches,
+            placed_armies=tuple(placed),
+            terrain_features=mission.terrain_features,
+        )
+    )
+    state.stage = GameLifecycleStage.BATTLE
+    state.setup_step_index = None
+    state.active_player_id = A
+    state.battle_round = 1
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
+    friendly = "cult-a:khorne-lord-of-skulls"
+    enemy = "cult-b:khorne-lord-of-skulls"
+    move_one(state, enemy, 17.8, 50.5)
+    state.gain_command_points(
+        player_id=A,
+        amount=1,
+        source_id="test:budget",
+        source_kind=CommandPointSourceKind.OTHER,
+        cap_exempt=True,
+    )
+    context, choices = options(state, cult.FAIL)
+    request = create_stratagem_use_decision_request(state=state, context=context, options=choices)
+    pay_request(state, cult.FAIL, J, request, DecisionController(), config=config)
+    hit = replace(attack(state), target_unit_instance_id=enemy)
+    models = present_geometry_models_for_rules_unit(state=state, unit_instance_id=J)
+
+    def gap(unit_id: str) -> float:
+        (model,) = present_geometry_models_for_rules_unit(state=state, unit_instance_id=unit_id)
+        return min(m.range_to(model) for m in models)
+
+    assert gap(P) > 6
+    assert 0 < gap(enemy) < 1
+    assert isclose(gap(friendly), 8.999)
+    improved = reactions.fail_reroll(hit)
+    assert improved is not None
+    assert not improved.permission.mandatory
+    assert "conditional_hit_reroll" not in improved.source_payload
+    assert reactions.fail_reroll(replace(hit, player_id=B)) is None
+
+    # Only change the friendly hull's fixture position. The opposing Titanic stays engaged.
+    move_one(state, friendly, 4.398, 55.5)
+    assert isclose(gap(friendly), 9.001)
+    assert 0 < gap(enemy) < 1
+    ordinary = reactions.fail_reroll(hit)
+    assert ordinary is not None
+    assert ordinary.permission.mandatory
+    assert ordinary.source_payload["conditional_hit_reroll"] == {"reroll_unmodified_values": [1]}
 
 
 def test_chosen_extends_idol_but_not_printed_distance(state: GameState) -> None:
