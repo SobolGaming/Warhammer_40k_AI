@@ -541,6 +541,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:relentless-rage:weapon-profile` | Weapon Profile |
 | `phase17g:space-marines:space-marine-chapters` | Space Marine Chapters |
 | `record_only` | MURKSHADOWS |
+| `v1008:sha256:b0b5e9cd004ed9168f6e8a6784db93d21f744ffe0ae4df0a6eb4d7213870e254:disciple-of-khorne:deep-strike` | Disciple Of Khorne |
 | `warhammer_40000_11th:adepta_sororitas:army_rule:acts_of_faith:turn-start` | Acts of Faith |
 | `warhammer_40000_11th:adepta_sororitas:army_rule:acts_of_faith:unit-destroyed` | Acts of Faith |
 | `warhammer_40000_11th:adepta_sororitas:triumph_of_saint_katherine:relics_of_the_matriarchs:battle-round-start` | Relics of the Matriarchs |
