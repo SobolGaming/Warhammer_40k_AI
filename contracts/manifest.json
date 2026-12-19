@@ -277,7 +277,7 @@
     "schemas/lifecycle-status.schema.json": "aeec3d8291db93aaf4f5f1f621f128f18923dc8bb581389d720db1b06376c426",
     "schemas/opportunity-window-example.schema.json": "1b07306f030321ecde68b69d013aef409afd3925d8f175c9692425f1c0484cc7",
     "schemas/parameterized-submission.schema.json": "78268fd4a0c37a3a987860bf1653f4d71f44e650653cbadc1b55c52acff6b2b9",
-    "schemas/proposal-payload.schema.json": "d9360dc3389021dd867254afad17e4534256e6495bf1f97feb8a9c09495380c9",
+    "schemas/proposal-payload.schema.json": "d1499de3611d7849b8b15af24a9db9ad18cfcd6d15d1f1d8cf34a9910ca295fe",
     "schemas/replay-metadata.schema.json": "df5c509c83b5f485c6f2dc005f6469763a4b626e3563e728bb78a2e0524698a7",
     "schemas/rules-catalog.schema.json": "5fcb2ce83d6fc273f51c24b92264f526ae7e37c7f38497c5ad42c228caf1c5ad",
     "schemas/session-command-envelope.schema.json": "cc775f5aace4261aa04019d1414385d13bb6d01b82a7c32b2109ad49b75bce13",

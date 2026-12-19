@@ -1579,6 +1579,9 @@
               "$ref": "#/$defs/identifier"
             },
             "definition": {
+              "additionalProperties": {
+                "$ref": "#/$defs/json_value"
+              },
               "type": "object"
             },
             "detachment_id": {

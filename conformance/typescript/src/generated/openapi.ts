@@ -637,7 +637,10 @@ export interface components {
             actor_id?: components["schemas"]["proposal-payload--identifier.schema"];
             catalog_record: {
                 availability_kind: components["schemas"]["proposal-payload--identifier.schema"];
-                definition: Record<string, never>; detachment_id: string | null; disabled: boolean;
+                definition: {
+                    [key: string]: components["schemas"]["proposal-payload--json_value.schema"];
+                };
+                detachment_id: string | null; disabled: boolean;
                 record_id: components["schemas"]["proposal-payload--identifier.schema"];
             };
             context: {
@@ -659,7 +662,10 @@ export interface components {
             };
         };
         catalog_record: {
-            availability_kind: components["schemas"]["proposal-payload--identifier.schema"]; definition: Record<string, never>;
+            availability_kind: components["schemas"]["proposal-payload--identifier.schema"];
+            definition: {
+                [key: string]: components["schemas"]["proposal-payload--json_value.schema"];
+            };
             detachment_id: string | null; disabled: boolean;
             record_id: components["schemas"]["proposal-payload--identifier.schema"];
         };
