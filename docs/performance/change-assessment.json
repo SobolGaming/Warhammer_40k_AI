@@ -2,51 +2,51 @@
   "base": "80cb5c505c507f355b8ee6ee9064684a28a8225f",
   "changes": {
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
-      "after_sha256": "256f2c1c5cb6aabc8f864c5bcfc169711c14f69868809e86beb28b4030fbb7d2",
+      "after_sha256": "8bbbc8cd2fb9b33aa7aa4359e4af0dc5de7db58bb1549c2fc69f480d7f711d2a",
       "before_sha256": "ef8482aa9667087cef5d7c7c636ecf4897ec552ff74cf0d3e80205dd1af51344",
       "owners": {
         "@document": {
-          "after": "256f2c1c5cb6aabc8f864c5bcfc169711c14f69868809e86beb28b4030fbb7d2",
+          "after": "8bbbc8cd2fb9b33aa7aa4359e4af0dc5de7db58bb1549c2fc69f480d7f711d2a",
           "before": "ef8482aa9667087cef5d7c7c636ecf4897ec552ff74cf0d3e80205dd1af51344"
         }
       }
     },
     "data/generated/ability_coverage/datasheet_support_rows.json": {
-      "after_sha256": "e122ff2b269989c58f4b83d9a252bbebce8f6d59b49540e413cdd03766197915",
+      "after_sha256": "8fcdd47a07098cf005e7b185a9ca5551f3c588dd7ecbd655c2b99a449fed43b9",
       "before_sha256": "cb35ce743920d0030e5df4eaacda06fb3399baa2bf1dfe7cec7282f5451e5295",
       "owners": {
         "@document": {
-          "after": "e122ff2b269989c58f4b83d9a252bbebce8f6d59b49540e413cdd03766197915",
+          "after": "8fcdd47a07098cf005e7b185a9ca5551f3c588dd7ecbd655c2b99a449fed43b9",
           "before": "cb35ce743920d0030e5df4eaacda06fb3399baa2bf1dfe7cec7282f5451e5295"
         }
       }
     },
     "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
-      "after_sha256": "d75080cfd95b1afbbb415a2cab3a4198e2ea4425cc71e2f7756aa16ae83fae14",
+      "after_sha256": "ec1aeac081c0159b2e29b00466ca143c967d565bf62bd693005c023c653a29c2",
       "before_sha256": "3a4e1b2a983e51f2ff0ce0f0d4b2d5d77c5d58aaf2ed95c597a1ae0c2c770f37",
       "owners": {
         "@document": {
-          "after": "d75080cfd95b1afbbb415a2cab3a4198e2ea4425cc71e2f7756aa16ae83fae14",
+          "after": "ec1aeac081c0159b2e29b00466ca143c967d565bf62bd693005c023c653a29c2",
           "before": "3a4e1b2a983e51f2ff0ce0f0d4b2d5d77c5d58aaf2ed95c597a1ae0c2c770f37"
         }
       }
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "after_sha256": "dd6461cde7d67df6a05bbde6c08a83ba91b055296cd937e0c48d1492c933899f",
+      "after_sha256": "543e5d181119373c36005def9e1bd7ac84e7f12c19350e051ecd2e370fe941ed",
       "before_sha256": "e28807cdb55374aaea25c1e7d72e83ea13e1ff946f9c63e59937c3786adba3cf",
       "owners": {
         "@document": {
-          "after": "dd6461cde7d67df6a05bbde6c08a83ba91b055296cd937e0c48d1492c933899f",
+          "after": "543e5d181119373c36005def9e1bd7ac84e7f12c19350e051ecd2e370fe941ed",
           "before": "e28807cdb55374aaea25c1e7d72e83ea13e1ff946f9c63e59937c3786adba3cf"
         }
       }
     },
     "docs/factions/aeldari.md": {
-      "after_sha256": "c60cd82e97fd494781418091e817e118a46f47133d4c29b8f3895c7404c01117",
+      "after_sha256": "fefbdc3e96b661fa8e730255c76f89ad639c6d925853dae1a35ebe50f1af7475",
       "before_sha256": "be7e90583741aa350e51cb83d1d01fa00b31dae922ef59d1f2a181fdf769f7fb",
       "owners": {
         "@document": {
-          "after": "c60cd82e97fd494781418091e817e118a46f47133d4c29b8f3895c7404c01117",
+          "after": "fefbdc3e96b661fa8e730255c76f89ad639c6d925853dae1a35ebe50f1af7475",
           "before": "be7e90583741aa350e51cb83d1d01fa00b31dae922ef59d1f2a181fdf769f7fb"
         }
       }
@@ -82,7 +82,7 @@
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/enhancements.py": {
-      "after_sha256": "e3a61db3598315b4c80a363449a3f1f22cf8ddb3766e48abd325214f370f1cf5",
+      "after_sha256": "26312f50a3733367ceba99d0f68f2cef389521e2dbebae4dacd13ade27fca7ca",
       "before_sha256": "774287a7ceef969d1071ea2b74b99a991984fc16a7556d7061df6da6b4b1d530",
       "owners": {
         "@module": {
@@ -116,7 +116,7 @@
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/rule.py": {
-      "after_sha256": "119d5a955d94ad5e2ea86c23bfaba5a810e3d4d4e2224704b248a317f043135f",
+      "after_sha256": "8ab1f2fb21ac9c06f6d4e8f93a7d514f95199367e7801cd14333c99d742a0067",
       "before_sha256": "793d922013731555784252c35db708cf677fb68fafc89e32d0bfa08c1e5fff60",
       "owners": {
         "@module": {
@@ -134,7 +134,7 @@
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/stratagems.py": {
-      "after_sha256": "899ac940ff50a9b3538db84a510c646927bac2209e3a33aa0aad1b2ad75a5310",
+      "after_sha256": "e08ffeae2c173f02fd665d46c1db16ef806f3ec08af53716ac97497ab9005865",
       "before_sha256": "8a7aad2f240dcee6364eeaa4ca8f50284179fb10298e78bdf5df759b06d60518",
       "owners": {
         "@module": {
@@ -176,7 +176,7 @@
       }
     },
     "src/warhammer40k_core/rules/catalog_generation.py": {
-      "after_sha256": "0e6f1c3991cc2cdef985aba3dfd8e28911bed558ee3d8648fcea7c99592136d6",
+      "after_sha256": "f1622af6b10611b0106eb74fb01247d316a97cabb8b3ee22eaac641866e16214",
       "before_sha256": "b7f7191f2b2b9cf816f9706378ef6edd40f5312f666b477997f74e2177dba3ef",
       "owners": {
         "@module": {
@@ -276,7 +276,7 @@
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_coverage_2026_27.py": {
-      "after_sha256": "b26172223a90a3ee9bafdbc02060cd284638088d360db06431d624a3b1f64218",
+      "after_sha256": "f32f8946f20ae26be713fb04c742c0e0d726929ad5e1915820b49ab7c844fc18",
       "before_sha256": "0d054525d81dc670d2b26783e662bf3a50e324342cf89c6e3de96880e0286d23",
       "owners": {
         "@module": {
@@ -286,7 +286,7 @@
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_subrules_2026_27.py": {
-      "after_sha256": "a6fae3980c31ecb62ca9d693ce004f5b39a56b18aa28f7571c512fc53852b662",
+      "after_sha256": "5e1878471fde00a90eaccd7ae2d393e8a4c9aba16c6bfdf04eb0bab54c5bab42",
       "before_sha256": "b082980fd24d118ade04092b1d83a79a36259960a3f991d3518e50feacf178a8",
       "owners": {
         "@module": {
@@ -296,7 +296,7 @@
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
-      "after_sha256": "a0b03ac26f2fc66843ac95a3b185c4e95fd0d1f5922ea936ee71350915f28562",
+      "after_sha256": "eb0be2322c103b5fc0dc195fc6d85471213af54ee7ac9e2e5de040e234af3136",
       "before_sha256": "2317027c9c39c40ae608dc61bfbca1c7f12e05528dab3ee5ce05ce5ef80cad31",
       "owners": {
         "roster_catalog": {
@@ -462,7 +462,7 @@
       }
     },
     "tests/unit/test_phase17e_faction_coverage.py": {
-      "after_sha256": "c7a8473580928c158e26932ec5ef82fb957f7e00cf9841345037e6238ec11d94",
+      "after_sha256": "31d55c8d05fec70044a3fdeb588e999be66c61b399fe8d02513604226f3c64eb",
       "before_sha256": "2731ea2e80b9832384bdedae3ac14c39fbc75f6817ae4819f88545a05be09c17",
       "owners": {
         "test_phase17e_loads_every_seeded_faction_and_detachment": {
@@ -472,7 +472,7 @@
       }
     },
     "tools/aeldari_support_report.py": {
-      "after_sha256": "bc511d01b9443dc49f1d21807dc6358e346ed4347f313efaa5b9d224e2e16a97",
+      "after_sha256": "535f0873696d8fe198216df2aa544c6b60b378802910f27ebd39dc780c753a17",
       "before_sha256": "ea2e6cc76e7d1e5cfaec06467bc4552eb042e5a3ce9864446fb93da68790ddf6",
       "owners": {
         "@module": {
