@@ -50515,6 +50515,134 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "twilight-flickers-detachment-catalog-constraint": {
+      "paths": [
+        "src/warhammer40k_core/rules/catalog_generation.py"
+      ],
+      "owners": [
+        "@module",
+        "_detachment_from_row"
+      ],
+      "families": [],
+      "mandatory": false,
+      "sensitive": false
+    },
+    "twilight-flickers-enhancement-grants": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/enhancements.py"
+      ],
+      "owners": [
+        "@module",
+        "_grant",
+        "_keywords",
+        "_require_detachment",
+        "prelude_performer",
+        "runtime_contribution",
+        "shadowfall_masks"
+      ],
+      "families": [],
+      "mandatory": false,
+      "sensitive": false
+    },
+    "twilight-flickers-dance-of-distortion": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/rule.py"
+      ],
+      "owners": [
+        "@module",
+        "dance_of_distortion_model_ids",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "mandatory": false,
+      "sensitive": false
+    },
+    "twilight-flickers-stratagem-records": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_captivating_performance",
+        "_phantasmal_mirage",
+        "_presaged_rehearsal",
+        "_record",
+        "_status_rule",
+        "_until",
+        "_weapon_rule",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "mandatory": false,
+      "sensitive": false
+    },
+    "twilight-flickers-unit-proof": {
+      "paths": [
+        "tests/factions/aeldari/unit/test_twilight_flickers.py"
+      ],
+      "owners": [
+        "@module",
+        "_bundle",
+        "_effect_parameters",
+        "_execute",
+        "_granted_unit",
+        "_json_object",
+        "_melee_profile",
+        "_placement",
+        "_state",
+        "_unit",
+        "test_acrobatic_constraint_prohibits_the_other_december_cards",
+        "test_dance_of_distortion_grants_stealth_only_to_harlequins",
+        "test_prelude_performer_rejects_a_non_harlequin_bearer",
+        "test_second_acrobatic_detachment_is_rejected",
+        "test_shadowfall_masks_and_prelude_performer_grant_core_abilities",
+        "test_stratagems_cost_one_and_apply_lance_secure_and_move"
+      ],
+      "families": [],
+      "mandatory": false,
+      "sensitive": false
+    },
+    "twilight-flickers-session-proof": {
+      "paths": [
+        "tests/factions/aeldari/unit/test_twilight_flickers_session.py"
+      ],
+      "owners": [
+        "@module",
+        "_advance_to_stratagem",
+        "_answer",
+        "_battle",
+        "_declare_blades",
+        "_definitions",
+        "_leave_secured_objective",
+        "_legal_roster",
+        "_melee_keywords",
+        "_smoke_answer",
+        "_spend_or_decline",
+        "_stand_on_central_objective",
+        "_until_decision",
+        "_until_option",
+        "test_captivating_performance_spends_one_cp_and_decline_does_not",
+        "test_phantasmal_mirage_spends_one_cp_and_decline_does_not",
+        "test_presaged_rehearsal_is_not_offered_to_a_non_troupe",
+        "test_presaged_rehearsal_spends_one_cp_and_decline_does_not",
+        "test_second_acrobatic_detachment_fails_legal_mustering",
+        "test_v1008_twilight_roster_is_legal_and_plays_two_rounds"
+      ],
+      "families": [],
+      "mandatory": false,
+      "sensitive": false
+    },
+    "twilight-flickers-phase17e-coverage": {
+      "paths": [
+        "tests/unit/test_phase17e_faction_coverage.py"
+      ],
+      "owners": [
+        "test_phase17e_loads_every_seeded_faction_and_detachment"
+      ],
+      "families": [],
+      "mandatory": false,
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
