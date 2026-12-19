@@ -151,7 +151,7 @@ class ActivationArtifact(msgspec.Struct, frozen=True, forbid_unknown_fields=True
     effect_selection_kind_by_profile_id: dict[str, str]
 
 
-EXPECTED_ARTIFACT_SHA256 = "c8696663bbf7787d9137ddfd2b57d780b20e02439111816311bb5ff97739d46a"
+EXPECTED_ARTIFACT_SHA256 = "a6139c7cc1fee7a3698fea1e45dd8d294f0c23599f1830b384100e9d97d8f859"
 
 
 def validate_artifact_bytes(raw: bytes) -> ActivationArtifact:

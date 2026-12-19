@@ -89,6 +89,7 @@ _SUPPORTED_DETACHMENT_RULE_NAMES = (
     "Corsair Coterie — Relentless Raiders",
     "Corsair Coterie — Veterans of the Void",
     "Path of the Outcast — Far-reaching Doom",
+    "Twilight Flickers — Dance of Distortion",
 )
 _UNSUPPORTED_DETACHMENT_RULE_NAMES = (
     "Armoured Warhost — Skilled Crews",
@@ -102,7 +103,6 @@ _UNSUPPORTED_DETACHMENT_RULE_NAMES = (
     "Seer Council — Strands of Fate",
     "Serpent's Brood — Boons of the Brood",
     "Spirit Conclave — Shepherds of the Dead",
-    "Twilight Flickers — Dance of Distortion",
     "Warhost — Martial Grace",
     "Windrider Host — Ride the Wind",
 )
@@ -152,8 +152,8 @@ _DETACHMENT_SEMANTICS_NEEDED_BY_ID = {
         "grants."
     ),
     "twilight-flickers": (
-        "IR still needed: a friendly Harlequins Stealth grant and mustering-time exclusive "
-        "ACROBATIC detachment-tag validation."
+        "Dance of Distortion grants Stealth to Harlequins and the Acrobatic tag rejects a second "
+        "Acrobatic detachment at catalog construction."
     ),
     "warhost": (
         "IR still needed: one extra Battle Focus token each battle round, +1 inch for Swift as the "

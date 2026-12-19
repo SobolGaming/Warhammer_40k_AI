@@ -73,6 +73,8 @@ def roster_catalog(
         raise SourcePackageArtifactError("A roster catalog is required.")
     if detachment_id is not None:
         from . import world_eaters_butchers_v1008 as butchers
+        from .aeldari_twilight_v1008 import DETACHMENT as TWILIGHT
+        from .aeldari_twilight_v1008 import with_twilight_flickers
         from .world_eaters_daemonkin_v1008 import DETACHMENT, with_daemonkin
         from .world_eaters_helbrute_v1008 import with_warband
 
@@ -83,6 +85,7 @@ def roster_catalog(
             ("vehicle-zerkers", butchers.DETACHMENT): butchers.with_butchers,
             ("berzerkers", DETACHMENT): with_daemonkin,
             ("vehicle-zerkers", DETACHMENT): with_daemonkin,
+            ("anvanth-11th", TWILIGHT): with_twilight_flickers,
         }
         compose = supplements.get((name, detachment_id))
         if compose is None:

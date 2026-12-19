@@ -74,6 +74,15 @@ COURT_OF_THE_PHOENICIAN_MODULE_PATH = (
     f"{BASE_IMPORT_PATH}.emperors_children.detachments.court_of_the_phoenician"
 )
 IMPLEMENTED_CONTRIBUTION_IDS_BY_MODULE_PATH = {
+    f"{BASE_IMPORT_PATH}.aeldari.detachments.twilight_flickers.rule": (
+        "warhammer_40000_11th:aeldari:detachment:twilight_flickers:rule"
+    ),
+    f"{BASE_IMPORT_PATH}.aeldari.detachments.twilight_flickers.enhancements": (
+        "warhammer_40000_11th:aeldari:twilight_flickers:enhancements"
+    ),
+    f"{BASE_IMPORT_PATH}.aeldari.detachments.twilight_flickers.stratagems": (
+        "warhammer_40000_11th:aeldari:twilight_flickers:stratagems"
+    ),
     f"{BASE_IMPORT_PATH}.emperors_children.detachments.peerless_bladesmen.stratagems": (
         "40k-app-v1008:emperors-children:peerless-bladesmen:deft-parry"
     ),
