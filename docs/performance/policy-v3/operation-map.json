@@ -50642,6 +50642,30 @@
       "families": [],
       "mandatory": false,
       "sensitive": false
+    },
+    "wire-867-868-stratagem-proposal-contract": {
+      "paths": [
+        "contracts/examples/decisions/parameterized/stratagem_target_binding.json",
+        "contracts/examples/decisions/proposals/stratagem_target_binding.json",
+        "conformance/typescript/scripts/generate-models.mjs",
+        "conformance/typescript/src/type-fixtures/stratagem-nested-submission.type-test.ts",
+        "scripts/build_external_contract.py",
+        "tests/infrastructure/adapters/unit/test_http_charge_and_stratagem_windows.py",
+        "tests/native_window_http_helpers.py",
+        "docs/performance/policy-v3/operation-map.json"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "_parameterized_payload_kind",
+        "_stratagem_proposal_example",
+        "*"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

@@ -416,7 +416,7 @@ _PROPOSAL_SCHEMA_DEFINITION_BY_KIND = MappingProxyType(
         "scout_reserve_setup": "prebattle_placement",
         "dice_reroll_components": "dice_reroll_components",
         "shooting_declaration": "shooting_declaration",
-        "stratagem_target_binding": "stratagem_target_binding",
+        "stratagem_target_binding": "stratagem_target_submission",
         "strategic_reserves_placement": "generic_placement",
         "surge_move": "movement",
     }

@@ -90,6 +90,7 @@ from warhammer40k_core.engine.stratagems import (
     StratagemCategory,
     StratagemDefinition,
     StratagemEligibilityContext,
+    StratagemTargetBinding,
     StratagemTargetKind,
     StratagemTargetProposal,
     StratagemTargetSpec,
@@ -964,7 +965,7 @@ def _interaction_proposal_kind(*, payload_kind: str, proposal_payload: JsonValue
         return "battle_round_quantity"
     if payload_kind == "submit_return_on_death_placement":
         return "return_on_death_placement"
-    if payload_kind == "dice_reroll_components":
+    if payload_kind in {"dice_reroll_components", "stratagem_target_binding"}:
         return payload_kind
     return _required_string(_json_object(proposal_payload, "proposal payload"), "proposal_kind")
 
@@ -1227,13 +1228,17 @@ def _stratagem_proposal_example() -> JsonValue:
             ),
         ),
     )
-    return cast(
-        JsonValue,
-        StratagemTargetProposal.for_request(
-            context=context,
-            catalog_record=record,
-        ).to_payload(),
+    proposal = StratagemTargetProposal.for_request(
+        context=context,
+        catalog_record=record,
+    ).with_binding(
+        StratagemTargetBinding(
+            target_kind=StratagemTargetKind.FRIENDLY_UNIT,
+            target_player_id="player-a",
+            target_unit_instance_id="army-alpha:unit-1",
+        )
     )
+    return {"proposal": cast(JsonValue, proposal.to_payload())}
 
 
 def _write_status_examples(*, game_id: str) -> None:
@@ -2160,6 +2165,8 @@ def _parameterized_payload_kind(payload: JsonValue) -> str:
     submission_kind = proposal.get("submission_kind")
     if type(submission_kind) is str and submission_kind in _SPECIAL_PARAMETERIZED_PAYLOAD_KINDS:
         return submission_kind
+    if set(proposal) == {"proposal"}:
+        return _parameterized_payload_kind(proposal["proposal"])
     raise ExternalContractError("Parameterized payload example requires a public discriminator.")
 
 

@@ -11,8 +11,8 @@ export interface paths {
         parameters: {
             query?: never; header?: never; path?: never; cookie?: never;
         };
-        get: operations["getRulesCatalog"]; put?: never; post?: never; delete?: never; options?: never; head?: never;
-        patch?: never; trace?: never;
+        get: operations["getRulesCatalog"]; put?: never; post?: never; delete?: never; options?: never; head?: never; patch?: never;
+        trace?: never;
     };
     "/sessions": {
         parameters: {
@@ -25,8 +25,8 @@ export interface paths {
         parameters: {
             query?: never; header?: never; path?: never; cookie?: never;
         };
-        get: operations["getSessionMetadata"]; put?: never; post?: never; delete?: never; options?: never; head?: never;
-        patch?: never; trace?: never;
+        get: operations["getSessionMetadata"]; put?: never; post?: never; delete?: never; options?: never; head?: never; patch?: never;
+        trace?: never;
     };
     "/sessions/{session_id}/commands": {
         parameters: {
@@ -46,22 +46,22 @@ export interface paths {
         parameters: {
             query?: never; header?: never; path?: never; cookie?: never;
         };
-        get: operations["getSessionCatalog"]; put?: never; post?: never; delete?: never; options?: never; head?: never;
-        patch?: never; trace?: never;
+        get: operations["getSessionCatalog"]; put?: never; post?: never; delete?: never; options?: never; head?: never; patch?: never;
+        trace?: never;
     };
     "/sessions/{session_id}/events": {
         parameters: {
             query?: never; header?: never; path?: never; cookie?: never;
         };
-        get: operations["getSessionEvents"]; put?: never; post?: never; delete?: never; options?: never; head?: never;
-        patch?: never; trace?: never;
+        get: operations["getSessionEvents"]; put?: never; post?: never; delete?: never; options?: never; head?: never; patch?: never;
+        trace?: never;
     };
     "/sessions/{session_id}/replay": {
         parameters: {
             query?: never; header?: never; path?: never; cookie?: never;
         };
-        get: operations["exportSessionReplay"]; put?: never; post?: never; delete?: never; options?: never; head?: never;
-        patch?: never; trace?: never;
+        get: operations["exportSessionReplay"]; put?: never; post?: never; delete?: never; options?: never; head?: never; patch?: never;
+        trace?: never;
     };
 }
 export type webhooks = Record<string, never>;
@@ -104,8 +104,7 @@ export interface components {
             base_size_id: string; diameter_mm: number | null; kind: string; length_mm: number | null; width_mm: number | null;
         };
         "rules-catalog--army_rule_display.schema": {
-            ability_descriptor_ids: string[]; army_rule_id: string; content_scope: string; display_name: string;
-            source_id: string;
+            ability_descriptor_ids: string[]; army_rule_id: string; content_scope: string; display_name: string; source_id: string;
         };
         "rules-catalog--json_value.schema": null | boolean | number | string | components["schemas"]["rules-catalog--json_value.schema"][] | {
             [key: string]: components["schemas"]["rules-catalog--json_value.schema"];
@@ -227,8 +226,7 @@ export interface components {
         "create-session--model_geometry_catalog_record.schema": {
             evidence: components["schemas"]["create-session--model_geometry_source_evidence.schema"][];
             footprint: components["schemas"]["create-session--model_footprint.schema"];
-            height: components["schemas"]["create-session--model_height.schema"]; model_geometry_id: string;
-            model_profile_id: string;
+            height: components["schemas"]["create-session--model_height.schema"]; model_geometry_id: string; model_profile_id: string;
             /** @enum {string} */
             rules_footprint_policy: "use_footprint" | "use_support_base" | "use_hull"; source_ids: string[];
             support_base: components["schemas"]["create-session--model_footprint.schema"] | null;
@@ -251,8 +249,8 @@ export interface components {
                     logical_terrain_area_id: string;
                 }[];
             } | null;
-            model_geometries?: components["schemas"]["create-session--model_geometry_catalog_record.schema"][];
-            player_ids: string[]; reserve_unit_points: Record<string, never>[]; ruleset_descriptor: Record<string, never>;
+            model_geometries?: components["schemas"]["create-session--model_geometry_catalog_record.schema"][]; player_ids: string[];
+            reserve_unit_points: Record<string, never>[]; ruleset_descriptor: Record<string, never>;
             tactical_secondary_draw_count: number; turn_order: string[];
             numerical_identity: {
                 /** @constant */
@@ -340,8 +338,7 @@ export interface components {
             }[];
         };
         "proposal-payload--movement.schema": {
-            fall_back_mode?: components["schemas"]["proposal-payload--identifier.schema"];
-            model_movements?: Record<string, never>[];
+            fall_back_mode?: components["schemas"]["proposal-payload--identifier.schema"]; model_movements?: Record<string, never>[];
             movement_mode?: components["schemas"]["proposal-payload--identifier.schema"];
             movement_phase_action: components["schemas"]["proposal-payload--identifier.schema"];
             /** @enum {string} */
@@ -360,7 +357,7 @@ export interface components {
             /** @constant */
             proposal_kind: "charge_move"; proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
             unit_instance_id: components["schemas"]["proposal-payload--identifier.schema"];
-            witness: components["schemas"]["proposal-payload--path_witness.schema"];
+            witness?: components["schemas"]["proposal-payload--path_witness.schema"];
         };
         "proposal-payload--fight_movement.schema": {
             consolidate_target_unit_instance_ids?: components["schemas"]["proposal-payload--identifier_array.schema"];
@@ -371,8 +368,7 @@ export interface components {
             movement_phase_action: "consolidate" | "pile_in"; objective_id?: string | null;
             pile_in_target_unit_instance_ids?: components["schemas"]["proposal-payload--identifier_array.schema"];
             /** @enum {string} */
-            proposal_kind: "consolidate" | "pile_in";
-            proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
+            proposal_kind: "consolidate" | "pile_in"; proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
             unit_instance_id: components["schemas"]["proposal-payload--identifier.schema"];
             witness?: components["schemas"]["proposal-payload--path_witness.schema"];
         };
@@ -420,16 +416,14 @@ export interface components {
             /** @constant */
             placement_kind: "deployment"; player_id: components["schemas"]["proposal-payload--identifier.schema"];
             /** @constant */
-            proposal_kind: "deployment_placement";
-            proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
+            proposal_kind: "deployment_placement"; proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
             ruleset_descriptor_hash: components["schemas"]["proposal-payload--identifier.schema"];
             setup_step: components["schemas"]["proposal-payload--identifier.schema"];
             unit_instance_id: components["schemas"]["proposal-payload--identifier.schema"];
         };
         "proposal-payload--prebattle_placement.schema": {
             /** @enum {string} */
-            action_kind: "redeploy" | "scout_reserve_setup";
-            context?: components["schemas"]["proposal-payload--json_value.schema"];
+            action_kind: "redeploy" | "scout_reserve_setup"; context?: components["schemas"]["proposal-payload--json_value.schema"];
             game_id: components["schemas"]["proposal-payload--identifier.schema"];
             model_placements: components["schemas"]["proposal-payload--model_placement.schema"][];
             placement_kind: components["schemas"]["proposal-payload--identifier.schema"];
@@ -450,11 +444,9 @@ export interface components {
             player_id: components["schemas"]["proposal-payload--identifier.schema"];
             /** @constant */
             proposal_kind: "scout_move"; proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
-            ruleset_descriptor_hash: components["schemas"]["proposal-payload--identifier.schema"];
-            scout_distance_inches: number;
+            ruleset_descriptor_hash: components["schemas"]["proposal-payload--identifier.schema"]; scout_distance_inches: number;
             /** @constant */
-            setup_step: "resolve_prebattle_actions";
-            source_rule_id: components["schemas"]["proposal-payload--identifier.schema"];
+            setup_step: "resolve_prebattle_actions"; source_rule_id: components["schemas"]["proposal-payload--identifier.schema"];
             unit_instance_id: components["schemas"]["proposal-payload--identifier.schema"];
             witness: components["schemas"]["proposal-payload--path_witness.schema"];
         };
@@ -581,9 +573,8 @@ export interface components {
             weapon_profile: components["schemas"]["proposal-payload--weapon_profile.schema"];
         };
         "proposal-payload--firing_deck_selection.schema": {
-            already_shot_unit_instance_ids: components["schemas"]["proposal-payload--identifier_array.schema"];
-            battle_round: number; firing_deck_value: number;
-            player_id: components["schemas"]["proposal-payload--identifier.schema"];
+            already_shot_unit_instance_ids: components["schemas"]["proposal-payload--identifier_array.schema"]; battle_round: number;
+            firing_deck_value: number; player_id: components["schemas"]["proposal-payload--identifier.schema"];
             transport_unit_instance_id: components["schemas"]["proposal-payload--identifier.schema"];
             weapon_selections: components["schemas"]["proposal-payload--firing_deck_weapon_selection.schema"][];
         };
@@ -603,8 +594,7 @@ export interface components {
             firing_deck_selection: components["schemas"]["proposal-payload--nullable_firing_deck_selection.schema"];
             player_id: components["schemas"]["proposal-payload--identifier.schema"];
             /** @constant */
-            proposal_kind: "shooting_declaration";
-            proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
+            proposal_kind: "shooting_declaration"; proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
             source_decision_request_id: components["schemas"]["proposal-payload--identifier.schema"];
             source_decision_result_id: components["schemas"]["proposal-payload--identifier.schema"];
             unit_instance_id: components["schemas"]["proposal-payload--identifier.schema"];
@@ -623,8 +613,7 @@ export interface components {
             }[];
             player_id: components["schemas"]["proposal-payload--identifier.schema"];
             /** @constant */
-            proposal_kind: "melee_declaration";
-            proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
+            proposal_kind: "melee_declaration"; proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
             source_decision_request_id: components["schemas"]["proposal-payload--identifier.schema"];
             source_decision_result_id: components["schemas"]["proposal-payload--identifier.schema"];
             unit_instance_id: components["schemas"]["proposal-payload--identifier.schema"];
@@ -633,7 +622,10 @@ export interface components {
             actor_id?: components["schemas"]["proposal-payload--identifier.schema"];
             catalog_record: {
                 availability_kind: components["schemas"]["proposal-payload--identifier.schema"];
-                definition: Record<string, never>; detachment_id: string | null; disabled: boolean;
+                definition: {
+                    [key: string]: components["schemas"]["proposal-payload--json_value.schema"];
+                };
+                detachment_id: string | null; disabled: boolean;
                 record_id: components["schemas"]["proposal-payload--identifier.schema"];
             };
             context: {
@@ -647,12 +639,44 @@ export interface components {
             decision_type?: components["schemas"]["proposal-payload--identifier.schema"];
             effect_selection: components["schemas"]["proposal-payload--json_value.schema"];
             /** @constant */
-            proposal_kind: "stratagem_target_binding";
-            request_id?: components["schemas"]["proposal-payload--identifier.schema"];
+            proposal_kind: "stratagem_target_binding"; request_id?: components["schemas"]["proposal-payload--identifier.schema"];
             target_binding: null | {
                 target_kind: components["schemas"]["proposal-payload--identifier.schema"]; target_player_id: string | null;
                 target_secondary_mission_id?: string | null; target_unit_instance_id: string | null;
             };
+        };
+        "proposal-payload--stratagem_submission_catalog_record.schema": {
+            availability_kind: components["schemas"]["proposal-payload--identifier.schema"];
+            definition: {
+                [key: string]: components["schemas"]["proposal-payload--json_value.schema"];
+            };
+            detachment_id: string | null; disabled: boolean; record_id: components["schemas"]["proposal-payload--identifier.schema"];
+        };
+        "proposal-payload--stratagem_submission_context.schema": {
+            active_player_id: string | null; battle_round: number;
+            game_id: components["schemas"]["proposal-payload--identifier.schema"];
+            phase: components["schemas"]["proposal-payload--identifier.schema"];
+            player_id: components["schemas"]["proposal-payload--identifier.schema"]; timing_window_id: string | null;
+            trigger_kind: components["schemas"]["proposal-payload--identifier.schema"];
+            trigger_payload?: components["schemas"]["proposal-payload--json_value.schema"];
+        };
+        "proposal-payload--stratagem_submission_target_binding.schema": {
+            target_kind: components["schemas"]["proposal-payload--identifier.schema"]; target_player_id: string | null;
+            target_secondary_mission_id?: string | null; target_unit_instance_id: string | null;
+        };
+        "proposal-payload--stratagem_target_submission.schema": {
+            proposal: {
+                catalog_record: components["schemas"]["proposal-payload--stratagem_submission_catalog_record.schema"];
+                context: components["schemas"]["proposal-payload--stratagem_submission_context.schema"];
+                effect_selection: components["schemas"]["proposal-payload--json_value.schema"];
+                /** @constant */
+                proposal_kind: "stratagem_target_binding";
+                target_binding: components["schemas"]["proposal-payload--stratagem_submission_target_binding.schema"];
+            };
+        };
+        "proposal-payload--stratagem_window_decline.schema": {
+            /** @constant */
+            submission_kind: "decline_stratagem_window";
         };
         "proposal-payload--cult_ambush_marker_point.schema": {
             marker_id: components["schemas"]["proposal-payload--identifier.schema"];
@@ -686,7 +710,7 @@ export interface components {
             submission_kind: "submit_faction_rule_battle_round_quantity";
         };
         /** CORE V2 ParameterizedProposalPayload */
-        "proposal-payload.schema": components["schemas"]["proposal-payload--movement.schema"] | components["schemas"]["proposal-payload--charge_move.schema"] | components["schemas"]["proposal-payload--fight_movement.schema"] | components["schemas"]["proposal-payload--generic_placement.schema"] | components["schemas"]["proposal-payload--deployment_placement.schema"] | components["schemas"]["proposal-payload--prebattle_placement.schema"] | components["schemas"]["proposal-payload--scout_move.schema"] | components["schemas"]["proposal-payload--shooting_declaration.schema"] | components["schemas"]["proposal-payload--melee_declaration.schema"] | components["schemas"]["proposal-payload--stratagem_target_binding.schema"] | components["schemas"]["proposal-payload--cult_ambush_marker_placement.schema"] | components["schemas"]["proposal-payload--return_on_death_placement.schema"] | components["schemas"]["proposal-payload--dice_reroll_components.schema"] | components["schemas"]["proposal-payload--battle_round_quantity.schema"];
+        "proposal-payload.schema": components["schemas"]["proposal-payload--movement.schema"] | components["schemas"]["proposal-payload--charge_move.schema"] | components["schemas"]["proposal-payload--fight_movement.schema"] | components["schemas"]["proposal-payload--generic_placement.schema"] | components["schemas"]["proposal-payload--deployment_placement.schema"] | components["schemas"]["proposal-payload--prebattle_placement.schema"] | components["schemas"]["proposal-payload--scout_move.schema"] | components["schemas"]["proposal-payload--shooting_declaration.schema"] | components["schemas"]["proposal-payload--melee_declaration.schema"] | components["schemas"]["proposal-payload--stratagem_target_binding.schema"] | components["schemas"]["proposal-payload--stratagem_target_submission.schema"] | components["schemas"]["proposal-payload--stratagem_window_decline.schema"] | components["schemas"]["proposal-payload--cult_ambush_marker_placement.schema"] | components["schemas"]["proposal-payload--return_on_death_placement.schema"] | components["schemas"]["proposal-payload--dice_reroll_components.schema"] | components["schemas"]["proposal-payload--battle_round_quantity.schema"];
         "session-command-envelope--parameterized_submission.schema": {
             payload: components["schemas"]["proposal-payload.schema"];
             /** @constant */
@@ -709,9 +733,8 @@ export interface components {
         };
         /** CORE V2 SessionCommandOutcomePayload */
         "session-command-outcome.schema": {
-            accepted: boolean; checkpoint: components["schemas"]["session-command-outcome--checkpoint.schema"];
-            command_id: string; committed: boolean;
-            event_range: components["schemas"]["session-command-outcome--event_range.schema"];
+            accepted: boolean; checkpoint: components["schemas"]["session-command-outcome--checkpoint.schema"]; command_id: string;
+            committed: boolean; event_range: components["schemas"]["session-command-outcome--event_range.schema"];
             /** @enum {string} */
             operation: "start_session" | "advance_session" | "submit_finite_decision" | "submit_parameterized_decision" | "close_session";
             /** @enum {string} */
@@ -747,8 +770,7 @@ export interface components {
             center: components["schemas"]["battlefield-view--point.schema"] | null;
             /** @enum {string} */
             kind: "circle" | "ellipse" | "rectangle" | "polygon"; length_inches: number | null; radius_inches: number | null;
-            rotation_degrees: number; vertices: components["schemas"]["battlefield-view--point.schema"][];
-            width_inches: number | null;
+            rotation_degrees: number; vertices: components["schemas"]["battlefield-view--point.schema"][]; width_inches: number | null;
         } & (unknown & unknown & unknown);
         "battlefield-view--region_shape.schema": {
             circle_cutouts: components["schemas"]["battlefield-view--shape.schema"][];
@@ -767,8 +789,8 @@ export interface components {
             shape: components["schemas"]["battlefield-view--region_shape.schema"];
         };
         "battlefield-view--model_geometry.schema": {
-            height_inches: number; geometry_source_id: string | null; geometry_source_kind: string;
-            height_source_id: string | null; height_source_kind: string;
+            height_inches: number; geometry_source_id: string | null; geometry_source_kind: string; height_source_id: string | null;
+            height_source_kind: string;
             /** @enum {string} */
             measurement_basis: "base" | "hull"; measurement_shapes: components["schemas"]["battlefield-view--shape.schema"][];
             support_shape: components["schemas"]["battlefield-view--shape.schema"];
@@ -785,9 +807,8 @@ export interface components {
         "battlefield-view--model.schema": {
             split_origin?: components["schemas"]["proposal-payload--split_origin.schema"];
             /** @constant */
-            entity_kind: "model"; geometry: components["schemas"]["battlefield-view--model_geometry.schema"];
-            model_instance_id: string; owner_player_id: string;
-            pose: components["schemas"]["battlefield-view--pose.schema"] | null;
+            entity_kind: "model"; geometry: components["schemas"]["battlefield-view--model_geometry.schema"]; model_instance_id: string;
+            owner_player_id: string; pose: components["schemas"]["battlefield-view--pose.schema"] | null;
             /** @enum {string} */
             state: "placed" | "destroyed" | "embarked" | "reserves" | "removed" | "undeployed";
             state_context: components["schemas"]["battlefield-view--model_state_context.schema"]; unit_instance_id: string;
@@ -806,8 +827,8 @@ export interface components {
             logical_terrain_area_id: string; source_id: string; terrain_area_id: string;
         };
         "battlefield-view--volume.schema": {
-            bottom_center: components["schemas"]["battlefield-view--position.schema"]; depth_inches: number;
-            height_inches: number; rotation_degrees: number; volume_id: string;
+            bottom_center: components["schemas"]["battlefield-view--position.schema"]; depth_inches: number; height_inches: number;
+            rotation_degrees: number; volume_id: string;
             /** @enum {string} */
             volume_kind: "wall" | "floor"; width_inches: number;
         };
@@ -863,8 +884,7 @@ export interface components {
             segment_kind: "line"; start: components["schemas"]["battlefield-view--pose.schema"];
         };
         "battlefield-view--path_overlay.schema": {
-            model_instance_id: string; overlay_id: string;
-            segments: components["schemas"]["battlefield-view--path_segment.schema"][];
+            model_instance_id: string; overlay_id: string; segments: components["schemas"]["battlefield-view--path_segment.schema"][];
         };
         "battlefield-view--interaction.schema": {
             legal_candidate_refs: components["schemas"]["battlefield-view--candidate_reference.schema"][];
@@ -933,9 +953,8 @@ export interface components {
                 [key: string]: components["schemas"]["game-view--characteristic.schema"];
             };
             faction_keywords: string[]; keyword_source_ids: string[]; keywords: string[]; model_instance_id: string;
-            model_profile_id: string | null; redaction: components["schemas"]["game-view--redaction.schema"];
-            unit_instance_id: string; visible_modifiers: components["schemas"]["game-view--json_value.schema"][];
-            wargear_ids: string[];
+            model_profile_id: string | null; redaction: components["schemas"]["game-view--redaction.schema"]; unit_instance_id: string;
+            visible_modifiers: components["schemas"]["game-view--json_value.schema"][]; wargear_ids: string[];
         } & {
             [key: string]: unknown;
         };
@@ -945,20 +964,18 @@ export interface components {
         "interaction-descriptor--submission_variant.schema": {
             display_label: components["schemas"]["interaction-descriptor--identifier.schema"];
             interaction_kind: components["schemas"]["interaction-descriptor--interaction_kind.schema"];
-            proposal_schema_ref: string | null;
-            required_inputs: components["schemas"]["interaction-descriptor--identifier.schema"][];
+            proposal_schema_ref: string | null; required_inputs: components["schemas"]["interaction-descriptor--identifier.schema"][];
             variant_id: components["schemas"]["interaction-descriptor--identifier.schema"];
         };
         /** CORE V2 InteractionDescriptorPayload */
         "interaction-descriptor.schema": {
             constraints: {
                 candidate_option_ids: components["schemas"]["interaction-descriptor--identifier.schema"][];
-                entity_kinds: components["schemas"]["interaction-descriptor--identifier.schema"][];
-                exact_model_count: number | null; maximum_distance_in: number | null; maximum_selections: number | null;
-                may_enter_engagement_range: boolean | null; minimum_selections: number | null;
-                minimum_enemy_distance_in: number | null; must_preserve_coherency: boolean | null;
-                placement_kinds: components["schemas"]["interaction-descriptor--identifier.schema"][];
-                submission_schema_ref: string; proposal_schema_ref: string | null;
+                entity_kinds: components["schemas"]["interaction-descriptor--identifier.schema"][]; exact_model_count: number | null;
+                maximum_distance_in: number | null; maximum_selections: number | null; may_enter_engagement_range: boolean | null;
+                minimum_selections: number | null; minimum_enemy_distance_in: number | null; must_preserve_coherency: boolean | null;
+                placement_kinds: components["schemas"]["interaction-descriptor--identifier.schema"][]; submission_schema_ref: string;
+                proposal_schema_ref: string | null;
             };
             display_hints: {
                 confirm_label: components["schemas"]["interaction-descriptor--identifier.schema"];
@@ -1005,15 +1022,13 @@ export interface components {
         "game-view--primary_identifier_array.schema": string[]; "game-view--primary_nullable_identifier.schema": string | null;
         "game-view--primary_condemned_selection_state.schema": {
             active_player_id: string; battle_round: number;
-            candidate_evidence_ids: components["schemas"]["game-view--primary_identifier_array.schema"];
-            candidate_policy_id: string;
-            candidate_rules_unit_instance_ids: components["schemas"]["game-view--primary_identifier_array.schema"];
-            game_id: string; maximum_selection_count: number; minimum_selection_count: number; mission_id: string;
-            owner_player_id: string;
-            selected_rules_unit_instance_ids: components["schemas"]["game-view--primary_identifier_array.schema"];
-            selection_id: string; selection_request_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
-            selection_result_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
-            source_descriptor_id: string; source_event_id: string; source_rule_id: string; used_fallback_candidates: boolean;
+            candidate_evidence_ids: components["schemas"]["game-view--primary_identifier_array.schema"]; candidate_policy_id: string;
+            candidate_rules_unit_instance_ids: components["schemas"]["game-view--primary_identifier_array.schema"]; game_id: string;
+            maximum_selection_count: number; minimum_selection_count: number; mission_id: string; owner_player_id: string;
+            selected_rules_unit_instance_ids: components["schemas"]["game-view--primary_identifier_array.schema"]; selection_id: string;
+            selection_request_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
+            selection_result_id: components["schemas"]["game-view--primary_nullable_identifier.schema"]; source_descriptor_id: string;
+            source_event_id: string; source_rule_id: string; used_fallback_candidates: boolean;
         };
         "game-view--primary_nullable_positive_integer.schema": number | null;
         "game-view--primary_consecration_designation_state.schema": {
@@ -1040,25 +1055,22 @@ export interface components {
             anchor_kind: "objective" | "terrain_feature";
             created_active_player_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
             created_battle_round: components["schemas"]["game-view--primary_nullable_positive_integer.schema"];
-            created_phase: components["schemas"]["game-view--primary_nullable_identifier.schema"]; game_id: string;
-            marker_id: string; marker_kind: string; mission_id: string;
-            objective_marker_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
-            owner_player_id: string; removal_action_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
+            created_phase: components["schemas"]["game-view--primary_nullable_identifier.schema"]; game_id: string; marker_id: string;
+            marker_kind: string; mission_id: string;
+            objective_marker_id: components["schemas"]["game-view--primary_nullable_identifier.schema"]; owner_player_id: string;
+            removal_action_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
             removal_event_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
             removal_result_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
             removal_source_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
             removed_active_player_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
             removed_battle_round: components["schemas"]["game-view--primary_nullable_positive_integer.schema"];
             removed_phase: components["schemas"]["game-view--primary_nullable_identifier.schema"];
-            source_action_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
-            source_descriptor_id: string;
+            source_action_id: components["schemas"]["game-view--primary_nullable_identifier.schema"]; source_descriptor_id: string;
             source_designation_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
-            source_destruction_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
-            source_event_id: string; source_result_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
-            source_rule_id: string;
+            source_destruction_id: components["schemas"]["game-view--primary_nullable_identifier.schema"]; source_event_id: string;
+            source_result_id: components["schemas"]["game-view--primary_nullable_identifier.schema"]; source_rule_id: string;
             /** @enum {string} */
-            status: "active" | "removed";
-            terrain_feature_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
+            status: "active" | "removed"; terrain_feature_id: components["schemas"]["game-view--primary_nullable_identifier.schema"];
         };
         "game-view--primary_mission_progress_state.schema": {
             condemned_selections: components["schemas"]["game-view--primary_condemned_selection_state.schema"][];
@@ -1143,8 +1155,8 @@ export interface components {
         };
         /** CORE V2 SessionProjectionPayload */
         "session-projection.schema": {
-            event_cursor: string; game_id: string; projection: components["schemas"]["game-view.schema"];
-            projection_state_hash: string; retention_limit: number; revision_retention_limit: number;
+            event_cursor: string; game_id: string; projection: components["schemas"]["game-view.schema"]; projection_state_hash: string;
+            retention_limit: number; revision_retention_limit: number;
             /** @constant */
             schema_version: "session-projection-v10-viewer-identities"; session_id: string; session_revision: number;
             /** @enum {string} */
@@ -1159,14 +1171,13 @@ export interface components {
         };
         /** CORE V2 Role-Bound SessionEventDeltaPayload */
         "event-delta.schema": {
-            command_id: string | null; events: components["schemas"]["event-delta--event_record.schema"][];
-            from_revision: number; game_id: string; has_more: boolean; next_cursor: string; projection_state_hash: string;
+            command_id: string | null; events: components["schemas"]["event-delta--event_record.schema"][]; from_revision: number;
+            game_id: string; has_more: boolean; next_cursor: string; projection_state_hash: string;
             /** @enum {unknown} */
             resync_reason: null | "malformed" | "expired" | "ahead" | "wrong_session" | "wrong_viewer" | "revision_mismatch" | "projection_hash_mismatch";
             resync_required: boolean; retention_limit: number; revision_retention_limit: number;
             /** @constant */
-            schema_version: "event-delta-v6-viewer-identities"; session_id: string; supplied_cursor: string;
-            to_revision: number;
+            schema_version: "event-delta-v6-viewer-identities"; session_id: string; supplied_cursor: string; to_revision: number;
             /** @enum {string} */
             visibility_role: "player" | "coach" | "delayed_spectator" | "administrator";
         };
@@ -1176,8 +1187,8 @@ export interface components {
             condition_target_id: components["schemas"]["replay-metadata--nullable_identifier.schema"]; mission_id: string;
             battle_round_started: number; phase_started: string; start_timing: string; completion_timing: string;
             eligible_unit_instance_ids: string[];
-            interruption_conditions: components["schemas"]["replay-metadata--identifier_array.schema"];
-            scoring_source_id: string; victory_points: number;
+            interruption_conditions: components["schemas"]["replay-metadata--identifier_array.schema"]; scoring_source_id: string;
+            victory_points: number;
             /** @enum {string} */
             status: "started" | "completed" | "interrupted"; completed_battle_round: number | null;
             completed_phase: components["schemas"]["replay-metadata--nullable_identifier.schema"];
@@ -1187,8 +1198,8 @@ export interface components {
         "replay-metadata--canonical_json_object_string.schema": string;
         "replay-metadata--nullable_canonical_json_object_string.schema": components["schemas"]["replay-metadata--canonical_json_object_string.schema"] | null;
         "replay-metadata--primary_mission_boundary_model_state.schema": {
-            owner_player_id: string; rules_unit_instance_id: string; component_unit_instance_id: string;
-            model_instance_id: string; alive: boolean; wounds_remaining: number;
+            owner_player_id: string; rules_unit_instance_id: string; component_unit_instance_id: string; model_instance_id: string;
+            alive: boolean; wounds_remaining: number;
             /** @enum {string} */
             presence: "battlefield" | "destroyed" | "embarked" | "off_battlefield" | "reserves";
             model_placement_json: components["schemas"]["replay-metadata--nullable_canonical_json_object_string.schema"];
@@ -1228,10 +1239,9 @@ export interface components {
             [key: string]: components["schemas"]["replay-metadata--json_value.schema"];
         };
         "replay-metadata--sticky_objective_control_state.schema": {
-            state_id: string; game_id: string; player_id: string; objective_id: string; source_rule_id: string;
-            source_event_id: string; battle_round: number; phase: string; active_player_id: string;
-            originating_unit_instance_id: string; destroyed_unit_instance_id: string;
-            replay_payload: components["schemas"]["replay-metadata--json_value.schema"];
+            state_id: string; game_id: string; player_id: string; objective_id: string; source_rule_id: string; source_event_id: string;
+            battle_round: number; phase: string; active_player_id: string; originating_unit_instance_id: string;
+            destroyed_unit_instance_id: string; replay_payload: components["schemas"]["replay-metadata--json_value.schema"];
         };
         "replay-metadata--objective_control_record_authority.schema": {
             /** @constant */
@@ -1244,8 +1254,7 @@ export interface components {
         "replay-metadata--primary_battlefield_departure_state.schema": {
             active_player_id: string;
             affected_component_unit_instance_ids: components["schemas"]["replay-metadata--identifier_array.schema"];
-            battle_round: number;
-            component_unit_instance_ids: components["schemas"]["replay-metadata--identifier_array.schema"];
+            battle_round: number; component_unit_instance_ids: components["schemas"]["replay-metadata--identifier_array.schema"];
             departed_component_unit_instance_ids: components["schemas"]["replay-metadata--identifier_array.schema"];
             departure_id: string; game_id: string; occurrence_id: string; owner_player_id: string; phase: string;
             /** @enum {string} */
@@ -1271,9 +1280,8 @@ export interface components {
             /** @enum {string} */
             phase: "command" | "movement" | "shooting" | "charge" | "fight";
             /** @enum {string} */
-            timing: "turn_start" | "phase_end" | "turn_end"; objective_control_record_id: string;
-            objective_control_record_hash: string; player_id: string;
-            requested_condition_ids: components["schemas"]["replay-metadata--identifier_array.schema"];
+            timing: "turn_start" | "phase_end" | "turn_end"; objective_control_record_id: string; objective_control_record_hash: string;
+            player_id: string; requested_condition_ids: components["schemas"]["replay-metadata--identifier_array.schema"];
             table_quarter_unit_witnesses: components["schemas"]["replay-metadata--primary_table_quarter_unit_witness.schema"][];
             enemy_units_wholly_within_own_territory: components["schemas"]["replay-metadata--primary_territory_unit_witness.schema"][];
             opponent_territory_objective_ids: components["schemas"]["replay-metadata--identifier_array.schema"];
@@ -1313,8 +1321,8 @@ export interface components {
             pending_decision_request_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
             scoring_commit_checkpoint_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
             scoring_commit_checkpoint_hash: null | string;
-            evidence_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
-            primary_transaction_ids: string[]; lifecycle_id: string; lifecycle_hash: string;
+            evidence_id: components["schemas"]["replay-metadata--nullable_identifier.schema"]; primary_transaction_ids: string[];
+            lifecycle_id: string; lifecycle_hash: string;
         } & (unknown & unknown & unknown);
         "replay-metadata--destruction_provenance.schema": {
             attack_context_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
@@ -1345,8 +1353,7 @@ export interface components {
             destroying_player_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
             destruction_attribution: components["schemas"]["replay-metadata--model_destruction_attribution.schema"] | null;
             destruction_id: string; game_id: string; phase: string;
-            source_battlefield_departure_ids: components["schemas"]["replay-metadata--identifier_array.schema"];
-            source_id: string;
+            source_battlefield_departure_ids: components["schemas"]["replay-metadata--identifier_array.schema"]; source_id: string;
             source_model_destroyed_event_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
             source_mutation_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
             source_rules_unit_objective_proximity_witness: components["schemas"]["replay-metadata--rules_unit_objective_proximity_witness.schema"] | null;
@@ -1372,9 +1379,9 @@ export interface components {
             projection_schema: string; projection_state_hash: string; viewer_player_id: string;
         };
         "replay-metadata--source_identity.schema": {
-            catalog_hash: string; catalog_id: string; game_config_hash: string; game_id: string;
-            ruleset_descriptor_hash: string; rules_overlay_ids: string[]; source_ids: string[]; source_package_id: string;
-            mission_pack_id: string | null; mission_source_package_hash: string | null;
+            catalog_hash: string; catalog_id: string; game_config_hash: string; game_id: string; ruleset_descriptor_hash: string;
+            rules_overlay_ids: string[]; source_ids: string[]; source_package_id: string; mission_pack_id: string | null;
+            mission_source_package_hash: string | null;
         } & ({
             mission_pack_id?: null; mission_source_package_hash?: null;
         } | {
@@ -1384,8 +1391,7 @@ export interface components {
         "replay-metadata.schema": {
             artifact_id: string; decision_records: Record<string, never>[]; event_records: Record<string, never>[];
             initial_lifecycle: {
-                config: components["schemas"]["config"];
-                state: components["schemas"]["replay-metadata--step5a_replay_state.schema"];
+                config: components["schemas"]["config"]; state: components["schemas"]["replay-metadata--step5a_replay_state.schema"];
             } & {
                 [key: string]: unknown;
             };
