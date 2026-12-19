@@ -51,11 +51,6 @@
         }
       }
     },
-    "docs/performance/current/twilight-flickers-68d167a9-external-contract-source-reuse.json": {
-      "after_sha256": null,
-      "before_sha256": null,
-      "owners": {}
-    },
     "docs/performance/current/twilight-flickers-9b45df98-external-contract-source-reuse.json": {
       "after_sha256": "60bb1da2d3278b8233d08ffebe9ab115c9c04da332139e7f708a3a66bee1720a",
       "before_sha256": null,
@@ -547,14 +542,6 @@
       "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
     },
     "docs/factions/aeldari.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the generated Twilight Flickers support or performance governance artifact for this release diff.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/twilight-flickers-68d167a9-external-contract-source-reuse.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the generated Twilight Flickers support or performance governance artifact for this release diff.",
