@@ -211,11 +211,6 @@
         }
       }
     },
-    "docs/performance/current/wire-867-868-6d812d58-external-contract-source-reuse.json": {
-      "after_sha256": null,
-      "before_sha256": null,
-      "owners": {}
-    },
     "docs/performance/current/wire-867-868-6d812d58-requalified-external-contract-source-reuse.json": {
       "after_sha256": "6b87f3021b7c28c129d2703233e11d5dd7cb5b3191502184d3e4c6cec481d72b",
       "before_sha256": null,
@@ -685,14 +680,6 @@
       "selected_families": [],
       "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
       "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
-    },
-    "docs/performance/current/wire-867-868-6d812d58-external-contract-source-reuse.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record fresh matched external-contract evidence for the 6d812d58 candidate at docs/performance/current/wire-867-868-6d812d58-external-contract-source-reuse.json.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
     },
     "docs/performance/current/wire-867-868-6d812d58-requalified-external-contract-source-reuse.json": {
       "category": "governance",
