@@ -18,7 +18,7 @@
     },
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
     "workload_sha256": "e95aa69ae068b0962636e7f84dab6900a8a91c32d0da9d2f30c8207fbe85362c",
-    "fixture_sha256": "68e4dd84ef5bad162a2cff8c553adf36bafe6e9c2cd963a29049aa0f3d7dd813",
+    "fixture_sha256": "429a5ff975279c608c1c5615f0db896a2904c6d7973f97df4000aa02c060e50e",
     "samples": {
       "projection": [
         0.04436204800003907,

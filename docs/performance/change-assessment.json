@@ -26,21 +26,21 @@
     },
     "docs/performance/current/issue-870-8ef38e6e-player-boundary.json": {
       "before_sha256": null,
-      "after_sha256": "b3ba62ca49ba410407605c3ff2040cbe42f3a899cd7a7c0e7b34d9ee75a0ecbf",
+      "after_sha256": "ccdaeff37d38a6ae5c339a92a9b381de5530ef438df52f0a66e26be1c1955a13",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b3ba62ca49ba410407605c3ff2040cbe42f3a899cd7a7c0e7b34d9ee75a0ecbf"
+          "after": "ccdaeff37d38a6ae5c339a92a9b381de5530ef438df52f0a66e26be1c1955a13"
         }
       }
     },
     "docs/performance/current/issue-870-8ef38e6e-roster.json": {
       "before_sha256": null,
-      "after_sha256": "6e6c849b86fa48af48a645be3be9700f27c24e114effcc41f5687e254f45c0a9",
+      "after_sha256": "77112e03177b7b61c35c838ed6784950ed45c1131c2a277c415ae009ce19963d",
       "owners": {
         "@document": {
           "before": null,
-          "after": "6e6c849b86fa48af48a645be3be9700f27c24e114effcc41f5687e254f45c0a9"
+          "after": "77112e03177b7b61c35c838ed6784950ed45c1131c2a277c415ae009ce19963d"
         }
       }
     },
