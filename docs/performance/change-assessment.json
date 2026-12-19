@@ -52,11 +52,16 @@
       }
     },
     "docs/performance/current/twilight-flickers-68d167a9-external-contract-source-reuse.json": {
-      "after_sha256": "bf399303e2dc8c63015460752a4e037bf626187f0991ad31619e7be751b2e94b",
+      "after_sha256": null,
+      "before_sha256": null,
+      "owners": {}
+    },
+    "docs/performance/current/twilight-flickers-9b45df98-external-contract-source-reuse.json": {
+      "after_sha256": "60bb1da2d3278b8233d08ffebe9ab115c9c04da332139e7f708a3a66bee1720a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "bf399303e2dc8c63015460752a4e037bf626187f0991ad31619e7be751b2e94b",
+          "after": "60bb1da2d3278b8233d08ffebe9ab115c9c04da332139e7f708a3a66bee1720a",
           "before": null
         }
       }
@@ -72,11 +77,11 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "e6087d01a28a8b7a46efa498b074acb5905d5740482c849959bb08603789ee02",
+      "after_sha256": "9f439e675ba1607104af025aac67e632e50b66fb83bfc4dd9e7ac591e8e8ad17",
       "before_sha256": "dc98468cfe39ac4b003c68875d032ebb78f2fd814ff801ab32832fa6c2aaa3e1",
       "owners": {
         "@document": {
-          "after": "e6087d01a28a8b7a46efa498b074acb5905d5740482c849959bb08603789ee02",
+          "after": "9f439e675ba1607104af025aac67e632e50b66fb83bfc4dd9e7ac591e8e8ad17",
           "before": "dc98468cfe39ac4b003c68875d032ebb78f2fd814ff801ab32832fa6c2aaa3e1"
         }
       }
@@ -204,15 +209,15 @@
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_harlequins_v1008.py": {
-      "after_sha256": "1ac5e7562fb4a9beba11916861d44f36f887e961a0d4046778d6a4dbcdca709c",
+      "after_sha256": "589023a361950262529c0d547177e4ab5120b3a7828b5af784dcd8a1ed9bbe43",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "f4d7adec6a81041c662243d90b15578b4dfaaa43cde6a93c5aab2b598dec439e",
+          "after": "53f9eaba17ef6568af6272b6c0fdf0d2ca22ab456681c261580fafbf08136832",
           "before": null
         },
         "_equipped": {
-          "after": "e3312484fc22a74c0e5032db30eb3d572213e566ffb3b0641e544558e9838898",
+          "after": "b566d1170f71b7323349fca9fcb89854f2547ec716f0dfc0b1b4352eeba6a9ae",
           "before": null
         },
         "_evidence": {
@@ -232,7 +237,7 @@
           "before": null
         },
         "_ranged": {
-          "after": "7f9fe1896ba7e0874e07f39cb80e84574ea5b438115ed9afa3b9a95e23ecad6e",
+          "after": "589e4e1ae79fd9e2bf809a4e566198cb7689afa19d1b732c65a0315dcd36fede",
           "before": null
         },
         "geometries": {
@@ -244,7 +249,7 @@
           "before": null
         },
         "starweaver_sheet": {
-          "after": "3793861e08e40e9e394c40d43d3415841acb2b0a33b06887d317c5e5b86bddac",
+          "after": "47ed59ec938baf172f88e71d465dab76d8bc91e33a1f86a861fa9272b8291ef2",
           "before": null
         },
         "troupe_sheet": {
@@ -252,7 +257,7 @@
           "before": null
         },
         "wargear": {
-          "after": "5be908befeff2848590f1d4246971973d31e9aa8645d1fecbe6efc484c169b08",
+          "after": "293177e75fcc0d060a8ec10229162b9683741d91e9e71593973b7bfd150c68ea",
           "before": null
         }
       }
@@ -376,11 +381,11 @@
       }
     },
     "tests/factions/aeldari/unit/test_twilight_flickers_session.py": {
-      "after_sha256": "9fcc85bc87b0729ea51c2ef9c565c9d2e0a7f22ce45785dc0298ca55bba82828",
+      "after_sha256": "1ade84b1e9a457bcae4bf304b3bd6b05e6bb28923ef67626c0a02ab4e07181aa",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "7f24e6bd2b5ff943220ffa9febc1cfce9cbd51a4ad74c2241968d670457504cd",
+          "after": "a74ad713c6e3389e33956933ae860cb97d101431f4ea94f2e9c1f59ed5575997",
           "before": null
         },
         "_advance_to_stratagem": {
@@ -400,7 +405,7 @@
           "before": null
         },
         "_definitions": {
-          "after": "c367ade8319c071af857aef8e68396d6d3b474783645eff35594118e39895c7d",
+          "after": "98b96e29d6804b4e9e7b22309a41ef2fc5cb9703d405edbf6929e934ae4547ac",
           "before": null
         },
         "_leave_secured_objective": {
@@ -440,7 +445,7 @@
           "before": null
         },
         "test_phantasmal_mirage_spends_one_cp_and_decline_does_not": {
-          "after": "0fff288b8b91a369cade788784ed191a39305352c5aa952337260e1c03f9f2f2",
+          "after": "a8fba7baf58b05bf18517cbbf51103e21a60999f6011c6546cdfc0b2a2600ada",
           "before": null
         },
         "test_presaged_rehearsal_is_not_offered_to_a_non_troupe": {
@@ -456,7 +461,7 @@
           "before": null
         },
         "test_v1008_twilight_roster_is_legal_and_plays_two_rounds": {
-          "after": "feb8f92708a09e25df4d0485075c94967d63e22c125d142f14766955b8957f60",
+          "after": "c9dba2432514ca12edaf97009d89a54e3e369466378d8c939853a4e55a2c1221",
           "before": null
         }
       }
@@ -493,7 +498,7 @@
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/twilight-flickers-68d167a9-external-contract-source-reuse.json"
+    "external_contract_source_reuse": "docs/performance/current/twilight-flickers-9b45df98-external-contract-source-reuse.json"
   },
   "full_game": null,
   "milestone": "ordinary",
@@ -550,6 +555,14 @@
       "unchanged_work": null
     },
     "docs/performance/current/twilight-flickers-68d167a9-external-contract-source-reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the generated Twilight Flickers support or performance governance artifact for this release diff.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/twilight-flickers-9b45df98-external-contract-source-reuse.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the generated Twilight Flickers support or performance governance artifact for this release diff.",
@@ -736,5 +749,5 @@
       "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:46b13f8ae8d596db9afa64ae007e325ecad92b5b5198cf5e4c27bd37f917bf51"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b5fac0c9635ca3d3085fd636465d472a6334af63f066b17ff0fffbf50708b98e"
 }
