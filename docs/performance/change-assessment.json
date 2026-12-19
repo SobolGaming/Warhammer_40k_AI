@@ -1,12 +1,22 @@
 {
   "base": "80cb5c505c507f355b8ee6ee9064684a28a8225f",
   "changes": {
+    "FACTION_INTEGRATION.md": {
+      "after_sha256": "a8e9678dbadef41f0cf861f96561fa3db6e5e3856c55f27e180222809b5e0aeb",
+      "before_sha256": "b5f808007f18f865f31c74442d2634b162073a2cecb9f860b8cebb15f9d3fa39",
+      "owners": {
+        "@document": {
+          "after": "a8e9678dbadef41f0cf861f96561fa3db6e5e3856c55f27e180222809b5e0aeb",
+          "before": "b5f808007f18f865f31c74442d2634b162073a2cecb9f860b8cebb15f9d3fa39"
+        }
+      }
+    },
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
-      "after_sha256": "8bbbc8cd2fb9b33aa7aa4359e4af0dc5de7db58bb1549c2fc69f480d7f711d2a",
+      "after_sha256": "e87cebbf1f2bd884e1f6acf1e5aa5ac895284625b675366604ee683ab0d2e793",
       "before_sha256": "ef8482aa9667087cef5d7c7c636ecf4897ec552ff74cf0d3e80205dd1af51344",
       "owners": {
         "@document": {
-          "after": "8bbbc8cd2fb9b33aa7aa4359e4af0dc5de7db58bb1549c2fc69f480d7f711d2a",
+          "after": "e87cebbf1f2bd884e1f6acf1e5aa5ac895284625b675366604ee683ab0d2e793",
           "before": "ef8482aa9667087cef5d7c7c636ecf4897ec552ff74cf0d3e80205dd1af51344"
         }
       }
@@ -22,11 +32,11 @@
       }
     },
     "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
-      "after_sha256": "ec1aeac081c0159b2e29b00466ca143c967d565bf62bd693005c023c653a29c2",
+      "after_sha256": "210faab6bd96ae6b1d9d42ce68c3c612db6daf417b8a3dbf55d55bde30e703eb",
       "before_sha256": "3a4e1b2a983e51f2ff0ce0f0d4b2d5d77c5d58aaf2ed95c597a1ae0c2c770f37",
       "owners": {
         "@document": {
-          "after": "ec1aeac081c0159b2e29b00466ca143c967d565bf62bd693005c023c653a29c2",
+          "after": "210faab6bd96ae6b1d9d42ce68c3c612db6daf417b8a3dbf55d55bde30e703eb",
           "before": "3a4e1b2a983e51f2ff0ce0f0d4b2d5d77c5d58aaf2ed95c597a1ae0c2c770f37"
         }
       }
@@ -41,6 +51,16 @@
         }
       }
     },
+    "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md": {
+      "after_sha256": "f21c376e61d5379af86903a260fe642f5e94cb17ddb3c2428e5cd254de798dad",
+      "before_sha256": "7024d0933dd4fa5e3e25d833b1267c1c16459ca4317f53be27ec08603ddbe5a6",
+      "owners": {
+        "@document": {
+          "after": "f21c376e61d5379af86903a260fe642f5e94cb17ddb3c2428e5cd254de798dad",
+          "before": "7024d0933dd4fa5e3e25d833b1267c1c16459ca4317f53be27ec08603ddbe5a6"
+        }
+      }
+    },
     "docs/factions/aeldari.md": {
       "after_sha256": "fefbdc3e96b661fa8e730255c76f89ad639c6d925853dae1a35ebe50f1af7475",
       "before_sha256": "be7e90583741aa350e51cb83d1d01fa00b31dae922ef59d1f2a181fdf769f7fb",
@@ -51,32 +71,32 @@
         }
       }
     },
-    "docs/performance/current/twilight-flickers-14c0ec24-external-contract-source-reuse.json": {
-      "after_sha256": "4c6fb76c1dff22657affeca7422e0ae9f8df6eb50056be0354ce762d5baa7a60",
+    "docs/performance/current/twilight-flickers-80cb5c50-external-contract-source-reuse.json": {
+      "after_sha256": "b2347254577f9fcb69bfa9c39bce1d269b359b41c2672a50a4d60328e57bd9c9",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "4c6fb76c1dff22657affeca7422e0ae9f8df6eb50056be0354ce762d5baa7a60",
+          "after": "b2347254577f9fcb69bfa9c39bce1d269b359b41c2672a50a4d60328e57bd9c9",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "ac43a1363cf54d28f5fed956b84ebd9610422b90d1a521f2fffd491611e9d676",
+      "after_sha256": "8053e80461ced8b120eb7f5a89399fa3f5578f4ce25a95e9f81e8ac13190a13b",
       "before_sha256": "604f516a388065304d00b587a90a050e383a89c940121f30b6300c19abfb646e",
       "owners": {
         "@document": {
-          "after": "ac43a1363cf54d28f5fed956b84ebd9610422b90d1a521f2fffd491611e9d676",
+          "after": "8053e80461ced8b120eb7f5a89399fa3f5578f4ce25a95e9f81e8ac13190a13b",
           "before": "604f516a388065304d00b587a90a050e383a89c940121f30b6300c19abfb646e"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "9f439e675ba1607104af025aac67e632e50b66fb83bfc4dd9e7ac591e8e8ad17",
+      "after_sha256": "81977e9bab95a10d93a0ecbaa2db7bb241d8dd3004775ccf8b1caf8445c99b12",
       "before_sha256": "dc98468cfe39ac4b003c68875d032ebb78f2fd814ff801ab32832fa6c2aaa3e1",
       "owners": {
         "@document": {
-          "after": "9f439e675ba1607104af025aac67e632e50b66fb83bfc4dd9e7ac591e8e8ad17",
+          "after": "81977e9bab95a10d93a0ecbaa2db7bb241d8dd3004775ccf8b1caf8445c99b12",
           "before": "dc98468cfe39ac4b003c68875d032ebb78f2fd814ff801ab32832fa6c2aaa3e1"
         }
       }
@@ -134,39 +154,27 @@
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/stratagems.py": {
-      "after_sha256": "e08ffeae2c173f02fd665d46c1db16ef806f3ec08af53716ac97497ab9005865",
+      "after_sha256": "87dbba83d7c9c7ea3a486439b2878e143b127e8c3b1a8b0addc3e62151939b39",
       "before_sha256": "8a7aad2f240dcee6364eeaa4ca8f50284179fb10298e78bdf5df759b06d60518",
       "owners": {
         "@module": {
-          "after": "b40ca6bc6104b60e0ee9d723a2602c54f673fc192a12964066e9015bee87c76b",
+          "after": "e44dfd3e736e1602e4a938295360631bb3daf0da3368d75e960bf997f3614b4d",
           "before": "0342bcb50b191e500a22067c0dbe3d6cab303743d1f423ee4655149baa0bc1b2"
         },
         "_captivating_performance": {
-          "after": "915df69e9f142382eed22c86547534f6858f4e4c8cc8b59737f065507e0f3738",
+          "after": "ea490f5a0f22bd3056a741777c0d30bb926db0431928cc55b80e16b3f2a5ce67",
           "before": null
         },
         "_phantasmal_mirage": {
-          "after": "c9bfd1074b8ece972c3bd48ea20a07438de99541eac6e1174db625bad7c33c67",
+          "after": "c75bc3c641988c661cdfe45d6a0f4050052bc0796575668059008e0e02c626ab",
           "before": null
         },
         "_presaged_rehearsal": {
-          "after": "c2f522dcd716d6d4c53c76aad384aa602cec45855a094cf84020ce0a895f8b18",
+          "after": "93dda8543a3759b480a34b4e3ed0e9060a1402973beaa8ec120d9d0e2a309cf2",
           "before": null
         },
         "_record": {
-          "after": "574d3a7a7d847d6ac105ae5032f5b09c741012a72f00706a78bb93da890b34f0",
-          "before": null
-        },
-        "_status_rule": {
-          "after": "58a1a504b61a757738679aba0f5f1c8f4530f398de41922f8c8a8f1c24fc5e47",
-          "before": null
-        },
-        "_until": {
-          "after": "82145abea33915cef5797ebd7c028181469342a326ff7fc5b0353c3508dda8a4",
-          "before": null
-        },
-        "_weapon_rule": {
-          "after": "54fc05fd56ae82abaf428fef2da769714d3d8f4fea2eef59dcf1966a25c427d0",
+          "after": "1ce8a527a5b8ab8e4c95e66e3623a5847d490b125c241c6676d88ae34f51f26f",
           "before": null
         },
         "runtime_contribution": {
@@ -275,13 +283,97 @@
         }
       }
     },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_twilight_ir.py": {
+      "after_sha256": "2f301f124832dd996bb2e9262666596b74509929ce865262ee8fe6c92fc270ba",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "dca88ec20a403042c5649b9385b6e09f6c9d847ed49196d91bf3a13feadd9bd3",
+          "before": null
+        },
+        "_status_rule": {
+          "after": "58a1a504b61a757738679aba0f5f1c8f4530f398de41922f8c8a8f1c24fc5e47",
+          "before": null
+        },
+        "_until": {
+          "after": "82145abea33915cef5797ebd7c028181469342a326ff7fc5b0353c3508dda8a4",
+          "before": null
+        },
+        "_weapon_rule": {
+          "after": "54fc05fd56ae82abaf428fef2da769714d3d8f4fea2eef59dcf1966a25c427d0",
+          "before": null
+        },
+        "captivating_performance": {
+          "after": "f00307841c9a6ec484921c50b7b8d68e1c45f76aae84f6d439db7f5ee4a43c79",
+          "before": null
+        },
+        "coverage_rule_ir_by_descriptor_id": {
+          "after": "efec434015cfe5ddd7679a4944cc5f3e97f24e88666869ba519a168d0be6ec2d",
+          "before": null
+        },
+        "phantasmal_mirage": {
+          "after": "cf1713fad93549c5a323c45706c1f6b4cf325b56c77b933d80548b176ee2d716",
+          "before": null
+        },
+        "presaged_rehearsal": {
+          "after": "66e556162a96a8312e1812cc4063ecabf2d7a1123e6a6a8715f5bc2d9ee4454f",
+          "before": null
+        }
+      }
+    },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_coverage_2026_27.py": {
-      "after_sha256": "f32f8946f20ae26be713fb04c742c0e0d726929ad5e1915820b49ab7c844fc18",
+      "after_sha256": "8fc6a592f1fc18f67d32e15910504acb8bebf158f58fb4847c77b6cdb1ae8747",
       "before_sha256": "0d054525d81dc670d2b26783e662bf3a50e324342cf89c6e3de96880e0286d23",
       "owners": {
         "@module": {
-          "after": "9eaff5ce07572605b151ac13957ff0e0941261bc712fe7afc6e7ee20b1168055",
+          "after": "11cad78e59f77ac4aa94cf51082ca7f9fe6c507b14995ef84c7f75cbb953fd70",
           "before": "a51e2830fe51d1754c7f8889ed3403c705a3b769d49828268ace0bc8444e67ff"
+        },
+        "_detachment_rows": {
+          "after": "63558e5e1d885b5ffc1c07fac34f4782707f81635b7f5bf36f377bf4ab2f398c",
+          "before": "d13878ba40b8e1ba27f871fb65dcc4c911f3aa711f8c6b5e8cde7af3c2a2d77f"
+        },
+        "_enhancement_row": {
+          "after": "030ae3b4c9d6a5d074c3ea3d0f6d79d9f8bacbb08e54116a36034bc304ca429f",
+          "before": "04ceb992fa37ed2caf502a57d9142eb069fd8175e78ad23e0781473df8093c60"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_generic_ir_support_2026_27.py": {
+      "after_sha256": "f5220b5b59a0731f1df25e6bb43722e1c731c076fade1a5f02fa658881ea39aa",
+      "before_sha256": "031a547bc11261fdc498809d6937c589a805eaa2a5e9c43cbf8de9126752e455",
+      "owners": {
+        "@module": {
+          "after": "ba63d37e3bc42fd05f7ae5591e020237a5f33859a533a7715ada575034dff89a",
+          "before": "f98c01427ff0352bdad6a8d002cac4c9c28bf18c92ae8c1404ffec842ff374d6"
+        },
+        "generic_rule_ir_by_coverage_descriptor_id": {
+          "after": "53eb4923eb75c0cfbf26dfb3cfb3b44bf18b42b234df657bcfcf0886fd5b69c6",
+          "before": "0599c9fbafb58a8918665f1b46fb3fc2cd4546ed566aff34fe8f400a79818e39"
+        },
+        "generic_supported_stratagem_rule_ir_hash": {
+          "after": "bf5b10dc433d2e8b1d950d5774820c91b0a6fc08cde26c6291236c36563bbee3",
+          "before": "ab95e8de96489a044bac94b7f3537e91074814bc136aadd5eccf977cbedf5123"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.json": {
+      "after_sha256": "a6139c7cc1fee7a3698fea1e45dd8d294f0c23599f1830b384100e9d97d8f859",
+      "before_sha256": "c8696663bbf7787d9137ddfd2b57d780b20e02439111816311bb5ff97739d46a",
+      "owners": {
+        "@document": {
+          "after": "a6139c7cc1fee7a3698fea1e45dd8d294f0c23599f1830b384100e9d97d8f859",
+          "before": "c8696663bbf7787d9137ddfd2b57d780b20e02439111816311bb5ff97739d46a"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.py": {
+      "after_sha256": "774f65e8a24415a30fd8c86d7d0247fbf2993ce5327e4468a982303386fb206d",
+      "before_sha256": "4ac31a34c4499d3767e3aa2b7843f8a1f981c82c6aebc7ab464a1a9b8eff71af",
+      "owners": {
+        "@module": {
+          "after": "a8fd5e707d63cb346e4820509ca0c9abcfdbc644b52ff089857280f3f5804ea8",
+          "before": "e63d7288a6fd999d31d2fbe7133a109e0479129a6feeb7dc14c82256c486ad72"
         }
       }
     },
@@ -305,12 +397,22 @@
         }
       }
     },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "after_sha256": "c3a81614c78e63bcdc708abfea88b21364dfa8936a8d22ff2e659d8525fb2648",
+      "before_sha256": "c42e994761f802a76bddec8523fda83be2cb24871ed88290052d49bdff19dc0e",
+      "owners": {
+        "test_generated_faction_documents_share_one_section_structure": {
+          "after": "52996d5a910d0fd8e4fb35e9526c487ce1186c93f947e29e29bff33dc1a9849c",
+          "before": "7aca92b83c68dcd73ac93df70f7845bb72ef5c8955a217e589da8b598700899f"
+        }
+      }
+    },
     "tests/factions/aeldari/unit/test_twilight_flickers.py": {
-      "after_sha256": "347ac89ae5974bd47ba0d9f42a72ea787ca131e17019bdb33fd5562b64efccf6",
+      "after_sha256": "eea4e00c08cb0d98601f2680b5cce27f1b713a06684b89807ddd42193543bfc1",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "f6878a97a2d644dbe8b06e313cbc8ea351044c50e9575ae24d8c5b44db4d603e",
+          "after": "4f7fa51a7a9b19282e3b8791c554cb20f9761f1cf844f08be30e9ff8877b43cc",
           "before": null
         },
         "_bundle": {
@@ -371,6 +473,10 @@
         },
         "test_stratagems_cost_one_and_apply_lance_secure_and_move": {
           "after": "f2359e70f8ab72776371e15cd14c3dd96d2646c4ab719e88e009c0fda27ad0bc",
+          "before": null
+        },
+        "test_twilight_execution_records_match_shipped_consumers": {
+          "after": "fd7cda0e25153bb7135b706571c1a50274172cb9ec0f8c92fc41bf1bbb2e1d77",
           "before": null
         }
       }
@@ -466,11 +572,11 @@
       }
     },
     "tests/unit/test_phase17e_faction_coverage.py": {
-      "after_sha256": "31d55c8d05fec70044a3fdeb588e999be66c61b399fe8d02513604226f3c64eb",
+      "after_sha256": "7678d2513586f3fa75296d742e609da58d2c460e78f6af127212ef261b1f6c3f",
       "before_sha256": "2731ea2e80b9832384bdedae3ac14c39fbc75f6817ae4819f88545a05be09c17",
       "owners": {
         "test_phase17e_loads_every_seeded_faction_and_detachment": {
-          "after": "db4a5ce46b8ddd38a02d39b8e2d31282f1c49233de90b706b95fd762d59505fc",
+          "after": "2c653b20c64eeaf24da0dfe53ecbbb43e435ce8f38d213774bf15e9c6d1556c9",
           "before": "bf16bbfaf71295454d6c361bb9aa7813fd1e7cbb79c6986b24988378a8f37594"
         }
       }
@@ -494,16 +600,46 @@
           "before": "40ebd38da6514e089d5bbf4662dd89465d40c89e44e5bb56b5be11965f3c261d"
         }
       }
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "after_sha256": "c6dabd7f7df6b6e6d5bac894bb95aa706eed218da35b94afd92ebe6276571d5f",
+      "before_sha256": "8cf498066b1c066fb6262a263679d51eef3ffd1c63d184e5a7e99b82f7b0c627",
+      "owners": {
+        "@module": {
+          "after": "3621e756720531dcffbdf1d8a50911e590bdd0b349d3c2d43ae2ca3f72664ce6",
+          "before": "a9a327b3482b309a96c417814cf65cb9977810a0698d4e4977aadfe3cfc4d3fb"
+        }
+      }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "ca697248c83b78184140888582a5fffd75d0e972383ed2018e92a125cfdf9c34",
+      "before_sha256": "5d45773d72949036ad9b6d8fa72598e6b893da58217506dfab2e769d00754faf",
+      "owners": {
+        "registered_provenance_text": {
+          "after": "07d0c9adebf224a6d2f8517603669e3fcace63f65e6fae9f06aa7f0c263a12fc",
+          "before": "ede08bfe8e46375c6ed40484946bdd8438c38cec207826377330d8e1e87466fc"
+        }
+      }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/twilight-flickers-14c0ec24-external-contract-source-reuse.json"
+    "external_contract_source_reuse": "docs/performance/current/twilight-flickers-80cb5c50-external-contract-source-reuse.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "33691728b092f24fdbdda2dd347ed058f0c2b67c5c6d02904f4e3e0f1eec69ee",
+  "operation_map_sha256": "ae265c6d36b323afcecae3ac321966dbc98518186afcc7e72a50dcb5b00e9584",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "FACTION_INTEGRATION.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-acts-current-source-documentation"
+      ],
+      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
+      "selected_families": [],
+      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
+      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
+    },
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
       "category": "rule_semantics",
       "operations": [
@@ -545,6 +681,14 @@
       "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
       "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
     },
+    "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record Twilight Flickers guide counts and exact-base benchmark provenance for the December release.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "docs/factions/aeldari.md": {
       "category": "governance",
       "operations": [],
@@ -553,10 +697,10 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/twilight-flickers-14c0ec24-external-contract-source-reuse.json": {
+    "docs/performance/current/twilight-flickers-80cb5c50-external-contract-source-reuse.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the generated Twilight Flickers support or performance governance artifact for this release diff.",
+      "rationale": "Record Twilight Flickers guide counts and exact-base benchmark provenance for the December release.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -657,6 +801,16 @@
       "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
       "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
     },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_twilight_ir.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
+      "selected_families": [],
+      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
+      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
+    },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_coverage_2026_27.py": {
       "category": "rule_semantics",
       "operations": [
@@ -666,6 +820,41 @@
       "selected_families": [],
       "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
       "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_generic_ir_support_2026_27.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "sheathed-in-brass-armour-save",
+        "blood-begets-skulls-source-activation",
+        "skulls-beget-blood-shooting-resolution",
+        "source-record"
+      ],
+      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
+      "selected_families": [],
+      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
+      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "sheathed-in-brass-armour-save",
+        "blood-begets-skulls-source-activation"
+      ],
+      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
+      "selected_families": [],
+      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
+      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "sheathed-in-brass-armour-save",
+        "blood-begets-skulls-source-activation"
+      ],
+      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
+      "selected_families": [],
+      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
+      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_subrules_2026_27.py": {
       "category": "rule_semantics",
@@ -686,6 +875,17 @@
       "selected_families": [],
       "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
       "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+    },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-exact-source-and-native-qualification",
+        "speedup-test-admission"
+      ],
+      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
+      "selected_families": [],
+      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
+      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
     },
     "tests/factions/aeldari/unit/test_twilight_flickers.py": {
       "category": "rule_semantics",
@@ -738,7 +938,29 @@
       ],
       "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
       "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-audit-generate-faction-content-scaffold"
+      ],
+      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
+      "selected_families": [],
+      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
+      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Authenticate only the five historical common inputs in this exact-base Twilight benchmark report.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "The existing source-reuse workload retains the historical input path and hash inventory.",
+      "unchanged_work": "Only the registered report path changes; input validation and measurements use the unchanged workload."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b5fac0c9635ca3d3085fd636465d472a6334af63f066b17ff0fffbf50708b98e"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d21129783feedcef75f0533aa5a20bd3f2127bc6f36992c79705de2e575dd4f4"
 }
