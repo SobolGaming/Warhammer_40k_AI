@@ -242,6 +242,9 @@ def registered_provenance_text(
         "docs/performance/current/queue6-334aa879-external_contract_source_reuse.json",
         "docs/performance/current/december-420d0e48-external_contract_source_reuse.json",
         "docs/performance/current/twilight-flickers-80cb5c50-external-contract-source-reuse.json",
+        "docs/performance/current/wire-867-868-6d812d58-external-contract-source-reuse.json",
+        "docs/performance/current/"
+        "wire-867-868-6d812d58-requalified-external-contract-source-reuse.json",
     }:
         if path.is_symlink():
             raise ValueError("Registered provenance must be a regular file.")
