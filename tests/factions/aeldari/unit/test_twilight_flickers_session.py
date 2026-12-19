@@ -30,6 +30,7 @@ from tests.support.section04_fixtures import (
 )
 from tests.support.section12_fixtures import submit_move
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.core.weapon_profiles import WeaponKeyword
 from warhammer40k_core.engine.army_mustering import (
     ArmyMusteringError,
     ArmyMusterRequest,
@@ -145,8 +146,13 @@ def test_phantasmal_mirage_spends_one_cp_and_decline_does_not(accept: bool) -> N
     assert status.status_kind is not LifecycleStatusKind.INVALID
     shot = request(session.advance_until_decision_or_terminal(), "submit_shooting_declaration")
     cannons = [row for row in weapon_rows(shot) if "shuriken-cannon" in str(row.get("wargear_id"))]
-    assert cannons
-    declare_shooting(session, shot, cannons[:1], (ENEMY,))
+    assert len(cannons) == 2
+    assert len({row["weapon_instance_id"] for row in cannons}) == 2
+    for row in cannons:
+        profile = row["weapon_profile"]
+        assert isinstance(profile, dict)
+        assert "Lethal Hits" in profile["keywords"]
+    declare_shooting(session, shot, cannons, (ENEMY, ENEMY))
     finish_attacks(session)
     pending = _until_option(session, "phantasmal-mirage")
     session = _spend_or_decline(
@@ -216,6 +222,9 @@ def test_v1008_twilight_roster_is_legal_and_plays_two_rounds() -> None:
     )
     assert army.detachment_selection.detachment_ids == ("twilight-flickers",)
     assert sum(row.points for row in roster.unit_points) == 215
+    starweaver = next(unit for unit in army.units if unit.datasheet_id == harlequins.STARWEAVER)
+    (hull,) = starweaver.own_models
+    assert hull.wargear_ids.count(harlequins.CANNON) == 2
     battle = scene(
         definitions,
         (
@@ -381,6 +390,11 @@ def _definitions() -> Section02Definitions:
     }
     assert catalog.datasheet_by_id(harlequins.TROUPE).name == "Troupe"
     assert catalog.datasheet_by_id(harlequins.STARWEAVER).name == "Starweaver"
+    (cannon,) = (
+        item.weapon_profiles[0] for item in catalog.wargear if item.wargear_id == harlequins.CANNON
+    )
+    assert WeaponKeyword.LETHAL_HITS in cannon.keywords
+    assert any(ability.ability_kind.value == "lethal_hits" for ability in cannon.abilities)
     package = replace(
         court_of_slaughter_anvanth_2026_08.catalog_package(),
         army_catalog=catalog,

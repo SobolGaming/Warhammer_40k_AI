@@ -6,7 +6,7 @@ Pages read 18 December 2026, when 40k.app latest was v1008:
 - https://www.40k.app/1008/factions/harlequins/units/starweaver
 
 Default weapons only. The size-gated pistol swaps are not selectable here.
-Starweaver carries one shuriken-cannon profile; the page equips two.
+The Starweaver page equips two shuriken cannons, each with Lethal Hits.
 Geometry uses the owner measurements: Troupe models 42 mm tall on 25 mm
 bases, Starweaver 70 mm from the flying base to the canopy on a 65 mm
 nominal outer diameter.
@@ -77,7 +77,17 @@ def wargear() -> tuple[Wargear, ...]:
             (WeaponKeyword.ASSAULT, WeaponKeyword.PISTOL),
         ),
         _melee(BLADE, "Harlequin's blade", 5, 3, 3, -1, 1, (WeaponKeyword.DEVASTATING_WOUNDS,)),
-        _ranged(CANNON, "Shuriken cannon", 24, 3, 3, 6, -1, 2, ()),
+        _ranged(
+            CANNON,
+            "Shuriken cannon",
+            24,
+            3,
+            3,
+            6,
+            -1,
+            2,
+            (WeaponKeyword.LETHAL_HITS,),
+        ),
         _melee(CLOSE, "Close combat weapon", 4, 3, 3, 0, 1, ()),
     )
 
@@ -141,7 +151,8 @@ def starweaver_sheet() -> DatasheetDefinition:
         ),
         composition=(UnitCompositionDefinition(model_profile_id=HULL, min_models=1, max_models=1),),
         wargear_options=(
-            _equipped(STARWEAVER, HULL, CANNON),
+            _equipped(STARWEAVER, HULL, CANNON, copy=1),
+            _equipped(STARWEAVER, HULL, CANNON, copy=2),
             _equipped(STARWEAVER, HULL, CLOSE),
         ),
         source_ids=(STARWEAVER_URL,),
@@ -279,9 +290,12 @@ def _evidence(
     )
 
 
-def _equipped(datasheet_id: str, profile_id: str, wargear_id: str) -> DatasheetWargearOption:
+def _equipped(
+    datasheet_id: str, profile_id: str, wargear_id: str, *, copy: int | None = None
+) -> DatasheetWargearOption:
+    copy_suffix = "" if copy is None else f":{copy}"
     return DatasheetWargearOption(
-        option_id=f"{datasheet_id}:{profile_id}:{wargear_id}",
+        option_id=f"{datasheet_id}:{profile_id}:{wargear_id}{copy_suffix}",
         model_profile_id=profile_id,
         default_wargear_ids=(wargear_id,),
         allowed_wargear_ids=(wargear_id,),
@@ -318,6 +332,11 @@ def _ranged(
                 ),
                 damage_profile=DamageProfile.fixed(damage),
                 keywords=keywords,
+                abilities=(
+                    (AbilityDescriptor.lethal_hits(),)
+                    if WeaponKeyword.LETHAL_HITS in keywords
+                    else ()
+                ),
             ),
         ),
         source_ids=(TROUPE_URL if wargear_id.startswith(TROUPE) else STARWEAVER_URL,),
