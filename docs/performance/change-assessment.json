@@ -212,11 +212,16 @@
       }
     },
     "docs/performance/current/wire-867-868-6d812d58-external-contract-source-reuse.json": {
-      "after_sha256": "c04dfee63b178541b2f5879bdd7e90e088962ce526d8ff1e24239873ae9ef31f",
+      "after_sha256": null,
+      "before_sha256": null,
+      "owners": {}
+    },
+    "docs/performance/current/wire-867-868-6d812d58-requalified-external-contract-source-reuse.json": {
+      "after_sha256": "6b87f3021b7c28c129d2703233e11d5dd7cb5b3191502184d3e4c6cec481d72b",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "c04dfee63b178541b2f5879bdd7e90e088962ce526d8ff1e24239873ae9ef31f",
+          "after": "6b87f3021b7c28c129d2703233e11d5dd7cb5b3191502184d3e4c6cec481d72b",
           "before": null
         }
       }
@@ -420,10 +425,20 @@
           "before": "2ea79f56a9f2fb3a34bb154eb3732021c1f36cbb2e5358b184fa03dade58ffde"
         }
       }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "41aa551666c73b0705ea80924a84f7429039a3e6d66b564b9bd6fc01ce6f63df",
+      "before_sha256": "ca697248c83b78184140888582a5fffd75d0e972383ed2018e92a125cfdf9c34",
+      "owners": {
+        "registered_provenance_text": {
+          "after": "dd9301c83c22ed8ecb834d080ac4ea01750f06f5a84263809faf80c7682e7f94",
+          "before": "07d0c9adebf224a6d2f8517603669e3fcace63f65e6fae9f06aa7f0c263a12fc"
+        }
+      }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/wire-867-868-6d812d58-external-contract-source-reuse.json"
+    "external_contract_source_reuse": "docs/performance/current/wire-867-868-6d812d58-requalified-external-contract-source-reuse.json"
   },
   "full_game": null,
   "milestone": "ordinary",
@@ -679,6 +694,14 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "docs/performance/current/wire-867-868-6d812d58-requalified-external-contract-source-reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record fresh matched external-contract evidence for the 6d812d58 candidate at docs/performance/current/wire-867-868-6d812d58-requalified-external-contract-source-reuse.json.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
       "operations": [
@@ -778,6 +801,18 @@
       ],
       "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in tests/order135_counteroffensive_helpers.py against the Twilight Flickers base without changing measured engine algorithms.",
       "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in tools/source_scope_provenance.py against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
       "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
       "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     }
