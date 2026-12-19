@@ -34,7 +34,7 @@
       }
     ]
   },
-  "content_hash": "4d7cf47da19e116b397e52ad5719337cebc92a3aa1cf55a75c76d3d261a501e9",
+  "content_hash": "62db94468db75293fc2ac45adc944f34f5fb845393891628f182e7e8835cdfce",
   "cursor_codec": {
     "cursors": [
       {
@@ -22890,7 +22890,7 @@
                 "version": "core-v2-setup-prebattle-ui-smoke"
               },
               "schema_version": "session-metadata-v47-contract",
-              "server_contract_version": "49.3.0",
+              "server_contract_version": "49.4.0",
               "session_id": "session-phase18l-contract-persistence",
               "session_revision": 1,
               "session_state": "active",
@@ -22914,7 +22914,7 @@
       "cursor_registry_finalized": false,
       "event_retention_limit": 4096,
       "game_id": "phase18l-contract-persistence",
-      "history_head": "3a0c2b67551c0dd455471a99c098b21232957403293b23dd7fb3fd77997d0ca8",
+      "history_head": "c3874f104b1deb1c617ffc6e159d527a23cdb2f682f038a2bf98f57b3fde3a2f",
       "last_activity_at": "2026-08-21T16:00:00Z",
       "lifecycle_status": {
         "decision_request": {
@@ -23036,7 +23036,7 @@
             },
             "token": "k9X2Vf4pj8WfT3NRiiscBE4O7730Y6dN0-Fr-kDbFH2ixk7IQcyDvuPI-YuPUVoF"
           },
-          "journal_entry_hash": "6456f923392b1ada899626b9192bf683e099a7743f5920237bfde7fe822ef1d1",
+          "journal_entry_hash": "66a0802f818e2dfb86ef0d1cd1ea95aa42cef07dfe15852e3296c0fe7cc95764",
           "origin": {
             "command_envelope": {
               "command_id": "phase18l-contract-start-000001",
@@ -23054,8 +23054,8 @@
             "origin_kind": "protocol_command"
           },
           "previous_revision_commitment": "07c217bb963d9cafb06f079e8092c286a33b5d97aa9dcab190ed52d943916b68",
-          "response_hash": "5c91acbe94a4fbf448bf4280e4c3fe86a336341474d1bdefb6582777fdd0eadd",
-          "revision_commitment": "3a0c2b67551c0dd455471a99c098b21232957403293b23dd7fb3fd77997d0ca8",
+          "response_hash": "a033033c326f09e04a50308f2b7d8fb4d5b74bea1f87ffe7394d7ff4bff96d10",
+          "revision_commitment": "c3874f104b1deb1c617ffc6e159d527a23cdb2f682f038a2bf98f57b3fde3a2f",
           "rng_draw_count": 0,
           "rng_history_count": 10,
           "rng_history_hash": "1a9ee08fc21e8e69edf35eb06fa2eac2c747d6b450f272be600aa2fdebca3305",

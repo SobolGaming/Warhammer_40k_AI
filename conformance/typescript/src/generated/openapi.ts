@@ -67,6 +67,10 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        1: {
+            target_kind: components["schemas"]["proposal-payload--identifier.schema"]; target_player_id: string | null;
+            target_secondary_mission_id?: string | null; target_unit_instance_id: string | null;
+        };
         AnnotatedDecisionRequest: components["schemas"]["annotated-decision-request.schema"];
         DecisionRequestView: components["schemas"]["decision-request-view.schema"];
         FiniteSubmission: components["schemas"]["finite-submission.schema"];
@@ -360,7 +364,7 @@ export interface components {
             /** @constant */
             proposal_kind: "charge_move"; proposal_request_id: components["schemas"]["proposal-payload--identifier.schema"];
             unit_instance_id: components["schemas"]["proposal-payload--identifier.schema"];
-            witness: components["schemas"]["proposal-payload--path_witness.schema"];
+            witness?: components["schemas"]["proposal-payload--path_witness.schema"];
         };
         "proposal-payload--fight_movement.schema": {
             consolidate_target_unit_instance_ids?: components["schemas"]["proposal-payload--identifier_array.schema"];
@@ -654,6 +658,31 @@ export interface components {
                 target_secondary_mission_id?: string | null; target_unit_instance_id: string | null;
             };
         };
+        catalog_record: {
+            availability_kind: components["schemas"]["proposal-payload--identifier.schema"]; definition: Record<string, never>;
+            detachment_id: string | null; disabled: boolean;
+            record_id: components["schemas"]["proposal-payload--identifier.schema"];
+        };
+        context: {
+            active_player_id: string | null; battle_round: number;
+            game_id: components["schemas"]["proposal-payload--identifier.schema"];
+            phase: components["schemas"]["proposal-payload--identifier.schema"];
+            player_id: components["schemas"]["proposal-payload--identifier.schema"]; timing_window_id: string | null;
+            trigger_kind: components["schemas"]["proposal-payload--identifier.schema"];
+            trigger_payload?: components["schemas"]["proposal-payload--json_value.schema"];
+        };
+        "proposal-payload--stratagem_target_submission.schema": {
+            proposal: {
+                catalog_record: components["schemas"]["catalog_record"]; context: components["schemas"]["context"];
+                effect_selection: components["schemas"]["proposal-payload--json_value.schema"];
+                /** @constant */
+                proposal_kind: "stratagem_target_binding"; target_binding: components["schemas"]["1"];
+            };
+        };
+        "proposal-payload--stratagem_window_decline.schema": {
+            /** @constant */
+            submission_kind: "decline_stratagem_window";
+        };
         "proposal-payload--cult_ambush_marker_point.schema": {
             marker_id: components["schemas"]["proposal-payload--identifier.schema"];
             player_id: components["schemas"]["proposal-payload--identifier.schema"];
@@ -686,7 +715,7 @@ export interface components {
             submission_kind: "submit_faction_rule_battle_round_quantity";
         };
         /** CORE V2 ParameterizedProposalPayload */
-        "proposal-payload.schema": components["schemas"]["proposal-payload--movement.schema"] | components["schemas"]["proposal-payload--charge_move.schema"] | components["schemas"]["proposal-payload--fight_movement.schema"] | components["schemas"]["proposal-payload--generic_placement.schema"] | components["schemas"]["proposal-payload--deployment_placement.schema"] | components["schemas"]["proposal-payload--prebattle_placement.schema"] | components["schemas"]["proposal-payload--scout_move.schema"] | components["schemas"]["proposal-payload--shooting_declaration.schema"] | components["schemas"]["proposal-payload--melee_declaration.schema"] | components["schemas"]["proposal-payload--stratagem_target_binding.schema"] | components["schemas"]["proposal-payload--cult_ambush_marker_placement.schema"] | components["schemas"]["proposal-payload--return_on_death_placement.schema"] | components["schemas"]["proposal-payload--dice_reroll_components.schema"] | components["schemas"]["proposal-payload--battle_round_quantity.schema"];
+        "proposal-payload.schema": components["schemas"]["proposal-payload--movement.schema"] | components["schemas"]["proposal-payload--charge_move.schema"] | components["schemas"]["proposal-payload--fight_movement.schema"] | components["schemas"]["proposal-payload--generic_placement.schema"] | components["schemas"]["proposal-payload--deployment_placement.schema"] | components["schemas"]["proposal-payload--prebattle_placement.schema"] | components["schemas"]["proposal-payload--scout_move.schema"] | components["schemas"]["proposal-payload--shooting_declaration.schema"] | components["schemas"]["proposal-payload--melee_declaration.schema"] | components["schemas"]["proposal-payload--stratagem_target_binding.schema"] | components["schemas"]["proposal-payload--stratagem_target_submission.schema"] | components["schemas"]["proposal-payload--stratagem_window_decline.schema"] | components["schemas"]["proposal-payload--cult_ambush_marker_placement.schema"] | components["schemas"]["proposal-payload--return_on_death_placement.schema"] | components["schemas"]["proposal-payload--dice_reroll_components.schema"] | components["schemas"]["proposal-payload--battle_round_quantity.schema"];
         "session-command-envelope--parameterized_submission.schema": {
             payload: components["schemas"]["proposal-payload.schema"];
             /** @constant */

@@ -34,6 +34,12 @@
       "$ref": "#/$defs/stratagem_target_binding"
     },
     {
+      "$ref": "#/$defs/stratagem_target_submission"
+    },
+    {
+      "$ref": "#/$defs/stratagem_window_decline"
+    },
+    {
       "$ref": "#/$defs/cult_ambush_marker_placement"
     },
     {
@@ -1051,8 +1057,7 @@
         "unit_instance_id",
         "movement_phase_action",
         "movement_mode",
-        "charge_target_unit_instance_ids",
-        "witness"
+        "charge_target_unit_instance_ids"
       ],
       "type": "object"
     },
@@ -1703,6 +1708,57 @@
         "catalog_record",
         "target_binding",
         "effect_selection"
+      ],
+      "type": "object"
+    },
+    "stratagem_target_submission": {
+      "additionalProperties": false,
+      "properties": {
+        "proposal": {
+          "additionalProperties": false,
+          "properties": {
+            "catalog_record": {
+              "$ref": "#/$defs/stratagem_target_binding/properties/catalog_record"
+            },
+            "context": {
+              "$ref": "#/$defs/stratagem_target_binding/properties/context"
+            },
+            "effect_selection": {
+              "$ref": "#/$defs/json_value"
+            },
+            "proposal_kind": {
+              "const": "stratagem_target_binding",
+              "type": "string"
+            },
+            "target_binding": {
+              "$ref": "#/$defs/stratagem_target_binding/properties/target_binding/oneOf/1"
+            }
+          },
+          "required": [
+            "proposal_kind",
+            "context",
+            "catalog_record",
+            "target_binding",
+            "effect_selection"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "proposal"
+      ],
+      "type": "object"
+    },
+    "stratagem_window_decline": {
+      "additionalProperties": false,
+      "properties": {
+        "submission_kind": {
+          "const": "decline_stratagem_window",
+          "type": "string"
+        }
+      },
+      "required": [
+        "submission_kind"
       ],
       "type": "object"
     },
