@@ -147,11 +147,15 @@ def test_phantasmal_mirage_spends_one_cp_and_decline_does_not(accept: bool) -> N
     shot = request(session.advance_until_decision_or_terminal(), "submit_shooting_declaration")
     cannons = [row for row in weapon_rows(shot) if "shuriken-cannon" in str(row.get("wargear_id"))]
     assert len(cannons) == 2
-    assert len({row["weapon_instance_id"] for row in cannons}) == 2
+    cannon_ids: set[str] = set()
     for row in cannons:
+        cannon_ids.add(_text(row["weapon_instance_id"]))
         profile = row["weapon_profile"]
         assert isinstance(profile, dict)
-        assert "Lethal Hits" in profile["keywords"]
+        keywords = profile["keywords"]
+        assert isinstance(keywords, list)
+        assert "Lethal Hits" in keywords
+    assert len(cannon_ids) == 2
     declare_shooting(session, shot, cannons, (ENEMY, ENEMY))
     finish_attacks(session)
     pending = _until_option(session, "phantasmal-mirage")
@@ -475,40 +479,46 @@ def _declare_blades(session: LocalGameSession, melee: DecisionRequest) -> Lifecy
 
     proposal = body(melee)["proposal_request"]
     assert isinstance(proposal, dict)
-    declarations = []
+    declarations: list[JsonValue] = []
     for row in weapon_rows(melee):
         if row.get("wargear_id") != harlequins.BLADE:
             continue
         targets = row["engaged_target_unit_instance_ids"]
         assert isinstance(targets, list)
         assert targets
-        declarations.append(
-            {
-                "attacker_model_instance_id": row["model_instance_id"],
-                "wargear_id": row["wargear_id"],
-                "weapon_profile_id": row["weapon_profile_id"],
-                "weapon_instance_id": row["weapon_instance_id"],
-                "selected_weapon_ability_ids": [],
-                "target_allocations": [{"target_unit_instance_id": targets[0]}],
-            }
-        )
+        selected_abilities: list[JsonValue] = []
+        allocation: dict[str, JsonValue] = {"target_unit_instance_id": _text(targets[0])}
+        allocations: list[JsonValue] = [allocation]
+        declaration: dict[str, JsonValue] = {
+            "attacker_model_instance_id": _text(row["model_instance_id"]),
+            "wargear_id": _text(row["wargear_id"]),
+            "weapon_profile_id": _text(row["weapon_profile_id"]),
+            "weapon_instance_id": _text(row["weapon_instance_id"]),
+            "selected_weapon_ability_ids": selected_abilities,
+            "target_allocations": allocations,
+        }
+        declarations.append(declaration)
     assert declarations
+    payload: dict[str, JsonValue] = {
+        "battle_round": proposal["battle_round"],
+        "unit_instance_id": proposal["unit_instance_id"],
+        "source_decision_request_id": proposal["source_decision_request_id"],
+        "source_decision_result_id": proposal["source_decision_result_id"],
+        "player_id": melee.actor_id,
+        "proposal_kind": "melee_declaration",
+        "proposal_request_id": melee.request_id,
+        "declarations": declarations,
+    }
     return session.submit_parameterized_payload(
         request_id=melee.request_id,
         result_id="presaged-melee",
-        payload=validate_json_value(
-            {
-                "battle_round": proposal["battle_round"],
-                "unit_instance_id": proposal["unit_instance_id"],
-                "source_decision_request_id": proposal["source_decision_request_id"],
-                "source_decision_result_id": proposal["source_decision_result_id"],
-                "player_id": melee.actor_id,
-                "proposal_kind": "melee_declaration",
-                "proposal_request_id": melee.request_id,
-                "declarations": declarations,
-            }
-        ),
+        payload=validate_json_value(payload),
     )
+
+
+def _text(value: JsonValue) -> str:
+    assert isinstance(value, str)
+    return value
 
 
 def _melee_keywords(row: dict[str, JsonValue]) -> tuple[str, ...]:
