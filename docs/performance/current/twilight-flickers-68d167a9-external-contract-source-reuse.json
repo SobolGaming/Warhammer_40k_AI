@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:45cfa0e6f841b0d22e0262f0936b32faf285f4d438f4c45acaa28c3141c69b31",
     "samples": {
       "orphan-write-independent-check": [
-        90.566,
-        90.571,
-        90.601
+        90.406,
+        90.543,
+        90.453
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
@@ -55,9 +55,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:46b13f8ae8d596db9afa64ae007e325ecad92b5b5198cf5e4c27bd37f917bf51",
     "samples": {
       "orphan-write-independent-check": [
-        90.808,
-        90.818,
-        91.272
+        90.809,
+        90.778,
+        90.65
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"

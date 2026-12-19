@@ -52,11 +52,11 @@
       }
     },
     "docs/performance/current/twilight-flickers-68d167a9-external-contract-source-reuse.json": {
-      "after_sha256": "a3a651c044a25f8e3064e809576d14e506cef395f498c6afdacca65437187bf0",
+      "after_sha256": "bf399303e2dc8c63015460752a4e037bf626187f0991ad31619e7be751b2e94b",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a3a651c044a25f8e3064e809576d14e506cef395f498c6afdacca65437187bf0",
+          "after": "bf399303e2dc8c63015460752a4e037bf626187f0991ad31619e7be751b2e94b",
           "before": null
         }
       }
