@@ -50620,6 +50620,7 @@
         "_smoke_answer",
         "_spend_or_decline",
         "_stand_on_central_objective",
+        "_text",
         "_until_decision",
         "_until_option",
         "test_captivating_performance_spends_one_cp_and_decline_does_not",

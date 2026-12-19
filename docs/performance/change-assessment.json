@@ -62,11 +62,11 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "270076a54684d59bbd6f663570b9be44bb1a916ed8e324443b151a55dd0ce172",
+      "after_sha256": "ac43a1363cf54d28f5fed956b84ebd9610422b90d1a521f2fffd491611e9d676",
       "before_sha256": "604f516a388065304d00b587a90a050e383a89c940121f30b6300c19abfb646e",
       "owners": {
         "@document": {
-          "after": "270076a54684d59bbd6f663570b9be44bb1a916ed8e324443b151a55dd0ce172",
+          "after": "ac43a1363cf54d28f5fed956b84ebd9610422b90d1a521f2fffd491611e9d676",
           "before": "604f516a388065304d00b587a90a050e383a89c940121f30b6300c19abfb646e"
         }
       }
@@ -376,7 +376,7 @@
       }
     },
     "tests/factions/aeldari/unit/test_twilight_flickers_session.py": {
-      "after_sha256": "1ade84b1e9a457bcae4bf304b3bd6b05e6bb28923ef67626c0a02ab4e07181aa",
+      "after_sha256": "72db2aec0f8c93275aab0b250aa1b8d55226d128930e4b0950d6cc42b6c15ab4",
       "before_sha256": null,
       "owners": {
         "@module": {
@@ -396,7 +396,7 @@
           "before": null
         },
         "_declare_blades": {
-          "after": "87dbc0175bbb82f5bf227e5d405bde341761922267f5b77b87cf2bd6037f47e8",
+          "after": "e86a2e10587b7b4ec5700757c81b95507d994e5f5849adf936d7d7bb8aefefe8",
           "before": null
         },
         "_definitions": {
@@ -427,6 +427,10 @@
           "after": "2d678084c3db876557d7bdfe3f39f3793f953f9a598336b89fa8e230f9648a5e",
           "before": null
         },
+        "_text": {
+          "after": "c3e9ef6ba822af1821b2daf320775993e49091eaceb06addab3d02039f2e0eb0",
+          "before": null
+        },
         "_until_decision": {
           "after": "6b4950d1e95295a6f7276e92895d35c176efc4ea3af4c317b2853dc93b97dcb8",
           "before": null
@@ -440,7 +444,7 @@
           "before": null
         },
         "test_phantasmal_mirage_spends_one_cp_and_decline_does_not": {
-          "after": "a8fba7baf58b05bf18517cbbf51103e21a60999f6011c6546cdfc0b2a2600ada",
+          "after": "6777c57f875a3a90dd18952a0e1bc5fdbd0e805d53aaae604e579a37a6c7b4fe",
           "before": null
         },
         "test_presaged_rehearsal_is_not_offered_to_a_non_troupe": {
@@ -497,7 +501,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "b359131ed065ec6742fd16501a77253018739ce34781c48ca30654b79c10575e",
+  "operation_map_sha256": "33691728b092f24fdbdda2dd347ed058f0c2b67c5c6d02904f4e3e0f1eec69ee",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
