@@ -50647,6 +50647,7 @@
       "paths": [
         "contracts/examples/decisions/parameterized/stratagem_target_binding.json",
         "contracts/examples/decisions/proposals/stratagem_target_binding.json",
+        "conformance/typescript/scripts/generate-models.mjs",
         "conformance/typescript/src/type-fixtures/stratagem-nested-submission.type-test.ts",
         "scripts/build_external_contract.py",
         "tests/infrastructure/adapters/unit/test_http_charge_and_stratagem_windows.py",

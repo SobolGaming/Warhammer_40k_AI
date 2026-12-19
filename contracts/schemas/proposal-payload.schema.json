@@ -1714,6 +1714,118 @@
       ],
       "type": "object"
     },
+    "stratagem_submission_catalog_record": {
+      "additionalProperties": false,
+      "properties": {
+        "availability_kind": {
+          "$ref": "#/$defs/identifier"
+        },
+        "definition": {
+          "additionalProperties": {
+            "$ref": "#/$defs/json_value"
+          },
+          "type": "object"
+        },
+        "detachment_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "record_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "record_id",
+        "definition",
+        "availability_kind",
+        "detachment_id",
+        "disabled"
+      ],
+      "type": "object"
+    },
+    "stratagem_submission_context": {
+      "additionalProperties": false,
+      "properties": {
+        "active_player_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "battle_round": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "game_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "phase": {
+          "$ref": "#/$defs/identifier"
+        },
+        "player_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "timing_window_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trigger_kind": {
+          "$ref": "#/$defs/identifier"
+        },
+        "trigger_payload": {
+          "$ref": "#/$defs/json_value"
+        }
+      },
+      "required": [
+        "game_id",
+        "player_id",
+        "battle_round",
+        "phase",
+        "active_player_id",
+        "trigger_kind",
+        "timing_window_id"
+      ],
+      "type": "object"
+    },
+    "stratagem_submission_target_binding": {
+      "additionalProperties": false,
+      "properties": {
+        "target_kind": {
+          "$ref": "#/$defs/identifier"
+        },
+        "target_player_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_secondary_mission_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_unit_instance_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "target_kind",
+        "target_player_id",
+        "target_unit_instance_id"
+      ],
+      "type": "object"
+    },
     "stratagem_target_submission": {
       "additionalProperties": false,
       "properties": {
@@ -1721,10 +1833,10 @@
           "additionalProperties": false,
           "properties": {
             "catalog_record": {
-              "$ref": "#/$defs/stratagem_target_binding/properties/catalog_record"
+              "$ref": "#/$defs/stratagem_submission_catalog_record"
             },
             "context": {
-              "$ref": "#/$defs/stratagem_target_binding/properties/context"
+              "$ref": "#/$defs/stratagem_submission_context"
             },
             "effect_selection": {
               "$ref": "#/$defs/json_value"
@@ -1734,7 +1846,7 @@
               "type": "string"
             },
             "target_binding": {
-              "$ref": "#/$defs/stratagem_target_binding/properties/target_binding/oneOf/1"
+              "$ref": "#/$defs/stratagem_submission_target_binding"
             }
           },
           "required": [

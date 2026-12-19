@@ -143,7 +143,7 @@ function writeGeneratedModules(source, modelPath) {
 }
 
 function compactSingleLinePropertyRuns(source) {
-  const maximumLineLength = 128;
+  const maximumLineLength = 136;
   const trailingNewline = source.endsWith("\n");
   const lines = source.split("\n");
   if (trailingNewline) {
