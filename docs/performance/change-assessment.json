@@ -1,706 +1,680 @@
 {
-  "base": "80cb5c505c507f355b8ee6ee9064684a28a8225f",
+  "base": "6d812d58a4e9e3d99e0ad7247879149eef912816",
   "changes": {
-    "FACTION_INTEGRATION.md": {
-      "after_sha256": "a8e9678dbadef41f0cf861f96561fa3db6e5e3856c55f27e180222809b5e0aeb",
-      "before_sha256": "b5f808007f18f865f31c74442d2634b162073a2cecb9f860b8cebb15f9d3fa39",
+    "conformance/typescript/scripts/generate-models.mjs": {
+      "after_sha256": "05e8f0a4e53babcb1c35db21652482ba68b00e3097a6708e1709d75a73af1e61",
+      "before_sha256": "c6e20ef5bbde409fcffa0dbcb09eaa3e558c882d541b15bf6599504d2294067f",
       "owners": {
         "@document": {
-          "after": "a8e9678dbadef41f0cf861f96561fa3db6e5e3856c55f27e180222809b5e0aeb",
-          "before": "b5f808007f18f865f31c74442d2634b162073a2cecb9f860b8cebb15f9d3fa39"
+          "after": "05e8f0a4e53babcb1c35db21652482ba68b00e3097a6708e1709d75a73af1e61",
+          "before": "c6e20ef5bbde409fcffa0dbcb09eaa3e558c882d541b15bf6599504d2294067f"
         }
       }
     },
-    "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
-      "after_sha256": "e87cebbf1f2bd884e1f6acf1e5aa5ac895284625b675366604ee683ab0d2e793",
-      "before_sha256": "ef8482aa9667087cef5d7c7c636ecf4897ec552ff74cf0d3e80205dd1af51344",
+    "conformance/typescript/src/contract.ts": {
+      "after_sha256": "45c7bb5a897961179fe148b5728dec274cb90ca74e7f90410ac899750efd3f9c",
+      "before_sha256": "a7e2ee45f8001fd85a32a1d8e2af7ee0412047b00c35f3e22b7bdc148466f0e7",
       "owners": {
         "@document": {
-          "after": "e87cebbf1f2bd884e1f6acf1e5aa5ac895284625b675366604ee683ab0d2e793",
-          "before": "ef8482aa9667087cef5d7c7c636ecf4897ec552ff74cf0d3e80205dd1af51344"
+          "after": "45c7bb5a897961179fe148b5728dec274cb90ca74e7f90410ac899750efd3f9c",
+          "before": "a7e2ee45f8001fd85a32a1d8e2af7ee0412047b00c35f3e22b7bdc148466f0e7"
         }
       }
     },
-    "data/generated/ability_coverage/datasheet_support_rows.json": {
-      "after_sha256": "8fcdd47a07098cf005e7b185a9ca5551f3c588dd7ecbd655c2b99a449fed43b9",
-      "before_sha256": "cb35ce743920d0030e5df4eaacda06fb3399baa2bf1dfe7cec7282f5451e5295",
+    "conformance/typescript/src/generated/openapi.ts": {
+      "after_sha256": "b442b75058e342c397dd5ca7571292016797a222bc623dbcc957874c8175cc13",
+      "before_sha256": "b2da0b7d36c27918b434b77bda40ed79ce09dfb551695bd723d9e14ef248f9a6",
       "owners": {
         "@document": {
-          "after": "8fcdd47a07098cf005e7b185a9ca5551f3c588dd7ecbd655c2b99a449fed43b9",
-          "before": "cb35ce743920d0030e5df4eaacda06fb3399baa2bf1dfe7cec7282f5451e5295"
+          "after": "b442b75058e342c397dd5ca7571292016797a222bc623dbcc957874c8175cc13",
+          "before": "b2da0b7d36c27918b434b77bda40ed79ce09dfb551695bd723d9e14ef248f9a6"
         }
       }
     },
-    "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
-      "after_sha256": "210faab6bd96ae6b1d9d42ce68c3c612db6daf417b8a3dbf55d55bde30e703eb",
-      "before_sha256": "3a4e1b2a983e51f2ff0ce0f0d4b2d5d77c5d58aaf2ed95c597a1ae0c2c770f37",
-      "owners": {
-        "@document": {
-          "after": "210faab6bd96ae6b1d9d42ce68c3c612db6daf417b8a3dbf55d55bde30e703eb",
-          "before": "3a4e1b2a983e51f2ff0ce0f0d4b2d5d77c5d58aaf2ed95c597a1ae0c2c770f37"
-        }
-      }
-    },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "after_sha256": "543e5d181119373c36005def9e1bd7ac84e7f12c19350e051ecd2e370fe941ed",
-      "before_sha256": "e28807cdb55374aaea25c1e7d72e83ea13e1ff946f9c63e59937c3786adba3cf",
-      "owners": {
-        "@document": {
-          "after": "543e5d181119373c36005def9e1bd7ac84e7f12c19350e051ecd2e370fe941ed",
-          "before": "e28807cdb55374aaea25c1e7d72e83ea13e1ff946f9c63e59937c3786adba3cf"
-        }
-      }
-    },
-    "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md": {
-      "after_sha256": "f21c376e61d5379af86903a260fe642f5e94cb17ddb3c2428e5cd254de798dad",
-      "before_sha256": "7024d0933dd4fa5e3e25d833b1267c1c16459ca4317f53be27ec08603ddbe5a6",
-      "owners": {
-        "@document": {
-          "after": "f21c376e61d5379af86903a260fe642f5e94cb17ddb3c2428e5cd254de798dad",
-          "before": "7024d0933dd4fa5e3e25d833b1267c1c16459ca4317f53be27ec08603ddbe5a6"
-        }
-      }
-    },
-    "docs/factions/aeldari.md": {
-      "after_sha256": "fefbdc3e96b661fa8e730255c76f89ad639c6d925853dae1a35ebe50f1af7475",
-      "before_sha256": "be7e90583741aa350e51cb83d1d01fa00b31dae922ef59d1f2a181fdf769f7fb",
-      "owners": {
-        "@document": {
-          "after": "fefbdc3e96b661fa8e730255c76f89ad639c6d925853dae1a35ebe50f1af7475",
-          "before": "be7e90583741aa350e51cb83d1d01fa00b31dae922ef59d1f2a181fdf769f7fb"
-        }
-      }
-    },
-    "docs/performance/current/twilight-flickers-80cb5c50-external-contract-source-reuse.json": {
-      "after_sha256": "b2347254577f9fcb69bfa9c39bce1d269b359b41c2672a50a4d60328e57bd9c9",
+    "conformance/typescript/src/type-fixtures/stratagem-nested-submission.type-test.ts": {
+      "after_sha256": "9c0eac4d95b0ceac4af0e87747e100f047fe65cf99a935cdb77e61bbfb532edc",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b2347254577f9fcb69bfa9c39bce1d269b359b41c2672a50a4d60328e57bd9c9",
+          "after": "9c0eac4d95b0ceac4af0e87747e100f047fe65cf99a935cdb77e61bbfb532edc",
+          "before": null
+        }
+      }
+    },
+    "contracts/README.md": {
+      "after_sha256": "abd5de2caa32c7915a37a6af89c1d8d4e16f10a228727770de6bc8fdb3f3344b",
+      "before_sha256": "dd9728dcb3e4caa3a1eb4e2dc20d9c2a11aeddcf69965d37f4fe8ea8b170d941",
+      "owners": {
+        "@document": {
+          "after": "abd5de2caa32c7915a37a6af89c1d8d4e16f10a228727770de6bc8fdb3f3344b",
+          "before": "dd9728dcb3e4caa3a1eb4e2dc20d9c2a11aeddcf69965d37f4fe8ea8b170d941"
+        }
+      }
+    },
+    "contracts/compatibility-policy.md": {
+      "after_sha256": "6dcf57c911c6233f86675b23449edd837da22fa19ecd7a6ef46441b105b7d1be",
+      "before_sha256": "a56111b8e2f04c0a643aecd52d972e0018d961aa715dca34142cc75440cd46c0",
+      "owners": {
+        "@document": {
+          "after": "6dcf57c911c6233f86675b23449edd837da22fa19ecd7a6ef46441b105b7d1be",
+          "before": "a56111b8e2f04c0a643aecd52d972e0018d961aa715dca34142cc75440cd46c0"
+        }
+      }
+    },
+    "contracts/examples/decisions/interaction-conformance.json": {
+      "after_sha256": "1780628202497039576e77cea9706ca026707918655ee93bffd94bde9ab28805",
+      "before_sha256": "e701a61e70a27b1f26b1c6f6385494515e513691de596cd52df2aa2e213c4020",
+      "owners": {
+        "@document": {
+          "after": "1780628202497039576e77cea9706ca026707918655ee93bffd94bde9ab28805",
+          "before": "e701a61e70a27b1f26b1c6f6385494515e513691de596cd52df2aa2e213c4020"
+        }
+      }
+    },
+    "contracts/examples/decisions/parameterized/stratagem_target_binding.json": {
+      "after_sha256": "08fa8de9825713e39eed32e7690c972b8f1c51813ad7338a74624e3944aff375",
+      "before_sha256": "cc2c894dbdb5bbd480116ef0546463e92728b3ad01f6462bef05c8493960dc02",
+      "owners": {
+        "@document": {
+          "after": "08fa8de9825713e39eed32e7690c972b8f1c51813ad7338a74624e3944aff375",
+          "before": "cc2c894dbdb5bbd480116ef0546463e92728b3ad01f6462bef05c8493960dc02"
+        }
+      }
+    },
+    "contracts/examples/decisions/proposals/stratagem_target_binding.json": {
+      "after_sha256": "6c9ff4bc120200eb83bee0f7faa46406f95ac3245b4e9a7638272e2cb83c440a",
+      "before_sha256": "978b32f9963fe8a6dafa13a215bee5948da3187023d29ea73df77cc65ac30710",
+      "owners": {
+        "@document": {
+          "after": "6c9ff4bc120200eb83bee0f7faa46406f95ac3245b4e9a7638272e2cb83c440a",
+          "before": "978b32f9963fe8a6dafa13a215bee5948da3187023d29ea73df77cc65ac30710"
+        }
+      }
+    },
+    "contracts/examples/persistence/session-persistence.json": {
+      "after_sha256": "7861aa48b7a74f93afd0d7bc8a213c39fd908dd7cbcbd12c4e01de32dccd3967",
+      "before_sha256": "dc7174ef750318304c2dba76c42f9eba312f01f945bfc5e468a7e93ecd05e2de",
+      "owners": {
+        "@document": {
+          "after": "7861aa48b7a74f93afd0d7bc8a213c39fd908dd7cbcbd12c4e01de32dccd3967",
+          "before": "dc7174ef750318304c2dba76c42f9eba312f01f945bfc5e468a7e93ecd05e2de"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "after_sha256": "2de0c1dcbcb806a4e8733d1821f3a53b7202c4a62226b305b6345aaa868ccb66",
+      "before_sha256": "5dd2988553d7829fdbd4b3d0282eb43942bf1b7b69c49034744af8a36ed7cb6a",
+      "owners": {
+        "@document": {
+          "after": "2de0c1dcbcb806a4e8733d1821f3a53b7202c4a62226b305b6345aaa868ccb66",
+          "before": "5dd2988553d7829fdbd4b3d0282eb43942bf1b7b69c49034744af8a36ed7cb6a"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-command-started.json": {
+      "after_sha256": "0c83d8b37b081726e08e56ced2750f21e7681569b98c6b989a9a79b78c76329a",
+      "before_sha256": "f8d34c5cb74152757351fc409b7820c90197dd32e24b8a6d28ef4f50438c732e",
+      "owners": {
+        "@document": {
+          "after": "0c83d8b37b081726e08e56ced2750f21e7681569b98c6b989a9a79b78c76329a",
+          "before": "f8d34c5cb74152757351fc409b7820c90197dd32e24b8a6d28ef4f50438c732e"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-metadata-created.json": {
+      "after_sha256": "f9b9c73c9c61ef351fcbadab216dd22711c0b8c9f53938735b084a755bdf75e3",
+      "before_sha256": "acd39e28bc54b7392ea0c37eb57d3a0988c5ce9c3f89441fd2635c819ed88980",
+      "owners": {
+        "@document": {
+          "after": "f9b9c73c9c61ef351fcbadab216dd22711c0b8c9f53938735b084a755bdf75e3",
+          "before": "acd39e28bc54b7392ea0c37eb57d3a0988c5ce9c3f89441fd2635c819ed88980"
+        }
+      }
+    },
+    "contracts/examples/support-profile-player-a-redacted.json": {
+      "after_sha256": "32951d94679af8bae81d1929b851d4fe557823957523212e060219d85c4514f8",
+      "before_sha256": "2ef78eda94e7cc9da160c9c11c839831b26a3bce70d646062d7e2fe8760d1c99",
+      "owners": {
+        "@document": {
+          "after": "32951d94679af8bae81d1929b851d4fe557823957523212e060219d85c4514f8",
+          "before": "2ef78eda94e7cc9da160c9c11c839831b26a3bce70d646062d7e2fe8760d1c99"
+        }
+      }
+    },
+    "contracts/examples/support-profile-player-b-redacted.json": {
+      "after_sha256": "bec2f3830fb3a85e0c51cb4b6b6635d5dc5e3a85284ede96417fdf95a3c05d2a",
+      "before_sha256": "58dd407bc59bd031c5a78ab7b00b83830cd43c7116b5f07edb949108d3692dd5",
+      "owners": {
+        "@document": {
+          "after": "bec2f3830fb3a85e0c51cb4b6b6635d5dc5e3a85284ede96417fdf95a3c05d2a",
+          "before": "58dd407bc59bd031c5a78ab7b00b83830cd43c7116b5f07edb949108d3692dd5"
+        }
+      }
+    },
+    "contracts/examples/support-profile.json": {
+      "after_sha256": "877e1844bebd5a5c7f6f697c1e68b441df43103493888981e76aa605a963a365",
+      "before_sha256": "3a5cfb4d5a5b9981d123d853672bd84d3acbc1f6f7dfc9956d7d4c12382c7a1e",
+      "owners": {
+        "@document": {
+          "after": "877e1844bebd5a5c7f6f697c1e68b441df43103493888981e76aa605a963a365",
+          "before": "3a5cfb4d5a5b9981d123d853672bd84d3acbc1f6f7dfc9956d7d4c12382c7a1e"
+        }
+      }
+    },
+    "contracts/manifest.json": {
+      "after_sha256": "cfdb361d6b957b92c600fdfd6c9ba7f479f4a6a22671c02cd6ed4603f0dfe8f5",
+      "before_sha256": "67ff81347733bc1ff633c66cabe3546e8ff844ba9912bd3c57a24a266b93b05c",
+      "owners": {
+        "@document": {
+          "after": "cfdb361d6b957b92c600fdfd6c9ba7f479f4a6a22671c02cd6ed4603f0dfe8f5",
+          "before": "67ff81347733bc1ff633c66cabe3546e8ff844ba9912bd3c57a24a266b93b05c"
+        }
+      }
+    },
+    "contracts/openapi.yaml": {
+      "after_sha256": "939c92b6ae1f3c5f6f698e6abce5130a5dbfd93c53ecb4f997e4eb4172699608",
+      "before_sha256": "fcaa2866645ce83367d283966db86c990faaa6e5970328aec7886b2c67b93682",
+      "owners": {
+        "@document": {
+          "after": "939c92b6ae1f3c5f6f698e6abce5130a5dbfd93c53ecb4f997e4eb4172699608",
+          "before": "fcaa2866645ce83367d283966db86c990faaa6e5970328aec7886b2c67b93682"
+        }
+      }
+    },
+    "contracts/schemas/proposal-payload.schema.json": {
+      "after_sha256": "f329e6e4f249bcc5cf91690a1cdf64f7578390ea3c6c78303f8e6f106be000d1",
+      "before_sha256": "d45fbdcab11a046069178c696eb49c1d470063e1763ed3493dbda3e415204fdc",
+      "owners": {
+        "@document": {
+          "after": "f329e6e4f249bcc5cf91690a1cdf64f7578390ea3c6c78303f8e6f106be000d1",
+          "before": "d45fbdcab11a046069178c696eb49c1d470063e1763ed3493dbda3e415204fdc"
+        }
+      }
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "after_sha256": "854844e1a8e1fb85cea4831f4f96d07014faa396f89b7661e8fd84b031ffa08e",
+      "before_sha256": "c5330ddfc181cb6db200556f9f4054477c376ff8b6fc589b94fc02466718ce80",
+      "owners": {
+        "@document": {
+          "after": "854844e1a8e1fb85cea4831f4f96d07014faa396f89b7661e8fd84b031ffa08e",
+          "before": "c5330ddfc181cb6db200556f9f4054477c376ff8b6fc589b94fc02466718ce80"
+        }
+      }
+    },
+    "docs/DECISION_SUBMISSION_CATALOG.md": {
+      "after_sha256": "48f02c156c679ed67a7d1aa34029b499c1dadede8aefffcd92548392d055d19d",
+      "before_sha256": "2c9789fa15f3f521ad1a5265401138418ee48cd09ea6009aee7a6cf78a17c83e",
+      "owners": {
+        "@document": {
+          "after": "48f02c156c679ed67a7d1aa34029b499c1dadede8aefffcd92548392d055d19d",
+          "before": "2c9789fa15f3f521ad1a5265401138418ee48cd09ea6009aee7a6cf78a17c83e"
+        }
+      }
+    },
+    "docs/performance/current/wire-867-868-6d812d58-external-contract-source-reuse.json": {
+      "after_sha256": "c04dfee63b178541b2f5879bdd7e90e088962ce526d8ff1e24239873ae9ef31f",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "c04dfee63b178541b2f5879bdd7e90e088962ce526d8ff1e24239873ae9ef31f",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "8053e80461ced8b120eb7f5a89399fa3f5578f4ce25a95e9f81e8ac13190a13b",
-      "before_sha256": "604f516a388065304d00b587a90a050e383a89c940121f30b6300c19abfb646e",
+      "after_sha256": "33c282805c85736c1b4e8b62a09b376bd74bbbbe6e32efbad8d259dd59c8218b",
+      "before_sha256": "8053e80461ced8b120eb7f5a89399fa3f5578f4ce25a95e9f81e8ac13190a13b",
       "owners": {
         "@document": {
-          "after": "8053e80461ced8b120eb7f5a89399fa3f5578f4ce25a95e9f81e8ac13190a13b",
-          "before": "604f516a388065304d00b587a90a050e383a89c940121f30b6300c19abfb646e"
+          "after": "33c282805c85736c1b4e8b62a09b376bd74bbbbe6e32efbad8d259dd59c8218b",
+          "before": "8053e80461ced8b120eb7f5a89399fa3f5578f4ce25a95e9f81e8ac13190a13b"
+        }
+      }
+    },
+    "scripts/build_external_contract.py": {
+      "after_sha256": "489528177f30afb3f9b7d416d296709af80b00cab4aea4259bf7be39e7d6b5ab",
+      "before_sha256": "b0f199dc256ef1e0d72818ee38bf89afea6f445394b59bc9051e3151260eb085",
+      "owners": {
+        "@module": {
+          "after": "6a9064b1ef08cd776c54934867574e2aa703729a590f99e1709ceccd8658df0b",
+          "before": "8f98756780eda1670604dc4b976b06b2985aa8e32ae0f615da0d429848ab596e"
+        },
+        "_interaction_proposal_kind": {
+          "after": "e9b365fc6a1d15e32f23d3763900d3f6a3083cc5770f6ba8a689e205416f3b74",
+          "before": "e9bd6a268db46c198071b521a2484771f60792429e8f2ad3e67da49933cb7267"
+        },
+        "_parameterized_payload_kind": {
+          "after": "796bd35ec7913826fdaccd764e441e694164d5ef4ea8e4dc193be36aa04fde42",
+          "before": "d209a387c5a867cb5ad6a45e6c58efdb02f9dea2f8d0cd969cb285fdcd8d8e4b"
+        },
+        "_stratagem_proposal_example": {
+          "after": "9d8b8420e4826cda43efd6ad2faa961ded7f19106ba46cfa64ec34564f510e88",
+          "before": "e8352124e985fcf7bb1e608d1fdbc842a50f150d14ee909cbbb863a3231fc061"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "81977e9bab95a10d93a0ecbaa2db7bb241d8dd3004775ccf8b1caf8445c99b12",
-      "before_sha256": "dc98468cfe39ac4b003c68875d032ebb78f2fd814ff801ab32832fa6c2aaa3e1",
+      "after_sha256": "83d7198b1f12b8d5e6b18b3f126850f06baba24124ef400930877548dec39266",
+      "before_sha256": "81977e9bab95a10d93a0ecbaa2db7bb241d8dd3004775ccf8b1caf8445c99b12",
       "owners": {
         "@document": {
-          "after": "81977e9bab95a10d93a0ecbaa2db7bb241d8dd3004775ccf8b1caf8445c99b12",
-          "before": "dc98468cfe39ac4b003c68875d032ebb78f2fd814ff801ab32832fa6c2aaa3e1"
+          "after": "83d7198b1f12b8d5e6b18b3f126850f06baba24124ef400930877548dec39266",
+          "before": "81977e9bab95a10d93a0ecbaa2db7bb241d8dd3004775ccf8b1caf8445c99b12"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/enhancements.py": {
-      "after_sha256": "26312f50a3733367ceba99d0f68f2cef389521e2dbebae4dacd13ade27fca7ca",
-      "before_sha256": "774287a7ceef969d1071ea2b74b99a991984fc16a7556d7061df6da6b4b1d530",
+    "src/warhammer40k_core/adapters/external_contract.py": {
+      "after_sha256": "2e84fc24b5430639a314243ea48268b834731528612a89e20bdc2873eebf2b09",
+      "before_sha256": "f857cf2cbd1b337f4a5f9a19efcf8be20a818b2d3de30d16020efeef26efdfcc",
       "owners": {
         "@module": {
-          "after": "fcaf11167eafbefc218d13da1dd65a5286458a1e54ae0e8424f7ddc44310b543",
-          "before": "bdc1560730ebd45b45d7b5cb9c7330b72e6c6e1b7463dc45be34c01d67087baf"
-        },
-        "_grant": {
-          "after": "470155a70d47baa1550b659fcaa5806c985b6c073b942a8dfc1116de7a3e81a5",
-          "before": null
-        },
-        "_keywords": {
-          "after": "2bb8f386d056a9ae2af761d50a614f52b76cacae6048ee98e6b2f20cf7a0c051",
-          "before": null
-        },
-        "_require_detachment": {
-          "after": "1c89dd36489751b47231e965d2b2d90c0b01d68d27708cd374bb29e9bd9bf261",
-          "before": null
-        },
-        "prelude_performer": {
-          "after": "829168f9e9c56f610ca0c9ee488b35919f820c113efaab28279c61154cd5fe7e",
-          "before": null
-        },
-        "runtime_contribution": {
-          "after": "baec356de7b4445b7ef1f06778f46f26c5b44dae3be5d9227490b0b21f435923",
-          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9"
-        },
-        "shadowfall_masks": {
-          "after": "af3bad2727dd6ecae6989e096691a102bc53d79b98def58b03a5d0f33a00061b",
-          "before": null
+          "after": "ec3c7ec2e749f9c01bdc35259e6605aba5e53b10e31537aba014cc499a0e8a81",
+          "before": "ee69348185d145ec22ac2e230bcb348a8f355ec7e40a9b0bb6e5d517a20d2b75"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/rule.py": {
-      "after_sha256": "8ab1f2fb21ac9c06f6d4e8f93a7d514f95199367e7801cd14333c99d742a0067",
-      "before_sha256": "793d922013731555784252c35db708cf677fb68fafc89e32d0bfa08c1e5fff60",
+    "src/warhammer40k_core/engine/interaction_metadata.py": {
+      "after_sha256": "6b451de971497182d80a2ade6209e256d693e9bce9ed032919289726966fd4de",
+      "before_sha256": "75368820029bea071650cbb195f00840ae74239ea8b6090534f4a0ac2c48aef7",
       "owners": {
         "@module": {
-          "after": "9daaff2e02da3b52644693f5f9f602e19ceaacf349cf805324b13d71ce3045ed",
-          "before": "e37dae745651fd92957d4e3b291fee1ae4ab829be096cfab73309e3ff201cc33"
-        },
-        "dance_of_distortion_model_ids": {
-          "after": "bc5c05a388f9dd00d13cfa8a40698020ddde71724cec1f160c3f7ae7a28c4992",
-          "before": null
-        },
-        "runtime_contribution": {
-          "after": "e25a3390db898d693b3a2afa4d360af2dd81c3e71c0787aefd9f75ba9c07679e",
-          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9"
+          "after": "85cc4dae8cf7f73fc09b361e7d0e4ce7f7f498301b171ee1889163b0c31941b2",
+          "before": "1956b3f2d96e772c0ef505e00b284029c8058843cec407c69a985da0005815be"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/stratagems.py": {
-      "after_sha256": "87dbba83d7c9c7ea3a486439b2878e143b127e8c3b1a8b0addc3e62151939b39",
-      "before_sha256": "8a7aad2f240dcee6364eeaa4ca8f50284179fb10298e78bdf5df759b06d60518",
-      "owners": {
-        "@module": {
-          "after": "e44dfd3e736e1602e4a938295360631bb3daf0da3368d75e960bf997f3614b4d",
-          "before": "0342bcb50b191e500a22067c0dbe3d6cab303743d1f423ee4655149baa0bc1b2"
-        },
-        "_captivating_performance": {
-          "after": "ea490f5a0f22bd3056a741777c0d30bb926db0431928cc55b80e16b3f2a5ce67",
-          "before": null
-        },
-        "_phantasmal_mirage": {
-          "after": "c75bc3c641988c661cdfe45d6a0f4050052bc0796575668059008e0e02c626ab",
-          "before": null
-        },
-        "_presaged_rehearsal": {
-          "after": "93dda8543a3759b480a34b4e3ed0e9060a1402973beaa8ec120d9d0e2a309cf2",
-          "before": null
-        },
-        "_record": {
-          "after": "1ce8a527a5b8ab8e4c95e66e3623a5847d490b125c241c6676d88ae34f51f26f",
-          "before": null
-        },
-        "runtime_contribution": {
-          "after": "0e8e616d15436dfe5a4a64ac8719a0285f3cce2c8bb97620cd316c7c137a119d",
-          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/catalog_generation.py": {
-      "after_sha256": "f1622af6b10611b0106eb74fb01247d316a97cabb8b3ee22eaac641866e16214",
-      "before_sha256": "b7f7191f2b2b9cf816f9706378ef6edd40f5312f666b477997f74e2177dba3ef",
-      "owners": {
-        "@module": {
-          "after": "b933eaf7546582362a82c88950ee21efa6b42a4108500ededccc098fcc5124b1",
-          "before": "5a51707e9742f49e059d2d7dfd8872d8167749113fae2e8b82adbeeb45bab7e6"
-        },
-        "_detachment_from_row": {
-          "after": "0e237e6581d1cc65e9daa2924263e5306ecf1982daa34844587e8a487c03328f",
-          "before": "d164112f825943630d4035cee8a7694ac11bed73f35e27e2f7274eda9078486f"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_acrobatic_detachments.py": {
-      "after_sha256": "02ca7c1fa364dcd3ac6d31c967a041f68b93248eebc4535bc3adb235bcd5e46b",
+    "tests/infrastructure/adapters/unit/test_http_charge_and_stratagem_windows.py": {
+      "after_sha256": "b69e9d1988340aad606f51ebdec0e0508196e093077f28b0ed297725cefaf21b",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "fa8b18ce2ca4719312dc2042cce2dae90029df3e5fba146fc032ac6b1c66db3b",
+          "after": "206424daf2b12689b9eeb39f117b941db59441eb8a1caed5a8e184e2b804ecf0",
           "before": null
         },
-        "construction_constraints_for": {
-          "after": "ddb5076b32cd7937023849f3a40323f5496cd0026592d7a50b74716b0b6e3ad9",
+        "_accepted": {
+          "after": "cbbc634fa59cdbe0de0eb8a6dc0a5eb9c4b0e8cfa6b06ed721dc9a383e299090",
+          "before": null
+        },
+        "_advance_to_next_charge_move": {
+          "after": "a5001392263f36566a3558ab0a0f28f2b2edf8ac3d346e97f288ea1fbc809529",
+          "before": null
+        },
+        "_assert_rejected": {
+          "after": "7c3303f0e63110748d1b9fff27fce7a10a6ab40a2c930af9d82dbc6b25e3f304",
+          "before": null
+        },
+        "_assert_replay_and_restore": {
+          "after": "140f82904244607ce34171e0420edb2861a64591fac1cc227717b22c7d8f946f",
+          "before": null
+        },
+        "_battlefield": {
+          "after": "0a49f29e779e3367f21075d5ecc57496d3c38b7e892dddd21c045c00764cf661",
+          "before": null
+        },
+        "_charge_fights_first": {
+          "after": "f4854ca45e31572f414f3f862f283074548e7d9a55a93cc95a02fcfa844533d6",
+          "before": null
+        },
+        "_charge_payloads": {
+          "after": "6669101dcd9ac8bceda3ab6b193909bb3f19e90fde505dacc44f0ea9b1a04f3a",
+          "before": null
+        },
+        "_event_count": {
+          "after": "aa900cf98ab30e7fd89b609eb2b6963b712f487e7090c1426652ab5c796b330f",
+          "before": null
+        },
+        "_event_types_since": {
+          "after": "7ebe7f27c7f60d9f792cd30e7d98ed6f14090c31a465896aac0dab13a68df246",
+          "before": null
+        },
+        "_live": {
+          "after": "e4d5dca55bded612c7e13efd9ffb06218b6e455b780b3167a17bea6ddc6fbf87",
+          "before": null
+        },
+        "_live_state": {
+          "after": "fb2ee001aaf2b3fd235d8299545e4380239ca6125e8cee8b89c07fabcf7a78c6",
+          "before": null
+        },
+        "_nested": {
+          "after": "a5781c0e25df0c6a980151669619b62034bbbaaeff25f897a87394dfe52341bc",
+          "before": null
+        },
+        "_select": {
+          "after": "7485739eefa5271f862f4d803bbc34e82aac52c4ea7f4d7ceb244cff3eb8137f",
+          "before": null
+        },
+        "_stratagem_request": {
+          "after": "36eaf88581b333ca5f9640a7911b8ab077f4f145dbe2ff50df3a4a72fea2a3a6",
+          "before": null
+        },
+        "_submit": {
+          "after": "5b14ffd5331d0659dd0179f4a68b1003c8433596c5822c3d3cb20d20fb42fa77",
+          "before": null
+        },
+        "_views": {
+          "after": "05dc328081a452fa77197dc4dd8bfd52391e0e4c0dea708a532516e83332be7e",
+          "before": null
+        },
+        "_window_server": {
+          "after": "fb3dd911c540ee52361d976d5a060e39c577808c2c702a6e65848b41553f6fa9",
+          "before": null
+        },
+        "test_http_optional_charge_decline_and_witnessed_move_stay_distinct": {
+          "after": "1699d8249306022c5ce8c9969d50e52b469250e0dcc088650ff627a9ecd166be",
+          "before": null
+        },
+        "test_http_parameterized_stratagem_window_decline_and_nested_target": {
+          "after": "76758a3cd439f4a9ec6e06d978671ac882f92fd26361675d7dc34f7316900323",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_harlequins_v1008.py": {
-      "after_sha256": "589023a361950262529c0d547177e4ab5120b3a7828b5af784dcd8a1ed9bbe43",
+    "tests/native_window_http_helpers.py": {
+      "after_sha256": "07f626d2719c6d99db63692362f050c3b6091a00c0cd2fb80951a5e796388c90",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "53f9eaba17ef6568af6272b6c0fdf0d2ca22ab456681c261580fafbf08136832",
+          "after": "87148a4f0a80dfb7ba257adb662f751d40e53e86cf1b2e330a0110e118c6a6ac",
           "before": null
         },
-        "_equipped": {
-          "after": "b566d1170f71b7323349fca9fcb89854f2547ec716f0dfc0b1b4352eeba6a9ae",
+        "NativeWindowSession": {
+          "after": "65f91b28d27f6c41e6c3465ac9a6cafb82cd992f0995fa7083204bb7ef6bd6ad",
           "before": null
         },
-        "_evidence": {
-          "after": "ea6913e1a983df1042e4f0db7bffc508f4820b0ca595dae0815dc42f9b7d599c",
+        "NativeWindowSession.start": {
+          "after": "8984078204938aef545f9dce400240cc6ad408b0c645af4270bb8538e23630b7",
           "before": null
         },
-        "_geometry": {
-          "after": "576b54d61bbe7c75eed8ab839bbb172b03d1a68258a12f91651ba53b45695f31",
+        "native_window": {
+          "after": "186579ceea95bf623abc80c4b7d656fa85bb35869e460f7b1a60efdc12b53f6a",
           "before": null
         },
-        "_melee": {
-          "after": "2b539ef4273ffab279e84f356ab6c7afe692fd9bc6d8e09afd10ef2bf0e2fbe9",
-          "before": null
-        },
-        "_profile": {
-          "after": "b4443278f8c014abffa5743f66b5342e3788eb57b970f77df4064803a84b2702",
-          "before": null
-        },
-        "_ranged": {
-          "after": "589e4e1ae79fd9e2bf809a4e566198cb7689afa19d1b732c65a0315dcd36fede",
-          "before": null
-        },
-        "geometries": {
-          "after": "2dfb66123190d008014fef5df1aca891c5d75994daa61c51b317a6d37d750331",
-          "before": null
-        },
-        "install": {
-          "after": "e97f3f162b4e87d2de140fa4321a4c74d8147609baa1e2c54493eee5cd0233c0",
-          "before": null
-        },
-        "starweaver_sheet": {
-          "after": "47ed59ec938baf172f88e71d465dab76d8bc91e33a1f86a861fa9272b8291ef2",
-          "before": null
-        },
-        "troupe_sheet": {
-          "after": "94d49b3641ef8ab70d21498991a7aef42c27ea3d6a365cffcafb97db74230842",
-          "before": null
-        },
-        "wargear": {
-          "after": "293177e75fcc0d060a8ec10229162b9683741d91e9e71593973b7bfd150c68ea",
+        "ranged_native_combat_config": {
+          "after": "c3f153f9acd8dcd343b3e709642dc557018ef97b496949f0cb106d8cc8eda285",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_twilight_v1008.py": {
-      "after_sha256": "d530c7618edef66099da3b4065fea2cc7f1feddd29dc0d51d23bc25425b2783d",
-      "before_sha256": null,
+    "tests/order135_counteroffensive_helpers.py": {
+      "after_sha256": "a9ce0218283482d55caad298e3286d9cd839aaa6ef79e7101330eab0a3f76b4c",
+      "before_sha256": "71000dd4884d43da2172677d9273dc9cb0f3cfb6d9c2ab9a20aa746f4a7a788d",
       "owners": {
         "@module": {
-          "after": "ed0a281df1a683ef59cd83456ac5e7398d617d631dfa5552404bc769c94a08a5",
+          "after": "4d4733652dd80c36da85d02a2a88f0e5bb5c292799ce2b9f8855078b33eae6fc",
+          "before": "055d63f01db110f8676dc8f00e81d01e9175d46a63a5fd834f57b1f1ffc2ef8a"
+        },
+        "native_combat_config": {
+          "after": "073ca57f93db92d05ba576c750667433362476ce4aefa106c07743c416290902",
           "before": null
         },
-        "_acrobatic_detachment": {
-          "after": "7aab4bdb6893fa7b5e43a38ab44fec7ab1662ab4ad83063f72e3b1692e12b707",
+        "native_combat_session": {
+          "after": "bd88636040dac19561aa3cd2813c1f505c4c0149e4a02258ea9bdeb45430e47c",
+          "before": "cad31fded6ca5b6e5d60e6e54cad01c1a6f7b54faa85318daff06f5fd874d5d5"
+        },
+        "native_movement_payload": {
+          "after": "67325ea3e480053e54c0347a96164b76ba39a5f393cfdfc7594697a57f041ffe",
           "before": null
         },
-        "with_twilight_flickers": {
-          "after": "fa6021b684a447b6348bee54230a712f728a3dc6c940febfecfded5576398896",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_twilight_ir.py": {
-      "after_sha256": "2f301f124832dd996bb2e9262666596b74509929ce865262ee8fe6c92fc270ba",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "dca88ec20a403042c5649b9385b6e09f6c9d847ed49196d91bf3a13feadd9bd3",
-          "before": null
-        },
-        "_status_rule": {
-          "after": "58a1a504b61a757738679aba0f5f1c8f4530f398de41922f8c8a8f1c24fc5e47",
-          "before": null
-        },
-        "_until": {
-          "after": "82145abea33915cef5797ebd7c028181469342a326ff7fc5b0353c3508dda8a4",
-          "before": null
-        },
-        "_weapon_rule": {
-          "after": "54fc05fd56ae82abaf428fef2da769714d3d8f4fea2eef59dcf1966a25c427d0",
-          "before": null
-        },
-        "captivating_performance": {
-          "after": "f00307841c9a6ec484921c50b7b8d68e1c45f76aae84f6d439db7f5ee4a43c79",
-          "before": null
-        },
-        "coverage_rule_ir_by_descriptor_id": {
-          "after": "efec434015cfe5ddd7679a4944cc5f3e97f24e88666869ba519a168d0be6ec2d",
-          "before": null
-        },
-        "phantasmal_mirage": {
-          "after": "cf1713fad93549c5a323c45706c1f6b4cf325b56c77b933d80548b176ee2d716",
-          "before": null
-        },
-        "presaged_rehearsal": {
-          "after": "66e556162a96a8312e1812cc4063ecabf2d7a1123e6a6a8715f5bc2d9ee4454f",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_coverage_2026_27.py": {
-      "after_sha256": "8fc6a592f1fc18f67d32e15910504acb8bebf158f58fb4847c77b6cdb1ae8747",
-      "before_sha256": "0d054525d81dc670d2b26783e662bf3a50e324342cf89c6e3de96880e0286d23",
-      "owners": {
-        "@module": {
-          "after": "11cad78e59f77ac4aa94cf51082ca7f9fe6c507b14995ef84c7f75cbb953fd70",
-          "before": "a51e2830fe51d1754c7f8889ed3403c705a3b769d49828268ace0bc8444e67ff"
-        },
-        "_detachment_rows": {
-          "after": "63558e5e1d885b5ffc1c07fac34f4782707f81635b7f5bf36f377bf4ab2f398c",
-          "before": "d13878ba40b8e1ba27f871fb65dcc4c911f3aa711f8c6b5e8cde7af3c2a2d77f"
-        },
-        "_enhancement_row": {
-          "after": "030ae3b4c9d6a5d074c3ea3d0f6d79d9f8bacbb08e54116a36034bc304ca429f",
-          "before": "04ceb992fa37ed2caf502a57d9142eb069fd8175e78ad23e0781473df8093c60"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_generic_ir_support_2026_27.py": {
-      "after_sha256": "f5220b5b59a0731f1df25e6bb43722e1c731c076fade1a5f02fa658881ea39aa",
-      "before_sha256": "031a547bc11261fdc498809d6937c589a805eaa2a5e9c43cbf8de9126752e455",
-      "owners": {
-        "@module": {
-          "after": "ba63d37e3bc42fd05f7ae5591e020237a5f33859a533a7715ada575034dff89a",
-          "before": "f98c01427ff0352bdad6a8d002cac4c9c28bf18c92ae8c1404ffec842ff374d6"
-        },
-        "generic_rule_ir_by_coverage_descriptor_id": {
-          "after": "53eb4923eb75c0cfbf26dfb3cfb3b44bf18b42b234df657bcfcf0886fd5b69c6",
-          "before": "0599c9fbafb58a8918665f1b46fb3fc2cd4546ed566aff34fe8f400a79818e39"
-        },
-        "generic_supported_stratagem_rule_ir_hash": {
-          "after": "bf5b10dc433d2e8b1d950d5774820c91b0a6fc08cde26c6291236c36563bbee3",
-          "before": "ab95e8de96489a044bac94b7f3537e91074814bc136aadd5eccf977cbedf5123"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.json": {
-      "after_sha256": "a6139c7cc1fee7a3698fea1e45dd8d294f0c23599f1830b384100e9d97d8f859",
-      "before_sha256": "c8696663bbf7787d9137ddfd2b57d780b20e02439111816311bb5ff97739d46a",
-      "owners": {
-        "@document": {
-          "after": "a6139c7cc1fee7a3698fea1e45dd8d294f0c23599f1830b384100e9d97d8f859",
-          "before": "c8696663bbf7787d9137ddfd2b57d780b20e02439111816311bb5ff97739d46a"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.py": {
-      "after_sha256": "774f65e8a24415a30fd8c86d7d0247fbf2993ce5327e4468a982303386fb206d",
-      "before_sha256": "4ac31a34c4499d3767e3aa2b7843f8a1f981c82c6aebc7ab464a1a9b8eff71af",
-      "owners": {
-        "@module": {
-          "after": "a8fd5e707d63cb346e4820509ca0c9abcfdbc644b52ff089857280f3f5804ea8",
-          "before": "e63d7288a6fd999d31d2fbe7133a109e0479129a6feeb7dc14c82256c486ad72"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_subrules_2026_27.py": {
-      "after_sha256": "5e1878471fde00a90eaccd7ae2d393e8a4c9aba16c6bfdf04eb0bab54c5bab42",
-      "before_sha256": "b082980fd24d118ade04092b1d83a79a36259960a3f991d3518e50feacf178a8",
-      "owners": {
-        "@module": {
-          "after": "9e9f2507fff7ad130dcacac6a53cc8c80d399d8456f7f1eaafa4e151f88fd33e",
-          "before": "986acc0122c9ffb419032939548d45349c8c2c51affa59c1e8d779e6fb94ea01"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
-      "after_sha256": "eb0be2322c103b5fc0dc195fc6d85471213af54ee7ac9e2e5de040e234af3136",
-      "before_sha256": "2317027c9c39c40ae608dc61bfbca1c7f12e05528dab3ee5ce05ce5ef80cad31",
-      "owners": {
-        "roster_catalog": {
-          "after": "3b82b961c1d8e1abb8ae120f3cd564345111f1a5728d4836d76e54d35de33625",
-          "before": "743e7feda9b9227fd2f58a414add7f191831453af0faed75f233d96678d92077"
-        }
-      }
-    },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "after_sha256": "c3a81614c78e63bcdc708abfea88b21364dfa8936a8d22ff2e659d8525fb2648",
-      "before_sha256": "c42e994761f802a76bddec8523fda83be2cb24871ed88290052d49bdff19dc0e",
-      "owners": {
-        "test_generated_faction_documents_share_one_section_structure": {
-          "after": "52996d5a910d0fd8e4fb35e9526c487ce1186c93f947e29e29bff33dc1a9849c",
-          "before": "7aca92b83c68dcd73ac93df70f7845bb72ef5c8955a217e589da8b598700899f"
-        }
-      }
-    },
-    "tests/factions/aeldari/unit/test_twilight_flickers.py": {
-      "after_sha256": "eea4e00c08cb0d98601f2680b5cce27f1b713a06684b89807ddd42193543bfc1",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "4f7fa51a7a9b19282e3b8791c554cb20f9761f1cf844f08be30e9ff8877b43cc",
-          "before": null
-        },
-        "_bundle": {
-          "after": "f640d47563148b5270d945d65a8fac9a5acd1833d70a4dee1a69a5a93a15f3a4",
-          "before": null
-        },
-        "_effect_parameters": {
-          "after": "19d50fd56ce856b4d0d90c627ca18b348e8c5720e1d44c9fd6b7b36b335caddf",
-          "before": null
-        },
-        "_execute": {
-          "after": "d2afcb6da555fa31a6655383b058ef7a97b80935df8c5323f7f4d471a475720b",
-          "before": null
-        },
-        "_granted_unit": {
-          "after": "4796f0adae9d3055b43ba1f93025b0a3bbbc16ee36e6c89d8afd339d87b0a4d9",
-          "before": null
-        },
-        "_json_object": {
-          "after": "594c4853f6ebe2eef445d3c172c521db12884a7e8708853a71815201e0429b2d",
-          "before": null
-        },
-        "_melee_profile": {
-          "after": "f71ec1dee8176d6b9f677c8d84bad11a195ab1132b680a937da6fe4ba7f2da16",
-          "before": null
-        },
-        "_placement": {
-          "after": "01316b72a3cc7264a48528efb59d9a7d91c19eaaec5b970893eab639d4a218f1",
-          "before": null
-        },
-        "_state": {
-          "after": "aaf2c9e6a95203a6bfd2bde63a508f0486052de4ed5c6e12e635791ebe8efe86",
-          "before": null
-        },
-        "_unit": {
-          "after": "c2a6d738f7a61cb311020bcc3423d13a62aa9b3be0a1b0ce58e11098161bba8c",
-          "before": null
-        },
-        "test_acrobatic_constraint_prohibits_the_other_december_cards": {
-          "after": "d9b55bc1bfea244d15aa9560cc44a9b462b7977f1b0779ab464500a6ef2756dc",
-          "before": null
-        },
-        "test_dance_of_distortion_grants_stealth_only_to_harlequins": {
-          "after": "7fd58e6f32652175a8602cfe253ab04ecd2ff5cbedbd3e1a90a975892f3d747d",
-          "before": null
-        },
-        "test_prelude_performer_rejects_a_non_harlequin_bearer": {
-          "after": "d9cd503c59d1e07e50ee49ab874ed6bab7bdf105c6207f27147fd158f247e9e6",
-          "before": null
-        },
-        "test_second_acrobatic_detachment_is_rejected": {
-          "after": "322b6a206f0d8358bf79ae2801cb036fae32ea0e055bfd94034edc724ba48faf",
-          "before": null
-        },
-        "test_shadowfall_masks_and_prelude_performer_grant_core_abilities": {
-          "after": "cb24e15ba705a4787cfb751354e5dafbbc1da32902e73eb3b87ec95f47075a6a",
-          "before": null
-        },
-        "test_stratagems_cost_one_and_apply_lance_secure_and_move": {
-          "after": "f2359e70f8ab72776371e15cd14c3dd96d2646c4ab719e88e009c0fda27ad0bc",
-          "before": null
-        },
-        "test_twilight_execution_records_match_shipped_consumers": {
-          "after": "fd7cda0e25153bb7135b706571c1a50274172cb9ec0f8c92fc41bf1bbb2e1d77",
-          "before": null
-        }
-      }
-    },
-    "tests/factions/aeldari/unit/test_twilight_flickers_session.py": {
-      "after_sha256": "72db2aec0f8c93275aab0b250aa1b8d55226d128930e4b0950d6cc42b6c15ab4",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "a74ad713c6e3389e33956933ae860cb97d101431f4ea94f2e9c1f59ed5575997",
-          "before": null
-        },
-        "_advance_to_stratagem": {
-          "after": "a2be308d2266c33293c784b5eb25e1af10a277f1afb8934909635aa18bd81ee9",
-          "before": null
-        },
-        "_answer": {
-          "after": "b8316c78479330b6884d1cc168e6260a801c4d48abaeb43dc4643f4f39bb7edd",
-          "before": null
-        },
-        "_battle": {
-          "after": "091ed618130ae448c0b8eaefe1f37f0254512b3a359b204ac5b980400b18fd8e",
-          "before": null
-        },
-        "_declare_blades": {
-          "after": "e86a2e10587b7b4ec5700757c81b95507d994e5f5849adf936d7d7bb8aefefe8",
-          "before": null
-        },
-        "_definitions": {
-          "after": "98b96e29d6804b4e9e7b22309a41ef2fc5cb9703d405edbf6929e934ae4547ac",
-          "before": null
-        },
-        "_leave_secured_objective": {
-          "after": "d27bac6b845e5918d4665d9fcc9fc837a9c711ff84d6e990d48d318abecc3df7",
-          "before": null
-        },
-        "_legal_roster": {
-          "after": "3da95c519b09ef4c3ab3b60cfea57e7360832fe7626b40982571c3c2cc104f24",
-          "before": null
-        },
-        "_melee_keywords": {
-          "after": "8925657b907afaa5dae3ab2fc31c2f33c745664b852cf224e568bfcc08c5cd96",
-          "before": null
-        },
-        "_smoke_answer": {
-          "after": "8b0262d773237afe7337458a07798de2b74df4cdb416ac929b5e4287089bff04",
-          "before": null
-        },
-        "_spend_or_decline": {
-          "after": "3642244dd642eab36bbcc88ca06bfa72b337e03b332ba9e0d934f0041c70c2a8",
-          "before": null
-        },
-        "_stand_on_central_objective": {
-          "after": "2d678084c3db876557d7bdfe3f39f3793f953f9a598336b89fa8e230f9648a5e",
-          "before": null
-        },
-        "_text": {
-          "after": "c3e9ef6ba822af1821b2daf320775993e49091eaceb06addab3d02039f2e0eb0",
-          "before": null
-        },
-        "_until_decision": {
-          "after": "6b4950d1e95295a6f7276e92895d35c176efc4ea3af4c317b2853dc93b97dcb8",
-          "before": null
-        },
-        "_until_option": {
-          "after": "081bd3dadd2047b4764cb96f0a08cf7efb35a8b7a81e47b20d01041a1f77458f",
-          "before": null
-        },
-        "test_captivating_performance_spends_one_cp_and_decline_does_not": {
-          "after": "18cbf6f50580bc502c994d0548c07bda1aa849e9a0587468e1ab437516fa6ee9",
-          "before": null
-        },
-        "test_phantasmal_mirage_spends_one_cp_and_decline_does_not": {
-          "after": "6777c57f875a3a90dd18952a0e1bc5fdbd0e805d53aaae604e579a37a6c7b4fe",
-          "before": null
-        },
-        "test_presaged_rehearsal_is_not_offered_to_a_non_troupe": {
-          "after": "8bb06f859328297b79197574c5e809623273f57019ad10a89d7e5ca5b2ae570d",
-          "before": null
-        },
-        "test_presaged_rehearsal_spends_one_cp_and_decline_does_not": {
-          "after": "3bdb3949a5378c894de1baad6c7bda966ddda2c47b6224effd009b21e8b549a3",
-          "before": null
-        },
-        "test_second_acrobatic_detachment_fails_legal_mustering": {
-          "after": "8e7297ec7b3b59cddf48192e94eb9fe3a9a7fcc04e68b1d565b28294bfb5528a",
-          "before": null
-        },
-        "test_v1008_twilight_roster_is_legal_and_plays_two_rounds": {
-          "after": "c9dba2432514ca12edaf97009d89a54e3e369466378d8c939853a4e55a2c1221",
-          "before": null
-        }
-      }
-    },
-    "tests/unit/test_phase17e_faction_coverage.py": {
-      "after_sha256": "7678d2513586f3fa75296d742e609da58d2c460e78f6af127212ef261b1f6c3f",
-      "before_sha256": "2731ea2e80b9832384bdedae3ac14c39fbc75f6817ae4819f88545a05be09c17",
-      "owners": {
-        "test_phase17e_loads_every_seeded_faction_and_detachment": {
-          "after": "2c653b20c64eeaf24da0dfe53ecbbb43e435ce8f38d213774bf15e9c6d1556c9",
-          "before": "bf16bbfaf71295454d6c361bb9aa7813fd1e7cbb79c6986b24988378a8f37594"
-        }
-      }
-    },
-    "tools/aeldari_support_report.py": {
-      "after_sha256": "535f0873696d8fe198216df2aa544c6b60b378802910f27ebd39dc780c753a17",
-      "before_sha256": "ea2e6cc76e7d1e5cfaec06467bc4552eb042e5a3ce9864446fb93da68790ddf6",
-      "owners": {
-        "@module": {
-          "after": "25ca96b4c930cea2567055f5758aa535a5b99a2d6598bedcca65b3b6ca3555f2",
-          "before": "7cf8c3a3d93def85b81b1ac1795e2a706c268a15121d08be3b9699da72e322dd"
-        }
-      }
-    },
-    "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "8da10715a7977f2673c14b1e4efb3eb6860b9cf6eaead16cca0f264e5c405547",
-      "before_sha256": "fdf654f798849c6abb4e63194a5a4802a8afe4580aa5d20628029b6ac6d681c9",
-      "owners": {
-        "@module": {
-          "after": "1b10a185f15ba5c5637c874e9632200c1f5578b4550a4585593edcc4662ba3f2",
-          "before": "40ebd38da6514e089d5bbf4662dd89465d40c89e44e5bb56b5be11965f3c261d"
-        }
-      }
-    },
-    "tools/generate_faction_content_scaffold.py": {
-      "after_sha256": "c6dabd7f7df6b6e6d5bac894bb95aa706eed218da35b94afd92ebe6276571d5f",
-      "before_sha256": "8cf498066b1c066fb6262a263679d51eef3ffd1c63d184e5a7e99b82f7b0c627",
-      "owners": {
-        "@module": {
-          "after": "3621e756720531dcffbdf1d8a50911e590bdd0b349d3c2d43ae2ca3f72664ce6",
-          "before": "a9a327b3482b309a96c417814cf65cb9977810a0698d4e4977aadfe3cfc4d3fb"
-        }
-      }
-    },
-    "tools/source_scope_provenance.py": {
-      "after_sha256": "ca697248c83b78184140888582a5fffd75d0e972383ed2018e92a125cfdf9c34",
-      "before_sha256": "5d45773d72949036ad9b6d8fa72598e6b893da58217506dfab2e769d00754faf",
-      "owners": {
-        "registered_provenance_text": {
-          "after": "07d0c9adebf224a6d2f8517603669e3fcace63f65e6fae9f06aa7f0c263a12fc",
-          "before": "ede08bfe8e46375c6ed40484946bdd8438c38cec207826377330d8e1e87466fc"
+        "submit_native_combat_choice": {
+          "after": "bc362bdebf73cbf84aa8b59797d6539fe968fee063a09f08cd2d1584bf46c37e",
+          "before": "2ea79f56a9f2fb3a34bb154eb3732021c1f36cbb2e5358b184fa03dade58ffde"
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/twilight-flickers-80cb5c50-external-contract-source-reuse.json"
+    "external_contract_source_reuse": "docs/performance/current/wire-867-868-6d812d58-external-contract-source-reuse.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "ae265c6d36b323afcecae3ac321966dbc98518186afcc7e72a50dcb5b00e9584",
+  "operation_map_sha256": "015119200589cfceb1623351e3d6a7c3f86b0e0fbb6096a9ad98b9beac954cab",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "FACTION_INTEGRATION.md": {
+    "conformance/typescript/scripts/generate-models.mjs": {
       "category": "rule_semantics",
       "operations": [
-        "supported-acts-current-source-documentation"
+        "wire-867-868-stratagem-proposal-contract"
       ],
-      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
-      "selected_families": [],
-      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
-      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in conformance/typescript/scripts/generate-models.mjs against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     },
-    "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
+    "conformance/typescript/src/contract.ts": {
       "category": "rule_semantics",
       "operations": [
-        "phase-end-healing-source-and-report"
+        "issue588-contract-publication",
+        "stage4-turn-end-primary-replay-contract"
       ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in conformance/typescript/src/contract.ts against the Twilight Flickers base without changing measured engine algorithms.",
       "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     },
-    "data/generated/ability_coverage/datasheet_support_rows.json": {
+    "conformance/typescript/src/generated/openapi.ts": {
       "category": "rule_semantics",
       "operations": [
-        "supported-vyper-source-title-binding",
-        "daemons-mono-god-generated-datasheet-summary"
+        "issue588-contract-publication"
       ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in conformance/typescript/src/generated/openapi.ts against the Twilight Flickers base without changing measured engine algorithms.",
       "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     },
-    "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
+    "conformance/typescript/src/type-fixtures/stratagem-nested-submission.type-test.ts": {
       "category": "rule_semantics",
       "operations": [
-        "supported-acts-current-semantic-artifact"
+        "wire-867-868-stratagem-proposal-contract"
       ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in conformance/typescript/src/type-fixtures/stratagem-nested-submission.type-test.ts against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+    "contracts/README.md": {
       "category": "rule_semantics",
       "operations": [
-        "blood-offering-catalog-and-admission"
+        "issue588-contract-publication"
       ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/README.md against the Twilight Flickers base without changing measured engine algorithms.",
       "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     },
-    "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md": {
+    "contracts/compatibility-policy.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue588-contract-publication"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/compatibility-policy.md against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/examples/decisions/interaction-conformance.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-interaction-and-contract-examples"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/examples/decisions/interaction-conformance.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/examples/decisions/parameterized/stratagem_target_binding.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "wire-867-868-stratagem-proposal-contract"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/examples/decisions/parameterized/stratagem_target_binding.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/examples/decisions/proposals/stratagem_target_binding.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "wire-867-868-stratagem-proposal-contract"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/examples/decisions/proposals/stratagem_target_binding.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/examples/persistence/session-persistence.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/examples/persistence/session-persistence.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/examples/sessions/session-command-outcome.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/examples/sessions/session-command-started.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/examples/sessions/session-command-started.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/examples/sessions/session-metadata-created.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/examples/sessions/session-metadata-created.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/examples/support-profile-player-a-redacted.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/examples/support-profile-player-a-redacted.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/examples/support-profile-player-b-redacted.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/examples/support-profile-player-b-redacted.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/examples/support-profile.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/examples/support-profile.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/manifest.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/manifest.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/openapi.yaml": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue588-contract-publication"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/openapi.yaml against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "contracts/schemas/proposal-payload.schema.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "grouped-dice-external-proposals",
+        "queue8-round-quantity-proposal-schema"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in contracts/schemas/proposal-payload.schema.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "native-ranged-attack-count-reroll",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in docs/ADAPTER_DECISION_CONTRACT.md against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "docs/DECISION_SUBMISSION_CATALOG.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-reactive-disembark-decision-catalog"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in docs/DECISION_SUBMISSION_CATALOG.md against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "docs/performance/current/wire-867-868-6d812d58-external-contract-source-reuse.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record Twilight Flickers guide counts and exact-base benchmark provenance for the December release.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/aeldari.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the generated Twilight Flickers support or performance governance artifact for this release diff.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/twilight-flickers-80cb5c50-external-contract-source-reuse.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record Twilight Flickers guide counts and exact-base benchmark provenance for the December release.",
+      "rationale": "Record fresh matched external-contract evidence for the 6d812d58 candidate at docs/performance/current/wire-867-868-6d812d58-external-contract-source-reuse.json.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -708,259 +682,105 @@
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
       "operations": [
-        "favoured-native-and-exact-source-evidence",
-        "skulls-exact-source-and-native-qualification",
-        "world-eaters-fight-qualification",
         "berzerkers-v995-finite-scope-control-operation-map",
-        "paid-fall-back-reaction-source"
+        "favoured-native-and-exact-source-evidence",
+        "paid-fall-back-reaction-source",
+        "skulls-exact-source-and-native-qualification",
+        "wire-867-868-stratagem-proposal-contract",
+        "world-eaters-fight-qualification"
       ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in docs/performance/policy-v3/operation-map.json against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "scripts/build_external_contract.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "external-contract-proposal-source-index",
+        "grouped-dice-external-proposals",
+        "issue588-contract-publication",
+        "queue8-round-quantity-contract-generation",
+        "wire-867-868-stratagem-proposal-contract"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in scripts/build_external_contract.py against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
       "operations": [
         "cavalcade-authority-admission",
-        "phase-end-healing-source-and-report",
-        "paid-fall-back-reaction-source"
+        "paid-fall-back-reaction-source",
+        "phase-end-healing-source-and-report"
       ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in src/warhammer40k_core/_engine_build_manifest.json against the Twilight Flickers base without changing measured engine algorithms.",
       "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/enhancements.py": {
+    "src/warhammer40k_core/adapters/external_contract.py": {
       "category": "rule_semantics",
       "operations": [
-        "twilight-flickers-enhancement-grants"
+        "issue588-contract-publication",
+        "stage4-turn-end-primary-replay-contract"
       ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in src/warhammer40k_core/adapters/external_contract.py against the Twilight Flickers base without changing measured engine algorithms.",
       "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/rule.py": {
+    "src/warhammer40k_core/engine/interaction_metadata.py": {
       "category": "rule_semantics",
       "operations": [
-        "twilight-flickers-dance-of-distortion"
+        "skulls-interaction-and-contract-examples"
       ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/stratagems.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "twilight-flickers-stratagem-records"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "src/warhammer40k_core/rules/catalog_generation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "twilight-flickers-detachment-catalog-constraint"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_acrobatic_detachments.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_harlequins_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_twilight_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_twilight_ir.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
-      "selected_families": [],
-      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
-      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_coverage_2026_27.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_generic_ir_support_2026_27.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "sheathed-in-brass-armour-save",
-        "blood-begets-skulls-source-activation",
-        "skulls-beget-blood-shooting-resolution",
-        "source-record"
-      ],
-      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
-      "selected_families": [],
-      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
-      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "sheathed-in-brass-armour-save",
-        "blood-begets-skulls-source-activation"
-      ],
-      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
-      "selected_families": [],
-      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
-      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "sheathed-in-brass-armour-save",
-        "blood-begets-skulls-source-activation"
-      ],
-      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
-      "selected_families": [],
-      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
-      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_subrules_2026_27.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-exact-source-and-native-qualification",
-        "speedup-test-admission"
-      ],
-      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
-      "selected_families": [],
-      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
-      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
-    },
-    "tests/factions/aeldari/unit/test_twilight_flickers.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "twilight-flickers-unit-proof"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "tests/factions/aeldari/unit/test_twilight_flickers_session.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "twilight-flickers-session-proof"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "tests/unit/test_phase17e_faction_coverage.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "twilight-flickers-phase17e-coverage"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "tools/aeldari_support_report.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "supported-vyper-source-title-binding"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
-      "selected_families": [],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
-    },
-    "tools/generate_ability_support_matrix.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "qualification40-exact-ded6452f144f095b"
-      ],
-      "rationale": "Assess the Twilight Flickers catalog, rule, or proof change against the pinned December release base.",
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in src/warhammer40k_core/engine/interaction_metadata.py against the Twilight Flickers base without changing measured engine algorithms.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The 9 December 2026 Aeldari faction pack page 5 is the Twilight Flickers card, with v1008 Troupe and Starweaver datasheets.",
-      "unchanged_work": "The change adds faction catalog content and focused proofs. It does not alter shared search, cache, or timing drivers."
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     },
-    "tools/generate_faction_content_scaffold.py": {
+    "tests/infrastructure/adapters/unit/test_http_charge_and_stratagem_windows.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-audit-generate-faction-content-scaffold"
+        "wire-867-868-stratagem-proposal-contract"
       ],
-      "rationale": "Reconcile the Twilight Flickers execution report, activation data and shipped consumer identities.",
-      "selected_families": [],
-      "source_obligation": "December 2026 Aeldari faction pack v1.5 page 5: route three Stratagems through the shipped RuleIR and three grants through native ability bindings.",
-      "unchanged_work": "The source package records existing consumers; shared gameplay, search, cache and benchmark workloads are unchanged."
-    },
-    "tools/source_scope_provenance.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "registered-source-provenance-projection"
-      ],
-      "rationale": "Authenticate only the five historical common inputs in this exact-base Twilight benchmark report.",
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in tests/infrastructure/adapters/unit/test_http_charge_and_stratagem_windows.py against the Twilight Flickers base without changing measured engine algorithms.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The existing source-reuse workload retains the historical input path and hash inventory.",
-      "unchanged_work": "Only the registered report path changes; input validation and measurements use the unchanged workload."
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "tests/native_window_http_helpers.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "wire-867-868-stratagem-proposal-contract"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in tests/native_window_http_helpers.py against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "tests/order135_counteroffensive_helpers.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "order135-regressions"
+      ],
+      "rationale": "Publish the reviewed Charge Move and Stratagem wire repair in tests/order135_counteroffensive_helpers.py against the Twilight Flickers base without changing measured engine algorithms.",
+      "selected_families": [],
+      "source_obligation": "Issues 867 and 868 require the canonical Charge Move and Stratagem submission forms to match the lifecycle contract.",
+      "unchanged_work": "The change publishes schema, examples, and adapter metadata only; registered drivers, fixtures, and timing loops stay the same."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d21129783feedcef75f0533aa5a20bd3f2127bc6f36992c79705de2e575dd4f4"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:eda57c2111a8318eb9cc4fbe254db138c606ec19119980550d2e8dcfb067ba6b"
 }
