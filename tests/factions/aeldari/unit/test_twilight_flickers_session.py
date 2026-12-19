@@ -10,11 +10,20 @@ from dataclasses import replace
 
 import pytest
 
-from tests.factions.aeldari.anvanth_v995 import component_detachment_definitions
-from tests.support.faction_batch01 import Scene, anchor, events, locate, request, scene, selection
+from tests.support.faction_batch01 import (
+    Scene,
+    anchor,
+    events,
+    locate,
+    request,
+    scene,
+    selection,
+    submit_translation,
+)
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section03_fixtures import grid
 from tests.support.section04_fixtures import (
+    body,
     declare_shooting,
     finish_attacks,
     weapon_rows,
@@ -28,15 +37,17 @@ from warhammer40k_core.engine.army_mustering import (
 )
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_request import DecisionRequest
+from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.list_validation import DetachmentSelection
-from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatus, LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    aeldari_acrobatic_detachments as acrobatic,
+    aeldari_harlequins_v1008 as harlequins,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    aeldari_harlequins_v1008 as harlequins,
+    court_of_slaughter_anvanth_2026_08,
+    mfm_2026_12,
 )
 
 RANGERS = "000000592"
@@ -59,7 +70,17 @@ def test_presaged_rehearsal_spends_one_cp_and_decline_does_not(accept: bool) -> 
     pending = _advance_to_stratagem(battle.session)
     (option,) = (row for row in pending.options if ":presaged-rehearsal:" in row.option_id)
     assert option.option_id.endswith(f":target:{OWNER}")
-    _spend_or_decline(battle.session, pending, "presaged-rehearsal", accept, "Lance")
+    session = _spend_or_decline(battle.session, pending, "presaged-rehearsal", accept, "Lance")
+    melee = request(session.advance_until_decision_or_terminal(), "submit_melee_declaration")
+    blades = [row for row in weapon_rows(melee) if row.get("wargear_id") == harlequins.BLADE]
+    assert blades
+    keywords = _melee_keywords(blades[0])
+    assert ("Lance" in keywords) is accept
+    status = _declare_blades(session, melee)
+    assert status.status_kind is not LifecycleStatusKind.INVALID
+    finish_attacks(session)
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="presaged-fight")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
 
 
 @pytest.mark.parametrize("accept", [True, False])
@@ -74,13 +95,23 @@ def test_captivating_performance_spends_one_cp_and_decline_does_not(accept: bool
     )
     anchor(battle)
     pending = _until_option(battle.session, "captivating-performance")
-    _spend_or_decline(battle.session, pending, "captivating-performance", accept, "secured")
+    session = _spend_or_decline(
+        battle.session, pending, "captivating-performance", accept, "secured"
+    )
+    state = session.lifecycle.state
+    assert state is not None
+    if accept:
+        (sticky,) = state.sticky_objective_control_states
+        assert sticky.originating_unit_instance_id == OWNER
+        _leave_secured_objective(session, battle, sticky.objective_id)
+    else:
+        assert list(state.sticky_objective_control_states) == []
 
 
 @pytest.mark.parametrize("accept", [True, False])
 def test_phantasmal_mirage_spends_one_cp_and_decline_does_not(accept: bool) -> None:
     battle = _battle(BattlePhase.SHOOTING, sheet=harlequins.STARWEAVER)
-    locate(battle, ENEMY, grid(battle.units[ENEMY], 28, 10))
+    locate(battle, ENEMY, grid(battle.units[ENEMY], 18, 10))
     battle.state.gain_command_points(
         player_id="owner",
         amount=1,
@@ -118,7 +149,47 @@ def test_phantasmal_mirage_spends_one_cp_and_decline_does_not(accept: bool) -> N
     declare_shooting(session, shot, cannons[:1], (ENEMY,))
     finish_attacks(session)
     pending = _until_option(session, "phantasmal-mirage")
-    _spend_or_decline(session, pending, "phantasmal-mirage", accept, "triggered_normal_move")
+    session = _spend_or_decline(
+        session, pending, "phantasmal-mirage", accept, "triggered_normal_move"
+    )
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.battlefield_state is not None
+    start_x = (
+        state.battlefield_state.unit_placement_by_id(OWNER).model_placements[0].pose.position.x
+    )
+    if accept:
+        move = request(session.advance_until_decision_or_terminal(), "select_triggered_movement")
+        status = session.submit_option(
+            request_id=move.request_id,
+            option_id=f"triggered:{OWNER}",
+            result_id="phantasmal-move",
+        )
+        proposal = request(status, "submit_movement_proposal")
+        moved = session.lifecycle.state
+        assert moved is not None
+        status = submit_translation(Scene(session, moved, battle.units), proposal, OWNER, 1.0)
+        assert status.status_kind is not LifecycleStatusKind.INVALID
+        state = session.lifecycle.state
+        assert state is not None
+        assert state.battlefield_state is not None
+        end_x = (
+            state.battlefield_state.unit_placement_by_id(OWNER).model_placements[0].pose.position.x
+        )
+        assert end_x == start_x + 1.0
+        assert not any(
+            record.request.decision_type == "select_charging_unit"
+            for record in session.lifecycle.decision_controller.records
+        )
+        assert any(
+            event.event_type == "charge_phase_completed"
+            for event in session.lifecycle.decision_controller.event_log.records
+        )
+    else:
+        charge = _until_decision(session, "select_charging_unit")
+        assert any(OWNER in row.option_id for row in charge.options)
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="phantasmal-move")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
 
 
 def test_presaged_rehearsal_is_not_offered_to_a_non_troupe() -> None:
@@ -160,12 +231,12 @@ def test_v1008_twilight_roster_is_legal_and_plays_two_rounds() -> None:
     anchor(battle)
     session = battle.session
     last = "start"
-    for index in range(300):
+    for index in range(600):
         state = session.lifecycle.state
         assert state is not None
-        if state.battle_round >= 2:
+        if state.battle_round >= 3:
             assert index > 0
-            assert state.battle_round == 2
+            assert state.battle_round == 3
             spends = [
                 item
                 for item in state.command_point_ledger_for_player("owner").transactions
@@ -295,41 +366,27 @@ def _smoke_answer(session: LocalGameSession, pending: DecisionRequest, index: in
 
 
 def _definitions() -> Section02Definitions:
-    base = component_detachment_definitions("path-of-the-outcast")
-    catalog = base.package.army_catalog
-    path = next(row for row in catalog.detachments if row.detachment_id == "path-of-the-outcast")
-    added = tuple(
-        replace(
-            path,
-            detachment_id=detachment_id,
-            canonical_detachment_id=detachment_id,
-            name=detachment_id,
-            detachment_point_cost=1,
-            force_disposition_ids=("take-and-hold", "purge-the-foe"),
-            rule_source_ids=(),
-            enhancement_ids=(),
-            stratagem_ids=(),
-            source_ids=(f"test:{detachment_id}",),
-            construction_constraints=acrobatic.construction_constraints_for(
-                faction_id="aeldari", detachment_id=detachment_id
-            ),
-        )
-        for detachment_id in (
-            "twilight-flickers",
-            "fateful-performance",
-            "ghosts-of-the-webway",
-            "serpents-brood",
-        )
+    catalog, geometries = mfm_2026_12.roster_catalog(
+        "anvanth-11th", detachment_id="twilight-flickers"
     )
-    catalog = harlequins.install(replace(catalog, detachments=(*catalog.detachments, *added)))
-    return Section02Definitions(
-        replace(
-            base.package,
-            army_catalog=catalog,
-            model_geometries=(*base.package.model_geometries, *harlequins.geometries()),
-        ),
-        0.0,
+    twilight = next(row for row in catalog.detachments if row.detachment_id == "twilight-flickers")
+    assert twilight.rule_source_ids == (
+        "gw-11e-aeldari-faction-pack-2026-12:twilight-flickers:dance-of-distortion",
     )
+    assert twilight.enhancement_ids == ("prelude-performer", "shadowfall-masks")
+    assert set(twilight.stratagem_ids) == {
+        "presaged-rehearsal",
+        "captivating-performance",
+        "phantasmal-mirage",
+    }
+    assert catalog.datasheet_by_id(harlequins.TROUPE).name == "Troupe"
+    assert catalog.datasheet_by_id(harlequins.STARWEAVER).name == "Starweaver"
+    package = replace(
+        court_of_slaughter_anvanth_2026_08.catalog_package(),
+        army_catalog=catalog,
+        model_geometries=geometries,
+    )
+    return Section02Definitions(package, 0.0)
 
 
 def _battle(phase: BattlePhase, *, troupe: bool = False, sheet: str | None = None) -> Scene:
@@ -371,7 +428,7 @@ def _spend_or_decline(
     stratagem: str,
     accept: bool,
     effect_token: str,
-) -> None:
+) -> LocalGameSession:
     (option,) = (row for row in pending.options if f":{stratagem}:" in row.option_id)
     saved = json.loads(json.dumps(session.to_persistence_payload()))
     restored = LocalGameSession.from_persistence_payload(saved)
@@ -396,9 +453,122 @@ def _spend_or_decline(
         )
     replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id=stratagem)).run()
     assert replay.reproduced_exactly, replay.to_payload()
+    return restored
 
 
-def _until_option(session: LocalGameSession, token: str):
+def _declare_blades(session: LocalGameSession, melee: DecisionRequest) -> LifecycleStatus:
+    from warhammer40k_core.engine.event_log import validate_json_value
+
+    proposal = body(melee)["proposal_request"]
+    assert isinstance(proposal, dict)
+    declarations = []
+    for row in weapon_rows(melee):
+        if row.get("wargear_id") != harlequins.BLADE:
+            continue
+        targets = row["engaged_target_unit_instance_ids"]
+        assert isinstance(targets, list)
+        assert targets
+        declarations.append(
+            {
+                "attacker_model_instance_id": row["model_instance_id"],
+                "wargear_id": row["wargear_id"],
+                "weapon_profile_id": row["weapon_profile_id"],
+                "weapon_instance_id": row["weapon_instance_id"],
+                "selected_weapon_ability_ids": [],
+                "target_allocations": [{"target_unit_instance_id": targets[0]}],
+            }
+        )
+    assert declarations
+    return session.submit_parameterized_payload(
+        request_id=melee.request_id,
+        result_id="presaged-melee",
+        payload=validate_json_value(
+            {
+                "battle_round": proposal["battle_round"],
+                "unit_instance_id": proposal["unit_instance_id"],
+                "source_decision_request_id": proposal["source_decision_request_id"],
+                "source_decision_result_id": proposal["source_decision_result_id"],
+                "player_id": melee.actor_id,
+                "proposal_kind": "melee_declaration",
+                "proposal_request_id": melee.request_id,
+                "declarations": declarations,
+            }
+        ),
+    )
+
+
+def _melee_keywords(row: dict[str, JsonValue]) -> tuple[str, ...]:
+    context = row["weapon_ability_selection_context"]
+    assert isinstance(context, dict)
+    targets = context["target_profiles"]
+    assert isinstance(targets, list)
+    assert targets
+    profile = targets[0]
+    assert isinstance(profile, dict)
+    weapon = profile["weapon_profile"]
+    assert isinstance(weapon, dict)
+    keywords = weapon["keywords"]
+    assert isinstance(keywords, list)
+    return tuple(str(keyword) for keyword in keywords)
+
+
+def _until_decision(session: LocalGameSession, decision_type: str) -> DecisionRequest:
+    for index in range(24):
+        pending = request(session.advance_until_decision_or_terminal())
+        if pending.decision_type == decision_type:
+            return pending
+        _smoke_answer(session, pending, index)
+    raise AssertionError(decision_type)
+
+
+def _leave_secured_objective(session: LocalGameSession, battle: Scene, objective_id: str) -> None:
+    for index in range(80):
+        state = session.lifecycle.state
+        assert state is not None
+        phase_index = state.battle_phase_index
+        assert phase_index is not None
+        phase = state.battle_phase_sequence[phase_index]
+        if (
+            state.battle_round == 2
+            and state.active_player_id == "owner"
+            and phase.value == "movement"
+        ):
+            break
+        pending = request(session.advance_until_decision_or_terminal())
+        _smoke_answer(session, pending, index)
+    else:
+        raise AssertionError("owner movement")
+    pending = request(session.advance_until_decision_or_terminal(), "select_movement_unit")
+    option = next(row for row in pending.options if OWNER in row.option_id)
+    status = session.submit_option(
+        request_id=pending.request_id,
+        option_id=option.option_id,
+        result_id="captivating-leave-unit",
+    )
+    pending = request(status, "select_movement_action")
+    status = session.submit_option(
+        request_id=pending.request_id,
+        option_id="normal_move",
+        result_id="captivating-leave-action",
+    )
+    proposal = request(status, "submit_movement_proposal")
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.battlefield_state is not None
+    start_x = (
+        state.battlefield_state.unit_placement_by_id(OWNER).model_placements[0].pose.position.x
+    )
+    status = submit_translation(Scene(session, state, battle.units), proposal, OWNER, 6.0)
+    assert status.status_kind is not LifecycleStatusKind.INVALID
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.battlefield_state is not None
+    end_x = state.battlefield_state.unit_placement_by_id(OWNER).model_placements[0].pose.position.x
+    assert end_x == start_x + 6.0
+    assert [row.objective_id for row in state.sticky_objective_control_states] == [objective_id]
+
+
+def _until_option(session: LocalGameSession, token: str) -> DecisionRequest:
 
     seen: list[str] = []
     pending: DecisionRequest | None = None
@@ -441,7 +611,7 @@ def _answer(session: LocalGameSession, pending: DecisionRequest) -> None:
     assert status.status_kind is not LifecycleStatusKind.INVALID
 
 
-def _advance_to_stratagem(session: LocalGameSession):
+def _advance_to_stratagem(session: LocalGameSession) -> DecisionRequest:
 
     pending: DecisionRequest | None = None
     for _ in range(12):

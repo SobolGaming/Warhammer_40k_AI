@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:28b00179d7f38d1a7609a6b1ff4a35dd102a8dc87ede41089c1c90e47277b395",
-  "fingerprint": "28b00179d7f38d1a7609a6b1ff4a35dd102a8dc87ede41089c1c90e47277b395",
-  "resource_count": 3509,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:46b13f8ae8d596db9afa64ae007e325ecad92b5b5198cf5e4c27bd37f917bf51",
+  "fingerprint": "46b13f8ae8d596db9afa64ae007e325ecad92b5b5198cf5e4c27bd37f917bf51",
+  "resource_count": 3510,
   "resources": [
     {
       "byte_length": 113,
@@ -15220,9 +15220,14 @@
       "sha256": "99bafe0091b515cd766b2679322c3dcd698a1ff42cbce5ba71961b15569b7030"
     },
     {
-      "byte_length": 11757,
+      "byte_length": 11985,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_harlequins_v1008.py",
-      "sha256": "ac7c4af1809e4fd71dcf7dc4df3264491a118d6fc105a72673d45feb569a3677"
+      "sha256": "1ac5e7562fb4a9beba11916861d44f36f887e961a0d4046778d6a4dbcdca709c"
+    },
+    {
+      "byte_length": 6595,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_twilight_v1008.py",
+      "sha256": "d530c7618edef66099da3b4065fea2cc7f1feddd29dc0d51d23bc25425b2783d"
     },
     {
       "byte_length": 1334,
@@ -17230,9 +17235,9 @@
       "sha256": "e2952240e5b8889844fb18409f2b9e75a37d95e5ca206ed96423e85e92cc6362"
     },
     {
-      "byte_length": 7685,
+      "byte_length": 7883,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py",
-      "sha256": "2317027c9c39c40ae608dc61bfbca1c7f12e05528dab3ee5ce05ce5ef80cad31"
+      "sha256": "eb0be2322c103b5fc0dc195fc6d85471213af54ee7ac9e2e5de040e234af3136"
     },
     {
       "byte_length": 5416,

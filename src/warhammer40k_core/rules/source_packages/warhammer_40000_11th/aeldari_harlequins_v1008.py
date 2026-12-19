@@ -42,6 +42,7 @@ from warhammer40k_core.core.model_geometry_catalog import (
 )
 from warhammer40k_core.core.wargear import Wargear
 from warhammer40k_core.core.weapon_profiles import (
+    AbilityDescriptor,
     AttackProfile,
     DamageProfile,
     RangeProfile,
@@ -349,6 +350,11 @@ def _melee(
                 ),
                 damage_profile=DamageProfile.fixed(damage),
                 keywords=keywords,
+                abilities=(
+                    (AbilityDescriptor.devastating_wounds(),)
+                    if WeaponKeyword.DEVASTATING_WOUNDS in keywords
+                    else ()
+                ),
             ),
         ),
         source_ids=(TROUPE_URL if wargear_id.startswith(TROUPE) else STARWEAVER_URL,),
