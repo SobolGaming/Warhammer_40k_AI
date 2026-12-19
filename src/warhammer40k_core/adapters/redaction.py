@@ -312,6 +312,35 @@ def public_primary_rules_unit_turn_start_snapshots(
     return [snapshot.to_payload() for snapshot in snapshots]
 
 
+def secondary_visibility_viewer_player_id(
+    *,
+    viewer: ViewerContext,
+    owner_player_id: str,
+    player_ids: Sequence[str],
+    domain_viewer_player_id: str,
+) -> str:
+    """Return the player identity used for secondary-mission public payloads.
+
+    Bound players keep their own identity. Omniscient viewers are handled by the
+    caller. Public-only viewers such as delayed spectators own no player, so they
+    must never inherit ``player_ids[0]`` as a secret-choice owner.
+    """
+
+    if type(viewer) is not ViewerContext:
+        raise GameLifecycleError("Secondary visibility requires a ViewerContext.")
+    if type(owner_player_id) is not str or not owner_player_id.strip():
+        raise GameLifecycleError("Secondary visibility owner player_id is invalid.")
+    if viewer.policy.omniscient or viewer.owns_player(owner_player_id):
+        return owner_player_id
+    if viewer.viewer_player_id is not None:
+        return domain_viewer_player_id
+    for player_id in player_ids:
+        if player_id != owner_player_id:
+            return player_id
+    # A public-only viewer still must not be treated as the transaction owner.
+    return f"public-only-viewer.{owner_player_id}"
+
+
 def public_victory_point_transaction_payload(
     transaction: VictoryPointTransaction,
     *,
@@ -328,7 +357,12 @@ def public_victory_point_transaction_payload(
     if viewer.policy.omniscient:
         return cast(dict[str, JsonValue], transaction.to_payload())
     payload = transaction.to_public_payload(
-        viewer_player_id=domain_viewer_player_id,
+        viewer_player_id=secondary_visibility_viewer_player_id(
+            viewer=viewer,
+            owner_player_id=transaction.player_id,
+            player_ids=(transaction.player_id, domain_viewer_player_id),
+            domain_viewer_player_id=domain_viewer_player_id,
+        ),
         secondary_mission_choices_revealed=secondary_mission_choices_revealed,
     )
     if "source_kind" in payload:

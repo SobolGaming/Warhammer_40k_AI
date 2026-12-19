@@ -5076,6 +5076,14 @@ scoring audit entries from these fields. Future hidden mission rules must mark
 their data hidden explicitly and define their own reveal timing in the same
 contract update that introduces them.
 
+A delayed spectator is public-only. At each delayed visible revision that
+spectator applies the public reveal rules of that revision, independently of
+which player submitted first. Before that delayed revision reaches the reveal
+point, the spectator receives only the documented hidden placeholders and omits
+private mode, Fixed mission IDs, card state, and Tactical draws. After the
+delayed revision reaches the reveal, the spectator receives the documented
+public choices, cards, Tactical state, and scoring visibility.
+
 Hidden pending-decision redaction is centralized in `adapters.redaction` and
 applies consistently to projections, event deltas, and HTTP status or mutation
 responses. A hidden pending request exposed to a non-actor viewer uses
