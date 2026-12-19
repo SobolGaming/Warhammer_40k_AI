@@ -1,0 +1,102 @@
+{
+  "policy": "rules-engine-performance-v3",
+  "family": "roster",
+  "workload_id": "order68-roster-validation-v1",
+  "base_revision": "8ef38e6ee82a2215828e3d135d12ec9c7112cda8",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:32bcda0d8bfe49b6aaa45426d6dd66af0925bd2d5cb8cd8f283a3988214f1e18",
+  "head_input_digest": "5e4fbd87e906261523df7df3339cd0808be341bd0824f1e7373f2ca548c1eef2",
+  "budget_profile": "current-change-relative-v1",
+  "base": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b3fbfc029f19e7ea29fa3c34abe789b78fe4866627a212203f924b7eeca6f6e0",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 67359354880,
+      "logical_cpus": 64,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "workload_sha256": "aa9ef50a607044c756347e11193a6ea1a2e56ffe406c3fdd8ec15aad9ff43890",
+    "fixture_sha256": "68e4dd84ef5bad162a2cff8c553adf36bafe6e9c2cd963a29049aa0f3d7dd813",
+    "samples": {
+      "2": [
+        0.030499493001116207,
+        0.029821715999787557,
+        0.0299977159993432,
+        0.02972271800172166,
+        0.02955278900117264,
+        0.029815054000209784,
+        0.029922412000814802
+      ],
+      "4": [
+        0.03589785599979223,
+        0.036015080999277416,
+        0.03576576299929002,
+        0.03587603799860517,
+        0.035923494999224204,
+        0.03563083799963351,
+        0.03600289199857798
+      ],
+      "20": [
+        0.08438017700063938,
+        0.09203549300036684,
+        0.08441432399922633,
+        0.08405845299967041,
+        0.08388156900036847,
+        0.08372153799973603,
+        0.0837159069997142
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false
+  },
+  "head": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:32bcda0d8bfe49b6aaa45426d6dd66af0925bd2d5cb8cd8f283a3988214f1e18",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 67359354880,
+      "logical_cpus": 64,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "workload_sha256": "aa9ef50a607044c756347e11193a6ea1a2e56ffe406c3fdd8ec15aad9ff43890",
+    "fixture_sha256": "429a5ff975279c608c1c5615f0db896a2904c6d7973f97df4000aa02c060e50e",
+    "samples": {
+      "2": [
+        0.03009403400028532,
+        0.029547285999797168,
+        0.02952220899896929,
+        0.029395184999884805,
+        0.029492978999769548,
+        0.02942906399948697,
+        0.029110056000718032
+      ],
+      "4": [
+        0.035990442000183975,
+        0.03556771100011247,
+        0.03552478399979009,
+        0.03563677999954962,
+        0.03558131099998718,
+        0.03540637899823196,
+        0.03533385199989425
+      ],
+      "20": [
+        0.08324916899982782,
+        0.08334343600108696,
+        0.08301932799986389,
+        0.08314808400064067,
+        0.0829940709991206,
+        0.08327232899864612,
+        0.08961935300067125
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false
+  },
+  "historical_failures": []
+}
