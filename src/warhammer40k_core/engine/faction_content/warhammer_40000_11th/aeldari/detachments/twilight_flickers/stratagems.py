@@ -21,26 +21,14 @@ from warhammer40k_core.engine.stratagems_model import (
     StratagemTimingDescriptor,
 )
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
-from warhammer40k_core.rules.parsed_tokens import TextSpan
-from warhammer40k_core.rules.rule_ir import (
-    RuleClause,
-    RuleDuration,
-    RuleDurationKind,
-    RuleEffectKind,
-    RuleEffectSpec,
-    RuleIR,
-    RuleParameter,
-    RuleTargetKind,
-    RuleTargetSpec,
+from warhammer40k_core.rules.rule_ir import RuleIR
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_aeldari_twilight_ir as twilight_ir,
 )
 
 from .rule import DETACHMENT_ID, HARLEQUINS
 
 CONTRIBUTION_ID = "warhammer_40000_11th:aeldari:twilight_flickers:stratagems"
-PREFIX = "gw-11e-aeldari-faction-pack-2026-12:twilight-flickers"
-PRESAGED = "presaged-rehearsal"
-CAPTIVATING = "captivating-performance"
-MIRAGE = "phantasmal-mirage"
 TROUPE = "TROUPE"
 
 
@@ -56,38 +44,33 @@ def runtime_contribution() -> RuntimeContentContribution:
 
 
 def _presaged_rehearsal() -> StratagemCatalogRecord:
-    effect = "Your unit's melee attacks have [Lance]."
+    rule = twilight_ir.presaged_rehearsal()
     return _record(
-        key=PRESAGED,
+        key=twilight_ir.PRESAGED,
         name="Presaged Rehearsal",
         category=StratagemCategory.BATTLE_TACTIC,
         when="Fight phase, when a friendly Troupe unit is selected to fight.",
         target="That Troupe unit.",
-        effect=effect,
+        effect=rule.normalized_text,
         phase=BattlePhase.FIGHT,
         trigger=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_SELECTED_TO_FIGHT,
         policy=SELECTED_TO_FIGHT_TARGET_POLICY_ID,
         keywords=(TROUPE,),
         faction_keywords=(),
         metadata={},
-        rule=_weapon_rule(
-            PRESAGED,
-            effect,
-            (RuleParameter("weapon_scope", "melee"), RuleParameter("weapon_ability", "Lance")),
-            "phase",
-        ),
+        rule=rule,
     )
 
 
 def _captivating_performance() -> StratagemCatalogRecord:
-    effect = "Select one objective your unit is controlling. That objective is secured."
+    rule = twilight_ir.captivating_performance()
     return _record(
-        key=CAPTIVATING,
+        key=twilight_ir.CAPTIVATING,
         name="Captivating Performance",
         category=StratagemCategory.STRATEGIC_PLOY,
         when="End of your Movement phase.",
         target="One friendly Troupe unit.",
-        effect=effect,
+        effect=rule.normalized_text,
         phase=BattlePhase.MOVEMENT,
         trigger=TimingTriggerKind.END_PHASE,
         policy=CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID,
@@ -97,82 +80,19 @@ def _captivating_performance() -> StratagemCatalogRecord:
             "requires_own_turn": True,
             EFFECT_SELECTION_KIND_KEY: CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
         },
-        rule=_status_rule(
-            CAPTIVATING,
-            effect,
-            (
-                RuleParameter("status", "sticky_objective_control"),
-                RuleParameter("objective_selection", "selected_controlled_objective_marker"),
-                RuleParameter("sticky_effect_kind", "secured"),
-            ),
-            "battle",
-        ),
+        rule=rule,
     )
 
 
 def _phantasmal_mirage() -> StratagemCatalogRecord:
-    move = 'Your unit can make a Normal move of up to D6".'
-    restriction = "Your unit is not eligible to declare a charge until the end of the turn."
-    text = f"{move}\n{restriction}"
-    move_span = TextSpan(start=0, end=len(move), text=move)
-    restriction_span = TextSpan(start=len(text) - len(restriction), end=len(text), text=restriction)
-    rule = RuleIR(
-        rule_id=f"{PREFIX}:{MIRAGE}",
-        source_id=f"{PREFIX}:{MIRAGE}",
-        normalized_text=text,
-        parser_version="december-pack-v1.5",
-        clauses=(
-            RuleClause(
-                clause_id=f"{MIRAGE}-move",
-                source_span=move_span,
-                target=RuleTargetSpec(kind=RuleTargetKind.THIS_UNIT, source_span=move_span),
-                effects=(
-                    RuleEffectSpec(
-                        kind=RuleEffectKind.GRANT_ABILITY,
-                        source_span=move_span,
-                        parameters=(
-                            RuleParameter("ability", "triggered_normal_move"),
-                            RuleParameter("movement_kind", "triggered"),
-                            RuleParameter("movement_mode", "normal"),
-                            RuleParameter("roll_quantity", 1),
-                            RuleParameter("roll_sides", 6),
-                            RuleParameter("distance_bonus", 0),
-                            RuleParameter("allow_battle_shocked", False),
-                            RuleParameter("allow_within_engagement_range", False),
-                            RuleParameter("optional", True),
-                            RuleParameter("one_per_phase", False),
-                            RuleParameter("replay_effect_kind", "phantasmal_mirage_move"),
-                        ),
-                    ),
-                ),
-            ),
-            RuleClause(
-                clause_id=f"{MIRAGE}-charge",
-                source_span=restriction_span,
-                target=RuleTargetSpec(kind=RuleTargetKind.THIS_UNIT, source_span=restriction_span),
-                effects=(
-                    RuleEffectSpec(
-                        kind=RuleEffectKind.SET_CONTEXTUAL_STATUS,
-                        source_span=restriction_span,
-                        parameters=(
-                            RuleParameter("status", "unit_action_restriction"),
-                            RuleParameter("effect_kind", "phantasmal_mirage_charge_forbidden"),
-                            RuleParameter("charge_forbidden", True),
-                            RuleParameter("embark_transport_forbidden", False),
-                        ),
-                    ),
-                ),
-                duration=_until(restriction_span, "turn"),
-            ),
-        ),
-    )
+    rule = twilight_ir.phantasmal_mirage()
     return _record(
-        key=MIRAGE,
+        key=twilight_ir.MIRAGE,
         name="Phantasmal Mirage",
         category=StratagemCategory.STRATEGIC_PLOY,
         when="Your Shooting phase, when a friendly Harlequins Vehicle unit has shot.",
         target="That Harlequins Vehicle unit.",
-        effect=text,
+        effect=rule.normalized_text,
         phase=BattlePhase.SHOOTING,
         trigger=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT,
         policy=JUST_SHOT_UNIT_TARGET_POLICY_ID,
@@ -180,74 +100,6 @@ def _phantasmal_mirage() -> StratagemCatalogRecord:
         faction_keywords=(HARLEQUINS,),
         metadata={"requires_own_turn": True},
         rule=rule,
-    )
-
-
-def _weapon_rule(
-    key: str,
-    effect: str,
-    parameters: tuple[RuleParameter, ...],
-    endpoint: str,
-) -> RuleIR:
-    span = TextSpan(start=0, end=len(effect), text=effect)
-    return RuleIR(
-        rule_id=f"{PREFIX}:{key}",
-        source_id=f"{PREFIX}:{key}",
-        normalized_text=effect,
-        parser_version="december-pack-v1.5",
-        clauses=(
-            RuleClause(
-                clause_id=f"{key}-effect",
-                source_span=span,
-                target=RuleTargetSpec(kind=RuleTargetKind.THIS_UNIT, source_span=span),
-                effects=(
-                    RuleEffectSpec(
-                        kind=RuleEffectKind.GRANT_WEAPON_ABILITY,
-                        source_span=span,
-                        parameters=(RuleParameter("attack_role", "attacker"), *parameters),
-                    ),
-                ),
-                duration=_until(span, endpoint),
-            ),
-        ),
-    )
-
-
-def _status_rule(
-    key: str,
-    effect: str,
-    parameters: tuple[RuleParameter, ...],
-    endpoint: str,
-) -> RuleIR:
-    span = TextSpan(start=0, end=len(effect), text=effect)
-    return RuleIR(
-        rule_id=f"{PREFIX}:{key}",
-        source_id=f"{PREFIX}:{key}",
-        normalized_text=effect,
-        parser_version="december-pack-v1.5",
-        clauses=(
-            RuleClause(
-                clause_id=f"{key}-effect",
-                source_span=span,
-                target=RuleTargetSpec(kind=RuleTargetKind.THIS_UNIT, source_span=span),
-                effects=(
-                    RuleEffectSpec(
-                        kind=RuleEffectKind.SET_CONTEXTUAL_STATUS,
-                        source_span=span,
-                        parameters=parameters,
-                    ),
-                ),
-                duration=_until(span, endpoint),
-            ),
-        ),
-    )
-
-
-def _until(span: TextSpan, endpoint: str) -> RuleDuration:
-    return RuleDuration(
-        kind=RuleDurationKind.UNTIL_TIMING_ENDPOINT,
-        source_span=span,
-        parameters=(RuleParameter("endpoint", endpoint),),
     )
 
 
@@ -268,11 +120,11 @@ def _record(
     rule: RuleIR,
 ) -> StratagemCatalogRecord:
     return StratagemCatalogRecord(
-        record_id=f"{PREFIX}:{key}:{phase.value}",
+        record_id=f"{rule.source_id}:{phase.value}",
         definition=StratagemDefinition(
             stratagem_id=key,
             name=name,
-            source_id=f"{PREFIX}:{key}",
+            source_id=rule.source_id,
             command_point_cost=1,
             category=category,
             when_descriptor=when,

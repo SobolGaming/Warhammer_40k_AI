@@ -65661,7 +65661,7 @@
       ],
       "equivalence_basis": "source_text_unavailable",
       "equivalence_hash": null,
-      "execution_status": "named_handler_executable",
+      "execution_status": "engine_consumed",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:aeldari:twilight-flickers:rule",
@@ -71953,7 +71953,7 @@
       ],
       "equivalence_basis": "source_text_unavailable",
       "equivalence_hash": null,
-      "execution_status": "named_handler_executable",
+      "execution_status": "engine_consumed",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:aeldari:twilight-flickers:prelude-performer",
@@ -71984,7 +71984,7 @@
       ],
       "equivalence_basis": "source_text_unavailable",
       "equivalence_hash": null,
-      "execution_status": "named_handler_executable",
+      "execution_status": "engine_consumed",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:aeldari:twilight-flickers:shadowfall-masks",
@@ -96245,16 +96245,14 @@
     },
     {
       "content_kind": "stratagem",
-      "diagnostic_reasons": [
-        "source_text_unavailable"
-      ],
-      "equivalence_basis": "source_text_unavailable",
-      "equivalence_hash": null,
-      "execution_status": "named_handler_executable",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "42328ed7f4525256db1a86b3aba6c6a734b49981c8f8c66a445fb2e88a76b4b3",
+      "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:aeldari:twilight-flickers:captivating-performance",
-      "normalized_text_hash": null,
+      "normalized_text_hash": "2fd16a9f35766bdeb9f5aef1e01b56b2d0db085002368c344d773c1f257f684f",
       "owner_id": "twilight-flickers",
       "owner_name": "Twilight Flickers",
       "rule_id": "captivating-performance",
@@ -96264,28 +96262,28 @@
         "gw-11e-aeldari-faction-pack-2026-12:twilight-flickers:captivating-performance"
       ],
       "semantic_context_hash": "29172fc0657e84d5dc6c6ea43639d108d56c7cbbe363961cad9afd2bdfa1cd82",
-      "semantic_hash": null,
+      "semantic_hash": "f7df3e59de4ace671f6e5907d039acf32be90f37cfa1e3f3e52e50318ed94742",
       "source_row_ids": [
         "gw-11e-aeldari-faction-pack-2026-07:p5:stratagem:twilight-flickers:captivating-performance",
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:twilight-flickers",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:aeldari:twilight-flickers:captivating-performance",
         "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:aeldari"
       ],
-      "source_text_ids": [],
+      "source_text_ids": [
+        "gw-11e-aeldari-faction-pack-2026-12:twilight-flickers:captivating-performance"
+      ],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
-      "diagnostic_reasons": [
-        "source_text_unavailable"
-      ],
-      "equivalence_basis": "source_text_unavailable",
-      "equivalence_hash": null,
-      "execution_status": "named_handler_executable",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "958e0f488f29dc17de6c070c8b2d765dc3c2233a5bc7b9f9ff3663f041d97fbe",
+      "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:aeldari:twilight-flickers:phantasmal-mirage",
-      "normalized_text_hash": null,
+      "normalized_text_hash": "e32f75eedee5927b7c872209879e8d2cbd613c594083239325ec686c5c831695",
       "owner_id": "twilight-flickers",
       "owner_name": "Twilight Flickers",
       "rule_id": "phantasmal-mirage",
@@ -96295,28 +96293,28 @@
         "gw-11e-aeldari-faction-pack-2026-12:twilight-flickers:phantasmal-mirage"
       ],
       "semantic_context_hash": "91887674da0fba1eb015a4ff28608bdbcf839799a320ff1b431a39c44ec79c45",
-      "semantic_hash": null,
+      "semantic_hash": "d8fa87c134cbf4a06c69dc7fd7b598fff203e7945b8a2c189f007d777009f650",
       "source_row_ids": [
         "gw-11e-aeldari-faction-pack-2026-07:p5:stratagem:twilight-flickers:phantasmal-mirage",
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:twilight-flickers",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:aeldari:twilight-flickers:phantasmal-mirage",
         "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:aeldari"
       ],
-      "source_text_ids": [],
+      "source_text_ids": [
+        "gw-11e-aeldari-faction-pack-2026-12:twilight-flickers:phantasmal-mirage"
+      ],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
-      "diagnostic_reasons": [
-        "source_text_unavailable"
-      ],
-      "equivalence_basis": "source_text_unavailable",
-      "equivalence_hash": null,
-      "execution_status": "named_handler_executable",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "5467f195a855d4b5852ab7995155f67f75ae9063c42e692b800cdca2984ca877",
+      "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:aeldari:twilight-flickers:presaged-rehearsal",
-      "normalized_text_hash": null,
+      "normalized_text_hash": "98474ec50a12ee5643ac6271d849701d5560b1d95eebe7669f715a5f8750a858",
       "owner_id": "twilight-flickers",
       "owner_name": "Twilight Flickers",
       "rule_id": "presaged-rehearsal",
@@ -96326,14 +96324,16 @@
         "gw-11e-aeldari-faction-pack-2026-12:twilight-flickers:presaged-rehearsal"
       ],
       "semantic_context_hash": "77a0e2b20c7fdcf11ee9bbd49954b1860e558d7894888cc99225a778575ca383",
-      "semantic_hash": null,
+      "semantic_hash": "1537a63f3d074f5bbec4b40bfd958438d796a8d84fe3923bd9bdede1fcb4241d",
       "source_row_ids": [
         "gw-11e-aeldari-faction-pack-2026-07:p5:stratagem:twilight-flickers:presaged-rehearsal",
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:twilight-flickers",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:aeldari:twilight-flickers:presaged-rehearsal",
         "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:aeldari"
       ],
-      "source_text_ids": [],
+      "source_text_ids": [
+        "gw-11e-aeldari-faction-pack-2026-12:twilight-flickers:presaged-rehearsal"
+      ],
       "support_transfer": "none"
     },
     {
@@ -122281,8 +122281,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "ebb045ccb92dfc74108611f82a3ed3fd71f2df48e9b009677d6edc926749ceb6",
-  "source_text_unavailable_member_count": 158,
-  "structured_member_count": 831,
-  "upstream_execution_checksum_sha256": "7b058add671c09007c30eef3c69a561fa36d0483849e854e50d168699b6cf2a8"
+  "source_payload_checksum_sha256": "66b73b7afe11b2eb852f2bc1bb5acdc7146555ad14b72e452329ec435c1a382c",
+  "source_text_unavailable_member_count": 155,
+  "structured_member_count": 834,
+  "upstream_execution_checksum_sha256": "f75b55fd627ea8be710833330972ba93cd3506d0db20d469f1a0dedd86f3112c"
 }

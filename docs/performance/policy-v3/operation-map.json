@@ -50568,9 +50568,6 @@
         "_phantasmal_mirage",
         "_presaged_rehearsal",
         "_record",
-        "_status_rule",
-        "_until",
-        "_weapon_rule",
         "runtime_contribution"
       ],
       "families": [],
@@ -50597,7 +50594,8 @@
         "test_prelude_performer_rejects_a_non_harlequin_bearer",
         "test_second_acrobatic_detachment_is_rejected",
         "test_shadowfall_masks_and_prelude_performer_grant_core_abilities",
-        "test_stratagems_cost_one_and_apply_lance_secure_and_move"
+        "test_stratagems_cost_one_and_apply_lance_secure_and_move",
+        "test_twilight_execution_records_match_shipped_consumers"
       ],
       "families": [],
       "mandatory": false,

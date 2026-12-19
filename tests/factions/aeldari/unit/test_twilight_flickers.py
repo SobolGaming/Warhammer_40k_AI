@@ -36,7 +36,10 @@ from warhammer40k_core.engine.faction_content.activation import (
     RuntimeContentActivation,
     RuntimeEnhancementAssignment,
 )
-from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
+from warhammer40k_core.engine.faction_content.bundle import (
+    RuntimeContentBundle,
+    RuntimeContentContribution,
+)
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.list_validation import DetachmentSelection
 from warhammer40k_core.engine.model_ability_grants import ModelAbilityGrantContext
@@ -45,6 +48,7 @@ from warhammer40k_core.engine.rule_execution import RuleExecutionContext, execut
 from warhammer40k_core.engine.rule_ir_weapon_modifiers import rule_ir_weapon_ability_granted_profile
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.stealth import rules_unit_stealth_sources
+from warhammer40k_core.engine.stratagems_model import GENERIC_RULE_IR_STRATAGEM_HANDLER_ID
 from warhammer40k_core.engine.unit_abilities import (
     scouts_distance_inches_from_descriptor,
     unit_has_fights_first,
@@ -56,6 +60,13 @@ from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRPayload
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     aeldari_acrobatic_detachments as acrobatic,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_generic_ir_support_2026_27 as generic_ir,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.faction_execution_2026_27 import (
+    Phase17FExecutionStatus,
+    phase17f_execution_package,
 )
 
 _FLICKERS = (
@@ -73,6 +84,41 @@ PLAYER = "player-a"
 TROUPE_ID = "army-a:troupe"
 VEHICLE_ID = "army-a:starweaver"
 GUARDIAN_ID = "army-a:guardians"
+
+
+def test_twilight_execution_records_match_shipped_consumers() -> None:
+    contribution: RuntimeContentContribution = manifest.runtime_contribution()
+    (grant,) = contribution.model_ability_grant_bindings
+    native: dict[str | None, str] = {
+        None: grant.modifier_id,
+        **{b.enhancement_id: b.effect_id for b in contribution.enhancement_effect_bindings},
+    }
+    definitions = {
+        item.definition.stratagem_id: item.definition for item in contribution.stratagem_records
+    }
+    records = [
+        row
+        for row in phase17f_execution_package().execution_records
+        if row.faction_id == "aeldari" and row.detachment_id == "twilight-flickers"
+    ]
+    assert len(records) == 6
+    assert len(native) == len(definitions) == 3
+    assert {row.rule_id for row in records} == native.keys() | definitions.keys()
+    for row in records:
+        assert row.handler_id is None
+        if row.rule_id in native:
+            assert row.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING
+            assert row.runtime_consumer_ids == (native[row.rule_id],)
+            assert row.rule_ir_hash is None
+        else:
+            assert row.rule_id is not None
+            definition = definitions[row.rule_id]
+            assert definition.handler_id == GENERIC_RULE_IR_STRATAGEM_HANDLER_ID
+            assert row.execution_status is Phase17FExecutionStatus.EXECUTABLE_GENERIC_IR
+            assert row.runtime_consumer_ids == (definition.source_id,)
+            ir = generic_ir.generic_rule_ir_by_coverage_descriptor_id(row.coverage_descriptor_id)
+            assert ir.ir_hash() == row.rule_ir_hash
+            assert ir.to_payload() == _json_object(definition.effect_payload, "effect")["rule_ir"]
 
 
 def test_acrobatic_constraint_prohibits_the_other_december_cards() -> None:

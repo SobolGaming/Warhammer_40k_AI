@@ -275,7 +275,8 @@ def test_generated_faction_documents_share_one_section_structure(
         "Unit datasheets",
     )
     if filename == "aeldari.md":
-        assert "| [Detachment rules](#detachment-rules) | 3 | 0 | 14 |" in document
+        assert "| [Detachment rules](#detachment-rules) | 4 | 0 | 13 |" in document
+        assert "| Twilight Flickers | Dance of Distortion | None | None |" in document
         assert "Relentless Raiders<br>Veterans of the Void" in document
         assert "Veterans of the Void<br>Yriel's Own" in document
         component = next(r for r in datasheet_support_rows() if r.faction_id == "aeldari")

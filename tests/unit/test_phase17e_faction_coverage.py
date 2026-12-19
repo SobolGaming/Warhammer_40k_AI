@@ -902,7 +902,8 @@ def test_phase17e_loads_every_seeded_faction_and_detachment() -> None:
                 )
             )
         elif key == ("aeldari", "twilight-flickers"):
-            assert coverage_row.status is Phase17ECoverageStatus.IMPLEMENTED
+            assert coverage_row.status is Phase17ECoverageStatus.NATIVE_RUNTIME_BOUND
+            assert coverage_row.handler_id is None
             assert coverage_row.runtime_consumer_ids == (
                 "warhammer_40000_11th:aeldari:twilight_flickers:dance_of_distortion:stealth",
             )

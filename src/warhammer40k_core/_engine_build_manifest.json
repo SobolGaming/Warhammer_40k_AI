@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b5fac0c9635ca3d3085fd636465d472a6334af63f066b17ff0fffbf50708b98e",
-  "fingerprint": "b5fac0c9635ca3d3085fd636465d472a6334af63f066b17ff0fffbf50708b98e",
-  "resource_count": 3510,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d21129783feedcef75f0533aa5a20bd3f2127bc6f36992c79705de2e575dd4f4",
+  "fingerprint": "d21129783feedcef75f0533aa5a20bd3f2127bc6f36992c79705de2e575dd4f4",
+  "resource_count": 3511,
   "resources": [
     {
       "byte_length": 113,
@@ -4070,9 +4070,9 @@
       "sha256": "8ab1f2fb21ac9c06f6d4e8f93a7d514f95199367e7801cd14333c99d742a0067"
     },
     {
-      "byte_length": 10642,
+      "byte_length": 5118,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/twilight_flickers/stratagems.py",
-      "sha256": "e08ffeae2c173f02fd665d46c1db16ef806f3ec08af53716ac97497ab9005865"
+      "sha256": "87dbba83d7c9c7ea3a486439b2878e143b127e8c3b1a8b0addc3e62151939b39"
     },
     {
       "byte_length": 172,
@@ -16460,6 +16460,11 @@
       "sha256": "a094525d0bef343452f116d2a05ff48e69b84ed6084a25718ed32c9d2223eb77"
     },
     {
+      "byte_length": 6517,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_twilight_ir.py",
+      "sha256": "2f301f124832dd996bb2e9262666596b74509929ce865262ee8fe6c92fc270ba"
+    },
+    {
       "byte_length": 51196,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_blocked_row_classification_2026_27.py",
       "sha256": "d79e9bcdf13c9b76415c19cdc40280548521d0cb05e35ceaf081a7d4629feb1c"
@@ -16480,9 +16485,9 @@
       "sha256": "e2513ab7655637015defbc55b3d5961a41a5070dd986d6076f57c1e0f0127313"
     },
     {
-      "byte_length": 64682,
+      "byte_length": 65404,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_coverage_2026_27.py",
-      "sha256": "f32f8946f20ae26be713fb04c742c0e0d726929ad5e1915820b49ab7c844fc18"
+      "sha256": "8fc6a592f1fc18f67d32e15910504acb8bebf158f58fb4847c77b6cdb1ae8747"
     },
     {
       "byte_length": 35136,
@@ -16520,9 +16525,9 @@
       "sha256": "f1dfd3d3fc5d23d47769cf6ea39d11d33475c98c91cb632e2aff5bbd75cac673"
     },
     {
-      "byte_length": 68308,
+      "byte_length": 68662,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_generic_ir_support_2026_27.py",
-      "sha256": "031a547bc11261fdc498809d6937c589a805eaa2a5e9c43cbf8de9126752e455"
+      "sha256": "f5220b5b59a0731f1df25e6bb43722e1c731c076fade1a5f02fa658881ea39aa"
     },
     {
       "byte_length": 20660,
@@ -16615,14 +16620,14 @@
       "sha256": "a6bbab28b90d695c43be32eb37a9f381c02957acda5e6fd81abcd12abd2082fd"
     },
     {
-      "byte_length": 3400802,
+      "byte_length": 3392750,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.json",
-      "sha256": "c8696663bbf7787d9137ddfd2b57d780b20e02439111816311bb5ff97739d46a"
+      "sha256": "a6139c7cc1fee7a3698fea1e45dd8d294f0c23599f1830b384100e9d97d8f859"
     },
     {
       "byte_length": 8578,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.py",
-      "sha256": "4ac31a34c4499d3767e3aa2b7843f8a1f981c82c6aebc7ab464a1a9b8eff71af"
+      "sha256": "774f65e8a24415a30fd8c86d7d0247fbf2993ce5327e4468a982303386fb206d"
     },
     {
       "byte_length": 1127504,
