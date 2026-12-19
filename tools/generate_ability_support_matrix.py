@@ -801,6 +801,25 @@ _DETACHMENT_RULE_SUPPORT_OVERRIDES: dict[tuple[str, str], SupportSectionRow] = {
     ),
     (
         "aeldari",
+        "twilight-flickers",
+    ): SupportSectionRow(
+        subject="Twilight Flickers",
+        engine=(
+            "Dance of Distortion Stealth grant, Shadowfall Masks Fights First, Prelude Performer "
+            'Scouts 6", Presaged Rehearsal Lance, Captivating Performance secured objective, '
+            "and Phantasmal Mirage move"
+        ),
+        documentation="December 2026 faction pack v1.5 page 5 and generated matrix",
+        tests="tests/factions/aeldari/unit/test_twilight_flickers.py",
+        overall="Full",
+        notes=(
+            "Closed v1008 observations do not include this detachment page. The 9 December 2026 "
+            "pack card is the operative text. Acrobatic pairing is a catalog construction "
+            "constraint against Fateful Performance, Ghosts of the Webway, and Serpent's Brood."
+        ),
+    ),
+    (
+        "aeldari",
         "corsair-coterie",
     ): SupportSectionRow(
         subject="Corsair Coterie",

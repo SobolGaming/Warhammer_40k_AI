@@ -33,6 +33,9 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_aeldari_path_of_the_outcast_ir_support_2026_27 as path_outcast_ir,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_aeldari_twilight_ir as twilight_ir,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_blood_legion_ir_support_2026_27 as blood_legion_ir,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -361,6 +364,10 @@ def generic_supported_stratagem_rule_ir_hash(
     if type(source_row) is not faction_subrules_2026_27.SourceStratagemRow:
         raise Phase17FGenericIrSupportError("Generic Stratagem support requires source row.")
     descriptor_id = f"phase17e:{source_row.source_row_id}"
+    if twilight := twilight_ir.coverage_rule_ir_by_descriptor_id(descriptor_id):
+        if not twilight.is_supported or source_row.runtime_consumer_ids != (twilight.source_id,):
+            raise Phase17FGenericIrSupportError("Twilight Stratagem consumer or RuleIR drifted.")
+        return twilight.ir_hash()
     if (
         source_row.source_row_id in _SUPPORTED_ARMOUR_SAVE_SET_STRATAGEM_SOURCE_ROW_IDS
         or source_row.source_row_id in blood_legion_ir.COVERED_STRATAGEM_SOURCE_ROW_IDS
@@ -395,11 +402,8 @@ def generic_supported_stratagem_rule_ir_hash(
         _validate_shadow_legion_stratagem_rule_ir(rule_ir=rule_ir, source_row=source_row)
         return rule_ir_hash
     rule_ir_hash = corsair_coterie_ir.coverage_rule_ir_hash_by_descriptor_id(descriptor_id)
-    if rule_ir_hash is not None:
-        rule_ir = generic_rule_ir_by_coverage_descriptor_id(descriptor_id)
-        _validate_aeldari_stratagem_rule_ir(rule_ir=rule_ir, source_row=source_row)
-        return rule_ir_hash
-    rule_ir_hash = path_outcast_ir.coverage_rule_ir_hash_by_descriptor_id(descriptor_id)
+    if rule_ir_hash is None:
+        rule_ir_hash = path_outcast_ir.coverage_rule_ir_hash_by_descriptor_id(descriptor_id)
     if rule_ir_hash is not None:
         rule_ir = generic_rule_ir_by_coverage_descriptor_id(descriptor_id)
         _validate_aeldari_stratagem_rule_ir(rule_ir=rule_ir, source_row=source_row)
@@ -425,6 +429,8 @@ def generic_supported_stratagem_rule_ir_hash(
 
 def generic_rule_ir_by_coverage_descriptor_id(coverage_descriptor_id: str) -> RuleIR:
     descriptor_id = _validate_identifier("coverage_descriptor_id", coverage_descriptor_id)
+    if twilight := twilight_ir.coverage_rule_ir_by_descriptor_id(descriptor_id):
+        return twilight
     payload = _STATIC_GENERIC_RULE_IR_PAYLOADS_BY_COVERAGE_DESCRIPTOR_ID.get(descriptor_id)
     if payload is None:
         payload = daemonic_incursion_ir.coverage_rule_ir_payload_by_descriptor_id(descriptor_id)

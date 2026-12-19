@@ -99,7 +99,19 @@ AELDARI_DETACHMENT_RULE_RUNTIME_CONSUMER_IDS_BY_DETACHMENT_ID = {
     "path-of-the-outcast": (
         "warhammer_40000_11th:aeldari:path_of_the_outcast:far_reaching_doom:selected_shooting_unit",
     ),
+    "twilight-flickers": (
+        "warhammer_40000_11th:aeldari:twilight_flickers:dance_of_distortion:stealth",
+    ),
 }
+# These consumers run in the model-grant and enhancement windows, not the
+# standalone faction named-handler registry.
+_NATIVE_ABILITY_BINDINGS = frozenset(
+    {
+        AELDARI_DETACHMENT_RULE_RUNTIME_CONSUMER_IDS_BY_DETACHMENT_ID["twilight-flickers"],
+        ("warhammer_40000_11th:aeldari:twilight_flickers:prelude_performer",),
+        ("warhammer_40000_11th:aeldari:twilight_flickers:shadowfall_masks",),
+    }
+)
 AELDARI_BATTLE_FOCUS_RUNTIME_CONSUMER_IDS = (
     "warhammer_40000_11th:aeldari:army_rule:fade_back",
     "warhammer_40000_11th:aeldari:army_rule:flitting_shadows",
@@ -1047,7 +1059,9 @@ def _detachment_rows(
     rule_ir_hash = generic_ir_support.generic_supported_detachment_rule_ir_hash(detachment_row)
     status = Phase17ECoverageStatus.GENERIC_SUPPORTED
     handler_id: str | None = None
-    if rule_ir_hash is None and runtime_consumer_ids:
+    if rule_ir_hash is None and runtime_consumer_ids in _NATIVE_ABILITY_BINDINGS:
+        status = Phase17ECoverageStatus.NATIVE_RUNTIME_BOUND
+    elif rule_ir_hash is None and runtime_consumer_ids:
         status = Phase17ECoverageStatus.IMPLEMENTED
         handler_id = runtime_consumer_ids[0]
     elif rule_ir_hash is None:
@@ -1124,6 +1138,9 @@ def _enhancement_row(
     )
     if rule_ir_hash is not None:
         status = Phase17ECoverageStatus.GENERIC_SUPPORTED
+        handler_id = None
+    elif source_row.runtime_consumer_ids in _NATIVE_ABILITY_BINDINGS:
+        status = Phase17ECoverageStatus.NATIVE_RUNTIME_BOUND
         handler_id = None
     return Phase17ECoverageRow(
         descriptor_id=f"phase17e:{source_row.source_row_id}",
