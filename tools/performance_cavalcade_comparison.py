@@ -52,13 +52,26 @@ def registered_hook_ids(value: object) -> tuple[str, ...]:
     return tuple(hooks)
 
 
+def workload_hook_ids(
+    value: object, *, expected: dict[str, object], raw_event_hash: object
+) -> tuple[str, ...]:
+    """Only a registered no-provider trace can attest an empty roster registry."""
+    if (
+        value == []
+        and expected.get("move_completion_rule_hook_ids") == []
+        and _hex(raw_event_hash, 64) == expected["event_log_sha256"]
+    ):
+        return ()
+    return registered_hook_ids(value)
+
+
 def require_ordered_registry_extension(base: tuple[str, ...], head: tuple[str, ...]) -> None:
     if tuple(hook for hook in head if hook in base) != base:
         raise ValueError("Cavalcade move-rule hooks were removed, renamed, or reordered.")
 
 
 def _terminal_proof(
-    evidence: object, comparator_sha256: str
+    evidence: object, comparator_sha256: str, *, trace: dict[str, object]
 ) -> tuple[str, str, tuple[str, ...], str]:
     proof = object_value(evidence)
     _require_keys(proof, {"comparator_sha256", "expected", "verified"})
@@ -94,7 +107,11 @@ def _terminal_proof(
     return (
         revision,
         _hex(verified["gameplay_sha256"], 64),
-        registered_hook_ids(verified["move_rule_hook_ids"]),
+        workload_hook_ids(
+            verified["move_rule_hook_ids"],
+            expected=trace,
+            raw_event_hash=verified["raw_event_log_sha256"],
+        ),
         _hex(verified["raw_event_log_sha256"], 64),
     )
 
@@ -314,15 +331,16 @@ def budget_report(
     digest_at_base = digest(comparator_at_base)
     if any("terminal_comparison" not in arm for arm in (before, after)):
         raise ValueError("Registered Cavalcade terminal proof is required for both arms.")
-    base_revision, base_gameplay, base_hooks, base_events = _terminal_proof(
-        before["terminal_comparison"], digest_at_base
-    )
-    head_revision, head_gameplay, head_hooks, _ = _terminal_proof(
-        after["terminal_comparison"], digest_at_base
-    )
-    require_ordered_registry_extension(base_hooks, head_hooks)
     fixture = base_family["registered_full_game_fixture"]
     workload = object_value(json.loads(git(root, "show", f"{base}:{fixture}")))
+    trace = object_value(workload["expected"])
+    base_revision, base_gameplay, base_hooks, base_events = _terminal_proof(
+        before["terminal_comparison"], digest_at_base, trace=trace
+    )
+    head_revision, head_gameplay, head_hooks, _ = _terminal_proof(
+        after["terminal_comparison"], digest_at_base, trace=trace
+    )
+    require_ordered_registry_extension(base_hooks, head_hooks)
     if base_events != object_value(workload["expected"])["event_log_sha256"]:
         raise ValueError("Cavalcade base event hash differs from the registered fixture.")
     if base_revision != base or head_revision == base or base_gameplay != head_gameplay:

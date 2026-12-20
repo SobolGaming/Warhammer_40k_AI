@@ -13,10 +13,18 @@ from typing import Any, cast
 
 import pytest
 from scripts.check_performance_policy import validate_current, validate_smoke_report
-from scripts.compare_cavalcade_full_game import gameplay_evidence, require_matching_gameplay
+from scripts.compare_cavalcade_full_game import (
+    NativeMoves,
+    gameplay_evidence,
+    require_matching_gameplay,
+)
 from scripts.performance_smoke import CASE_LIMIT_SECONDS, CASES, PROCESS_LIMIT_SECONDS, WORKLOAD
 from scripts.quality_evidence import encoded, read_json, sha, validate_performance_disposition
-from tools.performance_cavalcade_comparison import require_ordered_registry_extension
+from tools.performance_cavalcade_comparison import (
+    registered_hook_ids,
+    require_ordered_registry_extension,
+    workload_hook_ids,
+)
 from tools.performance_policy import (
     ASSESSMENT,
     MAP,
@@ -1717,8 +1725,12 @@ def test_registered_gameplay_allows_exact_per_arm_provenance() -> None:
     left, right = _arm(before), _arm(after)
     assert left[0]["content_hash"] != right[0]["content_hash"]
     assert require_matching_gameplay(
-        gameplay_evidence(*left, expected_audit=canonical_digest(before), hook_ids=HOOKS),
-        gameplay_evidence(*right, expected_audit=canonical_digest(after), hook_ids=HOOKS),
+        gameplay_evidence(
+            *left, expected_audit=canonical_digest(before), moves=NativeMoves(_bindings(HOOKS), ())
+        ),
+        gameplay_evidence(
+            *right, expected_audit=canonical_digest(after), moves=NativeMoves(_bindings(HOOKS), ())
+        ),
     )
 
 
@@ -1737,7 +1749,10 @@ def test_registered_gameplay_rejects_unexpected_provenance(path: str) -> None:
     _seal(checkpoint)
     with pytest.raises(ValueError, match=r"runtime_content_audit differs|replay origin differs"):
         gameplay_evidence(
-            checkpoint, terminal, expected_audit=canonical_digest(audit), hook_ids=HOOKS
+            checkpoint,
+            terminal,
+            expected_audit=canonical_digest(audit),
+            moves=NativeMoves(_bindings(HOOKS), ()),
         )
 
 
@@ -1769,13 +1784,18 @@ def test_registered_gameplay_rejects_nonprovenance_drift(
 ) -> None:
     before, after = _audit("old"), _audit("new")
     unchanged = gameplay_evidence(
-        *_arm(before), expected_audit=canonical_digest(before), hook_ids=HOOKS
+        *_arm(before),
+        expected_audit=canonical_digest(before),
+        moves=NativeMoves(_bindings(HOOKS), ()),
     )
     checkpoint, terminal = _arm(after)
     _replace({"checkpoint": checkpoint, "terminal": terminal}, f"{container}.{path}", value)
     _seal(checkpoint)
     changed = gameplay_evidence(
-        checkpoint, terminal, expected_audit=canonical_digest(after), hook_ids=HOOKS
+        checkpoint,
+        terminal,
+        expected_audit=canonical_digest(after),
+        moves=NativeMoves(_bindings(HOOKS), ()),
     )
     with pytest.raises(ValueError, match=match):
         require_matching_gameplay(unchanged, changed)
@@ -1787,7 +1807,10 @@ def test_registered_gameplay_requires_the_unprojected_checkpoint_hash() -> None:
     _replace(checkpoint, "lifecycle.state.battle_round", 4)
     with pytest.raises(ValueError, match="checkpoint lifecycle_hash drifted"):
         gameplay_evidence(
-            checkpoint, terminal, expected_audit=canonical_digest(audit), hook_ids=HOOKS
+            checkpoint,
+            terminal,
+            expected_audit=canonical_digest(audit),
+            moves=NativeMoves(_bindings(HOOKS), ()),
         )
 
 
@@ -2103,27 +2126,38 @@ def test_policy_rejects_invalid_terminal_proof(field: str, value: object) -> Non
     base, head, tool_digest = "1" * 40, "2" * 40, "3" * 64
     report = _receipt(base, head, tool_digest)
     proof = object_value(object_value(report["head"])["terminal_comparison"])
-    assert _terminal_proof(proof, tool_digest) == (head, "a" * 64, HOOKS, "f" * 64)
+    assert _terminal_proof(proof, tool_digest, trace={}) == (head, "a" * 64, HOOKS, "f" * 64)
     object_value(proof["verified"])[field] = value
     with pytest.raises(ValueError, match="terminal evidence disagrees"):
-        _terminal_proof(proof, tool_digest)
+        _terminal_proof(proof, tool_digest, trace={})
 
 
-def _observed_arm(
-    hooks: tuple[str, ...], *, participants: list[object] | None = None
-) -> tuple[dict[str, JsonValue], dict[str, object], dict[str, object]]:
-    audit = _audit("known", hooks)
-    checkpoint, terminal = _arm(audit)
-    entry: dict[str, object] = {
+def _bindings(hooks: tuple[str, ...]) -> tuple[tuple[str, str], ...]:
+    return tuple((hook, "rule-" + hook) for hook in hooks)
+
+
+def _observation(participants: list[object], active: tuple[str, ...]) -> dict[str, object]:
+    return {
         "event_id": "event-3",
         "event_type": "move_rule_candidates_observed",
         "payload": {
             "game_id": "game-1",
             "trigger_event_id": "event-1",
-            "participants": [] if participants is None else participants,
-            "hook_ids": list(hooks),
+            "participants": participants,
+            "hook_ids": list(active),
         },
     }
+
+
+def _observed_arm(
+    hooks: tuple[str, ...],
+    *,
+    participants: list[object] | None = None,
+    active: tuple[str, ...] = (),
+) -> tuple[dict[str, JsonValue], dict[str, object], dict[str, object]]:
+    audit = _audit("known", hooks)
+    checkpoint, terminal = _arm(audit)
+    entry = _observation([] if participants is None else participants, active)
     _replace(checkpoint, "lifecycle.decisions.event_log", [entry])
     _replace(checkpoint, "replay_artifact.event_records", [entry])
     _replace(
@@ -2136,11 +2170,19 @@ def _observed_arm(
 
 
 def _observed_gameplay(
-    arm: tuple[dict[str, JsonValue], dict[str, object], dict[str, object]], hooks: tuple[str, ...]
+    arm: tuple[dict[str, JsonValue], dict[str, object], dict[str, object]],
+    hooks: tuple[str, ...],
+    *,
+    participants: list[object] | None = None,
+    active: tuple[str, ...] = (),
 ) -> dict[str, object]:
     audit, checkpoint, terminal = arm
+    native = _observation([] if participants is None else participants, active)
     return gameplay_evidence(
-        checkpoint, terminal, expected_audit=canonical_digest(audit), hook_ids=hooks
+        checkpoint,
+        terminal,
+        expected_audit=canonical_digest(audit),
+        moves=NativeMoves(_bindings(hooks), (canonical_json(native),)),
     )
 
 
@@ -2148,7 +2190,17 @@ def test_empty_observations_allow_only_verified_appended_registry_members() -> N
     new_hooks = ("move-a", "new-hook", "move-b")
     base, head = _observed_arm(HOOKS), _observed_arm(new_hooks)
     require_ordered_registry_extension(HOOKS, new_hooks)
-    assert base[1]["event_log_hash"] != head[1]["event_log_hash"]
+    assert base[1]["event_log_hash"] == head[1]["event_log_hash"]
+    assert base[1]["lifecycle_hash"] != head[1]["lifecycle_hash"]
+    assert _observed_gameplay(_observed_arm(()), ())
+    trace: dict[str, object] = {"move_completion_rule_hook_ids": [], "event_log_sha256": "a" * 64}
+    assert workload_hook_ids([], expected=trace, raw_event_hash="a" * 64) == ()
+    with pytest.raises(ValueError, match="nonempty"):
+        registered_hook_ids([])
+    with pytest.raises(ValueError, match="nonempty"):
+        workload_hook_ids([], expected={}, raw_event_hash="a" * 64)
+    with pytest.raises(ValueError, match="nonempty"):
+        workload_hook_ids([], expected=trace, raw_event_hash="b" * 64)
     unprojected = canonical_digest(head[1])
     assert require_matching_gameplay(
         _observed_gameplay(base, HOOKS), _observed_gameplay(head, new_hooks)
@@ -2158,11 +2210,27 @@ def test_empty_observations_allow_only_verified_appended_registry_members() -> N
 
 @pytest.mark.parametrize("hooks", [[], ["move-a"], ["move-a", "renamed"], ["move-b", "move-a"]])
 def test_empty_observation_rejects_tampered_ordered_registry(hooks: list[str]) -> None:
-    arm = _observed_arm(HOOKS)
-    _replace(arm[1], "replay_artifact.event_records.0.payload.hook_ids", hooks)
-    _seal(arm[1])
+    # An empty observation does not permit a changed full audit.
     with pytest.raises(ValueError, match="registry"):
-        _observed_gameplay(arm, HOOKS)
+        _observed_gameplay(_observed_arm(tuple(hooks)), HOOKS)
+    if hooks:
+        arm = _observed_arm(HOOKS)
+        _replace(arm[1], "replay_artifact.event_records.0.payload.hook_ids", hooks)
+        _seal(arm[1])
+        with pytest.raises(ValueError, match="participating registry"):
+            _observed_gameplay(arm, HOOKS)
+    # Both sources participate in reverse discovery order. The middle hook is inactive.
+    registry = ("move-a", "inactive", "move-b")
+    participants: list[object] = [
+        {"participant_id": "p1", "source_rule_id": "rule-move-b"},
+        {"participant_id": "p2", "source_rule_id": "rule-move-a"},
+    ]
+    mixed = _observed_arm(registry, participants=participants, active=HOOKS)
+    assert _observed_gameplay(mixed, registry, participants=participants, active=HOOKS)
+    _replace(mixed[1], "replay_artifact.event_records.0.payload.hook_ids", hooks)
+    _seal(mixed[1])
+    with pytest.raises(ValueError, match="participating registry"):
+        _observed_gameplay(mixed, registry, participants=participants, active=HOOKS)
 
 
 @pytest.mark.parametrize("hooks", [("move-a",), ("move-a", "renamed"), ("move-b", "move-a")])
@@ -2187,20 +2255,35 @@ def test_shared_event_checks_still_require_trigger_payload_and_identity_equality
     base, head = _observed_arm(HOOKS), _observed_arm(new_hooks)
     _replace(head[1], f"replay_artifact.event_records.0.{path}", value)
     _seal(head[1])
-    with pytest.raises(ValueError, match="terminal gameplay differs"):
-        require_matching_gameplay(
-            _observed_gameplay(base, HOOKS), _observed_gameplay(head, new_hooks)
-        )
+    assert _observed_gameplay(base, HOOKS)
+    with pytest.raises(ValueError, match=r"native replay|no native source"):
+        _observed_gameplay(head, new_hooks)
 
 
 def test_equal_nonempty_participants_still_require_matching_hook_fields() -> None:
     new_hooks = (*HOOKS, "new-hook")
-    participants: list[object] = [{"participant_id": "real"}]
-    base = _observed_arm(HOOKS, participants=participants)
-    head = _observed_arm(new_hooks, participants=participants)
-    with pytest.raises(ValueError, match=r"payload.hook_ids"):
+    participants: list[object] = [{"participant_id": "real", "source_rule_id": "rule-move-a"}]
+    active = ("move-a",)
+    base = _observed_arm(HOOKS, participants=participants, active=active)
+    head = _observed_arm(new_hooks, participants=participants, active=active)
+    before = _observed_gameplay(base, HOOKS, participants=participants, active=active)
+    assert require_matching_gameplay(
+        before, _observed_gameplay(head, new_hooks, participants=participants, active=active)
+    )
+    with pytest.raises(ValueError, match="participating registry"):
+        _observed_gameplay(
+            _observed_arm(new_hooks, participants=participants, active=new_hooks),
+            new_hooks,
+            participants=participants,
+            active=active,
+        )
+    replaced: list[object] = [{"participant_id": "other", "source_rule_id": "rule-move-a"}]
+    changed = _observed_arm(new_hooks, participants=replaced, active=active)
+    with pytest.raises(ValueError, match="native replay"):
+        _observed_gameplay(changed, new_hooks, participants=participants, active=active)
+    with pytest.raises(ValueError, match="terminal gameplay differs"):
         require_matching_gameplay(
-            _observed_gameplay(base, HOOKS), _observed_gameplay(head, new_hooks)
+            before, _observed_gameplay(changed, new_hooks, participants=replaced, active=active)
         )
 
 
