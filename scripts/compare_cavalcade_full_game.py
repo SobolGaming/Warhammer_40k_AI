@@ -9,6 +9,7 @@ import platform
 import subprocess
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
 
@@ -19,8 +20,8 @@ from tools.performance_cavalcade_comparison import (
     FAMILY,
     REGISTRATION,
     SCHEMA,
-    registered_hook_ids,
     require_ordered_registry_extension,
+    workload_hook_ids,
 )
 from tools.performance_policy import MAP, canonical_digest, digest, git, object_value, read_object
 
@@ -58,41 +59,83 @@ def _sha256(value: object) -> str:
     return value
 
 
-def _native_hook_ids(session: LocalGameSession) -> tuple[str, ...]:
+@dataclass(frozen=True, slots=True)
+class NativeMoves:
+    """Independent native sources and ordered trigger observations for this game."""
+
+    bindings: tuple[tuple[str, str], ...]
+    observations: tuple[str, ...]
+
+    @property
+    def hook_ids(self) -> tuple[str, ...]:
+        return tuple(hook for hook, _ in self.bindings)
+
+
+def _native_moves(
+    session: LocalGameSession, workload: dict[str, object], checkpoint: dict[str, object]
+) -> NativeMoves:
     state = session.lifecycle.state
     if state is None:
         raise ValueError("Cavalcade hook evidence requires game state.")
     registry = move_completion_rule_registry(tuple(state.army_definitions))
-    return registered_hook_ids([binding.hook_id for binding in registry.bindings])
+    moves = NativeMoves(
+        tuple((binding.hook_id, binding.source_rule_id) for binding in registry.bindings),
+        tuple(
+            event.history_token()
+            for event in session.lifecycle.decision_controller.event_log.records
+            if event.event_type == "move_rule_candidates_observed"
+        ),
+    )
+    workload_hook_ids(
+        list(moves.hook_ids),
+        expected=object_value(workload["expected"]),
+        raw_event_hash=checkpoint["event_log_hash"],
+    )
+    return moves
 
 
 def _payload_hash(value: object) -> str:
     return digest(canonical_json(value).encode("utf-8"))
 
 
-def _gameplay_events(value: object, hook_ids: tuple[str, ...]) -> list[object]:
+def _gameplay_events(value: object, moves: NativeMoves, *, prefix: bool = False) -> list[object]:
     if not isinstance(value, list):
         raise TypeError("Cavalcade checkpoint event records must be a list.")
-    projected: list[object] = []
-    for entry in cast(list[object], value):
+    events = cast(list[object], value)
+    observed: list[str] = []
+    for entry in events:
         event = object_value(entry)
-        if event.get("event_type") == "move_rule_candidates_observed":
-            payload = object_value(event["payload"])
-            _require(
-                payload.keys() == {"game_id", "trigger_event_id", "hook_ids", "participants"}
-                and registered_hook_ids(payload["hook_ids"]) == hook_ids
-                and isinstance(payload["participants"], list),
-                "Cavalcade move-rule observation differs from its native ordered registry.",
-            )
-            if payload["participants"] == []:
-                projected_payload: dict[str, object] = {**payload, "hook_ids": []}
-                event = {**event, "payload": projected_payload}
-        projected.append(event)
-    return projected
+        if event.get("event_type") != "move_rule_candidates_observed":
+            continue
+        payload = object_value(event["payload"])
+        participants = payload.get("participants")
+        if payload.keys() != {
+            "game_id",
+            "trigger_event_id",
+            "hook_ids",
+            "participants",
+        } or not isinstance(participants, list):
+            raise ValueError("Cavalcade move-rule observation schema differs.")
+        # Purge the Foe has no contextual marker providers. Match the production
+        # registry in binding order, never participant order or a supplied subset.
+        sources: set[str] = set()
+        for participant in cast(list[object], participants):
+            source = object_value(participant).get("source_rule_id")
+            if not isinstance(source, str) or source not in {s for _, s in moves.bindings}:
+                raise ValueError("Cavalcade move participant has no native source.")
+            sources.add(source)
+        _require(
+            payload["hook_ids"] == [hook for hook, s in moves.bindings if s in sources],
+            "Cavalcade move-rule observation differs from its native participating registry.",
+        )
+        observed.append(canonical_json(entry))
+    expected = moves.observations[: len(observed)] if prefix else moves.observations
+    _require(tuple(observed) == expected, "Cavalcade move observations differ from native replay.")
+    return events
 
 
 def _gameplay_lifecycle(
-    value: object, expected_audit: str, hook_ids: tuple[str, ...]
+    value: object, expected_audit: str, moves: NativeMoves, *, prefix: bool = False
 ) -> dict[str, object]:
     lifecycle = dict(object_value(value))
     audit = object_value(lifecycle.pop(AUDIT_FIELD, None))
@@ -101,13 +144,13 @@ def _gameplay_lifecycle(
         "Cavalcade runtime_content_audit differs from the exact revision's expected content.",
     )
     _require(
-        registered_hook_ids(audit["move_completion_rule_hook_ids"]) == hook_ids,
+        audit["move_completion_rule_hook_ids"] == list(moves.hook_ids),
         "Cavalcade runtime audit differs from its native ordered move-rule registry.",
     )
     decisions = object_value(lifecycle["decisions"])
     lifecycle["decisions"] = {
         **decisions,
-        "event_log": _gameplay_events(decisions["event_log"], hook_ids),
+        "event_log": _gameplay_events(decisions["event_log"], moves, prefix=prefix),
     }
     return lifecycle
 
@@ -117,7 +160,7 @@ def gameplay_evidence(
     terminal: dict[str, object],
     *,
     expected_audit: str,
-    hook_ids: tuple[str, ...],
+    moves: NativeMoves,
 ) -> dict[str, object]:
     """Authenticate raw checkpoint hashes and project only approved provenance."""
     _sha256(expected_audit)
@@ -141,24 +184,24 @@ def gameplay_evidence(
         "Cavalcade replay origin differs from the checkpoint origin.",
     )
     # Native replay retains the independently checked raw hashes and events.
-    # Cross-revision equality includes the actual ordered projected event records.
+    # Cross-revision equality includes the exact event records, including empty observations.
     gameplay = {
         key: value
         for key, value in checkpoint.items()
         if key not in {"content_hash", "lifecycle_hash", "event_log_hash"}
     }
-    current = _gameplay_lifecycle(lifecycle, expected_audit, hook_ids)
+    current = _gameplay_lifecycle(lifecycle, expected_audit, moves)
     if "psychic_modifier_history_origin" in current:
         current["psychic_modifier_history_origin"] = _gameplay_lifecycle(
-            current["psychic_modifier_history_origin"], expected_audit, hook_ids
+            current["psychic_modifier_history_origin"], expected_audit, moves, prefix=True
         )
-    initial_gameplay = _gameplay_lifecycle(initial, expected_audit, hook_ids)
+    initial_gameplay = _gameplay_lifecycle(initial, expected_audit, moves, prefix=True)
     gameplay["lifecycle"] = current
     gameplay["initial_replay_lifecycle"] = initial_gameplay
     gameplay["replay_artifact"] = {
         **replay,
         "initial_lifecycle": initial_gameplay,
-        "event_records": _gameplay_events(replay["event_records"], hook_ids),
+        "event_records": _gameplay_events(replay["event_records"], moves),
     }
     return {"checkpoint": gameplay, "terminal": terminal}
 
@@ -279,10 +322,8 @@ def _capture(output: Path, revision: str, expected_audit: str) -> None:
     _write(output / "terminal.json", terminal)
     _require(_revision(ROOT) == revision, "Cavalcade revision changed during capture.")
     # Retain raw evidence even if a later provenance, equality or replay check rejects it.
-    hook_ids = _native_hook_ids(session)
-    gameplay = gameplay_evidence(
-        checkpoint, terminal, expected_audit=expected_audit, hook_ids=hook_ids
-    )
+    moves = _native_moves(session, workload, checkpoint)
+    gameplay = gameplay_evidence(checkpoint, terminal, expected_audit=expected_audit, moves=moves)
     cpu, memory = _host_inventory()
     _write(
         output / "sample.json",
@@ -293,8 +334,9 @@ def _capture(output: Path, revision: str, expected_audit: str) -> None:
             "workload_sha256": digest((ROOT / DRIVER).read_bytes()),
             "comparator_sha256": digest(Path(__file__).read_bytes()),
             "gameplay_sha256": canonical_digest(gameplay),
-            "move_rule_hook_ids": list(hook_ids),
+            "move_rule_hook_ids": list(moves.hook_ids),
             "lock_sha256": digest((ROOT / "uv.lock").read_bytes()),
+            "raw_event_log_sha256": checkpoint["event_log_hash"],
             "seconds": elapsed,
             "host": {
                 "cpu": cpu,
@@ -318,10 +360,8 @@ def verify_checkpoint(
 ) -> dict[str, object]:
     """Verify saved evidence with the exact revision's native session and registry."""
     restored = LocalGameSession.from_persistence_payload(validate_json_value(checkpoint))
-    hook_ids = _native_hook_ids(restored)
-    gameplay = gameplay_evidence(
-        checkpoint, terminal, expected_audit=expected_audit, hook_ids=hook_ids
-    )
+    moves = _native_moves(restored, workload, checkpoint)
+    gameplay = gameplay_evidence(checkpoint, terminal, expected_audit=expected_audit, moves=moves)
     _require_registered_terminal(workload, checkpoint, terminal, side=side)
     _require(
         canonical_digest(restored.to_persistence_payload()) == canonical_digest(checkpoint)
@@ -330,7 +370,7 @@ def verify_checkpoint(
     )
     return {
         "gameplay_sha256": canonical_digest(gameplay),
-        "move_rule_hook_ids": list(hook_ids),
+        "move_rule_hook_ids": list(moves.hook_ids),
         "raw_event_log_sha256": checkpoint["event_log_hash"],
         "native_restore_and_replay_exact": True,
     }
@@ -356,7 +396,10 @@ def _verify(output: Path, revision: str, expected_audit: str, side: str) -> None
         checkpoint, terminal, workload, expected_audit=expected_audit, side=side
     )
     _require(
-        all(verified[key] == sample[key] for key in ("gameplay_sha256", "move_rule_hook_ids")),
+        all(
+            verified[key] == sample[key]
+            for key in ("gameplay_sha256", "move_rule_hook_ids", "raw_event_log_sha256")
+        ),
         "Cavalcade verified gameplay or registry differs from the capture.",
     )
     _require(_revision(ROOT) == revision, "Cavalcade revision changed during verification.")
@@ -395,10 +438,20 @@ def _run_arm(root: Path, mode: str, output: Path, revision: str, audit: str, *, 
         )
 
 
-def require_matching_arms(before: dict[str, object], after: dict[str, object]) -> str:
+def require_matching_arms(
+    before: dict[str, object], after: dict[str, object], expected: dict[str, object]
+) -> str:
     require_ordered_registry_extension(
-        registered_hook_ids(before["move_rule_hook_ids"]),
-        registered_hook_ids(after["move_rule_hook_ids"]),
+        workload_hook_ids(
+            before["move_rule_hook_ids"],
+            expected=expected,
+            raw_event_hash=before["raw_event_log_sha256"],
+        ),
+        workload_hook_ids(
+            after["move_rule_hook_ids"],
+            expected=expected,
+            raw_event_hash=after["raw_event_log_sha256"],
+        ),
     )
     gameplay_digest = _sha256(before["gameplay_sha256"])
     _require(
@@ -412,7 +465,7 @@ def _measure(roots: dict[str, Path], pins: dict[str, str], output: Path) -> None
     revisions = {side: _revision(root) for side, root in roots.items()}
     _require(revisions["base"] != revisions["head"], "Cavalcade comparison needs two revisions.")
     git(roots["head"], "merge-base", "--is-ancestor", revisions["base"], revisions["head"])
-    fixture, _ = _load_workload()
+    fixture, workload = _load_workload()
     comparator = Path(__file__).read_bytes()
     for root in roots.values():
         families = object_value(read_object(root / MAP)["families"])
@@ -440,13 +493,14 @@ def _measure(roots: dict[str, Path], pins: dict[str, str], output: Path) -> None
         print(f"Capturing Cavalcade {side} at {revisions[side]}", flush=True)
         _run_arm(roots[side], "capture", destination, revisions[side], pins[side], side=side)
     before, after = (read_object(output / side / "sample.json") for side in ARM_NAMES)
-    require_matching_arms(before, after)
+    expected = object_value(workload["expected"])
+    require_matching_arms(before, after, expected)
     verified: dict[str, dict[str, object]] = {}
     for side in ARM_NAMES:
         print(f"Verifying exact Cavalcade restore/replay for {side}", flush=True)
         _run_arm(roots[side], "verify", output / side, revisions[side], pins[side], side=side)
         verified[side] = read_object(output / side / "verification.json")
-    gameplay_digest = require_matching_arms(verified["base"], verified["head"])
+    gameplay_digest = require_matching_arms(verified["base"], verified["head"], expected)
     _write(
         output / "terminal-comparison.json",
         {"schema": SCHEMA, "gameplay_sha256": gameplay_digest, **verified},

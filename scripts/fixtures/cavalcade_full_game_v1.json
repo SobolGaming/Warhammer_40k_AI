@@ -4,7 +4,7 @@
     "decision_count": 522,
     "decision_records_sha256": "18fd65427391d22639741c84d99f674a15f91d35cc0881aeb824de287dc09e23",
     "event_count": 3099,
-    "event_log_sha256": "277a7519e609036ed3c214b3ba014761e87112e8fb5de06367d38a42bdbe8eb4",
+    "event_log_sha256": "463a013f106bf8b49e4f65da4de33bbe08244f4d5017b5abd22c7b999e23efd2",
     "final_scores": [
       {
         "player_id": "player-a",
@@ -16,11 +16,12 @@
       }
     ],
     "game_result_sha256": "4af2f6c9adea4d8ff3de4ef356c1c77263bba7a42d507b1d52b467da4610cc64",
-    "lifecycle_sha256": "2e3c3847db0fc5840c04bbb88e8b2a3a2eac8ea2d702be87e40fa13adcb70f24",
+    "lifecycle_sha256": "ea799e7609b5ede2444980f171f7370db9201b776d5c76c4bbdf80dd4b388072",
+    "move_completion_rule_hook_ids": [],
     "rng_state_sha256": "ce08b7daa4061316d9c794a0ec8cc7585dcfb103d1b1f70056c17072467d4731",
     "viewer_sha256": {
-      "player-a": "83878f989d34f9afb114c387ab6e42bdc586542a92851631c5adcb68bc44556b",
-      "player-b": "cd26bc63d388d00f05992bd3a6eb120426d1b66d99250e88c939d40bf7b1c35c"
+      "player-a": "27fc4e036f1fd16e693025d9b01a7a8beef665f01b0b183e11528d2ab4721d82",
+      "player-b": "e9486101c4a2a92b29a1df05d073e460fe645863e3ea011bfd0e123f328481b0"
     }
   },
   "setup": {
@@ -35,10 +36,10 @@
     "units_per_player": 9
   },
   "source": {
-    "checkpoint_content_sha256": "306fbc62081047cbe19ceb7b63936f350185dbbb0fd58d30b53e85621bdac51e",
-    "checkpoint_file_sha256": "22b5e1c4065410a5db62c3f5d15e9955cd7bfc4de0c410138026bd4ce8b855cc",
-    "description": "Captured through ordinary LocalGameSession decisions on current main after mortal-wound routing and Fight-window changes; retains the preserved native mirror setup and fixed private seed.",
-    "terminal_source_revision": "b887b2d9a866aa077845356e2c2b0967e3e10178"
+    "checkpoint_content_sha256": "1aab8c203f924848d4e2fea12963f64da2e041dfdb2e33a3fe23c9aa177f2798",
+    "checkpoint_file_sha256": "acb98546f153dc9527f8f683906806c39ede6d6f6b68309dcea8ddbfe75e3880",
+    "description": "Ordinary v995 mirror captured on main with participant-scoped move observations. Both native player streams and the raw terminal checkpoint are bound to this capture.",
+    "terminal_source_revision": "743670faed17002c2dfbb846c682e4aa34f8c23e"
   },
   "workload_id": "cavalcade-v995-setup-to-complete-v1",
   "actions": [
