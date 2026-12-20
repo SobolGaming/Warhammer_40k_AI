@@ -16,31 +16,31 @@
     },
     "docs/performance/current/issue-870-8ef38e6e-external-contract-source-reuse.json": {
       "before_sha256": null,
-      "after_sha256": "72aed360168bc35164ce2a5120d157783c40ffda280f686be4d9b402e433bc91",
+      "after_sha256": "8cd694daf549cd5f5f0949a32c7e97d5ea8a5d948801c64155bb38737410a573",
       "owners": {
         "@document": {
           "before": null,
-          "after": "72aed360168bc35164ce2a5120d157783c40ffda280f686be4d9b402e433bc91"
+          "after": "8cd694daf549cd5f5f0949a32c7e97d5ea8a5d948801c64155bb38737410a573"
         }
       }
     },
     "docs/performance/current/issue-870-8ef38e6e-player-boundary.json": {
       "before_sha256": null,
-      "after_sha256": "ccdaeff37d38a6ae5c339a92a9b381de5530ef438df52f0a66e26be1c1955a13",
+      "after_sha256": "983de96490ff4507cfde0d9cda4cabc873623d143a2e57351f931df1e9d09b86",
       "owners": {
         "@document": {
           "before": null,
-          "after": "ccdaeff37d38a6ae5c339a92a9b381de5530ef438df52f0a66e26be1c1955a13"
+          "after": "983de96490ff4507cfde0d9cda4cabc873623d143a2e57351f931df1e9d09b86"
         }
       }
     },
     "docs/performance/current/issue-870-8ef38e6e-roster.json": {
       "before_sha256": null,
-      "after_sha256": "77112e03177b7b61c35c838ed6784950ed45c1131c2a277c415ae009ce19963d",
+      "after_sha256": "949e6e37ee90b5873808b60dacdc1fff4909ffd01eeef3c9a10cbcef2b7e2a88",
       "owners": {
         "@document": {
           "before": null,
-          "after": "77112e03177b7b61c35c838ed6784950ed45c1131c2a277c415ae009ce19963d"
+          "after": "949e6e37ee90b5873808b60dacdc1fff4909ffd01eeef3c9a10cbcef2b7e2a88"
         }
       }
     },
@@ -98,11 +98,15 @@
     },
     "tests/infrastructure/adapters/unit/test_delayed_secondary_visibility.py": {
       "before_sha256": null,
-      "after_sha256": "ab24c1d30c04b0bf23cf93d8bae41525329a3fc66a98b110db3ed73e4cc1eff4",
+      "after_sha256": "c822fb3df7c3d852b6c7c8f1652584d3cfb849e21a9451b311696f5c75d4b395",
       "owners": {
         "@module": {
           "before": null,
-          "after": "4e4beaf4aef496e3855b61a5a2ed789f936dc066f63f22616e6e17bdbb001af8"
+          "after": "69f90e8a8fb4f5e4b6ee7e88aaae54437a4e062fd0c9e5b32fe6909eb3287032"
+        },
+        "_actor_pending": {
+          "before": null,
+          "after": "738d8a219e0a95ceba540db4479ce562620f8bab01d89a82f26014c74564ed1c"
         },
         "_army_muster_request": {
           "before": null,
@@ -135,6 +139,14 @@
         "_assert_own_pending": {
           "before": null,
           "after": "c01c12b34c312f1501c786c6d135c4c5d2d98fdbaa8bbb7075fb03dc940c1843"
+        },
+        "_assert_public_award": {
+          "before": null,
+          "after": "9215cddc2aab233169b9d90f55aff34b213082947db70bdcaf8076b8ec589b7f"
+        },
+        "_assert_public_draw": {
+          "before": null,
+          "after": "883b4711babefdb71a35aa09ff7dde0cf52391ae4b2073ff9a2c0eb305503bef"
         },
         "_assert_public_fixed_choice": {
           "before": null,
@@ -184,6 +196,26 @@
           "before": null,
           "after": "4e2f28e2e02b47f73218fe2179579ce30e83b51fce5d74cc23eba21521db8d4e"
         },
+        "_deployment_payload": {
+          "before": null,
+          "after": "19a6472cf42dcb28bb2374c1d3caedabc7acbdfb7ef894a578f4322ad11e8744"
+        },
+        "_draw_events": {
+          "before": null,
+          "after": "9e595e4edc9379841e827d11badfb56a2d9912b66b729ee6be13690f6e42acde"
+        },
+        "_drive_draw_and_score_step": {
+          "before": null,
+          "after": "f31563f84b2a016ba310bef961c345b4a1a80b1c283eefa0900e7060e66595e0"
+        },
+        "_event_companion_deployment_pose": {
+          "before": null,
+          "after": "310bfe8458de98fa2ccf9ff5e9b041dfd3bfdf86f73e7778cffd0756b08f3321"
+        },
+        "_ledger_for": {
+          "before": null,
+          "after": "acbd4c710286009be948c7e205499303d69af4b0fa0dafd542d9c56fe4b01adb"
+        },
         "_ledgers": {
           "before": null,
           "after": "3c6513fb0ef1601d31c2546988442d1bcefefc325d41d1fb9de91587a9f55f10"
@@ -191,6 +223,18 @@
         "_pending": {
           "before": null,
           "after": "ee094c5124ee2f820a468d4f5071aa0e4ac448fcad5df169416f427e03334a43"
+        },
+        "_public_card_ids": {
+          "before": null,
+          "after": "8303db767579ca7ced17a14b714d6dcf1045ec49c9781f0a8a4956d743e6d56b"
+        },
+        "_score_events": {
+          "before": null,
+          "after": "c58a6ed0d7f483c8f812c8c414d34397fcb39284dd7a95ed81260f6e4db22997"
+        },
+        "_secondary_award_transactions": {
+          "before": null,
+          "after": "2af39c370a3b5354d629989785d67f7998efe1c2c4dea053ecbf0f26e9521605"
         },
         "_secondary_selection_config": {
           "before": null,
@@ -200,9 +244,21 @@
           "before": null,
           "after": "22322bb0771814f74846abb10b70dea8da351ff5c5deb097460b9a4e953cc3b7"
         },
+        "_shift_witness_payload": {
+          "before": null,
+          "after": "3fcc9bab9c557d763e7e3c3f8f71d14b922deeb20461d42683edd85dbc2f0c0d"
+        },
+        "_submit_parameterized": {
+          "before": null,
+          "after": "cd34085a52cfed2d1c2a0538de48653d8c9b118e77af9092dcfae9b92859953d"
+        },
         "_submit_pending_option": {
           "before": null,
           "after": "60be3d2a4d610c9b09c5bc8bb38d1825cdbcbca7b8017ef46d1c91ea4f6cb9a0"
+        },
+        "_unit_placement_from_view": {
+          "before": null,
+          "after": "41945913a93fe4814ccad785f8e490e6044fb6025308c9658b9ea8b961ac4c53"
         },
         "_view": {
           "before": null,
@@ -211,6 +267,20 @@
         "test_delayed_spectator_secondary_visibility_follows_public_reveal_boundaries": {
           "before": null,
           "after": "b7795ace80188d396e4422e9b212fe9e3653b13eeb648b315c18adf8c8a164c8"
+        },
+        "test_delayed_spectator_sees_public_tactical_draw_and_secondary_award": {
+          "before": null,
+          "after": "517904a16406e1ca4aa9cc26594e70613f82f4a6772a737afda8f71b2c0ccbd5"
+        }
+      }
+    },
+    "tools/source_scope_provenance.py": {
+      "before_sha256": "41aa551666c73b0705ea80924a84f7429039a3e6d66b564b9bd6fc01ce6f63df",
+      "after_sha256": "6546a004a013ac0fc8846780c4180fde9a4e70e72423ca2c9c82878f1e91b01e",
+      "owners": {
+        "registered_provenance_text": {
+          "before": "dd9301c83c22ed8ecb834d080ac4ea01750f06f5a84263809faf80c7682e7f94",
+          "after": "debe1c914886ed48b22eb853b1653dc8f4c69d92e4fa99e44da34f2d9cff8a7b"
         }
       }
     }
@@ -319,6 +389,18 @@
       ],
       "rationale": "Restore public-only delayed spectator secondary visibility in tests/infrastructure/adapters/unit/test_delayed_secondary_visibility.py against origin/main 8ef38e6e without changing role delay.",
       "selected_families": [],
+      "source_obligation": "Issue 870 requires delayed spectators to apply public-only secondary visibility at their delayed revision, independently of player order.",
+      "unchanged_work": "The repair only changes viewer identity selection for public secondary payloads; registered drivers, fixtures, and timing loops stay the same."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Restore public-only delayed spectator secondary visibility in tools/source_scope_provenance.py against origin/main 8ef38e6e without changing role delay.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
       "source_obligation": "Issue 870 requires delayed spectators to apply public-only secondary visibility at their delayed revision, independently of player order.",
       "unchanged_work": "The repair only changes viewer identity selection for public secondary payloads; registered drivers, fixtures, and timing loops stay the same."
     }
