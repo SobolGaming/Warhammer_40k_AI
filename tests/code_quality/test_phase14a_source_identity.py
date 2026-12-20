@@ -317,7 +317,15 @@ def test_chaos_daemons_datasheet_runtime_does_not_construct_retired_source_ids()
 
 
 def test_chaos_daemons_runtime_sources_are_stable_ability_ids() -> None:
-    contribution = chaos_daemons_datasheets.runtime_contribution()
+    from warhammer40k_core.engine.faction_content.bundle import (
+        combine_runtime_content_contributions,
+    )
+
+    previous = chaos_daemons_datasheets.runtime_contribution()
+    contribution = combine_runtime_content_contributions(
+        contribution_id=previous.contribution_id,
+        contributions=(previous, chaos_daemons_datasheets.december_contribution()),
+    )
     source_ids = frozenset(
         (
             *(binding.source_id for binding in contribution.hit_roll_modifier_bindings),
@@ -334,6 +342,8 @@ def test_chaos_daemons_runtime_sources_are_stable_ability_ids() -> None:
         "f260c49b87bb07bc0e11c42aa8dcf6bdfffd5dab9e938742bab011d20a80a834"
         ":reverberating-summons"
     )
+    assert all(binding.source_id != sorcerer for binding in previous.hit_roll_modifier_bindings)
+    assert all(binding.source_id != bell for binding in previous.unit_destroyed_hook_bindings)
     assert tuple(
         binding.modifier_id
         for binding in contribution.hit_roll_modifier_bindings
