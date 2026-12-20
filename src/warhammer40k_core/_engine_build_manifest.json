@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:32bcda0d8bfe49b6aaa45426d6dd66af0925bd2d5cb8cd8f283a3988214f1e18",
-  "fingerprint": "32bcda0d8bfe49b6aaa45426d6dd66af0925bd2d5cb8cd8f283a3988214f1e18",
-  "resource_count": 3511,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0a6c9c223db5031b0eb2edd294b796912bdc7e2ce81bb944b99014f8f5886021",
+  "fingerprint": "0a6c9c223db5031b0eb2edd294b796912bdc7e2ce81bb944b99014f8f5886021",
+  "resource_count": 3512,
   "resources": [
     {
       "byte_length": 113,
@@ -2845,9 +2845,9 @@
       "sha256": "e23da1699ff27f3212bb451416baaf6ac6714ce8fe46afd2a0d3de585b3d0c3c"
     },
     {
-      "byte_length": 4224,
+      "byte_length": 4349,
       "path": "warhammer40k_core/engine/faction_content/catalog_generic_hooks.py",
-      "sha256": "28e5128d226926282e7eeda3c2147b6ebf8e986b6f0f2178323e4eb8899a90ba"
+      "sha256": "028ea2e43e51add4021ad8ab8983e1efd1edf8300a0275ea882bbc887d60484a"
     },
     {
       "byte_length": 9078,
@@ -10650,6 +10650,11 @@
       "sha256": "d38e9a521ed953404a4c72a15d19cc7ce87dc29884a12ec80ad4d755fbf918dc"
     },
     {
+      "byte_length": 4097,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/devoted.py",
+      "sha256": "3bacc472ff5af7ab6ca27e21a5efcf65db8b91f11ca1b475da27d24b4267c5ba"
+    },
+    {
       "byte_length": 2765,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/disciple.py",
       "sha256": "c225088bd43e78a16d551ff4b01aa8ec37a1c29dd4bd1e1c403c9c2bbe098bd9"
@@ -16140,9 +16145,9 @@
       "sha256": "d297bc92505c92de39f63d67de236c9ac981745f87bc63976c0e029b024808f0"
     },
     {
-      "byte_length": 80593,
+      "byte_length": 81633,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/blood-legions-catalog-v1008.json",
-      "sha256": "3a5907b31cc9b7200d62c5d22efcbc798dcafc0ca3ca20d78ff56a79a6afd3f4"
+      "sha256": "35bc4b5a8cb67575747736eba6e77a3c3c8d52f1bde9751eca7c3fe03bb091b2"
     },
     {
       "byte_length": 44320,
@@ -17322,7 +17327,7 @@
     {
       "byte_length": 6724,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_daemonkin_v1008.py",
-      "sha256": "d9e6570bf1893ab80b388cb6bd716436b71efbda7a9c7a1d43d2cdb0e20fb3dc"
+      "sha256": "0b20fc0cc3a4e9f153a1903934d57f68171273efcf7a25f196cfdc0849c02301"
     },
     {
       "byte_length": 22437,

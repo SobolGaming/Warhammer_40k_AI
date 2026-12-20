@@ -102,9 +102,14 @@ def weapon_modifiers(
     ability_indexes_by_player_id: Mapping[str, AbilityCatalogIndex],
     armies: tuple[ArmyDefinition, ...],
 ) -> tuple[WeaponProfileModifierBinding, ...]:
-    return catalog_conditional_leading_weapon_profile_bindings(
-        ability_indexes_by_player_id=ability_indexes_by_player_id,
-        armies=armies,
+    from .warhammer_40000_11th.world_eaters import devoted
+
+    return (
+        *catalog_conditional_leading_weapon_profile_bindings(
+            ability_indexes_by_player_id=ability_indexes_by_player_id,
+            armies=armies,
+        ),
+        *devoted.bindings(armies),
     )
 
 

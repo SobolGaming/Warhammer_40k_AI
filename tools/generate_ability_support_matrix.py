@@ -3843,6 +3843,20 @@ def _world_eaters_datasheet_tables(
             status = "Provisional native execution"
             evidence, gap = v995_datasheets[datasheet_id]
             catalog = "Admitted for the v995 loadout with development geometry."
+        elif datasheet_id == "000002632":
+            status = "Partial"
+            evidence = (
+                "Devoted to Destruction adds two attacks to each of the two equipped "
+                "melee weapons beyond the close combat weapon, including a retained "
+                "Fight after accepting Total Carnage."
+            )
+            gap = "Frenzy (execution unverified)"
+            catalog = "December Warband stock and melee swaps with provisional height."
+        elif datasheet_id == "000004104":
+            status = "Partial"
+            evidence = "Murderlust (Advance-and-Charge) with a completed charge and replay."
+            gap = _markdown_line_list(gaps)
+            catalog = "December Khorne Daemonkin opt-in muster. Blood Tithe remains unverified."
         elif datasheet_id == "000002634":
             status = "Partial"
             evidence = "Murder-forged Entity, Trail of Destruction and a Normal move."
