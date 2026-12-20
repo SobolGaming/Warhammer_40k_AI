@@ -147,3 +147,61 @@ def test_legion_review_covers_named_and_printed_damned_sources() -> None:
         "traitor-guardsmen-squad",
     }
     assert len(damned) + len(named) == len(audit.observations) == 20
+
+
+def test_december_runtime_sources_preserve_legacy_inventory() -> None:
+    from warhammer40k_core.engine.faction_content.bundle import (
+        combine_runtime_content_contributions,
+    )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
+        datasheets as chaos_daemons_datasheets,
+    )
+
+    previous = chaos_daemons_datasheets.runtime_contribution()
+    contribution = combine_runtime_content_contributions(
+        contribution_id=previous.contribution_id,
+        contributions=(previous, chaos_daemons_datasheets.december_contribution()),
+    )
+    source_ids = frozenset(
+        (
+            *(binding.source_id for binding in contribution.hit_roll_modifier_bindings),
+            *(binding.source_id for binding in contribution.movement_budget_modifier_bindings),
+            *(binding.source_id for binding in contribution.objective_control_modifier_bindings),
+            *(binding.source_id for binding in contribution.weapon_profile_modifier_bindings),
+            *(binding.source_id for binding in contribution.hook_bindings),
+        )
+    )
+
+    sorcerer = "40k-app:v1008:chaos-space-marines:sorcerer"
+    bell = (
+        "review:gw-2026-12-09:chaos-daemons:p66:"
+        "f260c49b87bb07bc0e11c42aa8dcf6bdfffd5dab9e938742bab011d20a80a834"
+        ":reverberating-summons"
+    )
+    assert all(binding.source_id != sorcerer for binding in previous.hit_roll_modifier_bindings)
+    assert all(binding.source_id != bell for binding in previous.unit_destroyed_hook_bindings)
+    assert tuple(
+        binding.modifier_id
+        for binding in contribution.hit_roll_modifier_bindings
+        if binding.source_id == sorcerer
+    ) == ("000000938:prescience",)
+    assert tuple(
+        binding.hook_id
+        for binding in contribution.unit_destroyed_hook_bindings
+        if binding.source_id == bell
+    ) == ("000001130:reverberating-summons",)
+    assert source_ids == frozenset(
+        {
+            chaos_daemons_datasheets.BLOODTHIRSTER_DAEMON_LORD_ABILITY_ID,
+            chaos_daemons_datasheets.BLOODTHIRSTER_RELENTLESS_CARNAGE_ABILITY_ID,
+            chaos_daemons_datasheets.SKARBRAND_RAGE_EMBODIED_ABILITY_ID,
+            chaos_daemons_datasheets.LORD_OF_CHANGE_DAEMON_LORD_ABILITY_ID,
+            chaos_daemons_datasheets.PLAGUEBEARERS_INFECTED_OUTBREAK_ABILITY_ID,
+            chaos_daemons_datasheets.KEEPER_DAEMON_LORD_SLAANESH_ABILITY_ID,
+            chaos_daemons_datasheets.ROTIGUS_DELUGE_ABILITY_ID,
+            chaos_daemons_datasheets.NURGLINGS_MISCHIEF_MAKERS_ABILITY_ID,
+            chaos_daemons_datasheets.POXBRINGER_FECULENT_DESPAIR_ABILITY_ID,
+            sorcerer,
+            bell,
+        }
+    )

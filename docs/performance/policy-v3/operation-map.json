@@ -52135,6 +52135,7 @@
         "tests/factions/chaos_daemons/unit/test_december_source_packages.py"
       ],
       "owners": [
+        "test_december_runtime_sources_preserve_legacy_inventory",
         "test_legion_review_covers_named_and_printed_damned_sources"
       ],
       "families": [],

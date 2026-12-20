@@ -317,15 +317,7 @@ def test_chaos_daemons_datasheet_runtime_does_not_construct_retired_source_ids()
 
 
 def test_chaos_daemons_runtime_sources_are_stable_ability_ids() -> None:
-    from warhammer40k_core.engine.faction_content.bundle import (
-        combine_runtime_content_contributions,
-    )
-
-    previous = chaos_daemons_datasheets.runtime_contribution()
-    contribution = combine_runtime_content_contributions(
-        contribution_id=previous.contribution_id,
-        contributions=(previous, chaos_daemons_datasheets.december_contribution()),
-    )
+    contribution = chaos_daemons_datasheets.runtime_contribution()
     source_ids = frozenset(
         (
             *(binding.source_id for binding in contribution.hit_roll_modifier_bindings),
@@ -336,24 +328,6 @@ def test_chaos_daemons_runtime_sources_are_stable_ability_ids() -> None:
         )
     )
 
-    sorcerer = "40k-app:v1008:chaos-space-marines:sorcerer"
-    bell = (
-        "review:gw-2026-12-09:chaos-daemons:p66:"
-        "f260c49b87bb07bc0e11c42aa8dcf6bdfffd5dab9e938742bab011d20a80a834"
-        ":reverberating-summons"
-    )
-    assert all(binding.source_id != sorcerer for binding in previous.hit_roll_modifier_bindings)
-    assert all(binding.source_id != bell for binding in previous.unit_destroyed_hook_bindings)
-    assert tuple(
-        binding.modifier_id
-        for binding in contribution.hit_roll_modifier_bindings
-        if binding.source_id == sorcerer
-    ) == ("000000938:prescience",)
-    assert tuple(
-        binding.hook_id
-        for binding in contribution.unit_destroyed_hook_bindings
-        if binding.source_id == bell
-    ) == ("000001130:reverberating-summons",)
     assert source_ids == frozenset(
         {
             chaos_daemons_datasheets.BLOODTHIRSTER_DAEMON_LORD_ABILITY_ID,
@@ -365,8 +339,6 @@ def test_chaos_daemons_runtime_sources_are_stable_ability_ids() -> None:
             chaos_daemons_datasheets.ROTIGUS_DELUGE_ABILITY_ID,
             chaos_daemons_datasheets.NURGLINGS_MISCHIEF_MAKERS_ABILITY_ID,
             chaos_daemons_datasheets.POXBRINGER_FECULENT_DESPAIR_ABILITY_ID,
-            sorcerer,
-            bell,
         }
     )
     assert not any(

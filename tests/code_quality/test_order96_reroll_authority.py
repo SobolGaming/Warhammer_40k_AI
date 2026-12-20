@@ -24,6 +24,8 @@ def test_every_engine_reroll_consumer_has_an_audited_authorizing_decision() -> N
         ("attack_sequence_dice_rerolls.py", "apply_source_backed_attack_dice_reroll_decision"),
         ("battle_shock_resolution.py", "apply_battle_shock_reroll_resolution_decision"),
         ("charge_roll_flow.py", "_apply_charge_roll_reroll_decision"),
+        # Rebuild the originating request and replay the recorded player choice.
+        ("completed_grant_rolls.py", "_validate_one"),
         (
             "faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
             "apply_component_result",
@@ -34,6 +36,8 @@ def test_every_engine_reroll_consumer_has_an_audited_authorizing_decision() -> N
         ("stratagems_core_handlers.py", "apply_command_reroll_decision"),
         ("surge_authority.py", "_validate_surge_granted_descriptor"),
         ("triggered_movement_selection.py", "apply_triggered_movement_distance_reroll_decision"),
+        # Shooting and Fight authenticate the recorded choice before continuation.
+        ("unit_grant_preparation.py", "resolve_commitment"),
     }
     observed: set[tuple[str, str]] = set()
     synthetic: set[tuple[str, str]] = set()
