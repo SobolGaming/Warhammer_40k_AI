@@ -6,8 +6,13 @@ from math import hypot
 import pytest
 
 from tests.epic_challenge_helpers import epic_proposal, submit_epic
+from tests.factions.chaos_daemons.december_formation import (
+    FORMATION_DECISIONS,
+    formation_model_scene,
+    formation_session,
+)
 from tests.factions.chaos_daemons.december_game import december_config
-from tests.phase15c_fight_order_helpers import fight_lifecycle
+from tests.phase15c_fight_order_helpers import compact_test_unit_poses
 from tests.support.section11_fixtures import choose
 from tests.support.section12_fixtures import decline_moves
 from warhammer40k_core.adapters.local_session import LocalGameSession
@@ -102,7 +107,7 @@ def _origin(*, guard_y: float | None = None) -> tuple[LocalGameSession, str]:
     if guard_y is not None:
         del positions["lord"]
         positions["guards"] = (5.5, guard_y)
-    from tests.phase15c_fight_order_helpers import compact_test_unit_poses
+    placements: dict[str, tuple[Pose, ...]] = {}
 
     for row in (*mash.units, *leg.units):
         pos = positions[row.selection.unit_selection_id]
@@ -114,7 +119,9 @@ def _origin(*, guard_y: float | None = None) -> tuple[LocalGameSession, str]:
         assert base.diameter_mm is not None
         radius = base.diameter_mm / 50.8
         count = 10 if row.selection.unit_selection_id == "guards" else 1
-        for pose in compact_test_unit_poses(origin=Pose.at(*pos), model_count=count):
+        poses = compact_test_unit_poses(origin=Pose.at(*pos), model_count=count)
+        placements[row.selection.unit_selection_id] = poses
+        for pose in poses:
             x, y = pose.position.x, pose.position.y
             assert radius < min(x, y, 44 - x, 60 - y)
             for f in config.mission_setup.terrain_features:
@@ -123,21 +130,17 @@ def _origin(*, guard_y: float | None = None) -> tuple[LocalGameSession, str]:
                 assert hypot(max(0, dx), max(0, dy)) > radius
     from warhammer40k_core.engine.phase import BattlePhase
 
-    life, units = fight_lifecycle(
+    life, units = formation_model_scene(
         battle_phase=BattlePhase.SHOOTING if guard_y is not None else BattlePhase.FIGHT,
         config=config,
-        game_id=config.game_id,
-        alpha_unit_ids=(),
-        enemy_unit_ids=(),
-        origins={k: Pose.at(*v) for k, v in positions.items()},
-        record_deployment=True,
+        poses=placements,
         turn_player_id="player-a" if guard_y is not None else "player-b",
     )
     state = life.state
     assert state is not None
     assert all(a.roster_legality_report.is_legal for a in state.army_definitions)
     if guard_y is not None:
-        return LocalGameSession(lifecycle=life), units["guards"].own_models[0].model_instance_id
+        return formation_session(life), units["guards"].own_models[0].model_instance_id
     geo = {
         k: placed_alive_geometry_models_for_rules_unit(
             state=state, unit_instance_id=u.unit_instance_id
@@ -146,15 +149,21 @@ def _origin(*, guard_y: float | None = None) -> tuple[LocalGameSession, str]:
     }
     assert 0 < geo["lord"].range_to(geo["guo"]) < 1 < geo["belakor"].range_to(geo["guo"])
     assert state.command_point_total("player-b") == 0
-    return LocalGameSession(lifecycle=life), units["lord"].own_models[0].model_instance_id
+    return formation_session(life), units["lord"].own_models[0].model_instance_id
 
 
 def test_shadow_legion_tactical_leader_epic_challenge() -> None:
     s, model = _origin()
+    assert s.decision_record_count() == FORMATION_DECISIONS
     r = decline_moves(s)
     assert r.actor_id == "player-b"
     assert r.decision_type == "select_fight_activation"
     choose(s, "fight:normal:army-beta:lord", result_id="choose-ordinary-lord")
+    r = decline_moves(s)
+    assert r.actor_id == "player-b"
+    assert r.decision_type == "select_fight_unit_grant"
+    assert "Make a Dark Pact" in {option.label for option in r.options}
+    choose(s, "decline_fight_unit_grant", result_id="lord-declines-pact")
     r = decline_moves(s)
     assert r.actor_id == "player-b"
     assert r.decision_type == "submit_stratagem_target_proposal"
@@ -178,7 +187,7 @@ def test_shadow_legion_tactical_leader_epic_challenge() -> None:
     assert cold.to_persistence_payload() == saved
     replay = ReplayRunner.from_payload(cold.replay_artifact(artifact_id="legion-epic")).run()
     assert replay.reproduced_exactly
-    assert replay.reproduced_decision_count == s.decision_record_count() > 0
+    assert replay.reproduced_decision_count == s.decision_record_count() - FORMATION_DECISIONS == 6
 
 
 @pytest.mark.parametrize(("guard_y", "in_range"), [(50.7, True), (56.0, False)])

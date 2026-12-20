@@ -34,18 +34,18 @@ from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner, replay
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 
 PINS = {
-    "fight-pending": "dbfcb550912e4c8815e530a2ec7a2f8ec27a5292ec10b54bf35d5aaa2e7985f1",
-    "shoot-pending": "4b59cfec2eebd86a8f7cae5986f8c9cbc661ff416c890142be459cd893869cf3",
-    "before-88": "e881203c33579c13721ad0bf69474c7eabbb1701a70d3c9b45350e322bad623c",
-    "complete": "c64f6081be74f6d3cb23524c700bd5cce93eb99a9c49d4fbcbf86213788e75c6",
-    "fight-window": "995462f568359ad5641079fd3f271993f99ca83fa463b279b03431f0985a48b6",
-    "fight-rolled": "41d855a83769fe1844b6feae0328209167c649f2a5706a0eb1780a73332a6ede",
-    "opening": "f1ae06472ca67d0024fa3295a592769629e2c127423ea9a1d2d24226f33bb939",
-    "up-before": "8b43614ccf845138168af945cb4ceea2536badcd3a7c864844bfdb40ac6f8667",
-    "up-pending": "5e49b5f8da30bf56276820f0f1f948bebea622cfa54375273c98dcdee955309f",
-    "down-3": "0e72f96e194fe0369c05d60123287bfdde9bf2b01a21ee9a01c8943a0c92c796",
-    "up-after": "940d0f9bf41e0c69a9e0995ccb1d9c9644b9a0954fa3e7112e4eb93bf6696853",
-    "decline": "b11342eb8c29f34237f81403974755471f73d0d698505007847c972cdc7086c9",
+    "fight-pending": "ca4ca3ae2a54d0f03b388306df19832249a86c16445de4de0b6dadc9f534e57b",
+    "shoot-pending": "59dabb268280b3b671eb6690fe6e687e289581a02f2c9a5101fc61cc76b7885f",
+    "before-88": "39ab4390597f35866776026d240180f46ded1d5f1066e1f09562761ba02dd162",
+    "complete": "c2605b3cd65f4256f2f12f9f674b5665ef974eaea0a4c2ad24553ddee08ce5a4",
+    "fight-window": "c654e382dcb3764ef03df074feba3e8a3ceeb4b7c39604e94432b6af7e35b1fa",
+    "fight-rolled": "d7a51d91afa6e0b698e03a23c63fd5c0cb5103434295ea46ec3bf044da5f81e4",
+    "opening": "b2c083242df5f8385bb83c7d14ed986b3e072f60f9df9051020f584504696e17",
+    "up-before": "d5d0071db8e9351a2ee42ecdf5ed226706f15400916411ad90c2d861ab9dae00",
+    "up-pending": "b23a00af236f2b3c9ff780bb8fa697573d015bbd59338623d6da9642a59515fa",
+    "down-3": "5e190e469916b39c4cb22fd4fc9e677b70b470038e478342d6b6b976eaf81f39",
+    "up-after": "6e1a6e81a902e0c1a89fcdee41e0ecbf0e61cfbac08f5ca7cfd8d571e14a6c02",
+    "decline": "bf65ad43d669e52644f75a50bcbc5410d649d44af3d6531eb61198b9d28b3abb",
 }
 ROOT = Path(__file__).with_name("faith_cases")
 
@@ -328,10 +328,10 @@ def no_optional_permission(life: GameLifecycle, uid: str) -> None:
 @pytest.mark.parametrize(
     ("start", "window", "end", "first", "after", "accept"),
     [
-        ("shoot-pending", "opening", "down-3", 9, 5, True),
-        ("up-before", "up-pending", "up-after", 3, 7, True),
-        ("shoot-pending", "opening", "decline", 9, 9, False),
-        ("fight-pending", "fight-window", "fight-rolled", 5, 10, True),
+        ("shoot-pending", "opening", "down-3", 7, 3, True),
+        ("up-before", "up-pending", "up-after", 3, 6, True),
+        ("shoot-pending", "opening", "decline", 7, 7, False),
+        ("fight-pending", "fight-window", "fight-rolled", 2, 9, True),
     ],
 )
 def test_pledge(start: str, window: str, end: str, first: int, after: int, accept: bool) -> None:
@@ -639,14 +639,14 @@ def test_forward_audit_windows() -> None:
 # Frozen b8b30d31 history digests, including neutral events and all decision tokens.
 _PREVIOUS_HISTORIES: dict[str, list[str | int]] = {
     "fight-rolled": [
-        "3d67880e5ace10a22794be21ccd93d712d7639498ab39e2d26ed76e4c1d074c5",
+        "922a1a7579fca62c81f7941f9166366516cc92c3aa8d121236a0b45b0635d778",
         6,
         373,
         369,
     ],
-    "down-3": ["f8f717bd61f60ba43f50b1f9dfa5b8c11286b5ae61c3ebb0c4b8798434f1dc37", 5, 309, 303],
-    "decline": ["81f7d8fc3522160295ae6d6d3c61d04129f739905feaaa01b0b7801e110f989c", 2, 277, 279],
-    "up-after": ["8d6b1f4b6984e5a1275bfeab5b1e564d0db1a37fdd2e656b20b88db4ba66c8fc", 4, 278, 280],
+    "down-3": ["5780261a1b31d7fdfa028083c5f386e07064d533f1a7c1042588f293db87776a", 5, 309, 303],
+    "decline": ["fef06716d94397c1a34b87b2983a4176e59beca974b3899f139cb612c3f88f1a", 2, 277, 279],
+    "up-after": ["22d8a669c809eb4bdced7debcecdc1b4220f467757143d99160109ed18a47b55", 4, 278, 280],
 }
 
 
