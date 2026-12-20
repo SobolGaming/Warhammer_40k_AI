@@ -68,6 +68,16 @@ PAGES = "2b963dfd4d7e554fd911c3c5f38cb8c2b7e5b5d068b5059eb3a56faf21b12f22"
 HEIGHTS = "2a69c56e1084b104d39f73e3a5a62e5e4949a239cb50ab25f71e376a617e5648"
 PDF = "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c"
 OWNER = "faction-app:blood-legions"
+_COMPILED_CARDS = {
+    ("000004104", "Murderlust"): (
+        "skarbrand",
+        "b6e3b12da4e491ec3326ab6e35abbb6802bd56dd9da1732caa4a854d074532cd",
+    ),
+    ("000004107", "Brass Stampede"): (
+        "bloodcrushers",
+        "108ca66c84bb4b3785f7c48f51abaac288aac5694e9bea5a3f42d6dfda8aa01c",
+    ),
+}
 
 
 # December Companion v1.4 p. 93. Never inherit the historical 52 mm minor axis.
@@ -394,14 +404,15 @@ def _abilities(
             parts = block.strip().split("\n\n")
             for name, body in zip(parts[::2], parts[1::2], strict=True):
                 payload: CatalogJsonObject | None = None
-                if stock.uid == "000004107" and name == "Brass Stampede":
+                pin = _COMPILED_CARDS.get((stock.uid, name))
+                if pin is not None:
+                    slug, capture = pin
                     if (
                         kind is not CatalogAbilitySourceKind.DATASHEET
-                        or card.source_id != f"{OWNER}:datasheet:bloodcrushers"
-                        or card.capture_sha256
-                        != "108ca66c84bb4b3785f7c48f51abaac288aac5694e9bea5a3f42d6dfda8aa01c"
+                        or card.source_id != f"{OWNER}:datasheet:{slug}"
+                        or card.capture_sha256 != capture
                     ):
-                        raise ValueError("Review the Blood Legions Brass Stampede source.")
+                        raise ValueError(f"Review the Blood Legions {name} source.")
                     rule = compile_normalized_rule_text(
                         source_id=card.source_id,
                         normalized_text=body,
@@ -413,7 +424,7 @@ def _abilities(
                         or len(rule.clauses) != 1
                         or not rule.clauses[0].is_supported
                     ):
-                        raise ValueError("Review the compiled Brass Stampede clause.")
+                        raise ValueError(f"Review the compiled {name} clause.")
                     payload = cast(CatalogJsonObject, rule.to_payload())
                 grants.append(
                     DatasheetAbilityDescriptor(

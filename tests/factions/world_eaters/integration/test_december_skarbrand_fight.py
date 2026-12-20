@@ -1,4 +1,4 @@
-"""Skarbrand's two melee modes fork the same seven-wound Fight checkpoint."""
+"""December Skarbrand in a witnessed Advance and two damaged Fight modes."""
 
 from dataclasses import replace
 
@@ -103,7 +103,7 @@ def _request(catalog: ArmyCatalog, player: str, *, ally: bool) -> ArmyMusterRequ
     )
 
 
-def _fight() -> LocalGameSession:
+def _checkpoint(phase: BattlePhase, coords: dict[str, tuple[float, float]]) -> GameLifecycle:
     catalog, geometry = prices.roster_catalog("berzerkers", detachment_id="khorne-daemonkin")
     requests = (_request(catalog, "owner", ally=True), _request(catalog, "opponent", ally=False))
     layout = "reconnaissance-vs-reconnaissance-layout-3"
@@ -144,8 +144,6 @@ def _fight() -> LocalGameSession:
     state = lc.state
     assert state is not None
 
-    # The two 100 mm bases are within engagement range. The friendly Warlord stays clear.
-    coords = {TARGET: (20.4, 22), "owner:warlord": (37, 43), ATTACKER: (16, 22)}
     placed: list[PlacedArmy] = []
     for req in requests:
         army = muster_army(catalog=catalog, request=req, model_geometries=geometry)
@@ -174,12 +172,25 @@ def _fight() -> LocalGameSession:
     )
     state.stage = GameLifecycleStage.BATTLE
     state.setup_step_index = None
-    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
+    state.battle_phase_index = state.battle_phase_sequence.index(phase)
     state.battle_round = 1
     state.active_player_id = "owner"
     record_current_battlefield_placements_for_fixture(state, decisions=lc.decision_controller)
     record_primary_turn_start_evidence_for_fixture(state, decisions=lc.decision_controller)
 
+    return lc
+
+
+def _fight() -> LocalGameSession:
+    # The two 100 mm bases are within engagement range. The friendly Warlord stays clear.
+    coords: dict[str, tuple[float, float]] = {
+        TARGET: (20.4, 22),
+        "owner:warlord": (37, 43),
+        ATTACKER: (16, 22),
+    }
+    lc = _checkpoint(BattlePhase.FIGHT, coords)
+    state = lc.state
+    assert state is not None
     assert current_physically_engaged_enemy_rules_unit_ids(
         state=state, unit_instance_id=ATTACKER
     ) == (TARGET,)
@@ -334,4 +345,84 @@ def _assert_mode(game: LocalGameSession, mode: str, base: int, stats: str) -> No
         assert payload["weapon_profile_id"] == profile
         assert payload["skipped"] is False
         assert isinstance(payload["unmodified_roll"], int)
+    assert_exact_replay(game)
+
+
+def test_murderlust_after_witnessed_advance() -> None:
+    from tests.charge_distance_helpers import select_targets
+    from tests.support.section09_fixtures import propose
+    from tests.support.section11_fixtures import begin, choose, witness
+    from tests.support.section11_fixtures import propose as charge
+
+    (card,) = (o for o in pact.source_audit().observations if o.source_id == SOURCE)
+    assert card.app_version == "1008"
+    assert card.capture_sha256 == "b6e3b12da4e491ec3326ab6e35abbb6802bd56dd9da1732caa4a854d074532cd"
+    assert (
+        "Murderlust\n\nThis unit is eligible to declare a charge in a turn in which it Advanced."
+        in card.operative_text
+    )
+    # Both 100 mm owner models finish equally close to the same enemy.
+    # Keep both Advances outside Engagement Range and charge directly forward.
+    control = "owner:warlord"
+    lc = _checkpoint(
+        BattlePhase.MOVEMENT, {TARGET: (24, 22), control: (24, 14.8), ATTACKER: (16.8, 22)}
+    )
+    game = session_from_casualty_checkpoint(GameLifecycle.from_payload(lc.to_payload()))
+    state = game.lifecycle.state
+    assert state is not None
+    army = state.army_definition_for_player("owner")
+    assert army is not None
+    assert all(a.roster_legality_report.is_legal for a in state.army_definitions)
+    q = begin(game)
+    for uid, end in ((ATTACKER, Pose.at(17.8, 22)), (control, Pose.at(24, 15.8))):
+        assert q.decision_type == "select_movement_unit"
+        action = choose(game, uid, result_id=uid + ":select")
+        assert action.decision_type == "select_movement_action"
+        movement = choose(game, "advance", result_id=uid + ":advance")
+        assert movement.decision_type == "submit_movement_proposal"
+        status = propose(
+            game, movement, army.source_unit_by_id(uid), (end,), result_id=uid + ":path"
+        )
+        assert status.status_kind is not LifecycleStatusKind.INVALID, status.message
+        q = begin(game)
+    state = game.lifecycle.state
+    assert state is not None
+    advanced = {row.unit_instance_id: row for row in state.advanced_unit_states}
+    assert set(advanced) == {control, ATTACKER}
+    assert not advanced[control].can_declare_charge
+    assert not advanced[ATTACKER].can_shoot
+    assert advanced[ATTACKER].can_declare_charge
+    (receipt,) = events(game, "advance_eligibility_hooks_resolved")
+    assert receipt["unit_instance_id"] == ATTACKER
+    assert receipt["result_id"] == ATTACKER + ":path"
+    grants = receipt["grants"]
+    assert isinstance(grants, list)
+    (grant,) = grants
+    assert isinstance(grant, dict)
+    assert grant["hook_id"] == "catalog-ir:can-advance-and-charge"
+    evidence = grant["replay_payload"]
+    assert isinstance(evidence, dict)
+    assert evidence["ability_ids"] == [SHEET + ":murderlust"]
+    assert evidence["source_rule_ids"] == [SOURCE]
+    assert q.decision_type == "select_charging_unit"
+    assert {x.option_id for x in q.options} == {"complete_charge_phase", ATTACKER}
+    checkpoint = game.to_persistence_payload()
+    game = LocalGameSession.from_persistence_payload(checkpoint)
+    assert game.to_persistence_payload() == checkpoint
+    targets = choose(game, ATTACKER)
+    (roll,) = events(game, "charge_roll_resolved")
+    assert roll["reachable_target_unit_instance_ids"] == [TARGET]
+    assert roll["charge_move_available"] is True
+    move = select_targets(game, targets, (TARGET,))
+    assert move.decision_type == "submit_movement_proposal"
+    restored = game.lifecycle.state
+    assert restored is not None
+    result = charge(game, ATTACKER, (TARGET,), witness(restored, ATTACKER, 2.2))
+    assert result.status_kind is not LifecycleStatusKind.INVALID, result.message
+    (completed,) = events(game, "charge_move_completed")
+    assert completed["unit_instance_id"] == ATTACKER
+    assert game.lifecycle.state is not None
+    assert current_physically_engaged_enemy_rules_unit_ids(
+        state=game.lifecycle.state, unit_instance_id=ATTACKER
+    ) == (TARGET,)
     assert_exact_replay(game)

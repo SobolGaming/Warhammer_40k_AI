@@ -525,7 +525,14 @@ def test_world_eaters_document_uses_supplied_component_evidence(
     assert readiness == "Partial"
     assert "Murderlust (Advance-and-Charge)" in supported
     assert "Rage Embodied (Aura) (compiled IR, execution unverified)" in gaps
-    assert "Khorne Daemonkin mustering unverified" in catalog
+    assert "December Khorne Daemonkin opt-in muster" in catalog
+    assert "Blood Tithe remains unverified" in catalog
+    _, readiness, supported, gaps, catalog = with_catalog["Helbrute"]
+    assert readiness == "Partial"
+    assert "Devoted to Destruction adds two attacks" in supported
+    assert "retained Fight after accepting Total Carnage" in supported
+    assert gaps == "Frenzy (execution unverified)"
+    assert "December Warband stock and melee swaps" in catalog
     assert not re.search(r"\b\d{9}\b", with_evidence)
 
 

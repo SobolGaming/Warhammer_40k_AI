@@ -50198,14 +50198,54 @@
       "mandatory": true,
       "sensitive": false
     },
+    "queue7-december-weapon-modifier-composition": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/catalog_generic_hooks.py"
+      ],
+      "owners": [
+        "weapon_modifiers"
+      ],
+      "families": [
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-december-devoted": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/devoted.py"
+      ],
+      "owners": [
+        "@module",
+        "_eligible",
+        "_modify",
+        "bindings"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
     "queue7-december-helbrute-fight-proof": {
       "paths": [
         "tests/factions/world_eaters/integration/test_december_helbrute_fight.py"
       ],
       "owners": [
         "@module",
+        "_check_devoted",
+        "_declare_weapon",
         "_duel",
+        "_fist_and_hammer",
         "_request",
+        "test_devoted_physical_weapons_and_owner",
+        "test_devoted_to_destruction_commits_only_the_chosen_weapon",
+        "test_retained_devoted",
         "test_stock_multi_melta_half_range",
         "test_stock_walkers_exchange_close_combat_attacks"
       ],
@@ -50248,10 +50288,12 @@
       "owners": [
         "@module",
         "_assert_mode",
+        "_checkpoint",
         "_declare",
         "_fight",
         "_request",
         "pre_activation",
+        "test_murderlust_after_witnessed_advance",
         "test_skarbrand_damaged_strike_budget_and_replay",
         "test_skarbrand_damaged_sweep_budget_and_replay"
       ],

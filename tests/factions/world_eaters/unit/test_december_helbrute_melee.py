@@ -7,6 +7,7 @@ import pytest
 from warhammer40k_core.core.dice import DiceExpression
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest, WarlordSelection, muster_army
 from warhammer40k_core.engine.army_points import ArmyPointsError, calculate_mfm_army_points
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters import devoted
 from warhammer40k_core.engine.list_validation import (
     BattleSize,
     DetachmentSelection,
@@ -106,9 +107,13 @@ def test_helbrute_melee_replacements(name: str) -> None:
         source.HAMMER: (6, 4, 14, -3, None, DiceExpression(1, 6, 1)),
         source.SCOURGE: (10, 3, 7, -1, 2, None),
     }
+    single = muster_army(catalog=catalog, request=request(left), model_geometries=geometry)
+    assert not devoted.bindings((single,))
     for right in (fist, hammer, scourge):
         army = muster_army(catalog=catalog, request=request(left, right), model_geometries=geometry)
         assert army.roster_legality_report.is_legal
+        (binding,) = devoted.bindings((army,))
+        assert binding.source_id == "000002632:devoted-to-destruction"
         (actor,) = army.source_unit_by_id("side:walker").own_models
         assert actor.is_alive
         assert sorted(actor.wargear_ids) == sorted(
