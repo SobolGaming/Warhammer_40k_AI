@@ -51813,6 +51813,21 @@
       "sensitive": true,
       "mandatory": true
     },
+    "daemons-shadow-fixture-formation-setup": {
+      "paths": [
+        "tests/formation_setup_helpers.py"
+      ],
+      "owners": [
+        "@module",
+        "through_formations",
+        "with_formations"
+      ],
+      "families": [
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
     "daemons-shadow-v1008-fixture-december-formation": {
       "paths": [
         "tests/factions/chaos_daemons/december_formation.py"
