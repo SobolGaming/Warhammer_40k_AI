@@ -9,7 +9,9 @@ from typing import cast
 
 import pytest
 
+from tests.formation_setup_helpers import through_formations
 from tests.generic_modifier_helpers import generic_effect
+from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.phase15c_fight_order_helpers import (
     fight_config,
     record_fights_first_effect,
@@ -43,16 +45,9 @@ from warhammer40k_core.ai.runner import (
     RunnerError,
 )
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
-from warhammer40k_core.engine.army_mustering import muster_army
-from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.effects import EffectExpiration
 from warhammer40k_core.engine.event_log import JsonValue, canonical_json
 from warhammer40k_core.engine.fight_order import FIGHTS_FIRST_EFFECT_KIND
-from warhammer40k_core.engine.game_state import (
-    GameState,
-    SecondaryMissionChoice,
-    SecondaryMissionMode,
-)
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage, LifecycleStatusKind
 from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
@@ -117,12 +112,10 @@ def _fight_session(
             descriptor_version="stage3-profile-fixture",
         ),
     )
-    armies = tuple(
-        muster_army(
-            catalog=config.army_catalog, request=request, model_geometries=config.model_geometries
-        )
-        for request in config.army_muster_requests
-    )
+    prefix = through_formations(config)
+    state = prefix.state
+    assert state is not None
+    armies = tuple(state.army_definitions)
     mission = config.mission_setup
     assert mission is not None
     battlefield = create_deterministic_battlefield_scenario(
@@ -131,30 +124,27 @@ def _fight_session(
         battlefield_width_inches=mission.battlefield_width_inches,
         battlefield_depth_inches=mission.battlefield_depth_inches,
     ).battlefield_state
-    state = GameState.from_config(config)
+    from warhammer40k_core.engine.army_mustering import ArmyDefinition
+
+    updated_armies: list[ArmyDefinition] = []
     for army, placement in zip(armies, ((Pose.at(20, 20),), poses), strict=True):
         (unit,) = army.units
         if wounded and army.player_id == DEFENDER:
             (model,) = unit.own_models
             unit = replace(unit, own_models=(replace(model, wounds_remaining=1),))
             army = replace(army, units=(unit,))
-        state.record_army_definition(army)
+        updated_armies.append(army)
         battlefield = battlefield.with_unit_placement(
             unit_placement_at(unit, army_id=army.army_id, player_id=army.player_id, poses=placement)
         )
-    state.record_battlefield_state(battlefield)
+    state.replace_army_definitions(updated_armies)
+    state.replace_battlefield_state(battlefield)
     state.stage = GameLifecycleStage.BATTLE
     state.setup_step_index = None
     state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
     state.battle_round = 1
     state.active_player_id = ACTOR
-    for player in state.player_ids:
-        state.record_secondary_mission_choice(
-            SecondaryMissionChoice(
-                player, SecondaryMissionMode.FIXED, ("assassination", "bring_it_down")
-            )
-        )
-    decisions = DecisionController()
+    decisions = prefix.decision_controller
     record_current_battlefield_placements_for_fixture(state, decisions=decisions)
     record_primary_turn_start_evidence_for_fixture(state, decisions=decisions)
     record_fights_first_effect(
@@ -178,7 +168,7 @@ def _fight_session(
                 ),
             )
         )
-    return LocalGameSession(
+    return session_from_casualty_checkpoint(
         GameLifecycle.from_payload(
             {
                 "config": config.to_payload(),

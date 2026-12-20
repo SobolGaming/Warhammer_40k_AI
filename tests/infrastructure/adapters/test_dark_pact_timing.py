@@ -28,7 +28,6 @@ from warhammer40k_core.core.faction_aliases import (
 )
 from warhammer40k_core.core.ruleset_descriptor import FightTypeKind
 from warhammer40k_core.core.weapon_profiles import WeaponKeyword
-from warhammer40k_core.engine.battle_formation_hooks import BattleFormationRequestContext
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.damage_allocation import FeelNoPainSource
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
@@ -46,9 +45,7 @@ from warhammer40k_core.engine.fight_resolution import MeleeDeclarationProposalRe
 from warhammer40k_core.engine.list_validation import AttachmentDeclaration
 from warhammer40k_core.engine.phase import (
     BattlePhase,
-    GameLifecycleStage,
     LifecycleStatusKind,
-    SetupStep,
 )
 from warhammer40k_core.engine.phases.movement import MovementPhaseState
 from warhammer40k_core.engine.phases.shooting_model import COMPLETE_SHOOTING_PHASE_OPTION_ID
@@ -130,23 +127,8 @@ def _session(
         charge_fights_first_unit_keys=("attacker",) if phase is BattlePhase.FIGHT else (),
         battle_phase=phase,
         record_deployment=True,
+        prepare_formations=detachment == "shadow-legion",
     )
-    bundle = lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
-    if detachment == "shadow-legion":
-        state = lifecycle.state
-        assert state is not None
-        state.stage = GameLifecycleStage.SETUP
-        state.setup_step_index = state.setup_sequence.index(SetupStep.DECLARE_BATTLE_FORMATIONS)
-        formation = BattleFormationRequestContext(
-            state=state,
-            decisions=lifecycle.decision_controller,
-            config=config,
-        )
-        for binding in bundle.battle_formation_hook_registry.all_bindings():
-            if binding.request_handler is not None:
-                assert binding.request_handler(formation) is None
-        state.setup_step_index = None
-        state.stage = GameLifecycleStage.BATTLE
     special = next(
         model
         for model in units["attacker"].own_models

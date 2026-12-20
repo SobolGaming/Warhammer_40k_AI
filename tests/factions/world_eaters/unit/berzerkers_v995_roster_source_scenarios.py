@@ -270,6 +270,12 @@ def exercise_punish_the_craven_native_fall_back(
     if seed is not None:
         state.private_rng_seed = fixture_private_rng_seed(f"craven-heavy:{seed}")
         config = replace(config, private_rng_seed=state.private_rng_seed)
+    from tests.formation_setup_helpers import through_formations
+
+    prefix = through_formations(config) if variant == "cavalcade" else None
+    if prefix is not None:
+        state = prefix.state
+        assert state is not None
     state.stage = GameLifecycleStage.BATTLE
     state.setup_step_index = None
     state.battle_round = 1
@@ -303,8 +309,13 @@ def exercise_punish_the_craven_native_fall_back(
                 for request in config.army_muster_requests
             ),
         )
+    from warhammer40k_core.engine.decision_controller import DecisionController
+
     lifecycle = GameLifecycle(
         state=state,
+        decision_controller=prefix.decision_controller
+        if prefix is not None
+        else DecisionController(),
         _config=config,
         _movement_phase_handler=MovementPhaseHandler(
             ruleset_descriptor=config.ruleset_descriptor, army_catalog=config.army_catalog
@@ -587,6 +598,10 @@ def exercise_punish_the_craven_native_fall_back(
     request = status.decision_request
     assert request is not None
     assert request.actor_id == "player-b"
+    if prefix is not None:
+        from tests.order130_helpers import session_from_casualty_checkpoint
+
+        session = session_from_casualty_checkpoint(lifecycle)
     # Validate the captured initial lifecycle through production replay ingress.
     session.replay_artifact(artifact_id="punish-the-craven-preflight")
     status = session.submit_option(
