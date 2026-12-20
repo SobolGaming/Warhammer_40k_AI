@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ecbb8e56f905a809dfd12c3015801d7df7759829318040afef266670e88c0654",
-  "fingerprint": "ecbb8e56f905a809dfd12c3015801d7df7759829318040afef266670e88c0654",
-  "resource_count": 3545,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:375e2f8a050c63ce64873c7e25ac2f8f568b12faffeeeff0a3ea11be19f04528",
+  "fingerprint": "375e2f8a050c63ce64873c7e25ac2f8f568b12faffeeeff0a3ea11be19f04528",
+  "resource_count": 3546,
   "resources": [
     {
       "byte_length": 113,
@@ -5335,6 +5335,11 @@
       "sha256": "97ecdfca751546067243f10a6c8cc481bb3c61ea084fa89d4524b5a0945902df"
     },
     {
+      "byte_length": 14309,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/epidemius.py",
+      "sha256": "c28f2807cf02e88c494c9c282ff1346474d99ee5bcbbfcb8382fff35914282b6"
+    },
+    {
       "byte_length": 5300,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/fight_end_sequencing.py",
       "sha256": "64e6c971393045d2234f515ea946411640ed3974bf7b727d877c7cebe1d83504"
@@ -8075,9 +8080,9 @@
       "sha256": "e10f7e36663e27e11fb2f3fefeaa93324185cb26047adddcc0a428de4c07f63b"
     },
     {
-      "byte_length": 5482,
+      "byte_length": 5665,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py",
-      "sha256": "ddbd08726725e319c5377da373463ff5ceae45bf05b731b425c9db01626c8a5a"
+      "sha256": "74055394c12ac3297cddc28029f34518a68d4f3a25fb3887b11ee0f290a629a3"
     },
     {
       "byte_length": 172,

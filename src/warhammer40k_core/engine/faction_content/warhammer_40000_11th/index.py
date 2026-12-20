@@ -74,7 +74,11 @@ def candidate_runtime_content(
         source_package_id
         == mfm_2026_12.faction_package().source_catalog.package_id.stable_identity()
     ):
+        from .chaos_daemons import epidemius
+
         contributions = _december_daemons(contributions)
+        if epidemius.DATASHEET in selected_datasheet_ids:
+            contributions = (*contributions, epidemius.runtime_contribution())
         if chaos_daemons_december.PRINCE_ID in selected_datasheet_ids:
             from .chaos_daemons.selected_shooter_stealth import prince_contribution
 
