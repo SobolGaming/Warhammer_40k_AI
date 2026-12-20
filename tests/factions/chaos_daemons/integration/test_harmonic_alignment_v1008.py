@@ -8,7 +8,8 @@ from tests.factions.chaos_daemons.december_formation import (
     formation_model_scene,
     formation_session,
 )
-from tests.factions.chaos_daemons.december_game import december_config, events, exact_restore
+from tests.factions.chaos_daemons.december_game import events
+from tests.factions.chaos_daemons.enrapturess import assert_replay, enrapturess_config, resume
 from tests.order83_revival_helpers import revival_proposal
 from tests.support.section02_consumers import payload_object
 from tests.support.section04_fixtures import weapon_rows
@@ -19,84 +20,20 @@ from warhammer40k_core.engine import command_bodyguard_revival as revival
 from warhammer40k_core.engine.battlefield_state import ModelPlacement
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
-from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.healing import healing_effect_from_request
-from warhammer40k_core.engine.list_validation import AttachmentDeclaration, UnitMusterSelection
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
-from warhammer40k_core.engine.player_army_list import (
-    PlayerArmyListUnit,
-    army_muster_request_from_player_army_list,
-    player_army_list_from_json_bytes,
-)
-from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.stratagems import stratagem_decline_payload
-from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.geometry.pose import Pose
-from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12 as prices
 
-PROFILE = "000001589:infernal-enrapturess"
 RULE = "000001589:harmonic-alignment"
 ATTACHED = "attached-unit:army-alpha:claws"
-
-
-def _unit(key: str, points: int, *profiles: tuple[str, int]) -> PlayerArmyListUnit:
-    return PlayerArmyListUnit(
-        declared_points=points,
-        selection=UnitMusterSelection(
-            unit_selection_id=key,
-            datasheet_id=profiles[0][0].split(":")[0],
-            model_profile_selections=tuple(ModelProfileSelection(p, n) for p, n in profiles),
-        ),
-    )
-
-
-def _config(attached: bool, seed: str) -> GameConfig:
-    base = december_config()
-    original = player_army_list_from_json_bytes(prices.roster_bytes("monster-mash"))
-    cavalry = player_army_list_from_json_bytes(
-        prices.roster_bytes("cavalcade-shadow-bloodthirster")
-    )
-    assert original.warlord_selection
-    leader = _unit("harp", 60, (PROFILE, 1))
-    guard = _unit("claws", 90, ("000001142:alluress", 1), ("000001142:daemonettes", 9))
-    (monster,) = (u for u in cavalry.units if u.selection.unit_selection_id == "belakor")
-    enemies = (monster,)
-    ours = replace(
-        original,
-        units=(leader, guard),
-        declared_total_points=150,
-        detachment_selection=replace(original.detachment_selection, enhancement_ids=()),
-        enhancement_assignments=(),
-        attachment_declarations=(AttachmentDeclaration("harp", "claws"),) if attached else (),
-        warlord_selection=replace(
-            original.warlord_selection, unit_selection_id="harp", model_profile_id=PROFILE
-        ),
-    )
-    theirs = replace(
-        cavalry,
-        units=enemies,
-        declared_total_points=sum(u.declared_points for u in enemies),
-        detachment_selection=replace(cavalry.detachment_selection, enhancement_ids=()),
-        enhancement_assignments=(),
-        attachment_declarations=(),
-    )
-    requests = tuple(
-        army_muster_request_from_player_army_list(
-            catalog=base.army_catalog, army_list=roster, army_id=aid, player_id=pid
-        )
-        for roster, aid, pid in (
-            (ours, "army-alpha", "player-a"),
-            (theirs, "army-beta", "player-b"),
-        )
-    )
-    return replace(base, private_rng_seed=seed * 32, army_muster_requests=requests)
 
 
 def _open(
     attached: bool = True, shoot: bool = True, *, seed: str = "01"
 ) -> tuple[LocalGameSession, dict[str, ModelPlacement]]:
     life, units = formation_model_scene(
-        config=_config(attached, seed),
+        config=enrapturess_config(attached=attached, seed=seed),
         poses={
             "harp": (Pose.at(25, 55),),
             "claws": tuple(Pose.at(27 + i * 1.1, y) for y in (55, 56.06) for i in range(5)),
@@ -156,23 +93,6 @@ def _open(
     raise AssertionError("Missing Command or Movement window")
 
 
-def _resume(s: LocalGameSession) -> LocalGameSession:
-    checkpoint = s.to_persistence_payload()
-    restored = LocalGameSession.from_persistence_payload(checkpoint)
-    assert restored.to_persistence_payload() == checkpoint
-    assert begin(restored) == begin(s)
-    return restored
-
-
-def _replay(s: LocalGameSession) -> None:
-    exact_restore(s.lifecycle)
-    assert (
-        ReplayRunner.from_payload(s.replay_artifact(artifact_id="harmonic"))
-        .run()
-        .reproduced_exactly
-    )
-
-
 def _removed(s: LocalGameSession) -> set[str]:
     state = s.lifecycle.state
     assert state
@@ -224,7 +144,7 @@ def _finish(s: LocalGameSession, choice: DecisionRequest) -> None:
     with pytest.raises(GameLifecycleError, match="request_id does not match pending request"):
         s.submit_option(request_id=choice.request_id, result_id="expired", option_id="return")
     assert s.lifecycle.to_payload() == snapshot
-    _replay(s)
+    assert_replay(s)
 
 
 def test_decline_preserves_all_losses_and_does_not_roll() -> None:
@@ -248,7 +168,7 @@ def test_decline_preserves_all_losses_and_does_not_roll() -> None:
     ):
         assert s.lifecycle.submit_decision(bad).status_kind is LifecycleStatusKind.INVALID
         assert s.lifecycle.to_payload() == snapshot
-    s = _resume(s)
+    s = resume(s)
     choose(s, "decline", result_id="decline-alignment")
     assert _removed(s) == before
     assert _rolls(s) == []
@@ -264,7 +184,7 @@ def test_return_bodyguards(seed: str, casualties: int, die: int, returns: int) -
     s, placements = _open(seed=seed)
     choice = _offer(s, casualties)
     before = _removed(s)
-    s = _resume(s)
+    s = resume(s)
     r = choose(s, "return", result_id="use-alignment")
     assert r.decision_type == "select_healing_model"
     (d6,) = _rolls(s)
@@ -277,7 +197,7 @@ def test_return_bodyguards(seed: str, casualties: int, die: int, returns: int) -
     returned: set[str] = set()
     for i in range(returns):
         if i == 0:
-            s = _resume(s)
+            s = resume(s)
         r = begin(s)
         assert r.actor_id == "player-a"
         model = sorted(before - returned)[0]
@@ -292,7 +212,7 @@ def test_return_bodyguards(seed: str, casualties: int, die: int, returns: int) -
             proposal = choose(s, models[model], result_id=f"model-{i}")
         assert proposal.decision_type == "submit_healing_revival_placement"
         if i == 0:
-            s = _resume(s)
+            s = resume(s)
         pose = placements[model]
         if i == 0 and seed == "03":
             unchanged = s.lifecycle.to_payload()
@@ -332,4 +252,4 @@ def test_unavailable(attached: bool, shoot: bool) -> None:
         d.request.decision_type != revival.SELECT_BODYGUARD_RETURN_DECISION_TYPE
         for d in s.lifecycle.decision_controller.records
     )
-    _replay(s)
+    assert_replay(s)
