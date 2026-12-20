@@ -51,6 +51,7 @@ from warhammer40k_core.engine.phase import (
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.rules.rule_ir import parameter_payload
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
@@ -330,6 +331,13 @@ def _groups_for_record(
                         phase=BattlePhase.MOVEMENT,
                         hook_id=CATALOG_IR_MOVEMENT_END_SELECTED_TARGET_EFFECT_CONSUMER_ID,
                         submission_kind=SELECT_CATALOG_MOVEMENT_END_TARGET_EFFECT_SUBMISSION_KIND,
+                        optional=(
+                            selection_clause.trigger is not None
+                            and parameter_payload(selection_clause.trigger.parameters).get(
+                                "optional"
+                            )
+                            is True
+                        ),
                     )
                 )
     return tuple(groups)

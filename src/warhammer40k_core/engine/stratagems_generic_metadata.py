@@ -41,6 +41,7 @@ COMPANION_REQUIRED_CONTEXTUAL_STATUS_KEY = "companion_required_contextual_status
 COMPANION_CANONICAL_RULES_UNIT_KEY = "companion_canonical_rules_unit"
 COMPANION_MATCHES_TARGET_POLICY_KEY = "companion_matches_target_policy"
 COMPANION_IS_STRATAGEM_TARGET_KEY = "companion_is_stratagem_target"
+COMPANION_FACTION_PAIR_KEY = "companion_faction_pair"
 COMPANION_PAIR_EXCLUDED_KEYWORDS_KEY = "companion_pair_excluded_keywords"
 CONTEXTUAL_STATUS_NOT_SELECTED_TO_FIGHT = "not_selected_to_fight"
 COMPANION_REQUIRED_KEYWORDS_BY_TARGET_KEYWORD_KEY = "companion_required_keywords_by_target_keyword"
@@ -181,10 +182,16 @@ def bound_target_unavailable_reason(
     effect_payload: dict[str, JsonValue],
     target_binding: StratagemTargetBinding,
 ) -> str | None:
-    """Check the bound unit's Command snapshot or paid disembark permissions."""
+    """Check the primary unit even when no optional companion was selected."""
     from warhammer40k_core.engine.paid_transport_disembark import paid_disembark_unavailable_reason
 
     source_id = target_binding.target_unit_instance_id
+    if COMPANION_FACTION_PAIR_KEY in effect_payload:
+        if source_id is None:
+            return "companion_primary_unit_missing"
+        primary = rules_unit_view_by_id(state=state, unit_instance_id=source_id)
+        if _paired_faction(effect_payload, primary) is None:
+            return "unit_missing_required_faction_keyword"
     if command_engagement_stratagem(effect_payload):
         from warhammer40k_core.engine.physical_engagement import (
             current_physically_engaged_enemy_rules_unit_ids,
@@ -651,6 +658,18 @@ def unit_has_contextual_status(
     raise GameLifecycleError(f"Unsupported contextual status: {contextual_status}.")
 
 
+def _paired_faction(payload: dict[str, JsonValue], unit: RulesUnitView) -> str | None:
+    """Resolve one side of a faction pair using only the live faction keywords."""
+    raw = payload[COMPANION_FACTION_PAIR_KEY]
+    if not isinstance(raw, list) or len(raw) != 2:
+        raise GameLifecycleError("Companion faction pair requires two keywords.")
+    pair = {_canonical_keyword(_payload_string(COMPANION_FACTION_PAIR_KEY, v)) for v in raw}
+    if len(pair) != 2:
+        raise GameLifecycleError("Companion faction keywords must be distinct.")
+    matches = pair.intersection(_canonical_keyword(v) for v in unit.faction_keywords)
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
 def companion_keywords_match(
     *,
     payload: dict[str, JsonValue],
@@ -666,6 +685,11 @@ def companion_keywords_match(
         for keyword in cast(list[str], excluded)
     ):
         return False
+    if COMPANION_FACTION_PAIR_KEY in payload:
+        primary = _paired_faction(payload, target_unit)
+        secondary = _paired_faction(payload, companion_unit)
+        if primary is None or secondary is None or primary == secondary:
+            return False
     mapping = payload.get(COMPANION_REQUIRED_KEYWORDS_BY_TARGET_KEYWORD_KEY)
     if mapping is None:
         return True

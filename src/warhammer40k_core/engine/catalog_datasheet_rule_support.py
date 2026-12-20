@@ -36,6 +36,7 @@ from warhammer40k_core.engine.catalog_datasheet_rule_extensions import (
     clause_is_phase_end_self_healing,
     clause_uses_exact_extended_datasheet_template,
     command_restoration_descriptor_for_clause,
+    conditional_fight_move_for_clause,
     conditional_leading_charge_after_movement_action_descriptor_for_clause,
     conditional_leading_fixed_advance_descriptor_for_clause,
     conditional_leading_weapon_range_descriptor_for_clause,
@@ -379,7 +380,10 @@ def consumer_ids_for_clause(clause: RuleClause) -> tuple[str, ...]:
         consumer_ids.add(CATALOG_IR_LEADING_UNIT_HIT_ROLL_MODIFIER_CONSUMER_ID)
     if attack_target_keyword_weapon_damage_keywords(clause):
         consumer_ids.add(CATALOG_IR_ALLOCATED_ATTACK_DAMAGE_MODIFIER_CONSUMER_ID)
-    if clause_is_consolidation_move_distance_modifier(clause):
+    if (
+        clause_is_consolidation_move_distance_modifier(clause)
+        or conditional_fight_move_for_clause(clause) is not None
+    ):
         consumer_ids.add(CATALOG_IR_FIGHT_ACTIVATION_MOVEMENT_DISTANCE_CONSUMER_ID)
     return tuple(sorted(consumer_ids))
 

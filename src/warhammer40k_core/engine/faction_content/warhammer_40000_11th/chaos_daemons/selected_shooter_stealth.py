@@ -40,7 +40,12 @@ class SelectedShooterStealth:
         return RuntimeContentContribution(
             contribution_id=contribution_id,
             shooting_unit_selected_hook_bindings=(
-                ShootingUnitSelectedHookBinding(self.hook_id, self.source_id, self.grant),
+                ShootingUnitSelectedHookBinding(
+                    self.hook_id,
+                    self.source_id,
+                    self.grant,
+                    applies_out_of_phase=not self.opponent_shooting_phase_only,
+                ),
             ),
             model_ability_grant_bindings=(
                 ModelAbilityGrantBinding(

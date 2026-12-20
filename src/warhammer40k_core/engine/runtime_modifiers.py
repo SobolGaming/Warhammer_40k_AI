@@ -5,10 +5,16 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Self, cast
 
 from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
-from warhammer40k_core.core.modifiers import Modifier, ModifierTerm, RollModifier
+from warhammer40k_core.core.modifiers import (
+    Modifier,
+    ModifierTerm,
+    RollModifier,
+    RollModifierOperation,
+)
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.core.weapon_profiles import WeaponProfile
 from warhammer40k_core.core.weapon_skill_modifiers import same_weapon_skill_source
+from warhammer40k_core.engine import runtime_binding_validation as _bindings
 from warhammer40k_core.engine.abilities import AbilityCatalogIndex
 from warhammer40k_core.engine.allocated_attack_damage_modifiers import (
     AllocatedAttackDamageModifierBinding,
@@ -35,9 +41,6 @@ from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.post_roll_weapon_profile_modifiers import (
     PostRollWeaponProfileModifierBinding,
 )
-from warhammer40k_core.engine.runtime_binding_validation import (
-    validate_bindings as _validate_bindings,
-)
 from warhammer40k_core.engine.runtime_characteristic_context import (
     UnitCharacteristicModifierContext as UnitCharacteristicModifierContext,
 )
@@ -53,9 +56,13 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.battle_shock_historical_authority import (
         HistoricalBattleShockAuthorityContext,
     )
+    from warhammer40k_core.engine.battle_shock_hooks import BattleShockHookBinding
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.objective_control_selection_scope import (
         ObjectiveControlSelectionScope,
+    )
+    from warhammer40k_core.engine.shooting_unit_selected_hooks import (
+        ShootingUnitSelectedHookRegistry,
     )
 
 
@@ -796,147 +803,112 @@ class RuntimeModifierRegistry:
         ...,
     ] = ()
 
+    # Each reaction entry point already receives the owning bundle's modifiers.
+    # Carry only automatic selection effects explicitly valid outside Shooting.
+    reaction_shooter_hooks: ShootingUnitSelectedHookRegistry | None = None
+    leadership_roll_hooks: tuple[BattleShockHookBinding, ...] = ()
+
     def __post_init__(self) -> None:
         from warhammer40k_core.engine.runtime_modifier_permissions import (
             validate_permission_indexes,
         )
 
+        if self.leadership_roll_hooks:
+            from warhammer40k_core.engine.battle_shock_hooks import BattleShockHookRegistry
+
+            ordered = BattleShockHookRegistry.from_bindings(self.leadership_roll_hooks).bindings
+            if any(hook.leadership_roll_handler is None for hook in ordered):
+                raise GameLifecycleError("Missing Leadership roll handler.")
+            object.__setattr__(self, "leadership_roll_hooks", ordered)
+        if self.reaction_shooter_hooks is not None:
+            from warhammer40k_core.engine.shooting_unit_selected_hooks import (
+                ShootingUnitSelectedHookRegistry,
+            )
+
+            if type(self.reaction_shooter_hooks) is not ShootingUnitSelectedHookRegistry or any(
+                not binding.applies_out_of_phase for binding in self.reaction_shooter_hooks.bindings
+            ):
+                raise GameLifecycleError("Invalid automatic reaction shooter bindings.")
         validate_permission_indexes(self.modifier_permission_indexes)
-        object.__setattr__(
-            self,
+        self._bind(
             "unit_characteristic_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry unit_characteristic_modifier_bindings",
-                self.unit_characteristic_modifier_bindings,
-                UnitCharacteristicModifierBinding,
-            ),
+            self.unit_characteristic_modifier_bindings,
+            UnitCharacteristicModifierBinding,
         )
-        object.__setattr__(
-            self,
-            "hit_roll_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry hit_roll_modifier_bindings",
-                self.hit_roll_modifier_bindings,
-                HitRollModifierBinding,
-            ),
+        self._bind(
+            "hit_roll_modifier_bindings", self.hit_roll_modifier_bindings, HitRollModifierBinding
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "model_ability_grant_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry model_ability_grant_bindings",
-                self.model_ability_grant_bindings,
-                ModelAbilityGrantBinding,
-            ),
+            self.model_ability_grant_bindings,
+            ModelAbilityGrantBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "wound_roll_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry wound_roll_modifier_bindings",
-                self.wound_roll_modifier_bindings,
-                WoundRollModifierBinding,
-            ),
+            self.wound_roll_modifier_bindings,
+            WoundRollModifierBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "damage_roll_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry damage_roll_modifier_bindings",
-                self.damage_roll_modifier_bindings,
-                DamageRollModifierBinding,
-            ),
+            self.damage_roll_modifier_bindings,
+            DamageRollModifierBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "allocated_attack_damage_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry allocated_attack_damage_modifier_bindings",
-                self.allocated_attack_damage_modifier_bindings,
-                AllocatedAttackDamageModifierBinding,
-            ),
+            self.allocated_attack_damage_modifier_bindings,
+            AllocatedAttackDamageModifierBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "save_option_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry save_option_modifier_bindings",
-                self.save_option_modifier_bindings,
-                SaveOptionModifierBinding,
-            ),
+            self.save_option_modifier_bindings,
+            SaveOptionModifierBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "movement_budget_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry movement_budget_modifier_bindings",
-                self.movement_budget_modifier_bindings,
-                MovementBudgetModifierBinding,
-            ),
+            self.movement_budget_modifier_bindings,
+            MovementBudgetModifierBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "objective_control_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry objective_control_modifier_bindings",
-                self.objective_control_modifier_bindings,
-                ObjectiveControlModifierBinding,
-            ),
+            self.objective_control_modifier_bindings,
+            ObjectiveControlModifierBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "advance_roll_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry advance_roll_modifier_bindings",
-                self.advance_roll_modifier_bindings,
-                AdvanceRollModifierBinding,
-            ),
+            self.advance_roll_modifier_bindings,
+            AdvanceRollModifierBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "charge_roll_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry charge_roll_modifier_bindings",
-                self.charge_roll_modifier_bindings,
-                ChargeRollModifierBinding,
-            ),
+            self.charge_roll_modifier_bindings,
+            ChargeRollModifierBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "weapon_profile_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry weapon_profile_modifier_bindings",
-                self.weapon_profile_modifier_bindings,
-                WeaponProfileModifierBinding,
-            ),
+            self.weapon_profile_modifier_bindings,
+            WeaponProfileModifierBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "post_roll_weapon_profile_modifier_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry post_roll_weapon_profile_modifier_bindings",
-                self.post_roll_weapon_profile_modifier_bindings,
-                PostRollWeaponProfileModifierBinding,
-            ),
+            self.post_roll_weapon_profile_modifier_bindings,
+            PostRollWeaponProfileModifierBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "attack_reroll_permission_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry attack_reroll_permission_bindings",
-                self.attack_reroll_permission_bindings,
-                AttackRerollPermissionBinding,
-            ),
+            self.attack_reroll_permission_bindings,
+            AttackRerollPermissionBinding,
         )
-        object.__setattr__(
-            self,
+        self._bind(
             "failed_save_damage_replacement_bindings",
-            _validate_bindings(
-                "RuntimeModifierRegistry failed_save_damage_replacement_bindings",
-                self.failed_save_damage_replacement_bindings,
-                FailedSaveDamageReplacementBinding,
-            ),
+            self.failed_save_damage_replacement_bindings,
+            FailedSaveDamageReplacementBinding,
         )
+
+    def _bind[T: _bindings.RuntimeBindingIdentity](
+        self, field: str, bindings: tuple[T, ...], kind: type[T]
+    ) -> None:
+        values = _bindings.validate_bindings(f"RuntimeModifierRegistry {field}", bindings, kind)
+        object.__setattr__(self, field, values)
 
     @classmethod
     def empty(cls) -> Self:
@@ -952,6 +924,8 @@ class RuntimeModifierRegistry:
         cls,
         *,
         modifier_permission_indexes: tuple[tuple[str, AbilityCatalogIndex], ...] = (),
+        reaction_shooter_hooks: ShootingUnitSelectedHookRegistry | None = None,
+        leadership_roll_hooks: tuple[BattleShockHookBinding, ...] = (),
         unit_characteristic_modifier_bindings: tuple[
             UnitCharacteristicModifierBinding,
             ...,
@@ -982,6 +956,8 @@ class RuntimeModifierRegistry:
     ) -> Self:
         return cls(
             modifier_permission_indexes=modifier_permission_indexes,
+            reaction_shooter_hooks=reaction_shooter_hooks,
+            leadership_roll_hooks=leadership_roll_hooks,
             unit_characteristic_modifier_bindings=unit_characteristic_modifier_bindings,
             hit_roll_modifier_bindings=hit_roll_modifier_bindings,
             model_ability_grant_bindings=model_ability_grant_bindings,
@@ -1180,7 +1156,12 @@ class RuntimeModifierRegistry:
         self,
         context: AllocatedAttackDamageModifierContext,
     ) -> int:
-        return sum(modifier.operand for modifier in self.allocated_attack_damage_modifiers(context))
+        modifiers = self.allocated_attack_damage_modifiers(context)
+        if any(item.operation is not RollModifierOperation.ADD for item in modifiers):
+            raise GameLifecycleError(
+                "Non-additive allocated Damage requires the characteristic stack."
+            )
+        return sum(modifier.operand for modifier in modifiers)
 
     def modified_save_options(
         self,
@@ -1281,6 +1262,22 @@ class RuntimeModifierRegistry:
             )
         )
         return tuple(modifier for modifier in current if modifier.modifier_id not in ignored_ids)
+
+    def leadership_roll_modifiers(
+        self, *, state: GameState, unit_instance_id: str, occurrence_id: str
+    ) -> tuple[RollModifier, ...]:
+        modifiers: list[RollModifier] = []
+        for hook in self.leadership_roll_hooks:
+            handler = hook.leadership_roll_handler
+            if handler is None:
+                raise GameLifecycleError("Missing Leadership roll handler.")
+            values = _validate_roll_modifier_tuple(
+                "Leadership roll modifiers", handler(state, unit_instance_id, occurrence_id)
+            )
+            if any(value.source_id != hook.source_id for value in values):
+                raise GameLifecycleError("Leadership roll modifier source differs from its hook.")
+            modifiers.extend(values)
+        return _validate_roll_modifier_tuple("Leadership roll modifiers", tuple(modifiers))
 
     def charge_roll_modifiers(
         self,

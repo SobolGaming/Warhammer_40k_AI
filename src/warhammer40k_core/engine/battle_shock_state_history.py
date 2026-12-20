@@ -8,6 +8,7 @@ from warhammer40k_core.engine.battle_shock import (
     BattleShockResult,
     BattleShockResultPayload,
 )
+from warhammer40k_core.engine.battle_shock_rule_clear import CLEAR_EVENT, replayed_clear_target
 from warhammer40k_core.engine.battle_shock_state import (
     BATTLE_SHOCK_STATE_ALREADY,
     BATTLE_SHOCK_STATE_RECORDED,
@@ -76,6 +77,7 @@ def validate_battle_shock_state_history(
             event.event_type
             in {
                 _BATTLE_SHOCK_RESOLVED_EVENT,
+                CLEAR_EVENT,
                 COMBAT_DISEMBARK_BATTLE_SHOCK_EVENT,
             }
             or is_emergency_disembark_completion(event)
@@ -181,6 +183,17 @@ def _replay_battle_shock_state_until(
                 owner_by_unit_id=owner_by_unit_id,
                 model_ids_by_unit_id=model_ids_by_unit_id,
             )
+            continue
+        if event.event_type == CLEAR_EVENT:
+            target = replayed_clear_target(
+                events=event_records,
+                decisions=decision_records,
+                index=event_index,
+                owners=owner_by_unit_id,
+            )
+            if target not in replayed_states:
+                raise GameLifecycleError("Battle-shock removal has no active state.")
+            del replayed_states[target]
             continue
         if event.event_type == _BATTLE_SHOCK_RESOLVED_EVENT:
             _apply_resolved_event(

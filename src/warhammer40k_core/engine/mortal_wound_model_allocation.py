@@ -771,6 +771,10 @@ def _continue_mortal_wound_application_for_model(
         mortal_wound_stratagem_window_was_resolved,
     )
 
+    if isinstance(progress.source_context, dict) and "allocated_damage" in progress.source_context:
+        from warhammer40k_core.engine.deferred_damage_allocation import validate_recipient
+
+        validate_recipient(progress.source_context, progress.mortal_wounds, model_instance_id)
     runtime = decisions.mortal_wound_stratagem_runtime
     if runtime is not None:
         allocation = MortalWoundStratagemAllocation(

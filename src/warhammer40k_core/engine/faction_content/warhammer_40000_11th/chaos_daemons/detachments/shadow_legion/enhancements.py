@@ -485,10 +485,12 @@ def fade_to_darkness_turn_end_request(
 
     if type(context) is not TurnEndRequestContext:
         raise GameLifecycleError("End-rule request requires a turn-end request context.")
+    if context.trigger_kind is not TimingTriggerKind.END_PHASE:
+        return None
     return resolve_boundary_candidates(
         state=context.state,
         decisions=context.decisions,
-        trigger_kind=TimingTriggerKind.END_TURN,
+        trigger_kind=context.trigger_kind,
         discover=lambda: candidates(context),
     )
 

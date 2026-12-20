@@ -452,6 +452,7 @@ def apply_feel_no_pain_decision(
             )
         updated_sequence, allocated_model_ids, status = (
             _apply_deferred_mortal_wound_feel_no_pain_decision(
+                runtime_modifier_registry=_runtime_modifier_registry(runtime_modifier_registry),
                 state=state,
                 decisions=decisions,
                 attack_sequence=decision_attack_sequence,
@@ -739,6 +740,7 @@ def _continue_grouped_damage_after_interruption(
 
 def _apply_deferred_mortal_wound_feel_no_pain_decision(
     *,
+    runtime_modifier_registry: RuntimeModifierRegistry,
     state: GameState,
     decisions: DecisionController,
     attack_sequence: AttackSequence,
@@ -817,6 +819,7 @@ def _apply_deferred_mortal_wound_feel_no_pain_decision(
         source_kind=_payload_string(source_context, key="source_kind"),
     )
     next_sequence, status = _apply_deferred_mortal_wounds(
+        runtime_modifier_registry=runtime_modifier_registry,
         state=state,
         decisions=decisions,
         manager=manager,

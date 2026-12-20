@@ -3,6 +3,7 @@ from __future__ import annotations
 from warhammer40k_core.engine.army_muster_consistency import (
     validate_mustered_army_consistency,
 )
+from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.deployment import (
@@ -31,9 +32,9 @@ def validate_config_state_payload_consistency(
     config: GameConfig | None,
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
-) -> None:
+) -> tuple[ArmyDefinition, ...]:
     if config is None:
-        return
+        return ()
     if state.numerical_identity != config.numerical_identity:
         raise GameLifecycleError("Lifecycle numerical identity does not match config.")
     if state.game_id != config.game_id:
@@ -67,7 +68,7 @@ def validate_config_state_payload_consistency(
     expected_battle = tuple(config.ruleset_descriptor.battle_phase_sequence.phases)
     if state.battle_phase_sequence != expected_battle:
         raise GameLifecycleError("Lifecycle state battle phase sequence does not match config.")
-    validate_mustered_army_consistency(
+    return validate_mustered_army_consistency(
         state=state,
         config=config,
         event_records=event_records,

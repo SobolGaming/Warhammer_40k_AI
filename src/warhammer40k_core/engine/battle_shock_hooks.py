@@ -602,9 +602,15 @@ class BattleShockHookBinding:
         Callable[[BattleShockBatchCompletionContext], LifecycleStatus | None] | None
     ) = None
 
+    leadership_roll_handler: Callable[[GameState, str, str], tuple[RollModifier, ...]] | None = None
+
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
+        if self.leadership_roll_handler is not None and (
+            self.modifier_handler is None or not callable(self.leadership_roll_handler)
+        ):
+            raise GameLifecycleError("A shared Leadership modifier requires both test handlers.")
         if (
             self.forced_test_handler is None
             and self.dice_expression_handler is None

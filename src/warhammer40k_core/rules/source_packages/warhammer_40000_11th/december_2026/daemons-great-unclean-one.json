@@ -1,0 +1,1023 @@
+{
+  "datasheet": {
+    "abilities": [
+      {
+        "ability_id": "000001130:daemon-lord-of-nurgle-aura",
+        "effect_description": "While a friendly NURGLE LEGIONES DAEMONICA unit is within 6\" of this model, add 1 to the Toughness characteristic of models in that unit.",
+        "name": "Daemon Lord of Nurgle (Aura)",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:daemon-lord-of-nurgle-aura",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000001130:greater-daemon-of-nurgle-aura",
+        "effect_description": "While a friendly NURGLE LEGIONES DAEMONICA unit is within 6\" of this model, that unit is within your army’s Shadow of Chaos.",
+        "name": "Greater Daemon of Nurgle (Aura)",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:greater-daemon-of-nurgle-aura",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000001130:nurgles-rot",
+        "effect_description": "At the end of your Movement phase, you can select one enemy unit within 12\" of this model. Until the start of your next Movement phase, subtract 1 from the Toughness characteristic of models in that unit.",
+        "name": "Nurgle’s Rot",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": {
+          "clauses": [
+            {
+              "clause_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:nurgles-rot:v1008:select",
+              "conditions": [
+                {
+                  "kind": "distance_predicate",
+                  "parameters": [
+                    {
+                      "key": "distance_inches",
+                      "value": 12.0
+                    },
+                    {
+                      "key": "negated",
+                      "value": false
+                    },
+                    {
+                      "key": "object_kind",
+                      "value": "model"
+                    },
+                    {
+                      "key": "object_reference",
+                      "value": "this"
+                    },
+                    {
+                      "key": "predicate",
+                      "value": "within"
+                    },
+                    {
+                      "key": "qualifier",
+                      "value": null
+                    },
+                    {
+                      "key": "range_kind",
+                      "value": "numeric_range"
+                    }
+                  ],
+                  "source_span": {
+                    "end": 90,
+                    "start": 0,
+                    "text": "At the end of your Movement phase, you can select one enemy unit within 12\" of this model."
+                  }
+                }
+              ],
+              "diagnostics": [],
+              "duration": null,
+              "effects": [],
+              "source_span": {
+                "end": 90,
+                "start": 0,
+                "text": "At the end of your Movement phase, you can select one enemy unit within 12\" of this model."
+              },
+              "target": {
+                "kind": "enemy_unit",
+                "parameters": [
+                  {
+                    "key": "allegiance",
+                    "value": "enemy"
+                  }
+                ],
+                "source_span": {
+                  "end": 90,
+                  "start": 0,
+                  "text": "At the end of your Movement phase, you can select one enemy unit within 12\" of this model."
+                }
+              },
+              "template_id": "phase17c:selected-target-constraint",
+              "trigger": {
+                "kind": "timing_window",
+                "parameters": [
+                  {
+                    "key": "edge",
+                    "value": "end"
+                  },
+                  {
+                    "key": "optional",
+                    "value": true
+                  },
+                  {
+                    "key": "owner",
+                    "value": "active_player"
+                  },
+                  {
+                    "key": "phase",
+                    "value": "movement"
+                  },
+                  {
+                    "key": "subject",
+                    "value": "this_model"
+                  },
+                  {
+                    "key": "timing_window",
+                    "value": "movement_phase_end"
+                  }
+                ],
+                "source_span": {
+                  "end": 90,
+                  "start": 0,
+                  "text": "At the end of your Movement phase, you can select one enemy unit within 12\" of this model."
+                }
+              },
+              "unsupported_reason": null
+            },
+            {
+              "clause_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:nurgles-rot:v1008:modifier",
+              "conditions": [],
+              "diagnostics": [],
+              "duration": {
+                "kind": "until_timing_endpoint",
+                "parameters": [
+                  {
+                    "key": "boundary",
+                    "value": "start"
+                  },
+                  {
+                    "key": "endpoint",
+                    "value": "phase"
+                  },
+                  {
+                    "key": "owner",
+                    "value": "self"
+                  },
+                  {
+                    "key": "phase",
+                    "value": "movement"
+                  },
+                  {
+                    "key": "relative",
+                    "value": "next"
+                  }
+                ],
+                "source_span": {
+                  "end": 204,
+                  "start": 91,
+                  "text": "Until the start of your next Movement phase, subtract 1 from the Toughness characteristic of models in that unit."
+                }
+              },
+              "effects": [
+                {
+                  "kind": "modify_characteristic",
+                  "parameters": [
+                    {
+                      "key": "characteristic",
+                      "value": "toughness"
+                    },
+                    {
+                      "key": "delta",
+                      "value": -1
+                    }
+                  ],
+                  "source_span": {
+                    "end": 204,
+                    "start": 91,
+                    "text": "Until the start of your next Movement phase, subtract 1 from the Toughness characteristic of models in that unit."
+                  }
+                }
+              ],
+              "source_span": {
+                "end": 204,
+                "start": 91,
+                "text": "Until the start of your next Movement phase, subtract 1 from the Toughness characteristic of models in that unit."
+              },
+              "target": {
+                "kind": "selected_unit",
+                "parameters": [],
+                "source_span": {
+                  "end": 204,
+                  "start": 91,
+                  "text": "Until the start of your next Movement phase, subtract 1 from the Toughness characteristic of models in that unit."
+                }
+              },
+              "template_id": null,
+              "trigger": null,
+              "unsupported_reason": null
+            }
+          ],
+          "diagnostics": [],
+          "ir_hash": "51e9706fae523f5cc61942ce57004eb1810267c4571dacb224bdfb6bed16019c",
+          "normalized_text": "At the end of your Movement phase, you can select one enemy unit within 12\" of this model. Until the start of your next Movement phase, subtract 1 from the Toughness characteristic of models in that unit.",
+          "parser_version": "review-v1008-guo-rot-v1",
+          "rule_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:nurgles-rot:v1008:rule-ir",
+          "schema_version": "phase17c-rule-ir-v1",
+          "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:nurgles-rot:v1008"
+        },
+        "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:nurgles-rot:v1008",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "generic_rule_ir",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000001130:reverberating-summons",
+        "effect_description": "Reverberating Summons: Each time a model is destroyed by this weapon, you can select one friendly \nPlaguebearers unit within 12\" of the bearer and return 1 destroyed Plaguebearer model to that unit.",
+        "name": "Reverberating Summons",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "review:gw-2026-12-09:chaos-daemons:p66:f260c49b87bb07bc0e11c42aa8dcf6bdfffd5dab9e938742bab011d20a80a834:reverberating-summons",
+        "source_kind": "wargear",
+        "source_wargear_id": "000001130:doomsday-bell",
+        "support": "descriptor_only",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000001130:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:strategic-commander",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000008338",
+        "effect_description": "FEEL NO PAIN\nSome warriors refuse to be laid low, even by what should be fatal wounds.\nSome models have 'Feel No Pain x+' listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to mortal wounds), roll one D6: if the result is greater than or equal to the number denoted by 'x', that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.\n- Feel No Pain x+: Each time this model would lose a wound, roll one D6: if the result equals or exceeds 'x', that wound is not lost.",
+        "name": "Feel No Pain",
+        "parameter_tokens": [
+          "6+"
+        ],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:feel-no-pain",
+        "source_kind": "core",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      },
+      {
+        "ability_id": "000008339",
+        "effect_description": "This ability always takes the form Deadly Demise X. Each time a model with this ability is destroyed, after the units embarked within it (if any) have made their emergency disembark moves, roll one D6. On a 6, that model suffers a deadly demise; each unit within 6\" of that model suffers a number of mortal wounds denoted by X (if this is a random number, roll separately for each unit within 6\").",
+        "name": "Deadly Demise",
+        "parameter_tokens": [
+          "D6"
+        ],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:deadly-demise",
+        "source_kind": "core",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": [
+          "after_destroyed",
+          "deadly_demise"
+        ]
+      },
+      {
+        "ability_id": "000008343",
+        "effect_description": "Each time this unit makes an ingress move (20.04), if every model in this unit has this ability, it can be set up anywhere on the battlefield that is more than 8\" horizontally from all enemy units, even if that is within your opponent’s deployment zone.",
+        "name": "Deep Strike",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:deep-strike",
+        "source_kind": "core",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": [
+          "deployment",
+          "reserves"
+        ]
+      },
+      {
+        "ability_id": "000008433",
+        "effect_description": "If your Army Faction is LEGIONES DAEMONICA, certain areas of the battlefield are considered to be within your army’s Shadow of Chaos, as follows:\n\nYour deployment zone is always within your army’s Shadow of Chaos.\nAt the start of any phase, if you control at least half of the objective markers within No Man’s Land, until the end of that phase, No Man’s Land is within your army’s Shadow of Chaos.\nAt the start of any phase, if you control at least half of the objective markers within your opponent’s deployment zone, until the end of that phase, your opponent’s deployment zone is within your army’s Shadow of Chaos.\nDAEMONIC MANIFESTATION\n\nWhile a friendly LEGIONES DAEMONICA unit is within your army’s Shadow of Chaos, each time that unit makes a battle-shock roll, that unit has +1 to that battle-shock roll and, if that roll is successful, one model in that unit heals D3 wounds (if that unit is a BATTLELINE unit and that roll is successful, up to D3 destroyed models (excluding CHARACTER models) can be returned to that unit instead).\n\nDAEMONIC TERROR\n\nWhile an enemy unit is within your army’s Shadow of Chaos and/or it is within 6\" of one or more BLOODTHIRSTER, GREAT UNCLEAN ONE, KAIROS FATEWEAVER, KEEPER OF SECRETS, LORD OF CHANGE, ROTIGUS, SHALAXI HELBANE or SKARBRAND units from your army, each time that unit takes a Battle-shock test, subtract 1 from that test and, if that test is failed, that enemy unit suffers D3 mortal wounds.",
+        "name": "The Shadow of Chaos",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:the-shadow-of-chaos",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    ],
+    "attachment_eligibilities": [],
+    "composition": [
+      {
+        "max_models": 1,
+        "min_models": 1,
+        "model_profile_id": "000001130:great-unclean-one"
+      }
+    ],
+    "content_scope": "matched_play",
+    "damaged_effects": [
+      {
+        "baseline_max_selections": null,
+        "damaged_effect_id": "000001130:damaged:001",
+        "effect_kind": "hit_roll_modifier",
+        "max_selections": null,
+        "model_profile_id": null,
+        "modifier": -1,
+        "selection_group": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:damaged",
+        "weapon_names": [],
+        "weapon_scope": null,
+        "wounds_max": 7,
+        "wounds_min": 1
+      }
+    ],
+    "datasheet_id": "000001130",
+    "keywords": {
+      "faction_keywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "DAEMON",
+        "GREAT UNCLEAN ONE",
+        "MONSTER",
+        "NURGLE",
+        "PSYKER"
+      ]
+    },
+    "max_unit_models": 1,
+    "model_profiles": [
+      {
+        "base_size": {
+          "diameter_mm": 130.0,
+          "kind": "circular",
+          "length_mm": null,
+          "width_mm": null
+        },
+        "characteristics": [
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "ballistic_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 4,
+            "characteristic": "invulnerable_save",
+            "final": 4,
+            "raw": 4,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "leadership",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 7,
+            "characteristic": "movement",
+            "final": 7,
+            "raw": 7,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "objective_control",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "save",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 12,
+            "characteristic": "toughness",
+            "final": 12,
+            "raw": 12,
+            "value_kind": "numeric"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "weapon_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          {
+            "applied_modifier_ids": [],
+            "base": 20,
+            "characteristic": "wounds",
+            "final": 20,
+            "raw": 20,
+            "value_kind": "numeric"
+          }
+        ],
+        "model_profile_id": "000001130:great-unclean-one",
+        "name": "Great Unclean One",
+        "requires_geometry_record": true,
+        "source_ids": [
+          "faction-app:chaos-daemons:datasheet:great-unclean-one"
+        ]
+      }
+    ],
+    "mustering_options": [],
+    "name": "Great Unclean One",
+    "source_ids": [
+      "faction-app:chaos-daemons:datasheet:great-unclean-one"
+    ],
+    "wargear_options": [
+      {
+        "allowed_wargear_ids": [
+          "000001130:doomsday-bell"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000001130:bilesword",
+            "wargear_count": 1,
+            "wargear_id": "000001130:doomsday-bell"
+          }
+        ],
+        "max_selections": 1,
+        "min_selections": 0,
+        "model_profile_id": "000001130:great-unclean-one",
+        "option_id": "000001130:bilesword:replacement",
+        "source_ids": [
+          "faction-app:chaos-daemons:datasheet:great-unclean-one"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000001130:bilesword"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000001130:bilesword"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000001130:great-unclean-one",
+        "option_id": "000001130:bilesword:slot",
+        "source_ids": [
+          "faction-app:chaos-daemons:datasheet:great-unclean-one"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000001130:bileblade"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [],
+        "effects": [
+          {
+            "kind": "replace_wargear",
+            "model_count": 1,
+            "replaced_wargear_id": "000001130:plague-flail",
+            "wargear_count": 1,
+            "wargear_id": "000001130:bileblade"
+          }
+        ],
+        "max_selections": 1,
+        "min_selections": 0,
+        "model_profile_id": "000001130:great-unclean-one",
+        "option_id": "000001130:plague-flail:replacement",
+        "source_ids": [
+          "faction-app:chaos-daemons:datasheet:great-unclean-one"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000001130:plague-flail"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000001130:plague-flail"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000001130:great-unclean-one",
+        "option_id": "000001130:plague-flail:slot",
+        "source_ids": [
+          "faction-app:chaos-daemons:datasheet:great-unclean-one"
+        ]
+      },
+      {
+        "allowed_wargear_ids": [
+          "000001130:putrid-vomit"
+        ],
+        "conditions": [],
+        "default_wargear_ids": [
+          "000001130:putrid-vomit"
+        ],
+        "effects": [],
+        "max_selections": 1,
+        "min_selections": 1,
+        "model_profile_id": "000001130:great-unclean-one",
+        "option_id": "000001130:putrid-vomit:slot",
+        "source_ids": [
+          "faction-app:chaos-daemons:datasheet:great-unclean-one"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "bell_text_sha256": "4ed0078ed7759f67241964fba059fe5f0fe8426a6c3c65ef5901ac805a954913",
+    "event_companion_page": 65,
+    "height_basis": "Owner-provided simulation estimate, Dec 13 2026. Not an official height.",
+    "observation_sha256": "c01ed2cba07f8ba4d05eb382f1fbefd36bfabd63912225201bdc3d0c360b62fe",
+    "pack_sha256": "f260c49b87bb07bc0e11c42aa8dcf6bdfffd5dab9e938742bab011d20a80a834",
+    "pack_url": "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_chaos_daemons-rvibmnb3g1-t9nu1ouxda.pdf#page=66"
+  },
+  "geometry": {
+    "evidence": [
+      {
+        "canonical_dimensions": {
+          "diameter": 5.118110236220473
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Event Companion, December 2026, page 65",
+        "evidence_id": "000001130:great-unclean-one:footprint",
+        "evidence_kind": "official_base_size",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "accepted",
+        "source_dimensions": {
+          "diameter": 130.0
+        },
+        "source_id": "gw-11e-warhammer-event-companion-2026-12:base-size:page-65-chaos-daemons-great-unclean-one",
+        "source_units": "millimeters",
+        "url": "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf"
+      },
+      {
+        "canonical_dimensions": {
+          "height": 4.133858267716536
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner simulation estimates, December 13 2026, Great Unclean One, lines 105-108",
+        "evidence_id": "000001130:great-unclean-one:height",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "height",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "height": 105.0
+        },
+        "source_id": "owner-estimate:2026-12-13:great-unclean-one:height",
+        "source_units": "millimeters",
+        "url": null
+      }
+    ],
+    "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "000001130:great-unclean-one:footprint",
+      "footprint_id": "000001130:great-unclean-one:footprint",
+      "footprint_kind": "circular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "000001130:great-unclean-one:footprint",
+          "footprint_kind": "circular",
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "origin": "footprint_center_table_surface",
+          "part_id": "base",
+          "radius_x_inches": 2.5590551181102366,
+          "radius_y_inches": 2.5590551181102366,
+          "source_units": "millimeters"
+        }
+      ],
+      "source_units": "millimeters"
+    },
+    "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "000001130:great-unclean-one:height",
+      "height_inches": 4.133858267716536,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+    },
+    "model_geometry_id": "000001130:great-unclean-one",
+    "model_profile_id": "000001130:great-unclean-one",
+    "rules_footprint_policy": "use_footprint",
+    "source_ids": [
+      "gw-11e-warhammer-event-companion-2026-12:base-size:page-65-chaos-daemons-great-unclean-one",
+      "owner-estimate:2026-12-13:great-unclean-one:height"
+    ],
+    "support_base": null,
+    "z_offset": null
+  },
+  "wargear": [
+    {
+      "name": "Plague flail",
+      "source_ids": [
+        "faction-app:chaos-daemons:datasheet:great-unclean-one"
+      ],
+      "wargear_id": "000001130:plague-flail",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -2,
+            "characteristic": "armor_penetration",
+            "final": -2,
+            "raw": -2,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": {
+              "modifier": 1,
+              "quantity": 1,
+              "sides": 6
+            },
+            "fixed_attacks": null
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 2
+          },
+          "keywords": [],
+          "name": "Plague flail",
+          "profile_id": "000001130:plague-flail:standard",
+          "range_profile": {
+            "distance_inches": 6,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "ballistic_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:chaos-daemons:datasheet:great-unclean-one"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 7,
+            "characteristic": "strength",
+            "final": 7,
+            "raw": 7,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Putrid vomit",
+      "source_ids": [
+        "faction-app:chaos-daemons:datasheet:great-unclean-one"
+      ],
+      "wargear_id": "000001130:putrid-vomit",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -2,
+            "characteristic": "armor_penetration",
+            "final": -2,
+            "raw": -2,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": {
+              "modifier": 3,
+              "quantity": 1,
+              "sides": 6
+            },
+            "fixed_attacks": null
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Ignores Cover",
+            "Torrent"
+          ],
+          "name": "Putrid vomit",
+          "profile_id": "000001130:putrid-vomit:standard",
+          "range_profile": {
+            "distance_inches": 12,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "ballistic_skill",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "source_dash"
+          },
+          "source_ids": [
+            "faction-app:chaos-daemons:datasheet:great-unclean-one"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bileblade",
+      "source_ids": [
+        "faction-app:chaos-daemons:datasheet:great-unclean-one"
+      ],
+      "wargear_id": "000001130:bileblade",
+      "weapon_profiles": [
+        {
+          "abilities": [
+            {
+              "ability_id": "lethal-hits",
+              "ability_kind": "lethal_hits",
+              "condition": null,
+              "name": "Lethal Hits",
+              "parameters": [],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -2,
+            "characteristic": "armor_penetration",
+            "final": -2,
+            "raw": -2,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 3
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 2
+          },
+          "keywords": [
+            "Extra Attacks",
+            "Lethal Hits"
+          ],
+          "name": "Bileblade",
+          "profile_id": "000001130:bileblade:standard",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 2,
+            "characteristic": "weapon_skill",
+            "final": 2,
+            "raw": 2,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:chaos-daemons:datasheet:great-unclean-one"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 6,
+            "characteristic": "strength",
+            "final": 6,
+            "raw": 6,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bilesword",
+      "source_ids": [
+        "faction-app:chaos-daemons:datasheet:great-unclean-one"
+      ],
+      "wargear_id": "000001130:bilesword",
+      "weapon_profiles": [
+        {
+          "abilities": [
+            {
+              "ability_id": "lethal-hits",
+              "ability_kind": "lethal_hits",
+              "condition": null,
+              "name": "Lethal Hits",
+              "parameters": [],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -2,
+            "characteristic": "armor_penetration",
+            "final": -2,
+            "raw": -2,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 6
+          },
+          "damage_profile": {
+            "dice_expression": {
+              "modifier": 1,
+              "quantity": 1,
+              "sides": 6
+            },
+            "fixed_damage": null
+          },
+          "keywords": [
+            "Lethal Hits"
+          ],
+          "name": "Bilesword (strike)",
+          "profile_id": "000001130:bilesword:strike",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 2,
+            "characteristic": "weapon_skill",
+            "final": 2,
+            "raw": 2,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:chaos-daemons:datasheet:great-unclean-one"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 10,
+            "characteristic": "strength",
+            "final": 10,
+            "raw": 10,
+            "value_kind": "numeric"
+          }
+        },
+        {
+          "abilities": [
+            {
+              "ability_id": "lethal-hits",
+              "ability_kind": "lethal_hits",
+              "condition": null,
+              "name": "Lethal Hits",
+              "parameters": [],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 12
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Lethal Hits"
+          ],
+          "name": "Bilesword (sweep)",
+          "profile_id": "000001130:bilesword:sweep",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 2,
+            "characteristic": "weapon_skill",
+            "final": 2,
+            "raw": 2,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:chaos-daemons:datasheet:great-unclean-one"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 7,
+            "characteristic": "strength",
+            "final": 7,
+            "raw": 7,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doomsday bell",
+      "source_ids": [
+        "faction-app:chaos-daemons:datasheet:great-unclean-one"
+      ],
+      "wargear_id": "000001130:doomsday-bell",
+      "weapon_profiles": [
+        {
+          "abilities": [
+            {
+              "ability_id": "lethal-hits",
+              "ability_kind": "lethal_hits",
+              "condition": null,
+              "name": "Lethal Hits",
+              "parameters": [],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 6
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 2
+          },
+          "keywords": [
+            "Lethal Hits"
+          ],
+          "name": "Doomsday bell",
+          "profile_id": "000001130:doomsday-bell:standard",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 2,
+            "characteristic": "weapon_skill",
+            "final": 2,
+            "raw": 2,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "faction-app:chaos-daemons:datasheet:great-unclean-one"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 7,
+            "characteristic": "strength",
+            "final": 7,
+            "raw": 7,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    }
+  ]
+}

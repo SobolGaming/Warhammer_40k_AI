@@ -17,6 +17,11 @@ from warhammer40k_core.rules.source_packages.artifact_loader import package_arti
 BOUNDED_ID = "december-v1008-daemons-and-thralls-2026-12-16"
 GNARLMAW_ID = "december-v1008-daemons-gnarlmaw-2026-12-15"
 _PINS = {
+    "december-v1008-shadow-legion-csm-2026-12-17": (
+        "shadow-legion-csm-audit.json",
+        "e1db58f192a6db5a5827b91c4c1ea4e8f4cc6940f095b5cd300ffadd1edb3a3b",
+        "reviewed-december-v1008-shadow-legion-csm",
+    ),
     "december-v1008-daemons-beasts-of-nurgle-2026-12-16": (
         "daemons-beasts-of-nurgle-audit.json",
         "c0b84098a7c07065cec32457403ddfd8440b530f817d57a7475c0041ddb89409",

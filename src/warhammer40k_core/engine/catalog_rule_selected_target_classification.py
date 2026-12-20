@@ -362,3 +362,26 @@ def _valid_weapon_names(value: object) -> bool:
     if type(value) is not tuple or not value:
         return False
     return all(type(name) is str and bool(name.strip()) for name in cast(tuple[object, ...], value))
+
+
+def clause_targets_roll_reroll_unit(clause: RuleClause) -> bool:
+    if type(clause) is not RuleClause:
+        raise GameLifecycleError("Catalog rule consumer requires RuleClause values.")
+    if clause.target is None:
+        return False
+    if clause.target.kind in (RuleTargetKind.THIS_UNIT, RuleTargetKind.THIS_MODEL):
+        return True
+    return (
+        clause.target.kind is RuleTargetKind.SELECTED_UNIT
+        and clause_has_leading_unit_relationship(clause)
+    )
+
+
+def clause_has_leading_unit_relationship(clause: RuleClause) -> bool:
+    if type(clause) is not RuleClause:
+        raise GameLifecycleError("Catalog rule consumer requires RuleClause values.")
+    return any(
+        condition.kind is RuleConditionKind.TARGET_CONSTRAINT
+        and parameter_payload(condition.parameters).get("relationship") == "this_model_leading_unit"
+        for condition in clause.conditions
+    )

@@ -1,4 +1,57 @@
 {
+  "allied_tactical_leaders": {
+    "csm-v1008:chaos-lord": {
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-lord",
+      "source_observation_sha256": "f5f23b6e740d234e90cedb05dc4ff109347ba88c70e25360cd08d8dd07eeb81f",
+      "tactical_leader": {
+        "ability_id": "csm-v1008:chaos-lord:tactical-leader-once-per-battle-round-per-army",
+        "effect_description": "When you target this unit with a core stratagem, that use is -1 CP.",
+        "name": "Tactical Leader (Once per battle round, per army)",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "40k-app:v1008:chaos-space-marines:chaos-lord",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
+    "csm-v1008:chaos-lord-in-terminator-armour": {
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-lord-in-terminator-armour",
+      "source_observation_sha256": "d67e23078986191304f55cd06264875c982821e8bb71a883766f2da0e92e8e71",
+      "tactical_leader": {
+        "ability_id": "csm-v1008:chaos-lord-in-terminator-armour:tactical-leader-once-per-battle-round-per-army",
+        "effect_description": "When you target this unit with a core stratagem, that use is -1 CP.",
+        "name": "Tactical Leader (Once per battle round, per army)",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
+    "csm-v1008:chaos-lord-with-jump-pack": {
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-lord-with-jump-pack",
+      "source_observation_sha256": "7ad6d0108f0fd7ec3048626189f14326bdefe54fc494797e0bbd0ea1fd3c8771",
+      "tactical_leader": {
+        "ability_id": "csm-v1008:chaos-lord-with-jump-pack:tactical-leader-once-per-battle-round-per-army",
+        "effect_description": "When you target this unit with a core stratagem, that use is -1 CP.",
+        "name": "Tactical Leader (Once per battle round, per army)",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "40k-app:v1008:chaos-space-marines:chaos-lord-with-jump-pack",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    }
+  },
   "grants": {
     "000000568": {
       "strategic_commander": {
@@ -108,6 +161,21 @@
         "rule_ir_diagnostics": [],
         "rule_ir_payload": null,
         "source_id": "faction-app:chaos-daemons:datasheet:lord-of-change:strategic-commander",
+        "source_kind": "faction",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
+    "000001130": {
+      "strategic_commander": {
+        "ability_id": "000001130:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:chaos-daemons:datasheet:great-unclean-one:strategic-commander",
         "source_kind": "faction",
         "source_wargear_id": null,
         "support": "descriptor_only",
@@ -356,6 +424,10 @@
     "000001120": {
       "faction-app:chaos-daemons:army-rules": "ba51dbf84d0c3f8b44a529f5bc1aab74d309e523c4cab3005a61a109a0199947",
       "faction-app:chaos-daemons:datasheet:lord-of-change": "2d003e9dc61e8ef0b3974ae3084bef7215641e0da047c579c6d32eba786c7160"
+    },
+    "000001130": {
+      "faction-app:chaos-daemons:army-rules": "ba51dbf84d0c3f8b44a529f5bc1aab74d309e523c4cab3005a61a109a0199947",
+      "faction-app:chaos-daemons:datasheet:great-unclean-one": "c01ed2cba07f8ba4d05eb382f1fbefd36bfabd63912225201bdc3d0c360b62fe"
     },
     "000001148": {
       "faction-app:chaos-daemons:army-rules": "ba51dbf84d0c3f8b44a529f5bc1aab74d309e523c4cab3005a61a109a0199947",

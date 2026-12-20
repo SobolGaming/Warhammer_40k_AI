@@ -1,10 +1,15 @@
 """Source datasheets through the native shooting and modifier consumers."""
 
+import os
 from dataclasses import replace
+from pathlib import Path
 from typing import cast
 
 import pytest
-from tools.ability_support_sources import load_ability_support_sources
+from tools.ability_support_sources import (
+    ability_support_index_inputs,
+    load_ability_support_sources,
+)
 from tools.generate_ability_support_matrix import DEFAULT_SOURCE_JSON_DIR
 from tools.run_monster_mash_exalted_deployment import run_scenario, verify_missing_geometry_rejected
 
@@ -81,6 +86,7 @@ from warhammer40k_core.rules.rule_ir import (
     RuleEffectSpecPayload,
     parameter_payload,
 )
+from warhammer40k_core.rules.selected_source_index import load_selected_source_rows
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_monster_mash_2026_11,
     chaos_daemons_roster_2026_07,
@@ -95,7 +101,7 @@ from warhammer40k_core.rules.wahapedia_bridge_defaults import (
     DEFAULT_HEIGHT_OVERRIDES,
     PdfDatasheetCorrection,
 )
-from warhammer40k_core.rules.wahapedia_bridge_rows import BridgeSourceArtifact
+from warhammer40k_core.rules.wahapedia_bridge_rows import BridgeSourceArtifact, SelectedSourceRows
 
 EXALTED = "000001126"
 FLAMERS = "000001125"
@@ -107,6 +113,16 @@ BELAKOR = "000001148"
 NIGHT_SPINNER = "000000611"
 TARGET_UNIT = "foe:target"
 ATTACHED_UNIT = "own:bodyguard"
+_STATUS_DATASHEET_IDS = (
+    EXALTED,
+    FLAMERS,
+    RUKKATRUKK,
+    CORPUSCARII,
+    BARBGAUNTS,
+    TARGET,
+    BELAKOR,
+    NIGHT_SPINNER,
+)
 
 _SOURCE_GEOMETRY = (
     (EXALTED, "Exalted Flamer", 50.0),
@@ -164,8 +180,25 @@ def status_sources() -> tuple[BridgeSourceArtifact, ...]:
     return load_ability_support_sources(DEFAULT_SOURCE_JSON_DIR)
 
 
+def _status_catalog_sources(
+    request: pytest.FixtureRequest,
+) -> tuple[BridgeSourceArtifact, ...] | SelectedSourceRows:
+    # Covered CI already has the exact index. A supplied invalid index is an error;
+    # standalone runs with no index retain the full source builder.
+    index = os.environ.get("SELECTED_ARMY_SOURCE_INDEX")
+    if index is None:
+        return cast(tuple[BridgeSourceArtifact, ...], request.getfixturevalue("status_sources"))
+    if not index.strip():
+        raise ValueError("SELECTED_ARMY_SOURCE_INDEX must not be empty.")
+    return load_selected_source_rows(
+        Path(index),
+        input_files=ability_support_index_inputs(DEFAULT_SOURCE_JSON_DIR),
+        datasheet_ids=_STATUS_DATASHEET_IDS,
+    )
+
+
 @pytest.fixture(scope="module")
-def status_definitions(status_sources: tuple[BridgeSourceArtifact, ...]) -> Section02Definitions:
+def status_definitions(request: pytest.FixtureRequest) -> Section02Definitions:
     # Explicit test-only heights let the engine place the unmodified source units.
     # They provide no geometry admission or measured height for any physical model.
     heights = tuple(
@@ -181,11 +214,10 @@ def status_definitions(status_sources: tuple[BridgeSourceArtifact, ...]) -> Sect
         )
         for index, (sheet, name, height) in enumerate(_SOURCE_GEOMETRY)
     )
-    ids = (EXALTED, FLAMERS, RUKKATRUKK, CORPUSCARII, BARBGAUNTS, TARGET, BELAKOR, NIGHT_SPINNER)
     tables = build_wahapedia_canonical_bridge_artifacts(
-        source_artifacts=status_sources,
+        source_artifacts=_status_catalog_sources(request),
         bridge_package_id=bridge_package_id(),
-        datasheet_ids=ids,
+        datasheet_ids=_STATUS_DATASHEET_IDS,
         height_overrides=(
             *DEFAULT_HEIGHT_OVERRIDES,
             *AELDARI_NIGHT_SPINNER_HEIGHT_OVERRIDES,

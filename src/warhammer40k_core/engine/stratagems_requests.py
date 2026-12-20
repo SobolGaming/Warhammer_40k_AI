@@ -1038,6 +1038,7 @@ def _parameterized_stratagem_unavailable_reason(
                 definition=definition,
                 context=context,
                 target_binding=target_binding,
+                cost_registry=stratagem_cost_modifier_registry,
             )
             is not None
         ):
@@ -1073,6 +1074,7 @@ def _parameterized_stratagem_unavailable_reason(
                 target_binding=target_binding,
                 effect_selection=effect_selection,
                 stratagem_cost_modifier_registry=stratagem_cost_modifier_registry,
+                preview_optional_discounts=True,
             )
             if state.command_point_total(context.player_id) >= command_point_cost:
                 return None

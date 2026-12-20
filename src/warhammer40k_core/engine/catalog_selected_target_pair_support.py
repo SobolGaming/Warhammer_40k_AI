@@ -176,10 +176,13 @@ def clause_is_movement_end_selected_target_selection(clause: RuleClause) -> bool
     trigger = clause.trigger
     if trigger is None or trigger.kind is not RuleTriggerKind.TIMING_WINDOW:
         return False
+    parameters = parameter_payload(trigger.parameters)
+    if "optional" in parameters and parameters.pop("optional") is not True:
+        return False
     return (
         clause.is_supported
         and clause.template_id == "phase17c:selected-target-constraint"
-        and parameter_payload(trigger.parameters)
+        and parameters
         == {
             "edge": "end",
             "owner": "active_player",
@@ -940,10 +943,26 @@ def _selected_target_unit_modifier_is_supported(
         return False
     parameters = parameter_payload(effect.parameters)
     if effect.kind is RuleEffectKind.MODIFY_CHARACTERISTIC:
+        if (
+            frozenset(parameters) != frozenset({"characteristic", "delta"})
+            or type(parameters["delta"]) is not int
+        ):
+            return False
+        if parameters["characteristic"] == Characteristic.MOVEMENT.value:
+            return True
         return (
-            frozenset(parameters) == frozenset({"characteristic", "delta"})
-            and parameters.get("characteristic") == Characteristic.MOVEMENT.value
-            and type(parameters.get("delta")) is int
+            parameters["characteristic"] == Characteristic.TOUGHNESS.value
+            and clause.target.kind is RuleTargetKind.SELECTED_UNIT
+            and clause.duration is not None
+            and clause.duration.kind is RuleDurationKind.UNTIL_TIMING_ENDPOINT
+            and parameter_payload(clause.duration.parameters)
+            == {
+                "boundary": "start",
+                "endpoint": "phase",
+                "owner": "self",
+                "phase": BattlePhase.MOVEMENT.value,
+                "relative": "next",
+            }
         )
     if effect.kind is RuleEffectKind.MODIFY_DICE_ROLL:
         if frozenset(parameters) == frozenset({"delta", "roll_type", "target_scope"}):

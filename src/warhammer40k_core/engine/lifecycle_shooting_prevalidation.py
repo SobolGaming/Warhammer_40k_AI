@@ -87,7 +87,7 @@ def pre_validate_shooting_decision(
         result.validate_for_request(request)
         handler = lifecycle._shooting_phase_handler
         try:
-            handler.attack_sequence_completed_hooks.shooting_completion_option(
+            handler.attack_sequence_completed_hooks.completion_option(
                 state=state,
                 decisions=lifecycle.decision_controller,
                 request=request,

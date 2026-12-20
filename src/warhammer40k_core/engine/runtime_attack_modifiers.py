@@ -56,7 +56,9 @@ def registered_allocated_attack_damage_modifiers(
 ) -> tuple[RollModifier, ...]:
     return _validated_inventory(
         tuple(
-            RollModifier(binding.modifier_id, value, source_id=binding.source_id)
+            RollModifier(
+                binding.modifier_id, value, source_id=binding.source_id, operation=binding.operation
+            )
             for binding in bindings
             if (value := _value(binding.handler(context), binding.modifier_id)) != 0
         )

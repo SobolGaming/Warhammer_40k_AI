@@ -1721,7 +1721,26 @@ class RuntimeContentBundle:
             unit_destroyed_hook_registry, stratagem_cost_modifiers=stratagem_cost_modifier_registry
         )
         damaged_runtime = CatalogDamagedEffectRuntime(armies=validated_armies)
+        reaction_hooks = tuple(
+            hook
+            for hook in shooting_unit_selected_hook_registry.bindings
+            if hook.applies_out_of_phase
+        )
+        # A rule can modify both tests. Carry only explicit Leadership providers
+        # from the same combined source binding as its Battle-shock modifier.
+        test_hooks = _contribution_values(
+            validated_contributions,
+            lambda contribution: contribution.battle_shock_hook_bindings,
+        )
         runtime_modifier_registry = RuntimeModifierRegistry.from_bindings(
+            leadership_roll_hooks=tuple(
+                hook for hook in test_hooks if hook.leadership_roll_handler is not None
+            ),
+            reaction_shooter_hooks=(
+                ShootingUnitSelectedHookRegistry.from_bindings(reaction_hooks)
+                if reaction_hooks
+                else None
+            ),
             modifier_permission_indexes=tuple(sorted(ability_indexes_by_player_id.items())),
             unit_characteristic_modifier_bindings=catalog_rules.unit_characteristic_modifier_bindings()
             + _contribution_values(
@@ -1862,10 +1881,7 @@ class RuntimeContentBundle:
                     ability_indexes_by_player_id=ability_indexes_by_player_id,
                     armies=validated_armies,
                 ),
-                *_contribution_values(
-                    validated_contributions,
-                    lambda contribution: contribution.battle_shock_hook_bindings,
-                ),
+                *test_hooks,
             ),
             historical_effect_sources=HistoricalEffectSources(
                 ability_indexes_by_player_id=ability_indexes_by_player_id,

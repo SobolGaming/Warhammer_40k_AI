@@ -181,6 +181,7 @@ def resolve_attack_sequence_until_blocked(
             return None, allocated_model_ids, None
         current = next_current
     current, status = _apply_deferred_mortal_wounds(
+        runtime_modifier_registry=runtime_modifiers,
         state=state,
         decisions=decisions,
         manager=manager,

@@ -43,13 +43,20 @@ _VECTORS = (
         "22cbd8938b182a7b0e2884046678763bc21fe72522f47fd395d7b032208b64f4",
         1,
     ),
+    (
+        "december-v1008-shadow-legion-csm-2026-12-17",
+        "shadow-legion-csm-audit.json",
+        "f7498bdee9efb50a03f5e8b0a224c1596c899147f67770ac3cd9130ce4736e00",
+        20,
+    ),
 )
 
 
-@pytest.mark.parametrize("index", range(len(_VECTORS)), ids=["legacy", "tree", "beasts", "pink"])
+@pytest.mark.parametrize(
+    "index", range(len(_VECTORS)), ids=["legacy", "tree", "beasts", "pink", "thralls"]
+)
 def test_december_audits_bind_one_registered_catalog(index: int) -> None:
     audit_id, name, expected_hash, count = _VECTORS[index]
-    other_id, _, other_hash, _ = _VECTORS[(index + 1) % len(_VECTORS)]
     raw = package_artifact_bytes(mfm.__name__.rpartition(".")[0], "december_2026/" + name)
     audit = sources.load_audit_bytes(audit_id, raw)
     assert len(audit.observations) == count
@@ -57,18 +64,21 @@ def test_december_audits_bind_one_registered_catalog(index: int) -> None:
     assert catalog.catalog_sha256() == expected_hash
 
     with pytest.raises(FactionSourceError, match="Unregistered December"):
-        sources.load_audit_bytes(other_id, raw)
-    with pytest.raises(FactionSourceError, match="Unregistered December"):
         sources.load_audit_bytes(audit_id, raw + b" ")
-    with pytest.raises(SourceAuthorityRegistryError, match="catalog hash"):
-        source_authority_registry().authorize_source_package(
-            scope_id="warhammer_40000_11th_factions",
-            namespace=catalog.package_id.namespace,
-            package_name=catalog.package_id.package_name,
-            version=audit.package_version(),
-            rule_source_ids=tuple(sorted(audit.selected_source_ids)),
-            catalog_sha256=other_hash,
-        )
+    for other_id, _, other_hash, _ in _VECTORS:
+        if other_id == audit_id:
+            continue
+        with pytest.raises(FactionSourceError, match="Unregistered December"):
+            sources.load_audit_bytes(other_id, raw)
+        with pytest.raises(SourceAuthorityRegistryError, match="catalog hash"):
+            source_authority_registry().authorize_source_package(
+                scope_id="warhammer_40000_11th_factions",
+                namespace=catalog.package_id.namespace,
+                package_name=catalog.package_id.package_name,
+                version=audit.package_version(),
+                rule_source_ids=tuple(sorted(audit.selected_source_ids)),
+                catalog_sha256=other_hash,
+            )
     if audit_id != sources.GNARLMAW_ID:
         old = b"core-v2-faction-source-audit-v2"
         changed = raw.replace(b"core-v2-faction-source-audit-v3", old, 1)
@@ -90,3 +100,50 @@ def test_december_owner_catalogs_keep_their_identity_and_isolate_berzerkers() ->
         assert all(sheet in expanded.datasheets for sheet in base.datasheets)
         assert all(record in records for record in original_geometry)
     assert mfm.roster_catalog("berzerkers") == mfm.retained_roster_catalog("berzerkers")
+    court, court_geometry = mfm.roster_catalog("court-of-slaughter")
+    stock, existing = mfm.retained_roster_catalog("court-of-slaughter")
+    assert len(court.datasheets) == len(stock.datasheets) + 1
+    assert len(court_geometry) == len(existing) + 1
+    (rhino,) = tuple(sheet for sheet in court.datasheets if sheet not in stock.datasheets)
+    assert rhino.name.casefold() == "chaos rhino"
+    assert rhino not in first.datasheets
+    assert not any(sheet.datasheet_id.startswith("csm-v1008:") for sheet in court.datasheets)
+    assert not any(record.model_profile_id.startswith("csm-v1008:") for record in court_geometry)
+
+
+def test_legion_review_covers_named_and_printed_damned_sources() -> None:
+    from warhammer40k_core.engine.list_validation import (
+        SHADOW_LEGION_ALLOWED_HERETIC_ASTARTES_NAMES,
+    )
+
+    audit = sources.source_audit("december-v1008-shadow-legion-csm-2026-12-17")
+    named: set[str] = set()
+    damned: set[str] = set()
+    owner = "faction-app:chaos-space-marines"
+    for observation in audit.observations:
+        assert observation.owning_faction_source_id == owner
+        assert observation.app_version == "1008"
+        slug = observation.source_url.rsplit("/", 1)[-1]
+        assert observation.source_id == f"{owner}:datasheet:{slug}"
+        text = observation.operative_text
+        assert "\nSTATS\n" not in text
+        assert "\nIN ARMY LISTS\n" not in text
+        assert text.count("\nKEYWORDS\n") == text.count("\nCOSTS\n") == 1
+        section = text.split("\nKEYWORDS\n")[1].split("\nCOSTS\n")[0]
+        if "DAMNED" in section.splitlines():
+            damned.add(slug)
+        else:
+            named.add(slug.upper().replace("-", ""))
+
+    # The solo Sorcerer is already bound by the earlier package.
+    assert named == SHADOW_LEGION_ALLOWED_HERETIC_ASTARTES_NAMES - {"SORCERER"}
+    assert damned == {
+        "accursed-cultists",
+        "cultist-firebrand",
+        "cultist-mob",
+        "dark-commune",
+        "fellgor-beastmen",
+        "traitor-enforcer",
+        "traitor-guardsmen-squad",
+    }
+    assert len(damned) + len(named) == len(audit.observations) == 20

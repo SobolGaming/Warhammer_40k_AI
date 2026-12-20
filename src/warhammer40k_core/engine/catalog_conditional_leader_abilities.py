@@ -27,6 +27,7 @@ from warhammer40k_core.engine.catalog_datasheet_rule_descriptors import (
     faction_resource_refund_roll_descriptor_for_clause,
 )
 from warhammer40k_core.engine.catalog_datasheet_rule_extensions import (
+    conditional_fight_move_for_clause,
     conditional_leading_charge_after_movement_action_descriptor_for_clause,
     conditional_leading_weapon_range_descriptor_for_clause,
 )
@@ -362,7 +363,9 @@ def _conditional_descriptor_id_for_clause(clause: RuleClause) -> str | None:
         return CONDITIONAL_LEADER_ABILITY_DESCRIPTOR_ID
     if conditional_not_leading_ability_grant_descriptor_for_clause(clause) is not None:
         return CONDITIONAL_NOT_LEADING_ABILITY_DESCRIPTOR_ID
-    if _conditional_leading_reroll_roll_type(clause) is not None:
+    if conditional_fight_move_for_clause(clause) is not None:
+        return "catalog-ir:conditional-leading-fight-move"
+    if conditional_leading_reroll_roll_type(clause) is not None:
         return CONDITIONAL_LEADING_ROLL_REROLL_DESCRIPTOR_ID
     if faction_resource_refund_roll_descriptor_for_clause(clause) is not None:
         return FACTION_RESOURCE_REFUND_ROLL_DESCRIPTOR_ID
@@ -373,7 +376,7 @@ def _conditional_descriptor_id_for_clause(clause: RuleClause) -> str | None:
     return None
 
 
-def _conditional_leading_reroll_roll_type(clause: RuleClause) -> str | None:
+def conditional_leading_reroll_roll_type(clause: RuleClause) -> str | None:
     if (
         not clause.is_supported
         or clause.trigger is None

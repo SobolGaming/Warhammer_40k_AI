@@ -1,0 +1,206 @@
+{
+  "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+  "audit_sha256": "e1db58f192a6db5a5827b91c4c1ea4e8f4cc6940f095b5cd300ffadd1edb3a3b",
+  "records": [
+    {
+      "capture_sha256": "cd25f8ddf394ce6fb30b12715a32e7751803145869ff070066fd830f4806f9ca",
+      "end": 1578,
+      "observed_at": "2026-12-17T23:20:52.054Z",
+      "rules_sha256": "ef8a5b45a5ee167ea1a81d3c5cc05005421d5a76f46b6c0238a6a5f8227abecd",
+      "source_id": "faction-app:chaos-space-marines:datasheet:dark-apostle",
+      "start": 68,
+      "trailer_sha256": "3dfc7c3ba23c9186abc4ef294be2d67d1898da1b2984b5f4683a59fb55404754",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/dark-apostle"
+    },
+    {
+      "capture_sha256": "986cb6d59baa83468c158aced4741e979efc7a37c9a1c8f07f201c5e654baaaf",
+      "end": 1340,
+      "observed_at": "2026-12-17T23:39:31.596Z",
+      "rules_sha256": "35942bd589dc9e342cefdeb90f6ef2f1bcfa8572dc286332f0b3dd69ebb81653",
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-lord",
+      "start": 66,
+      "trailer_sha256": "899ee054ddc1aadbf83dc361b0d9ab9c027da88f780b6318777e9e8b2340eaec",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-lord"
+    },
+    {
+      "capture_sha256": "a0cacec93fa394bee065b83eb6adb104f57ddbe69e08ea6492a08161bb0bfab4",
+      "end": 1366,
+      "observed_at": "2026-12-17T23:39:31.833Z",
+      "rules_sha256": "325e83ad77a163f7a1f153c5e5d7f4ad0df3065336e7c52284c35f696463d0de",
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-lord-in-terminator-armour",
+      "start": 87,
+      "trailer_sha256": "5fd5ab72b7937f84e28159828077b1271a33ff54b279495e5d86e83b1c8e47d1",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-lord-in-terminator-armour"
+    },
+    {
+      "capture_sha256": "6ce2e967fa606048807ec17becd06c6e33dfb8a0785da7a780ccf1a27cf165f6",
+      "end": 1304,
+      "observed_at": "2026-12-17T23:39:32.022Z",
+      "rules_sha256": "1e66193a0c085dd8f5d4f96e1d3b2fdfeb02fa727b5a6d5667a087c42d8f2a8b",
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-lord-with-jump-pack",
+      "start": 81,
+      "trailer_sha256": "b81062fca07ce0553db2dfd1ed53d4cf6c575d3896bbdf9f9f5af6e29eb1a83e",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-lord-with-jump-pack"
+    },
+    {
+      "capture_sha256": "fcf982e3e536bb0b6bdd73b27d710c7231539428f502a4af24f7b040a9c925f6",
+      "end": 1248,
+      "observed_at": "2026-12-17T23:39:32.366Z",
+      "rules_sha256": "e04d48dee1cb245418cb4ff612b2f9bd5132af998f9a9b7d27ba09daef88847b",
+      "source_id": "faction-app:chaos-space-marines:datasheet:master-of-possession",
+      "start": 76,
+      "trailer_sha256": "f409666f2ee60f1df9cbee79e0a3ae80d6a0e69745589baffd01b1a8f84bf647",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/master-of-possession"
+    },
+    {
+      "capture_sha256": "28bc390dded4c7da959a91f0bb94ce5af4f739b474ec20eb757751508a8c2220",
+      "end": 1647,
+      "observed_at": "2026-12-17T23:39:32.598Z",
+      "rules_sha256": "8ee2f5bf8b6b0a2ec275067f2c39aa6083bfba959a35b53662314d7330554fb4",
+      "source_id": "faction-app:chaos-space-marines:datasheet:sorcerer-in-terminator-armour",
+      "start": 85,
+      "trailer_sha256": "259c289238a2b6851e9b1e11b7faed2cf6a9e5d2eeead7c17c69ce0094e23620",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/sorcerer-in-terminator-armour"
+    },
+    {
+      "capture_sha256": "5635f09aae2d85294f8ecd880fc8e2d7306d79efd94a22b657d4ca980c97ea66",
+      "end": 2831,
+      "observed_at": "2026-12-17T23:39:32.834Z",
+      "rules_sha256": "a907d32c83df1206d6079022e49f1d53a1ae27c7f8e037c118fcb85f6223af30",
+      "source_id": "faction-app:chaos-space-marines:datasheet:legionaries",
+      "start": 67,
+      "trailer_sha256": "b87be5e03a4f7ec08611f9863c16f6560236bb9a325c222cc3f12eb87b3d013e",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/legionaries"
+    },
+    {
+      "capture_sha256": "0d87dd31b070d2fa0356eab2b90f83bf8b513ebd58a20829ab2847466be852f6",
+      "end": 1840,
+      "observed_at": "2026-12-17T23:39:33.041Z",
+      "rules_sha256": "bef5784387162dd216b5a584eec643752e27d883f2bbea3d6c30bf5236f35670",
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-terminator-squad",
+      "start": 78,
+      "trailer_sha256": "9df7835d1d02aaccb83529711ece58ff5bdb172929ea48b65d8434f52e5fbaf8",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-terminator-squad"
+    },
+    {
+      "capture_sha256": "286385e35d51078f48a3b98175b1450d1ec99dba972dca5ad78601d2a4f8244d",
+      "end": 1840,
+      "observed_at": "2026-12-17T23:39:33.240Z",
+      "rules_sha256": "89282b2ae9e22b5decaab5e7e34494260bc7918ea2b071f2d638b1676a4ff831",
+      "source_id": "faction-app:chaos-space-marines:datasheet:chosen",
+      "start": 62,
+      "trailer_sha256": "504e9f4da02f27cec65728cd0611629c1420cc21bcdaa471b9a97e5eda946645",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chosen"
+    },
+    {
+      "capture_sha256": "598029a053cfc2c75314a7b842231cca7f4738539acbfd7d6870ae146cc174ed",
+      "end": 2095,
+      "observed_at": "2026-12-17T23:39:33.592Z",
+      "rules_sha256": "8d574ca40b7d272f254389dbf572c372881a9e070371dc6076d107fcf9002515",
+      "source_id": "faction-app:chaos-space-marines:datasheet:havocs",
+      "start": 62,
+      "trailer_sha256": "d6c6ee05f4b8ccb9c195e1a376cc4df1912955e948e006b05fbfac4103d377b1",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/havocs"
+    },
+    {
+      "capture_sha256": "2de428f9c61f19e27bb9f46c4fa696a2eec83fee35d788172f4f9498eb5497f5",
+      "end": 908,
+      "observed_at": "2026-12-17T23:39:33.782Z",
+      "rules_sha256": "f679e2f763c75ae391de4722c00c3795bde61f20acd7114a87096ce828706f71",
+      "source_id": "faction-app:chaos-space-marines:datasheet:possessed",
+      "start": 65,
+      "trailer_sha256": "1f12355c8729fd7da3cb9a7a6264bd012a790d3d71501ef3659ecc3c27f05d2e",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/possessed"
+    },
+    {
+      "capture_sha256": "411984c47973bcf281d4a6f055c149470a13083712b5d2974f73f944d467f1b4",
+      "end": 2554,
+      "observed_at": "2026-12-17T23:39:34.030Z",
+      "rules_sha256": "d5dc9bea1f2e093f9e36a09ee2da392a87de49b38c9abf9e9a13b93e6e646e62",
+      "source_id": "faction-app:chaos-space-marines:datasheet:raptors",
+      "start": 63,
+      "trailer_sha256": "dba410df9ae00ae911d46944338ff4dff1104ecb01bd7c79f27342926701f36f",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/raptors"
+    },
+    {
+      "capture_sha256": "994532d4d4ffef53172e4a2d826b3b0af4cedc48863440be15cb229d60f5e25e",
+      "end": 823,
+      "observed_at": "2026-12-17T23:12:31.465Z",
+      "rules_sha256": "84fed6471f98f9a0bd8136d45c324a82867391125df51f4da1b126607d673145",
+      "source_id": "faction-app:chaos-space-marines:datasheet:warp-talons",
+      "start": 67,
+      "trailer_sha256": "5a4a4bfa49c6f3ce3d0f32debda6daefd3332eb57c772e537aba8f3abe820b7f",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/warp-talons"
+    },
+    {
+      "capture_sha256": "279b14dd5babd87929ff7f4285a79abd3b4e6aa17c0027f3e2e47161947a0ca7",
+      "end": 874,
+      "observed_at": "2026-12-17T23:39:34.363Z",
+      "rules_sha256": "12225606a489b60d0e9bc72daafe263cd4e421dec17088ccd134ba5d67b2050d",
+      "source_id": "faction-app:chaos-space-marines:datasheet:cultist-firebrand",
+      "start": 73,
+      "trailer_sha256": "c0982859b2771e4a57cc77add1ef9fd041c8056d1286ee4b92bef4e483eca3e3",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/cultist-firebrand"
+    },
+    {
+      "capture_sha256": "c173fcd84bf07f724bc2d95584dc67907be6687753f7ba863e5bea581ba9ec52",
+      "end": 1947,
+      "observed_at": "2026-12-17T23:39:34.701Z",
+      "rules_sha256": "4929d36a9580f42a8803ad89eea0fc18fae6ca8abce89bd4ad723ee5b2e1dd05",
+      "source_id": "faction-app:chaos-space-marines:datasheet:dark-commune",
+      "start": 68,
+      "trailer_sha256": "bfe8a10eda318b0d7076dd8cbe25afe809b3bce55464b37410f7f7dbb0d8ccc6",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/dark-commune"
+    },
+    {
+      "capture_sha256": "618e04bfe4a767cc7265b05eb9e7088e56bd244b6b726e782a1eb5c3b94b3657",
+      "end": 1339,
+      "observed_at": "2026-12-17T23:39:35.021Z",
+      "rules_sha256": "694c75208ce4bb3202cc3805ba35dea6019fede8cefdf5fe02669715ea55ae9a",
+      "source_id": "faction-app:chaos-space-marines:datasheet:traitor-enforcer",
+      "start": 72,
+      "trailer_sha256": "85d04364c0585929d2992ae64550eb2b47603ee5d42b8d7543f1ad20fb106d1c",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/traitor-enforcer"
+    },
+    {
+      "capture_sha256": "83614f486232de92493f4e189cd6a72416f9a96bc0f698345cb87861fd6cf431",
+      "end": 1018,
+      "observed_at": "2026-12-17T23:39:35.213Z",
+      "rules_sha256": "ddc3df6209886c7531ee2b3f026657515c560314b9ed76dc05e5772439682598",
+      "source_id": "faction-app:chaos-space-marines:datasheet:cultist-mob",
+      "start": 67,
+      "trailer_sha256": "147f30f81237df70a85c8a21ffc59c2740d1cba05edfaa3c16712c584593ced8",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/cultist-mob"
+    },
+    {
+      "capture_sha256": "f2d005d8b72db79840c09d2bdc34d082d120f1371098e0b2335fd31258a1d660",
+      "end": 934,
+      "observed_at": "2026-12-17T23:39:35.550Z",
+      "rules_sha256": "221d1784b711dbd9842a7d4a9a6c957b10408022cab6eba26b602b5dacd98bfd",
+      "source_id": "faction-app:chaos-space-marines:datasheet:accursed-cultists",
+      "start": 73,
+      "trailer_sha256": "2422403054ce9700587b101f4c453e54d362a5dd5ee3daced72b1e0b251175a7",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/accursed-cultists"
+    },
+    {
+      "capture_sha256": "975ce5e76b3860aecddcc24c7b93939c336737c99b05315cd3e18127b5ff98f3",
+      "end": 1565,
+      "observed_at": "2026-12-17T23:39:35.770Z",
+      "rules_sha256": "886d0e1faa0bc4d735a34b076050f4250cab283476103a9efe0b252be07f420b",
+      "source_id": "faction-app:chaos-space-marines:datasheet:fellgor-beastmen",
+      "start": 72,
+      "trailer_sha256": "17f3472c8eb94123161ec156ef3ffa0e86a0dda5827e0f407778107e8158f114",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/fellgor-beastmen"
+    },
+    {
+      "capture_sha256": "0996334c05da493d8ac0d03ace85f035e6f9ba8c83a429ca849dcf5d51754aac",
+      "end": 1700,
+      "observed_at": "2026-12-17T23:39:36.022Z",
+      "rules_sha256": "7b97cde262e9d6ddceb13c230dc6fd864d443ec3506e2f94a9edd00f7410ead8",
+      "source_id": "faction-app:chaos-space-marines:datasheet:traitor-guardsmen-squad",
+      "start": 79,
+      "trailer_sha256": "55fd70963e2c46dc536bc2ae137343cc4f6dba26484ae5fc75a8501876734cb7",
+      "url": "https://www.40k.app/1008/factions/chaos-space-marines/units/traitor-guardsmen-squad"
+    }
+  ]
+}

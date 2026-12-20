@@ -18,9 +18,14 @@ from warhammer40k_core.engine.stratagems import (
     StratagemTimingDescriptor,
 )
 from warhammer40k_core.engine.stratagems_generic_metadata import (
+    COMPANION_CANONICAL_RULES_UNIT_KEY,
+    COMPANION_FACTION_PAIR_KEY,
+    COMPANION_FORBIDDEN_IF_WITHIN_ENGAGEMENT_RANGE_KEY,
+    COMPANION_IS_STRATAGEM_TARGET_KEY,
+    COMPANION_MATCHES_TARGET_POLICY_KEY,
     COMPANION_OPTIONAL_KEY,
-    COMPANION_REQUIRED_KEYWORDS_BY_TARGET_KEYWORD_KEY,
     COMPANION_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY,
+    DECLARE_FIGHT_END_STRATAGEM_WINDOW,
     EFFECT_SELECTION_KIND_KEY,
     REQUIRED_NON_EMPTY_TRIGGER_CONTEXT_KEYS_KEY,
     REQUIRED_TRIGGER_CONTEXT_KEYS_KEY,
@@ -85,6 +90,7 @@ def _shadow_legion_timing(record: StratagemCatalogRecord) -> StratagemTimingDesc
         return StratagemTimingDescriptor(trigger_kind=TimingTriggerKind.AFTER_UNIT_DESTROYED)
     if stratagem_id in {
         shadow_legion_ir.CHANNELLED_WRATH_STRATAGEM_ID,
+        shadow_legion_ir.DEATH_DENIED_STRATAGEM_ID,
         shadow_legion_ir.ENCROACHING_DARKNESS_STRATAGEM_ID,
     }:
         return replace(record.definition.timing, trigger_kind=TimingTriggerKind.DURING_PHASE)
@@ -97,18 +103,6 @@ def _shadow_legion_target_spec(record: StratagemCatalogRecord) -> StratagemTarge
     if shadow_legion_ir.SHADOW_LEGION_KEYWORD not in required_keywords:
         required_keywords = tuple(
             sorted((*required_keywords, shadow_legion_ir.SHADOW_LEGION_KEYWORD))
-        )
-    if record.definition.stratagem_id in {
-        shadow_legion_ir.ENCROACHING_DARKNESS_STRATAGEM_ID,
-        shadow_legion_ir.BINDING_SHADOW_STRATAGEM_ID,
-    }:
-        return replace(
-            target_spec,
-            required_keywords=required_keywords,
-            required_keywords_any=(
-                shadow_legion_ir.HERETIC_ASTARTES_KEYWORD,
-                shadow_legion_ir.LEGIONES_DAEMONICA_KEYWORD,
-            ),
         )
     return replace(target_spec, required_keywords=required_keywords)
 
@@ -132,14 +126,13 @@ def _shadow_legion_effect_metadata(stratagem_id: str) -> dict[str, object]:
             EFFECT_SELECTION_KIND_KEY: SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
             COMPANION_OPTIONAL_KEY: True,
             COMPANION_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY: True,
-            COMPANION_REQUIRED_KEYWORDS_BY_TARGET_KEYWORD_KEY: {
-                shadow_legion_ir.HERETIC_ASTARTES_KEYWORD: [
-                    shadow_legion_ir.LEGIONES_DAEMONICA_KEYWORD,
-                ],
-                shadow_legion_ir.LEGIONES_DAEMONICA_KEYWORD: [
-                    shadow_legion_ir.HERETIC_ASTARTES_KEYWORD,
-                ],
-            },
+            COMPANION_CANONICAL_RULES_UNIT_KEY: True,
+            COMPANION_IS_STRATAGEM_TARGET_KEY: True,
+            COMPANION_MATCHES_TARGET_POLICY_KEY: True,
+            COMPANION_FACTION_PAIR_KEY: [
+                shadow_legion_ir.HERETIC_ASTARTES_KEYWORD,
+                shadow_legion_ir.LEGIONES_DAEMONICA_KEYWORD,
+            ],
         }
     if stratagem_id == shadow_legion_ir.SHADE_PATH_STRATAGEM_ID:
         return {
@@ -151,16 +144,17 @@ def _shadow_legion_effect_metadata(stratagem_id: str) -> dict[str, object]:
     if stratagem_id == shadow_legion_ir.BINDING_SHADOW_STRATAGEM_ID:
         return {
             "requires_opponent_turn": True,
+            DECLARE_FIGHT_END_STRATAGEM_WINDOW: True,
             TARGET_REQUIRED_NOT_IN_ENGAGEMENT_RANGE: True,
+            COMPANION_FORBIDDEN_IF_WITHIN_ENGAGEMENT_RANGE_KEY: True,
             EFFECT_SELECTION_KIND_KEY: SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
             COMPANION_OPTIONAL_KEY: True,
-            COMPANION_REQUIRED_KEYWORDS_BY_TARGET_KEYWORD_KEY: {
-                shadow_legion_ir.HERETIC_ASTARTES_KEYWORD: [
-                    shadow_legion_ir.LEGIONES_DAEMONICA_KEYWORD,
-                ],
-                shadow_legion_ir.LEGIONES_DAEMONICA_KEYWORD: [
-                    shadow_legion_ir.HERETIC_ASTARTES_KEYWORD,
-                ],
-            },
+            COMPANION_CANONICAL_RULES_UNIT_KEY: True,
+            COMPANION_IS_STRATAGEM_TARGET_KEY: True,
+            COMPANION_MATCHES_TARGET_POLICY_KEY: True,
+            COMPANION_FACTION_PAIR_KEY: [
+                shadow_legion_ir.HERETIC_ASTARTES_KEYWORD,
+                shadow_legion_ir.LEGIONES_DAEMONICA_KEYWORD,
+            ],
         }
     return {}

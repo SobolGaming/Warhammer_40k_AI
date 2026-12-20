@@ -133,6 +133,11 @@ def evaluate_leadership_modifiers(
             ),
         )
         traces.append((model_id, trace))
+    # Battle-shock owns its own sourced, historically recorded modifiers.
+    if roll_kind is ModifierIgnoreKind.LEADERSHIP_ROLL:
+        roll_modifiers += runtime_modifier_registry.leadership_roll_modifiers(
+            state=state, unit_instance_id=unit.unit_instance_id, occurrence_id=occurrence_id
+        )
     selected_roll = select_modifiers(
         state=state,
         decisions=decisions,

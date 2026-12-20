@@ -429,6 +429,13 @@ def validate_mortal_wound_application_authority_closure(
         raise GameLifecycleError("Mortal-wound application authority history is duplicated.")
     for application_id, (started_event, authority) in inventory.items():
         authority.validate_for_state(state)
+        if (
+            isinstance(authority.source_context, dict)
+            and "allocated_damage" in authority.source_context
+        ):
+            from warhammer40k_core.engine.deferred_damage_allocation import validate_settled
+
+            validate_settled(state, authority, event_records, event_indexes[started_event.event_id])
         pending_count = pending_application_ids.count(application_id)
         completion_events = completion_events_for_authority(
             authority=authority,

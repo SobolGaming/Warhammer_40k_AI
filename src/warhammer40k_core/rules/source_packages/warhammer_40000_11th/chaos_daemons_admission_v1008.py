@@ -23,8 +23,10 @@ from warhammer40k_core.rules.source_packages.artifact_loader import (
 )
 
 from . import chaos_daemons_december as prince
+from . import chaos_daemons_great_unclean_v1008 as unclean
 from . import chaos_daemons_sources_v1008 as sources
 from . import chaos_daemons_thralls_2026_12 as thralls
+from . import shadow_legion_allies_v1008
 
 _PROFILES = "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8"
 
@@ -111,32 +113,45 @@ def expanded_catalog() -> RosterCatalog:
     gear.extend(Wargear.from_payload(item) for item in foot["wargear"])
     footprints.append(ModelGeometryCatalogRecord.from_payload(foot["geometry"]))
 
+    greater_daemon, arms, shape = unclean.component()
+    sheets.append(greater_daemon)
+    gear.extend(arms)
+    footprints.append(shape)
+
     sorcerer, weapons, footprint, _ = thralls.component()
     text = catalog.source_text_by_id("faction-app:chaos-space-marines:datasheet:sorcerer").raw_text
     if text != thralls.reviewed_text():
         raise SourcePackageArtifactError("Sorcerer component differs from its reviewed CSM page.")
+    allies = shadow_legion_allies_v1008.assemblies().allies
+    csm_sources = tuple(sorted((thralls.SOURCE_ID, *(a.sheet.source_ids[0] for a in allies))))
     csm = FactionDefinition(
         faction_id="chaos-space-marines",
         name="Chaos Space Marines",
         faction_keywords=("HERETIC ASTARTES",),
         army_rule_ids=("000008359",),
-        source_ids=(thralls.SOURCE_ID,),
+        source_ids=csm_sources,
     )
     pacts = ArmyRuleDefinition(rule_id="000008359", name="Dark Pacts", source_id=thralls.SOURCE_ID)
     additions = {
-        "shadow-legion": (sorcerer.datasheet_id,),
+        "shadow-legion": (
+            sorcerer.datasheet_id,
+            greater_daemon.datasheet_id,
+            *(a.sheet.datasheet_id for a in allies),
+        ),
         "daemonic-incursion": tuple(sheet.datasheet_id for sheet in sheets),
     }
     return replace(
         base,
         factions=(*base.factions, csm),
         army_rules=(*base.army_rules, pacts),
-        datasheets=(*base.datasheets, sorcerer, *sheets),
-        wargear=(*base.wargear, *weapons, *gear),
+        datasheets=(*base.datasheets, sorcerer, *sheets, *(a.sheet for a in allies)),
+        model_keyword_assignments=(
+            *base.model_keyword_assignments,
+            *(m for a in allies for m in a.assignments),
+        ),
+        wargear=(*base.wargear, *weapons, *gear, *(w for a in allies for w in a.wargear)),
         source_ids=tuple(
-            sorted(
-                {*base.source_ids, thralls.SOURCE_ID, *(sheet.source_ids[0] for sheet in sheets)}
-            )
+            sorted({*base.source_ids, *csm_sources, *(sheet.source_ids[0] for sheet in sheets)})
         ),
         detachments=tuple(
             replace(
@@ -146,7 +161,7 @@ def expanded_catalog() -> RosterCatalog:
             else det
             for det in base.detachments
         ),
-    ), (*geometry, footprint, *footprints)
+    ), (*geometry, footprint, *footprints, *(g for a in allies for g in a.geometry))
 
 
 def with_reviewed_daemons(original: RosterCatalog) -> RosterCatalog:

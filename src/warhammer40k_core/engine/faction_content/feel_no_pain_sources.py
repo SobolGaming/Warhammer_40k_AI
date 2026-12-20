@@ -30,6 +30,16 @@ def _providers() -> dict[str, Provider]:
     return {daemons.IMPROBABLE_SHIELD_ENHANCEMENT_ID: improbable_shield.feel_no_pain_source}
 
 
+type ModelProvider = Callable[["GameState", "RulesUnitView", str], "FeelNoPainSource | None"]
+
+
+@cache
+def _model_providers() -> dict[str, ModelProvider]:
+    from .warhammer_40000_11th.chaos_daemons.detachments.shadow_legion import rule, stock_allies
+
+    return {rule.DETACHMENT_ID: stock_allies.mutated_bodyguard}
+
+
 def feel_no_pain_sources_for_damage(
     *, state: GameState, model_instance_id: str
 ) -> tuple[FeelNoPainSource, ...]:
@@ -38,7 +48,13 @@ def feel_no_pain_sources_for_damage(
     if state.battlefield_state is None:
         return native
     providers = _providers()
+    model_providers = _model_providers()
+    # Unrelated armies should not need a model or formation lookup.
     if not any(
+        tag in model_providers
+        for army in state.army_definitions
+        for tag in army.detachment_selection.detachment_ids
+    ) and not any(
         assignment.enhancement_id in providers
         for army in state.army_definitions
         for assignment in army.enhancement_assignments
@@ -61,8 +77,14 @@ def feel_no_pain_sources_for_damage(
         if (provider := providers.get(assignment.enhancement_id)) is not None
         and (result := provider(state, unit)) is not None
     )
+    by_model = tuple(
+        grant
+        for tag in army.detachment_selection.detachment_ids
+        if (lookup := model_providers.get(tag)) is not None
+        and (grant := lookup(state, unit, model_instance_id)) is not None
+    )
     return validate_unique_sorted_exact_type_tuple(
-        (*native, *dynamic),
+        (*native, *dynamic, *by_model),
         item_type=FeelNoPainSource,
         collection_label="Feel No Pain damage sources",
         identity=lambda source: source.source_id,

@@ -126,6 +126,7 @@ from warhammer40k_core.engine.rule_execution import (
     RuleExecutionStatus,
     execute_rule_ir,
 )
+from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_from_armies
 from warhammer40k_core.engine.runtime_modifiers import (
     ObjectiveControlModifierBinding,
     ObjectiveControlModifierContext,
@@ -736,6 +737,7 @@ def turn_end_hook_bindings(
         ):
             bindings.append(
                 TurnEndHookBinding(
+                    trigger_kind=descriptor.trigger_kind,
                     hook_id=descriptor.hook_id(source),
                     source_id=descriptor.source_rule_id,
                     candidate_handler=_turn_end_candidate_handler_for_descriptor(
@@ -959,6 +961,7 @@ def _shooting_unit_selected_grant_handler_for_descriptor(
             state=context.state,
             source=source,
             unit_instance_id=descriptor.target_unit_instance_id(context),
+            include_formation_grants=descriptor.include_formation_grants,
             ability=descriptor.ability_id,
         )
         if not matching_effects:
@@ -1429,11 +1432,17 @@ def _unit_made_charge_move(*, state: GameState, unit_instance_id: str) -> bool:
     return False
 
 
-def _unit_in_army(*, army: ArmyDefinition, unit_instance_id: str) -> UnitInstance:
+def _unit_in_army(*, army: ArmyDefinition, unit_instance_id: str) -> UnitInstance | RulesUnitView:
     requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
     for unit in army.units:
         if unit.unit_instance_id == requested_unit_id:
             return unit
+    # A joined unit moves as one rules unit. Only resolve the exact moving identity
+    # in this army, leaving the existing physical-unit path unchanged.
+    if any(a.attached_unit_instance_id == requested_unit_id for a in army.attached_units):
+        view = rules_unit_view_from_armies(armies=(army,), unit_instance_id=requested_unit_id)
+        if view.is_attached_rules_unit and view.unit_instance_id == requested_unit_id:
+            return view
     raise GameLifecycleError("Generic lifecycle target unit is not in the selected player army.")
 
 

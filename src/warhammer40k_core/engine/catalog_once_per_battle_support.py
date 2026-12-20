@@ -82,17 +82,34 @@ def clause_is_any_phase_start_once_per_battle_activation(clause: RuleClause) -> 
     return _clause_is_phase_start_once_per_battle_activation(clause, phase="any")
 
 
+def command_unit_source_profile(clause: RuleClause) -> str | None:
+    """Only opt in a unit-scoped Command trigger with a specific bearer profile."""
+    condition = optional_ability_frequency_condition(clause)
+    if condition is None or clause.trigger is None:
+        return None
+    if parameter_payload(condition.parameters).get("usage_subject") != "this_unit":
+        return None
+    profile = parameter_payload(clause.trigger.parameters).get("required_source_profile")
+    return profile if isinstance(profile, str) and profile.strip() else None
+
+
 def clause_is_own_command_once_per_battle_activation(clause: RuleClause) -> bool:
     condition = optional_ability_frequency_condition(clause)
+    profile = command_unit_source_profile(clause)
+    expected = {"phase": "command", "edge": "during", "owner": "self", "optional": True}
+    if profile is not None:
+        expected["required_source_profile"] = profile
     return (
         clause.is_supported
         and bool(clause.effects)
         and condition is not None
-        and parameter_payload(condition.parameters).get("usage_subject") == "army"
+        and (
+            profile is not None
+            or parameter_payload(condition.parameters).get("usage_subject") == "army"
+        )
         and clause.trigger is not None
         and clause.trigger.kind is RuleTriggerKind.TIMING_WINDOW
-        and parameter_payload(clause.trigger.parameters)
-        == {"phase": "command", "edge": "during", "owner": "self", "optional": True}
+        and parameter_payload(clause.trigger.parameters) == expected
         and clause.target is not None
         and clause.target.kind is RuleTargetKind.THIS_UNIT
     )

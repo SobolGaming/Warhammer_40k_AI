@@ -387,17 +387,24 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert document.count(marker) == 1
     assert source.package_id not in visible
     assert source.pdf_filename not in visible
-    assert "Out-of-phase shooting remains unverified" in document
+    assert "Fire Overwatch" in document
+    assert "A Bilesword kill cannot" in document
+    assert "provisional 105 mm height estimate" in document
+    assert "the bearer to hit the selected Infantry unit" in document
+    assert "The detachment rating covers stock builds" in document
     assert "Rotigus can select" in document
     assert "Rotigus \u2014 Virulent Blessing" not in document
-    assert "Thralls of the First Prince<br>Keywords | First Prince of Chaos | None" in document
-    assert "Prince of Darkness trigger" in document
-    assert " | Daemon Prince of Chaos | None |" in document
-    assert "| [Detachments](#detachments) | 8 | 1 | 0 |" in document
-    assert "| [Detachment rules](#detachment-rules) | 12 | 1 | 0 |" in document
+    assert (
+        "Thralls of the First Prince<br>Keywords<br>First Prince of Chaos | None | None" in document
+    )
+    assert "triggers Prince of Darkness" in document
+    assert "Prince of Darkness outside the Shooting phase" not in document
+    assert "First Prince of Chaos still needs" not in document
+    assert "| [Detachments](#detachments) | 9 | 0 | 0 |" in document
+    assert "| [Detachment rules](#detachment-rules) | 13 | 0 | 0 |" in document
     assert "| [Enhancements](#enhancements) | 29 | 0 | 0 |" in document
     assert "| [Stratagems](#stratagems) | 46 | 0 | 0 |" in document
-    assert "| [Unit datasheets](#unit-datasheets) | 39 | 14 | 0 |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 42 | 11 | 0 |" in document
     reviews = {r.datasheet_id: r for g in _chaos_daemons_datasheet_review_groups() for r in g.rows}
     beast = reviews["000001134"]
     assert "Grotesque Regeneration restores" in beast.supported_semantics
@@ -408,6 +415,14 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Beasts of Nurgle" in nurgle[1]
     assert "Plaguebearers" in nurgle[1]
     assert "Rotigus" in nurgle[1]
+    for allegiance, unit in (
+        ("Nurgle", "Great Unclean One"),
+        ("Tzeentch", "Changecaster"),
+        ("Undivided", "Daemon Prince of Chaos"),
+    ):
+        (row,) = (g for g in groups if g[0].strip() == allegiance)
+        assert unit in row[1].strip().split("<br>")
+        assert unit not in row[2].strip().split("<br>")
     assert "Nurglings" in nurgle[1]
     assert "Sloppity Bilepiper" in nurgle[1]
     (slaanesh,) = (row for row in groups if row[0].strip() == "Slaanesh")

@@ -326,6 +326,13 @@ def _apply_stratagem_use(
         source_id=use_id,
         effect_payload=definition.effect_payload,
     )
+    if stratagem_cost_modifier_registry is not None and use_record.command_point_modifier_ids:
+        for binding in stratagem_cost_modifier_registry.all_bindings():
+            if (
+                binding.after_use is not None
+                and binding.modifier_id in use_record.command_point_modifier_ids
+            ):
+                binding.after_use(state, decisions, use_record)
     _apply_supported_stratagem_handler(
         runtime_modifier_registry=runtime_content_bundle.runtime_modifier_registry
         if runtime_content_bundle is not None
@@ -357,6 +364,7 @@ def invalid_stratagem_target_proposal_status(
     decisions: DecisionController | None = None,
     stratagem_cost_modifier_registry: StratagemCostModifierRegistry | None = None,
     shooting_target_restriction_hooks: ShootingTargetRestrictionHookRegistry | None = None,
+    preview_optional_discounts: bool = False,
 ) -> LifecycleStatus | None:
     if result.selected_option_id != PARAMETERIZED_DECISION_OPTION_ID:
         return _invalid(state, "Stratagem target proposal selected invalid option.", "malformed")
@@ -385,6 +393,7 @@ def invalid_stratagem_target_proposal_status(
         army_catalog=army_catalog,
         shooting_target_restriction_hooks=shooting_target_restriction_hooks,
         decisions=decisions,
+        preview_optional_discounts=preview_optional_discounts,
         source_decision_request_id=result.request_id,
         source_decision_result_id=result.result_id,
         stratagem_cost_modifier_registry=stratagem_cost_modifier_registry,

@@ -90,9 +90,20 @@ def inherited_restrictions_for_arrival(
             placement_kind=placement_kind,
         )
     )
+    from warhammer40k_core.engine.reserve_setup_timing import setup_round
+
+    placement_round = state.battle_round
+    if placement_kind is BattlefieldPlacementKind.STRATEGIC_RESERVES:
+        placement_round = setup_round(
+            reserve=reserve_state,
+            unit=rules_unit_view_from_armies(
+                armies=scenario.armies, unit_instance_id=reserve_state.unit_instance_id
+            ),
+            battle_round=state.battle_round,
+        )
     return restrictions_for_arrival(
         placement_kind=placement_kind,
-        battle_round=state.battle_round,
+        battle_round=placement_round,
         strategic_rule=strategic_rule,
         deep_strike_enemy_distance=deep_strike_enemy_distance,
         source_restrictions=restrictions,

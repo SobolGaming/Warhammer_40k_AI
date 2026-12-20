@@ -979,14 +979,13 @@ class ShootingPhaseHandler:
                 result=result,
             )
         if result.decision_type == SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE:
-            context, handler = self.attack_sequence_completed_hooks.shooting_completion_option(
+            context, handler = self.attack_sequence_completed_hooks.completion_option(
                 state=state,
                 decisions=decisions,
                 request=decisions.record_for_result(result).request,
                 runtime_modifiers=self.runtime_modifier_registry,
             )
-            handler(context, result)
-            return None
+            return handler(context, result)
         if result.decision_type == SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_DECISION_TYPE:
             return apply_catalog_post_shoot_hit_target_effect_result(
                 state=state,
@@ -1084,6 +1083,26 @@ class ShootingPhaseHandler:
             )
         if result.decision_type == DICE_REROLL_DECISION_TYPE:
             reroll_record = decisions.record_for_result(result)
+            from warhammer40k_core.engine.grant_leadership_reroll import marked, verify
+
+            if marked(reroll_record.request):
+                checked = verify(state, decisions, self.shooting_unit_selected_grant_hooks, result)
+                if checked is None:
+                    raise GameLifecycleError("Leadership reroll lacks authority.")
+                commitment, original = checked
+                status = preparation_flow.resolve_commitment(
+                    state=state,
+                    decisions=decisions,
+                    runtime_modifier_registry=self.runtime_modifier_registry,
+                    result=commitment,
+                    phase=BattlePhase.SHOOTING,
+                    continuation=(original, result),
+                )
+                if status is not None:
+                    return status
+                return self.resume_unit_grant_commitment(
+                    state=state, decisions=decisions, result=commitment, resolved=True
+                )
             if is_triggered_movement_distance_reroll_request(reroll_record.request):
                 return apply_triggered_movement_distance_reroll_decision(
                     state=state,

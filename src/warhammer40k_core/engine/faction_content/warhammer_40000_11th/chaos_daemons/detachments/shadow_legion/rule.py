@@ -62,7 +62,56 @@ WEAPON_PROFILE_MODIFIER_ID = f"{HOOK_ID}:disciples-of-belakor:weapon-profile"
 
 
 def runtime_contribution() -> RuntimeContentContribution:
-    return RuntimeContentContribution(contribution_id=CONTRIBUTION_ID)
+    from . import (
+        brutal,
+        dagger,
+        dark_ritual,
+        death_hex,
+        demagogue,
+        fearsome,
+        gift,
+        resilient,
+        sacrifice,
+        stock_allies,
+        talons,
+        warp_strike,
+    )
+
+    return RuntimeContentContribution(
+        contribution_id=CONTRIBUTION_ID,
+        ability_records=(*talons.records(), dark_ritual.record()),
+        event_subscriptions=(demagogue.SUBSCRIPTION,),
+        event_handler_bindings=(demagogue.event_handler(),),
+        stratagem_cost_modifier_bindings=(brutal.modifier(),),
+        stratagem_cost_choice_hook_bindings=(brutal.choice(),),
+        shooting_unit_selected_grant_hook_bindings=(dagger.shooting(),),
+        fight_unit_selected_grant_hook_bindings=(dagger.fight(),),
+        hit_roll_modifier_bindings=(dagger.hit(),),
+        wound_roll_modifier_bindings=(dagger.wound(),),
+        turn_end_hook_bindings=(warp_strike.binding(),),
+        command_phase_start_hook_bindings=(demagogue.command(),),
+        shooting_phase_start_hook_bindings=(demagogue.shooting(), death_hex.binding()),
+        weapon_profile_modifier_bindings=(death_hex.modifier(),),
+        battle_shock_hook_bindings=(fearsome.binding(), demagogue.binding()),
+        fight_phase_start_hook_bindings=(sacrifice.binding(), demagogue.fight()),
+        attack_sequence_completed_hook_bindings=(gift.binding(),),
+        mortal_wound_feel_no_pain_hook_bindings=(
+            gift.continuation(),
+            dagger.continuation(),
+            sacrifice.continuation(),
+            death_hex.continuation(),
+        ),
+        allocated_attack_damage_modifier_bindings=(resilient.binding(),),
+        advance_eligibility_hook_bindings=(
+            stock_allies.advance_binding(),
+            dark_ritual.advance_binding(),
+        ),
+        fall_back_hook_bindings=(stock_allies.fall_back_binding(),),
+        attack_reroll_permission_bindings=(
+            stock_allies.hit_binding(),
+            stock_allies.wound_binding(),
+        ),
+    )
 
 
 def murderers_cowl_advance_eligibility(
@@ -315,7 +364,7 @@ def _dark_pacts_available(
         raise GameLifecycleError("Shadow Legion Dark Pacts requires GameState.")
     if type(phase) is not BattlePhase:
         raise GameLifecycleError("Shadow Legion Dark Pacts requires a BattlePhase.")
-    if not _army_uses_shadow_legion(state=state, player_id=player_id):
+    if not army_uses_shadow_legion(state=state, player_id=player_id):
         return False
     rules_unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
     if rules_unit.owner_player_id != player_id:
@@ -346,7 +395,7 @@ def _rules_unit_has_shadow_legion_god_keyword(
 
     if type(state) is not GameState:
         raise GameLifecycleError("Shadow Legion keyword lookup requires GameState.")
-    if not _army_uses_shadow_legion(state=state, player_id=player_id):
+    if not army_uses_shadow_legion(state=state, player_id=player_id):
         return False
     rules_unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
     if rules_unit.owner_player_id != player_id:
@@ -357,7 +406,7 @@ def _rules_unit_has_shadow_legion_god_keyword(
     ) and _rules_unit_has_keyword(rules_unit, god_keyword)
 
 
-def _army_uses_shadow_legion(*, state: object, player_id: str) -> bool:
+def army_uses_shadow_legion(*, state: object, player_id: str) -> bool:
     from warhammer40k_core.engine.game_state import GameState
 
     if type(state) is not GameState:

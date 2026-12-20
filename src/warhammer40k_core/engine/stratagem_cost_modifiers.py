@@ -20,6 +20,7 @@ if TYPE_CHECKING:
         StratagemDefinition,
         StratagemEligibilityContext,
         StratagemTargetBinding,
+        StratagemUseRecord,
     )
 
 
@@ -138,6 +139,21 @@ class StratagemCostModifierBinding:
     source_id: str
     handler: StratagemCostModifierHandler
     non_cumulative_increase: bool = False
+    # An optional reduction can carry both a narrow repeat permission and a cost
+    # paid by the chosen target. A preview must never run the payment.
+    repeat_target: (
+        Callable[
+            [
+                GameState,
+                StratagemDefinition,
+                StratagemEligibilityContext,
+                StratagemTargetBinding | None,
+            ],
+            bool,
+        ]
+        | None
+    ) = None
+    after_use: Callable[[GameState, DecisionController, StratagemUseRecord], None] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -148,6 +164,10 @@ class StratagemCostModifierBinding:
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
         if type(self.non_cumulative_increase) is not bool:
             raise GameLifecycleError("Stratagem non_cumulative_increase must be bool.")
+        if self.repeat_target is not None and not callable(self.repeat_target):
+            raise GameLifecycleError("Stratagem repeat permission must be callable.")
+        if self.after_use is not None and not callable(self.after_use):
+            raise GameLifecycleError("Stratagem payment must be callable.")
         if not callable(self.handler):
             raise GameLifecycleError("Stratagem cost modifier handler must be callable.")
 

@@ -38,9 +38,9 @@ def validate_mustered_army_consistency(
     config: GameConfig,
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
-) -> None:
+) -> tuple[ArmyDefinition, ...]:
     if not state.army_definitions and not _state_requires_mustered_armies(state):
-        return
+        return ()
     try:
         expected_armies = tuple(
             sorted(
@@ -96,6 +96,7 @@ def validate_mustered_army_consistency(
         decision_records=decision_records,
         event_records=event_records,
     )
+    formation_armies = split_armies
     if state.stratagem_use_records:
         from warhammer40k_core.engine.replacement_integrity import authenticated_replacement_armies
 
@@ -125,6 +126,7 @@ def validate_mustered_army_consistency(
             state=state,
             expected_armies=expected_armies,
         )
+    return formation_armies
 
 
 def _validate_starting_attached_mappings_against_muster(

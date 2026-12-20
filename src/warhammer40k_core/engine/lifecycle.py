@@ -45,6 +45,7 @@ from warhammer40k_core.engine import rule_model_destruction
 from warhammer40k_core.engine import target_replacement_dispatch as _target_replacement_dispatch
 from warhammer40k_core.engine import unit_grant_preparation as grant_preparation
 from warhammer40k_core.engine import unit_split_dispatch as _unit_split_dispatch
+from warhammer40k_core.engine.abilities import AbilityCatalogIndex
 from warhammer40k_core.engine.advance_hooks import SELECT_ADVANCE_MOVE_GRANT_DECISION_TYPE
 from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.attack_reroll_dispatch import (
@@ -57,6 +58,7 @@ from warhammer40k_core.engine.attack_sequence import (
     is_destroyed_transport_disembark_proposal_request,
 )
 from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+    SELECT_FIGHT_COMPLETION_OPTION_DECISION_TYPE,
     SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE,
 )
 from warhammer40k_core.engine.battle_round_flow import BattleRoundFlow
@@ -458,6 +460,7 @@ _FIGHT_DECISION_TYPES = frozenset(
         MOVEMENT_PROPOSAL_DECISION_TYPE,
         *_asdf.ATTACK_SEQUENCE_DECISION_TYPES,
         DICE_REROLL_DECISION_TYPE,
+        SELECT_FIGHT_COMPLETION_OPTION_DECISION_TYPE,
         SELECT_CATALOG_POST_FIGHT_HIT_TARGET_EFFECT_DECISION_TYPE,
     )
 )
@@ -1047,7 +1050,7 @@ class GameLifecycle:
         _coherency_cleanup.validate_restored_coherency_choices(
             state=lifecycle._require_state(), decisions=lifecycle.decision_controller
         )
-        validate_payload_consistency(
+        formation_armies = validate_payload_consistency(
             state=lifecycle._require_state(),
             config=lifecycle._config,
             event_records=lifecycle.decision_controller.event_log.records,
@@ -1078,6 +1081,22 @@ class GameLifecycle:
         # A late replay origin may precede the first melee commitment. Resolve
         # the physical bearer against the newly restored Fight-end registry.
         restored_bundle = lifecycle._runtime_content_bundle
+        from warhammer40k_core.engine.deferred_damage_allocation import validate_deferred_queue
+
+        validate_deferred_queue(
+            lifecycle._require_state(),
+            lifecycle.decision_controller,
+            lifecycle._shooting_phase_handler.runtime_modifier_registry,
+        )
+        if config is not None and formation_armies and restored_bundle is not None:
+            from warhammer40k_core.engine.formation_grant_restore import validate_formation_grants
+
+            validate_formation_grants(
+                state=lifecycle._require_state(),
+                decisions=lifecycle.decision_controller,
+                formation_armies=formation_armies,
+                bundle=restored_bundle,
+            )
         validate_additional_fights(
             lifecycle._require_state(),
             lifecycle.decision_controller.event_log.records,
@@ -1320,6 +1339,10 @@ class GameLifecycle:
             runtime_modifier_registry=lifecycle._shooting_phase_handler.runtime_modifier_registry,
         )
         _history_origins.validate(lifecycle)
+        from warhammer40k_core.engine.reserve_setup_timing import validate_timed_setup
+
+        if config is not None:
+            validate_timed_setup(lifecycle)
         return lifecycle
 
     def _phase_handlers(self) -> Mapping[BattlePhase, PhaseHandler]:
@@ -2861,6 +2884,7 @@ class GameLifecycle:
                 ruleset_descriptor=self._require_config().ruleset_descriptor,
                 army_catalog=self._require_config().army_catalog,
                 decisions=self.decision_controller,
+                preview_optional_discounts=True,
                 shooting_target_restriction_hooks=self._require_runtime_content_bundle().shooting_target_restriction_hook_registry,
                 stratagem_cost_modifier_registry=(
                     self._require_runtime_content_bundle().stratagem_cost_modifier_registry
@@ -2998,6 +3022,14 @@ class GameLifecycle:
         if self._battle_round_flow is None:
             raise GameLifecycleError("GameLifecycle battle round flow is unavailable.")
         return self._battle_round_flow
+
+    def ability_index_for_player(self, player_id: str) -> AbilityCatalogIndex:
+        """Read one immutable index from the current mustered content."""
+        indexes = self._require_runtime_content_bundle().ability_indexes_by_player_id
+        index = indexes.get(player_id)
+        if index is None:
+            raise GameLifecycleError("Player has no loaded ability catalog.")
+        return index
 
     def _require_runtime_content_bundle(self) -> RuntimeContentBundle:
         self._refresh_runtime_content_bundle_if_armies_mustered()

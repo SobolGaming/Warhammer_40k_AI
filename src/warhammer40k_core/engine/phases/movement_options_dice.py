@@ -290,6 +290,18 @@ def _advance_roll_request_for_action(
         )
         if permission is not None
     )
+    # Check the canonical leader grant once per moving rules unit. The
+    # component loop is deliberately still strict about competing sources.
+    conditional_leader_permission = conditional_leading_roll_reroll_permission(
+        state=state,
+        rules_unit_instance_id=unit_instance_id,
+        player_id=rules_unit_placement.player_id,
+        rule_roll_type="advance_roll",
+        eligible_roll_type="advance_roll",
+        timing_window="after_advance_roll",
+    )
+    if conditional_leader_permission is not None:
+        reroll_permissions = (*reroll_permissions, conditional_leader_permission)
     if len(reroll_permissions) > 1:
         raise GameLifecycleError("Rules unit has multiple Advance reroll permissions.")
     return AdvanceRollRequest.for_unit(
@@ -445,20 +457,11 @@ def _advance_reroll_permission_for_unit(
         roll_type="advance_roll",
         timing_window="after_advance_roll",
     )
-    conditional_leader_permission = conditional_leading_roll_reroll_permission(
-        state=state,
-        rules_unit_instance_id=unit_instance_id,
-        player_id=player_id,
-        rule_roll_type="advance_roll",
-        eligible_roll_type="advance_roll",
-        timing_window="after_advance_roll",
-    )
     permissions = tuple(
         permission
         for permission in (
             catalog_permission,
             source_backed_permission,
-            conditional_leader_permission,
         )
         if permission is not None
     )

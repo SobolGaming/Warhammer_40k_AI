@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
-from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
+from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec, DiceRollState
 from warhammer40k_core.core.modified_dice import ModifiedRollResult, UnmodifiedRollResult
 from warhammer40k_core.engine.catalog_selected_target_test_modifiers import (
     LEADERSHIP_TEST_ROLL_TYPE,
@@ -19,6 +19,7 @@ from warhammer40k_core.engine.damage_allocation import (
 from warhammer40k_core.engine.decision import DiceRollManager
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
+from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
     MortalWoundDestructionEvidence,
@@ -29,6 +30,8 @@ from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, Life
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from warhammer40k_core.engine.decision_controller import DecisionController
     from warhammer40k_core.engine.decision_result import DecisionResult
     from warhammer40k_core.engine.game_state import GameState
@@ -36,6 +39,12 @@ if TYPE_CHECKING:
         MortalWoundFeelNoPainContinuationContext,
     )
     from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
+    from warhammer40k_core.engine.source_backed_rerolls import SourceBackedRerollPermissionContext
+
+    type LeadershipPermissionProvider = Callable[
+        [GameState, str, str, UnitGrantPreparation],
+        tuple[SourceBackedRerollPermissionContext, ...],
+    ]
 
 
 PREPARATION_KEY = "unit_grant_preparation"
@@ -87,6 +96,18 @@ class UnitGrantPreparation:
         )
 
 
+@dataclass(frozen=True, slots=True)
+class LeadershipRerollSource:
+    """Printed bearer and any additional eligibility needed at commitment."""
+
+    preparation: UnitGrantPreparation
+    source_id: str
+    datasheet_id: str
+    model_profile_id: str
+    wargear_id: str | None
+    requires_leading: bool
+
+
 class _PreparedGrant(Protocol):
     @property
     def preparation(self) -> UnitGrantPreparation | None: ...
@@ -97,6 +118,156 @@ def preparation_for(grants: tuple[_PreparedGrant, ...]) -> UnitGrantPreparation 
     if len(preparations) > 1:
         raise GameLifecycleError("Selected unit grants have conflicting preparations.")
     return next(iter(preparations), None)
+
+
+@dataclass(frozen=True, slots=True)
+class CommitmentBonus:
+    """An optional once-per-battle activation made with the original commitment."""
+
+    ability_id: str
+    source_id: str
+    source_unit_id: str
+    label: str
+
+    def option(
+        self, preparation: UnitGrantPreparation, payload: dict[str, JsonValue]
+    ) -> DecisionOption:
+        return DecisionOption(
+            option_id=f"{preparation.option_id}:{self.ability_id}",
+            label=f"Make a {preparation.label} with {self.label}",
+            payload={
+                **payload,
+                "commit": True,
+                "commitment_bonus": self.ability_id,
+                "source_id": self.source_id,
+                "source_unit_instance_id": self.source_unit_id,
+            },
+        )
+
+
+def accepted_commitment(preparation: UnitGrantPreparation, result: DecisionResult) -> bool:
+    if result.selected_option_id == preparation.option_id:
+        return True
+    data = result.payload
+    return (
+        isinstance(data, dict)
+        and data.get("commit") is True
+        and isinstance(ability := data.get("commitment_bonus"), str)
+        and result.selected_option_id == f"{preparation.option_id}:{ability}"
+    )
+
+
+def _record_bonus(
+    state: GameState,
+    preparation: UnitGrantPreparation,
+    request: DecisionRequest,
+    result: DecisionResult,
+    phase: BattlePhase,
+) -> None:
+    from warhammer40k_core.engine.generic_rule_ability_registry_defaults import (
+        registered_commitment_bonus,
+    )
+
+    payload = request.payload
+    player = result.actor_id
+    if not isinstance(payload, dict) or player is None or state.active_player_id is None:
+        raise GameLifecycleError("Commitment bonus lacks its phase or player.")
+    unit = _string(payload, "unit_instance_id")
+    bonus = registered_commitment_bonus(
+        state,
+        preparation,
+        player,
+        unit,
+        request.request_id,
+    )
+    if bonus is None or result.payload != bonus.option(preparation, payload).payload:
+        raise GameLifecycleError("Commitment bonus is unavailable.")
+    use_id = f"{bonus.ability_id}:{bonus.source_unit_id}"
+    if any(effect.effect_id == use_id for effect in state.persisting_effects):
+        return  # The same accepted choice may resume after a modifier or reroll.
+    view = rules_unit_view_by_id(state=state, unit_instance_id=unit)
+    targets = tuple(dict.fromkeys((unit, *view.component_unit_instance_ids)))
+    for key, recipients, expiration in (
+        (use_id, (bonus.source_unit_id,), EffectExpiration.end_of_battle()),
+        (
+            use_id + ":phase",
+            targets,
+            EffectExpiration.end_phase(
+                battle_round=state.battle_round,
+                phase=phase,
+                player_id=state.active_player_id,
+            ),
+        ),
+    ):
+        state.record_persisting_effect(
+            PersistingEffect(
+                effect_id=key,
+                source_rule_id=bonus.ability_id,
+                owner_player_id=player,
+                target_unit_instance_ids=recipients,
+                started_battle_round=state.battle_round,
+                started_phase=phase,
+                expiration=expiration,
+                effect_payload={
+                    "effect_kind": (
+                        "commitment_bonus_used" if key == use_id else "commitment_bonus_active"
+                    ),
+                    "source_id": bonus.source_id,
+                    "source_unit_instance_id": bonus.source_unit_id,
+                    "commitment_request_id": request.request_id,
+                    "commitment_result_id": result.result_id,
+                },
+            )
+        )
+
+
+def commitment_decision(
+    *,
+    state: GameState,
+    request_id: str,
+    decision_type: str,
+    actor_id: str,
+    phase: BattlePhase,
+    unit_id: str,
+    selection_request_id: str,
+    selection_result_id: str,
+    preparation: UnitGrantPreparation,
+    decline_option_id: str,
+) -> DecisionRequest:
+    payload: dict[str, JsonValue] = {
+        "game_id": state.game_id,
+        "battle_round": state.battle_round,
+        "phase": phase.value,
+        "unit_instance_id": unit_id,
+        "selection_request_id": selection_request_id,
+        "selection_result_id": selection_result_id,
+        PREPARATION_KEY: preparation.to_payload(),
+    }
+    from warhammer40k_core.engine.generic_rule_ability_registry_defaults import (
+        registered_commitment_bonus,
+    )
+
+    bonus = registered_commitment_bonus(state, preparation, actor_id, unit_id, request_id)
+    extra = () if bonus is None else (bonus.option(preparation, payload),)
+    return DecisionRequest(
+        request_id=request_id,
+        decision_type=decision_type,
+        actor_id=actor_id,
+        payload=payload,
+        options=(
+            DecisionOption(
+                option_id=decline_option_id,
+                label=f"Decline {preparation.label}",
+                payload={**payload, "commit": False},
+            ),
+            DecisionOption(
+                option_id=preparation.option_id,
+                label=f"Make a {preparation.label}",
+                payload={**payload, "commit": True},
+            ),
+            *extra,
+        ),
+    )
 
 
 def commitment_request(
@@ -112,33 +283,21 @@ def commitment_request(
     preparation: UnitGrantPreparation,
     decline_option_id: str,
 ) -> LifecycleStatus:
-    payload: dict[str, JsonValue] = {
-        "game_id": state.game_id,
-        "battle_round": state.battle_round,
-        "phase": phase.value,
-        "unit_instance_id": unit_id,
-        "selection_request_id": selection_request_id,
-        "selection_result_id": selection_result_id,
-        PREPARATION_KEY: preparation.to_payload(),
-    }
-    request = DecisionRequest(
+    request = commitment_decision(
+        state=state,
         request_id=state.next_decision_request_id(),
         decision_type=decision_type,
         actor_id=actor_id,
-        payload=payload,
-        options=(
-            DecisionOption(
-                option_id=decline_option_id,
-                label=f"Decline {preparation.label}",
-                payload={**payload, "commit": False},
-            ),
-            DecisionOption(
-                option_id=preparation.option_id,
-                label=f"Make a {preparation.label}",
-                payload={**payload, "commit": True},
-            ),
-        ),
+        phase=phase,
+        unit_id=unit_id,
+        selection_request_id=selection_request_id,
+        selection_result_id=selection_result_id,
+        preparation=preparation,
+        decline_option_id=decline_option_id,
     )
+    if not isinstance(request.payload, dict):
+        raise GameLifecycleError("Invalid typed commitment request.")
+    payload = request.payload
     decisions.request_decision(request)
     return LifecycleStatus.waiting_for_decision(
         stage=state.stage,
@@ -168,10 +327,19 @@ def validate_commitment(
         or payload.get("unit_instance_id") != unit_id
         or payload.get("selection_request_id") != selection_request_id
         or payload.get("selection_result_id") != selection_result_id
-        or result.payload
-        != {**payload, "commit": result.selected_option_id == preparation.option_id}
+        or not isinstance(result.payload, dict)
     ):
         raise GameLifecycleError("Selected unit grant commitment context drifted.")
+    expected = {**payload, "commit": result.selected_option_id == preparation.option_id}
+    if "commitment_bonus" in result.payload:
+        result.validate_for_request(request)
+        if not accepted_commitment(preparation, result):
+            raise GameLifecycleError("Invalid optional commitment.")
+        expected["commit"] = True
+        for key in ("commitment_bonus", "source_id", "source_unit_instance_id"):
+            expected[key] = _string(result.payload, key)
+    if expected != result.payload:
+        raise GameLifecycleError("Selected unit grant result differs from its commitment.")
 
 
 def commitment_record_result(decisions: DecisionController, result_id: str) -> DecisionResult:
@@ -188,18 +356,22 @@ def resolve_commitment(
     runtime_modifier_registry: RuntimeModifierRegistry,
     result: DecisionResult,
     phase: BattlePhase,
+    leadership_permissions: tuple[SourceBackedRerollPermissionContext, ...] = (),
+    continuation: tuple[DiceRollState, DecisionResult] | None = None,
 ) -> LifecycleStatus | None:
     request = decisions.record_for_result(result).request
     if not isinstance(request.payload, dict):
         raise GameLifecycleError("Selected unit grant commitment requires a payload.")
     preparation = UnitGrantPreparation.from_payload(request.payload[PREPARATION_KEY])
-    if result.selected_option_id != preparation.option_id:
+    if not accepted_commitment(preparation, result):
         raise GameLifecycleError("Selected unit grant preparation requires commitment.")
     unit = rules_unit_view_by_id(
         state=state, unit_instance_id=_string(request.payload, "unit_instance_id")
     )
     if unit.owner_player_id != result.actor_id:
         raise GameLifecycleError("Selected unit grant commitment owner drifted.")
+    if result.selected_option_id != preparation.option_id and continuation is None:
+        _record_bonus(state, preparation, request, result, phase)
     payload: dict[str, JsonValue] = {
         "game_id": state.game_id,
         "battle_round": state.battle_round,
@@ -222,6 +394,7 @@ def resolve_commitment(
     if preparation.auto_pass:
         decisions.event_log.append(preparation.resolved_event_type, payload)
         return None
+    event_count = len(decisions.event_log.records) if continuation else 0
     evaluation = evaluate_leadership_modifiers(
         state=state,
         decisions=decisions,
@@ -240,17 +413,59 @@ def resolve_commitment(
             COMMITMENT_RESULT_KEY: result.result_id,
         },
     )
+    if continuation and (
+        evaluation.pending_status is not None or decisions.event_log.records_since(event_count)
+    ):
+        raise GameLifecycleError("Leadership modifiers changed during reroll.")
     if evaluation.pending_status is not None:
         return evaluation.pending_status
     dice = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log)
-    leadership_roll = dice.roll(
-        DiceRollSpec(
-            expression=DiceExpression(quantity=2, sides=6),
-            reason=f"{preparation.label} Leadership test for {unit.unit_instance_id}",
-            roll_type=preparation.leadership_roll_type,
-            actor_id=unit.unit_instance_id,
+    if continuation is not None:
+        original, choice = continuation
+        leadership_roll = dice.resolve_reroll(
+            original,
+            request=decisions.record_for_result(choice).request,
+            result=choice,
+            record_decision=False,
         )
-    )
+    else:
+        leadership_roll = dice.roll(
+            DiceRollSpec(
+                expression=DiceExpression(quantity=2, sides=6),
+                reason=f"{preparation.label} Leadership test for {unit.unit_instance_id}",
+                roll_type=preparation.leadership_roll_type,
+                actor_id=unit.unit_instance_id,
+            )
+        )
+    if continuation is None and leadership_permissions:
+        if (
+            len(leadership_permissions) != 1
+            or decisions.event_log.records[-2].event_type != "decision_recorded"
+        ):
+            raise GameLifecycleError("Only the uninterrupted initial test is supported.")
+        (grant,) = leadership_permissions
+        roll_event = decisions.event_log.records[-1]
+        if roll_event.event_type != "dice_rolled":
+            raise GameLifecycleError("Missing Leadership roll evidence.")
+        pending = dice.build_reroll_request(
+            leadership_roll,
+            request_id=state.next_decision_request_id(),
+            actor_id=unit.owner_player_id,
+            permission=grant.permission,
+            extra_payload={
+                "preparation_request_id": request.request_id,
+                "preparation_result_id": result.result_id,
+                "origin": request.payload,
+                "original_event_id": roll_event.event_id,
+                "source": grant.source_payload,
+            },
+        )
+        decisions.request_decision(pending)
+        return LifecycleStatus.waiting_for_decision(
+            stage=state.stage,
+            decision_request=pending,
+            payload={"phase": phase.value, "decision_type": pending.decision_type},
+        )
     modified_roll = ModifiedRollResult.from_unmodified(
         UnmodifiedRollResult.from_state(leadership_roll), modifiers=evaluation.roll_modifiers
     )
