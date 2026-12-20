@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:375e2f8a050c63ce64873c7e25ac2f8f568b12faffeeeff0a3ea11be19f04528",
-  "fingerprint": "375e2f8a050c63ce64873c7e25ac2f8f568b12faffeeeff0a3ea11be19f04528",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:19f089135561ba455a8619bfb9c110aa37ca78bbad6ac7bd76fa489bfd279bb8",
+  "fingerprint": "19f089135561ba455a8619bfb9c110aa37ca78bbad6ac7bd76fa489bfd279bb8",
   "resource_count": 3546,
   "resources": [
     {
@@ -4900,9 +4900,9 @@
       "sha256": "cedfb2897d40d302bf057c13b62bb60dc12daeff45aa582071c18322bb8fa56e"
     },
     {
-      "byte_length": 4667,
+      "byte_length": 5293,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/descriptor_consumption.py",
-      "sha256": "2d5c8678bf374ca04e4cb58fced453cbbf50ef36faf5181a07376f469cbe79bf"
+      "sha256": "928b5c993cf225358e2742e57acaf225b2d7c75a741ccd666db4c18dc1afb510"
     },
     {
       "byte_length": 172,

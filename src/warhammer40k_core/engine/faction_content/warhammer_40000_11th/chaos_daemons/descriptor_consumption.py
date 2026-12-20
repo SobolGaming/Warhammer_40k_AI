@@ -7,6 +7,7 @@ from warhammer40k_core.engine.catalog_descriptor_consumption import (
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
     army_rule,
     datasheets,
+    epidemius,
 )
 
 SHADOW_OF_CHAOS_CATALOG_ABILITY_ID = "000008433"
@@ -19,6 +20,18 @@ def descriptor_consumption_records() -> tuple[CatalogDescriptorConsumptionRecord
             source_kind=CatalogAbilitySourceKind.FACTION,
             semantic_categories=("faction.army_rule.shadow_of_chaos",),
             runtime_consumer_ids=(army_rule.JULY_HOOK_ID,),
+        ),
+        CatalogDescriptorConsumptionRecord(
+            ability_id=epidemius.ABILITY,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.command_phase_start.command_point_gain",),
+            runtime_consumer_ids=(epidemius.SUBSCRIPTION.handler_id,),
+        ),
+        CatalogDescriptorConsumptionRecord(
+            ability_id=epidemius.BLESSING,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.leading.invulnerable_save",),
+            runtime_consumer_ids=(epidemius.SAVE.modifier_id,),
         ),
         *(
             CatalogDescriptorConsumptionRecord(

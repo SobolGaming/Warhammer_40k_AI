@@ -5,7 +5,11 @@ from dataclasses import replace
 import pytest
 
 from tests.epic_challenge_helpers import epic_proposal, epic_request, submit_epic
-from tests.factions.chaos_daemons.december_formation import formation_model_scene, formation_session
+from tests.factions.chaos_daemons.december_formation import (
+    before_deployment,
+    formation_model_scene,
+    formation_session,
+)
 from tests.factions.chaos_daemons.december_game import december_config, events, exact_restore
 from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
@@ -15,9 +19,16 @@ from tests.support.section10_fixtures import submit
 from tests.support.section11_fixtures import begin, choose
 from tests.support.section12_fixtures import melee_payload, move_payload
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.core.weapon_profiles import WeaponKeyword
+from warhammer40k_core.engine.catalog_descriptor_consumption import (
+    catalog_descriptor_consumption_for,
+)
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_request import DecisionRequest
-from warhammer40k_core.engine.destruction_provenance import ModelDestructionAttribution
+from warhammer40k_core.engine.destruction_provenance import (
+    DestructionSourceKind,
+    ModelDestructionAttribution,
+)
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import epidemius
 from warhammer40k_core.engine.game_state import GameConfig
@@ -32,6 +43,7 @@ from warhammer40k_core.engine.player_army_list import (
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.runtime_modifiers import SaveOptionModifierContext
 from warhammer40k_core.engine.saves import SaveKind, save_options_for_model
+from warhammer40k_core.engine.stratagems import stratagem_decline_payload
 from warhammer40k_core.engine.unit_factory import UnitInstance
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.geometry.pose import Pose
@@ -56,7 +68,12 @@ def _unit(key: str, points: int, *profiles: tuple[str, int]) -> PlayerArmyListUn
 
 
 def _config(
-    seed: str, attached: bool | None = None, *, attacker: str = "guo", commander: bool = False
+    seed: str,
+    attached: bool | None = None,
+    *,
+    attacker: str = "guo",
+    commander: bool = False,
+    scene: str = "",
 ) -> GameConfig:
     base = december_config()
     original = player_army_list_from_json_bytes(prices.roster_bytes("monster-mash"))
@@ -100,6 +117,18 @@ def _config(
                 model_profile_id="000001148:belakor-epic-hero",
             ),
         )
+    if scene == "demise":
+        enemies += tuple(
+            _unit(f"axe{i}", 325 if i == 3 else 310, ("000002582:bloodthirster", 1))
+            for i in (1, 2, 3)
+        )
+    if scene == "repeat":
+        enemies += (_unit("other", 90, ("000001142:alluress", 1), ("000001142:daemonettes", 9)),)
+        ours = replace(
+            ours,
+            units=(*ours.units, _unit("second", 255, ("000001130:great-unclean-one", 1))),
+            declared_total_points=ours.declared_total_points + 255,
+        )
     theirs = replace(
         cavalry,
         units=enemies,
@@ -126,7 +155,7 @@ def _targets(row: dict[str, JsonValue]) -> list[JsonValue]:
     return offered
 
 
-def _melee(r: DecisionRequest, attacker: str) -> JsonValue:
+def _melee(r: DecisionRequest, attacker: str, *, strike: bool = False) -> JsonValue:
     payload = melee_payload(r, attack=False)
     assert isinstance(payload, dict)
     rows = [
@@ -134,15 +163,27 @@ def _melee(r: DecisionRequest, attacker: str) -> JsonValue:
         for row in weapon_rows(r)
         if row["engaged_target_unit_instance_ids"]
         and (
-            (r.actor_id == "player-b" and row["weapon_profile_id"] != BLADE + "sweep")
+            (
+                r.actor_id == "player-b"
+                and row["weapon_profile_id"]
+                not in {BLADE + "sweep", "000002582:great-axe-of-khorne:sweep"}
+            )
             or row["weapon_profile_id"]
-            == ("000001130:bilesword:sweep" if attacker == "guo" else BLADE + "sweep")
+            == (
+                "000001130:bilesword:" + ("strike" if strike else "sweep")
+                if attacker == "guo"
+                else BLADE + "sweep"
+            )
+            or row["weapon_profile_id"] == "000001129:balesword-and-nurgling-attendants:1"
         )
     ]
     assert rows
-    (target,) = _targets(rows[0])
-    assert isinstance(target, str)
-    assert all(_targets(row) == [target] for row in rows)
+    if r.actor_id == "player-a" and len(_targets(rows[0])) > 1:
+        # The dying GUO can fight any one of its engaged Bloodthirsters.
+        assert all(str(t).startswith("army-beta:axe") for t in _targets(rows[0]))
+    assert all(isinstance(_targets(row)[0], str) for row in rows)
+    if r.actor_id == "player-b" and attacker != "shadow":
+        assert all(_targets(row) == _targets(rows[0]) and len(_targets(row)) == 1 for row in rows)
     payload["declarations"] = validate_json_value(
         [
             {
@@ -151,7 +192,7 @@ def _melee(r: DecisionRequest, attacker: str) -> JsonValue:
                 "weapon_profile_id": row["weapon_profile_id"],
                 "weapon_instance_id": row["weapon_instance_id"],
                 "selected_weapon_ability_ids": [],
-                "target_allocations": [{"target_unit_instance_id": target}],
+                "target_allocations": [{"target_unit_instance_id": _targets(row)[0]}],
             }
             for row in rows
         ]
@@ -167,26 +208,49 @@ def _fight(
     reserve: bool = False,
     commander: bool = False,
     exposed: bool = False,
+    scene: str = "",
 ) -> LocalGameSession:
+    poses = {
+        attacker: (Pose.at(19 if attacker == "guo" else 19.6, 57),),
+        **({} if reserve else {"epidemius": (Pose.at(10, 55),)}),
+        "belakor": (Pose.at(10, 51.6) if exposed else Pose.at(36, 57),),
+        **({"commander": (Pose.at(4, 55),)} if commander else {}),
+        "claws": tuple(Pose.at(22.35 + i * 1.1, y) for y in (57, 58.06) for i in range(5)),
+    }
+    if scene == "mixed":
+        poses["epidemius"] = (Pose.at(28.8, 57),)
+    if scene == "demise":
+        poses.update(
+            {
+                "epidemius": (Pose.at(6, 55),),
+                "guo": (Pose.at(20, 57),),
+                "axe3": (Pose.at(20, 51.95),),
+                "axe1": (Pose.at(14.90, 57),),
+                "axe2": (Pose.at(25.10, 57),),
+            }
+        )
+        poses["claws"] = tuple(Pose.at(11 + i * 1.1, y) for y in (50.2, 51.26) for i in range(5))
+    if scene == "repeat":
+        poses.update(
+            {
+                "second": (Pose.at(37, 57),),
+                "other": tuple(Pose.at(33.65 - 1.1 * i, y) for y in (57, 58.06) for i in range(5)),
+                "belakor": (Pose.at(4, 55),),
+            }
+        )
     life, _ = formation_model_scene(
-        config=_config(seed, attacker=attacker, commander=commander),
-        poses={
-            attacker: (Pose.at(19 if attacker == "guo" else 19.6, 57),),
-            **({} if reserve else {"epidemius": (Pose.at(10, 55),)}),
-            "belakor": (Pose.at(10, 51.6) if exposed else Pose.at(36, 57),),
-            **({"commander": (Pose.at(4, 55),)} if commander else {}),
-            "claws": tuple(Pose.at(22.35 + i * 1.1, y) for y in (57, 58.06) for i in range(5)),
-        },
+        config=_config(seed, attacker=attacker, commander=commander, scene=scene),
+        poses=poses,
         battle_phase=BattlePhase.FIGHT,
         turn_player_id=turn,
         reserve_id="army-alpha:epidemius" if reserve else None,
     )
     session = session_from_casualty_checkpoint(life) if reserve else formation_session(life)
     resumed = False
-    for i in range(40):
+    for i in range(255 if scene == "repeat" else 40):
         r = begin(session)
         k = r.decision_type
-        if not resumed and len(events(life, "model_destroyed")) == 7:
+        if not scene and not resumed and len(events(life, "model_destroyed")) == 7:
             assert life.state
             assert life.state.current_battle_phase is BattlePhase.FIGHT
             assert not any(
@@ -199,15 +263,39 @@ def _fight(
             life = session.lifecycle
             assert life.pending_decision_request() == r
             resumed = True
-        if k == "select_movement_unit" or (
-            k == "submit_stratagem_target_proposal"
-            and events(life, "command_phase_start_boundary_completed")
+        assert life.state
+        result_id = f"path-{i}" if scene else f"ep-{i}"
+        if scene == "repeat" and life.state.battle_round == 3 and k == "select_movement_unit":
+            return session
+        if scene != "repeat" and (
+            k == "select_movement_unit"
+            or (
+                k == "submit_stratagem_target_proposal"
+                and events(life, "command_phase_start_boundary_completed")
+            )
         ):
             return session
-        if k in {"submit_movement_proposal", "submit_melee_declaration"}:
-            data = move_payload(r) if k == "submit_movement_proposal" else _melee(r, attacker)
+        if k in {
+            "submit_movement_proposal",
+            "submit_melee_declaration",
+            "submit_stratagem_target_proposal",
+        }:
+            if k == "submit_movement_proposal":
+                data = move_payload(r)
+            elif k == "submit_stratagem_target_proposal":
+                data = stratagem_decline_payload()
+            else:
+                strike = (
+                    scene == "repeat"
+                    and life.state.battle_round == 1
+                    and any(
+                        str(w["model_instance_id"]).startswith("army-alpha:second:")
+                        for w in weapon_rows(r)
+                    )
+                )
+                data = _melee(r, attacker, strike=strike)
             status = session.submit_parameterized_payload(
-                request_id=r.request_id, result_id=f"ep-{i}", payload=data
+                request_id=r.request_id, result_id=result_id, payload=data
             )
         else:
             assert k in {
@@ -219,16 +307,30 @@ def _fight(
                 "resolve_sequencing_order",
                 "select_faction_rule_battle_round_option",
                 "select_attack_weapon_group",
+                "select_melee_weapon",
+                "select_resolve_target_unit",
+                "select_catalog_movement_end_target_effect",
+                "select_movement_action",
+                "select_movement_unit",
+                "select_shooting_unit",
+                "select_charging_unit",
                 "select_mortal_wound_model",
             }, k
             option = {
                 "select_fight_unit_grant": "decline_fight_unit_grant",
-                "select_fight_activation": r.options[-1].option_id,
+                "select_fight_activation": (
+                    r.options[0] if scene in {"mixed", "repeat"} else r.options[-1]
+                ).option_id,
+                "select_movement_action": "remain_stationary",
+                "select_shooting_unit": "complete_shooting_phase",
+                "select_charging_unit": "complete_charge_phase",
                 "select_lethal_hit_wound": "auto-wound",
                 "use_stratagem": "decline_stratagem_window",
             }.get(k, r.options[0].option_id)
+            if k == "select_damage_allocation_model" and scene:
+                option = r.options[len(r.options) // 2 if scene == "mixed" else -1].option_id
             status = session.submit_option(
-                request_id=r.request_id, result_id=f"ep-{i}", option_id=option
+                request_id=r.request_id, result_id=result_id, option_id=option
             )
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.message
     raise AssertionError("No following Movement phase")
@@ -393,7 +495,7 @@ def _guard(attached: bool, *, fight: bool = False) -> tuple[GameLifecycle, dict[
         poses={
             "epidemius": (Pose.at(27.8, 55),),
             "plaguebearers": tuple(Pose.at(30 + i * 1.30, y) for y in (55, 56.3) for i in range(5)),
-            "belakor": (Pose.at(27.8, 51.6) if fight else Pose.at(40.5, 55),),
+            "belakor": (Pose.at(24.4, 55) if fight else Pose.at(40.5, 55),),
         },
         battle_phase=BattlePhase.FIGHT if fight else BattlePhase.SHOOTING,
         turn_player_id="player-b",
@@ -516,4 +618,128 @@ def test_blessing_expires_after_precision_kill() -> None:
     assert allocation.actor_id == "player-a"
     choose(session, allocation.options[0].option_id, result_id="guard")
     _check_saves(exact_restore(life), units, True, expired=True)
+    _replay(session)
+
+
+def test_epidemius_consumers_require_selected_december_bearer() -> None:
+    ordinary = december_config()
+    assert ordinary.army_catalog
+    sheet = ordinary.army_catalog.datasheet_by_id("000001129")
+    assert sheet.source_ids == ("40k-app:v1008:chaos-daemons:epidemius",)
+    for config, selected in ((ordinary, False), (_config("01"), True)):
+        bundle = runtime_content_bundle(before_deployment(config))
+        subscriptions = bundle.event_index.all_subscriptions()
+        modifiers = bundle.runtime_modifier_registry.all_save_option_bindings()
+        for descriptor_id, bound in (
+            (
+                BLESSING,
+                tuple(
+                    b.modifier_id
+                    for b in modifiers
+                    if b.source_id == sheet.source_ids[0] + ":" + BLESSING
+                ),
+            ),
+            (
+                "000001129:tally-of-pestilence",
+                tuple(sub.handler_id for sub in subscriptions if sub.source_rule_id == SOURCE),
+            ),
+        ):
+            (ability,) = (a for a in sheet.abilities if a.ability_id == descriptor_id)
+            record = catalog_descriptor_consumption_for(ability)
+            assert record is not None
+            assert record.runtime_consumer_ids == (descriptor_id,)
+            assert bound == (record.runtime_consumer_ids if selected else ())
+
+
+def test_balesword_and_excluded_kills_in_same_fight() -> None:
+    session = _fight("01", "player-b", "shadow", scene="mixed")
+    life = session.lifecycle
+    assert life.state
+    deaths = events(life, "model_destroyed")
+    assert all(
+        payload_object(e.payload)["target_unit_instance_id"] == "army-beta:claws" for e in deaths
+    )
+    kills = [ModelDestructionAttribution.from_model_destroyed_payload(e.payload) for e in deaths]
+    assert [k.source_model_instance_id for k in kills] == [
+        "army-alpha:epidemius:000001129:epidemius:001"
+    ] * 5 + ["army-alpha:shadow:000001148:belakor-epic-hero:001"] * 5
+    for kill in kills[:5]:
+        weapon = kill.destruction_provenance.source_weapon_profile
+        assert weapon is not None
+        assert weapon.profile_id == "000001129:balesword-and-nurgling-attendants:1"
+        assert WeaponKeyword.LETHAL_HITS in weapon.keywords
+    assert [
+        d.result.selected_option_id
+        for d in life.decision_controller.records
+        if d.request.decision_type == "select_lethal_hit_wound"
+    ] == ["auto-wound"]
+    assert (
+        epidemius.unspent_command_tally(
+            state=life.state, owner="player-a", records=life.decision_controller.event_log.records
+        )
+        == 5
+    )
+    _replay(session)
+
+
+def test_deadly_demise_counts_enemy_losses_from_the_dying_model() -> None:
+    session = _fight("05", "player-b", "guo", scene="demise")
+    life = session.lifecycle
+    assert life.state
+    (damage,) = (
+        payload_object(e.payload)
+        for e in events(life, "deadly_demise_mortal_wounds_applied")
+        if payload_object(e.payload)["target_unit_instance_id"] == "army-beta:claws"
+    )
+    roll = payload_object(payload_object(damage["mortal_wound_roll"])["original_result"])
+    assert roll["source"] == "rng"
+    assert roll["values"] == [1]
+    assert any(e.payload == roll for e in events(life, "dice_rolled"))
+    # One mortal wound kills a one-wound Daemonette. The GUO itself is friendly.
+    casualty, source = events(life, "model_destroyed")
+    assert payload_object(source.payload)["target_unit_instance_id"] == "army-alpha:guo"
+    assert payload_object(casualty.payload)["target_unit_instance_id"] == "army-beta:claws"
+    kill = ModelDestructionAttribution.from_model_destroyed_payload(casualty.payload)
+    assert (
+        kill.destruction_provenance.destruction_source_kind is DestructionSourceKind.DEADLY_DEMISE
+    )
+    assert kill.source_model_instance_id == "army-alpha:guo:000001130:great-unclean-one:001"
+    assert kill.attacking_model_instance_id is None
+    assert (
+        epidemius.unspent_command_tally(
+            state=life.state, owner="player-a", records=life.decision_controller.event_log.records
+        )
+        == 1
+    )
+    _replay(session)
+
+
+def test_fresh_threshold_after_full_reset() -> None:
+    session = _fight("01", "player-b", "guo", scene="repeat")
+    life = session.lifecycle
+    state = life.state
+    assert state
+    payments = [
+        tx
+        for tx in state.command_point_ledger_for_player("player-a").transactions
+        if tx.source_id == SOURCE
+    ]
+    assert [(tx.battle_round, tx.amount) for tx in payments] == [(2, 1), (3, 1)]
+    records = life.decision_controller.event_log.records
+    gains = [
+        i
+        for i, e in enumerate(records)
+        if e.event_type == "command_points_gained"
+        and payload_object(e.payload).get("source_id") == SOURCE
+    ]
+    first, second = gains
+    for left, right, expected in ((0, first, 9), (first + 1, second, 11)):
+        losses = [e for e in records[left:right] if e.event_type == "model_destroyed"]
+        assert len(losses) == expected
+        for death in losses:
+            kill = ModelDestructionAttribution.from_model_destroyed_payload(death.payload)
+            assert kill.attacking_unit_instance_id in {"army-alpha:guo", "army-alpha:second"}
+        result = payload_object(payload_object(records[right + 1].payload)["result"])
+        assert payload_object(result["replay_payload"])["count"] == expected
+    assert epidemius.unspent_command_tally(state=state, owner="player-a", records=records) == 0
     _replay(session)
