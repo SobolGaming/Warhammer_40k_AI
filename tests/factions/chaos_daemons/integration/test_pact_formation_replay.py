@@ -636,8 +636,10 @@ def test_forward_audit_windows() -> None:
     print("two windows, one unrelated D6, nine draws, exact ordered journal, unchanged input")
 
 
-# Frozen b8b30d31 history digests, including neutral events and all decision tokens.
-_PREVIOUS_HISTORIES: dict[str, list[str | int]] = {
+# The original b8b30d31 digests belong to the earlier captures.
+# DiceRollManager produced these pins from the current captures, including neutral
+# events and all decision tokens. GrantAuditDice must reproduce the same history.
+_CURRENT_CAPTURE_HISTORIES: dict[str, list[str | int]] = {
     "fight-rolled": [
         "922a1a7579fca62c81f7941f9166366516cc92c3aa8d121236a0b45b0635d778",
         6,
@@ -650,7 +652,7 @@ _PREVIOUS_HISTORIES: dict[str, list[str | int]] = {
 }
 
 
-@pytest.mark.parametrize("key", tuple(_PREVIOUS_HISTORIES))
+@pytest.mark.parametrize("key", tuple(_CURRENT_CAPTURE_HISTORIES))
 def test_audit_prefix_parity(key: str) -> None:
     from warhammer40k_core.engine.completed_grant_rolls import GrantAuditDice
     from warhammer40k_core.engine.decision_controller import DecisionController
@@ -673,7 +675,7 @@ def test_audit_prefix_parity(key: str) -> None:
         cursor.rng.draw_count,
         len(events),
         len(cursor.rng.history),
-    ] == _PREVIOUS_HISTORIES[key]
+    ] == _CURRENT_CAPTURE_HISTORIES[key]
     assert dc.to_payload() == p["decisions"]
 
 
