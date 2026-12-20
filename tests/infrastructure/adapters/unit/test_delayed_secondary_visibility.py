@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import json
+from typing import cast
 
 import pytest
 
+from tests.sequential_translation_helpers import leading_first_translation_paths
 from tests.shared.category_migration.phase18g_18h_session_security import (
     DEV_ADMIN_TOKEN,
     DEV_PLAYER_A_TOKEN,
@@ -25,7 +27,10 @@ from tests.shared.category_migration.phase18g_18h_session_security import (
     _submit_lifecycle_command,
 )
 from tests.support.private_randomness import fixture_private_rng_seed
-from warhammer40k_core.adapters.external_contract import DECISION_REQUEST_VIEW_SCHEMA_VERSION
+from warhammer40k_core.adapters.external_contract import (
+    DECISION_REQUEST_VIEW_SCHEMA_VERSION,
+    SESSION_COMMAND_ENVELOPE_SCHEMA_VERSION,
+)
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
@@ -33,7 +38,14 @@ from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.list_validation import DetachmentSelection, UnitMusterSelection
 from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.movement_proposals import (
+    MovementProposalPayload,
+    ProposalKind,
+)
+from warhammer40k_core.engine.stratagems_requests import stratagem_decline_payload
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
+from warhammer40k_core.geometry.pathing import PathWitness, PathWitnessPayload
+from warhammer40k_core.geometry.pose import Pose, PosePayload
 from warhammer40k_core.rules.mission_pack_import import (
     warhammer_event_companion_2026_07_mission_pack,
 )
@@ -749,3 +761,542 @@ def test_delayed_spectator_secondary_visibility_follows_public_reveal_boundaries
     assert _integer(resumed, "session_revision") == _integer(
         spectator_projection, "session_revision"
     )
+
+
+BEACON_UNIT_ID = "army-alpha:intercessor-unit-2"
+DRAW_SCORE_GAME_ID = "issue-870-tactical"
+
+
+def _event_companion_deployment_pose(
+    index: int,
+    _player_id: str,
+    model_instance_id: str,
+) -> Pose:
+    unit_instance_id = model_instance_id.rsplit(":", 2)[0]
+    row = index // 3
+    column = index % 3
+    if unit_instance_id == "army-alpha:intercessor-unit-1":
+        return Pose.at(2.0 + (row * 1.8), 35.0 + (column * 1.8), facing_degrees=0.0)
+    if unit_instance_id == BEACON_UNIT_ID:
+        return Pose.at(3.0 + (row * 1.8), 1.0 + (column * 1.8), facing_degrees=0.0)
+    if unit_instance_id == "army-beta:intercessor-unit-3":
+        return Pose.at(42.0 - (row * 1.8), 18.0 + (column * 1.8), facing_degrees=180.0)
+    raise AssertionError(f"Unexpected deployment unit {unit_instance_id}.")
+
+
+def _actor_pending(
+    server: AdapterGameServer,
+    *,
+    session_id: str,
+) -> tuple[str, dict[str, JsonValue]]:
+    for player_id in (PLAYER_A, PLAYER_B):
+        pending = _pending(_view(server, session_id=session_id, token=PLAYER_TOKENS[player_id]))
+        if pending is not None and pending.get("actor_id") == player_id:
+            return player_id, pending
+    raise AssertionError("No actor-owned pending decision is visible.")
+
+
+def _submit_parameterized(
+    server: AdapterGameServer,
+    *,
+    session_id: str,
+    player_id: str,
+    pending: dict[str, JsonValue],
+    payload: JsonValue,
+    command_id: str,
+) -> None:
+    token = PLAYER_TOKENS[player_id]
+    metadata = _metadata(server, session_id=session_id, token=token)
+    response = _request(
+        server,
+        method="POST",
+        path=f"/sessions/{session_id}/commands",
+        token=token,
+        body={
+            "schema_version": SESSION_COMMAND_ENVELOPE_SCHEMA_VERSION,
+            "command_id": command_id,
+            "session_id": session_id,
+            "expected_session_revision": _integer(metadata, "session_revision"),
+            "request_id": _string(pending, "request_id"),
+            "result_id": f"{command_id}-result",
+            "submission": {
+                "submission_kind": "parameterized_payload",
+                "payload": payload,
+            },
+        },
+    )
+    assert response.status_code == 200, response.payload
+    body = _object(response.payload)
+    assert body["accepted"] is True
+    assert body["committed"] is True
+
+
+def _deployment_payload(proposal: dict[str, JsonValue]) -> dict[str, JsonValue]:
+    player_id = _string(proposal, "player_id")
+    unit_instance_id = _string(proposal, "unit_instance_id")
+    army_id = unit_instance_id.split(":", maxsplit=1)[0]
+    placements: list[JsonValue] = []
+    for index, model_id in enumerate(_list(proposal, "model_instance_ids")):
+        assert type(model_id) is str
+        pose = _event_companion_deployment_pose(index, player_id, model_id)
+        placements.append(
+            {
+                "army_id": army_id,
+                "player_id": player_id,
+                "unit_instance_id": unit_instance_id,
+                "model_instance_id": model_id,
+                "pose": validate_json_value(pose.to_payload()),
+            }
+        )
+    return {
+        "proposal_request_id": _string(proposal, "request_id"),
+        "proposal_kind": _string(proposal, "proposal_kind"),
+        "game_id": _string(proposal, "game_id"),
+        "ruleset_descriptor_hash": _string(proposal, "ruleset_descriptor_hash"),
+        "setup_step": _string(proposal, "setup_step"),
+        "player_id": player_id,
+        "unit_instance_id": unit_instance_id,
+        "placement_kind": _string(proposal, "placement_kind"),
+        "model_placements": placements,
+        "context": proposal["context"],
+    }
+
+
+def _unit_placement_from_view(
+    view: dict[str, JsonValue],
+    *,
+    unit_instance_id: str,
+) -> dict[str, JsonValue]:
+    battlefield = _object(view, "battlefield_state")
+    for army_value in _list(battlefield, "placed_armies"):
+        army = _object(army_value)
+        for unit_value in _list(army, "unit_placements"):
+            unit = _object(unit_value)
+            if unit["unit_instance_id"] == unit_instance_id:
+                return unit
+    raise AssertionError(f"Missing placed unit {unit_instance_id}.")
+
+
+def _shift_witness_payload(
+    view: dict[str, JsonValue],
+    *,
+    unit_instance_id: str,
+    dx: float,
+) -> JsonValue:
+    unit = _unit_placement_from_view(view, unit_instance_id=unit_instance_id)
+    model_paths: list[tuple[str, tuple[Pose, ...]]] = []
+    for model_value in _list(unit, "model_placements"):
+        model = _object(model_value)
+        start = Pose.from_payload(cast(PosePayload, _object(model, "pose")))
+        end = Pose.at(
+            start.position.x + dx,
+            start.position.y,
+            start.position.z,
+            facing_degrees=start.facing.degrees,
+        )
+        midpoint = Pose.at(
+            start.position.x + (dx / 2.0),
+            start.position.y,
+            start.position.z,
+            facing_degrees=start.facing.degrees,
+        )
+        model_paths.append((_string(model, "model_instance_id"), (start, midpoint, end)))
+    witness = PathWitness.for_paths(leading_first_translation_paths(tuple(model_paths), dx=dx))
+    return validate_json_value(witness.to_payload())
+
+
+def _drive_draw_and_score_step(
+    server: AdapterGameServer,
+    *,
+    session_id: str,
+    command_id: str,
+    moved_beacon: bool,
+) -> bool:
+    player_id, pending = _actor_pending(server, session_id=session_id)
+    decision_type = _string(pending, "decision_type")
+    options = [_string(_object(item), "option_id") for item in _list(pending, "options")]
+    view = _view(server, session_id=session_id, token=PLAYER_TOKENS[player_id])
+    if decision_type == "select_deployment_unit":
+        _submit_pending_option(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            option_id=options[0],
+            command_id=command_id,
+        )
+        return moved_beacon
+    if decision_type == "submit_deployment_placement":
+        _submit_parameterized(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            pending=pending,
+            payload=_deployment_payload(_object(view, "pending_proposal")),
+            command_id=command_id,
+        )
+        return moved_beacon
+    if decision_type == "draw_tactical_secondary_missions":
+        _submit_pending_option(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            option_id="draw",
+            command_id=command_id,
+        )
+        return moved_beacon
+    if decision_type == "select_beacon_unit":
+        option_id = (
+            f"beacon:{BEACON_UNIT_ID}" if f"beacon:{BEACON_UNIT_ID}" in options else options[0]
+        )
+        _submit_pending_option(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            option_id=option_id,
+            command_id=command_id,
+        )
+        return moved_beacon
+    if decision_type == "resolve_tactical_secondary_when_drawn":
+        option_id = next(option for option in options if option.startswith("keep:"))
+        _submit_pending_option(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            option_id=option_id,
+            command_id=command_id,
+        )
+        return moved_beacon
+    if (
+        decision_type == "select_movement_unit"
+        and not moved_beacon
+        and player_id == PLAYER_A
+        and BEACON_UNIT_ID in options
+    ):
+        _submit_pending_option(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            option_id=BEACON_UNIT_ID,
+            command_id=command_id,
+        )
+        return moved_beacon
+    if decision_type == "select_movement_action" and not moved_beacon and player_id == PLAYER_A:
+        _submit_pending_option(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            option_id="normal_move",
+            command_id=command_id,
+        )
+        return moved_beacon
+    if decision_type == "submit_movement_proposal" and not moved_beacon and player_id == PLAYER_A:
+        proposal = _object(view, "pending_proposal")
+        movement_payload = validate_json_value(
+            MovementProposalPayload(
+                proposal_request_id=_string(proposal, "request_id"),
+                proposal_kind=ProposalKind.NORMAL_MOVE,
+                unit_instance_id=_string(proposal, "unit_instance_id"),
+                movement_phase_action="normal_move",
+                movement_mode="normal",
+                witness=PathWitness.from_payload(
+                    cast(
+                        PathWitnessPayload,
+                        _shift_witness_payload(
+                            view,
+                            unit_instance_id=_string(proposal, "unit_instance_id"),
+                            dx=6.0,
+                        ),
+                    )
+                ),
+            ).to_payload()
+        )
+        _submit_parameterized(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            pending=pending,
+            payload=movement_payload,
+            command_id=command_id,
+        )
+        return True
+    if decision_type == "score_tactical_secondary_mission":
+        option_id = next(option for option in options if option.startswith("score:"))
+        _submit_pending_option(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            option_id=option_id,
+            command_id=command_id,
+        )
+        return moved_beacon
+    if options == ["submit_parameterized_payload"]:
+        _submit_parameterized(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            pending=pending,
+            payload=stratagem_decline_payload(),
+            command_id=command_id,
+        )
+        return moved_beacon
+    preferred = next(
+        (
+            candidate
+            for candidate in (
+                "decline_tactical_secondary_replacement",
+                "decline_stratagem_window",
+                "remain_stationary",
+                "complete_shooting_phase",
+            )
+            if candidate in options
+        ),
+        options[0],
+    )
+    _submit_pending_option(
+        server,
+        session_id=session_id,
+        player_id=player_id,
+        option_id=preferred,
+        command_id=command_id,
+    )
+    return moved_beacon
+
+
+def _public_card_ids(view: dict[str, JsonValue], *, player_id: str) -> set[str]:
+    return {
+        _string(card, "secondary_mission_id")
+        for card in _cards(view)
+        if card["player_id"] == player_id
+    }
+
+
+def _ledger_for(view: dict[str, JsonValue], *, player_id: str) -> dict[str, JsonValue]:
+    for ledger in _ledgers(view):
+        if ledger["player_id"] == player_id:
+            return ledger
+    raise AssertionError(f"Missing public ledger for {player_id}.")
+
+
+def _secondary_award_transactions(view: dict[str, JsonValue]) -> list[dict[str, JsonValue]]:
+    awards: list[dict[str, JsonValue]] = []
+    for ledger in _ledgers(view):
+        for transaction_value in _list(ledger, "transactions"):
+            transaction = _object(transaction_value)
+            if transaction.get("source_kind") == "tactical_secondary":
+                awards.append(transaction)
+    return awards
+
+
+def _draw_events(events: list[dict[str, JsonValue]]) -> list[dict[str, JsonValue]]:
+    return [event for event in events if event["event_type"] == "tactical_secondary_missions_drawn"]
+
+
+def _score_events(events: list[dict[str, JsonValue]]) -> list[dict[str, JsonValue]]:
+    return [event for event in events if event["event_type"] == "tactical_secondary_mission_scored"]
+
+
+def _assert_public_draw(
+    view: dict[str, JsonValue],
+    events: list[dict[str, JsonValue]],
+) -> None:
+    drawn = _draw_events(events)
+    assert drawn, "Expected a public Tactical draw event."
+    payload = _object(drawn[0], "payload")
+    cards = [_object(item) for item in _list(payload, "secondary_mission_card_states")]
+    assert payload["player_id"] == PLAYER_A
+    assert payload["draw_count"] == 2
+    assert {_string(card, "secondary_mission_id") for card in cards} == {
+        "beacon",
+        "centre-ground",
+    }
+    assert _public_card_ids(view, player_id=PLAYER_A) == {"beacon", "centre-ground"}
+    assert all(card.get("hidden") is not True for card in _cards(view))
+
+
+def _assert_public_award(
+    view: dict[str, JsonValue],
+    events: list[dict[str, JsonValue]],
+) -> None:
+    scored = _score_events(events)
+    assert scored, "Expected a public Tactical secondary scored event."
+    payload = _object(scored[0], "payload")
+    transaction = _object(payload, "victory_point_transaction")
+    card = _object(payload, "secondary_mission_card_state")
+    assert payload["player_id"] == PLAYER_A
+    assert card["secondary_mission_id"] == "beacon"
+    assert card["status"] == "scored"
+    assert transaction["source_kind"] == "tactical_secondary"
+    assert transaction["source_id"] == "beacon"
+    assert transaction["amount"] == 3
+    awards = _secondary_award_transactions(view)
+    assert awards, "Expected a public secondary VP award."
+    assert awards[0]["amount"] == 3
+    assert awards[0]["source_id"] == "beacon"
+    assert _ledger_for(view, player_id=PLAYER_A)["victory_points"] == 3
+    scored_cards = [
+        card_state for card_state in _cards(view) if card_state["secondary_mission_id"] == "beacon"
+    ]
+    assert scored_cards
+    assert scored_cards[0]["status"] == "scored"
+    for ledger in _ledgers(view):
+        assert type(ledger["victory_points"]) is int
+        for transaction_value in _list(ledger, "transactions"):
+            transaction_row = _object(transaction_value)
+            blob = _serialized(transaction_row)
+            assert "source_result_id" not in blob
+            assert "authority" not in blob.lower()
+            metadata = transaction_row.get("metadata")
+            assert isinstance(metadata, dict)
+            assert metadata["secondary_mission_id"] == "beacon"
+            assert metadata["scoring_rule_ids"] == ["beacon-source-outside-deployment-zone"]
+
+
+def test_delayed_spectator_sees_public_tactical_draw_and_secondary_award() -> None:
+    game_id = DRAW_SCORE_GAME_ID
+    server, session_id = _create_session(game_id=game_id, player_ids=(PLAYER_A, PLAYER_B))
+    tokens = {
+        PLAYER_A: DEV_PLAYER_A_TOKEN,
+        PLAYER_B: DEV_PLAYER_B_TOKEN,
+        "spectator": DEV_SPECTATOR_TOKEN,
+    }
+    _submit_lifecycle_command(
+        server,
+        session_id=session_id,
+        command_id=f"{game_id}-start",
+        expected_revision=0,
+        submission_kind="start_session",
+    )
+    _submit_pending_option(
+        server,
+        session_id=session_id,
+        player_id=PLAYER_A,
+        option_id=TACTICAL_OPTION_ID,
+        command_id=f"{game_id}-a-tactical",
+    )
+    _submit_pending_option(
+        server,
+        session_id=session_id,
+        player_id=PLAYER_B,
+        option_id=TACTICAL_OPTION_ID,
+        command_id=f"{game_id}-b-tactical",
+    )
+
+    moved_beacon = False
+    draw_seen = False
+    score_seen = False
+    for step in range(80):
+        player_id, pending = _actor_pending(server, session_id=session_id)
+        decision_type = _string(pending, "decision_type")
+        pre_cursors = {
+            name: _string(_projection(server, session_id=session_id, token=token), "event_cursor")
+            for name, token in tokens.items()
+        }
+        moved_beacon = _drive_draw_and_score_step(
+            server,
+            session_id=session_id,
+            command_id=f"{game_id}-step-{step}",
+            moved_beacon=moved_beacon,
+        )
+        if decision_type == "draw_tactical_secondary_missions" and player_id == PLAYER_A:
+            live_a = _view(server, session_id=session_id, token=PLAYER_TOKENS[PLAYER_A])
+            live_b = _view(server, session_id=session_id, token=PLAYER_TOKENS[PLAYER_B])
+            spectator = _view(server, session_id=session_id, token=DEV_SPECTATOR_TOKEN)
+            live_a_events = _assert_contiguous_events(
+                _delta_from_projection_cursor(
+                    server,
+                    session_id=session_id,
+                    token=PLAYER_TOKENS[PLAYER_A],
+                    cursor=pre_cursors[PLAYER_A],
+                )
+            )
+            live_b_events = _assert_contiguous_events(
+                _delta_from_projection_cursor(
+                    server,
+                    session_id=session_id,
+                    token=PLAYER_TOKENS[PLAYER_B],
+                    cursor=pre_cursors[PLAYER_B],
+                )
+            )
+            spectator_events = _assert_contiguous_events(
+                _delta_from_projection_cursor(
+                    server,
+                    session_id=session_id,
+                    token=DEV_SPECTATOR_TOKEN,
+                    cursor=pre_cursors["spectator"],
+                )
+            )
+            _assert_public_draw(live_a, live_a_events)
+            _assert_public_draw(live_b, live_b_events)
+            assert _cards(spectator) == []
+            assert _draw_events(spectator_events) == []
+            _drive_draw_and_score_step(
+                server,
+                session_id=session_id,
+                command_id=f"{game_id}-draw-catchup",
+                moved_beacon=moved_beacon,
+            )
+            spectator_caught_up = _view(server, session_id=session_id, token=DEV_SPECTATOR_TOKEN)
+            spectator_draw_events = _assert_contiguous_events(
+                _delta_from_projection_cursor(
+                    server,
+                    session_id=session_id,
+                    token=DEV_SPECTATOR_TOKEN,
+                    cursor=pre_cursors["spectator"],
+                )
+            )
+            _assert_public_draw(spectator_caught_up, spectator_draw_events)
+            draw_seen = True
+            continue
+        if decision_type == "score_tactical_secondary_mission":
+            live_a = _view(server, session_id=session_id, token=PLAYER_TOKENS[PLAYER_A])
+            live_b = _view(server, session_id=session_id, token=PLAYER_TOKENS[PLAYER_B])
+            spectator = _view(server, session_id=session_id, token=DEV_SPECTATOR_TOKEN)
+            live_a_events = _assert_contiguous_events(
+                _delta_from_projection_cursor(
+                    server,
+                    session_id=session_id,
+                    token=PLAYER_TOKENS[PLAYER_A],
+                    cursor=pre_cursors[PLAYER_A],
+                )
+            )
+            live_b_events = _assert_contiguous_events(
+                _delta_from_projection_cursor(
+                    server,
+                    session_id=session_id,
+                    token=PLAYER_TOKENS[PLAYER_B],
+                    cursor=pre_cursors[PLAYER_B],
+                )
+            )
+            spectator_events = _assert_contiguous_events(
+                _delta_from_projection_cursor(
+                    server,
+                    session_id=session_id,
+                    token=DEV_SPECTATOR_TOKEN,
+                    cursor=pre_cursors["spectator"],
+                )
+            )
+            _assert_public_award(live_a, live_a_events)
+            _assert_public_award(live_b, live_b_events)
+            assert _secondary_award_transactions(spectator) == []
+            assert _score_events(spectator_events) == []
+            _drive_draw_and_score_step(
+                server,
+                session_id=session_id,
+                command_id=f"{game_id}-score-catchup",
+                moved_beacon=moved_beacon,
+            )
+            spectator_caught_up = _view(server, session_id=session_id, token=DEV_SPECTATOR_TOKEN)
+            spectator_score_events = _assert_contiguous_events(
+                _delta_from_projection_cursor(
+                    server,
+                    session_id=session_id,
+                    token=DEV_SPECTATOR_TOKEN,
+                    cursor=pre_cursors["spectator"],
+                )
+            )
+            _assert_public_award(spectator_caught_up, spectator_score_events)
+            score_seen = True
+            break
+    assert draw_seen
+    assert score_seen
+    assert moved_beacon
