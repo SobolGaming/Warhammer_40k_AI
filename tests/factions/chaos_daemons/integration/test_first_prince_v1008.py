@@ -712,7 +712,9 @@ def test_first_prince_dark_pact_commitment_and_replay() -> None:
 
 
 def test_shadow_legion_phase_boundaries() -> None:
+    from tests.support.cavalcade_v995 import strict_mirror_session
     from warhammer40k_core.engine.faction_content.runtime import (
+        build_runtime_content_bundle,
         build_runtime_content_bundle_for_armies,
     )
     from warhammer40k_core.engine.generic_rule_ability_registry_defaults import (
@@ -748,6 +750,26 @@ def test_shadow_legion_phase_boundaries() -> None:
     assert denied.timing.phase is not None
     assert denied.timing.phase.value == "command"
     assert payload_object(denied.effect_payload)["requires_own_turn"] is True
+
+    # The earlier package does not offer the December in-phase Command choice.
+    mirror = strict_mirror_session()
+    previous = build_runtime_content_bundle(mirror.lifecycle.config)
+    for index in previous.stratagem_indexes_by_player_id.values():
+        (legacy,) = (
+            r.definition
+            for r in index.records_for(TimingTriggerKind.START_PHASE)
+            if r.definition.stratagem_id == denied.stratagem_id
+        )
+        assert legacy.timing.phase == denied.timing.phase
+        assert all(
+            r.definition.stratagem_id != denied.stratagem_id
+            for r in index.records_for(TimingTriggerKind.DURING_PHASE)
+        )
+    assert previous.to_summary_payload()["command_phase_start_hook_ids"] == []
+    assert (
+        "csm-v1008:dark-apostle:demagogue:start"
+        in bundle.to_summary_payload()["command_phase_start_hook_ids"]
+    )
     rules = DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.turn_end_abilities
     (fade,) = (
         rule for rule in rules if rule.source_rule_id == legion.FADE_TO_DARKNESS_SOURCE_RULE_ID

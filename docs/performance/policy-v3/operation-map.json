@@ -47499,6 +47499,7 @@
       "owners": [
         "@module",
         "CandidateRuntimeContent",
+        "_december_daemons",
         "candidate_runtime_content"
       ],
       "families": [
@@ -51256,7 +51257,7 @@
         "_dark_pacts_available",
         "_rules_unit_has_shadow_legion_god_keyword",
         "army_uses_shadow_legion",
-        "runtime_contribution"
+        "december_contribution"
       ],
       "families": [
         "setup",
@@ -51326,7 +51327,11 @@
       ],
       "owners": [
         "@module",
-        "_shadow_legion_target_spec"
+        "_companion_policy",
+        "_record_with_static_rule_ir",
+        "_shadow_legion_stratagem_records",
+        "_shadow_legion_target_spec",
+        "december_records"
       ],
       "families": [
         "objective_control",

@@ -226,16 +226,15 @@ def _nurgle_toughness(context: UnitCharacteristicModifierContext) -> tuple[Modif
     return ()
 
 
-def runtime_contribution() -> RuntimeContentContribution:
+def december_contribution() -> RuntimeContentContribution:
     from warhammer40k_core.engine.runtime_modifiers import UnitCharacteristicModifierBinding
 
     from . import allied_leaders
     from .allied_defence import defence_binding
-    from .fight_end_sequencing import relentless_carnage_candidates
     from .weapon_revival import WeaponKillReturn
 
     return RuntimeContentContribution(
-        contribution_id=CONTRIBUTION_ID,
+        contribution_id=CONTRIBUTION_ID + ":december",
         save_option_modifier_bindings=(defence_binding(), allied_leaders.flock()),
         advance_roll_modifier_bindings=(allied_leaders.daemonkin_advance(),),
         charge_roll_modifier_bindings=(allied_leaders.daemonkin_charge(),),
@@ -249,9 +248,17 @@ def runtime_contribution() -> RuntimeContentContribution:
                 historical_leadership_handler=_toughness_only_leadership,
             ),
         ),
+        hit_roll_modifier_bindings=(allied_leaders.prescience(),),
+    )
+
+
+def runtime_contribution() -> RuntimeContentContribution:
+    from .fight_end_sequencing import relentless_carnage_candidates
+
+    return RuntimeContentContribution(
+        contribution_id=CONTRIBUTION_ID,
         fight_unit_selected_hook_bindings=(MISCHIEF_MAKERS_MODIFIER.selection_binding(),),
         hit_roll_modifier_bindings=(
-            allied_leaders.prescience(),
             HitRollModifierBinding(
                 modifier_id=KHORNE_HIT_MODIFIER_ID,
                 source_id=BLOODTHIRSTER_DAEMON_LORD_ABILITY_ID,

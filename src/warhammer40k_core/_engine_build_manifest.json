@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:55bade708944118159299cd2a7b411cf46702f606a2cf78925c3648595ac9009",
-  "fingerprint": "55bade708944118159299cd2a7b411cf46702f606a2cf78925c3648595ac9009",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ecbb8e56f905a809dfd12c3015801d7df7759829318040afef266670e88c0654",
+  "fingerprint": "ecbb8e56f905a809dfd12c3015801d7df7759829318040afef266670e88c0654",
   "resource_count": 3545,
   "resources": [
     {
@@ -4895,9 +4895,9 @@
       "sha256": "a0103eb2eada5cb4f1ee8623abedd43821683a4ec6ed5e22e08ee0e883c11c82"
     },
     {
-      "byte_length": 58407,
+      "byte_length": 58595,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/datasheets.py",
-      "sha256": "481fcabf5176e00ece0871df204145632d87f7d1a57eaa9843e1d67c0ea788db"
+      "sha256": "cedfb2897d40d302bf057c13b62bb60dc12daeff45aa582071c18322bb8fa56e"
     },
     {
       "byte_length": 4667,
@@ -5275,9 +5275,9 @@
       "sha256": "14d7cbaf280317d5e2d0309a679efde50c993c1e9d37b73a98a5c719e439a481"
     },
     {
-      "byte_length": 18260,
+      "byte_length": 18463,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/rule.py",
-      "sha256": "cec4d4c1ea79f3d91ae0887839f815f6b9e15368c8e03842091347f8df86dab4"
+      "sha256": "edbc2158fb847437f3b8c275dec3f5a1220b090ce93e1c6c156167cea36fa6aa"
     },
     {
       "byte_length": 13208,
@@ -5290,9 +5290,9 @@
       "sha256": "1fcdbf87bacef5febde8c18b9ae033fca71b3d87e6193e41021dfffc3e4ddf9a"
     },
     {
-      "byte_length": 7118,
+      "byte_length": 8210,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/stratagems.py",
-      "sha256": "367da81f4cb62f8bcb6156ddaabb639472d0e6f6a88f5cb230927b3a0d8ea2ce"
+      "sha256": "2ac1b303c5417b4e99143c59ada7984a3472fa1d9b92b352b4b55f320ce81555"
     },
     {
       "byte_length": 4486,
@@ -8075,9 +8075,9 @@
       "sha256": "e10f7e36663e27e11fb2f3fefeaa93324185cb26047adddcc0a428de4c07f63b"
     },
     {
-      "byte_length": 4049,
+      "byte_length": 5482,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py",
-      "sha256": "639144a43f6162ab0801c817984e0cd346e35fe0d62c8a1a22f779d80133d5b6"
+      "sha256": "ddbd08726725e319c5377da373463ff5ceae45bf05b731b425c9db01626c8a5a"
     },
     {
       "byte_length": 172,

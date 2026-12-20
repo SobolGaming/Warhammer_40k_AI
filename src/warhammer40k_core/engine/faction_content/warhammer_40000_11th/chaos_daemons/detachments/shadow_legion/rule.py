@@ -62,6 +62,11 @@ WEAPON_PROFILE_MODIFIER_ID = f"{HOOK_ID}:disciples-of-belakor:weapon-profile"
 
 
 def runtime_contribution() -> RuntimeContentContribution:
+    return RuntimeContentContribution(contribution_id=CONTRIBUTION_ID)
+
+
+def december_contribution() -> RuntimeContentContribution:
+    """Install the allied stock hooks only on the December catalog."""
     from . import (
         brutal,
         dagger,
