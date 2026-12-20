@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b3fbfc029f19e7ea29fa3c34abe789b78fe4866627a212203f924b7eeca6f6e0",
-  "fingerprint": "b3fbfc029f19e7ea29fa3c34abe789b78fe4866627a212203f924b7eeca6f6e0",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:32bcda0d8bfe49b6aaa45426d6dd66af0925bd2d5cb8cd8f283a3988214f1e18",
+  "fingerprint": "32bcda0d8bfe49b6aaa45426d6dd66af0925bd2d5cb8cd8f283a3988214f1e18",
   "resource_count": 3511,
   "resources": [
     {
@@ -125,14 +125,14 @@
       "sha256": "61019c5cec26ba53cb2f81516ffe9ba0477792fde303da8d7c8722a33bf3f82c"
     },
     {
-      "byte_length": 48822,
+      "byte_length": 49251,
       "path": "warhammer40k_core/adapters/projection.py",
-      "sha256": "f8ed4bc6668abfc65d5eb5f14e4f74b4cee9415993780f56234eb3f0cdcc05be"
+      "sha256": "afc439639b8de4e8ed3b9df4ac436df3885e1e66f66b0be58115af8a6c6eb611"
     },
     {
-      "byte_length": 50761,
+      "byte_length": 52197,
       "path": "warhammer40k_core/adapters/redaction.py",
-      "sha256": "70ac80d4ce26736ead6be746e64cfd031b69fd5a8c2f61ffe79564f8888b5286"
+      "sha256": "631e0cdfebd06d1897c6108738711b93224c0f7255c0e8a8f88df012945ca0c6"
     },
     {
       "byte_length": 1598,

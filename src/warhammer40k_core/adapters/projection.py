@@ -34,6 +34,7 @@ from warhammer40k_core.adapters.redaction import (
     public_primary_rules_unit_turn_start_snapshots,
     public_victory_point_ledger_payload,
     redacted_decision_type_for_hidden_viewer,
+    secondary_visibility_viewer_player_id,
     viewer_identity_map,
     visible_army_units,
 )
@@ -616,8 +617,11 @@ def project_game_view_with_history_identities(
         "public_secondary_mission_choices": [
             validate_json_value(
                 choice.to_public_payload(
-                    viewer_player_id=(
-                        choice.player_id if context.policy.omniscient else domain_viewer
+                    viewer_player_id=secondary_visibility_viewer_player_id(
+                        viewer=context,
+                        owner_player_id=choice.player_id,
+                        player_ids=state.player_ids,
+                        domain_viewer_player_id=domain_viewer,
                     ),
                     secondary_mission_choices_revealed=secondary_mission_choices_revealed,
                 )
@@ -1304,7 +1308,12 @@ def _public_secondary_mission_card_states(
         return []
     return [
         card_state.to_public_payload(
-            viewer_player_id=domain_viewer,
+            viewer_player_id=secondary_visibility_viewer_player_id(
+                viewer=viewer,
+                owner_player_id=card_state.player_id,
+                player_ids=state.player_ids,
+                domain_viewer_player_id=domain_viewer,
+            ),
             secondary_mission_choices_revealed=True,
         )
         for card_state in state.secondary_mission_card_states
