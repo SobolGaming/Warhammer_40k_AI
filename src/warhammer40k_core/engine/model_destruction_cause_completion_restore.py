@@ -404,7 +404,10 @@ def validate_model_logical_death_inventory(
         model_logical_death_record_from_event,
     )
     from warhammer40k_core.engine.mortal_wound_model_allocation import (
+        SELECT_MORTAL_WOUND_MODEL_DECISION_TYPE,
+        build_mortal_wound_model_request,
         is_mortal_wound_resolution_request,
+        mortal_wound_priority_selection,
         mortal_wound_resolution_progress,
         validate_mortal_wound_feel_no_pain_request_authority,
     )
@@ -438,6 +441,8 @@ def validate_model_logical_death_inventory(
         )
     for request in pending_decision_requests:
         if not is_mortal_wound_resolution_request(request):
+            if request.decision_type == SELECT_MORTAL_WOUND_MODEL_DECISION_TYPE:
+                raise GameLifecycleError("Malformed pending mortal-wound model request.")
             continue
         progress = mortal_wound_resolution_progress(request)
         target_lineage = progress.target_lineage
@@ -458,6 +463,21 @@ def validate_model_logical_death_inventory(
             request_event=request_events[0],
             inventory=application_authorities,
         )
+        if request.decision_type == SELECT_MORTAL_WOUND_MODEL_DECISION_TYPE:
+            # A copied request event alone cannot establish the current recipient tier.
+            legal_ids, tier = mortal_wound_priority_selection(
+                state=state,
+                target_unit_instance_id=progress.target_unit_instance_id,
+                priority_model_ids=progress.priority_model_ids,
+                target_lineage=target_lineage,
+            )
+            if request != build_mortal_wound_model_request(
+                request_id=request.request_id,
+                progress=progress,
+                legal_model_ids=legal_ids,
+                priority_tier=tier,
+            ):
+                raise GameLifecycleError("Pending mortal-wound model choice or owner drift.")
         if is_mortal_wound_feel_no_pain_request(request):
             validate_mortal_wound_feel_no_pain_request_authority(
                 state=state,

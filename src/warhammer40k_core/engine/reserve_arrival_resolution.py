@@ -143,7 +143,14 @@ def resolve_reserve_arrival(
         armies=scenario.armies,
         unit_instance_id=reserve_state.unit_instance_id,
     )
-    qualifying_edges = strategic_rule.qualifying_edges_for_battle_round(requested_round)
+    from warhammer40k_core.engine.reserve_setup_timing import setup_round
+
+    placement_round = (
+        setup_round(reserve=reserve_state, unit=view, battle_round=requested_round)
+        if placement_kind is BattlefieldPlacementKind.STRATEGIC_RESERVES
+        else requested_round
+    )
+    qualifying_edges = strategic_rule.qualifying_edges_for_battle_round(placement_round)
     candidate = ReserveArrivalCandidate(
         reserve_state=reserve_state,
         battle_round=requested_round,
@@ -184,14 +191,14 @@ def resolve_reserve_arrival(
         append_strategic_reserves_edge_violations(
             violations=violations,
             models=models,
-            battle_round=requested_round,
+            battle_round=placement_round,
             battlefield_width_inches=width,
             battlefield_depth_inches=depth,
             strategic_reserve_rule=strategic_rule,
             qualifying_edges=qualifying_edges,
             large_model_exceptions=exceptions,
         )
-        if strategic_reserves_exclude_enemy_deployment_zone(requested_round):
+        if strategic_reserves_exclude_enemy_deployment_zone(placement_round):
             append_enemy_deployment_zone_violations(
                 violations=violations,
                 models=models,

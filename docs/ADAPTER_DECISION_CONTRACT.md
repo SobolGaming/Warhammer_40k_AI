@@ -897,6 +897,15 @@ engine-issued options and validates the choice against that completion and its
 timing participant. The viewer projection omits the internal completion authority.
 Save, restore, and replay use the full authoritative request and result.
 
+Contract 49.5.0 adds the finite `select_fight_completion_option` family.
+After resolving melee attacks, the acting player selects one offered option
+using the existing finite submission format. The engine checks the completed
+Fight sequence and its timing participant before resuming the phase. For
+Gift of Chaos, the options are enemy units hit by the Sorcerer's Psychic
+attacks. Target selection is mandatory and costs no CP. The target takes a
+Leadership test and suffers D3 mortal wounds on failure. Save and replay
+retain the original request and its selected target.
+
 Every external request or response declares its payload-family version. The
 reference server currently requires:
 

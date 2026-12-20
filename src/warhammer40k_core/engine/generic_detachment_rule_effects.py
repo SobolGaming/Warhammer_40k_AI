@@ -17,7 +17,7 @@ from warhammer40k_core.engine.effects import (
     PersistingEffect,
     generic_rule_persisting_effect,
 )
-from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.faction_content.activation import RuntimeContentActivation
 from warhammer40k_core.engine.faction_rule_execution import (
     FactionRuleIrResolver,
@@ -39,6 +39,7 @@ from warhammer40k_core.engine.rule_execution import (
 from warhammer40k_core.engine.unit_factory import UnitInstance
 from warhammer40k_core.engine.unit_keyword_queries import unit_datasheet_name_keywords
 from warhammer40k_core.rules.rule_ir import (
+    RuleClause,
     RuleDurationKind,
     RuleEffectKind,
     RuleIR,
@@ -379,6 +380,132 @@ def _persisting_effect_for_detachment_payload(
         started_phase=started_phase,
         expiration=expiration,
         effect_payload=payload,
+    )
+
+
+def formation_grant_effect_id(
+    *, record: _Phase17FExecutionRecord, rule_ir: RuleIR, player_id: str, clause_id: str
+) -> str:
+    return _detachment_effect_id(
+        record=record, rule_ir=rule_ir, player_id=player_id, clause_id=clause_id
+    )
+
+
+def formation_grant_matches(
+    *,
+    game_id: str,
+    army: ArmyDefinition,
+    component_ids: tuple[str, ...],
+    record: _Phase17FExecutionRecord,
+    rule_ir: RuleIR,
+    effect: PersistingEffect,
+) -> bool:
+    """Compare an installed army-wide grant to its exact formation-time source.
+
+    Only the immutable component IDs are targets here. The nested THIS_UNIT
+    payload uses the setup context's first unit, not the selected logical unit.
+    """
+    if (
+        not _record_is_generic_detachment_rule(record)
+        or not _army_uses_record(army=army, record=record)
+        or effect.source_rule_id != rule_ir.source_id
+        or effect.owner_player_id != army.player_id
+        or len(set(component_ids)) < 2
+        or not set(component_ids).issubset(effect.target_unit_instance_ids)
+    ):
+        return False
+    targets = _target_unit_ids_for_record(record=record, rule_ir=rule_ir, army=army)
+    if targets != effect.target_unit_instance_ids:
+        return False
+    payload = effect.effect_payload
+    if not isinstance(payload, dict):
+        return False
+    index = payload.get("effect_index")
+    if type(index) is not int:
+        return False
+    for clause in rule_ir.clauses:
+        if clause.clause_id != payload.get("clause_id") or not 0 <= index < len(clause.effects):
+            continue
+        reference = _formation_reference(game_id, army, record, rule_ir, targets, clause, index)
+        return canonical_json(effect.to_payload()) == canonical_json(reference.to_payload())
+    return False
+
+
+def formation_inventory(
+    *,
+    game_id: str,
+    armies: tuple[ArmyDefinition, ...],
+    record: _Phase17FExecutionRecord,
+    rule_ir: RuleIR,
+) -> tuple[PersistingEffect, ...]:
+    """Derive the installation from configured muster, before later unit replacements."""
+    if not _record_is_generic_detachment_rule(record) or record.rule_ir_hash != rule_ir.ir_hash():
+        raise GameLifecycleError("Formation execution authority drift.")
+    expected: list[PersistingEffect] = []
+    for army in armies:
+        if not _army_uses_record(army=army, record=record):
+            continue
+        targets = _target_unit_ids_for_record(record=record, rule_ir=rule_ir, army=army)
+        if targets:
+            expected.extend(
+                _formation_reference(game_id, army, record, rule_ir, targets, c, i)
+                for c in rule_ir.clauses
+                for i in range(len(c.effects))
+            )
+    return tuple(expected)
+
+
+def _formation_reference(
+    game_id: str,
+    army: ArmyDefinition,
+    record: _Phase17FExecutionRecord,
+    rule_ir: RuleIR,
+    targets: tuple[str, ...],
+    clause: RuleClause,
+    index: int,
+) -> PersistingEffect:
+    expected_id = _detachment_effect_id(
+        record=record, rule_ir=rule_ir, player_id=army.player_id, clause_id=clause.clause_id
+    )
+    context = RuleExecutionContext(
+        game_id=game_id,
+        player_id=army.player_id,
+        battle_round=1,
+        phase=None,
+        active_player_id=None,
+        source_unit_instance_id=targets[0],
+        target_unit_instance_ids=targets,
+        target_player_id=army.player_id,
+        trigger_payload={
+            "event": "detachment_rule_setup",
+            "detachment_id": record.detachment_id,
+            "coverage_descriptor_id": record.coverage_descriptor_id,
+        },
+        record_persisting_effects=False,
+    )
+    expected = generic_rule_effect_payload(
+        rule_ir=rule_ir,
+        clause=clause,
+        effect=clause.effects[index],
+        context=context,
+        effect_index=index,
+    )
+    return _persisting_effect_for_detachment_payload(
+        effect_id=expected_id,
+        source_rule_id=rule_ir.source_id,
+        owner_player_id=army.player_id,
+        target_unit_instance_ids=targets,
+        started_battle_round=1,
+        expiration=EffectExpiration.end_of_battle(),
+        effect_payload=validate_json_value(
+            {
+                **expected,
+                "coverage_descriptor_id": record.coverage_descriptor_id,
+                "execution_id": record.execution_id,
+                "detachment_id": record.detachment_id,
+                "generic_detachment_effect_id": expected_id,
+            }
+        ),
     )
 
 

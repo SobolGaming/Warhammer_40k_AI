@@ -6,7 +6,12 @@ from math import hypot
 import msgspec
 import pytest
 
-from tests.factions.chaos_daemons.december_game import december_config
+from tests.factions.chaos_daemons.december_formation import (
+    FORMATION_DECISIONS,
+    formation_scene,
+    formation_session,
+)
+from tests.factions.chaos_daemons.december_game import december_config, events
 from tests.phase15c_fight_order_helpers import fight_lifecycle
 from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
 from tests.support.section02_consumers import payload_object
@@ -21,13 +26,21 @@ from warhammer40k_core.engine.army_mustering import (
     WarlordSelection,
     muster_army,
 )
+from warhammer40k_core.engine.catalog_any_phase_once_per_battle import (
+    CATALOG_ANY_PHASE_ONCE_PER_BATTLE_ACTIVATED_EVENT,
+    CATALOG_ANY_PHASE_ONCE_PER_BATTLE_DECLINED_EVENT,
+    invalid_any_phase_once_per_battle_status,
+)
+from warhammer40k_core.engine.decision_request import DecisionRequest
+from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import MusteringOptionSelection, UnitMusterSelection
 from warhammer40k_core.engine.movement_budget_modifiers import (
     MovementBudgetModifierContext,
     model_movement_characteristic,
 )
-from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.player_army_list import (
     PlayerArmyListUnit,
     army_muster_request_from_player_army_list,
@@ -36,10 +49,27 @@ from warhammer40k_core.engine.player_army_list import (
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.rules_unit_geometry import placed_alive_geometry_models_for_rules_unit
 from warhammer40k_core.engine.runtime_modifiers import (
+    SaveOptionModifierContext,
     UnitCharacteristicModifierContext,
     WeaponProfileModifierContext,
 )
+from warhammer40k_core.engine.saves import (
+    SaveKind,
+    SaveOption,
+    mandatory_save_option,
+    save_options_for_model,
+)
+from warhammer40k_core.engine.shooting_unit_selected_hooks import (
+    ShootingUnitSelectedContext,
+    ShootingUnitSelectedHookRegistry,
+)
+from warhammer40k_core.engine.stealth import rules_unit_stealth_sources
+from warhammer40k_core.engine.stratagems import (
+    StratagemTargetBinding,
+    StratagemTargetKind,
+)
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionContext
+from warhammer40k_core.engine.unit_factory import UnitInstance
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.engine.weapon_declaration import RangedAttackPool
 from warhammer40k_core.engine.weapon_instances import equipped_weapon_profile_instances_for_model
@@ -218,13 +248,9 @@ def test_foot_prince_modifiers_and_cannon_declaration(god: str) -> None:
         "gw-11e-mfm-2026-12:faction:chaos-daemons:unit:units-daemon-prince-of-chaos:cost:your-unit-costs:1"
         in price.source_id.split(";")
     )
-    life, units = fight_lifecycle(
+    life, units = formation_scene(
         config=config,
-        game_id=config.game_id,
-        alpha_unit_ids=(),
-        enemy_unit_ids=(),
         origins={"belakor": Pose.at(2.7, 57), "prince": Pose.at(19, 57), "enemy": Pose.at(27, 47)},
-        record_deployment=True,
         battle_phase=BattlePhase.SHOOTING,
         turn_player_id="player-a",
     )
@@ -233,7 +259,7 @@ def test_foot_prince_modifiers_and_cannon_declaration(god: str) -> None:
     for keywords in (model.keywords, unit.keywords):
         assert set(keywords).intersection(g.upper() for g in GODS) == {god.upper()}
     assert model.base_size.diameter_mm == 60
-    session = LocalGameSession(lifecycle=life)
+    session = formation_session(life)
     for i in range(12):
         req = begin(session)
         if req.decision_type == "select_shooting_unit":
@@ -327,18 +353,14 @@ def test_foot_prince_normal_move_uses_elected_allegiance(god: str, limit: int) -
     from tests.support.section09_fixtures import propose
 
     config = _config(god)
-    life, units = fight_lifecycle(
+    life, units = formation_scene(
         config=config,
-        game_id=config.game_id,
-        alpha_unit_ids=(),
-        enemy_unit_ids=(),
         origins={"belakor": Pose.at(2.7, 57), "prince": Pose.at(19, 57), "enemy": Pose.at(27, 47)},
-        record_deployment=True,
         battle_phase=BattlePhase.MOVEMENT,
         turn_player_id="player-a",
     )
     prince = units["prince"]
-    session = LocalGameSession(lifecycle=life)
+    session = formation_session(life)
     request = begin(session)
     if request.decision_type == "select_catalog_any_phase_once_per_battle_ability":
         decline = next(o.option_id for o in request.options if o.option_id.endswith(":decline"))
@@ -680,7 +702,9 @@ def _unit(key: str, profile: str, points: int) -> PlayerArmyListUnit:
     )
 
 
-def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
+def _defensive_scene(
+    *, changecaster_x: float, overwatch: bool = False
+) -> tuple[GameLifecycle, dict[str, UnitInstance]]:
     config = december_config()
     catalog = config.army_catalog
     assert catalog == prices.roster_catalog("monster-mash")[0]
@@ -727,10 +751,9 @@ def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
         )
     )
     config = replace(config, game_id="prince-defenses", army_muster_requests=requests)
-    # Relative to the inside control only the Changecaster starts 0.05" farther west.
     xs = {
         "prince": 22,
-        "changecaster": 17.15,
+        "changecaster": changecaster_x,
         "beast": 26,
         "belakor": 6.9,
         "lord-of-change-1": 37.2,
@@ -748,36 +771,19 @@ def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
             dx = abs(x - feature.footprint_center_x_inches) - feature.footprint_width_inches / 2
             dy = abs(y - feature.footprint_center_y_inches) - feature.footprint_depth_inches / 2
             assert hypot(max(0, dx), max(0, dy)) > radius
-    life, units = fight_lifecycle(
+    life, units = formation_scene(
         config=config,
-        game_id=config.game_id,
-        alpha_unit_ids=(),
-        enemy_unit_ids=(),
         origins={key: Pose.at(x, y) for key, x in xs.items()},
-        record_deployment=True,
-        battle_phase=BattlePhase.SHOOTING,
-        turn_player_id="player-b",
+        battle_phase=BattlePhase.COMMAND if overwatch else BattlePhase.SHOOTING,
+        turn_player_id="player-a" if overwatch else "player-b",
     )
     assert life.state is not None
     assert all(a.roster_legality_report.is_legal for a in life.state.army_definitions)
-    ids = {key: unit.unit_instance_id for key, unit in units.items()}
-    models = {key: unit.own_models[0] for key, unit in units.items()}
-    assert all(m.is_alive for m in models.values())
-    assert "INFANTRY" in models["changecaster"].keywords
-    assert "INFANTRY" not in models["beast"].keywords
-    for key in ("changecaster", "beast"):
-        assert "LEGIONES DAEMONICA" in models[key].faction_keywords
-    positions: dict[str, GeometryModel] = {}
-    for key, uid in ids.items():
-        (positions[key],) = placed_alive_geometry_models_for_rules_unit(
-            state=life.state, unit_instance_id=uid
-        )
-    gap = {key: positions["prince"].range_to(positions[key]) for key in xs if key != "prince"}
-    assert 3 < gap["changecaster"] < 3.05
-    assert 0 < gap["beast"] < 3
-    assert 12 < gap["lord-of-change-1"] < 12.1
-    print("measured", gap)
-    session = LocalGameSession(lifecycle=life)
+    return life, units
+
+
+def _vigour_offer(life: GameLifecycle, bearer_id: str) -> LocalGameSession:
+    session = formation_session(life)
     q = begin(session)
     if q.decision_type == "select_faction_rule_shooting_phase_start_option":
         assert q.actor_id == "player-b"
@@ -790,23 +796,50 @@ def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
     assert q.actor_id == "player-a"
     assert payload_object(q.payload)["active_player_id"] == "player-b"
     assert payload_object(q.payload)["source_rule_id"] == source.PAGE_ID + ":unholy-vigour:v1008"
-    assert (
-        payload_object(q.payload)["source_model_instance_id"] == models["prince"].model_instance_id
-    )
-    (decline,) = [o.option_id for o in q.options if o.option_id.endswith(":decline")]
-    choose(session, decline, result_id="decline-vigour")
+    assert payload_object(q.payload)["source_model_instance_id"] == bearer_id
+    return session
+
+
+def _reach_shooter(session: LocalGameSession) -> None:
     for i in range(4):
         q = begin(session)
         if q.decision_type == "select_shooting_unit":
-            break
+            assert q.actor_id == "player-b"
+            return
         option = {
             "start_mission_action": "continue_to_shooting",
             "use_stratagem": "decline_stratagem_window",
         }[q.decision_type]
         assert option in [o.option_id for o in q.options]
         choose(session, option, result_id=f"lead-{i}")
-    assert q.decision_type == "select_shooting_unit"
-    assert q.actor_id == "player-b"
+    raise AssertionError("Expected the opponent to select a shooting unit")
+
+
+def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
+    life, units = _defensive_scene(changecaster_x=17.15)
+    assert life.state is not None
+    ids = {key: unit.unit_instance_id for key, unit in units.items()}
+    models = {key: unit.own_models[0] for key, unit in units.items()}
+    assert all(m.is_alive for m in models.values())
+    assert "INFANTRY" in models["changecaster"].keywords
+    assert "INFANTRY" not in models["beast"].keywords
+    for key in ("changecaster", "beast"):
+        assert "LEGIONES DAEMONICA" in models[key].faction_keywords
+    positions: dict[str, GeometryModel] = {}
+    for key, uid in ids.items():
+        (positions[key],) = placed_alive_geometry_models_for_rules_unit(
+            state=life.state, unit_instance_id=uid
+        )
+    gap = {key: positions["prince"].range_to(positions[key]) for key in ids if key != "prince"}
+    assert 3 < gap["changecaster"] < 3.05
+    assert 0 < gap["beast"] < 3
+    assert 12 < gap["lord-of-change-1"] < 12.1
+    print("measured", gap)
+    session = _vigour_offer(life, models["prince"].model_instance_id)
+    q = begin(session)
+    (decline,) = [o.option_id for o in q.options if o.option_id.endswith(":decline")]
+    choose(session, decline, result_id="decline-vigour")
+    _reach_shooter(session)
     data = session.to_persistence_payload()
     restored = LocalGameSession.from_persistence_payload(data)
     assert restored.to_persistence_payload() == data
@@ -832,5 +865,337 @@ def test_daemonic_lord_near_beast_with_infantry_outside_three() -> None:
     artifact = session.replay_artifact(artifact_id="prince-outside-three")
     replay = ReplayRunner.from_payload(artifact).run()
     assert replay.reproduced_exactly
-    assert replay.reproduced_decision_count == session.decision_record_count() > 0
+    assert (
+        replay.reproduced_decision_count
+        == session.decision_record_count() - FORMATION_DECISIONS
+        > 0
+    )
     print("strict restore and exact replay", replay.reproduced_decision_count)
+
+
+def _defensive_save(session: LocalGameSession, target: str) -> SaveOption:
+    state = session.lifecycle.state
+    assert state is not None
+    units = {u.unit_instance_id: u for a in state.army_definitions for u in a.units}
+    shooter = units["army-beta:belakor"]
+    (attacker,) = shooter.own_models
+    victim = units[f"army-alpha:{target}"]
+    (model,) = victim.own_models
+    (weapon,) = (
+        profile
+        for gear in session.lifecycle.config.army_catalog.wargear
+        if gear.wargear_id == "000001148:betraying-shades"
+        and gear.wargear_id in attacker.wargear_ids
+        for profile in gear.weapon_profiles
+        if profile.profile_id.endswith(":witchfire")
+    )
+    assert weapon.armor_penetration.raw == -2
+    registry = runtime_content_bundle(session.lifecycle).runtime_modifier_registry
+    options = registry.modified_save_options(
+        SaveOptionModifierContext(
+            state=state,
+            source_phase=BattlePhase.SHOOTING,
+            attacking_unit_instance_id=shooter.unit_instance_id,
+            attacker_model_instance_id=attacker.model_instance_id,
+            weapon_profile=weapon,
+            target_unit_instance_id=victim.unit_instance_id,
+            allocated_model_instance_id=model.model_instance_id,
+            save_options=save_options_for_model(model=model, armor_penetration=-2),
+        )
+    )
+    best = mandatory_save_option(options)
+    assert best is not None
+    assert best.save_kind is SaveKind.INVULNERABLE
+    return best
+
+
+def _round_trip(session: LocalGameSession) -> LocalGameSession:
+    data = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(data)
+    assert restored.to_persistence_payload() == data
+    return restored
+
+
+def test_unholy_vigour_december_bearer_and_expiry() -> None:
+    life, units = _defensive_scene(changecaster_x=17.2)
+    original = _vigour_offer(life, units["prince"].own_models[0].model_instance_id)
+    offer = begin(original)
+    source_id = source.PAGE_ID + ":unholy-vigour:v1008"
+    assert payload_object(offer.payload)["phase"] == "shooting"
+    initial = _defensive_save(original, "prince")
+    ally = _defensive_save(original, "changecaster")
+    assert initial.target_number == 4
+    for activate in (False, True):
+        current = _round_trip(original)
+        assert begin(current) == offer
+        suffix = ":use" if activate else ":decline"
+        (answer,) = [o.option_id for o in offer.options if o.option_id.endswith(suffix)]
+        choose(current, answer, result_id="vigour" + suffix)
+        _reach_shooter(current)
+        current = _round_trip(current)
+        assert _defensive_save(current, "changecaster") == ally
+        active = events(current.lifecycle, CATALOG_ANY_PHASE_ONCE_PER_BATTLE_ACTIVATED_EVENT)
+        if activate:
+            (event,) = active
+            receipt = payload_object(event.payload)
+            assert receipt["source_rule_id"] == source_id
+            assert (
+                receipt["source_model_instance_id"]
+                == payload_object(offer.payload)["source_model_instance_id"]
+            )
+            save = _defensive_save(current, "prince")
+            assert save.target_number == 3
+            assert any(source_id in actual for actual in save.source_rule_ids)
+            controller = current.lifecycle.decision_controller
+            (record,) = [r for r in controller.records if r.request == offer]
+            for result, reason in (
+                (record.result, "frequency_limit"),
+                (replace(record.result, actor_id="player-b"), "actor_id"),
+            ):
+                invalid = invalid_any_phase_once_per_battle_status(
+                    state=current.lifecycle.state,
+                    decisions=controller,
+                    request=offer,
+                    result=result,
+                )
+                assert invalid is not None
+                assert payload_object(invalid.payload)["field"] == reason
+        else:
+            assert not active
+            assert (
+                len(events(current.lifecycle, CATALOG_ANY_PHASE_ONCE_PER_BATTLE_DECLINED_EVENT))
+                == 1
+            )
+            assert _defensive_save(current, "prince") == initial
+        following = choose(current, "complete_shooting_phase", result_id="end" + suffix)
+        final = _round_trip(current)
+        assert final.lifecycle.state is not None
+        assert final.lifecycle.state.current_battle_phase == BattlePhase.CHARGE
+        assert _defensive_save(final, "prince") == initial
+        assert _defensive_save(final, "changecaster") == ally
+        if activate:
+            assert following.decision_type == "select_charging_unit"
+        else:
+            assert following.decision_type == offer.decision_type
+            assert following.actor_id == offer.actor_id
+            data = payload_object(following.payload)
+            assert data["phase"] == "charge"
+            assert data["source_rule_id"] == source_id
+            assert data["usage_key"] == payload_object(offer.payload)["usage_key"]
+        replay = ReplayRunner.from_payload(
+            final.replay_artifact(artifact_id="vigour" + suffix)
+        ).run()
+        assert replay.reproduced_exactly
+        assert (
+            replay.reproduced_decision_count
+            == final.decision_record_count() - FORMATION_DECISIONS
+            > 0
+        )
+
+
+def _movement_overwatch_offer(session: LocalGameSession) -> DecisionRequest:
+    q = begin(session)
+    assert q.decision_type == "resolve_sequencing_order"
+    assert q.actor_id == "player-b"
+    (commander,) = [
+        o.option_id
+        for o in q.options
+        if o.option_id.startswith(
+            "next:faction-app:chaos-daemons:datasheet:belakor:strategic-commander:"
+        )
+    ]
+    q = choose(session, commander, result_id="react:0")
+    assert q.decision_type == "select_faction_rule_battle_round_option"
+    assert q.actor_id == "player-b"
+    (form,) = [o.option_id for o in q.options if o.label == "Wreathed in Shadows (Aura, Psychic)"]
+    q = choose(session, form, result_id="react:1")
+    for phase in ("command", "movement"):
+        assert q.decision_type == "select_catalog_any_phase_once_per_battle_ability"
+        assert q.actor_id == "player-a"
+        assert payload_object(q.payload)["phase"] == phase
+        assert (
+            payload_object(q.payload)["source_rule_id"] == source.PAGE_ID + ":unholy-vigour:v1008"
+        )
+        (decline,) = [o.option_id for o in q.options if o.option_id.endswith(":decline")]
+        q = choose(session, decline, result_id=f"react:{session.decision_record_count()}")
+    for key in ("beast", "changecaster", "prince"):
+        assert q.decision_type == "select_movement_unit"
+        assert q.actor_id == "player-a"
+        q = choose(
+            session, "army-alpha:" + key, result_id=f"react:{session.decision_record_count()}"
+        )
+        assert q.decision_type == "select_movement_action"
+        assert payload_object(q.payload)["unit_instance_id"] == "army-alpha:" + key
+        q = choose(
+            session, "remain_stationary", result_id=f"react:{session.decision_record_count()}"
+        )
+    assert q.decision_type == "submit_stratagem_target_proposal"
+    assert q.actor_id == "player-b"
+    return q
+
+
+def _prince_stealth(session: LocalGameSession, uid: str) -> JsonValue:
+    state = session.lifecycle.state
+    assert state is not None
+    return rules_unit_stealth_sources(
+        state=state,
+        target_unit_instance_id=uid,
+        runtime_modifier_registry=runtime_content_bundle(
+            session.lifecycle
+        ).runtime_modifier_registry,
+    )
+
+
+def test_prince_of_darkness_overwatch_selection() -> None:
+    life, units = _defensive_scene(changecaster_x=17.15, overwatch=True)
+    session = formation_session(life)
+    q = _movement_overwatch_offer(session)
+    state = life.state
+    assert state is not None
+    assert state.current_battle_phase is BattlePhase.MOVEMENT
+    assert state.active_player_id == "player-a"
+    assert state.command_point_total("player-b") == 2
+    shooter = units["lord-of-change-1"].unit_instance_id
+    target = units["prince"].unit_instance_id
+    assert _prince_stealth(session, target) is None
+    offer = payload_object(payload_object(q.payload)["proposal_request"])
+    assert offer["actor_id"] == q.actor_id
+    assert offer["request_id"] == q.request_id
+    assert offer["target_binding"] is None
+    catalog_record = payload_object(offer["catalog_record"])
+    assert payload_object(catalog_record["definition"])["handler_id"] == "core:fire-overwatch"
+    proposal = {
+        k: offer[k] for k in ("proposal_kind", "context", "catalog_record", "effect_selection")
+    }
+    proposal["target_binding"] = validate_json_value(
+        StratagemTargetBinding(
+            target_kind=StratagemTargetKind.FRIENDLY_UNIT,
+            target_player_id="player-b",
+            target_unit_instance_id=shooter,
+        ).to_payload()
+    )
+    result = session.submit_parameterized_payload(
+        request_id=q.request_id,
+        result_id="react:overwatch",
+        payload=validate_json_value({"proposal": proposal}),
+    )
+    assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    session = _round_trip(session)
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.command_point_total("player-b") == 1
+    selected = state.out_of_phase_shooting_state
+    assert selected is not None
+    assert selected.source_rule_id == "core:fire-overwatch"
+    assert selected.selected_unit_instance_id == shooter
+    assert selected.source_decision_request_id == q.request_id
+    assert selected.source_decision_result_id == "react:overwatch"
+    (record,) = events(session.lifecycle, "shooting_unit_selected_effect_granted")
+    data = payload_object(record.payload)
+    assert data["phase"] == "movement"
+    assert data["active_player_id"] == "player-a"
+    assert data["player_id"] == "player-b"
+    assert data["shooting_unit_instance_id"] == shooter
+    assert data["request_id"] == q.request_id
+    assert data["result_id"] == "react:overwatch"
+    grant = payload_object(data["grant"])
+    assert grant["source_id"] == source.SOURCE_ID
+    effect = payload_object(data["persisting_effect"])
+    assert effect["source_rule_id"] == source.SOURCE_ID
+    assert effect["owner_player_id"] == "player-a"
+    assert effect["target_unit_instance_ids"] == ["army-alpha:changecaster", target]
+    for key in ("prince", "changecaster"):
+        unit = units[key]
+        stealth = payload_object(_prince_stealth(session, unit.unit_instance_id))
+        assert stealth["sources"] == [
+            {
+                "binding_id": source.SOURCE_ID + ":stealth",
+                "source_id": source.SOURCE_ID,
+                "model_ids": [unit.own_models[0].model_instance_id],
+            }
+        ]
+    # The Beast is within the aura but inside 12 inches of the selected shooter.
+    assert _prince_stealth(session, units["beast"].unit_instance_id) is None
+    assert _prince_stealth(session, shooter) is None
+    modifiers = runtime_content_bundle(session.lifecycle).runtime_modifier_registry
+    registry = modifiers.reaction_shooter_hooks
+    assert registry is not None
+    (hook,) = [h for h in registry.bindings if h.source_id == source.SOURCE_ID]
+    context = ShootingUnitSelectedContext(
+        state, "player-b", state.battle_round, shooter, q.request_id, "react:overwatch"
+    )
+    with pytest.raises(GameLifecycleError, match="matching out-of-phase"):
+        replace(context, player_id="player-a")
+    with pytest.raises(GameLifecycleError, match="source_id drift"):
+        ShootingUnitSelectedHookRegistry.from_bindings(
+            (replace(hook, source_id="foreign"),)
+        ).grants_for(context)
+    with pytest.raises(GameLifecycleError, match="unique"):
+        ShootingUnitSelectedHookRegistry.from_bindings((hook, hook))
+    with pytest.raises(GameLifecycleError, match="Invalid automatic reaction"):
+        replace(
+            modifiers,
+            reaction_shooter_hooks=ShootingUnitSelectedHookRegistry.from_bindings(
+                (replace(hook, applies_out_of_phase=False),)
+            ),
+        )
+    request = begin(session)
+    assert request.decision_type == "submit_shooting_declaration"
+    assert request.actor_id == "player-b"
+    (rod,) = [
+        r
+        for r in weapon_rows(request)
+        if r["weapon_profile_id"] == "000001120:rod-of-sorcery:standard"
+    ]
+    result = submit(session, [rod], [target], "snap", result_id="react:fire")
+    assert result.status_kind is not LifecycleStatusKind.INVALID
+    q = begin(session)
+    for _ in range(6):
+        assert q.decision_type == "select_psychic_attack_modifier_ignores"
+        assert q.actor_id == "player-b"
+        assert payload_object(q.payload)["attacking_unit_instance_id"] == shooter
+        status = session.submit_option(
+            request_id=q.request_id,
+            option_id="keep-all-modifiers",
+            result_id=f"react:{session.decision_record_count()}",
+        )
+        if status.status_kind is LifecycleStatusKind.ADVANCED:
+            status = session.advance_until_decision_or_terminal()
+        assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, (
+            status.status_kind,
+            status.message,
+            status.payload,
+        )
+        assert status.decision_request is not None
+        q = status.decision_request
+    if q.decision_type == "use_stratagem":
+        assert q.actor_id == "player-a"
+        assert any(
+            o.option_id == "use-stratagem:command-reroll:target:" + target for o in q.options
+        )
+        q = choose(
+            session,
+            "decline_stratagem_window",
+            result_id=f"react:{session.decision_record_count()}",
+        )
+    assert q.decision_type == "select_catalog_any_phase_once_per_battle_ability"
+    assert payload_object(q.payload)["phase"] == "shooting"
+    session = _round_trip(session)
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.current_battle_phase is BattlePhase.SHOOTING
+    assert state.out_of_phase_shooting_state is None
+    assert not any(e.source_rule_id == source.SOURCE_ID for e in state.persisting_effects)
+    assert _prince_stealth(session, target) is None
+    for event in (
+        "out_of_phase_shooting_started",
+        "shooting_unit_selected_effect_granted",
+        "out_of_phase_shooting_declaration_accepted",
+        "out_of_phase_shooting_completed",
+    ):
+        assert len(events(session.lifecycle, event)) == 1
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="prince-overwatch")
+    ).run()
+    assert replay.reproduced_exactly
+    assert replay.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS

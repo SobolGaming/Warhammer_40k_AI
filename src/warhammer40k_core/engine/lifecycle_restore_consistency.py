@@ -10,6 +10,7 @@ from warhammer40k_core.engine import primary_historical_event_integrity as _phei
 from warhammer40k_core.engine import primary_mission_state_validation as _pmsv
 from warhammer40k_core.engine import reserve_state_integrity as _rsi
 from warhammer40k_core.engine import transport_state_integrity as _tsi
+from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.attack_hit_authority import validate_attack_hit_authority
 from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
 from warhammer40k_core.engine.battlefield_state import BattlefieldScenario, PlacementError
@@ -64,7 +65,7 @@ def validate_payload_consistency(
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
     pending_decision_requests: tuple[DecisionRequest, ...],
-) -> None:
+) -> tuple[ArmyDefinition, ...]:
     from warhammer40k_core.engine.random_profile_restore import validate_random_profile_history
     from warhammer40k_core.engine.random_profile_roll_authority import (
         validate_profile_roll_inventory,
@@ -157,6 +158,8 @@ def validate_payload_consistency(
         pending_decision_requests=pending_decision_requests,
     )
     _rsi.validate_initial_reserve_destruction_policy_authority(
+        config=config,
+        decision_records=decision_records,
         state=state,
         event_records=event_records,
     )
@@ -197,7 +200,7 @@ def validate_payload_consistency(
     validate_normal_move_state_consistency(
         state=state, event_records=event_records, decision_records=decision_records
     )
-    validate_config_state_payload_consistency(
+    formation_armies = validate_config_state_payload_consistency(
         state=state,
         config=config,
         event_records=event_records,
@@ -215,6 +218,7 @@ def validate_payload_consistency(
         decision_records=decision_records,
         pending_decision_requests=pending_decision_requests,
     )
+    return formation_armies
 
 
 def _validate_battlefield_state_consistency(

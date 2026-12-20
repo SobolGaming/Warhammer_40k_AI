@@ -6,8 +6,13 @@ from dataclasses import replace
 import msgspec
 import pytest
 
+from tests.factions.chaos_daemons.december_formation import (
+    FORMATION_DECISIONS,
+    formation_model_scene,
+    formation_session,
+)
 from tests.factions.chaos_daemons.december_game import december_config, events, exact_restore
-from tests.phase15c_fight_order_helpers import fight_lifecycle
+from tests.phase15c_fight_order_helpers import compact_test_unit_poses
 from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
 from tests.support.section02_consumers import payload_object, payload_text
 from tests.support.section04_fixtures import weapon_rows
@@ -239,20 +244,20 @@ def _defences(
 def test_fluxmaster_defences_follow_attachment(attached: bool) -> None:
     config = _compact(attached)
     _source(config)
-    life, units = fight_lifecycle(
+    life, units = formation_model_scene(
         config=config,
-        game_id=config.game_id,
-        alpha_unit_ids=(),
-        enemy_unit_ids=(),
-        origins={"leader": Pose.at(27, 55), "guard": Pose.at(30, 55), "caster": Pose.at(38.55, 55)},
-        record_deployment=True,
+        poses={
+            "leader": (Pose.at(27, 55),),
+            "guard": compact_test_unit_poses(origin=Pose.at(30, 55), model_count=10),
+            "caster": (Pose.at(38.55, 55),),
+        },
         battle_phase=BattlePhase.FIGHT,
         turn_player_id="player-a",
     )
     guard, leader, lord = (units[k].unit_instance_id for k in ("guard", "leader", "caster"))
     target = _defences(life, guard, leader, lord, attached)
     assert _defences(exact_restore(life), guard, leader, lord, attached) == target
-    session = LocalGameSession(lifecycle=life)
+    session = formation_session(life)
     activation = begin(session)
     # Decline only a typed ordinary pile-in for one of the two engaged formations.
     moved: set[str] = set()
@@ -268,7 +273,7 @@ def test_fluxmaster_defences_follow_attachment(attached: bool) -> None:
         activation = begin(session)
     # Core 12.04. A brings the sequence into Remaining Combats and acts first.
     assert life.pending_decision_request() == activation
-    assert activation.request_id == "decision-request-000003"
+    assert activation.request_id == f"decision-request-{FORMATION_DECISIONS + 3:06d}"
     assert activation.decision_type == "select_fight_activation"
     assert activation.actor_id == "player-a"
     assert target == ("attached-unit:army-alpha:guard" if attached else "army-alpha:guard")
@@ -385,7 +390,7 @@ def test_fluxmaster_defences_follow_attachment(attached: bool) -> None:
     assert exact_restore(life).pending_decision_request() == pending
     replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="flux-defence")).run()
     assert replay.reproduced_exactly
-    assert replay.reproduced_decision_count == session.decision_record_count()
+    assert replay.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS
 
 
 _DEFENCE = "40k-app:v1008:chaos-daemons:fluxmaster:000001464:fluxmaster"
@@ -489,13 +494,13 @@ def _keep(
 def test_fluxmaster_attached_stealth_gives_one_cover_adjustment() -> None:
     config = _compact(True)
     _source(config)
-    life, units = fight_lifecycle(
+    life, units = formation_model_scene(
         config=config,
-        game_id=config.game_id,
-        alpha_unit_ids=(),
-        enemy_unit_ids=(),
-        origins={"leader": Pose.at(27, 55), "guard": Pose.at(30, 55), "caster": Pose.at(40.55, 55)},
-        record_deployment=True,
+        poses={
+            "leader": (Pose.at(27, 55),),
+            "guard": compact_test_unit_poses(origin=Pose.at(30, 55), model_count=10),
+            "caster": (Pose.at(40.55, 55),),
+        },
         battle_phase=BattlePhase.SHOOTING,
         turn_player_id="player-b",
     )
@@ -510,7 +515,7 @@ def test_fluxmaster_attached_stealth_gives_one_cover_adjustment() -> None:
     )
     victims = placed_alive_geometry_models_for_rules_unit(state=life.state, unit_instance_id=target)
     assert all(1 < shooter.range_to(model) < 18 for model in victims)
-    session = LocalGameSession(lifecycle=life)
+    session = formation_session(life)
     request = begin(session)
     assert request.actor_id == "player-b"
     assert request.decision_type == "select_faction_rule_shooting_phase_start_option"
@@ -541,4 +546,4 @@ def test_fluxmaster_attached_stealth_gives_one_cover_adjustment() -> None:
     assert exact_restore(life).pending_decision_request() == request
     result = ReplayRunner.from_payload(session.replay_artifact(artifact_id="ranged-attached")).run()
     assert result.reproduced_exactly
-    assert result.reproduced_decision_count == session.decision_record_count()
+    assert result.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS

@@ -57,6 +57,7 @@ from warhammer40k_core.engine.stratagem_use_history_authority import (
 )
 from warhammer40k_core.engine.stratagems import (
     CORE_COUNTEROFFENSIVE_HANDLER_ID,
+    CORE_FIRE_OVERWATCH_HANDLER_ID,
     is_stratagem_placement_proposal_request,
 )
 
@@ -96,6 +97,7 @@ def validate_reaction_queue_consistency(
         and not (charge_active and pending_request.decision_type in charge_types)
         and not _is_interrupted_fight_melee_request(state, pending_request)
         and not _is_counteroffensive_choice(pending_request, frames)
+        and not _is_overwatch_grant(state, pending_request, frames[-1])
         and not _is_counteroffensive_fight_continuation(state, pending_request)
     ):
         raise GameLifecycleError("Lifecycle reaction queue pending decision_type drift.")
@@ -177,6 +179,37 @@ def _issued_counteroffensive_choice(decisions: DecisionController) -> dict[str, 
             if isinstance(payload, dict) and "interrupt_id" in payload:
                 return event.payload
     return None
+
+
+def _is_overwatch_grant(
+    state: GameState, request: DecisionRequest, frame: ReactionQueueFrame
+) -> bool:
+    """A selected shooter may have a grant choice before its declaration."""
+    from warhammer40k_core.engine.shooting_unit_selected_hooks import (
+        SELECT_SHOOTING_UNIT_GRANT_DECISION_TYPE,
+    )
+    from warhammer40k_core.engine.unit_grant_preparation import is_commitment_request
+
+    if request.decision_type != SELECT_SHOOTING_UNIT_GRANT_DECISION_TYPE:
+        return False
+    reaction = state.out_of_phase_shooting_state
+    payload = request.payload
+    if reaction is None or not isinstance(payload, dict):
+        return False
+    prefix = "selection" if is_commitment_request(request) else "source_decision"
+    return (
+        reaction.source_rule_id == CORE_FIRE_OVERWATCH_HANDLER_ID
+        and frame.reaction_window.timing_window.descriptor.source_rule_id == reaction.source_rule_id
+        and frame.parent_phase is reaction.parent_phase is BattlePhase.MOVEMENT
+        and reaction.battle_round == state.battle_round
+        and request.actor_id == reaction.player_id
+        and request.actor_id in frame.reaction_window.eligible_player_ids
+        and not reaction.attack_pools
+        and reaction.attack_sequence is None
+        and payload.get("unit_instance_id") == reaction.selected_unit_instance_id
+        and payload.get(f"{prefix}_request_id") == reaction.source_decision_request_id
+        and payload.get(f"{prefix}_result_id") == reaction.source_decision_result_id
+    )
 
 
 def _is_counteroffensive_frame(frame: ReactionQueueFrame) -> bool:

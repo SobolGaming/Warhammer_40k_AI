@@ -4888,11 +4888,9 @@ def _chaos_daemons_support_markdown(
         supported = status[d.overall]
         if d.detachment_id == "shadow-legion":
             # The earlier inventory grouped three headings under the detachment name.
-            # December shooting is native. The allied Deep Strike lane still lacks a pinned muster.
+            # The December stock roster now exercises the allied Deep Strike grant in play.
             rules.append((d.detachment, "Thralls of the First Prince", supported))
             rules.append((d.detachment, "Keywords", supported))
-            if supported == "Supported":
-                supported = "Partial"
             rules.append((d.detachment, "First Prince of Chaos", supported))
         else:
             rules.extend((d.detachment, name, supported) for name in names[d.detachment_id])
@@ -4937,8 +4935,6 @@ def _chaos_daemons_support_markdown(
     for sheet in catalog.datasheets:
         if sheet.attachment_eligibilities and sheet.datasheet_id not in leader_ids:
             gaps[sheet.datasheet_id].append("Leader attachment")
-    # The supplement exercises ordinary shooting only. Retain the reaction gap.
-    gaps["000001149"] = ["Prince of Darkness outside the Shooting phase"]
     coverage = {
         "All consumed": "Supported",
         "IR parsed; host needed": "Partial",
@@ -4946,13 +4942,20 @@ def _chaos_daemons_support_markdown(
         "Unsupported IR": "Partial",
         "Bridge/catalog blocked": "Missing",
     }
+    reviews = _chaos_daemons_datasheet_review_groups()
+    reviewed_ids = {row.datasheet_id for group in reviews for row in group.rows}
+    allied_gaps = [
+        f"- {sheet.name} \u2014 {', '.join(gaps[sheet.datasheet_id])}"
+        for sheet in catalog.datasheets
+        if sheet.datasheet_id not in reviewed_ids and gaps[sheet.datasheet_id]
+    ]
     units = [
         (
             group.allegiance,
             row.datasheet,
             "Partial" if gaps.get(row.datasheet_id) else coverage[row.ir_coverage],
         )
-        for group in _chaos_daemons_datasheet_review_groups()
+        for group in reviews
         for row in sorted(group.rows, key=lambda r: r.datasheet)
     ]
     sections = (
@@ -4993,9 +4996,16 @@ def _chaos_daemons_support_markdown(
             "can muster and deploy on Take and Hold vs Purge the Foe, layout 1. "
             "Full-game support remains unverified. Check the session's `capability_manifest`.",
             "- December Shadow Legion applies Penumbral Puppetry automatically. "
-            "First Prince of Chaos still needs a legal Heretic Astartes ally test for Deep Strike.",
-            "- The foot Prince supplement tests the Prince of Darkness trigger during normal "
-            "shooting. Out-of-phase shooting remains unverified.",
+            "First Prince of Chaos grants Deep Strike to eligible Heretic Astartes allies. "
+            "The Sorcerer arrival test keeps the ordinary 8-inch exclusion.",
+            "- The foot Daemon Prince of Chaos triggers Prince of Darkness during normal "
+            "shooting and Fire Overwatch. Unholy Vigour protects only its bearer for the phase.",
+            "- The Great Unclean One can use Nurgle\u2019s Rot at the end of its Movement phase. "
+            "A Doomsday bell kill can return a destroyed Plaguebearer even with Precision "
+            "from Epic Challenge. A Bilesword kill cannot. The model uses a 130 mm base "
+            "and the owner\u2019s provisional 105 mm height estimate.",
+            "- A Changecaster grants Sustained Hits 1 to ranged weapons while leading. "
+            "Storm of Mutating Sorcery requires the bearer to hit the selected Infantry unit.",
             "- Rotigus can select a visible enemy within 24 inches at Fight start. Virulent "
             "Blessing adds Damage at allocation for Nurgle Legiones Daemonica attackers.",
             "- Heights are representative. Skullmaster uses 68 mm and both Daemonette profiles "
@@ -5026,8 +5036,21 @@ def _chaos_daemons_support_markdown(
             *(
                 f"- {d.name} \u2014 {', '.join(gaps[d.datasheet_id])}"
                 for d in catalog.datasheets
-                if gaps[d.datasheet_id]
+                if d.datasheet_id in reviewed_ids and gaps[d.datasheet_id]
             ),
+            "",
+            "### Shadow Legion allies",
+            "",
+            "The 53 Daemons datasheets exclude allied Chaos Space Marines. "
+            "The simulator uses [reference builds](../source_rules/shadow-legion/"
+            "stock-envelope-v1.md) with provisional heights. Alternative equipment "
+            "and independent Chaos Space Marines armies need separate qualification. "
+            "The detachment rating covers stock builds. It does not certify replay after "
+            "a rejected Warp Strike placement or the final Bodyguard cost choice.",
+            "",
+            "Outstanding allied evidence in the shared support report",
+            "",
+            *(allied_gaps or ["No outstanding allied entries."]),
         )
     )
     for title, heading, entries in sections:
@@ -5479,14 +5502,14 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Changecaster",
             datasheet_id="000001462",
-            source_basis="PDF pages 50-51; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis="App v1008 and December pack pages 50-51.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, The Shadow of Chaos, and ranged Sustained Hits 1 grant "
-                "semantics are structured paths."
+                "Deep Strike, The Shadow of Chaos, a led unit\u2019s ranged Sustained Hits 1 "
+                "and the bearer\u2019s post-shoot Infantry Battle-shock selection."
             ),
-            semantics_needed="Post-shoot Battle-shock trigger.",
-            catalog_blockers="Representative height remains unreviewed outside this report.",
+            semantics_needed="None.",
+            catalog_blockers="Representative height remains provisional.",
         ),
         DatasheetGroupReviewRow(
             datasheet="Exalted Flamer",
@@ -5702,17 +5725,15 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
         DatasheetGroupReviewRow(
             datasheet="Great Unclean One",
             datasheet_id="000001130",
-            source_basis="PDF pages 66-67; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis="App v1008 and December pack pages 66-67.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, Deadly Demise D6, Feel No Pain 6+, The Shadow of Chaos, and "
-                "Daemon Lord of Nurgle Toughness modifier semantics and Greater Daemon of "
-                "Nurgle Shadow aura are structured paths."
+                "Deep Strike, Deadly Demise D6, Feel No Pain 6+, Strategic Commander, "
+                "The Shadow of Chaos, the Nurgle Shadow and Toughness auras, Nurgle\u2019s Rot, "
+                "the damaged hit penalty and weapon-specific Reverberating Summons."
             ),
-            semantics_needed=(
-                "Nurgle's Rot Toughness debuff host; Reverberating Summons Plaguebearer revival."
-            ),
-            catalog_blockers="No known catalog blocker.",
+            semantics_needed="None.",
+            catalog_blockers="The 105 mm simulation height is an owner estimate.",
         ),
         DatasheetGroupReviewRow(
             datasheet="Horticulous Slimux",
@@ -6036,13 +6057,13 @@ def _chaos_daemons_undivided_review_rows() -> tuple[DatasheetGroupReviewRow, ...
         DatasheetGroupReviewRow(
             datasheet="Daemon Prince of Chaos",
             datasheet_id="000001149",
-            source_basis="PDF pages 116-117; supersedes Wahapedia.",
+            source_basis="App v1008 and December pack pages 116-117.",
             ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, Deadly Demise D3, The Shadow of Chaos, Daemonic Lord Lone "
-                "Operative condition, Prince of Darkness Stealth aura, Daemonic Allegiance "
-                "mustering and characteristic/weapon modifiers, and Unholy Vigour's "
-                "any-phase once-per-battle invulnerable save are consumed by generic IR."
+                "Deep Strike, Deadly Demise D3, The Shadow of Chaos, Daemonic Lord target "
+                "restriction, Prince of Darkness during ordinary and reaction shooting, "
+                "Daemonic Allegiance mustering and characteristic and weapon modifiers, "
+                "and Unholy Vigour\u2019s once-per-battle invulnerable save for one phase."
             ),
             semantics_needed="None.",
             catalog_blockers="No known catalog blocker.",

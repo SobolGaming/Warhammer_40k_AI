@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
 
 
+SELECT_FIGHT_COMPLETION_OPTION_DECISION_TYPE = "select_fight_completion_option"
 SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE = "select_shooting_completion_option"
 
 
@@ -99,7 +100,9 @@ class AttackSequenceCompletedHookBinding:
     candidate_handler: AttackSequenceCompletedCandidateHandler | None = None
     requires_attacks: bool = True
     supports_model_completion: bool = False
-    result_handler: Callable[[AttackSequenceCompletedContext, DecisionResult], None] | None = None
+    result_handler: (
+        Callable[[AttackSequenceCompletedContext, DecisionResult], LifecycleStatus | None] | None
+    ) = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -176,7 +179,7 @@ class AttackSequenceCompletedHookRegistry:
             candidates.extend(discovered)
         return tuple(candidates)
 
-    def shooting_completion_option(
+    def completion_option(
         self,
         *,
         state: GameState,
@@ -185,7 +188,7 @@ class AttackSequenceCompletedHookRegistry:
         runtime_modifiers: RuntimeModifierRegistry,
     ) -> tuple[
         AttackSequenceCompletedContext,
-        Callable[[AttackSequenceCompletedContext, DecisionResult], None],
+        Callable[[AttackSequenceCompletedContext, DecisionResult], LifecycleStatus | None],
     ]:
         from warhammer40k_core.engine.attack_completion_sequencing import (
             attack_completion_timing_context,
@@ -200,17 +203,21 @@ class AttackSequenceCompletedHookRegistry:
         )
 
         payload = request.payload
+        phase = {
+            SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE: BattlePhase.SHOOTING,
+            SELECT_FIGHT_COMPLETION_OPTION_DECISION_TYPE: BattlePhase.FIGHT,
+        }.get(request.decision_type)
         if (
-            request.decision_type != SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE
-            or state.current_battle_phase is not BattlePhase.SHOOTING
+            phase is None
+            or state.current_battle_phase is not phase
             or not isinstance(payload, dict)
             or type(hook_id := payload.get("hook_id")) is not str
             or type(event_id := payload.get("attack_sequence_completed_event_id")) is not str
         ):
-            raise GameLifecycleError("Shooting completion option source has drifted.")
+            raise GameLifecycleError("Attack completion option source has drifted.")
         bindings = tuple(binding for binding in self.bindings if binding.hook_id == hook_id)
         if len(bindings) != 1 or (handler := bindings[0].result_handler) is None:
-            raise GameLifecycleError("Shooting completion option has no loaded handler.")
+            raise GameLifecycleError("Attack completion option has no loaded handler.")
         ready = tuple(
             trigger
             for trigger in rule_trigger_history(decisions).ready()
@@ -219,21 +226,18 @@ class AttackSequenceCompletedHookRegistry:
             and trigger.context.get("trigger_event_id") == event_id
         )
         if len(ready) != 1:
-            raise GameLifecycleError("Shooting completion option lacks a live source occurrence.")
+            raise GameLifecycleError("Attack completion option lacks a live source occurrence.")
         context = attack_context_for_trigger(
             state=state, decisions=decisions, trigger=ready[0], runtime_modifiers=runtime_modifiers
         )
-        if (
-            context.source_phase is not BattlePhase.SHOOTING
-            or not selected_timing_request_is_current(
-                decisions=decisions,
-                context=attack_completion_timing_context(context),
-                request=request,
-                candidates=self.candidates_for(context),
-            )
+        if context.source_phase is not phase or not selected_timing_request_is_current(
+            decisions=decisions,
+            context=attack_completion_timing_context(context),
+            request=request,
+            candidates=self.candidates_for(context),
         ):
             raise GameLifecycleError(
-                "Shooting completion option does not match its timing authority."
+                "Attack completion option does not match its timing authority."
             )
         return context, handler
 

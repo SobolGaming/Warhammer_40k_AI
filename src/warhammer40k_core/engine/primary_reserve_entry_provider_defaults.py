@@ -19,6 +19,10 @@ _PROVIDER_MODULE_NAMES = (
         "warhammer40k_core.engine.faction_content.warhammer_40000_11th."
         "chaos_daemons.detachments.shadow_legion.enhancements"
     ),
+    (
+        "warhammer40k_core.engine.faction_content.warhammer_40000_11th."
+        "chaos_daemons.detachments.shadow_legion.warp_strike"
+    ),
     ("warhammer40k_core.engine.faction_content.warhammer_40000_11th.grey_knights.army_rule"),
 )
 _OCCURRENCE_VALIDATOR_MODULE_NAMES = (

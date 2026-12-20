@@ -87,6 +87,9 @@ def _case(
     )
     if setup:
         return s
+    from tests.formation_setup_helpers import with_formations
+
+    s = with_formations(s)
     locate(s, SHOOTER, (Pose.at(10, 10),))
     locate(s, NEXT_SHOOTER, (Pose.at(31, 24),))
     if targetless:
@@ -101,6 +104,9 @@ def _case(
         assert _distance(s.state, SHOOTER, BOUNDARY) == 12
         assert _distance(s.state, SHOOTER, NON_TZEENTCH) > 12
     anchor(s)
+    from tests.order130_helpers import session_from_casualty_checkpoint
+
+    s.session = session_from_casualty_checkpoint(s.session.lifecycle)
     return s
 
 

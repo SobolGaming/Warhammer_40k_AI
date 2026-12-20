@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.selected_unit_wound import costs_wound, pay_wound
 from warhammer40k_core.engine import unit_grant_preparation as preparation_flow
 
 from warhammer40k_core.engine.phases.shooting_imports import *
@@ -15,6 +16,7 @@ from warhammer40k_core.engine.phases.shooting_requests import *
 
 # fmt: off
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.source_backed_rerolls import SourceBackedRerollPermissionContext
     from warhammer40k_core.engine.game_state import GameState, OneShotWeaponUseRecord, RangedAttackHistoryRecord
     from warhammer40k_core.engine.reaction_queue import ReactionQueue
     from warhammer40k_core.engine.stratagems import StratagemCatalogIndex, StratagemEligibilityContext
@@ -151,6 +153,9 @@ def _apply_shooting_unit_selected_effect_grants(
         request_id=selection.request_id,
         result_id=selection.result_id,
     )
+    phase = state.current_battle_phase
+    if phase is None:
+        raise GameLifecycleError("Shooting unit selection requires a current phase.")
     for grant in registry.grants_for(context):
         state.record_persisting_effect(grant.persisting_effect)
         decisions.event_log.append(
@@ -160,7 +165,7 @@ def _apply_shooting_unit_selected_effect_grants(
                     "game_id": state.game_id,
                     "battle_round": state.battle_round,
                     "active_player_id": state.active_player_id,
-                    "phase": BattlePhase.SHOOTING.value,
+                    "phase": phase.value,
                     "player_id": selection.player_id,
                     "shooting_unit_instance_id": selection.unit_instance_id,
                     "request_id": selection.request_id,
@@ -199,7 +204,11 @@ def _request_shooting_unit_selected_grant_decision_if_available(
             decline_option_id=DECLINE_SHOOTING_UNIT_GRANT_OPTION_ID,
         )
     if committed is not None:
-        grants = tuple(grant for grant in grants if (grant.preparation is not None) == committed)
+        grants = tuple(
+            grant
+            for grant in grants
+            if (grant.preparation is not None) == committed or costs_wound(grant)
+        )
     if not grants:
         return None
     request = DecisionRequest(
@@ -279,18 +288,31 @@ def _shooting_unit_selected_grant_options(
     ]
     if not decline_allowed:
         options.clear()
-    for grant in grants:
+    combinations: list[tuple[ShootingUnitSelectedGrant, ...]] = [
+        (grant,) for grant in grants if decline_allowed or grant.preparation is not None
+    ]
+    if not decline_allowed:
+        combinations.extend(
+            (prepared, optional)
+            for prepared in grants
+            if prepared.preparation is not None
+            for optional in grants
+            if optional.preparation is None and costs_wound(optional)
+        )
+    for combination in combinations:
         options.append(
             DecisionOption(
-                option_id=grant.hook_id,
-                label=grant.label,
+                option_id=":with:".join(grant.hook_id for grant in combination),
+                label=" and ".join(grant.label for grant in combination),
                 payload=validate_json_value(
                     {
                         "submission_kind": SELECT_SHOOTING_UNIT_GRANT_DECISION_TYPE,
                         "unit_instance_id": selection.unit_instance_id,
                         "source_decision_request_id": selection.request_id,
                         "source_decision_result_id": selection.result_id,
-                        "selected_shooting_unit_grants": [grant.to_payload()],
+                        "selected_shooting_unit_grants": [
+                            grant.to_payload() for grant in combination
+                        ],
                     }
                 ),
             )
@@ -374,8 +396,15 @@ def _apply_shooting_unit_selected_grant_decision(
             }
         ),
     )
+    payment = next((grant for grant in selected_grants if costs_wound(grant)), None)
+    if payment is not None:
+        pending = pay_wound(
+            state, decisions, result, selection.unit_instance_id, BattlePhase.SHOOTING, payment
+        )
+        if pending is not None:
+            return pending
     if (
-        any(grant.preparation is not None for grant in selected_grants)
+        (payment is not None or any(grant.preparation is not None for grant in selected_grants))
         and state.out_of_phase_shooting_state is None
         and ruleset_descriptor is not None
         and army_catalog is not None
@@ -434,7 +463,38 @@ def resume_shooting_unit_grant_commitment(
     committed = result.selected_option_id != DECLINE_SHOOTING_UNIT_GRANT_OPTION_ID
     if committed:
         if not resolved:
+            permissions: tuple[SourceBackedRerollPermissionContext, ...] = ()
+            if (
+                state.out_of_phase_shooting_state is None
+                and state.active_player_id == selection.player_id
+            ):
+                grants = registry.grants_for(
+                    _shooting_unit_selected_context(state=state, selection=selection)
+                )
+                prep = preparation_flow.preparation_for(grants)
+                providers = {
+                    g.leadership_permissions
+                    for g in grants
+                    if g.preparation is not None and g.leadership_permissions is not None
+                }
+                if len(providers) > 1:
+                    raise GameLifecycleError("Competing preparation providers.")
+                if providers and prep is not None and not prep.auto_pass:
+                    request = decisions.record_for_result(result).request
+                    preparation_flow.validate_commitment(
+                        request=request,
+                        result=result,
+                        preparation=prep,
+                        unit_id=selection.unit_instance_id,
+                        selection_request_id=selection.request_id,
+                        selection_result_id=selection.result_id,
+                    )
+                    (provider,) = providers
+                    permissions = provider(
+                        state, selection.player_id, selection.unit_instance_id, prep
+                    )
             status = preparation_flow.resolve_commitment(
+                leadership_permissions=permissions,
                 state=state,
                 decisions=decisions,
                 runtime_modifier_registry=runtime_modifier_registry,

@@ -5,7 +5,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.attributes import Characteristic
-from warhammer40k_core.core.modifiers import Modifier, ModifierOperation, ModifierTerm, RollModifier
+from warhammer40k_core.core.modifiers import (
+    Modifier,
+    ModifierOperation,
+    ModifierTerm,
+    RollModifier,
+    RollModifierOperation,
+)
 from warhammer40k_core.core.profile_modifier_trace import CharacteristicModifierTrace
 from warhammer40k_core.core.weapon_profiles import DamageProfile, WeaponProfile
 from warhammer40k_core.engine.catalog_modifier_ignore import ModifierIgnoreKind
@@ -178,8 +184,10 @@ def allocated_damage_characteristic_operations(
     for modifier in modifiers:
         if modifier.source_id is None:
             raise GameLifecycleError("Allocated Damage operation requires its source.")
+        if modifier.operation not in (RollModifierOperation.ADD, RollModifierOperation.DIVIDE):
+            raise GameLifecycleError("Unsupported allocated Damage operation.")
         operations.append(
-            ModifierTerm(ModifierOperation.ADD, modifier.operand).bind(
+            ModifierTerm(ModifierOperation(modifier.operation.value), modifier.operand).bind(
                 modifier_id=modifier.modifier_id,
                 source_id=modifier.source_id,
                 characteristic=Characteristic.DAMAGE,

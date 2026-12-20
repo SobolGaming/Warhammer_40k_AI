@@ -14,6 +14,7 @@ from warhammer40k_core.engine.unit_grant_preparation import UnitGrantPreparation
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.unit_grant_preparation import LeadershipPermissionProvider
 
 
 class FightUnitSelectedTimedEffectPayload(TypedDict):
@@ -167,6 +168,7 @@ class FightUnitSelectedGrant:
     decline_allowed: bool = True
 
     preparation: UnitGrantPreparation | None = None
+    leadership_permissions: LeadershipPermissionProvider | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))

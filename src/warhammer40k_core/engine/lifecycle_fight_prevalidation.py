@@ -3,6 +3,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+    SELECT_FIGHT_COMPLETION_OPTION_DECISION_TYPE,
+)
 from warhammer40k_core.engine.boundary_sequencing import boundary_context
 from warhammer40k_core.engine.fight_phase_end_hooks import (
     SELECT_FACTION_RULE_FIGHT_PHASE_END_OPTION_DECISION_TYPE,
@@ -29,7 +32,7 @@ from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.fight_order import FIGHT_ACTIVATION_DECISION_TYPE
 from warhammer40k_core.engine.fight_phase_decisions import invalid_fight_phase_faction_rule_status
 from warhammer40k_core.engine.fight_resolution import SUBMIT_MELEE_DECLARATION_DECISION_TYPE
-from warhammer40k_core.engine.phase import LifecycleStatus
+from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.phases.fight import (
     invalid_fight_activation_ability_status,
     invalid_fight_activation_status,
@@ -66,6 +69,22 @@ def pre_validate_fight_decision(
         )
         if invalid_status is not None:
             return invalid_status
+    if request.decision_type == SELECT_FIGHT_COMPLETION_OPTION_DECISION_TYPE:
+        result.validate_for_request(request)
+        handler = lifecycle._fight_phase_handler
+        try:
+            handler.attack_sequence_completed_hooks.completion_option(
+                state=state,
+                decisions=lifecycle.decision_controller,
+                request=request,
+                runtime_modifiers=handler.runtime_modifier_registry,
+            )
+        except GameLifecycleError as error:
+            return LifecycleStatus.invalid(
+                stage=state.stage,
+                message=str(error),
+                payload={"invalid_reason": "fight_completion_option_drift"},
+            )
     if request.decision_type == SELECT_CATALOG_POST_FIGHT_HIT_TARGET_EFFECT_DECISION_TYPE:
         invalid_status = invalid_catalog_post_fight_hit_target_effect_status(
             state=state,

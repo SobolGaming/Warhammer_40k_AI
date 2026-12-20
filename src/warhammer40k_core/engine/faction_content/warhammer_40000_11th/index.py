@@ -71,13 +71,14 @@ def candidate_runtime_content(
         contributions = select_fluxmaster_defences(catalog=catalog, contributions=contributions)
 
     if (
-        chaos_daemons_december.PRINCE_ID in selected_datasheet_ids
-        and source_package_id
+        source_package_id
         == mfm_2026_12.faction_package().source_catalog.package_id.stable_identity()
     ):
-        from .chaos_daemons.selected_shooter_stealth import prince_contribution
+        contributions = _december_daemons(contributions)
+        if chaos_daemons_december.PRINCE_ID in selected_datasheet_ids:
+            from .chaos_daemons.selected_shooter_stealth import prince_contribution
 
-        contributions = (*contributions, prince_contribution())
+            contributions = (*contributions, prince_contribution())
 
     if not penumbral_puppetry_v1008.applies(
         source_package_id=source_package_id,
@@ -97,3 +98,34 @@ def candidate_runtime_content(
         ),
         "faction_rule_ir_resolver": penumbral_puppetry_v1008.resolve_rule_ir,
     }
+
+
+def _december_daemons(
+    contributions: tuple[RuntimeContentContribution, ...],
+) -> tuple[RuntimeContentContribution, ...]:
+    """Replace only activated Daemons owners, leaving earlier packages and overlays intact."""
+    from warhammer40k_core.engine.faction_content.bundle import (
+        combine_runtime_content_contributions,
+    )
+
+    from .chaos_daemons import datasheets, july_2026, manifest
+    from .chaos_daemons.detachments.shadow_legion import manifest as shadow_manifest
+    from .chaos_daemons.detachments.shadow_legion import rule, stratagems
+
+    selected: list[RuntimeContentContribution] = []
+    for row in contributions:
+        if row.contribution_id in {july_2026.CONTRIBUTION_ID, manifest.CONTRIBUTION_ID}:
+            row = combine_runtime_content_contributions(
+                contribution_id=row.contribution_id,
+                contributions=(row, datasheets.december_contribution()),
+            )
+        elif row.contribution_id == shadow_manifest.CONTRIBUTION_ID:
+            row = combine_runtime_content_contributions(
+                contribution_id=row.contribution_id,
+                contributions=(
+                    rule.december_contribution(),
+                    replace(row, stratagem_records=stratagems.december_records()),
+                ),
+            )
+        selected.append(row)
+    return tuple(selected)

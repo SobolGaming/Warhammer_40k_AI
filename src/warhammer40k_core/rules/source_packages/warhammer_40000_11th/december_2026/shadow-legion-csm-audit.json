@@ -1,0 +1,943 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+  "audit_schema": "core-v2-faction-source-audit-v3",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "cd25f8ddf394ce6fb30b12715a32e7751803145869ff070066fd830f4806f9ca",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nDark Apostle\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nDark Apostle Dark Apostle: 40mm Dark Disciple: 25mm\n\nInvulnerable save: 4+\n\n6\"\n5\n3+\n4\n5+\n1\nDark Disciple Dark Apostle: 40mm Dark Disciple: 25mm\n\nInvulnerable save: 4+\n\n6\"\n5\n6+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed crozius\n5\n2+\n6\n-1\n2\nClose combat weapon\n1\n4+\n3\n0\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDARK APOSTLE\nGRENADES\nINFANTRY\nCOSTS\n3 models\n70 pts\nUNIT COMPOSITION\n1 Dark Apostle\n2 Dark Disciples\n\nThe Dark Apostle is equipped with: bolt pistol; accursed crozius. Every Dark Disciple is equipped with: close combat weapon.\n\nLeads\nCULTIST MOB\nNEMESIS CLAW\nACCURSED CULTISTS\nRED CORSAIRS RAIDERS\nLEGIONARIES\nCHOSEN\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nDark Zealotry\n\nWhile this unit is leading a unit and contains a DARK APOSTLE model, each time a model in that unit makes a melee attack, add 1 to the Wound roll.\n\nDemagogue\n\nOnce per battle, at the start of any phase, you can select one friendly HERETIC ASTARTES unit that is Battle-shocked and within 12\" of this unit\u2019s DARK APOSTLE model. That unit is no longer Battle-shocked.\n\nMalign Sacrifice\n\nAt the start of the Fight phase, if this unit contains one or more Dark Disciple models, you can select one of those models and one enemy unit within Engagement Range of this unit, then roll one D6: on a 2-5, that enemy unit suffers 1 mortal wound; on a 6, that enemy unit suffers D3 mortal wounds. That Dark Disciple model is then destroyed.\n\nSTATS\n9%\nof Chaos Space Marines lists\n#36\nmost-taken in faction\n10%\nfrom 8% since last update\nIN ARMY LISTS\nPopular detachments\nCABAL OF CHAOS\nCHAOS CULT\nPACTBOUND ZEALOTS\nMost often leads\nCULTIST MOB\nLEGIONARIES\nCHOSEN\nOften taken with\nCULTIST MOB\nLEGIONARIES\nCHAOS TERMINATOR SQUAD\nHAVOCS\nCHOSEN",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Dark Apostle Dark Apostle: 40mm Dark Disciple: 25mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Dark Apostle",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Dark Disciple Dark Apostle: 40mm Dark Disciple: 25mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Dark Disciple",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:dark-apostle:app-data-1008",
+      "observed_at": "2026-12-17T23:20:52.054Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nDark Apostle Dark Apostle: 40mm Dark Disciple: 25mm\n\nInvulnerable save: 4+\n\n6\"\n5\n3+\n4\n5+\n1\nDark Disciple Dark Apostle: 40mm Dark Disciple: 25mm\n\nInvulnerable save: 4+\n\n6\"\n5\n6+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed crozius\n5\n2+\n6\n-1\n2\nClose combat weapon\n1\n4+\n3\n0\n1\nKEYWORDS\nCHAOS\nCHARACTER\nDARK APOSTLE\nGRENADES\nINFANTRY\nCOSTS\n3 models\n70 pts\nUNIT COMPOSITION\n1 Dark Apostle\n2 Dark Disciples\n\nThe Dark Apostle is equipped with: bolt pistol; accursed crozius. Every Dark Disciple is equipped with: close combat weapon.\n\nLeads\nCULTIST MOB\nNEMESIS CLAW\nACCURSED CULTISTS\nRED CORSAIRS RAIDERS\nLEGIONARIES\nCHOSEN\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nDark Zealotry\n\nWhile this unit is leading a unit and contains a DARK APOSTLE model, each time a model in that unit makes a melee attack, add 1 to the Wound roll.\n\nDemagogue\n\nOnce per battle, at the start of any phase, you can select one friendly HERETIC ASTARTES unit that is Battle-shocked and within 12\" of this unit\u2019s DARK APOSTLE model. That unit is no longer Battle-shocked.\n\nMalign Sacrifice\n\nAt the start of the Fight phase, if this unit contains one or more Dark Disciple models, you can select one of those models and one enemy unit within Engagement Range of this unit, then roll one D6: on a 2-5, that enemy unit suffers 1 mortal wound; on a 6, that enemy unit suffers D3 mortal wounds. That Dark Disciple model is then destroyed.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:dark-apostle",
+      "source_observation_sha256": "d6d480aa75f10a374d4d88f9e2d9360dbdc8cc1574d360476cd9567db0da9c09",
+      "source_title": "Dark Apostle Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/dark-apostle",
+      "transcription_sha256": "ef8a5b45a5ee167ea1a81d3c5cc05005421d5a76f46b6c0238a6a5f8227abecd"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "986cb6d59baa83468c158aced4741e979efc7a37c9a1c8f07f201c5e654baaaf",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nChaos Lord\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Lord 40mm\n\nInvulnerable save: 4+\n\n6\"\n5\n3+\n5\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n2+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nPISTOL\nHAZARDOUS\n12\"\n1\n2+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n6\n2+\n5\n-2\n1\nAstartes chainsword\n7\n2+\n5\n-1\n1\nDaemon hammer\nDEVASTATING WOUNDS\n5\n3+\n8\n-2\n2\nPower fist\n5\n2+\n8\n-2\n2\nKEYWORDS\nCHAOS\nCHAOS LORD\nCHARACTER\nGRENADES\nINFANTRY\nCOSTS\n1 model\n95 pts\nUNIT COMPOSITION\n1 Chaos Lord\n\nThis model is equipped with: plasma pistol; daemon hammer.\n\nLeads\nRED CORSAIRS RAIDERS\nCHOSEN\nLEGIONARIES\nNEMESIS CLAW\nWARGEAR OPTIONS\nThis model\u2019s daemon hammer can be replaced with one of the following: \u25e6 1 accursed weapon \u25e6 1 Astartes chainsword\nThis model\u2019s plasma pistol can be replaced with 1 power fist.\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nSTRATEGIC COMMANDER\nUNIT ABILITIES\nChance for Glory\n\nOnce per battle, at the start of the Fight phase, this model can use this ability. If it does, until the end of the phase, improve the Strength, Attacks, Armour Penetration and Damage characteristics of melee weapons equipped by this model by 1.\n\nTactical Leader (Once per battle round, per army)\n\nWhen you target this unit with a core stratagem, that use is -1 CP.\n\nSTATS\n25%\nof Chaos Space Marines lists\n#11\nmost-taken in faction\n33%\nfrom 21% since last update\nIN ARMY LISTS\nPopular detachments\nVETERANS OF THE LONG WAR\nDEVOTEES OF DESTRUCTION\nCABAL OF CHAOS\nMost often leads\nLEGIONARIES\nCHOSEN\nNEMESIS CLAW\nOften taken with\nLEGIONARIES\nCULTIST MOB\nCHOSEN\nCHAOS TERMINATOR SQUAD\nCHAOS RHINO",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Chaos Lord 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chaos Lord",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:chaos-lord:app-data-1008",
+      "observed_at": "2026-12-17T23:39:31.596Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Lord 40mm\n\nInvulnerable save: 4+\n\n6\"\n5\n3+\n5\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n2+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nPISTOL\nHAZARDOUS\n12\"\n1\n2+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n6\n2+\n5\n-2\n1\nAstartes chainsword\n7\n2+\n5\n-1\n1\nDaemon hammer\nDEVASTATING WOUNDS\n5\n3+\n8\n-2\n2\nPower fist\n5\n2+\n8\n-2\n2\nKEYWORDS\nCHAOS\nCHAOS LORD\nCHARACTER\nGRENADES\nINFANTRY\nCOSTS\n1 model\n95 pts\nUNIT COMPOSITION\n1 Chaos Lord\n\nThis model is equipped with: plasma pistol; daemon hammer.\n\nLeads\nRED CORSAIRS RAIDERS\nCHOSEN\nLEGIONARIES\nNEMESIS CLAW\nWARGEAR OPTIONS\nThis model\u2019s daemon hammer can be replaced with one of the following: \u25e6 1 accursed weapon \u25e6 1 Astartes chainsword\nThis model\u2019s plasma pistol can be replaced with 1 power fist.\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nSTRATEGIC COMMANDER\nUNIT ABILITIES\nChance for Glory\n\nOnce per battle, at the start of the Fight phase, this model can use this ability. If it does, until the end of the phase, improve the Strength, Attacks, Armour Penetration and Damage characteristics of melee weapons equipped by this model by 1.\n\nTactical Leader (Once per battle round, per army)\n\nWhen you target this unit with a core stratagem, that use is -1 CP.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-lord",
+      "source_observation_sha256": "f5f23b6e740d234e90cedb05dc4ff109347ba88c70e25360cd08d8dd07eeb81f",
+      "source_title": "Chaos Lord Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-lord",
+      "transcription_sha256": "35942bd589dc9e342cefdeb90f6ef2f1bcfa8572dc286332f0b3dd69ebb81653"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "a0cacec93fa394bee065b83eb6adb104f57ddbe69e08ea6492a08161bb0bfab4",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nChaos Lord in Terminator Armour\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Lord in Terminator Armour 40mm\n\nInvulnerable save: 4+\n\n5\"\n6\n2+\n6\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 2\n24\"\n2\n2+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n3+\n5\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainfist\nANTI-VEHICLE 3+\n5\n3+\n8\n-2\n2\nExalted weapon\n6\n2+\n5\n-2\n2\nPaired accursed weapons\nTWIN-LINKED\n7\n2+\n5\n-2\n1\nPower fist\n5\n2+\n8\n-2\n2\nKEYWORDS\nCHAOS\nCHAOS LORD\nCHAOS LORD IN TERMINATOR ARMOUR\nCHARACTER\nINFANTRY\nTERMINATOR\nCOSTS\n1 model\n90 pts\nUNIT COMPOSITION\n1 Chaos Lord in Terminator Armour\n\nThis model is equipped with: combi-bolter; exalted weapon.\n\nLeads\nCHAOS TERMINATOR SQUAD\nWARGEAR OPTIONS\nThis model\u2019s combi-bolter can be replaced with 1 combi-weapon.\nThis model\u2019s exalted weapon can be replaced with one of the following: \u25e6 1 chainfist \u25e6 1 power fist\nThis model\u2019s combi-bolter and exalted weapon can be replaced with 1 paired accursed weapons.\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nDARK PACTS\nSTRATEGIC COMMANDER\nUNIT ABILITIES\nFormidably Resilient\n\nEach time an attack is allocated to this model, halve the Damage characteristic of that attack.\n\nTactical Leader (Once per battle round, per army)\n\nWhen you target this unit with a core stratagem, that use is -1 CP.\n\nSTATS\n13%\nof Chaos Space Marines lists\n#26\nmost-taken in faction\n18%\nfrom 13% since last update\nIN ARMY LISTS\nPopular detachments\nDEVOTEES OF DESTRUCTION\nWARPSTRIKE CHAMPIONS\nFELLHAMMER SIEGE-HOST\nMost often leads\nCHAOS TERMINATOR SQUAD\nOften taken with\nCHAOS TERMINATOR SQUAD\nLEGIONARIES\nCULTIST MOB\nOBLITERATORS\nKRAVEK MORNE",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Chaos Lord in Terminator Armour 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chaos Lord in Terminator Armour",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:chaos-lord-in-terminator-armour:app-data-1008",
+      "observed_at": "2026-12-17T23:39:31.833Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Lord in Terminator Armour 40mm\n\nInvulnerable save: 4+\n\n5\"\n6\n2+\n6\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 2\n24\"\n2\n2+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n3+\n5\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainfist\nANTI-VEHICLE 3+\n5\n3+\n8\n-2\n2\nExalted weapon\n6\n2+\n5\n-2\n2\nPaired accursed weapons\nTWIN-LINKED\n7\n2+\n5\n-2\n1\nPower fist\n5\n2+\n8\n-2\n2\nKEYWORDS\nCHAOS\nCHAOS LORD\nCHAOS LORD IN TERMINATOR ARMOUR\nCHARACTER\nINFANTRY\nTERMINATOR\nCOSTS\n1 model\n90 pts\nUNIT COMPOSITION\n1 Chaos Lord in Terminator Armour\n\nThis model is equipped with: combi-bolter; exalted weapon.\n\nLeads\nCHAOS TERMINATOR SQUAD\nWARGEAR OPTIONS\nThis model\u2019s combi-bolter can be replaced with 1 combi-weapon.\nThis model\u2019s exalted weapon can be replaced with one of the following: \u25e6 1 chainfist \u25e6 1 power fist\nThis model\u2019s combi-bolter and exalted weapon can be replaced with 1 paired accursed weapons.\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nDARK PACTS\nSTRATEGIC COMMANDER\nUNIT ABILITIES\nFormidably Resilient\n\nEach time an attack is allocated to this model, halve the Damage characteristic of that attack.\n\nTactical Leader (Once per battle round, per army)\n\nWhen you target this unit with a core stratagem, that use is -1 CP.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-lord-in-terminator-armour",
+      "source_observation_sha256": "d67e23078986191304f55cd06264875c982821e8bb71a883766f2da0e92e8e71",
+      "source_title": "Chaos Lord in Terminator Armour Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-lord-in-terminator-armour",
+      "transcription_sha256": "325e83ad77a163f7a1f153c5e5d7f4ad0df3065336e7c52284c35f696463d0de"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "6ce2e967fa606048807ec17becd06c6e33dfb8a0785da7a780ccf1a27cf165f6",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nChaos Lord with Jump Pack\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Lord with Jump Pack 40mm\n\nInvulnerable save: 4+\n\n12\"\n5\n3+\n5\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt Pistol\nPISTOL\n12\"\n1\n2+\n5\n-1\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n2+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n2+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n6\n2+\n5\n-2\n1\nPower fist\n5\n2+\n8\n-2\n2\nTwin lightning claws\nTWIN-LINKED\n6\n2+\n5\n-2\n1\nKEYWORDS\nCHAOS\nCHAOS LORD\nCHARACTER\nFLY\nGRENADES\nINFANTRY\nJUMP PACK\nCOSTS\n1 model\n75 pts\nUNIT COMPOSITION\n1 Chaos Lord with Jump Pack\n\nThis model is equipped with: bolt pistol; accursed weapon.\n\nLeads\nRAPTORS\nWARGEAR OPTIONS\nThis model\u2019s bolt pistol can be replaced with 1 plasma pistol.\nThis model\u2019s accursed weapon can be replaced with 1 power fist.\nThis model\u2019s bolt pistol and accursed weapon can be replaced with 1 twin lightning claws.\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nDARK PACTS\nSTRATEGIC COMMANDER\nUNIT ABILITIES\nCruel Hunter\n\nWhile this model is leading a unit, each time that unit Piles In or Consolidates, each model in that unit can move up to 6\" instead of up to 3\".\n\nTactical Leader (Once per battle round, per army)\n\nWhen you target this unit with a core stratagem, that use is -1 CP.\n\nSTATS\n16%\nof Chaos Space Marines lists\n#19\nmost-taken in faction\n18%\nfrom 13% since last update\nIN ARMY LISTS\nPopular detachments\nMURDERTALON RAIDERS\nNIGHTMARE HUNT\nCABAL OF CHAOS\nMost often leads\nRAPTORS\nWARP TALONS\nOften taken with\nRAPTORS\nLEGIONARIES\nCULTIST MOB\nWARP TALONS\nCHAOS TERMINATOR SQUAD",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Chaos Lord with Jump Pack 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chaos Lord with Jump Pack",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:chaos-lord-with-jump-pack:app-data-1008",
+      "observed_at": "2026-12-17T23:39:32.022Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nChaos Lord with Jump Pack 40mm\n\nInvulnerable save: 4+\n\n12\"\n5\n3+\n5\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt Pistol\nPISTOL\n12\"\n1\n2+\n5\n-1\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n2+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n2+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n6\n2+\n5\n-2\n1\nPower fist\n5\n2+\n8\n-2\n2\nTwin lightning claws\nTWIN-LINKED\n6\n2+\n5\n-2\n1\nKEYWORDS\nCHAOS\nCHAOS LORD\nCHARACTER\nFLY\nGRENADES\nINFANTRY\nJUMP PACK\nCOSTS\n1 model\n75 pts\nUNIT COMPOSITION\n1 Chaos Lord with Jump Pack\n\nThis model is equipped with: bolt pistol; accursed weapon.\n\nLeads\nRAPTORS\nWARGEAR OPTIONS\nThis model\u2019s bolt pistol can be replaced with 1 plasma pistol.\nThis model\u2019s accursed weapon can be replaced with 1 power fist.\nThis model\u2019s bolt pistol and accursed weapon can be replaced with 1 twin lightning claws.\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nDARK PACTS\nSTRATEGIC COMMANDER\nUNIT ABILITIES\nCruel Hunter\n\nWhile this model is leading a unit, each time that unit Piles In or Consolidates, each model in that unit can move up to 6\" instead of up to 3\".\n\nTactical Leader (Once per battle round, per army)\n\nWhen you target this unit with a core stratagem, that use is -1 CP.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-lord-with-jump-pack",
+      "source_observation_sha256": "7ad6d0108f0fd7ec3048626189f14326bdefe54fc494797e0bbd0ea1fd3c8771",
+      "source_title": "Chaos Lord with Jump Pack Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-lord-with-jump-pack",
+      "transcription_sha256": "1e66193a0c085dd8f5d4f96e1d3b2fdfeb02fa727b5a6d5667a087c42d8f2a8b"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "fcf982e3e536bb0b6bdd73b27d710c7231539428f502a4af24f7b040a9c925f6",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nMaster of Possession\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nMaster of Possession 40mm\n\nInvulnerable save: 5+\n\n8\"\n5\n3+\n4\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\n\u27a4 Rite of Possession (witchfire)\nANTI-PSYKER 2+\nPISTOL\nPRECISION\nPSYCHIC\n18\"\n2\n3+\n4\n-3\n2\n\u27a4 Rite of Possession (focused witchfire)\nANTI-PSYKER 2+\nHAZARDOUS\nPISTOL\nPRECISION\nPSYCHIC\n18\"\n2\n3+\n6\n-3\n3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nStaff of possession\nANTI-PSYKER 2+\nPSYCHIC\n4\n3+\n6\n-1\nD3\nKEYWORDS\nCHAOS\nCHARACTER\nINFANTRY\nMASTER OF POSSESSION\nPSYKER\nCOSTS\n1 model\n65 pts\nUNIT COMPOSITION\n1 Master of Possession\n\nThis model is equipped with: bolt pistol; Rite of Possession; staff of possession.\n\nLeads\nNEMESIS CLAW\nLEGIONARIES\nRED CORSAIRS RAIDERS\nCHOSEN\nPOSSESSED\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nDaemonkin\n\nWhile this model is leading a unit, add 1 to Advance and Charge rolls made for that unit.\n\nSacrificial Dagger\n\nOnce per phase, when this model is selected to shoot or fight, it can use this ability. If it does, this model\u2019s unit suffers 1 mortal wound and, until the end of the phase, each time this model makes a Psychic Attack, add 1 to the Hit roll and add 1 to the Wound roll.\n\nSTATS\n14%\nof Chaos Space Marines lists\n#25\nmost-taken in faction\n13%\nfrom 14% since last update\nIN ARMY LISTS\nPopular detachments\nCABAL OF CHAOS\nVETERANS OF THE LONG WAR\nPACTBOUND ZEALOTS\nMost often leads\nPOSSESSED\nLEGIONARIES\nCHOSEN\nOften taken with\nLEGIONARIES\nPOSSESSED\nCULTIST MOB\nCHAOS TERMINATOR SQUAD\nCHAOS RHINO",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Master of Possession 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Master of Possession",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:master-of-possession:app-data-1008",
+      "observed_at": "2026-12-17T23:39:32.366Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nMaster of Possession 40mm\n\nInvulnerable save: 5+\n\n8\"\n5\n3+\n4\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\n\u27a4 Rite of Possession (witchfire)\nANTI-PSYKER 2+\nPISTOL\nPRECISION\nPSYCHIC\n18\"\n2\n3+\n4\n-3\n2\n\u27a4 Rite of Possession (focused witchfire)\nANTI-PSYKER 2+\nHAZARDOUS\nPISTOL\nPRECISION\nPSYCHIC\n18\"\n2\n3+\n6\n-3\n3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nStaff of possession\nANTI-PSYKER 2+\nPSYCHIC\n4\n3+\n6\n-1\nD3\nKEYWORDS\nCHAOS\nCHARACTER\nINFANTRY\nMASTER OF POSSESSION\nPSYKER\nCOSTS\n1 model\n65 pts\nUNIT COMPOSITION\n1 Master of Possession\n\nThis model is equipped with: bolt pistol; Rite of Possession; staff of possession.\n\nLeads\nNEMESIS CLAW\nLEGIONARIES\nRED CORSAIRS RAIDERS\nCHOSEN\nPOSSESSED\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nDaemonkin\n\nWhile this model is leading a unit, add 1 to Advance and Charge rolls made for that unit.\n\nSacrificial Dagger\n\nOnce per phase, when this model is selected to shoot or fight, it can use this ability. If it does, this model\u2019s unit suffers 1 mortal wound and, until the end of the phase, each time this model makes a Psychic Attack, add 1 to the Hit roll and add 1 to the Wound roll.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:master-of-possession",
+      "source_observation_sha256": "39499ffa238a96c43edbc9e5d9742ddc0968fa3f7f99a9a1bacdd93aaab5d9d1",
+      "source_title": "Master of Possession Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/master-of-possession",
+      "transcription_sha256": "e04d48dee1cb245418cb4ff612b2f9bd5132af998f9a9b7d27ba09daef88847b"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "28bc390dded4c7da959a91f0bb94ce5af4f739b474ec20eb757751508a8c2220",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nSorcerer in Terminator Armour\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nSorcerer in Terminator Armour 40mm\n\nInvulnerable save: 4+\n\n5\"\n6\n2+\n5\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 2\n24\"\n2\n3+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\n\u27a4 Infernal Gaze (witchfire)\nPSYCHIC\n24\"\nD6\n3+\n5\n-1\nD3\n\u27a4 Infernal Gaze (focused witchfire)\nDEVASTATING WOUNDS\nHAZARDOUS\nPSYCHIC\n24\"\nD6\n3+\n6\n-2\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nForce weapon\nPSYCHIC\n4\n3+\n6\n-1\nD3\nKEYWORDS\nCHAOS\nCHARACTER\nINFANTRY\nPSYKER\nSORCERER IN TERMINATOR ARMOUR\nTERMINATOR\nCOSTS\n1 model\n85 pts\nUNIT COMPOSITION\n1 Sorcerer in Terminator Armour\n\nThis model is equipped with: combi-bolter; Infernal Gaze; force weapon.\n\nLeads\nCHAOS TERMINATOR SQUAD\nWARGEAR OPTIONS\nThis model\u2019s combi-bolter can be replaced with 1 combi-weapon.\nThis model can be equipped with 1 Chaos familiar.\nWARGEAR\nChaos Familiar\n\nOnce per battle, when an attack is allocated to the bearer, you can change the Damage characteristic to 0.\n\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nWarptime\n\nWhile this model is leading a unit, you can re-roll Advance and Charge rolls made for that unit.\n\nDeath Hex\n\nAt the start of your Shooting phase, one PSYKER with this ability can use it. If it does, select one enemy unit within 12\" of and visible to that PSYKER and roll one D6: on a 1, that PSYKER\u2019s unit suffers D3 mortal wounds; on a 2+, until the start of your next Movement phase, each time an attack targets that enemy unit, improve the Armour Penetration characteristic of that attack by 1.\n\nSTATS\n15%\nof Chaos Space Marines lists\n#22\nmost-taken in faction\n23%\nfrom 13% since last update\nIN ARMY LISTS\nPopular detachments\nCABAL OF CHAOS\nWARPSTRIKE CHAMPIONS\nVETERANS OF THE LONG WAR\nMost often leads\nCHAOS TERMINATOR SQUAD\nOften taken with\nCHAOS TERMINATOR SQUAD\nCULTIST MOB\nLEGIONARIES\nOBLITERATORS\nKRAVEK MORNE",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Sorcerer in Terminator Armour 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Sorcerer in Terminator Armour",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:sorcerer-in-terminator-armour:app-data-1008",
+      "observed_at": "2026-12-17T23:39:32.598Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nSorcerer in Terminator Armour 40mm\n\nInvulnerable save: 4+\n\n5\"\n6\n2+\n5\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 2\n24\"\n2\n3+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\n\u27a4 Infernal Gaze (witchfire)\nPSYCHIC\n24\"\nD6\n3+\n5\n-1\nD3\n\u27a4 Infernal Gaze (focused witchfire)\nDEVASTATING WOUNDS\nHAZARDOUS\nPSYCHIC\n24\"\nD6\n3+\n6\n-2\nD3\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nForce weapon\nPSYCHIC\n4\n3+\n6\n-1\nD3\nKEYWORDS\nCHAOS\nCHARACTER\nINFANTRY\nPSYKER\nSORCERER IN TERMINATOR ARMOUR\nTERMINATOR\nCOSTS\n1 model\n85 pts\nUNIT COMPOSITION\n1 Sorcerer in Terminator Armour\n\nThis model is equipped with: combi-bolter; Infernal Gaze; force weapon.\n\nLeads\nCHAOS TERMINATOR SQUAD\nWARGEAR OPTIONS\nThis model\u2019s combi-bolter can be replaced with 1 combi-weapon.\nThis model can be equipped with 1 Chaos familiar.\nWARGEAR\nChaos Familiar\n\nOnce per battle, when an attack is allocated to the bearer, you can change the Damage characteristic to 0.\n\nCORE ABILITIES\nDEEP STRIKE\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nWarptime\n\nWhile this model is leading a unit, you can re-roll Advance and Charge rolls made for that unit.\n\nDeath Hex\n\nAt the start of your Shooting phase, one PSYKER with this ability can use it. If it does, select one enemy unit within 12\" of and visible to that PSYKER and roll one D6: on a 1, that PSYKER\u2019s unit suffers D3 mortal wounds; on a 2+, until the start of your next Movement phase, each time an attack targets that enemy unit, improve the Armour Penetration characteristic of that attack by 1.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:sorcerer-in-terminator-armour",
+      "source_observation_sha256": "7d4395bf1c430ef29de1a9237aa665d2e50e9e35281bc87a1f5f71f742e3af86",
+      "source_title": "Sorcerer in Terminator Armour Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/sorcerer-in-terminator-armour",
+      "transcription_sha256": "8ee2f5bf8b6b0a2ec275067f2c39aa6083bfba959a35b53662314d7330554fb4"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "5635f09aae2d85294f8ecd880fc8e2d7306d79efd94a22b657d4ca980c97ea66",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nLegionaries\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nAspiring Champion 32mm\n6\"\n5\n3+\n2\n6+\n2\nLegionary 32mm\n6\"\n5\n3+\n2\n6+\n2\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\nBoltgun\n24\"\n2\n3+\n5\n-1\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n3+\n8\n-3\n2\nBalefire tome\nPSYCHIC\n18\"\n2\n3+\n5\n-1\n1\nFlamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n4\n0\n1\nHavoc autocannon\n48\"\n2\n4+\n9\n-1\n3\nHeavy bolter\nHEAVY\nSUSTAINED HITS 1\n36\"\n3\n4+\n5\n-1\n2\nLascannon\nHEAVY\n48\"\n1\n4+\n12\n-3\nD6+1\nMeltagun\nMELTA 2\n12\"\n1\n3+\n9\n-4\nD6\n\u27a4 Missile launcher (frag)\nBLAST\nHEAVY\n48\"\nD6\n4+\n4\n0\n1\n\u27a4 Missile launcher (krak)\nHEAVY\n48\"\n1\n4+\n9\n-2\nD6\n\u27a4 Plasma gun (standard)\nRAPID FIRE 1\n24\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma gun (supercharge)\nHAZARDOUS\nRAPID FIRE 1\n24\"\n1\n3+\n8\n-3\n2\nReaper chaincannon\nHEAVY\n24\"\n8\n4+\n5\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nAstartes chainsword\n4\n3+\n5\n-1\n1\nClose Combat Weapon\n3\n3+\n5\n0\n1\nHeavy melee weapon\n3\n3+\n8\n-2\n2\nKEYWORDS\nBATTLELINE\nCHAOS\nGRENADES\nINFANTRY\nLEGIONARIES\nCOSTS\n5 models\n85 pts\n10 models\n165 pts\nUNIT COMPOSITION\n1 Aspiring Champion\n4-9 Legionaries\n\nEvery model is equipped with: bolt pistol; boltgun; close combat weapon.\n\nLed by\nSORCERER\nMASTER OF POSSESSION\nDARK APOSTLE\nCHAOS LORD\nRED CORSAIRS REAVE-CAPTAIN\nFABIUS BILE\nWARPSMITH\nHURON BLACKHEART\nSupported by\nMASTERS OF THE MAELSTROM\nMASTER OF EXECUTIONS\nWARGEAR OPTIONS\n\nThe Aspiring Champion\u2019s boltgun can be replaced with one of the following: \u25e6 1 plasma pistol* \u25e6 1 accursed weapon \u25e6 1 Astartes chainsword \u25e6 1 heavy melee weapon\n\nMaximum 1 per model.\n\nThe Aspiring Champion\u2019s bolt pistol can be replaced with one of the following: \u25e6 1 plasma pistol* \u25e6 1 accursed weapon \u25e6 1 Astartes chainsword \u25e6 1 heavy melee weapon\n\nMaximum 1 per model.\n\n1 model can be equipped with 1 Chaos icon.\nAny number of Legionaries can each have their boltgun replaced with 1 Astartes chainsword.\nOne Legionary\u2019s boltgun can be replaced with 1 heavy melee weapon.\nOne Legionary\u2019s boltgun can be replaced with 1 balefire tome.\nFor every 5 models in this unit, 1 Legionary\u2019s boltgun can be replaced with one of the following (duplicates are not allowed): \u25e6 1 plasma pistol and 1 Astartes chainsword \u25e6 1 flamer \u25e6 1 havoc autocannon \u25e6 1 heavy bolter \u25e6 1 lascannon \u25e6 1 meltagun \u25e6 1 missile launcher \u25e6 1 plasma gun \u25e6 1 reaper chaincannon\nWARGEAR\nChaos Icon\n\nEach time the bearer\u2019s unit takes a Leadership test for the Dark Pacts ability, you can re-roll that test.\n\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nVeterans of the Long War\n\nEach time a model in this unit targets an enemy unit with a melee attack, re-roll a Wound roll of 1. If that enemy unit is within range of an objective marker, you can re-roll the Wound roll instead.\n\nSTATS\n55%\nof Chaos Space Marines lists, 1.6 per list\n#1\nmost-taken in faction\n64%\nfrom 56% since last update\nIN ARMY LISTS\nPopular detachments\nDEVOTEES OF DESTRUCTION\nVETERANS OF THE LONG WAR\nCABAL OF CHAOS\nMost often led by\nCHAOS LORD\nMASTER OF EXECUTIONS\nSORCERER\nOften taken with\nCULTIST MOB\nCHAOS TERMINATOR SQUAD\nCHAOS RHINO\nHAVOCS\nCHAOS LORD",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Aspiring Champion 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Aspiring Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Legionary 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Legionary",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:legionaries:app-data-1008",
+      "observed_at": "2026-12-17T23:39:32.834Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nAspiring Champion 32mm\n6\"\n5\n3+\n2\n6+\n2\nLegionary 32mm\n6\"\n5\n3+\n2\n6+\n2\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\nBoltgun\n24\"\n2\n3+\n5\n-1\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n3+\n8\n-3\n2\nBalefire tome\nPSYCHIC\n18\"\n2\n3+\n5\n-1\n1\nFlamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n4\n0\n1\nHavoc autocannon\n48\"\n2\n4+\n9\n-1\n3\nHeavy bolter\nHEAVY\nSUSTAINED HITS 1\n36\"\n3\n4+\n5\n-1\n2\nLascannon\nHEAVY\n48\"\n1\n4+\n12\n-3\nD6+1\nMeltagun\nMELTA 2\n12\"\n1\n3+\n9\n-4\nD6\n\u27a4 Missile launcher (frag)\nBLAST\nHEAVY\n48\"\nD6\n4+\n4\n0\n1\n\u27a4 Missile launcher (krak)\nHEAVY\n48\"\n1\n4+\n9\n-2\nD6\n\u27a4 Plasma gun (standard)\nRAPID FIRE 1\n24\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma gun (supercharge)\nHAZARDOUS\nRAPID FIRE 1\n24\"\n1\n3+\n8\n-3\n2\nReaper chaincannon\nHEAVY\n24\"\n8\n4+\n5\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nAstartes chainsword\n4\n3+\n5\n-1\n1\nClose Combat Weapon\n3\n3+\n5\n0\n1\nHeavy melee weapon\n3\n3+\n8\n-2\n2\nKEYWORDS\nBATTLELINE\nCHAOS\nGRENADES\nINFANTRY\nLEGIONARIES\nCOSTS\n5 models\n85 pts\n10 models\n165 pts\nUNIT COMPOSITION\n1 Aspiring Champion\n4-9 Legionaries\n\nEvery model is equipped with: bolt pistol; boltgun; close combat weapon.\n\nLed by\nSORCERER\nMASTER OF POSSESSION\nDARK APOSTLE\nCHAOS LORD\nRED CORSAIRS REAVE-CAPTAIN\nFABIUS BILE\nWARPSMITH\nHURON BLACKHEART\nSupported by\nMASTERS OF THE MAELSTROM\nMASTER OF EXECUTIONS\nWARGEAR OPTIONS\n\nThe Aspiring Champion\u2019s boltgun can be replaced with one of the following: \u25e6 1 plasma pistol* \u25e6 1 accursed weapon \u25e6 1 Astartes chainsword \u25e6 1 heavy melee weapon\n\nMaximum 1 per model.\n\nThe Aspiring Champion\u2019s bolt pistol can be replaced with one of the following: \u25e6 1 plasma pistol* \u25e6 1 accursed weapon \u25e6 1 Astartes chainsword \u25e6 1 heavy melee weapon\n\nMaximum 1 per model.\n\n1 model can be equipped with 1 Chaos icon.\nAny number of Legionaries can each have their boltgun replaced with 1 Astartes chainsword.\nOne Legionary\u2019s boltgun can be replaced with 1 heavy melee weapon.\nOne Legionary\u2019s boltgun can be replaced with 1 balefire tome.\nFor every 5 models in this unit, 1 Legionary\u2019s boltgun can be replaced with one of the following (duplicates are not allowed): \u25e6 1 plasma pistol and 1 Astartes chainsword \u25e6 1 flamer \u25e6 1 havoc autocannon \u25e6 1 heavy bolter \u25e6 1 lascannon \u25e6 1 meltagun \u25e6 1 missile launcher \u25e6 1 plasma gun \u25e6 1 reaper chaincannon\nWARGEAR\nChaos Icon\n\nEach time the bearer\u2019s unit takes a Leadership test for the Dark Pacts ability, you can re-roll that test.\n\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nVeterans of the Long War\n\nEach time a model in this unit targets an enemy unit with a melee attack, re-roll a Wound roll of 1. If that enemy unit is within range of an objective marker, you can re-roll the Wound roll instead.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:legionaries",
+      "source_observation_sha256": "20087dbb6b493e85fc78c3db318d2aff0643fdff6f6117e3793ed858d98de7fc",
+      "source_title": "Legionaries Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/legionaries",
+      "transcription_sha256": "a907d32c83df1206d6079022e49f1d53a1ae27c7f8e037c118fcb85f6223af30"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "0d87dd31b070d2fa0356eab2b90f83bf8b513ebd58a20829ab2847466be852f6",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nChaos Terminator Squad\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nTerminator Champion 40mm\n\nInvulnerable save: 4+\n\n5\"\n6\n2+\n3\n6+\n1\nChaos Terminator 40mm\n\nInvulnerable save: 4+\n\n5\"\n6\n2+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 2\n24\"\n2\n3+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHeavy flamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n5\n-1\n1\nReaper autocannon\nDEVASTATING WOUNDS\nSUSTAINED HITS 1\n36\"\n4\n3+\n7\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nChainfist\nANTI-VEHICLE 3+\n3\n4+\n8\n-2\n2\nPaired accursed weapons\nTWIN-LINKED\n5\n3+\n5\n-2\n1\nPower fist\n3\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nCHAOS TERMINATOR SQUAD\nINFANTRY\nTERMINATOR\nCOSTS\n5 models\n185 pts\n10 models\n390 pts\n3rd+ in your army\n+40 pts\nUNIT COMPOSITION\n1 Terminator Champion\n4-9 Chaos Terminators\n\nEvery model is equipped with: combi-bolter; accursed weapon.\n\nLed by\nSORCERER IN TERMINATOR ARMOUR\nCHAOS LORD IN TERMINATOR ARMOUR\nABADDON THE DESPOILER\nKRAVEK MORNE\nHURON BLACKHEART\nWARGEAR OPTIONS\nFor every 5 models in this unit, 1 Terminator\u2019s combi-bolter can be replaced with one of the following: \u25e6 1 heavy flamer \u25e6 1 reaper autocannon\nAny number of models can each have their combi-bolter replaced with 1 combi-weapon.\nFor every 5 models in this unit, 1 model\u2019s combi-bolter and accursed weapon can be replaced with 1 paired accursed weapons.\nFor every 5 models in this unit, up to 3 models can each have their accursed weapon replaced with 1 power fist.\nFor every 5 models in this unit, 1 model\u2019s accursed weapon can be replaced with 1 chainfist.\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nDespoilers\n\nEach time this unit makes a Dark Pact, until the end of the phase, each time a model in this unit makes an attack, you can re-roll the Hit roll.\n\nSTATS\n45%\nof Chaos Space Marines lists\n#3\nmost-taken in faction\n55%\nfrom 44% since last update\nIN ARMY LISTS\nPopular detachments\nDEVOTEES OF DESTRUCTION\nCABAL OF CHAOS\nVETERANS OF THE LONG WAR\nMost often led by\nSORCERER IN TERMINATOR ARMOUR\nCHAOS LORD IN TERMINATOR ARMOUR\nKRAVEK MORNE\nOften taken with\nLEGIONARIES\nCULTIST MOB\nHAVOCS\nOBLITERATORS\nCHAOS RHINO",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Terminator Champion 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Terminator Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Chaos Terminator 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chaos Terminator",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:chaos-terminator-squad:app-data-1008",
+      "observed_at": "2026-12-17T23:39:33.041Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nTerminator Champion 40mm\n\nInvulnerable save: 4+\n\n5\"\n6\n2+\n3\n6+\n1\nChaos Terminator 40mm\n\nInvulnerable save: 4+\n\n5\"\n6\n2+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nCombi-bolter\nRAPID FIRE 2\n24\"\n2\n3+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\nHeavy flamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n5\n-1\n1\nReaper autocannon\nDEVASTATING WOUNDS\nSUSTAINED HITS 1\n36\"\n4\n3+\n7\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nChainfist\nANTI-VEHICLE 3+\n3\n4+\n8\n-2\n2\nPaired accursed weapons\nTWIN-LINKED\n5\n3+\n5\n-2\n1\nPower fist\n3\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nCHAOS TERMINATOR SQUAD\nINFANTRY\nTERMINATOR\nCOSTS\n5 models\n185 pts\n10 models\n390 pts\n3rd+ in your army\n+40 pts\nUNIT COMPOSITION\n1 Terminator Champion\n4-9 Chaos Terminators\n\nEvery model is equipped with: combi-bolter; accursed weapon.\n\nLed by\nSORCERER IN TERMINATOR ARMOUR\nCHAOS LORD IN TERMINATOR ARMOUR\nABADDON THE DESPOILER\nKRAVEK MORNE\nHURON BLACKHEART\nWARGEAR OPTIONS\nFor every 5 models in this unit, 1 Terminator\u2019s combi-bolter can be replaced with one of the following: \u25e6 1 heavy flamer \u25e6 1 reaper autocannon\nAny number of models can each have their combi-bolter replaced with 1 combi-weapon.\nFor every 5 models in this unit, 1 model\u2019s combi-bolter and accursed weapon can be replaced with 1 paired accursed weapons.\nFor every 5 models in this unit, up to 3 models can each have their accursed weapon replaced with 1 power fist.\nFor every 5 models in this unit, 1 model\u2019s accursed weapon can be replaced with 1 chainfist.\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nDespoilers\n\nEach time this unit makes a Dark Pact, until the end of the phase, each time a model in this unit makes an attack, you can re-roll the Hit roll.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:chaos-terminator-squad",
+      "source_observation_sha256": "697980e9bcf7a3f97a5d9a205e1aa769bbc05f927a8c62eb943c4b96f006a76f",
+      "source_title": "Chaos Terminator Squad Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-terminator-squad",
+      "transcription_sha256": "bef5784387162dd216b5a584eec643752e27d883f2bbea3d6c30bf5236f35670"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "286385e35d51078f48a3b98175b1450d1ec99dba972dca5ad78601d2a4f8244d",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nChosen\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nChosen Champion 32mm\n6\"\n5\n3+\n3\n6+\n1\nChosen 32mm\n6\"\n5\n3+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\nBoltgun\n24\"\n2\n3+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n3+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nPaired accursed weapons\nTWIN-LINKED\n5\n3+\n5\n-2\n1\nPower fist\n4\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nCHOSEN\nGRENADES\nINFANTRY\nCOSTS\n5 models\n130 pts\n10 models\n260 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Chosen Champion\n4-9 Chosen\n\nEvery model is equipped with: boltgun; bolt pistol; accursed weapon.\n\nLed by\nSORCERER\nABADDON THE DESPOILER\nMASTER OF POSSESSION\nCHAOS LORD\nRED CORSAIRS REAVE-CAPTAIN\nWARPSMITH\nDARK APOSTLE\nFABIUS BILE\nHURON BLACKHEART\nSupported by\nMASTERS OF THE MAELSTROM\nMASTER OF EXECUTIONS\nWARGEAR OPTIONS\nFor every 5 models in this unit, up to 2 models can each have their bolt pistol replaced with 1 plasma pistol.\nFor every 5 models in this unit, up to 2 models can each have their boltgun replaced with 1 combi-weapon.\nFor every 5 models in this unit, 1 model\u2019s boltgun and accursed weapon can be replaced with 1 paired accursed weapons.\nFor every 5 models in this unit, 1 model equipped with a boltgun can have its accursed weapon replaced with 1 power fist. That model\u2019s boltgun cannot be replaced.\n1 model can be equipped with 1 Chaos icon.\nWARGEAR\nChaos Icon\n\nEach time the bearer\u2019s unit takes a Leadership test for the Dark Pacts ability, you can re-roll that test.\n\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nChosen Marauders\n\nThis unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back.\n\nSTATS\n30%\nof Chaos Space Marines lists\n#9\nmost-taken in faction\n32%\nfrom 25% since last update\nIN ARMY LISTS\nPopular detachments\nCABAL OF CHAOS\nVETERANS OF THE LONG WAR\nDEVOTEES OF DESTRUCTION\nMost often led by\nCHAOS LORD\nMASTERS OF THE MAELSTROM\nHURON BLACKHEART\nOften taken with\nLEGIONARIES\nCULTIST MOB\nCHAOS TERMINATOR SQUAD\nCHAOS LORD\nCHAOS RHINO",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Chosen Champion 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chosen Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Chosen 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chosen",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:chosen:app-data-1008",
+      "observed_at": "2026-12-17T23:39:33.240Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nChosen Champion 32mm\n6\"\n5\n3+\n3\n6+\n1\nChosen 32mm\n6\"\n5\n3+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\nBoltgun\n24\"\n2\n3+\n5\n-1\n1\nCombi-weapon\nANTI-INFANTRY 4+\nDEVASTATING WOUNDS\nRAPID FIRE 1\n24\"\n1\n4+\n5\n-1\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n3+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nPaired accursed weapons\nTWIN-LINKED\n5\n3+\n5\n-2\n1\nPower fist\n4\n3+\n8\n-2\n2\nKEYWORDS\nCHAOS\nCHOSEN\nGRENADES\nINFANTRY\nCOSTS\n5 models\n130 pts\n10 models\n260 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Chosen Champion\n4-9 Chosen\n\nEvery model is equipped with: boltgun; bolt pistol; accursed weapon.\n\nLed by\nSORCERER\nABADDON THE DESPOILER\nMASTER OF POSSESSION\nCHAOS LORD\nRED CORSAIRS REAVE-CAPTAIN\nWARPSMITH\nDARK APOSTLE\nFABIUS BILE\nHURON BLACKHEART\nSupported by\nMASTERS OF THE MAELSTROM\nMASTER OF EXECUTIONS\nWARGEAR OPTIONS\nFor every 5 models in this unit, up to 2 models can each have their bolt pistol replaced with 1 plasma pistol.\nFor every 5 models in this unit, up to 2 models can each have their boltgun replaced with 1 combi-weapon.\nFor every 5 models in this unit, 1 model\u2019s boltgun and accursed weapon can be replaced with 1 paired accursed weapons.\nFor every 5 models in this unit, 1 model equipped with a boltgun can have its accursed weapon replaced with 1 power fist. That model\u2019s boltgun cannot be replaced.\n1 model can be equipped with 1 Chaos icon.\nWARGEAR\nChaos Icon\n\nEach time the bearer\u2019s unit takes a Leadership test for the Dark Pacts ability, you can re-roll that test.\n\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nChosen Marauders\n\nThis unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:chosen",
+      "source_observation_sha256": "e1b8c828457d8920036f1a2f64f16e8e50979024415a11225696276aef3b7fd8",
+      "source_title": "Chosen Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chosen",
+      "transcription_sha256": "89282b2ae9e22b5decaab5e7e34494260bc7918ea2b071f2d638b1676a4ff831"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "598029a053cfc2c75314a7b842231cca7f4738539acbfd7d6870ae146cc174ed",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nHavocs\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nHavoc Champion 40mm\n5\"\n5\n3+\n3\n6+\n1\nHavoc 40mm\n5\"\n5\n3+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBoltgun\n24\"\n2\n3+\n5\n-1\n1\nFlamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n4\n0\n1\nMeltagun\nMELTA 2\n12\"\n1\n3+\n9\n-4\nD6\n\u27a4 Plasma gun (standard)\nRAPID FIRE 1\n24\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma gun (supercharge)\nHAZARDOUS\nRAPID FIRE 1\n24\"\n1\n3+\n8\n-3\n2\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n3+\n8\n-3\n2\nHavoc autocannon\n48\"\n2\n3+\n9\n-1\n3\nHavoc heavy bolter\nSUSTAINED HITS 1\n36\"\n3\n3+\n5\n-1\n2\nHavoc lascannon\n48\"\n1\n3+\n12\n-3\nD6+1\n\u27a4 Havoc missile launcher (frag)\nBLAST\n48\"\nD6\n3+\n4\n0\n1\n\u27a4 Havoc missile launcher (krak)\n48\"\n1\n3+\n9\n-2\nD6\nHavoc reaper chaincannon\n24\"\n8\n3+\n5\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nAstartes chainsword\n5\n3+\n5\n-1\n1\nPower fist\n3\n3+\n8\n-2\n2\nClose Combat Weapon\n3\n3+\n5\n0\n1\nKEYWORDS\nCHAOS\nHAVOCS\nINFANTRY\nCOSTS\n5 models\n125 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Havoc Champion\n4 Havocs\n\nThe Havoc Champion is equipped with: flamer; Astartes chainsword. 2 Havocs are equipped with: Havoc autocannon; close combat weapon. 2 Havocs are equipped with: Havoc lascannon; close combat weapon.\n\nLed by\nWARPSMITH\nWARGEAR OPTIONS\nThe Havoc Champion\u2019s Astartes chainsword can be replaced with one of the following: \u25e6 1 accursed weapon \u25e6 1 power fist\nThe Havoc Champion\u2019s flamer can be replaced with one of the following: \u25e6 1 boltgun \u25e6 1 meltagun \u25e6 1 plasma gun \u25e6 1 plasma pistol \u25e6 1 accursed weapon \u25e6 1 power fist\nAny number of Havocs can each have their Havoc autocannon or Havoc lascannon replaced with one of the following: \u25e6 1 Havoc autocannon \u25e6 1 Havoc heavy bolter \u25e6 1 Havoc lascannon \u25e6 1 Havoc missile launcher \u25e6 1 Havoc reaper chaincannon\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nStabilisation Talons\n\nEach time a model in this unit makes an attack with a ranged weapon, you can ignore any or all modifiers to the Hit roll and any or all modifiers to the Ballistic Skill characteristic of that weapon.\n\nSTATS\n32%\nof Chaos Space Marines lists, 1.3 per list\n#5\nmost-taken in faction\n34%\nfrom 33% since last update\nIN ARMY LISTS\nPopular detachments\nDEVOTEES OF DESTRUCTION\nFELLHAMMER SIEGE-HOST\nVETERANS OF THE LONG WAR\nMost often led by\nWARPSMITH\nOften taken with\nLEGIONARIES\nOBLITERATORS\nCHAOS TERMINATOR SQUAD\nCULTIST MOB\nWARPSMITH",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Havoc Champion 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Havoc Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Havoc 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Havoc",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:havocs:app-data-1008",
+      "observed_at": "2026-12-17T23:39:33.592Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nHavoc Champion 40mm\n5\"\n5\n3+\n3\n6+\n1\nHavoc 40mm\n5\"\n5\n3+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBoltgun\n24\"\n2\n3+\n5\n-1\n1\nFlamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n4\n0\n1\nMeltagun\nMELTA 2\n12\"\n1\n3+\n9\n-4\nD6\n\u27a4 Plasma gun (standard)\nRAPID FIRE 1\n24\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma gun (supercharge)\nHAZARDOUS\nRAPID FIRE 1\n24\"\n1\n3+\n8\n-3\n2\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n3+\n8\n-3\n2\nHavoc autocannon\n48\"\n2\n3+\n9\n-1\n3\nHavoc heavy bolter\nSUSTAINED HITS 1\n36\"\n3\n3+\n5\n-1\n2\nHavoc lascannon\n48\"\n1\n3+\n12\n-3\nD6+1\n\u27a4 Havoc missile launcher (frag)\nBLAST\n48\"\nD6\n3+\n4\n0\n1\n\u27a4 Havoc missile launcher (krak)\n48\"\n1\n3+\n9\n-2\nD6\nHavoc reaper chaincannon\n24\"\n8\n3+\n5\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nAstartes chainsword\n5\n3+\n5\n-1\n1\nPower fist\n3\n3+\n8\n-2\n2\nClose Combat Weapon\n3\n3+\n5\n0\n1\nKEYWORDS\nCHAOS\nHAVOCS\nINFANTRY\nCOSTS\n5 models\n125 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Havoc Champion\n4 Havocs\n\nThe Havoc Champion is equipped with: flamer; Astartes chainsword. 2 Havocs are equipped with: Havoc autocannon; close combat weapon. 2 Havocs are equipped with: Havoc lascannon; close combat weapon.\n\nLed by\nWARPSMITH\nWARGEAR OPTIONS\nThe Havoc Champion\u2019s Astartes chainsword can be replaced with one of the following: \u25e6 1 accursed weapon \u25e6 1 power fist\nThe Havoc Champion\u2019s flamer can be replaced with one of the following: \u25e6 1 boltgun \u25e6 1 meltagun \u25e6 1 plasma gun \u25e6 1 plasma pistol \u25e6 1 accursed weapon \u25e6 1 power fist\nAny number of Havocs can each have their Havoc autocannon or Havoc lascannon replaced with one of the following: \u25e6 1 Havoc autocannon \u25e6 1 Havoc heavy bolter \u25e6 1 Havoc lascannon \u25e6 1 Havoc missile launcher \u25e6 1 Havoc reaper chaincannon\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nStabilisation Talons\n\nEach time a model in this unit makes an attack with a ranged weapon, you can ignore any or all modifiers to the Hit roll and any or all modifiers to the Ballistic Skill characteristic of that weapon.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:havocs",
+      "source_observation_sha256": "51e252518b6a8ecd54f03cec030150a587ebeaded05a80ba16f7d34d74e677cc",
+      "source_title": "Havocs Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/havocs",
+      "transcription_sha256": "8d574ca40b7d272f254389dbf572c372881a9e070371dc6076d107fcf9002515"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "2de428f9c61f19e27bb9f46c4fa696a2eec83fee35d788172f4f9498eb5497f5",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nPossessed\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nPossessed Champion 40mm\n\nInvulnerable save: 5+\n\n9\"\n6\n3+\n3\n6+\n1\nPossessed 40mm\n\nInvulnerable save: 5+\n\n9\"\n6\n3+\n3\n6+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHideous mutations\n4\n3+\n6\n-1\n2\nKEYWORDS\nCHAOS\nDAEMON\nINFANTRY\nPOSSESSED\nCOSTS\n5 models\n120 pts\n10 models\n260 pts\n3rd+ in your army\n+20 pts\nUNIT COMPOSITION\n1 Possessed Champion\n4-9 Possessed\n\nEvery model is equipped with: hideous mutations.\n\nLed by\nMASTER OF POSSESSION\nWARGEAR OPTIONS\n1 model can be equipped with 1 Chaos icon.\nWARGEAR\nChaos Icon\n\nEach time the bearer\u2019s unit takes a Leadership test for the Dark Pacts ability, you can re-roll that test.\n\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nUnholy Bloodshed\n\nOnce per battle, when this unit makes a Dark Pact, until the end of the phase, weapons equipped by models in this unit have the [DEVASTATING WOUNDS] ability.\n\nSTATS\n19%\nof Chaos Space Marines lists, 1.3 per list\n#16\nmost-taken in faction\n21%\nfrom 19% since last update\nIN ARMY LISTS\nPopular detachments\nVETERANS OF THE LONG WAR\nCABAL OF CHAOS\nPACTBOUND ZEALOTS\nMost often led by\nMASTER OF POSSESSION\nOften taken with\nCULTIST MOB\nLEGIONARIES\nMASTER OF POSSESSION\nCHAOS TERMINATOR SQUAD\nCHOSEN",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Possessed Champion 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Possessed Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Possessed 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Possessed",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:possessed:app-data-1008",
+      "observed_at": "2026-12-17T23:39:33.782Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nPossessed Champion 40mm\n\nInvulnerable save: 5+\n\n9\"\n6\n3+\n3\n6+\n1\nPossessed 40mm\n\nInvulnerable save: 5+\n\n9\"\n6\n3+\n3\n6+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHideous mutations\n4\n3+\n6\n-1\n2\nKEYWORDS\nCHAOS\nDAEMON\nINFANTRY\nPOSSESSED\nCOSTS\n5 models\n120 pts\n10 models\n260 pts\n3rd+ in your army\n+20 pts\nUNIT COMPOSITION\n1 Possessed Champion\n4-9 Possessed\n\nEvery model is equipped with: hideous mutations.\n\nLed by\nMASTER OF POSSESSION\nWARGEAR OPTIONS\n1 model can be equipped with 1 Chaos icon.\nWARGEAR\nChaos Icon\n\nEach time the bearer\u2019s unit takes a Leadership test for the Dark Pacts ability, you can re-roll that test.\n\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nUnholy Bloodshed\n\nOnce per battle, when this unit makes a Dark Pact, until the end of the phase, weapons equipped by models in this unit have the [DEVASTATING WOUNDS] ability.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:possessed",
+      "source_observation_sha256": "a55b181d4876b050ae89448ce192e7af3985a95c0db6d8424b2a28ae70a03000",
+      "source_title": "Possessed Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/possessed",
+      "transcription_sha256": "f679e2f763c75ae391de4722c00c3795bde61f20acd7114a87096ce828706f71"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "411984c47973bcf281d4a6f055c149470a13083712b5d2974f73f944d467f1b4",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nRaptors\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nRaptor Champion 32mm\n12\"\n5\n3+\n2\n6+\n1\nRaptor 32mm\n12\"\n5\n3+\n2\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n3+\n8\n-3\n2\nFlamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n4\n0\n1\nMeltagun\nMELTA 2\n12\"\n1\n3+\n9\n-4\nD6\n\u27a4 Plasma gun (standard)\nRAPID FIRE 1\n24\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma gun (supercharge)\nHAZARDOUS\nRAPID FIRE 1\n24\"\n1\n3+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nAstartes chainsword\n4\n3+\n5\n-1\n1\nHeavy melee weapon\n3\n3+\n8\n-2\n2\nClose Combat Weapon\n3\n3+\n5\n0\n1\nMutations\n4\n3+\n5\n-2\n1\nKEYWORDS\nCHAOS\nFLY\nGRENADES\nINFANTRY\nJUMP PACK\nRAPTORS\nCOSTS\n5 models\n105 pts\n10 models\n210 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Raptor Champion\n4-9 Raptors\n\nEvery model is equipped with: bolt pistol; Astartes chainsword.\n\nLed by\nHAARKEN WORLDCLAIMER\nCHAOS LORD WITH JUMP PACK\nWARGEAR OPTIONS\nThe Raptor Champion\u2019s bolt pistol can be replaced with 1 plasma pistol.\nThe Raptor Champion\u2019s Astartes chainsword can be replaced with one of the following: 1 accursed weapon 1 heavy melee weapon\nFor every 5 models in this unit, up to 2 Raptors can each have their bolt pistol replaced with 1 plasma pistol (these models\u2019 Astartes chainswords cannot be replaced).\nFor every 5 models in this unit, up 2 Raptors can each have their Astartes chainsword replaced with 1 heavy melee weapon.\nFor every 5 models in this unit, 1 Raptor can replace their Astartes chainsword with 1 mutations.\nUp to 2 Raptors can each have their Astartes chainsword replaced with one of the following options (you cannot select the same option more than once): 1 flamer and 1 close combat weapon 1 meltagun and 1 close combat weapon 1 plasma gun and 1 close combat weapon\nIf this unit contains 10 models, up to 2 additional Raptors can each have their Astartes chainsword replaced with one of the following options (you cannot select the same option more than once): 1 flamer and 1 close combat weapon 1 meltagun and 1 close combat weapon 1 plasma gun and 1 close combat weapon\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nFearsome\n\nWhile an enemy unit is within 6\" of this unit, each time that enemy unit takes a Battle-shock or Leadership test, subtract 1 from the result.\n\nTerrifying Assault\n\nAt the start of the Fight phase, each enemy unit within Engagement Range of one or more units with this ability must take a Battle-shock test.\n\nSTATS\n25%\nof Chaos Space Marines lists, 1.3 per list\n#11\nmost-taken in faction\n29%\nfrom 25% since last update\nIN ARMY LISTS\nPopular detachments\nMURDERTALON RAIDERS\nNIGHTMARE HUNT\nCABAL OF CHAOS\nMost often led by\nCHAOS LORD WITH JUMP PACK\nHAARKEN WORLDCLAIMER\nOften taken with\nLEGIONARIES\nCULTIST MOB\nCHAOS LORD WITH JUMP PACK\nCHAOS TERMINATOR SQUAD\nCHOSEN",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Raptor Champion 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Raptor Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Raptor 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Raptor",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:raptors:app-data-1008",
+      "observed_at": "2026-12-17T23:39:34.030Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nRaptor Champion 32mm\n12\"\n5\n3+\n2\n6+\n1\nRaptor 32mm\n12\"\n5\n3+\n2\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n5\n-1\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n3+\n8\n-3\n2\nFlamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n4\n0\n1\nMeltagun\nMELTA 2\n12\"\n1\n3+\n9\n-4\nD6\n\u27a4 Plasma gun (standard)\nRAPID FIRE 1\n24\"\n1\n3+\n7\n-2\n1\n\u27a4 Plasma gun (supercharge)\nHAZARDOUS\nRAPID FIRE 1\n24\"\n1\n3+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nAccursed weapon\n4\n3+\n5\n-2\n1\nAstartes chainsword\n4\n3+\n5\n-1\n1\nHeavy melee weapon\n3\n3+\n8\n-2\n2\nClose Combat Weapon\n3\n3+\n5\n0\n1\nMutations\n4\n3+\n5\n-2\n1\nKEYWORDS\nCHAOS\nFLY\nGRENADES\nINFANTRY\nJUMP PACK\nRAPTORS\nCOSTS\n5 models\n105 pts\n10 models\n210 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Raptor Champion\n4-9 Raptors\n\nEvery model is equipped with: bolt pistol; Astartes chainsword.\n\nLed by\nHAARKEN WORLDCLAIMER\nCHAOS LORD WITH JUMP PACK\nWARGEAR OPTIONS\nThe Raptor Champion\u2019s bolt pistol can be replaced with 1 plasma pistol.\nThe Raptor Champion\u2019s Astartes chainsword can be replaced with one of the following: 1 accursed weapon 1 heavy melee weapon\nFor every 5 models in this unit, up to 2 Raptors can each have their bolt pistol replaced with 1 plasma pistol (these models\u2019 Astartes chainswords cannot be replaced).\nFor every 5 models in this unit, up 2 Raptors can each have their Astartes chainsword replaced with 1 heavy melee weapon.\nFor every 5 models in this unit, 1 Raptor can replace their Astartes chainsword with 1 mutations.\nUp to 2 Raptors can each have their Astartes chainsword replaced with one of the following options (you cannot select the same option more than once): 1 flamer and 1 close combat weapon 1 meltagun and 1 close combat weapon 1 plasma gun and 1 close combat weapon\nIf this unit contains 10 models, up to 2 additional Raptors can each have their Astartes chainsword replaced with one of the following options (you cannot select the same option more than once): 1 flamer and 1 close combat weapon 1 meltagun and 1 close combat weapon 1 plasma gun and 1 close combat weapon\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nFearsome\n\nWhile an enemy unit is within 6\" of this unit, each time that enemy unit takes a Battle-shock or Leadership test, subtract 1 from the result.\n\nTerrifying Assault\n\nAt the start of the Fight phase, each enemy unit within Engagement Range of one or more units with this ability must take a Battle-shock test.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:raptors",
+      "source_observation_sha256": "fa96c7e8fa913602f31f2f4122c88e9006f0c7db856b7beac51c876f9051884d",
+      "source_title": "Raptors Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/raptors",
+      "transcription_sha256": "d5dc9bea1f2e093f9e36a09ee2da392a87de49b38c9abf9e9a13b93e6e646e62"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "994532d4d4ffef53172e4a2d826b3b0af4cedc48863440be15cb229d60f5e25e",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nWarp Talons\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nWarp Talon Champion 32mm\n\nInvulnerable save: 5+\n\n12\"\n5\n3+\n2\n6+\n1\nWarp Talon 32mm\n\nInvulnerable save: 5+\n\n12\"\n5\n3+\n2\n6+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nWarp claws\nTWIN-LINKED\n4\n3+\n5\n-2\n1\nKEYWORDS\nCHAOS\nDAEMON\nFLY\nGRENADES\nINFANTRY\nJUMP PACK\nWARP TALONS\nCOSTS\n5 models\n115 pts\n10 models\n290 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Warp Talon Champion\n4-9 Warp Talons\n\nEvery model is equipped with: warp claws.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nWarp Strike\n\nAt the end of the Fight phase, if this unit destroyed one or more enemy units this phase and is not within Engagement Range of one or more enemy units, you can remove this unit from the battlefield and place it into Strategic Reserves.\n\nSTATS\n15%\nof Chaos Space Marines lists, 1.2 per list\n#21\nmost-taken in faction\n18%\nfrom 12% since last update\nIN ARMY LISTS\nPopular detachments\nMURDERTALON RAIDERS\nNIGHTMARE HUNT\nCABAL OF CHAOS\nMost often led by\nCHAOS LORD WITH JUMP PACK\nOften taken with\nCULTIST MOB\nLEGIONARIES\nRAPTORS\nCHAOS LORD WITH JUMP PACK\nCHAOS TERMINATOR SQUAD",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Warp Talon Champion 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Warp Talon Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Warp Talon 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Warp Talon",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:warp-talons:app-data-1008",
+      "observed_at": "2026-12-17T23:12:31.465Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nWarp Talon Champion 32mm\n\nInvulnerable save: 5+\n\n12\"\n5\n3+\n2\n6+\n1\nWarp Talon 32mm\n\nInvulnerable save: 5+\n\n12\"\n5\n3+\n2\n6+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nWarp claws\nTWIN-LINKED\n4\n3+\n5\n-2\n1\nKEYWORDS\nCHAOS\nDAEMON\nFLY\nGRENADES\nINFANTRY\nJUMP PACK\nWARP TALONS\nCOSTS\n5 models\n115 pts\n10 models\n290 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Warp Talon Champion\n4-9 Warp Talons\n\nEvery model is equipped with: warp claws.\n\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nWarp Strike\n\nAt the end of the Fight phase, if this unit destroyed one or more enemy units this phase and is not within Engagement Range of one or more enemy units, you can remove this unit from the battlefield and place it into Strategic Reserves.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:warp-talons",
+      "source_observation_sha256": "285156c6f971b75fc86cc7d34cabe85475ed908c2651243f52b4f52ec7249d1e",
+      "source_title": "Warp Talons Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/warp-talons",
+      "transcription_sha256": "84fed6471f98f9a0bd8136d45c324a82867391125df51f4da1b126607d673145"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "279b14dd5babd87929ff7f4285a79abd3b4e6aa17c0027f3e2e47161947a0ca7",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nCultist Firebrand\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nCultist Firebrand 32mm\n6\"\n4\n4+\n4\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBalefire pike\nIGNORES COVER\nTORRENT\n12\"\nD6+3\n-\n5\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nClose combat weapon\n4\n4+\n4\n0\n1\nKEYWORDS\nCHAOS\nCHARACTER\nCULTIST FIREBRAND\nDAMNED\nGRENADES\nINFANTRY\nCOSTS\n1 model\n45 pts\n3rd+ in your army\n+5 pts\nUNIT COMPOSITION\n1 Cultist Firebrand\n\nThis model is equipped with: balefire pike; close combat weapon.\n\nLeads\nACCURSED CULTISTS\nCULTIST MOB\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nFiery Faith\n\nWhile this model is leading a unit, you can re-roll Leadership tests taken for that unit.\n\nCursed Flames\n\nIn your Shooting phase, after this model has shot, select one enemy INFANTRY unit hit by one or more of those attacks. That unit must take a Battle-shock test.\n\nSTATS\n3%\nof Chaos Space Marines lists, 1.2 per list\n#50\nmost-taken in faction\n2%\nfrom 3% since last update\nIN ARMY LISTS\nPopular detachments\nCHAOS CULT\nCABAL OF CHAOS\nDEVOTEES OF DESTRUCTION\nMost often leads\nCULTIST MOB\nACCURSED CULTISTS\nOften taken with\nCULTIST MOB\nTRAITOR GUARDSMEN SQUAD\nDARK APOSTLE\nACCURSED CULTISTS\nLEGIONARIES",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Cultist Firebrand 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Cultist Firebrand",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:cultist-firebrand:app-data-1008",
+      "observed_at": "2026-12-17T23:39:34.363Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nCultist Firebrand 32mm\n6\"\n4\n4+\n4\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBalefire pike\nIGNORES COVER\nTORRENT\n12\"\nD6+3\n-\n5\n-1\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nClose combat weapon\n4\n4+\n4\n0\n1\nKEYWORDS\nCHAOS\nCHARACTER\nCULTIST FIREBRAND\nDAMNED\nGRENADES\nINFANTRY\nCOSTS\n1 model\n45 pts\n3rd+ in your army\n+5 pts\nUNIT COMPOSITION\n1 Cultist Firebrand\n\nThis model is equipped with: balefire pike; close combat weapon.\n\nLeads\nACCURSED CULTISTS\nCULTIST MOB\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nFiery Faith\n\nWhile this model is leading a unit, you can re-roll Leadership tests taken for that unit.\n\nCursed Flames\n\nIn your Shooting phase, after this model has shot, select one enemy INFANTRY unit hit by one or more of those attacks. That unit must take a Battle-shock test.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:cultist-firebrand",
+      "source_observation_sha256": "2404a52abe31549b3b2327e5780420a110f764a714e09bcdf89db73c8738f1da",
+      "source_title": "Cultist Firebrand Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/cultist-firebrand",
+      "transcription_sha256": "12225606a489b60d0e9bc72daafe263cd4e421dec17088ccd134ba5d67b2050d"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "c173fcd84bf07f724bc2d95584dc67907be6687753f7ba863e5bea581ba9ec52",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nDark Commune\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nCult Demagogue Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm\n6\"\n3\n6+\n4\n6+\n1\nIconarch Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm\n6\"\n3\n6+\n1\n7+\n1\nMindwitch Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm\n6\"\n3\n6+\n1\n7+\n1\nBlessed Blade Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm\n6\"\n3\n6+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nAutopistol\nPISTOL\n12\"\n1\n4+\n3\n0\n1\n\u27a4 Warp Curse (witchfire)\nPSYCHIC\n18\"\n3\n3+\n4\n-1\n2\n\u27a4 Warp Curse (focused witchfire)\nHAZARDOUS\nPSYCHIC\nSUSTAINED HITS 2\n18\"\n3\n3+\n5\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nCommune stave\nDEVASTATING WOUNDS\n2\n4+\n3\n0\nD3\nClose combat weapon\n1\n4+\n3\n0\n1\nCommune blade\n2\n4+\n4\n-2\n1\nKEYWORDS\nCHAOS\nCHARACTER\nCULT DEMAGOGUE\nDAMNED\nDARK COMMUNE\nGRENADES\nINFANTRY\nPSYKER\nCOSTS\n5 models\n90 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Cult Demagogue\n1 Mindwitch\n1 Iconarch\n2 Blessed Blades\n\nThe Cult Demagogue is equipped with: autopistol; Commune stave. The Mindwitch is equipped with: Warp Curse; close combat weapon. The Iconarch is equipped with: autopistol; close combat weapon; Chaos icon. Every Blessed Blade is equipped with: Commune blade.\n\nLeads\nACCURSED CULTISTS\nCULTIST MOB\nWARGEAR\nChaos Icon\n\nEach time the bearer\u2019s unit takes a Leadership test for the Dark Pacts ability, you can re-roll that test.\n\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nFaithful Flock\n\nWhile this unit is leading a unit and contains a CULT DEMAGOGUE model, models in that unit have a 5+ invulnerable save.\n\nDark Ritual\n\nOnce per battle, in your Command phase, if this unit contains a CULT DEMAGOGUE model, it can use this ability. If it does, until the end of the turn, this unit can declare a charge in a turn in which it Advanced and each time a model in this unit makes an attack, add 1 to the Hit roll and add 1 to the Wound roll.\n\nSTATS\n5%\nof Chaos Space Marines lists, 1.3 per list\n#46\nmost-taken in faction\n5%\nfrom 4% since last update\nIN ARMY LISTS\nPopular detachments\nCHAOS CULT\nCABAL OF CHAOS\nPACTBOUND ZEALOTS\nMost often leads\nACCURSED CULTISTS\nCULTIST MOB\nOften taken with\nCULTIST MOB\nACCURSED CULTISTS\nDARK APOSTLE\nTRAITOR GUARDSMEN SQUAD\nLEGIONARIES",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Cult Demagogue Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Cult Demagogue",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Iconarch Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Iconarch",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Mindwitch Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Mindwitch",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Blessed Blade Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Blessed Blade",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:dark-commune:app-data-1008",
+      "observed_at": "2026-12-17T23:39:34.701Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nCult Demagogue Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm\n6\"\n3\n6+\n4\n6+\n1\nIconarch Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm\n6\"\n3\n6+\n1\n7+\n1\nMindwitch Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm\n6\"\n3\n6+\n1\n7+\n1\nBlessed Blade Cult Demagogue, Mindwhich, Iconarch: 32mm Blessed Blade: 28.5mm\n6\"\n3\n6+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nAutopistol\nPISTOL\n12\"\n1\n4+\n3\n0\n1\n\u27a4 Warp Curse (witchfire)\nPSYCHIC\n18\"\n3\n3+\n4\n-1\n2\n\u27a4 Warp Curse (focused witchfire)\nHAZARDOUS\nPSYCHIC\nSUSTAINED HITS 2\n18\"\n3\n3+\n5\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nCommune stave\nDEVASTATING WOUNDS\n2\n4+\n3\n0\nD3\nClose combat weapon\n1\n4+\n3\n0\n1\nCommune blade\n2\n4+\n4\n-2\n1\nKEYWORDS\nCHAOS\nCHARACTER\nCULT DEMAGOGUE\nDAMNED\nDARK COMMUNE\nGRENADES\nINFANTRY\nPSYKER\nCOSTS\n5 models\n90 pts\n3rd+ in your army\n+10 pts\nUNIT COMPOSITION\n1 Cult Demagogue\n1 Mindwitch\n1 Iconarch\n2 Blessed Blades\n\nThe Cult Demagogue is equipped with: autopistol; Commune stave. The Mindwitch is equipped with: Warp Curse; close combat weapon. The Iconarch is equipped with: autopistol; close combat weapon; Chaos icon. Every Blessed Blade is equipped with: Commune blade.\n\nLeads\nACCURSED CULTISTS\nCULTIST MOB\nWARGEAR\nChaos Icon\n\nEach time the bearer\u2019s unit takes a Leadership test for the Dark Pacts ability, you can re-roll that test.\n\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nFaithful Flock\n\nWhile this unit is leading a unit and contains a CULT DEMAGOGUE model, models in that unit have a 5+ invulnerable save.\n\nDark Ritual\n\nOnce per battle, in your Command phase, if this unit contains a CULT DEMAGOGUE model, it can use this ability. If it does, until the end of the turn, this unit can declare a charge in a turn in which it Advanced and each time a model in this unit makes an attack, add 1 to the Hit roll and add 1 to the Wound roll.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:dark-commune",
+      "source_observation_sha256": "bc346826d9d6a3902389cb4d048ae0b1eb093537af500154df7963e946bb52bd",
+      "source_title": "Dark Commune Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/dark-commune",
+      "transcription_sha256": "4929d36a9580f42a8803ad89eea0fc18fae6ca8abce89bd4ad723ee5b2e1dd05"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "618e04bfe4a767cc7265b05eb9e7088e56bd244b6b726e782a1eb5c3b94b3657",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nTraitor Enforcer\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nTraitor Ogryn Traitor Enforcer: 32mm Traitor Ogryn: 40mm\n\nInvulnerable save: 5+ - Traitor Enforcer model only.\n\n6\"\n6\n5+\n4\n7+\n1\nTraitor Enforcer Traitor Enforcer: 32mm Traitor Ogryn: 40mm\n\nInvulnerable save: 5+ - Traitor Enforcer model only.\n\n6\"\n3\n5+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n4\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nOgryn weapons\n5\n3+\n7\n-1\n2\nPower fist\n3\n3+\n6\n-2\n2\nKEYWORDS\nCHAOS\nCHARACTER\nDAMNED\nGRENADES\nINFANTRY\nTRAITOR ENFORCER\nCOSTS\n2 models\n70 pts\nUNIT COMPOSITION\n1 Traitor Enforcer\n1 Traitor Ogryn\n\nThe Traitor Enforcer is equipped with: bolt pistol; power fist. The Traitor Ogryn is equipped with: Ogryn weapons.\n\nLeads\nTRAITOR GUARDSMEN SQUAD\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nBrutal Example\n\nOnce per turn, while this unit is leading a unit and contains a TRAITOR ENFORCER model, you can target that unit with the Fire Overwatch Stratagem for 0CP, and can do so even if you have already targeted a different unit from your army with that Stratagem this turn. Each time you use this ability, one Bodyguard model in that unit is destroyed.\n\nMutated Bodyguard\n\nWhile this unit contains a Traitor Ogryn model, CHARACTER models in this unit have the Feel No Pain 4+ ability.\n\nSTATS\n3%\nof Chaos Space Marines lists, 1.5 per list\n#52\nmost-taken in faction\n2%\nfrom 3% since last update\nIN ARMY LISTS\nPopular detachments\nCHAOS CULT\nCABAL OF CHAOS\nDEVOTEES OF DESTRUCTION\nMost often leads\nTRAITOR GUARDSMEN SQUAD\nOften taken with\nTRAITOR GUARDSMEN SQUAD\nCULTIST MOB\nFELLGOR BEASTMEN\nACCURSED CULTISTS\nCULTIST FIREBRAND",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Traitor Ogryn Traitor Enforcer: 32mm Traitor Ogryn: 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Traitor Ogryn",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Traitor Enforcer Traitor Enforcer: 32mm Traitor Ogryn: 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Traitor Enforcer",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:traitor-enforcer:app-data-1008",
+      "observed_at": "2026-12-17T23:39:35.021Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nTraitor Ogryn Traitor Enforcer: 32mm Traitor Ogryn: 40mm\n\nInvulnerable save: 5+ - Traitor Enforcer model only.\n\n6\"\n6\n5+\n4\n7+\n1\nTraitor Enforcer Traitor Enforcer: 32mm Traitor Ogryn: 40mm\n\nInvulnerable save: 5+ - Traitor Enforcer model only.\n\n6\"\n3\n5+\n3\n6+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBolt pistol\nPISTOL\n12\"\n1\n3+\n4\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nOgryn weapons\n5\n3+\n7\n-1\n2\nPower fist\n3\n3+\n6\n-2\n2\nKEYWORDS\nCHAOS\nCHARACTER\nDAMNED\nGRENADES\nINFANTRY\nTRAITOR ENFORCER\nCOSTS\n2 models\n70 pts\nUNIT COMPOSITION\n1 Traitor Enforcer\n1 Traitor Ogryn\n\nThe Traitor Enforcer is equipped with: bolt pistol; power fist. The Traitor Ogryn is equipped with: Ogryn weapons.\n\nLeads\nTRAITOR GUARDSMEN SQUAD\nCORE ABILITIES\nLEADER\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nBrutal Example\n\nOnce per turn, while this unit is leading a unit and contains a TRAITOR ENFORCER model, you can target that unit with the Fire Overwatch Stratagem for 0CP, and can do so even if you have already targeted a different unit from your army with that Stratagem this turn. Each time you use this ability, one Bodyguard model in that unit is destroyed.\n\nMutated Bodyguard\n\nWhile this unit contains a Traitor Ogryn model, CHARACTER models in this unit have the Feel No Pain 4+ ability.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:traitor-enforcer",
+      "source_observation_sha256": "f0bb1abfdec457fd2adf6bb1b32ec9baaea6da3e457999aa10a1d1ccac37ec3d",
+      "source_title": "Traitor Enforcer Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/traitor-enforcer",
+      "transcription_sha256": "694c75208ce4bb3202cc3805ba35dea6019fede8cefdf5fe02669715ea55ae9a"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "83614f486232de92493f4e189cd6a72416f9a96bc0f698345cb87861fd6cf431",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nCultist Mob\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nCultist Champion 25mm\n6\"\n3\n6+\n1\n7+\n1\nChaos Cultist 25mm\n6\"\n3\n6+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nAutopistol\nPISTOL\n12\"\n1\n4+\n3\n0\n1\nBolt pistol\nPISTOL\n12\"\n1\n4+\n4\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nBrutal assault weapon\n2\n4+\n3\n0\n1\nKEYWORDS\nBATTLELINE\nCHAOS\nCULTIST MOB\nDAMNED\nGRENADES\nINFANTRY\nCOSTS\n10 models\n50 pts\n20 models\n90 pts\nUNIT COMPOSITION\n1 Cultist Champion\n9-19 Chaos Cultists\n\nEvery model is equipped with: autopistol; brutal assault weapon.\n\nLed by\nCULTIST FIREBRAND\nDARK APOSTLE\nDARK COMMUNE\nFABIUS BILE\nWARGEAR OPTIONS\nThe Cultist Champion\u2019s autopistol can be replaced with 1 bolt pistol.\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nFor the Dark Gods\n\nAt the end of your Command phase, if this unit is within range of an objective marker you control, that objective marker remains under your control until your opponent\u2019s Level of Control over that objective marker is greater than yours at the end of a phase.\n\nSTATS\n52%\nof Chaos Space Marines lists, 1.5 per list\n#2\nmost-taken in faction\n54%\nfrom 50% since last update\nIN ARMY LISTS\nPopular detachments\nCABAL OF CHAOS\nDEVOTEES OF DESTRUCTION\nVETERANS OF THE LONG WAR\nMost often led by\nDARK APOSTLE\nCULTIST FIREBRAND\nDARK COMMUNE\nOften taken with\nLEGIONARIES\nCHAOS TERMINATOR SQUAD\nOBLITERATORS\nCHAOS RHINO\nDEFILER",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Cultist Champion 25mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Cultist Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Chaos Cultist 25mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Chaos Cultist",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:cultist-mob:app-data-1008",
+      "observed_at": "2026-12-17T23:39:35.213Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nCultist Champion 25mm\n6\"\n3\n6+\n1\n7+\n1\nChaos Cultist 25mm\n6\"\n3\n6+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nAutopistol\nPISTOL\n12\"\n1\n4+\n3\n0\n1\nBolt pistol\nPISTOL\n12\"\n1\n4+\n4\n0\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nBrutal assault weapon\n2\n4+\n3\n0\n1\nKEYWORDS\nBATTLELINE\nCHAOS\nCULTIST MOB\nDAMNED\nGRENADES\nINFANTRY\nCOSTS\n10 models\n50 pts\n20 models\n90 pts\nUNIT COMPOSITION\n1 Cultist Champion\n9-19 Chaos Cultists\n\nEvery model is equipped with: autopistol; brutal assault weapon.\n\nLed by\nCULTIST FIREBRAND\nDARK APOSTLE\nDARK COMMUNE\nFABIUS BILE\nWARGEAR OPTIONS\nThe Cultist Champion\u2019s autopistol can be replaced with 1 bolt pistol.\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nFor the Dark Gods\n\nAt the end of your Command phase, if this unit is within range of an objective marker you control, that objective marker remains under your control until your opponent\u2019s Level of Control over that objective marker is greater than yours at the end of a phase.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:cultist-mob",
+      "source_observation_sha256": "05c836bbd7bfbacb84e969cd4e7bc2863b325c1ea367d73694b65783b48abb0c",
+      "source_title": "Cultist Mob Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/cultist-mob",
+      "transcription_sha256": "ddc3df6209886c7531ee2b3f026657515c560314b9ed76dc05e5772439682598"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "f2d005d8b72db79840c09d2bdc34d082d120f1371098e0b2335fd31258a1d660",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nAccursed Cultists\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nTorment Mutant: 25mm Torment: 40mm\n\nFeel No Pain: 6+\n\n6\"\n4\n6+\n3\n7+\n1\nMutant Mutant: 25mm Torment: 40mm\n\nFeel No Pain: 6+\n\n6\"\n4\n6+\n1\n7+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHideous mutations\nD6+2\n4+\n5\n-1\n2\nBlasphemous appendages\n2\n4+\n4\n0\n1\nKEYWORDS\nACCURSED CULTISTS\nCHAOS\nDAMNED\nINFANTRY\nCOSTS\n8 models\n90 pts\n16 models\n185 pts\n3rd+ in your army\n+20 pts\nUNIT COMPOSITION\n3-6 Torments\n5-10 Mutants\n\nEvery Torment is equipped with: hideous mutations. Every Mutant is equipped with: blasphemous appendages.\n\nLed by\nCULTIST FIREBRAND\nDARK APOSTLE\nDARK COMMUNE\nFABIUS BILE\nCORE ABILITIES\nFEEL NO PAIN 6+\nSCOUTS 6\"\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nHowling Horde\n\nIn your opponent's Shooting phase, when an enemy unit has shot, if a model from this unit was destroyed as a result of those attacks, this unit can make a surge move of up to D6\".\n\nSTATS\n6%\nof Chaos Space Marines lists, 1.4 per list\n#44\nmost-taken in faction\n6%\nfrom 5% since last update\nIN ARMY LISTS\nPopular detachments\nCHAOS CULT\nCABAL OF CHAOS\nPACTBOUND ZEALOTS\nMost often led by\nDARK COMMUNE\nDARK APOSTLE\nCULTIST FIREBRAND\nOften taken with\nCULTIST MOB\nDARK COMMUNE\nLEGIONARIES\nDARK APOSTLE\nTRAITOR GUARDSMEN SQUAD",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Torment Mutant: 25mm Torment: 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Torment",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Mutant Mutant: 25mm Torment: 40mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Mutant",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:accursed-cultists:app-data-1008",
+      "observed_at": "2026-12-17T23:39:35.550Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nTorment Mutant: 25mm Torment: 40mm\n\nFeel No Pain: 6+\n\n6\"\n4\n6+\n3\n7+\n1\nMutant Mutant: 25mm Torment: 40mm\n\nFeel No Pain: 6+\n\n6\"\n4\n6+\n1\n7+\n1\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nHideous mutations\nD6+2\n4+\n5\n-1\n2\nBlasphemous appendages\n2\n4+\n4\n0\n1\nKEYWORDS\nACCURSED CULTISTS\nCHAOS\nDAMNED\nINFANTRY\nCOSTS\n8 models\n90 pts\n16 models\n185 pts\n3rd+ in your army\n+20 pts\nUNIT COMPOSITION\n3-6 Torments\n5-10 Mutants\n\nEvery Torment is equipped with: hideous mutations. Every Mutant is equipped with: blasphemous appendages.\n\nLed by\nCULTIST FIREBRAND\nDARK APOSTLE\nDARK COMMUNE\nFABIUS BILE\nCORE ABILITIES\nFEEL NO PAIN 6+\nSCOUTS 6\"\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nHowling Horde\n\nIn your opponent's Shooting phase, when an enemy unit has shot, if a model from this unit was destroyed as a result of those attacks, this unit can make a surge move of up to D6\".\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:accursed-cultists",
+      "source_observation_sha256": "446a6da082b46ba243f8377000235a49d006985c696c272c13d176ec44f69f20",
+      "source_title": "Accursed Cultists Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/accursed-cultists",
+      "transcription_sha256": "221d1784b711dbd9842a7d4a9a6c957b10408022cab6eba26b602b5dacd98bfd"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "975ce5e76b3860aecddcc24c7b93939c336737c99b05315cd3e18127b5ff98f3",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nFellgor Beastmen\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nFellgor Champion 32mm\n6\"\n4\n5+\n1\n7+\n1\nFellgor Beastmen 32mm\n6\"\n4\n5+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nAutopistol\nPISTOL\n12\"\n1\n4+\n3\n0\n1\nCorrupted stave (Ranged)\nDEVASTATING WOUNDS\nPSYCHIC\n18\"\nD3\n4+\n5\n-1\n1\nBolt pistol\nPISTOL\n12\"\n1\n4+\n4\n0\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n4+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n4+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nClose combat weapon\n2\n4+\n4\n0\n1\nCorrupted stave (Melee)\nDEVASTATING WOUNDS\nPSYCHIC\n2\n4+\n4\n-1\nD3\nGreat weapon\n2\n5+\n8\n-1\n2\nChainsword\n3\n4+\n4\n0\n1\nKEYWORDS\nCHAOS\nDAMNED\nFELLGOR BEASTMEN\nGRENADES\nINFANTRY\nCOSTS\n10 models\n60 pts\nUNIT COMPOSITION\n1 Fellgor Champion\n9 Fellgor Beastmen\n\nThe Fellgor Champion is equipped with: bolt pistol; chainsword. Every Fellgor Beastman is equipped with: autopistol; close combat weapon.\n\nWARGEAR OPTIONS\nThe Fellgor Champion\u2019s bolt pistol can be replaced with 1 plasma pistol.\n1 Fellgor Beastman\u2019s close combat weapon can be replaced with 1 great weapon.\n1 Fellgor Beastman\u2019s close combat weapon can be replaced with 1 corrupted stave.\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nBestial Raiders\n\nIf this unit starts the game in Strategic Reserves, it can be set up in the Reinforcements step of your first, second or third Movement phase, regardless of any mission rules. If this unit is in Strategic Reserves, for the purposes of setting up this unit on the battlefield, treat the current battle round number as being one higher than it actually is.\n\nSTATS\n5%\nof Chaos Space Marines lists, 1.3 per list\n#48\nmost-taken in faction\n2%\nfrom 3% since last update\nIN ARMY LISTS\nPopular detachments\nCABAL OF CHAOS\nCHAOS CULT\nHURON\u2019S MARAUDERS\nOften taken with\nCULTIST MOB\nCHAOS RHINO\nRED CORSAIRS RAIDERS\nTRAITOR GUARDSMEN SQUAD\nCHAOS TERMINATOR SQUAD",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Fellgor Champion 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Fellgor Champion",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Fellgor Beastmen 32mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Fellgor Beastmen",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:fellgor-beastmen:app-data-1008",
+      "observed_at": "2026-12-17T23:39:35.770Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nFellgor Champion 32mm\n6\"\n4\n5+\n1\n7+\n1\nFellgor Beastmen 32mm\n6\"\n4\n5+\n1\n7+\n1\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nAutopistol\nPISTOL\n12\"\n1\n4+\n3\n0\n1\nCorrupted stave (Ranged)\nDEVASTATING WOUNDS\nPSYCHIC\n18\"\nD3\n4+\n5\n-1\n1\nBolt pistol\nPISTOL\n12\"\n1\n4+\n4\n0\n1\n\u27a4 Plasma pistol (standard)\nPISTOL\n12\"\n1\n4+\n7\n-2\n1\n\u27a4 Plasma pistol (supercharge)\nHAZARDOUS\nPISTOL\n12\"\n1\n4+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nClose combat weapon\n2\n4+\n4\n0\n1\nCorrupted stave (Melee)\nDEVASTATING WOUNDS\nPSYCHIC\n2\n4+\n4\n-1\nD3\nGreat weapon\n2\n5+\n8\n-1\n2\nChainsword\n3\n4+\n4\n0\n1\nKEYWORDS\nCHAOS\nDAMNED\nFELLGOR BEASTMEN\nGRENADES\nINFANTRY\nCOSTS\n10 models\n60 pts\nUNIT COMPOSITION\n1 Fellgor Champion\n9 Fellgor Beastmen\n\nThe Fellgor Champion is equipped with: bolt pistol; chainsword. Every Fellgor Beastman is equipped with: autopistol; close combat weapon.\n\nWARGEAR OPTIONS\nThe Fellgor Champion\u2019s bolt pistol can be replaced with 1 plasma pistol.\n1 Fellgor Beastman\u2019s close combat weapon can be replaced with 1 great weapon.\n1 Fellgor Beastman\u2019s close combat weapon can be replaced with 1 corrupted stave.\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nBestial Raiders\n\nIf this unit starts the game in Strategic Reserves, it can be set up in the Reinforcements step of your first, second or third Movement phase, regardless of any mission rules. If this unit is in Strategic Reserves, for the purposes of setting up this unit on the battlefield, treat the current battle round number as being one higher than it actually is.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:fellgor-beastmen",
+      "source_observation_sha256": "e6d8de5d569c0a0c8a02e8ca9ca2407988d6b824ff1db04b7da5610a4330ba90",
+      "source_title": "Fellgor Beastmen Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/fellgor-beastmen",
+      "transcription_sha256": "886d0e1faa0bc4d735a34b076050f4250cab283476103a9efe0b252be07f420b"
+    },
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "0996334c05da493d8ac0d03ace85f035e6f9ba8c83a429ca849dcf5d51754aac",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS SPACE MARINES\nTraitor Guardsmen Squad\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nTraitor Sergeant 25mm\n6\"\n3\n5+\n1\n7+\n2\nTraitor Guardsmen 25mm\n6\"\n3\n5+\n1\n7+\n2\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBoltgun\nRAPID FIRE 1\n24\"\n1\n4+\n4\n0\n1\nCorrupted pistol\nPISTOL\n12\"\n1\n4+\n4\n-1\n1\n\u27a4 Cultist grenade launcher (frag)\nBLAST\n24\"\nD3\n4+\n4\n0\n1\n\u27a4 Cultist grenade launcher (krak)\n24\"\n1\n4+\n9\n-2\nD3\nCultist sniper rifle\nHEAVY\nPRECISION\n36\"\n1\n4+\n4\n-2\n2\nFlamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n4\n0\n1\nLasgun\nRAPID FIRE 1\n24\"\n1\n4+\n3\n0\n1\nMeltagun\nMELTA 2\n12\"\n1\n4+\n9\n-4\nD6\n\u27a4 Plasma gun (standard)\nRAPID FIRE 1\n24\"\n1\n4+\n7\n-2\n1\n\u27a4 Plasma gun (supercharge)\nHAZARDOUS\nRAPID FIRE 1\n24\"\n1\n4+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainsword\n3\n4+\n3\n0\n1\nClose combat weapon\n1\n4+\n3\n0\n1\nPower weapon\n2\n4+\n4\n-2\n1\nKEYWORDS\nCHAOS\nDAMNED\nGRENADES\nINFANTRY\nTRAITOR GUARDSMEN SQUAD\nCOSTS\n10 models\n65 pts\nUNIT COMPOSITION\n1 Traitor Sergeant\n9 Traitor Guardsmen\n\nThe Traitor Sergeant is equipped with: corrupted pistol; close combat weapon. Every Traitor Guardsman is equipped with: lasgun; close combat weapon.\n\nLed by\nTRAITOR ENFORCER\nWARGEAR OPTIONS\nUp to 3 Traitor Guardsmen can each have their lasgun replaced with one of the following (duplicates are not allowed): \u25e6 1 Cultist grenade launcher \u25e6 1 flamer \u25e6 1 meltagun \u25e6 1 plasma gun \u25e6 1 Cultist sniper rifle\nThe Traitor Sergeant\u2019s close combat weapon can be replaced with one of the following: \u25e6 1 chainsword \u25e6 1 power weapon\nThe Traitor Sergeant\u2019s corrupted pistol can be replaced with 1 boltgun.\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nTwisted Defence Force\n\nWhile this unit is within range of an objective, this unit has +1 Sv against ranged attacks.\n\nSTATS\n14%\nof Chaos Space Marines lists, 1.7 per list\n#23\nmost-taken in faction\n11%\nfrom 15% since last update\nIN ARMY LISTS\nPopular detachments\nCHAOS CULT\nDEVOTEES OF DESTRUCTION\nCABAL OF CHAOS\nMost often led by\nTRAITOR ENFORCER\nOften taken with\nLEGIONARIES\nCULTIST MOB\nCHAOS TERMINATOR SQUAD\nRED CORSAIRS RAIDERS\nCHAOS RHINO",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Traitor Sergeant 25mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Traitor Sergeant",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        },
+        {
+          "base_statement": "Traitor Guardsmen 25mm",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Traitor Guardsmen",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-space-marines:datasheet:traitor-guardsmen-squad:app-data-1008",
+      "observed_at": "2026-12-17T23:39:36.022Z",
+      "official_source_ids": [
+        "gw-11e-chaos-space-marines-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nTraitor Sergeant 25mm\n6\"\n3\n5+\n1\n7+\n2\nTraitor Guardsmen 25mm\n6\"\n3\n5+\n1\n7+\n2\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nBoltgun\nRAPID FIRE 1\n24\"\n1\n4+\n4\n0\n1\nCorrupted pistol\nPISTOL\n12\"\n1\n4+\n4\n-1\n1\n\u27a4 Cultist grenade launcher (frag)\nBLAST\n24\"\nD3\n4+\n4\n0\n1\n\u27a4 Cultist grenade launcher (krak)\n24\"\n1\n4+\n9\n-2\nD3\nCultist sniper rifle\nHEAVY\nPRECISION\n36\"\n1\n4+\n4\n-2\n2\nFlamer\nIGNORES COVER\nTORRENT\n12\"\nD6\n-\n4\n0\n1\nLasgun\nRAPID FIRE 1\n24\"\n1\n4+\n3\n0\n1\nMeltagun\nMELTA 2\n12\"\n1\n4+\n9\n-4\nD6\n\u27a4 Plasma gun (standard)\nRAPID FIRE 1\n24\"\n1\n4+\n7\n-2\n1\n\u27a4 Plasma gun (supercharge)\nHAZARDOUS\nRAPID FIRE 1\n24\"\n1\n4+\n8\n-3\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nChainsword\n3\n4+\n3\n0\n1\nClose combat weapon\n1\n4+\n3\n0\n1\nPower weapon\n2\n4+\n4\n-2\n1\nKEYWORDS\nCHAOS\nDAMNED\nGRENADES\nINFANTRY\nTRAITOR GUARDSMEN SQUAD\nCOSTS\n10 models\n65 pts\nUNIT COMPOSITION\n1 Traitor Sergeant\n9 Traitor Guardsmen\n\nThe Traitor Sergeant is equipped with: corrupted pistol; close combat weapon. Every Traitor Guardsman is equipped with: lasgun; close combat weapon.\n\nLed by\nTRAITOR ENFORCER\nWARGEAR OPTIONS\nUp to 3 Traitor Guardsmen can each have their lasgun replaced with one of the following (duplicates are not allowed): \u25e6 1 Cultist grenade launcher \u25e6 1 flamer \u25e6 1 meltagun \u25e6 1 plasma gun \u25e6 1 Cultist sniper rifle\nThe Traitor Sergeant\u2019s close combat weapon can be replaced with one of the following: \u25e6 1 chainsword \u25e6 1 power weapon\nThe Traitor Sergeant\u2019s corrupted pistol can be replaced with 1 boltgun.\nFACTION ABILITIES\nDARK PACTS\nUNIT ABILITIES\nTwisted Defence Force\n\nWhile this unit is within range of an objective, this unit has +1 Sv against ranged attacks.\n",
+      "owning_faction_source_id": "faction-app:chaos-space-marines",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Human review on 2026-12-17 confirmed this complete matched-play datasheet for the English v1008 CSM selection. STATS and IN ARMY LISTS are excluded. Geometry and gameplay require separate review.",
+      "source_id": "faction-app:chaos-space-marines:datasheet:traitor-guardsmen-squad",
+      "source_observation_sha256": "12293ef88bedf9dab396dfa9dac569da07d80c4e31939a1a3063873a06064208",
+      "source_title": "Traitor Guardsmen Squad Datasheet & Points \u2013 Chaos Space Marines | 40k.app",
+      "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/traitor-guardsmen-squad",
+      "transcription_sha256": "7b97cde262e9d6ddceb13c230dc6fd864d443ec3506e2f94a9edd00f7410ead8"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_chaos_space_marines-att4ehoaum-8mmiunajyf.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "407dd6f175a7c27e0cb20bc95f68675ab0f9250883f08660cd2f16ef6d9f4998",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-chaos-space-marines-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_chaos_space_marines-att4ehoaum-8mmiunajyf.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:chaos-space-marines:datasheet:dark-apostle",
+    "faction-app:chaos-space-marines:datasheet:chaos-lord",
+    "faction-app:chaos-space-marines:datasheet:chaos-lord-in-terminator-armour",
+    "faction-app:chaos-space-marines:datasheet:chaos-lord-with-jump-pack",
+    "faction-app:chaos-space-marines:datasheet:master-of-possession",
+    "faction-app:chaos-space-marines:datasheet:sorcerer-in-terminator-armour",
+    "faction-app:chaos-space-marines:datasheet:legionaries",
+    "faction-app:chaos-space-marines:datasheet:chaos-terminator-squad",
+    "faction-app:chaos-space-marines:datasheet:chosen",
+    "faction-app:chaos-space-marines:datasheet:havocs",
+    "faction-app:chaos-space-marines:datasheet:possessed",
+    "faction-app:chaos-space-marines:datasheet:raptors",
+    "faction-app:chaos-space-marines:datasheet:warp-talons",
+    "faction-app:chaos-space-marines:datasheet:cultist-firebrand",
+    "faction-app:chaos-space-marines:datasheet:dark-commune",
+    "faction-app:chaos-space-marines:datasheet:traitor-enforcer",
+    "faction-app:chaos-space-marines:datasheet:cultist-mob",
+    "faction-app:chaos-space-marines:datasheet:accursed-cultists",
+    "faction-app:chaos-space-marines:datasheet:fellgor-beastmen",
+    "faction-app:chaos-space-marines:datasheet:traitor-guardsmen-squad"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-17T23:18:37.954Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

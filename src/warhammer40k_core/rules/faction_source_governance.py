@@ -173,6 +173,7 @@ def validate_faction_source_audit_bytes(raw: bytes) -> FactionSourceAudit:
         _validate_relative_artifact_path(split.path.removeprefix("/"))
         _validate_relative_artifact_path(official.artifact_path)
     if audit.audit_schema == "core-v2-faction-source-audit-v3" or audit.audit_id in {
+        "december-v1008-shadow-legion-csm-2026-12-17",
         "december-v1008-daemons-and-thralls-2026-12-16",
         "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
         "december-v1008-daemons-pink-horrors-2026-12-16",
@@ -238,6 +239,7 @@ def authorize_faction_observation(
         "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
         "december-v1008-daemons-pink-horrors-2026-12-16",
         "december-v1008-daemons-gnarlmaw-2026-12-15",
+        "december-v1008-shadow-legion-csm-2026-12-17",
     }:
         from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
             chaos_daemons_sources_v1008,

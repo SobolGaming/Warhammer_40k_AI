@@ -1735,7 +1735,10 @@ def append_reserve_state_violations(
                     message="Strategic Reserves placement requires Strategic Reserves state.",
                 )
             )
-        if battle_round < strategic_reserve_rule.earliest_arrival_battle_round:
+        from warhammer40k_core.engine.reserve_setup_timing import setup_round
+
+        placement_round = setup_round(reserve=reserve_state, unit=view, battle_round=battle_round)
+        if placement_round < strategic_reserve_rule.earliest_arrival_battle_round:
             violations.append(
                 ReservePlacementViolation(
                     violation_code=(

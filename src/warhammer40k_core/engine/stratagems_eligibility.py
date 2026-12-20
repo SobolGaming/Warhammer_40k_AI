@@ -379,6 +379,7 @@ def _restriction_violation(
     context: StratagemEligibilityContext,
     target_binding: StratagemTargetBinding | None,
     effect_selection: JsonValue = None,
+    cost_registry: StratagemCostModifierRegistry | None = None,
 ) -> str | None:
     policy = definition.restriction_policy
     previous_uses = state.stratagem_use_records_for_player(player_id)
@@ -400,6 +401,7 @@ def _restriction_violation(
             context=context,
             target_binding=target_binding,
             previous_uses=previous_uses,
+            cost_registry=cost_registry,
         )
         if phase_use_violation is not None:
             return phase_use_violation
@@ -1429,6 +1431,7 @@ def _enumerated_target_bindings(
         )
     elif target_spec.target_policy_id in {
         CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
+        FIRE_OVERWATCH_TARGET_POLICY_ID,
         SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID,
     }:
         if state.battlefield_state is None:

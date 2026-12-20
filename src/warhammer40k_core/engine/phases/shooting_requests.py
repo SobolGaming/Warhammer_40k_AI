@@ -504,6 +504,16 @@ def request_out_of_phase_shooting_declaration(
     )
     state.replace_out_of_phase_shooting_state(started)
     decisions.event_log.append("out_of_phase_shooting_started", started.to_payload())
+    if (
+        runtime_modifier_registry is not None
+        and runtime_modifier_registry.reaction_shooter_hooks is not None
+    ):
+        _apply_shooting_unit_selected_effect_grants(
+            state=state,
+            decisions=decisions,
+            selection=selection,
+            registry=runtime_modifier_registry.reaction_shooter_hooks,
+        )
     grant_status = _request_shooting_unit_selected_grant_decision_if_available(
         state=state,
         decisions=decisions,

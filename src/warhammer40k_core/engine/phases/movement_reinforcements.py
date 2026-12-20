@@ -538,6 +538,17 @@ def _resolve_reinforcement_placement_submission(
         placement_kind=placement_kind,
         registry=reserve_arrival_restriction_hooks,
     )
+    from warhammer40k_core.engine.reserve_setup_timing import reinforcement_rule
+
+    arrival_rule = reinforcement_rule(
+        decisions=decisions,
+        phase=state.current_battle_phase,
+        base=_required_ingress_strategic_reserve_rule(reserve_state),
+        reserve=reserve_state,
+        unit=_unit_for_reserve_state(scenario=scenario, reserve_state=reserve_state),
+        battle_round=state.battle_round,
+        active_player_id=active_player_id,
+    )
     placement = resolve_reserve_arrival(
         scenario=scenario,
         ruleset_descriptor=ruleset_descriptor,
@@ -551,7 +562,7 @@ def _resolve_reinforcement_placement_submission(
         objective_markers=_objective_markers_for_state(state),
         enemy_deployment_zones=enemy_deployment_zones,
         large_model_exceptions=large_model_exceptions,
-        strategic_reserve_rule=_required_ingress_strategic_reserve_rule(reserve_state),
+        strategic_reserve_rule=arrival_rule,
         deep_strike_enemy_horizontal_distance_inches=deep_strike_enemy_distance,
         additional_violations=restriction_violations,
     )
@@ -586,7 +597,7 @@ def _resolve_reinforcement_placement_submission(
         attempted_rules_unit_placement=attempted_placement,
         placement_kind=placement_kind,
         registry=reserve_arrival_restriction_hooks,
-        strategic_rule=_required_ingress_strategic_reserve_rule(reserve_state),
+        strategic_rule=arrival_rule,
         deep_strike_enemy_distance=deep_strike_enemy_distance,
         distance_grants=distance_grants,
     )

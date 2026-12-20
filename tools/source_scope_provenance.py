@@ -218,11 +218,16 @@ def registered_provenance_text(
         return current
     # The report hashes this module. Its separately reviewed byte pin must
     # remain outside those inputs so refreshing evidence cannot hash itself.
-    daemons_report = (
-        "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json"
-    )
-    if relative == daemons_report:
-        pin = root / "docs/performance/daemons-v1008-external-contract.sha256"
+    daemons_reports = {
+        "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json": (
+            "docs/performance/daemons-v1008-external-contract.sha256"
+        ),
+        "docs/performance/current/daemons-shadow-155da9ed/external_contract_source_reuse.json": (
+            "docs/performance/daemons-shadow-155da9ed-external-contract.sha256"
+        ),
+    }
+    if relative in daemons_reports:
+        pin = root / daemons_reports[relative]
         if (
             pin.is_symlink()
             or not pin.is_file()
@@ -230,7 +235,7 @@ def registered_provenance_text(
         ):
             raise ValueError("Daemon comparison requires its exact reviewed bytes.")
     if relative in {
-        daemons_report,
+        *daemons_reports,
         "docs/performance/current/"
         "court-spectacle-v995-requalified-external_contract_source_reuse.json",
         "docs/performance/current/pre-wave2-hygiene-external-contract-source-reuse.json",

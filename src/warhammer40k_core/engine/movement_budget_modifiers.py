@@ -319,6 +319,9 @@ def move_distance_modifiers(
 def rule_move_distance_maxima(
     *, state: GameState, unit_instance_id: str, move_kind: str
 ) -> tuple[float, ...]:
+    from warhammer40k_core.engine.catalog_conditional_leader_queries import (
+        conditional_leading_source_applies,
+    )
     from warhammer40k_core.engine.generic_rule_attack_hooks import (
         generic_rule_matching_unit_effects,
     )
@@ -332,6 +335,17 @@ def rule_move_distance_maxima(
         )
         if effect.parameters.get("operation") == "set_maximum"
         and effect.parameters.get("move_kind") == move_kind
+        and (
+            "requires_leading" not in effect.parameters
+            or (
+                effect.parameters["requires_leading"] is True
+                and conditional_leading_source_applies(
+                    state=state,
+                    effect=effect.persisting_effect,
+                    rules_unit_instance_id=unit_instance_id,
+                )
+            )
+        )
         and _move_maximum_applies(state, unit_instance_id, move_kind, effect.parameters)
     )
 

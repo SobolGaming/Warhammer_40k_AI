@@ -10,7 +10,10 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
-    from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierContext
+    from warhammer40k_core.engine.stratagem_cost_modifiers import (
+        StratagemCostModifierContext,
+        StratagemCostModifierRegistry,
+    )
     from warhammer40k_core.engine.stratagems import (
         StratagemDefinition,
         StratagemEligibilityContext,
@@ -209,6 +212,7 @@ def phase_use_exception_restriction_violation(
     context: StratagemEligibilityContext,
     target_binding: StratagemTargetBinding | None,
     previous_uses: tuple[StratagemUseRecord, ...],
+    cost_registry: StratagemCostModifierRegistry | None = None,
 ) -> str | None:
     same_phase_uses = tuple(
         use
@@ -219,6 +223,12 @@ def phase_use_exception_restriction_violation(
         and use.active_player_id == context.active_player_id
     )
     if not same_phase_uses:
+        return None
+    if cost_registry is not None and any(
+        binding.repeat_target is not None
+        and binding.repeat_target(state, definition, context, target_binding)
+        for binding in cost_registry.all_bindings()
+    ):
         return None
     discount = _bearer_discount(definition)
     if discount is not None:

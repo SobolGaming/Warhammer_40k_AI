@@ -37,6 +37,7 @@ from warhammer40k_core.engine.attack_sequence import (
     validate_psychic_attack_modifier_ignore_decision,
 )
 from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+    SELECT_FIGHT_COMPLETION_OPTION_DECISION_TYPE,
     AttackSequenceCompletedHookRegistry,
 )
 from warhammer40k_core.engine.attack_sequence_selection import target_has_character_for_attack_group
@@ -216,6 +217,7 @@ from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.selected_target_stratagem_reactions import (
     request_after_unit_selected_as_target_stratagem_if_available,
 )
+from warhammer40k_core.engine.selected_unit_wound import costs_wound, pay_wound
 from warhammer40k_core.engine.sequencing import sequencing_player_priority
 from warhammer40k_core.engine.stratagem_catalog import eleventh_edition_stratagem_index
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
@@ -246,6 +248,7 @@ from warhammer40k_core.geometry.pose import GeometryError
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.source_backed_rerolls import SourceBackedRerollPermissionContext
 
 
 from warhammer40k_core.engine.phases.fight_melee import (
@@ -394,7 +397,41 @@ class FightPhaseHandler:
         committed = result.selected_option_id != DECLINE_FIGHT_UNIT_GRANT_OPTION_ID
         if committed:
             if not resolved:
+                permissions: tuple[SourceBackedRerollPermissionContext, ...] = ()
+                fight = require_fight_state(state)
+                if (
+                    fight.forced_activation_context is None
+                    and activation.interrupt_id is None
+                    and activation.additional_model_instance_id is None
+                    and activation.fight_type.value == "normal"
+                ):
+                    grants = self.fight_unit_selected_grant_hooks.grants_for(
+                        _fight_unit_selected_context(state=state, activation=activation)
+                    )
+                    prep = preparation_flow.preparation_for(grants)
+                    providers = {
+                        g.leadership_permissions
+                        for g in grants
+                        if g.preparation is not None and g.leadership_permissions is not None
+                    }
+                    if len(providers) > 1:
+                        raise GameLifecycleError("Competing Fight Leadership providers.")
+                    if providers and prep is not None and not prep.auto_pass:
+                        request = decisions.record_for_result(result).request
+                        preparation_flow.validate_commitment(
+                            request=request,
+                            result=result,
+                            preparation=prep,
+                            unit_id=activation.unit_instance_id,
+                            selection_request_id=activation.request_id,
+                            selection_result_id=activation.result_id,
+                        )
+                        (provider,) = providers
+                        permissions = provider(
+                            state, activation.player_id, activation.unit_instance_id, prep
+                        )
                 status = preparation_flow.resolve_commitment(
+                    leadership_permissions=permissions,
                     state=state,
                     decisions=decisions,
                     result=result,
@@ -690,6 +727,14 @@ class FightPhaseHandler:
                     state=state, decisions=decisions, activation=activation
                 )
             return status
+        if result.decision_type == SELECT_FIGHT_COMPLETION_OPTION_DECISION_TYPE:
+            context, handler = self.attack_sequence_completed_hooks.completion_option(
+                state=state,
+                decisions=decisions,
+                request=decisions.record_for_result(result).request,
+                runtime_modifiers=self.runtime_modifier_registry,
+            )
+            return handler(context, result)
         if result.decision_type == SELECT_CATALOG_POST_FIGHT_HIT_TARGET_EFFECT_DECISION_TYPE:
             return apply_catalog_post_fight_hit_target_effect_result(
                 state=state,
@@ -705,6 +750,32 @@ class FightPhaseHandler:
                 policy=fight_policy_for_handler(self),
             )
         if result.decision_type == DICE_REROLL_DECISION_TYPE:
+            from warhammer40k_core.engine.grant_leadership_reroll import marked, verify
+
+            if marked(decisions.record_for_result(result).request):
+                checked = verify(
+                    state,
+                    decisions,
+                    self.fight_unit_selected_grant_hooks,
+                    result,
+                    fight_hooks=self.fight_unit_selected_hooks,
+                )
+                if checked is None:
+                    raise GameLifecycleError("Fight Leadership reroll lacks authority.")
+                commitment, original = checked
+                status = preparation_flow.resolve_commitment(
+                    state=state,
+                    decisions=decisions,
+                    runtime_modifier_registry=self.runtime_modifier_registry,
+                    result=commitment,
+                    phase=BattlePhase.FIGHT,
+                    continuation=(original, result),
+                )
+                if status is not None:
+                    return status
+                return self.resume_unit_grant_commitment(
+                    state=state, decisions=decisions, result=commitment, resolved=True
+                )
             return apply_fight_dice_reroll_decision(
                 state=state,
                 result=result,
@@ -2756,7 +2827,8 @@ def _apply_fight_unit_selected_grant_decision(
     immediate_grants = tuple(
         grant for grant in selected_grants if grant.immediate_effect_payload is not None
     )
-    if len(immediate_grants) > 1:
+    payments = tuple(grant for grant in selected_grants if costs_wound(grant))
+    if len(immediate_grants) + len(payments) > 1:
         raise GameLifecycleError(
             "Fight unit grant selection has multiple immediate-effect continuations."
         )
@@ -2803,6 +2875,10 @@ def _apply_fight_unit_selected_grant_decision(
             }
         ),
     )
+    if payments:
+        return pay_wound(
+            state, decisions, result, activation.unit_instance_id, BattlePhase.FIGHT, payments[0]
+        )
     if not immediate_grants:
         return None
     return apply_fight_unit_selected_grant_immediate_effect(
@@ -3686,6 +3762,7 @@ _validate_identifier = IdentifierValidator(GameLifecycleError)
 # Engine-internal declaration orchestration extracted to fight_melee.
 __all__ = (
     "_complete_active_fight_activation_without_melee_declaration",
+    "_fight_unit_selected_context",
     "_parse_melee_declaration_or_invalid",
     "_request_epic_challenge_if_available",
     "_request_fight_activation_ability_if_available",

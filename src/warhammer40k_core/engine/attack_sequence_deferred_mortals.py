@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.decision_controller import DecisionController
     from warhammer40k_core.engine.dice import DiceRollManager
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 
 
 def apply_deferred_attack_mortals(
@@ -31,6 +32,7 @@ def apply_deferred_attack_mortals(
     state: GameState,
     decisions: DecisionController,
     manager: DiceRollManager,
+    runtime_modifier_registry: RuntimeModifierRegistry,
     attack_sequence: AttackSequence,
 ) -> tuple[AttackSequence, LifecycleStatus | None]:
     if not attack_sequence.deferred_mortal_wounds:
@@ -39,6 +41,19 @@ def apply_deferred_attack_mortals(
         sequence_after_current_target = attack_sequence.with_pending_deferred_mortal_wounds(
             attack_sequence.deferred_mortal_wounds[deferred_index + 1 :]
         )
+        from warhammer40k_core.engine.deferred_damage_allocation import settle_damage
+
+        settled = settle_damage(
+            state=state,
+            decisions=decisions,
+            registry=runtime_modifier_registry,
+            sequence=attack_sequence,
+            entry=deferred,
+        )
+        if settled.pending is not None:
+            return attack_sequence.with_pending_deferred_mortal_wounds(
+                attack_sequence.deferred_mortal_wounds[deferred_index:]
+            ), settled.pending
         progress = MortalWoundApplicationProgress.start(
             application_id=(
                 f"{attack_sequence.sequence_id}:{deferred.application_suffix}:"
@@ -50,6 +65,7 @@ def apply_deferred_attack_mortals(
                     permission=deferred.source_permission,
                     source_context={
                         "source_kind": deferred.source_kind,
+                        **settled.evidence,
                         "source_permission": validate_json_value(
                             None
                             if deferred.source_permission is None
@@ -67,7 +83,7 @@ def apply_deferred_attack_mortals(
                 state=state,
                 unit_instance_id=deferred.target_unit_instance_id,
             ),
-            mortal_wounds=deferred.mortal_wounds,
+            mortal_wounds=settled.amount,
             spill_over=deferred.source_permission is not None,
             destruction_evidence=MortalWoundDestructionEvidence.for_attack_state(
                 state=state,
@@ -110,7 +126,7 @@ def apply_deferred_attack_mortals(
             attack_sequence=attack_sequence,
             target_unit_id=deferred.target_unit_instance_id,
             attack_context_ids=(deferred.attack_context_id,),
-            mortal_wounds=deferred.mortal_wounds,
+            mortal_wounds=settled.amount,
             application=routed.application,
             source_rule_id=deferred.source_rule_id,
             source_kind=deferred.source_kind,

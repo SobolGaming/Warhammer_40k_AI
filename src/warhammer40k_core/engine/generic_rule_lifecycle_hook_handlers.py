@@ -58,6 +58,7 @@ def fight_unit_selected_grant_handler_for_descriptor(
             state=context.state,
             source=source,
             unit_instance_id=descriptor.target_unit_instance_id(context),
+            include_formation_grants=descriptor.include_formation_grants,
             ability=descriptor.ability_id,
         )
         if not matching_effects and not _enhancement_is_assigned_to_selected_rules_unit(

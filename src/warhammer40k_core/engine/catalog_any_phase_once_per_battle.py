@@ -18,12 +18,14 @@ from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.catalog_once_per_battle_support import (
     clause_is_any_phase_start_once_per_battle_activation,
     clause_is_own_command_once_per_battle_activation,
+    command_unit_source_profile,
 )
 from warhammer40k_core.engine.catalog_rule_consumption import (
     CATALOG_IR_ONCE_PER_BATTLE_ABILITY_CONSUMER_ID,
     catalog_rule_clauses_from_record,
     catalog_rule_record_source_matches_unit,
 )
+from warhammer40k_core.engine.command_abilities import is_command_abilities_event
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
@@ -200,6 +202,8 @@ class CatalogAnyPhaseOncePerBattleRuntime:
                         continue
                     for unit in army.units:
                         model_ids = _catalog_source_model_ids(record, army=army, unit=unit)
+                        if model_ids and (profile := command_unit_source_profile(clause)):
+                            model_ids = _command_bearers(unit, profile, model_ids)
                         sources.extend(
                             _AnyPhaseSource(
                                 player_id=army.player_id,
@@ -222,6 +226,19 @@ def _supported_activation_clause(clause: RuleClause) -> bool:
     return clause_is_any_phase_start_once_per_battle_activation(
         clause
     ) or clause_is_own_command_once_per_battle_activation(clause)
+
+
+def _command_bearers(
+    unit: UnitInstance, profile: str, model_ids: tuple[str, ...]
+) -> tuple[str, ...]:
+    eligible = tuple(
+        m.model_instance_id
+        for m in unit.own_models
+        if m.model_profile_id == profile and m.model_instance_id in model_ids
+    )
+    if len(eligible) > 1:
+        raise GameLifecycleError("Unit activation requires a unique source profile.")
+    return eligible
 
 
 def _catalog_source_model_ids(
@@ -376,11 +393,16 @@ def _base_payload(
 ) -> dict[str, JsonValue]:
     if context.event.phase is None:
         raise GameLifecycleError("Catalog any-phase payload requires phase.")
+    source_id = source.unit.unit_instance_id
+    if command_unit_source_profile(source.clause):
+        source_id = rules_unit_view_by_id(
+            state=context.state, unit_instance_id=source_id
+        ).unit_instance_id
     usage_key = optional_ability_frequency_usage_key(
         rule_ir=source.rule_ir,
         clause=source.clause,
         player_id=source.player_id,
-        source_unit_instance_id=source.unit.unit_instance_id,
+        source_unit_instance_id=source_id,
         source_model_instance_id=source.model_instance_id,
     )
     return cast(
@@ -468,6 +490,11 @@ def _request_context_invalid_field(
     )
     if source_unit is None or model_id not in _current_model_ids(state=state, unit=source_unit):
         return "source_model_instance_id"
+    if profile := command_unit_source_profile(rule_ir.clauses[0]):
+        if model_id not in _command_bearers(source_unit, profile, source_unit.own_model_ids()):
+            return "source_model_instance_id"
+        if _used_by_component(decisions, source_unit_id, _payload_string(payload, "ability_id")):
+            return "frequency_limit"
     unavailable = optional_ability_frequency_unavailable_reason(
         rule_ir=rule_ir,
         clause=rule_ir.clauses[0],
@@ -489,6 +516,20 @@ def _rule_ir_from_request(payload: dict[str, JsonValue]) -> RuleIR:
     return rule_ir
 
 
+def _used_by_component(decisions: DecisionController, unit_id: str, ability_id: str) -> bool:
+    # An attached rules unit can dissolve before its next Command phase.
+    # The original physical component continues to own its once-per-battle use.
+    # apply_result also validates after recording the pending answer. Only a
+    # completed activation has consumed this component's entitlement.
+    return any(
+        record.event_type == CATALOG_ANY_PHASE_ONCE_PER_BATTLE_ACTIVATED_EVENT
+        and isinstance(record.payload, dict)
+        and record.payload.get("ability_id") == ability_id
+        and record.payload.get("source_unit_instance_id") == unit_id
+        for record in decisions.event_log.records
+    )
+
+
 def _source_unavailable_reason(
     context: RuntimeContentEventContext, source: _AnyPhaseSource
 ) -> str | None:
@@ -502,6 +543,13 @@ def _source_unavailable_reason(
         state=context.state, source=source
     ):
         return "source_model_unavailable"
+    if command_unit_source_profile(source.clause):
+        if not is_command_abilities_event(context.event, context.state):
+            return "outside_command_abilities"
+        if _used_by_component(
+            context.decisions, source.unit.unit_instance_id, source.record.definition.ability_id
+        ):
+            return "frequency_limit_exhausted:battle"
     psychic_reason = psychic_source_unavailable_reason(
         rule_ir=source.rule_ir,
         state=context.state,

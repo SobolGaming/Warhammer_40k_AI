@@ -13,6 +13,7 @@ from warhammer40k_core.rules.rule_ir import (
 )
 
 CHARGE_AFTER_MOVEMENT_ACTIONS_TEMPLATE_ID = "phase17n:charge-after-movement-actions"
+CONDITIONAL_FIGHT_MOVE_TEMPLATE_ID = "conditional-leading:fight-move-maximum"
 CONDITIONAL_LEADING_FIXED_ADVANCE_TEMPLATE_ID = "phase17n:conditional-leading-fixed-advance"
 CONDITIONAL_LEADING_WEAPON_RANGE_TEMPLATE_ID = "phase17n:conditional-leading-weapon-range-modifier"
 CONDITIONAL_LEADING_CHARGE_AFTER_MOVEMENT_ACTION_TEMPLATE_ID = (
@@ -25,6 +26,7 @@ PHASE_END_SELF_HEALING_TEMPLATE_ID = "phase17n:phase-end-self-healing"
 EXACT_EXTENDED_DATASHEET_TEMPLATE_IDS = frozenset(
     {
         CHARGE_AFTER_MOVEMENT_ACTIONS_TEMPLATE_ID,
+        CONDITIONAL_FIGHT_MOVE_TEMPLATE_ID,
         CONDITIONAL_LEADING_FIXED_ADVANCE_TEMPLATE_ID,
         CONDITIONAL_LEADING_WEAPON_RANGE_TEMPLATE_ID,
         CONDITIONAL_LEADING_CHARGE_AFTER_MOVEMENT_ACTION_TEMPLATE_ID,
@@ -81,6 +83,7 @@ def clause_uses_exact_extended_datasheet_template(clause: RuleClause) -> bool:
 def extended_datasheet_descriptor_for_clause(clause: RuleClause) -> object | None:
     for classifier in (
         charge_after_movement_actions_descriptor_for_clause,
+        conditional_fight_move_for_clause,
         conditional_leading_fixed_advance_descriptor_for_clause,
         conditional_leading_weapon_range_descriptor_for_clause,
         conditional_leading_charge_after_movement_action_descriptor_for_clause,
@@ -400,6 +403,31 @@ def clause_is_phase_end_self_healing(clause: RuleClause) -> bool:
         and effect.kind is RuleEffectKind.RESTORE_LOST_WOUNDS
         and parameter_payload(effect.parameters) == {"amount": "all", "target_scope": "that_model"}
     )
+
+
+def conditional_fight_move_for_clause(clause: RuleClause) -> str | None:
+    if (
+        not _has_exact_leading_shape(clause, template_id=CONDITIONAL_FIGHT_MOVE_TEMPLATE_ID)
+        or clause.duration is None
+        or clause.duration.kind is not RuleDurationKind.WHILE_CONDITION_TRUE
+        or clause.duration.parameters
+        or len(clause.effects) != 1
+        or clause.effects[0].kind is not RuleEffectKind.MODIFY_MOVE_DISTANCE
+    ):
+        return None
+    params = parameter_payload(clause.effects[0].parameters)
+    kind = params.get("move_kind")
+    if not isinstance(kind, str) or kind not in ("pile_in", "consolidate"):
+        return None
+    if params.get("requires_leading") is not True or params != {
+        "move_kind": kind,
+        "operation": "set_maximum",
+        "distance_inches": 6,
+        "replaced_distance_inches": 3,
+        "requires_leading": True,
+    }:
+        return None
+    return kind
 
 
 def _has_exact_leading_shape(clause: RuleClause, *, template_id: str) -> bool:

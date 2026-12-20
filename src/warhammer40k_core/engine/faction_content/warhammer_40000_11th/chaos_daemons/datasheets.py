@@ -93,6 +93,7 @@ from warhammer40k_core.engine.runtime_modifiers import (
     MovementBudgetModifierContext,
     ObjectiveControlModifierBinding,
     ObjectiveControlModifierContext,
+    UnitCharacteristicModifierContext,
     WeaponProfileModifierBinding,
     WeaponProfileModifierContext,
 )
@@ -198,6 +199,57 @@ RELENTLESS_CARNAGE_PENDING_EVENT = (
 )
 RELENTLESS_CARNAGE_RESOLVED_EVENT = "chaos_daemons_bloodthirster_relentless_carnage_resolved"
 RELENTLESS_CARNAGE_DECLINE_OPTION_SUFFIX = "decline"
+
+
+def _toughness_only_leadership(
+    _context: HistoricalBattleShockAuthorityContext,
+    _current: int,
+) -> tuple[ModifierTerm, ...]:
+    """The aura modifies Toughness exclusively, including at an earlier Battle-shock cutoff."""
+    return ()
+
+
+def _nurgle_toughness(context: UnitCharacteristicModifierContext) -> tuple[ModifierTerm, ...]:
+    if (
+        context.characteristic is not Characteristic.TOUGHNESS
+        or context.state.battlefield_state is None
+    ):
+        return ()
+    if _friendly_keyworded_rules_unit_within_source_aura(
+        state=context.state,
+        target_unit_instance_id=context.unit_instance_id,
+        ability_id="000001130:daemon-lord-of-nurgle-aura",
+        required_source_id="faction-app:chaos-daemons:datasheet:great-unclean-one:daemon-lord-of-nurgle-aura",
+        required_god_keyword=NURGLE,
+    ):
+        return (ModifierTerm(ModifierOperation.ADD, 1),)
+    return ()
+
+
+def december_contribution() -> RuntimeContentContribution:
+    from warhammer40k_core.engine.runtime_modifiers import UnitCharacteristicModifierBinding
+
+    from . import allied_leaders
+    from .allied_defence import defence_binding
+    from .weapon_revival import WeaponKillReturn
+
+    return RuntimeContentContribution(
+        contribution_id=CONTRIBUTION_ID + ":december",
+        save_option_modifier_bindings=(defence_binding(), allied_leaders.flock()),
+        advance_roll_modifier_bindings=(allied_leaders.daemonkin_advance(),),
+        charge_roll_modifier_bindings=(allied_leaders.daemonkin_charge(),),
+        wound_roll_modifier_bindings=(allied_leaders.zealotry(),),
+        unit_destroyed_hook_bindings=(WeaponKillReturn().binding(),),
+        unit_characteristic_modifier_bindings=(
+            UnitCharacteristicModifierBinding(
+                modifier_id=CONTRIBUTION_ID + ":daemon-lord-nurgle",
+                source_id="faction-app:chaos-daemons:datasheet:great-unclean-one:daemon-lord-of-nurgle-aura",
+                handler=_nurgle_toughness,
+                historical_leadership_handler=_toughness_only_leadership,
+            ),
+        ),
+        hit_roll_modifier_bindings=(allied_leaders.prescience(),),
+    )
 
 
 def runtime_contribution() -> RuntimeContentContribution:
@@ -695,6 +747,7 @@ def _friendly_keyworded_rules_unit_within_source_aura(
     target_unit_instance_id: str,
     ability_id: str,
     required_god_keyword: str,
+    required_source_id: str | None = None,
 ) -> bool:
     from warhammer40k_core.engine.game_state import GameState
 
@@ -727,6 +780,13 @@ def _friendly_keyworded_rules_unit_within_source_aura(
             continue
         for source_unit in army.units:
             if not _unit_has_datasheet_ability(source_unit, ability_id):
+                continue
+            if required_source_id is not None and not any(
+                a.source_kind is CatalogAbilitySourceKind.DATASHEET
+                and a.ability_id == ability_id
+                and a.source_id == required_source_id
+                for a in source_unit.datasheet_abilities
+            ):
                 continue
             source_models = _alive_geometry_models_for_unit(
                 state=state,

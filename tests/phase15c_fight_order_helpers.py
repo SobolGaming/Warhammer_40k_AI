@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import cast
 
+from tests.formation_setup_helpers import through_formations
 from tests.setup_completion_helpers import record_primary_turn_start_evidence_for_fixture
 from tests.support.private_randomness import fixture_private_rng_seed
 from warhammer40k_core.adapters.contracts import ParameterizedSubmission
@@ -96,6 +97,7 @@ def fight_lifecycle(
     alpha_attachment_declarations: tuple[AttachmentDeclaration, ...] = (),
     enemy_attachment_declarations: tuple[AttachmentDeclaration, ...] = (),
     record_deployment: bool = False,
+    prepare_formations: bool = False,
     turn_player_id: str = "player-a",
 ) -> tuple[GameLifecycle, dict[str, UnitInstance]]:
     resolved_config = (
@@ -153,24 +155,32 @@ def fight_lifecycle(
                 ),
             )
         )
-    state = GameState.from_config(resolved_config)
-    for army in armies:
-        state.record_army_definition(army)
-    state.record_battlefield_state(battlefield)
+    if prepare_formations:
+        prefix = through_formations(resolved_config)
+        state = prefix.state
+        assert state is not None
+        state.replace_battlefield_state(battlefield)
+        decisions = prefix.decision_controller
+    else:
+        state = GameState.from_config(resolved_config)
+        for army in armies:
+            state.record_army_definition(army)
+        state.record_battlefield_state(battlefield)
+        decisions = DecisionController()
     state.stage = GameLifecycleStage.BATTLE
     state.setup_step_index = None
     state.battle_phase_index = state.battle_phase_sequence.index(battle_phase)
     state.battle_round = 1
     state.active_player_id = turn_player_id
-    for player_id in state.player_ids:
-        state.record_secondary_mission_choice(
-            SecondaryMissionChoice(
-                player_id=player_id,
-                mode=SecondaryMissionMode.FIXED,
-                fixed_mission_ids=("assassination", "bring_it_down"),
+    if not prepare_formations:
+        for player_id in state.player_ids:
+            state.record_secondary_mission_choice(
+                SecondaryMissionChoice(
+                    player_id=player_id,
+                    mode=SecondaryMissionMode.FIXED,
+                    fixed_mission_ids=("assassination", "bring_it_down"),
+                )
             )
-        )
-    decisions = DecisionController()
     if record_deployment:
         from tests.setup_completion_helpers import record_current_battlefield_placements_for_fixture
 
@@ -262,6 +272,58 @@ def fight_config(
         turn_order=("player-a", "player-b"),
         fixed_secondary_mission_ids=("assassination", "bring_it_down", "cleanse"),
         mission_setup=mission_setup(),
+    )
+
+
+def plain_charge_config(game_id: str, catalog: ArmyCatalog) -> GameConfig:
+    """Bloodthirster mirror without charge grants, on the same open test board."""
+    config = fight_config(
+        game_id=game_id,
+        alpha_unit_ids=("mover",),
+        enemy_unit_ids=("target",),
+        datasheet_id="000002582",
+        model_profile_id="000002582:bloodthirster",
+        model_count=1,
+        alpha_faction_id="chaos-daemons",
+        enemy_faction_id="chaos-daemons",
+        # Plain Charge excludes persistent grants, including Shadow Legion.
+        alpha_detachment_ids=("cavalcade-of-chaos",),
+        enemy_detachment_ids=("cavalcade-of-chaos",),
+        catalog=catalog,
+    )
+    return plain_cavalcade(config)
+
+
+def plain_cavalcade(config: GameConfig) -> GameConfig:
+    """Pair the Cavalcade-only rosters to their real disposition on the fixed test board."""
+    from dataclasses import replace
+
+    from warhammer40k_core.engine.missions import current_tournament_mission_pack
+
+    mission = config.mission_setup
+    assert mission is not None
+    matched = MissionSetup.from_mission_pack(
+        mission_pack=current_tournament_mission_pack(),
+        mission_pool_entry_id="mission-disruption-vs-disruption-layout-3",
+        attacker_player_id="player-a",
+        attacker_force_disposition_id="disruption",
+        defender_player_id="player-b",
+        defender_force_disposition_id="disruption",
+    )
+    return replace(
+        config,
+        army_muster_requests=tuple(
+            replace(roster, force_disposition_id="disruption")
+            for roster in config.army_muster_requests
+        ),
+        mission_setup=replace(
+            mission,
+            mission_pack_id=matched.mission_pack_id,
+            source_id=matched.source_id,
+            source_version=matched.source_version,
+            mission_pool_entry_id=matched.mission_pool_entry_id,
+            primary_mission_assignments=matched.primary_mission_assignments,
+        ),
     )
 
 

@@ -54,6 +54,9 @@ from warhammer40k_core.engine.catalog_selected_target_effects_support import (
     selection_weapon_names,
     shooting_start_effect_clauses_after,
 )
+from warhammer40k_core.engine.catalog_selected_target_gathered_count import (
+    require_single_gathered_count,
+)
 from warhammer40k_core.engine.catalog_selected_target_pair_support import (
     effect_is_immediate_selected_target_mortal_wounds,
     fight_start_phase_limited_engagement_parameters,
@@ -782,13 +785,22 @@ def _authenticated_attack_sequence(
         "attacker_player_id": sequence.attacker_player_id,
         "attacking_unit_instance_id": sequence.attacking_unit_instance_id,
     }
+    deferred = (
+        model_boundary
+        and len(sequence.attack_pools) == 1
+        and sequence.attack_pools[0].weapon_profile.attack_profile.dice_expression is not None
+    )
     declarations = tuple(
         (index, event)
         for index, event in enumerate(event_records[:selection_boundary])
         if event.event_type == "shooting_declaration_accepted"
         and isinstance(event.payload, dict)
-        and event.payload.get("attack_pools")
-        == [pool.to_payload() for pool in sequence.attack_pools]
+        and (
+            sequence.sequence_id == f"attack-sequence:{event.payload.get('result_id')}"
+            if deferred
+            else event.payload.get("attack_pools")
+            == [pool.to_payload() for pool in sequence.attack_pools]
+        )
         and event.payload.get("unit_instance_id") == source_rules_unit_id
         and event.payload.get("active_player_id") == player_id
     )
@@ -816,13 +828,28 @@ def _authenticated_attack_sequence(
     result_id = _identifier(declaration_payload.get("result_id"), "declaration result ID")
     if sequence.sequence_id != f"attack-sequence:{result_id}":
         raise GameLifecycleError("Selected-target attack-sequence identity drifted.")
-    validate_mutation_decision_closure(
+    declaration_record = validate_mutation_decision_closure(
         event_records=event_records,
         decision_records=decision_records,
         mutation_index=declarations[0][0],
         request_id=request_id,
         result_id=result_id,
     )
+    if deferred:
+        if (
+            declaration_record.request.actor_id != player_id
+            or declaration_record.result.actor_id != player_id
+        ):
+            raise GameLifecycleError("Selected-target deferred declaration actor drifted.")
+        require_single_gathered_count(
+            sequence=sequence,
+            declared=declaration_payload,
+            declaration=declaration_record,
+            decision_records=decision_records,
+            events=event_records[:selection_boundary],
+            declaration_index=declarations[0][0],
+            completion_index=completion[0][0],
+        )
     return sequence
 
 

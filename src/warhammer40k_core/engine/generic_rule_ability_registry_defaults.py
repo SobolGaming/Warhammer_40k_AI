@@ -128,6 +128,7 @@ from warhammer40k_core.engine.target_restriction_hooks import (
     TargetRestriction,
 )
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import TurnEndRequestContext, TurnEndResultContext
 from warhammer40k_core.engine.unit_destroyed_hooks import (
     UnitDestroyedContext,
@@ -135,6 +136,9 @@ from warhammer40k_core.engine.unit_destroyed_hooks import (
 )
 from warhammer40k_core.engine.unit_factory import UnitInstance
 from warhammer40k_core.engine.unit_grant_preparation import (
+    CommitmentBonus,
+    LeadershipRerollSource,
+    UnitGrantPreparation,
     apply_preparation_mortal_wound_decision,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -198,6 +202,36 @@ class _ShadowLegionEnhancementsModule(Protocol):
         self,
         context: MortalWoundFeelNoPainContinuationContext,
     ) -> LifecycleStatus | None: ...
+
+
+def registered_commitment_bonus(
+    state: GameState,
+    preparation: UnitGrantPreparation,
+    player: str,
+    unit: str,
+    request_id: str,
+) -> CommitmentBonus | None:
+    if preparation.source_rule_id != _SHADOW_LEGION_SOURCE_RULE_ID or preparation.auto_pass:
+        return None
+    from .faction_content.warhammer_40000_11th.chaos_daemons.detachments.shadow_legion import (
+        pact_provider,
+    )
+
+    return pact_provider.bloodshed_choice(state, player, unit, request_id)
+
+
+def registered_leadership_source(
+    source_rule_id: str,
+    ability_id: str,
+) -> LeadershipRerollSource | None:
+    """Mustered counterpart of the whole-roll permission on the two selected-unit hooks."""
+    if source_rule_id != _SHADOW_LEGION_SOURCE_RULE_ID:
+        return None
+    from .faction_content.warhammer_40000_11th.chaos_daemons.detachments.shadow_legion import (
+        pact_provider,
+    )
+
+    return pact_provider.historical_leadership_source(ability_id)
 
 
 def _shadow_legion_advance_context_predicate(
@@ -374,7 +408,12 @@ def _shadow_legion_shooting_dark_pact_grant_builder(
             "selection_request_id": context.request_id,
             "selection_result_id": context.result_id,
         }
+        from .faction_content.warhammer_40000_11th.chaos_daemons.detachments.shadow_legion import (
+            pact_provider,
+        )
+
         return ShootingUnitSelectedGrant(
+            leadership_permissions=pact_provider.pact_leadership_permissions,
             hook_id=_shadow_legion_shooting_dark_pact_hook_id(source, pact),
             source_id=_SHADOW_LEGION_SOURCE_RULE_ID,
             label=label,
@@ -435,7 +474,12 @@ def _shadow_legion_fight_dark_pact_grant_builder(
             "fight_type": context.fight_type,
             "ordering_band": context.ordering_band,
         }
+        from .faction_content.warhammer_40000_11th.chaos_daemons.detachments.shadow_legion import (
+            pact_provider,
+        )
+
         return FightUnitSelectedGrant(
+            leadership_permissions=pact_provider.pact_leadership_permissions,
             hook_id=_shadow_legion_fight_dark_pact_hook_id(source, pact),
             source_id=_SHADOW_LEGION_SOURCE_RULE_ID,
             label=label,
@@ -625,6 +669,7 @@ def _shadow_legion_shooting_dark_pact_abilities() -> tuple[
             source_rule_id=_SHADOW_LEGION_SOURCE_RULE_ID,
             hook_id_builder=_shadow_legion_shooting_dark_pact_hook_id_builder(pact),
             target_unit_id_builder=generic_rule_shooting_unit_selected_unit_id,
+            include_formation_grants=True,
             context_predicate=_shadow_legion_shooting_dark_pact_context_predicate,
             grant_builder=_shadow_legion_shooting_dark_pact_grant_builder(
                 pact,
@@ -646,6 +691,7 @@ def _shadow_legion_fight_dark_pact_abilities() -> tuple[
             source_rule_id=_SHADOW_LEGION_SOURCE_RULE_ID,
             hook_id_builder=_shadow_legion_fight_dark_pact_hook_id_builder(pact),
             target_unit_id_builder=generic_rule_fight_unit_selected_unit_id,
+            include_formation_grants=True,
             context_predicate=_shadow_legion_fight_dark_pact_context_predicate,
             grant_builder=_shadow_legion_fight_dark_pact_grant_builder(
                 pact,
@@ -669,7 +715,12 @@ def _shadow_legion_dark_pact_weapon_profile_modifier(
         army_rule as dark_pacts,
     )
 
-    return dark_pacts.dark_pact_weapon_profile_modifier(context)
+    from .faction_content.warhammer_40000_11th.chaos_daemons.detachments.shadow_legion import (
+        pact_provider,
+    )
+
+    profile = dark_pacts.dark_pact_weapon_profile_modifier(context)
+    return pact_provider.bloodshed_profile(context, profile)
 
 
 def _shadow_legion_enhancements() -> _ShadowLegionEnhancementsModule:
@@ -1427,6 +1478,7 @@ DEFAULT_GENERIC_RULE_ABILITY_REGISTRY = GenericRuleAbilityRegistry(
             hook_id_builder=_shadow_legion_fade_to_darkness_turn_end_hook_id,
             candidate_builder=_shadow_legion_fade_to_darkness_turn_end_candidates,
             result_builder=_shadow_legion_fade_to_darkness_turn_end_result,
+            trigger_kind=TimingTriggerKind.END_PHASE,
         ),
         *aeldari_corsair_coterie_turn_end_abilities(),
     ),

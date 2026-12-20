@@ -7,7 +7,11 @@ from typing import cast
 
 import pytest
 
-from tests.phase15c_fight_order_helpers import fight_config, mustered_armies, unit_placement_at
+from tests.phase15c_fight_order_helpers import (
+    mustered_armies,
+    plain_charge_config,
+    unit_placement_at,
+)
 from tests.setup_completion_helpers import (
     record_current_battlefield_placements_for_fixture,
     record_primary_turn_start_evidence_for_fixture,
@@ -88,19 +92,7 @@ def _scenario(
 ) -> tuple[LocalGameSession, PlayerDecisionContext, PathWitness]:
     game_id = "pre-roll-charge-flight"
     package = chaos_daemons_cavalcade_2026_11.catalog_package()
-    config = fight_config(
-        game_id=game_id,
-        alpha_unit_ids=("mover",),
-        enemy_unit_ids=("target",),
-        datasheet_id="000002582",
-        model_profile_id="000002582:bloodthirster",
-        model_count=1,
-        alpha_faction_id="chaos-daemons",
-        enemy_faction_id="chaos-daemons",
-        alpha_detachment_ids=("cavalcade-of-chaos", "shadow-legion"),
-        enemy_detachment_ids=("cavalcade-of-chaos", "shadow-legion"),
-        catalog=package.army_catalog,
-    )
+    config = plain_charge_config(game_id, package.army_catalog)
     assert config.mission_setup is not None
     config = replace(
         config,

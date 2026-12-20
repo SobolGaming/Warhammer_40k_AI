@@ -6,6 +6,7 @@ from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.sequencing import SequencingRequirement
 from warhammer40k_core.engine.timing_request_candidates import timing_candidate_for_request
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import (
     SELECT_FACTION_RULE_TURN_END_OPTION_DECISION_TYPE,
     TurnEndRequestContext,
@@ -29,7 +30,10 @@ def candidates(context: TurnEndRequestContext) -> tuple[TimingRuleCandidate, ...
     candidates: list[TimingRuleCandidate] = []
     if type(context) is not TurnEndRequestContext:
         raise GameLifecycleError("Fade to Darkness requires a turn-end request context.")
-    if context.completed_phase is not BattlePhase.FIGHT:
+    if (
+        context.trigger_kind is not TimingTriggerKind.END_PHASE
+        or context.completed_phase is not BattlePhase.FIGHT
+    ):
         return tuple(candidates)
     active_player_id = _active_player_id(context.state)
     for army in _shadow_legion_armies(context.state):

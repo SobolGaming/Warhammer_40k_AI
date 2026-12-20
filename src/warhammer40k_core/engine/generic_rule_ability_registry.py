@@ -73,6 +73,7 @@ from warhammer40k_core.engine.target_restriction_hooks import (
     TargetRestriction,
 )
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import TurnEndRequestContext, TurnEndResultContext
 from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedContext
 from warhammer40k_core.rules.rule_ir import RuleIR
@@ -383,34 +384,14 @@ class GenericRuleShootingUnitSelectedGrantAbility:
     target_unit_id_builder: ShootingUnitSelectedTargetUnitIdBuilder
     context_predicate: ShootingUnitSelectedContextPredicate
     grant_builder: ShootingUnitSelectedGrantBuilder
+    include_formation_grants: bool = False
 
     @property
     def hook_family(self) -> GenericRuleAbilityHookFamily:
         return GenericRuleAbilityHookFamily.SHOOTING_UNIT_SELECTED_GRANT
 
     def __post_init__(self) -> None:
-        _validate_single_descriptor_fields(
-            self.ability_id,
-            coverage_descriptor_id=self.coverage_descriptor_id,
-            source_rule_id=self.source_rule_id,
-            set_validated_values=self._set_validated_identity,
-        )
-        _validate_callable(
-            "Generic shooting selected-unit grant ability hook_id_builder",
-            self.hook_id_builder,
-        )
-        _validate_callable(
-            "Generic shooting selected-unit grant ability target_unit_id_builder",
-            self.target_unit_id_builder,
-        )
-        _validate_callable(
-            "Generic shooting selected-unit grant ability context_predicate",
-            self.context_predicate,
-        )
-        _validate_callable(
-            "Generic shooting selected-unit grant ability grant_builder",
-            self.grant_builder,
-        )
+        _validate_selected_grant(self, "shooting", self._set_validated_identity)
 
     def _set_validated_identity(
         self,
@@ -442,34 +423,14 @@ class GenericRuleFightUnitSelectedGrantAbility:
     target_unit_id_builder: FightUnitSelectedTargetUnitIdBuilder
     context_predicate: FightUnitSelectedContextPredicate
     grant_builder: FightUnitSelectedGrantBuilder
+    include_formation_grants: bool = False
 
     @property
     def hook_family(self) -> GenericRuleAbilityHookFamily:
         return GenericRuleAbilityHookFamily.FIGHT_UNIT_SELECTED_GRANT
 
     def __post_init__(self) -> None:
-        _validate_single_descriptor_fields(
-            self.ability_id,
-            coverage_descriptor_id=self.coverage_descriptor_id,
-            source_rule_id=self.source_rule_id,
-            set_validated_values=self._set_validated_identity,
-        )
-        _validate_callable(
-            "Generic fight selected-unit grant ability hook_id_builder",
-            self.hook_id_builder,
-        )
-        _validate_callable(
-            "Generic fight selected-unit grant ability target_unit_id_builder",
-            self.target_unit_id_builder,
-        )
-        _validate_callable(
-            "Generic fight selected-unit grant ability context_predicate",
-            self.context_predicate,
-        )
-        _validate_callable(
-            "Generic fight selected-unit grant ability grant_builder",
-            self.grant_builder,
-        )
+        _validate_selected_grant(self, "fight", self._set_validated_identity)
 
     def _set_validated_identity(
         self,
@@ -1093,6 +1054,7 @@ class GenericRuleTurnEndAbility:
     hook_id_builder: GenericRuleHookIdBuilder
     candidate_builder: TurnEndCandidateBuilder
     result_builder: TurnEndResultBuilder
+    trigger_kind: TimingTriggerKind = TimingTriggerKind.END_TURN
 
     @property
     def hook_family(self) -> GenericRuleAbilityHookFamily:
@@ -1105,6 +1067,11 @@ class GenericRuleTurnEndAbility:
             source_rule_id=self.source_rule_id,
             set_validated_values=self._set_validated_identity,
         )
+        if type(self.trigger_kind) is not TimingTriggerKind or self.trigger_kind not in (
+            TimingTriggerKind.END_PHASE,
+            TimingTriggerKind.END_TURN,
+        ):
+            raise GameLifecycleError("End rule requires a phase-end or turn-end trigger.")
         _validate_callable("Generic turn-end ability hook_id_builder", self.hook_id_builder)
         _validate_callable("Generic turn-end ability candidate_builder", self.candidate_builder)
         _validate_callable("Generic turn-end ability result_builder", self.result_builder)
@@ -1422,6 +1389,26 @@ def _validate_group_descriptor_fields(
         ),
         source_rule_id=_validate_identifier("source_rule_id", source_rule_id),
     )
+
+
+def _validate_selected_grant(
+    grant: GenericRuleShootingUnitSelectedGrantAbility | GenericRuleFightUnitSelectedGrantAbility,
+    phase: str,
+    setter: _SingleDescriptorIdentitySetter,
+) -> None:
+    if type(grant.include_formation_grants) is not bool:
+        raise GameLifecycleError("Formation grant opt-in must be a bool.")
+    _validate_single_descriptor_fields(
+        grant.ability_id,
+        coverage_descriptor_id=grant.coverage_descriptor_id,
+        source_rule_id=grant.source_rule_id,
+        set_validated_values=setter,
+    )
+    label = f"Generic {phase} selected-unit grant ability"
+    _validate_callable(f"{label} hook_id_builder", grant.hook_id_builder)
+    _validate_callable(f"{label} target_unit_id_builder", grant.target_unit_id_builder)
+    _validate_callable(f"{label} context_predicate", grant.context_predicate)
+    _validate_callable(f"{label} grant_builder", grant.grant_builder)
 
 
 def _validate_callable(field_name: str, value: object) -> None:

@@ -75,14 +75,22 @@ GRANTS = {
 def test_exact_command_source_join() -> None:
     assert (
         sha256(SOURCE).hexdigest()
-        == "ad9f54388a5209e846a088d4d21ecb41abfc516c04b87c5bb79cbd51978338d8"
+        == "670d5574371d45d095f17a728ead27ba430e8a78c58e53f4447202a2c53d9652"
     )
     assert (
         json.loads(SOURCE)["source_catalog"]
         == "8358782503e0cc0c7e16b15de4e3ca6f3e37050b0da0b19d350b6184cb0e36cb"
     )
-    assert len(COMMAND_POLICY.strategic_commander) == len(GRANTS) == 18
-    assert len(COMMAND_POLICY.tactical_leader) == 5
+    assert len(COMMAND_POLICY.strategic_commander) == len(GRANTS) == 19
+    assert set(GRANTS["000001130"]) == {"strategic_commander"}
+    assert set(json.loads(SOURCE)["links"]["000001130"]) == {
+        "faction-app:chaos-daemons:army-rules",
+        "faction-app:chaos-daemons:datasheet:great-unclean-one",
+    }
+    legacy = tuple(row["tactical_leader"] for row in GRANTS.values() if "tactical_leader" in row)
+    assert len(legacy) == 5
+    assert COMMAND_POLICY.tactical_leader[:5] == legacy
+    assert len(COMMAND_POLICY.tactical_leader) == 8
     assert COMMAND_POLICY.tactical_source_rule_id == "gw-11e-december-errata-2026:tactical-leader"
     observations = {o.source_id: o for o in mfm_2026_12.source_audit().observations}
     for sheet, links in json.loads(SOURCE)["links"].items():

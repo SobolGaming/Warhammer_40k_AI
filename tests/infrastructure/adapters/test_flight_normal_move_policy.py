@@ -10,6 +10,8 @@ from typing import cast
 
 import pytest
 
+from tests.formation_setup_helpers import through_formations
+from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.phase15c_fight_order_helpers import fight_config, unit_placement_at
 from tests.setup_completion_helpers import (
     record_current_battlefield_placements_for_fixture,
@@ -36,14 +38,7 @@ from warhammer40k_core.core.ruleset_descriptor import (
     TerrainFeatureKind,
 )
 from warhammer40k_core.core.terrain_display import TerrainDisplayGeometry
-from warhammer40k_core.engine.army_mustering import muster_army
-from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.event_log import validate_json_value
-from warhammer40k_core.engine.game_state import (
-    GameState,
-    SecondaryMissionChoice,
-    SecondaryMissionMode,
-)
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.movement_proposals import (
     MovementProposalPayload,
@@ -127,12 +122,10 @@ def _prefix(*, roof: bool, private_seed: int = 3) -> tuple[LocalGameSession, str
             descriptor_version="stage3-flight-fixture",
         ),
     )
-    armies = tuple(
-        muster_army(
-            catalog=config.army_catalog, request=muster, model_geometries=config.model_geometries
-        )
-        for muster in config.army_muster_requests
-    )
+    prefix = through_formations(config)
+    state = prefix.state
+    assert state is not None
+    armies = tuple(state.army_definitions)
     battlefield = create_deterministic_battlefield_scenario(
         battlefield_id=f"{game_id}-board",
         armies=armies,
@@ -140,28 +133,20 @@ def _prefix(*, roof: bool, private_seed: int = 3) -> tuple[LocalGameSession, str
         battlefield_depth_inches=mission.battlefield_depth_inches,
     ).battlefield_state
     battlefield = replace(battlefield, terrain_features=terrain)
-    state = GameState.from_config(config)
     for army, poses in zip(armies, ((START, Pose.at(10, 35)), (Pose.at(45, 30),)), strict=True):
-        state.record_army_definition(army)
         for unit, pose in zip(army.units, poses, strict=True):
             battlefield = battlefield.with_unit_placement(
                 unit_placement_at(
                     unit, army_id=army.army_id, player_id=army.player_id, poses=(pose,)
                 )
             )
-    state.record_battlefield_state(battlefield)
+    state.replace_battlefield_state(battlefield)
     state.stage = GameLifecycleStage.BATTLE
     state.setup_step_index = None
     state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.MOVEMENT)
     state.battle_round = 1
     state.active_player_id = ACTOR
-    for player in state.player_ids:
-        state.record_secondary_mission_choice(
-            SecondaryMissionChoice(
-                player, SecondaryMissionMode.FIXED, ("assassination", "bring-it-down")
-            )
-        )
-    decisions = DecisionController()
+    decisions = prefix.decision_controller
     record_current_battlefield_placements_for_fixture(state, decisions=decisions)
     record_primary_turn_start_evidence_for_fixture(state, decisions=decisions)
     lifecycle = GameLifecycle.from_payload(
@@ -173,7 +158,7 @@ def _prefix(*, roof: bool, private_seed: int = 3) -> tuple[LocalGameSession, str
             "reaction_queue": {"frames": []},
         }
     )
-    session = LocalGameSession(lifecycle)
+    session = session_from_casualty_checkpoint(lifecycle)
     session.advance_until_decision_or_terminal()
     mover = armies[0].units[0]
     request = _context(session).request

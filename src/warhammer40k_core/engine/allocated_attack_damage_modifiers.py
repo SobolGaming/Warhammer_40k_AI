@@ -4,6 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.core.modifiers import RollModifierOperation
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.core.weapon_profiles import WeaponProfile
 from warhammer40k_core.engine.attack_gathering_dependencies import (
@@ -61,11 +62,24 @@ class AllocatedAttackDamageModifierBinding:
     source_id: str
     handler: AllocatedAttackDamageModifierHandler
     gathering_dependency: AttackGatheringDependency = AttackGatheringDependency.UNKNOWN
+    operation: RollModifierOperation = RollModifierOperation.ADD
+    fixed_divisor: int | None = None
 
     def __post_init__(self) -> None:
         validate_gathering_dependency(self.gathering_dependency)
+        if type(self.operation) is not RollModifierOperation or self.operation not in (
+            RollModifierOperation.ADD,
+            RollModifierOperation.DIVIDE,
+        ):
+            raise GameLifecycleError("Allocated Damage requires typed addition or division.")
         _validate_identifier("allocated-attack Damage modifier_id", self.modifier_id)
         _validate_identifier("allocated-attack Damage source_id", self.source_id)
+        if self.fixed_divisor is not None and (
+            self.operation is not RollModifierOperation.DIVIDE
+            or type(self.fixed_divisor) is not int
+            or self.fixed_divisor <= 1
+        ):
+            raise GameLifecycleError("A fixed Damage divisor requires a positive divisive binding.")
         if not callable(self.handler):
             raise GameLifecycleError("Allocated-attack Damage handler must be callable.")
 

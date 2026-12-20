@@ -10,7 +10,7 @@ from typing import cast
 import pytest
 
 from tests.generic_modifier_helpers import generic_effect
-from tests.phase15c_fight_order_helpers import fight_config, unit_placement_at
+from tests.phase15c_fight_order_helpers import fight_config, plain_cavalcade, unit_placement_at
 from tests.setup_completion_helpers import (
     record_current_battlefield_placements_for_fixture,
     record_primary_turn_start_evidence_for_fixture,
@@ -78,8 +78,8 @@ def _shooting_session(
             model_count=1,
             alpha_faction_id="chaos-daemons",
             enemy_faction_id="chaos-daemons",
-            alpha_detachment_ids=("cavalcade-of-chaos", "shadow-legion"),
-            enemy_detachment_ids=("cavalcade-of-chaos", "shadow-legion"),
+            alpha_detachment_ids=("cavalcade-of-chaos",),
+            enemy_detachment_ids=("cavalcade-of-chaos",),
             catalog=package.army_catalog,
         ),
         model_geometries=package.model_geometries,
@@ -87,6 +87,7 @@ def _shooting_session(
             descriptor_version="stage3-shooting-profile-fixture",
         ),
     )
+    config = plain_cavalcade(config)
     armies = tuple(
         muster_army(
             catalog=config.army_catalog, request=request, model_geometries=config.model_geometries

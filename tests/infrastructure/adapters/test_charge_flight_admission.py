@@ -10,7 +10,7 @@ from math import isclose
 import pytest
 
 from tests.charge_distance_helpers import add_modifier
-from tests.phase15c_fight_order_helpers import fight_config, fight_lifecycle
+from tests.phase15c_fight_order_helpers import fight_lifecycle, plain_charge_config
 from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.ai import charge_flight_admission
@@ -49,19 +49,7 @@ def _fixture(
 ) -> LocalGameSession:
     game_id = "pre-roll-charge-flight"
     package = chaos_daemons_cavalcade_2026_11.catalog_package()
-    config = fight_config(
-        game_id=game_id,
-        alpha_unit_ids=("mover",),
-        enemy_unit_ids=("target",),
-        datasheet_id="000002582",
-        model_profile_id="000002582:bloodthirster",
-        model_count=1,
-        alpha_faction_id="chaos-daemons",
-        enemy_faction_id="chaos-daemons",
-        alpha_detachment_ids=("cavalcade-of-chaos", "shadow-legion"),
-        enemy_detachment_ids=("cavalcade-of-chaos", "shadow-legion"),
-        catalog=package.army_catalog,
-    )
+    config = plain_charge_config(game_id, package.army_catalog)
     descriptor = RulesetDescriptor.warhammer_40000_eleventh_chapter_approved_2026_27(
         descriptor_version="pre-roll-charge-flight-fixture",
     )

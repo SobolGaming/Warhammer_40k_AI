@@ -400,6 +400,10 @@ def test_phase_stratagem_viewer_submission_and_replay(
         seed=seed,
         detachment_id_by_faction={"chaos-daemons": detachment_id},
     )
+    if stratagem_id == CHANNELLED_WRATH_STRATAGEM_ID:
+        from tests.formation_setup_helpers import with_formations
+
+        battle = with_formations(battle)
     if phase is BattlePhase.FIGHT:
         # The two three-model units start in Engagement Range without overlapping bases.
         locate(battle, enemy_unit_id, tuple(Pose.at(x, enemy_y) for x in (10.0, 12.5, 15.0)))
@@ -414,6 +418,10 @@ def test_phase_stratagem_viewer_submission_and_replay(
         cap_exempt=True,
     )
     anchor(battle)
+    if stratagem_id == CHANNELLED_WRATH_STRATAGEM_ID:
+        from tests.order130_helpers import session_from_casualty_checkpoint
+
+        battle.session = session_from_casualty_checkpoint(battle.session.lifecycle)
     initial_offer = (
         decline_moves(battle.session, limit=3)
         if phase is BattlePhase.FIGHT

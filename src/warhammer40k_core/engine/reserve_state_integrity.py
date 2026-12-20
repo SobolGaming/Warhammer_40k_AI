@@ -3,17 +3,23 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import cast
 
+from warhammer40k_core.engine import reserve_declarations as rd
+from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.event_log import EventRecord
-from warhammer40k_core.engine.game_state import GameState
-from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.game_state import GameConfig, GameState
+from warhammer40k_core.engine.list_validation import battle_size_mustering_policy
+from warhammer40k_core.engine.phase import GameLifecycleError, SetupStep
 from warhammer40k_core.engine.reserve_arrival_requirements import (
     reposition_destruction_policy,
 )
 from warhammer40k_core.engine.reserves import (
+    DeepStrikeSetupDeclaration,
+    ReserveKind,
     ReserveOrigin,
     ReserveState,
     ReserveStatePayload,
     ReserveStatus,
+    StrategicReserveDeclaration,
 )
 from warhammer40k_core.engine.rules_units import rules_unit_view_from_armies
 
@@ -118,8 +124,145 @@ def validate_reserve_state_consistency(*, state: GameState) -> None:
             raise GameLifecycleError("destroyed reserve models must be removed.")
 
 
+def _validate_declaration_receipt(
+    *,
+    state: GameState,
+    config: GameConfig,
+    record: DecisionRecord,
+    events: tuple[EventRecord, ...],
+    index: int,
+    reserve: ReserveState,
+) -> None:
+    """Bind a setup declaration to its accepted finite option, never the current board."""
+    request, result = record.request, record.result
+    if (
+        index < 2
+        or events[index - 2].event_type != "decision_requested"
+        or events[index - 2].payload != request.to_payload()
+        or events[index - 1].event_type != "decision_recorded"
+        or events[index - 1].payload != record.to_payload()
+    ):
+        raise GameLifecycleError("Initial reserve declaration evidence drift: decision order.")
+    try:
+        choice = rd.ReserveDeclarationSelection.from_payload(
+            cast(rd.ReserveDeclarationSelectionPayload, result.payload)
+        )
+    except (KeyError, ValueError, TypeError) as exc:
+        raise GameLifecycleError("Invalid reserve declaration selection.") from exc
+    player, unit = reserve.player_id, reserve.unit_instance_id
+    army = state.army_definition_for_player(player)
+    if army is None:
+        raise GameLifecycleError("Reserve declaration owner is missing.")
+    limit = battle_size_mustering_policy(army.battle_size).points_limit // 2
+    prompt = rd.ReserveDeclarationRequest(
+        request_id=request.request_id,
+        actor_id=player,
+        game_id=state.game_id,
+        player_id=player,
+        ruleset_descriptor_hash=config.ruleset_descriptor.descriptor_hash,
+        strategic_reserves_points_limit=limit,
+        current_strategic_reserves_points=choice.current_strategic_reserves_points,
+        available_declaration_count=len(request.options) - 1,
+    )
+    if (
+        request != prompt.to_decision_request(request.options)
+        or choice.action_kind is not rd.ReserveDeclarationAction.DECLARE_RESERVE
+        or choice.player_id != player
+        or choice.game_id != state.game_id
+        or choice.ruleset_descriptor_hash != prompt.ruleset_descriptor_hash
+        or choice.strategic_reserves_points_limit != limit
+        or choice.reserve_origin is not ReserveOrigin.DECLARE_BATTLE_FORMATIONS
+        or choice.reserve_kind is not reserve.reserve_kind
+        or choice.unit_instance_id != unit
+        or choice.points_contribution != reserve.points_contribution
+        or choice.points_after_declaration
+        != (choice.current_strategic_reserves_points + choice.points_contribution)
+        or choice.points_after_declaration > limit
+        or choice.to_payload() != result.payload
+        or result.selected_option_id != f"declare_{reserve.reserve_kind.value}:{unit}"
+    ):
+        raise GameLifecycleError("Initial reserve declaration evidence drift: accepted choice.")
+
+    # Casualties may have dissolved the original formation since declaration.
+    components = next(
+        (
+            start.component_unit_instance_ids
+            for start in state.starting_attached_unit_records
+            if start.player_id == player and start.attached_unit_instance_id == unit
+        ),
+        (unit,),
+    )
+    step = SetupStep.DECLARE_BATTLE_FORMATIONS.value
+    declaration: StrategicReserveDeclaration | DeepStrikeSetupDeclaration
+    if choice.reserve_kind is ReserveKind.STRATEGIC_RESERVES:
+        prices = {row.unit_instance_id: row for row in config.reserve_unit_points}
+        cargo = choice.embarked_unit_instance_ids
+        if (
+            any(key not in prices for key in (*components, *cargo))
+            or choice.unit_points != sum(prices[key].points for key in components)
+            or choice.embarked_unit_points != sum(prices[key].points for key in cargo)
+            or choice.source_ids != tuple(sorted({prices[key].source_id for key in components}))
+            or choice.source_rule_id != rd.STRATEGIC_RESERVES_SOURCE_RULE_ID
+        ):
+            raise GameLifecycleError("Initial reserve declaration evidence drift: pricing.")
+        declaration = StrategicReserveDeclaration(
+            player_id=player,
+            unit_instance_id=unit,
+            reserve_origin=ReserveOrigin.DECLARE_BATTLE_FORMATIONS,
+            declared_during_step=step,
+            unit_points=choice.unit_points,
+            embarked_unit_points=choice.embarked_unit_points,
+            points_limit=limit,
+            source_rule_id=rd.STRATEGIC_RESERVES_SOURCE_RULE_ID,
+            has_fortification_keyword=False,
+            embarked_unit_instance_ids=cargo,
+        )
+    elif choice.reserve_kind is ReserveKind.DEEP_STRIKE:
+        if (
+            choice.source_rule_id != rd.DEEP_STRIKE_SOURCE_RULE_ID
+            or choice.unit_points
+            or choice.embarked_unit_points
+            or choice.points_contribution
+            or choice.embarked_unit_instance_ids
+        ):
+            raise GameLifecycleError("Initial reserve declaration evidence drift: Deep Strike.")
+        declaration = DeepStrikeSetupDeclaration(
+            player_id=player,
+            unit_instance_id=unit,
+            reserve_origin=ReserveOrigin.DECLARE_BATTLE_FORMATIONS,
+            declared_during_step=step,
+            points_contribution=0,
+            source_rule_id=rd.DEEP_STRIKE_SOURCE_RULE_ID,
+            has_deep_strike_keyword=True,
+        )
+    else:
+        raise GameLifecycleError("Unsupported reserve declaration kind.")
+    expected = declaration.to_reserve_state(
+        destruction_deadline_policy=reserve.destruction_deadline_policy
+    )
+    if events[index].payload != {
+        "game_id": state.game_id,
+        "setup_step": step,
+        "player_id": player,
+        "unit_instance_id": unit,
+        "component_unit_instance_ids": list(components),
+        "reserve_kind": expected.reserve_kind.value,
+        "reserve_origin": expected.reserve_origin.value,
+        "declaration": declaration.to_payload(),
+        "reserve_state": expected.to_payload(),
+        "source_decision_record_id": record.record_id,
+        "source_decision_request_id": request.request_id,
+        "source_decision_result_id": result.result_id,
+        "secret": True,
+        "visibility_source": step,
+    }:
+        raise GameLifecycleError("Initial reserve declaration evidence drift: receipt.")
+
+
 def validate_initial_reserve_destruction_policy_authority(
     *,
+    config: GameConfig | None,
+    decision_records: tuple[DecisionRecord, ...],
     state: GameState,
     event_records: tuple[EventRecord, ...],
 ) -> None:
@@ -142,7 +285,13 @@ def validate_initial_reserve_destruction_policy_authority(
         )
 
     source_states_by_identity: dict[tuple[str, str], ReserveState] = {}
-    for event in event_records:
+    declarations = iter(
+        record
+        for record in decision_records
+        if record.request.decision_type == rd.SELECT_RESERVE_DECLARATION_DECISION_TYPE
+        and record.result.selected_option_id != rd.COMPLETE_RESERVE_DECLARATIONS_OPTION_ID
+    )
+    for index, event in enumerate(event_records):
         if event.event_type not in _INITIAL_RESERVE_SOURCE_EVENT_TYPES:
             continue
         if not isinstance(event.payload, dict):
@@ -165,7 +314,27 @@ def validate_initial_reserve_destruction_policy_authority(
             or identity in source_states_by_identity
         ):
             raise GameLifecycleError("Initial reserve declaration evidence drift.")
+        # A four-field legacy event is structural only. It neither consumes an
+        # accepted choice nor substitutes for a missing finite-option receipt.
+        if (
+            config is not None
+            and event.event_type == "reserve_unit_declared"
+            and set(event.payload) != {"game_id", "player_id", "unit_instance_id", "reserve_state"}
+        ):
+            record = next(declarations, None)
+            if record is None:
+                raise GameLifecycleError("Initial reserve declaration evidence drift: no decision.")
+            _validate_declaration_receipt(
+                state=state,
+                config=config,
+                record=record,
+                events=event_records,
+                index=index,
+                reserve=source_state,
+            )
         source_states_by_identity[identity] = source_state
+    if config is not None and next(declarations, None) is not None:
+        raise GameLifecycleError("Initial reserve declaration evidence drift: missing receipt.")
 
     consumed_source_identities = _initial_source_identities_with_arrival(
         state=state,

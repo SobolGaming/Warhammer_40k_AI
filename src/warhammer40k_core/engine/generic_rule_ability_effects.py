@@ -48,6 +48,7 @@ def generic_rule_ability_effects_for_unit(
     source: GenericRuleAbilitySource,
     unit_instance_id: str,
     ability: str,
+    include_formation_grants: bool = False,
     native_stratagem_execution: bool = False,
 ) -> tuple[PersistingEffect, ...]:
     if type(state) is not GameState:
@@ -58,6 +59,12 @@ def generic_rule_ability_effects_for_unit(
     requested_ability = _validate_identifier("ability", ability)
     rules_unit = rules_unit_view_by_id(state=state, unit_instance_id=requested_unit_id)
     matches: list[PersistingEffect] = []
+    if include_formation_grants and rules_unit.is_attached_rules_unit:
+        if native_stratagem_execution or requested_unit_id != rules_unit.unit_instance_id:
+            return ()
+        return _attached_formation_grants(
+            state=state, source=source, rules_unit=rules_unit, ability=requested_ability
+        )
     for effect in state.persisting_effects_for_unit(rules_unit.unit_instance_id):
         if not _generic_rule_effect_grants_ability(
             effect=effect,
@@ -395,3 +402,85 @@ def _canonical_keyword(value: str) -> str:
 
 
 _validate_identifier = IdentifierValidator(GameLifecycleError)
+
+
+def _attached_formation_grants(
+    *, state: GameState, source: GenericRuleAbilitySource, rules_unit: RulesUnitView, ability: str
+) -> tuple[PersistingEffect, ...]:
+    """Resolve only the setup slot for this ability, retaining the logical actor."""
+    from warhammer40k_core.engine.generic_detachment_rule_effects import (
+        formation_grant_effect_id,
+        formation_grant_matches,
+    )
+
+    formation = rules_unit.attached_unit
+    if (
+        formation is None
+        or len(rules_unit.living_components) < 2
+        or not any(c.role == "bodyguard" for c in rules_unit.living_components)
+    ):
+        return ()
+    components = rules_unit.component_unit_instance_ids
+    if (
+        formation.attached_unit_instance_id != rules_unit.unit_instance_id
+        or set(formation.component_unit_instance_ids) != set(components)
+        or len(set(components)) != len(components)
+        or len(components) != len(formation.component_unit_instance_ids)
+    ):
+        raise GameLifecycleError("Attached formation grant membership drift.")
+    army = generic_rule_army_for_player(state=state, player_id=rules_unit.owner_player_id)
+    if not generic_rule_army_uses_record(army=army, source=source):
+        return ()
+    clauses = tuple(
+        clause.clause_id
+        for clause in source.rule_ir.clauses
+        for item in clause.effects
+        if item.kind is RuleEffectKind.GRANT_ABILITY
+        and parameter_payload(item.parameters).get("ability") == ability
+    )
+    if len(clauses) != 1:
+        raise GameLifecycleError("Attached grant requires one source clause.")
+    (clause_id,) = clauses
+    slot = formation_grant_effect_id(
+        record=source.record,
+        rule_ir=source.rule_ir,
+        player_id=army.player_id,
+        clause_id=clause_id,
+    )
+    # The inventory has no id index. Only exact slots and overlapping copies of
+    # this source are candidates. Never decode unrelated payloads as this ability.
+    candidate = None
+    for effect in state.persisting_effects:
+        if effect.effect_id != slot:
+            if (
+                effect.source_rule_id == source.rule_ir.source_id
+                and effect.owner_player_id == army.player_id
+                and isinstance(effect.effect_payload, dict)
+                and effect.effect_payload.get("clause_id") == clause_id
+                and not set(components).isdisjoint(effect.target_unit_instance_ids)
+            ):
+                raise GameLifecycleError("Attached setup grant identifier drift.")
+            continue
+        if candidate is not None:
+            raise GameLifecycleError("Duplicate attached setup grant.")
+        candidate = effect
+    if candidate is None:
+        return ()
+    if not formation_grant_matches(
+        game_id=state.game_id,
+        army=army,
+        component_ids=components,
+        record=source.record,
+        rule_ir=source.rule_ir,
+        effect=candidate,
+    ):
+        raise GameLifecycleError("Attached formation grant authority differs from setup.")
+    if not _generic_rule_effect_grants_ability(
+        effect=candidate,
+        source=source,
+        rules_unit=rules_unit,
+        ability=ability,
+        native_stratagem_execution=False,
+    ):
+        return ()
+    return (candidate,)

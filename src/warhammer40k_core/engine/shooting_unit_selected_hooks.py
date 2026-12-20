@@ -13,6 +13,7 @@ from warhammer40k_core.engine.unit_grant_preparation import UnitGrantPreparation
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.unit_grant_preparation import LeadershipPermissionProvider
 
 
 class ShootingUnitSelectedEffectGrantPayload(TypedDict):
@@ -152,6 +153,7 @@ class ShootingUnitSelectedGrant:
     unit_effect_expiration: str | None = None
 
     preparation: UnitGrantPreparation | None = None
+    leadership_permissions: LeadershipPermissionProvider | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -216,8 +218,11 @@ class ShootingUnitSelectedHookBinding:
     hook_id: str
     source_id: str
     handler: ShootingUnitSelectedHandler
+    applies_out_of_phase: bool = False
 
     def __post_init__(self) -> None:
+        if type(self.applies_out_of_phase) is not bool:
+            raise GameLifecycleError("Shooter selection timing must be explicit.")
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
         if not callable(self.handler):

@@ -6,7 +6,7 @@ from importlib.resources import files
 
 from warhammer40k_core.core.datasheet import DatasheetAbilityDescriptor
 
-EXPECTED_SHA256 = "ad9f54388a5209e846a088d4d21ecb41abfc516c04b87c5bb79cbd51978338d8"
+EXPECTED_SHA256 = "670d5574371d45d095f17a728ead27ba430e8a78c58e53f4447202a2c53d9652"
 
 
 def _descriptors() -> tuple[
@@ -25,7 +25,7 @@ def _descriptors() -> tuple[
         tuple(DatasheetAbilityDescriptor.from_payload(row["strategic_commander"]) for row in rows),
         tuple(
             DatasheetAbilityDescriptor.from_payload(row["tactical_leader"])
-            for row in rows
+            for row in (*rows, *source["allied_tactical_leaders"].values())
             if "tactical_leader" in row
         ),
         source["tactical_source_rule_id"],

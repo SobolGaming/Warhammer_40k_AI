@@ -3831,10 +3831,21 @@ def catalog_roll_reroll_permissions(
     roll_type: str,
     timing_window: str,
 ) -> tuple[RerollPermission, ...]:
+    from warhammer40k_core.engine.catalog_conditional_leader_abilities import (
+        conditional_leading_reroll_roll_type,
+    )
+
     permissions: list[RerollPermission] = []
     for record in records:
         for clause in _clauses_from_record(record):
-            if not _clause_targets_roll_reroll_unit(clause):
+            if not _st.clause_targets_roll_reroll_unit(clause):
+                continue
+            # These grants depend on a living leader and Bodyguard. A component
+            # lookup has no relationship authority, even for a solo Character.
+            if (
+                roll_type in {"advance_roll", "charge_roll"}
+                and conditional_leading_reroll_roll_type(clause) == roll_type
+            ):
                 continue
             for effect_index, effect in enumerate(clause.effects):
                 if not _effect_is_roll_reroll_permission(
@@ -4012,7 +4023,7 @@ def catalog_rule_ir_consumers_for_clause(clause: RuleClause) -> tuple[str, ...]:
             if modifier_consumer_id == CATALOG_IR_DESPERATE_ESCAPE_ROLL_MODIFIER_CONSUMER_ID:
                 consumer_ids.add(modifier_consumer_id)
     if not _clause_targets_this_unit(clause):
-        if _clause_targets_roll_reroll_unit(clause):
+        if _st.clause_targets_roll_reroll_unit(clause):
             for effect in clause.effects:
                 reroll_consumer_id = _roll_reroll_consumer_id_for_effect(effect)
                 if reroll_consumer_id is not None:
@@ -4824,30 +4835,6 @@ def _clause_targets_attacker_status_unit(clause: RuleClause) -> bool:
     }
 
 
-def _clause_targets_roll_reroll_unit(clause: RuleClause) -> bool:
-    if _clause_targets_this_unit(clause):
-        return True
-    if type(clause) is not RuleClause:
-        raise GameLifecycleError("Catalog rule consumer requires RuleClause values.")
-    if _clause_targets_this_model(clause):
-        return True
-    return (
-        clause.target is not None
-        and clause.target.kind is RuleTargetKind.SELECTED_UNIT
-        and _clause_has_leading_unit_relationship(clause)
-    )
-
-
-def _clause_has_leading_unit_relationship(clause: RuleClause) -> bool:
-    if type(clause) is not RuleClause:
-        raise GameLifecycleError("Catalog rule consumer requires RuleClause values.")
-    return any(
-        condition.kind is RuleConditionKind.TARGET_CONSTRAINT
-        and parameter_payload(condition.parameters).get("relationship") == "this_model_leading_unit"
-        for condition in clause.conditions
-    )
-
-
 def _clause_is_structured_wound_reroll_clause(clause: RuleClause) -> bool:
     if type(clause) is not RuleClause:
         raise GameLifecycleError("Catalog rule consumer requires RuleClause values.")
@@ -5117,7 +5104,7 @@ def _clause_targets_weapon_keyword_grant_unit(clause: RuleClause) -> bool:
     return _clause_targets_this_unit(clause) or (
         clause.target is not None
         and clause.target.kind is RuleTargetKind.SELECTED_UNIT
-        and _clause_has_leading_unit_relationship(clause)
+        and _st.clause_has_leading_unit_relationship(clause)
     )
 
 
@@ -5557,7 +5544,7 @@ def _catalog_weapon_keyword_grant_from_effect(
             source_rule_id=record.definition.source_id,
         ),
         source_unit_instance_id=unit.unit_instance_id,
-        requires_source_leading=_clause_has_leading_unit_relationship(clause),
+        requires_source_leading=_st.clause_has_leading_unit_relationship(clause),
     )
 
 
@@ -6179,7 +6166,7 @@ def _has_advance_eligibility_records(
     return any(
         _record_can_grant_advance_eligibility(record, ability=requested_ability)
         for index in ability_indexes_by_player_id.values()
-        for record in index.all_records()
+        for record in index.records_for(TimingTriggerKind.PASSIVE_QUERY)
     )
 
 

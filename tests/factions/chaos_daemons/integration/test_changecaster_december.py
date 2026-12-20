@@ -1,0 +1,263 @@
+"""Changecaster, v1008. Real phase decisions after the compact formation checkpoint."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+
+from tests.factions.chaos_daemons.december_formation import formation_model_scene, formation_session
+from tests.factions.chaos_daemons.december_game import december_config, events, exact_restore
+from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
+from tests.support.section02_consumers import payload_object
+from tests.support.section04_fixtures import (
+    choose,
+    declare_shooting,
+    pending,
+    shooting_request,
+    weapon_rows,
+)
+from tests.support.section11_fixtures import begin
+from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.core.weapon_profiles import WeaponKeyword
+from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
+from warhammer40k_core.engine.catalog_selected_target_effects import (
+    SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_DECISION_TYPE as CHOICE,
+)
+from warhammer40k_core.engine.decision_request import DecisionRequest
+from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.lifecycle import GameLifecycle
+from warhammer40k_core.engine.phase import BattlePhase
+from warhammer40k_core.engine.player_army_list import (
+    PlayerArmyListUnitPayload,
+    army_muster_request_from_player_army_list,
+    player_army_list_from_json_bytes,
+)
+from warhammer40k_core.engine.replay import ReplayRunner
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
+from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    chaos_daemons_sources_v1008 as sources,
+)
+
+BASE: dict[str, object] = {
+    "artifact_schema": "core-v2-player-army-list-v2-model-bearers",
+    "battle_size": "strike_force",
+    "dedicated_transport_manifests": [],
+    "enhancement_assignments": [],
+    "faction_id": "chaos-daemons",
+    "provenance": {
+        "app_version": "v2.9.0 (7)",
+        "data_version": "v1,008",
+        "points_source_package_id": "gw-11e-mfm-2026-12",
+        "source_format": "derived-test-roster-v1008",
+    },
+}
+
+STORM = "40k-app:v1008:chaos-daemons:changecaster:000001462:storm-of-mutating-sorcery"
+FIREBALL = "000001462:arcane-fireball:1"
+FLAMES = "000002583:coruscating-blue-flames:1"
+
+
+def _config(attached: bool) -> GameConfig:
+    cfg = december_config()
+    assert not cfg.allow_legacy_non_strict_rosters
+    entries = (
+        (("leader", "000001462", 60), ("guard", "000002583", 115)),
+        (("anchor", "000001148", 390), ("infantry", "000001142", 90)),
+    )
+    reqs: list[ArmyMusterRequest] = []
+    for idx, (det, disp, items) in enumerate(
+        zip(
+            ("daemonic-incursion", "shadow-legion"),
+            ("take-and-hold", "purge-the-foe"),
+            entries,
+            strict=True,
+        )
+    ):
+        pid = cfg.player_ids[idx]
+        aid = f"storm-{idx}"
+        units: list[PlayerArmyListUnitPayload] = []
+        for key, did, pts in items:
+            ds = cfg.army_catalog.datasheet_by_id(did)
+            units.append(
+                {
+                    "declared_points": pts,
+                    "selection": {
+                        "datasheet_id": did,
+                        "unit_selection_id": key,
+                        "mustering_option_selections": [],
+                        "wargear_selections": [],
+                        "model_profile_selections": [
+                            {"model_profile_id": p.model_profile_id, "model_count": k.min_models}
+                            for p, k in zip(ds.model_profiles, ds.composition, strict=True)
+                        ],
+                    },
+                }
+            )
+        lead = units[0]["selection"]
+        raw: dict[str, object] = {
+            **BASE,
+            "name": aid,
+            "army_list_id": aid,
+            "force_disposition_id": disp,
+            "attachment_declarations": [
+                {"bodyguard_unit_selection_id": "guard", "source_unit_selection_id": "leader"}
+            ]
+            if attached and not idx
+            else [],
+            "detachment_selection": {
+                "detachment_ids": [det],
+                "enhancement_ids": [],
+                "faction_id": "chaos-daemons",
+                "stratagem_ids": [],
+            },
+            "units": units,
+            "declared_total_points": sum(u["declared_points"] for u in units),
+            "warlord_selection": {
+                "model_index": 1,
+                "unit_selection_id": lead["unit_selection_id"],
+                "model_profile_id": lead["model_profile_selections"][0]["model_profile_id"],
+                "source_id": f"player-army-list:{aid}:warlord",
+            },
+        }
+        reqs.append(
+            army_muster_request_from_player_army_list(
+                catalog=cfg.army_catalog,
+                army_list=player_army_list_from_json_bytes(json.dumps(raw).encode()),
+                army_id=aid,
+                player_id=pid,
+            )
+        )
+    return replace(cfg, army_muster_requests=tuple(reqs))
+
+
+def _formation(attached: bool) -> GameLifecycle:
+    cfg = _config(attached)
+    page = (
+        sources.source_package(sources.BOUNDED_ID)
+        .source_catalog.source_text_by_id("faction-app:chaos-daemons:datasheet:changecaster")
+        .raw_text
+    )
+    ds = cfg.army_catalog.datasheet_by_id("000001462")
+    abilities = [a for a in ds.abilities if a.ability_id.startswith(ds.datasheet_id + ":")]
+    assert len(abilities) == 2
+    assert all(a.effect_description in page for a in abilities)
+    poses = {
+        "leader": (Pose.at(12.1, 3),),
+        "guard": tuple(Pose.at(13.8 + 1.2 * (i % 5), 2 + 1.3 * (i // 5)) for i in range(10)),
+        "anchor": (Pose.at(30, 5.25),),
+        "infantry": tuple(Pose.at(23 + 1.5 * (i % 5), 2 + 1.5 * (i // 5)) for i in range(10)),
+    }
+    life, us = formation_model_scene(
+        config=cfg, poses=poses, battle_phase=BattlePhase.SHOOTING, turn_player_id="player-a"
+    )
+
+    assert {a.source_id for a in abilities} == {
+        STORM,
+        STORM.removesuffix("storm-of-mutating-sorcery") + "changecaster",
+    }
+    state = life.state
+    assert state is not None
+    model = us["guard"].own_models[0]
+    (weapon,) = (
+        p
+        for g in cfg.army_catalog.wargear
+        if g.wargear_id in model.wargear_ids
+        for p in g.weapon_profiles
+        if p.profile_id == FLAMES
+    )
+    assert WeaponKeyword.SUSTAINED_HITS not in weapon.keywords
+    actor = rules_unit_view_by_id(state=state, unit_instance_id=us["guard"].unit_instance_id)
+    modified = runtime_content_bundle(life).runtime_modifier_registry.modified_weapon_profile(
+        WeaponProfileModifierContext(
+            state=state,
+            source_phase=BattlePhase.SHOOTING,
+            attacking_unit_instance_id=actor.unit_instance_id,
+            attacker_model_instance_id=model.model_instance_id,
+            target_unit_instance_id=us["infantry"].unit_instance_id,
+            weapon_profile=weapon,
+        )
+    )
+    assert (WeaponKeyword.SUSTAINED_HITS in modified.keywords) is attached
+    return life
+
+
+def _advance(s: LocalGameSession, q: DecisionRequest) -> None:
+    preference = {
+        "continue_to_shooting",
+        "decline",
+        "keep",
+        "keep_all_modifiers",
+        "keep-all-modifiers",
+        "keep-all-rerolls",
+    }
+    assert q.options
+    choose(
+        s,
+        q,
+        next((o.option_id for o in q.options if o.option_id in preference), q.options[0].option_id),
+    )
+
+
+def _shoot(life: GameLifecycle, *, bearer: bool, target: str) -> None:
+    session = formation_session(life)
+    q = begin(session)
+    for _ in range(10):
+        if q.decision_type == "select_shooting_unit":
+            break
+        _advance(session, q)
+        q = pending(session)
+    state = life.state
+    assert state is not None
+    guard = rules_unit_view_by_id(state=state, unit_instance_id="storm-0:guard").unit_instance_id
+    q = shooting_request(session, guard)
+    profile = FIREBALL if bearer else FLAMES
+    count = 1 if bearer else 2
+    selected = [i for i in weapon_rows(q) if i["weapon_profile_id"] == profile][:count]
+    assert len(selected) == count
+    declare_shooting(session, q, selected, [target] * count)
+    for _ in range(80):
+        q = pending(session)
+        if q.decision_type in (CHOICE, "select_shooting_unit", "select_charging_unit"):
+            break
+        _advance(session, q)
+    else:
+        raise AssertionError("Shooting did not resolve")
+    steps = [payload_object(e.payload) for e in events(life, "attack_sequence_step")]
+    hits = [payload_object(step["payload"]) for step in steps if step["step"] == "hit"]
+    assert any(h["successful"] for h in hits)
+    if not bearer or target != "storm-1:infantry":
+        assert q.decision_type != CHOICE
+        assert not events(life, "catalog_post_shoot_hit_target_effect_requested")
+        assert not events(life, "battle_shock_test_resolved")
+        if not bearer:
+            critical = [h for h in hits if h["critical"]]
+            assert critical
+            assert all(h["generated_hits"] == 2 for h in critical)
+        return
+    assert q.decision_type == CHOICE
+    assert payload_object(q.payload)["available_target_unit_instance_ids"] == [target]
+    assert exact_restore(life).pending_decision_request() == q
+    (option,) = q.options
+    choose(session, q, option.option_id)
+    (shock,) = events(life, "battle_shock_test_resolved")
+    evidence = payload_object(shock.payload)
+    assert evidence["target_unit_instance_id"] == target
+    assert evidence["selection_clause_id"] == f"{STORM}:clause:001"
+    assert evidence["effect_clause_id"] == f"{STORM}:clause:002"
+    exact_restore(life)
+    stats = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="changecaster-storm-native")
+    ).run()
+    assert stats.reproduced_exactly
+
+
+def test_unled_blue_horrors_have_no_changecaster_grant() -> None:
+    _formation(False)
+
+
+def test_storm_requires_the_bearer_to_hit_infantry() -> None:
+    start = _formation(True).to_payload()
+    for bearer, target in ((True, "infantry"), (False, "infantry"), (True, "anchor")):
+        _shoot(GameLifecycle.from_payload(start), bearer=bearer, target="storm-1:" + target)

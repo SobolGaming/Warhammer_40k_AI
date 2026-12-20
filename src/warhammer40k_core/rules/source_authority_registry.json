@@ -3001,6 +3001,206 @@
           "row_id": "faction-app:world-eaters:datasheet:helbrute:app-data-1008",
           "source_observation_sha256": "e7c1df99f158155d727c3b42b319891b56290a93b45074c1afa60551d071d415",
           "source_url": "https://www.40k.app/1008/factions/world-eaters/units/helbrute"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:20:52.054Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:dark-apostle:app-data-1008",
+          "source_observation_sha256": "d6d480aa75f10a374d4d88f9e2d9360dbdc8cc1574d360476cd9567db0da9c09",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/dark-apostle"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:31.596Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:chaos-lord:app-data-1008",
+          "source_observation_sha256": "f5f23b6e740d234e90cedb05dc4ff109347ba88c70e25360cd08d8dd07eeb81f",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-lord"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:31.833Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:chaos-lord-in-terminator-armour:app-data-1008",
+          "source_observation_sha256": "d67e23078986191304f55cd06264875c982821e8bb71a883766f2da0e92e8e71",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-lord-in-terminator-armour"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:32.022Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:chaos-lord-with-jump-pack:app-data-1008",
+          "source_observation_sha256": "7ad6d0108f0fd7ec3048626189f14326bdefe54fc494797e0bbd0ea1fd3c8771",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-lord-with-jump-pack"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:32.366Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:master-of-possession:app-data-1008",
+          "source_observation_sha256": "39499ffa238a96c43edbc9e5d9742ddc0968fa3f7f99a9a1bacdd93aaab5d9d1",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/master-of-possession"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:32.598Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:sorcerer-in-terminator-armour:app-data-1008",
+          "source_observation_sha256": "7d4395bf1c430ef29de1a9237aa665d2e50e9e35281bc87a1f5f71f742e3af86",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/sorcerer-in-terminator-armour"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:32.834Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:legionaries:app-data-1008",
+          "source_observation_sha256": "20087dbb6b493e85fc78c3db318d2aff0643fdff6f6117e3793ed858d98de7fc",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/legionaries"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:33.041Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:chaos-terminator-squad:app-data-1008",
+          "source_observation_sha256": "697980e9bcf7a3f97a5d9a205e1aa769bbc05f927a8c62eb943c4b96f006a76f",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chaos-terminator-squad"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:33.240Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:chosen:app-data-1008",
+          "source_observation_sha256": "e1b8c828457d8920036f1a2f64f16e8e50979024415a11225696276aef3b7fd8",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/chosen"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:33.592Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:havocs:app-data-1008",
+          "source_observation_sha256": "51e252518b6a8ecd54f03cec030150a587ebeaded05a80ba16f7d34d74e677cc",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/havocs"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:33.782Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:possessed:app-data-1008",
+          "source_observation_sha256": "a55b181d4876b050ae89448ce192e7af3985a95c0db6d8424b2a28ae70a03000",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/possessed"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:34.030Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:raptors:app-data-1008",
+          "source_observation_sha256": "fa96c7e8fa913602f31f2f4122c88e9006f0c7db856b7beac51c876f9051884d",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/raptors"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:12:31.465Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:warp-talons:app-data-1008",
+          "source_observation_sha256": "285156c6f971b75fc86cc7d34cabe85475ed908c2651243f52b4f52ec7249d1e",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/warp-talons"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:34.363Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:cultist-firebrand:app-data-1008",
+          "source_observation_sha256": "2404a52abe31549b3b2327e5780420a110f764a714e09bcdf89db73c8738f1da",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/cultist-firebrand"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:34.701Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:dark-commune:app-data-1008",
+          "source_observation_sha256": "bc346826d9d6a3902389cb4d048ae0b1eb093537af500154df7963e946bb52bd",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/dark-commune"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:35.021Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:traitor-enforcer:app-data-1008",
+          "source_observation_sha256": "f0bb1abfdec457fd2adf6bb1b32ec9baaea6da3e457999aa10a1d1ccac37ec3d",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/traitor-enforcer"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:35.213Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:cultist-mob:app-data-1008",
+          "source_observation_sha256": "05c836bbd7bfbacb84e969cd4e7bc2863b325c1ea367d73694b65783b48abb0c",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/cultist-mob"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:35.550Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:accursed-cultists:app-data-1008",
+          "source_observation_sha256": "446a6da082b46ba243f8377000235a49d006985c696c272c13d176ec44f69f20",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/accursed-cultists"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:35.770Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:fellgor-beastmen:app-data-1008",
+          "source_observation_sha256": "e6d8de5d569c0a0c8a02e8ca9ca2407988d6b824ff1db04b7da5610a4330ba90",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/fellgor-beastmen"
+        },
+        {
+          "audit_id": "december-v1008-shadow-legion-csm-2026-12-17",
+          "identity_kind": "versioned_observation",
+          "identity_value": "1008@2026-12-17T23:39:36.022Z",
+          "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+          "provider_name": "40k.app",
+          "row_id": "faction-app:chaos-space-marines:datasheet:traitor-guardsmen-squad:app-data-1008",
+          "source_observation_sha256": "12293ef88bedf9dab396dfa9dac569da07d80c4e31939a1a3063873a06064208",
+          "source_url": "https://www.40k.app/1008/factions/chaos-space-marines/units/traitor-guardsmen-squad"
         }
       ],
       "corpus": "matched_play_factions_detachments_datasheets",
@@ -3238,6 +3438,34 @@
           "namespace": "core-v2-reviewed-app-mirror",
           "package_name": "december-v1008-we-helbrute",
           "version": "app-data-1008-observed-2026-12-16"
+        },
+        {
+          "allowed_rule_source_ids": [
+            "faction-app:chaos-space-marines:datasheet:accursed-cultists",
+            "faction-app:chaos-space-marines:datasheet:chaos-lord",
+            "faction-app:chaos-space-marines:datasheet:chaos-lord-in-terminator-armour",
+            "faction-app:chaos-space-marines:datasheet:chaos-lord-with-jump-pack",
+            "faction-app:chaos-space-marines:datasheet:chaos-terminator-squad",
+            "faction-app:chaos-space-marines:datasheet:chosen",
+            "faction-app:chaos-space-marines:datasheet:cultist-firebrand",
+            "faction-app:chaos-space-marines:datasheet:cultist-mob",
+            "faction-app:chaos-space-marines:datasheet:dark-apostle",
+            "faction-app:chaos-space-marines:datasheet:dark-commune",
+            "faction-app:chaos-space-marines:datasheet:fellgor-beastmen",
+            "faction-app:chaos-space-marines:datasheet:havocs",
+            "faction-app:chaos-space-marines:datasheet:legionaries",
+            "faction-app:chaos-space-marines:datasheet:master-of-possession",
+            "faction-app:chaos-space-marines:datasheet:possessed",
+            "faction-app:chaos-space-marines:datasheet:raptors",
+            "faction-app:chaos-space-marines:datasheet:sorcerer-in-terminator-armour",
+            "faction-app:chaos-space-marines:datasheet:traitor-enforcer",
+            "faction-app:chaos-space-marines:datasheet:traitor-guardsmen-squad",
+            "faction-app:chaos-space-marines:datasheet:warp-talons"
+          ],
+          "catalog_sha256": "f7498bdee9efb50a03f5e8b0a224c1596c899147f67770ac3cd9130ce4736e00",
+          "namespace": "core-v2-reviewed-app-mirror",
+          "package_name": "reviewed-december-v1008-shadow-legion-csm",
+          "version": "app-data-1008-observed-2026-12-17"
         }
       ]
     }

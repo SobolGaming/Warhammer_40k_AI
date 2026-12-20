@@ -47499,6 +47499,7 @@
       "owners": [
         "@module",
         "CandidateRuntimeContent",
+        "_december_daemons",
         "candidate_runtime_content"
       ],
       "families": [
@@ -50719,6 +50720,1532 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "daemons-shadow-v1008-army-points": {
+      "paths": [
+        "src/warhammer40k_core/engine/army_points.py"
+      ],
+      "owners": [
+        "_priced_unit_records",
+        "calculate_mfm_army_points"
+      ],
+      "families": [
+        "roster"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-attack-damage-modifier-selection": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_damage_modifier_selection.py"
+      ],
+      "owners": [
+        "allocated_damage_characteristic_operations"
+      ],
+      "families": [
+        "fight",
+        "precision_grouping"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-attack-sequence-completion-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_completion_hooks.py"
+      ],
+      "owners": [
+        "AttackSequenceCompletedHookRegistry.completion_option"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-battle-shock-rule-clear": {
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_rule_clear.py"
+      ],
+      "owners": [
+        "@module",
+        "_receipt",
+        "_selected",
+        "apply_friendly_clear",
+        "replayed_clear_target"
+      ],
+      "families": [
+        "shock_reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-catalog-any-phase-once-per-battle": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_any_phase_once_per_battle.py"
+      ],
+      "owners": [
+        "_base_payload",
+        "_command_bearers",
+        "_used_by_component"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-catalog-conditional-leader-abilities": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_conditional_leader_abilities.py"
+      ],
+      "owners": [
+        "_conditional_descriptor_id_for_clause",
+        "_conditional_leading_reroll_roll_type",
+        "conditional_leading_reroll_roll_type"
+      ],
+      "families": [
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-catalog-datasheet-rule-extensions": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_extensions.py"
+      ],
+      "owners": [
+        "conditional_fight_move_for_clause",
+        "extended_datasheet_descriptor_for_clause"
+      ],
+      "families": [
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-catalog-once-per-battle-support": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_once_per_battle_support.py"
+      ],
+      "owners": [
+        "command_unit_source_profile"
+      ],
+      "families": [
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-catalog-rule-consumption": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_rule_consumption.py"
+      ],
+      "owners": [
+        "_catalog_weapon_keyword_grant_from_effect",
+        "_clause_has_leading_unit_relationship",
+        "_clause_targets_roll_reroll_unit",
+        "_clause_targets_weapon_keyword_grant_unit",
+        "_has_advance_eligibility_records",
+        "catalog_rule_ir_consumers_for_clause"
+      ],
+      "families": [
+        "setup",
+        "movement"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-catalog-rule-selected-target-classification": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_rule_selected_target_classification.py"
+      ],
+      "owners": [
+        "clause_has_leading_unit_relationship",
+        "clause_targets_roll_reroll_unit"
+      ],
+      "families": [
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-catalog-selected-target-gathered-count": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_gathered_count.py"
+      ],
+      "owners": [
+        "@module",
+        "require_single_gathered_count"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-catalog-selected-target-pair-support": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py"
+      ],
+      "owners": [
+        "clause_is_movement_end_selected_target_selection"
+      ],
+      "families": [
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-completed-grant-rolls": {
+      "paths": [
+        "src/warhammer40k_core/engine/completed_grant_rolls.py"
+      ],
+      "owners": [
+        "@module",
+        "GrantAuditDice",
+        "GrantAuditDice.__init__",
+        "GrantAuditDice._project_segment",
+        "GrantAuditDice.advance",
+        "GrantAuditDice.next_request_id",
+        "GrantAuditDice.offer",
+        "GrantAuditDice.project_pair",
+        "_encoded",
+        "_require",
+        "_same",
+        "_validate_one",
+        "validate_completed"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-deferred-damage-allocation": {
+      "paths": [
+        "src/warhammer40k_core/engine/deferred_damage_allocation.py"
+      ],
+      "owners": [
+        "@module",
+        "Settlement",
+        "_int",
+        "_object",
+        "_operations",
+        "_origin",
+        "_original_damage",
+        "_physical_source",
+        "_source_value",
+        "_validate_divisor_source",
+        "_validate_precision",
+        "settle_damage",
+        "validate_deferred_queue",
+        "validate_recipient",
+        "validate_settled"
+      ],
+      "families": [
+        "fight",
+        "precision_grouping",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-allied-pricing": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/allied_pricing.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [
+        "roster"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-feel-no-pain-sources": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/feel_no_pain_sources.py"
+      ],
+      "owners": [
+        "_model_providers"
+      ],
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-allied-defence": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/allied_defence.py"
+      ],
+      "owners": [
+        "@module",
+        "_authority",
+        "_defend",
+        "defence_binding"
+      ],
+      "families": [
+        "objective_control",
+        "dice"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-allied-leaders": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/allied_leaders.py"
+      ],
+      "owners": [
+        "@module",
+        "_LeadingGrant",
+        "_LeadingGrant.applies",
+        "_LeadingGrant.authority",
+        "_LeadingGrant.rule",
+        "_LeadingGrant.sheet",
+        "_LeadingGrant.source",
+        "_daemonkin",
+        "_flock",
+        "_prescience",
+        "_zealotry",
+        "daemonkin_advance",
+        "daemonkin_charge",
+        "flock",
+        "prescience",
+        "zealotry"
+      ],
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-bestial-raiders": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/bestial_raiders.py"
+      ],
+      "owners": [
+        "@module",
+        "setup_timing",
+        "timing_carrier"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-brutal": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/brutal.py"
+      ],
+      "owners": [
+        "@module",
+        "_accept",
+        "_answer",
+        "_bearer",
+        "_cost",
+        "_eligible",
+        "_pay",
+        "_repeat",
+        "_request",
+        "choice",
+        "modifier"
+      ],
+      "families": [
+        "dice",
+        "visibility"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-dagger": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/dagger.py"
+      ],
+      "owners": [
+        "@module",
+        "_bonus",
+        "_effect",
+        "_fight",
+        "_shooting",
+        "continuation",
+        "fight",
+        "hit",
+        "shooting",
+        "wound"
+      ],
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-dark-ritual": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/dark_ritual.py"
+      ],
+      "owners": [
+        "@module",
+        "_advance",
+        "advance_binding",
+        "record"
+      ],
+      "families": [
+        "dice",
+        "movement"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-death-hex": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/death_hex.py"
+      ],
+      "owners": [
+        "@module",
+        "_apply",
+        "_candidates",
+        "_complete",
+        "_pairs",
+        "_profile",
+        "_resume",
+        "_route",
+        "_template",
+        "_text",
+        "binding",
+        "continuation",
+        "modifier"
+      ],
+      "families": [
+        "dice",
+        "visibility"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-demagogue": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/demagogue.py"
+      ],
+      "owners": [
+        "@module",
+        "_apply",
+        "_choices",
+        "_command_request",
+        "_direct",
+        "_normal",
+        "_special",
+        "_special_result",
+        "_template",
+        "_validate",
+        "binding",
+        "command",
+        "event_handler",
+        "fight",
+        "shooting"
+      ],
+      "families": [
+        "shock_reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-enhancements": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/enhancements.py"
+      ],
+      "owners": [
+        "fade_to_darkness_turn_end_request"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fearsome": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/fearsome.py"
+      ],
+      "owners": [
+        "@module",
+        "_historical",
+        "_live",
+        "_modifiers",
+        "_validate",
+        "_within",
+        "binding",
+        "enemy_test_modifiers"
+      ],
+      "families": [
+        "shock_reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-gift": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/gift.py"
+      ],
+      "owners": [
+        "@module",
+        "_candidates",
+        "_continue_mortal_wounds",
+        "_resolve_test",
+        "_waiting_status",
+        "binding",
+        "continuation"
+      ],
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-pact-provider": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/pact_provider.py"
+      ],
+      "owners": [
+        "@module",
+        "bloodshed_choice",
+        "bloodshed_profile",
+        "historical_leadership_source",
+        "leadership_permissions",
+        "pact_leadership_permissions"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-resilient": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/resilient.py"
+      ],
+      "owners": [
+        "@module",
+        "_divisor",
+        "binding"
+      ],
+      "families": [
+        "fight",
+        "precision_grouping"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-rule": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/rule.py"
+      ],
+      "owners": [
+        "_army_uses_shadow_legion",
+        "_dark_pacts_available",
+        "_rules_unit_has_shadow_legion_god_keyword",
+        "army_uses_shadow_legion",
+        "december_contribution"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-sacrifice": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/sacrifice.py"
+      ],
+      "owners": [
+        "@module",
+        "_apply",
+        "_candidates",
+        "_complete",
+        "_destroy",
+        "_resume",
+        "_route",
+        "_template",
+        "_text",
+        "binding",
+        "continuation"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-stock-allies": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/stock_allies.py"
+      ],
+      "owners": [
+        "@module",
+        "StockAbility",
+        "StockAbility.ability",
+        "StockAbility.component",
+        "StockAbility.descriptor",
+        "StockAbility.sheet",
+        "StockAbility.source",
+        "_advance",
+        "_despoilers",
+        "_fallback",
+        "_moving",
+        "_veterans",
+        "advance_binding",
+        "fall_back_binding",
+        "hit_binding",
+        "mutated_bodyguard",
+        "wound_binding"
+      ],
+      "families": [
+        "movement",
+        "dice",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-stratagems": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_companion_policy",
+        "_record_with_static_rule_ir",
+        "_shadow_legion_stratagem_records",
+        "_shadow_legion_target_spec",
+        "december_records"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-talons": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/talons.py"
+      ],
+      "owners": [
+        "@module",
+        "records"
+      ],
+      "families": [
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-turn-sequencing": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/turn_sequencing.py"
+      ],
+      "owners": [
+        "@module",
+        "candidates"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-warp-strike": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/warp_strike.py"
+      ],
+      "owners": [
+        "@module",
+        "_apply",
+        "_candidates",
+        "_owned",
+        "_template",
+        "binding"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-thralls": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/thralls.py"
+      ],
+      "owners": [
+        "@module",
+        "_prices",
+        "allied_unit_price"
+      ],
+      "families": [
+        "roster"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-weapon-revival": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/weapon_revival.py"
+      ],
+      "owners": [
+        "@module",
+        "WeaponKillReturn",
+        "WeaponKillReturn._offer",
+        "WeaponKillReturn.apply_result",
+        "WeaponKillReturn.binding",
+        "WeaponKillReturn.candidates",
+        "_canonical_bell_profile"
+      ],
+      "families": [
+        "revival",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-formation-grant-restore": {
+      "paths": [
+        "src/warhammer40k_core/engine/formation_grant_restore.py"
+      ],
+      "owners": [
+        "@module",
+        "_check_chronology",
+        "_reject_foreign",
+        "_validate_battle_end",
+        "_validate_commitment",
+        "_validate_inventory",
+        "validate_formation_grants"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-generic-detachment-rule-effects": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_detachment_rule_effects.py"
+      ],
+      "owners": [
+        "_formation_reference",
+        "formation_grant_effect_id",
+        "formation_grant_matches",
+        "formation_inventory"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-generic-rule-ability-effects": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_effects.py"
+      ],
+      "owners": [
+        "_attached_formation_grants"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-generic-rule-ability-registry": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_registry.py"
+      ],
+      "owners": [
+        "GenericRuleFightUnitSelectedGrantAbility",
+        "GenericRuleFightUnitSelectedGrantAbility.__post_init__",
+        "GenericRuleShootingUnitSelectedGrantAbility",
+        "GenericRuleShootingUnitSelectedGrantAbility.__post_init__",
+        "GenericRuleTurnEndAbility",
+        "GenericRuleTurnEndAbility.__post_init__",
+        "_validate_selected_grant"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-generic-rule-ability-registry-defaults": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_registry_defaults.py"
+      ],
+      "owners": [
+        "_shadow_legion_dark_pact_weapon_profile_modifier",
+        "_shadow_legion_fight_dark_pact_abilities",
+        "_shadow_legion_shooting_dark_pact_abilities",
+        "registered_commitment_bonus",
+        "registered_leadership_source"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-generic-rule-lifecycle-hook-handlers": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_lifecycle_hook_handlers.py"
+      ],
+      "owners": [
+        "fight_unit_selected_grant_handler_for_descriptor"
+      ],
+      "families": [
+        "setup",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-generic-rule-lifecycle-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_lifecycle_hooks.py"
+      ],
+      "owners": [
+        "_shooting_unit_selected_grant_handler_for_descriptor",
+        "_unit_in_army",
+        "turn_end_hook_bindings"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-grant-leadership-reroll": {
+      "paths": [
+        "src/warhammer40k_core/engine/grant_leadership_reroll.py"
+      ],
+      "owners": [
+        "@module",
+        "marked",
+        "verify"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-lifecycle-reaction-queue": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_reaction_queue.py"
+      ],
+      "owners": [
+        "_is_overwatch_grant"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-lifecycle-restore-consistency": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_restore_consistency.py"
+      ],
+      "owners": [
+        "validate_payload_consistency"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-model-destruction-cause-completion-restore": {
+      "paths": [
+        "src/warhammer40k_core/engine/model_destruction_cause_completion_restore.py"
+      ],
+      "owners": [
+        "validate_model_logical_death_inventory"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-nonattack-modifier-evaluation": {
+      "paths": [
+        "src/warhammer40k_core/engine/nonattack_modifier_evaluation.py"
+      ],
+      "owners": [
+        "evaluate_leadership_modifiers"
+      ],
+      "families": [
+        "shock_reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-shooting-requests": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_requests.py"
+      ],
+      "owners": [
+        "request_out_of_phase_shooting_declaration"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-shooting-unit-selection": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_unit_selection.py"
+      ],
+      "owners": [
+        "_apply_shooting_unit_selected_effect_grants"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-reserve-arrival-restriction-resolution": {
+      "paths": [
+        "src/warhammer40k_core/engine/reserve_arrival_restriction_resolution.py"
+      ],
+      "owners": [
+        "inherited_restrictions_for_arrival"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-reserve-setup-timing": {
+      "paths": [
+        "src/warhammer40k_core/engine/reserve_setup_timing.py"
+      ],
+      "owners": [
+        "@module",
+        "SetupTiming",
+        "_Provider",
+        "_Provider.__call__",
+        "_is_carrier",
+        "reinforcement_rule",
+        "setup_round",
+        "setup_timing_for",
+        "validate_timed_setup"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-reserve-state-integrity": {
+      "paths": [
+        "src/warhammer40k_core/engine/reserve_state_integrity.py"
+      ],
+      "owners": [
+        "@module",
+        "_validate_declaration_receipt",
+        "validate_initial_reserve_destruction_policy_authority"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-runtime-attack-modifiers": {
+      "paths": [
+        "src/warhammer40k_core/engine/runtime_attack_modifiers.py"
+      ],
+      "owners": [
+        "registered_allocated_attack_damage_modifiers"
+      ],
+      "families": [
+        "fight",
+        "precision_grouping"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-runtime-modifiers": {
+      "paths": [
+        "src/warhammer40k_core/engine/runtime_modifiers.py"
+      ],
+      "owners": [
+        "RuntimeModifierRegistry",
+        "RuntimeModifierRegistry.__post_init__",
+        "RuntimeModifierRegistry._bind",
+        "RuntimeModifierRegistry.allocated_attack_damage_modifier",
+        "RuntimeModifierRegistry.from_bindings",
+        "RuntimeModifierRegistry.leadership_roll_modifiers"
+      ],
+      "families": [
+        "setup",
+        "fight",
+        "dice"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-selected-unit-wound": {
+      "paths": [
+        "src/warhammer40k_core/engine/selected_unit_wound.py"
+      ],
+      "owners": [
+        "@module",
+        "_wait",
+        "continue_payment",
+        "costs_wound",
+        "pay_wound"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-shooting-unit-selected-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/shooting_unit_selected_hooks.py"
+      ],
+      "owners": [
+        "ShootingUnitSelectedHookBinding",
+        "ShootingUnitSelectedHookBinding.__post_init__"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-stratagem-cost-modifiers": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_cost_modifiers.py"
+      ],
+      "owners": [
+        "@module",
+        "StratagemCostModifierBinding",
+        "StratagemCostModifierBinding.__post_init__"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-stratagems-apply": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_apply.py"
+      ],
+      "owners": [
+        "invalid_stratagem_target_proposal_status"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-stratagems-requests": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_requests.py"
+      ],
+      "owners": [
+        "_parameterized_stratagem_unavailable_reason"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-unit-grant-preparation": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_grant_preparation.py"
+      ],
+      "owners": [
+        "CommitmentBonus",
+        "CommitmentBonus.option",
+        "LeadershipRerollSource",
+        "_record_bonus",
+        "accepted_commitment",
+        "commitment_decision"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-fixture-formation-setup": {
+      "paths": [
+        "tests/formation_setup_helpers.py"
+      ],
+      "owners": [
+        "@module",
+        "through_formations",
+        "with_formations"
+      ],
+      "families": [
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-december-formation": {
+      "paths": [
+        "tests/factions/chaos_daemons/december_formation.py"
+      ],
+      "owners": [
+        "@module",
+        "before_deployment",
+        "formation_model_scene",
+        "formation_scene",
+        "formation_session"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-before-88": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/before-88.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-complete": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/complete.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-decline": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/decline.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-down-3": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/down-3.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-fight-pending": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/fight-pending.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-fight-rolled": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/fight-rolled.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-fight-window": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/fight-window.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-opening": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/opening.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-shoot-pending": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/shoot-pending.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-up-after": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/up-after.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-up-before": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/up-before.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-up-pending": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/faith_cases/up-pending.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-changecaster-december": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_changecaster_december.py"
+      ],
+      "owners": [
+        "@module",
+        "_advance",
+        "_config",
+        "_formation",
+        "_shoot",
+        "test_storm_requires_the_bearer_to_hit_infantry",
+        "test_unled_blue_horrors_have_no_changecaster_grant"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-december-prince-allegiance": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_december_prince_allegiance.py"
+      ],
+      "owners": [
+        "_defensive_save",
+        "_defensive_scene",
+        "_movement_overwatch_offer",
+        "_prince_stealth",
+        "_reach_shooter",
+        "_round_trip",
+        "_vigour_offer",
+        "test_prince_of_darkness_overwatch_selection",
+        "test_unholy_vigour_december_bearer_and_expiry"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-first-prince-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_first_prince_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_dark_pact_test",
+        "_expected_blockers",
+        "_pact_origin",
+        "_thralls_config",
+        "test_first_prince_dark_pact_commitment_and_replay",
+        "test_first_prince_forbids_foot_prince_and_other_epic_hero",
+        "test_first_prince_ordinary_ally_and_roster",
+        "test_first_prince_price_requires_reviewed_ally_and_legal_detachment",
+        "test_first_prince_reserve_placement_and_replay",
+        "test_shadow_legion_companion_uses_opposite_faction_and_detachment",
+        "test_shadow_legion_phase_boundaries",
+        "test_thralls_limits_and_detachment_entitlements"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-great-unclean-one-demise": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_great_unclean_one_demise.py"
+      ],
+      "owners": [
+        "@module",
+        "_check_demise",
+        "_obj",
+        "_scene",
+        "_strike",
+        "_unit",
+        "_wounds",
+        "test_great_unclean_one_deadly_demise_below_six",
+        "test_great_unclean_one_deadly_demise_hits_each_nearby_unit_once"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-great-unclean-one-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_great_unclean_one_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_advance_fight",
+        "_cold",
+        "_config",
+        "_declare",
+        "_fight_scene",
+        "_revive",
+        "_single",
+        "test_epic_challenge_summons_only_for_the_equipped_bell",
+        "test_great_unclean_one_ordinary_loadout_and_price",
+        "test_greater_daemon_shadow_and_toughness_at_six_inches",
+        "test_shadow_opponent_requires_formation_installation"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-pact-formation-replay": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_pact_formation_replay.py"
+      ],
+      "owners": [
+        "@module",
+        "array",
+        "before",
+        "digest",
+        "exact",
+        "final",
+        "fixture",
+        "installation",
+        "no_optional_permission",
+        "obj",
+        "persistence",
+        "submit",
+        "test_audit_prefix_parity",
+        "test_completed_drift",
+        "test_completed_resume",
+        "test_forward_audit_windows",
+        "test_invalid",
+        "test_pair_preconditions",
+        "test_pending_tamper",
+        "test_pledge",
+        "test_terminal",
+        "test_unrelated_and_terminal"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-pact-modifier-order": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_pact_modifier_order.py"
+      ],
+      "owners": [
+        "@module",
+        "test_optional_consumer"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-post-shoot-movement-status": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py"
+      ],
+      "owners": [
+        "_status_catalog_sources"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-shadow-legion-tactical-leader": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_shadow_legion_tactical_leader.py"
+      ],
+      "owners": [
+        "@module",
+        "_origin",
+        "test_guard_armour_depends_on_real_objective_and_attack_kind",
+        "test_guardsman_allocated_armour",
+        "test_shadow_legion_tactical_leader_epic_challenge"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-december-source-packages": {
+      "paths": [
+        "tests/factions/chaos_daemons/unit/test_december_source_packages.py"
+      ],
+      "owners": [
+        "test_december_runtime_sources_preserve_legacy_inventory",
+        "test_legion_review_covers_named_and_printed_damned_sources"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-movement-end-selected-toughness": {
+      "paths": [
+        "tests/factions/chaos_daemons/unit/test_movement_end_selected_toughness.py"
+      ],
+      "owners": [
+        "@module",
+        "_Calendar",
+        "_MovementEnd",
+        "_modifier",
+        "_parameters",
+        "_selection",
+        "test_optional_selection_must_be_explicit_and_well_typed",
+        "test_selected_unit_toughness_uses_source_next_movement"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-shadow-v1008-fixture-test-shadow-legion-allies": {
+      "paths": [
+        "tests/factions/chaos_daemons/unit/test_shadow_legion_allies.py"
+      ],
+      "owners": [
+        "@module",
+        "_bodyguard_order",
+        "_bodyguard_wounds",
+        "_checked_resume",
+        "_demagogue_scene",
+        "_disciple_scene",
+        "_fire_snap",
+        "_firebrand_infantry_scene",
+        "_gift_target_wounds",
+        "_hex_expiration",
+        "_hex_shot",
+        "_hunter_move",
+        "_living_disciples",
+        "_motion_offer",
+        "_movement_replay",
+        "_muster",
+        "_offer",
+        "_overwatch",
+        "_plaguebearer_opponent",
+        "_request",
+        "_ritual_modifiers",
+        "_ritual_window",
+        "_selection",
+        "_shock_mob",
+        "_stock_scene",
+        "_submit_gift_fight_target",
+        "_take",
+        "enforcer_overwatch_scene",
+        "test_accursed_casualty_grant_only_after_opponent_shooting",
+        "test_admitted_allies_retain_mixed_footprints",
+        "test_attached_ordered_retreat_permissions",
+        "test_brutal_example_overwatch",
+        "test_chaos_icon_pact",
+        "test_chaos_lord_fight_choice",
+        "test_chosen_grants_require_the_current_moving_rules_unit",
+        "test_cruel_hunter_leadership_checked_at_both_fight_moves",
+        "test_cultist_mob_keeps_only_controlled_command_marker",
+        "test_cursed_flames_binds_only_the_actual_firebrand",
+        "test_cursed_flames_restores_the_gathered_bearer_count",
+        "test_dark_ritual_attached_command_then_advance",
+        "test_death_hex_one_visible_enemy_per_shooting_start",
+        "test_demagogue_after_cursed_flames",
+        "test_fearsome_distance_and_owner",
+        "test_fearsome_enemy_pact",
+        "test_gift_of_chaos_requires_a_psychic_hit",
+        "test_malign_sacrifice",
+        "test_mutated_bodyguard_normal_damage_and_ogryn_loss",
+        "test_mutated_bodyguard_pact_wound_goes_to_noncharacter_first",
+        "test_possessed_unholy_bloodshed",
+        "test_raptor_engagement_selects_fight_start_test",
+        "test_sacrificial_dagger_attached_payment_precedes_shooting_type",
+        "test_sacrificial_dagger_pays_once_for_the_bearers_psychic_attacks",
+        "test_shadow_legion_admits_named_and_damned_assemblies",
+        "test_shadow_legion_stock_guardrails",
+        "test_shadow_legion_strike_force_points_boundary",
+        "test_stabilisation_talons_matches_only_the_equipped_ranged_profile",
+        "test_stock_ally_requires_its_actual_leader",
+        "test_tactical_leader_joins_exact_allied_component",
+        "test_three_lords_share_one_army_discount",
+        "test_veterans_physical_attack_ownership",
+        "test_warp_strike_after_attributed_unit_death",
+        "test_warptime_one_whole_roll_per_leading_unit"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

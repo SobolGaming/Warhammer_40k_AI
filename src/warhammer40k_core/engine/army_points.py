@@ -162,7 +162,9 @@ def calculate_mfm_army_points(
         request=request,
         source_package=source_package,
     )
-    priced_units = _priced_unit_records(catalog=catalog, request=request, faction=faction)
+    priced_units = _priced_unit_records(
+        catalog=catalog, request=request, faction=faction, source_package=source_package
+    )
     unit_lines = tuple(
         _unit_point_line(
             catalog=catalog,
@@ -396,17 +398,23 @@ def _priced_unit_records(
     catalog: ArmyCatalog,
     request: ArmyMusterRequest,
     faction: MfmFactionRecord,
+    source_package: MfmSourcePackage | None,
 ) -> tuple[tuple[UnitMusterSelection, DatasheetDefinition, MfmUnitRecord, int], ...]:
+    from warhammer40k_core.engine.faction_content.allied_pricing import allied_unit_price
+
     ordered: list[tuple[UnitMusterSelection, DatasheetDefinition, MfmUnitRecord]] = []
     for selection in request.unit_selections:
         datasheet = _catalog_datasheet(catalog=catalog, datasheet_id=selection.datasheet_id)
-        ordered.append(
-            (
-                selection,
-                datasheet,
-                _mfm_unit_for_datasheet(faction=faction, datasheet=datasheet),
-            )
+        price = allied_unit_price(
+            catalog=catalog,
+            request=request,
+            faction=faction,
+            datasheet=datasheet,
+            source_package=source_package,
         )
+        if price is None:
+            price = _mfm_unit_for_datasheet(faction=faction, datasheet=datasheet)
+        ordered.append((selection, datasheet, price))
     unit_counts: dict[str, int] = {}
     priced: list[tuple[UnitMusterSelection, DatasheetDefinition, MfmUnitRecord, int]] = []
     for selection, datasheet, mfm_unit in ordered:

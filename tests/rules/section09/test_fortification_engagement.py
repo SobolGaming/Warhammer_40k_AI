@@ -1367,6 +1367,36 @@ def _gnarlmaw_native_attack(
                 ),
             )
         )
+    if screen == "singleton" and not ignores_cover and not ordinary_cover:
+        # Isolate Diseased Cover. Shadow Legion would independently subtract
+        # one from ranged Hit rolls against this Tzeentch target.
+        from warhammer40k_core.engine.mission_setup import MissionSetup
+        from warhammer40k_core.rules.mission_pack_import import (
+            warhammer_event_companion_2026_07_mission_pack,
+        )
+
+        defender = selected_rosters[1]
+        selected_rosters[1] = replace(
+            defender,
+            detachment_selection=replace(
+                defender.detachment_selection, detachment_ids=("cavalcade-of-chaos",)
+            ),
+            force_disposition_id="disruption",
+        )
+        match = MissionSetup.from_mission_pack(
+            mission_pack=warhammer_event_companion_2026_07_mission_pack(),
+            mission_pool_entry_id="mission-take-and-hold-vs-disruption-layout-1",
+            terrain_layout_id="take-and-hold-vs-disruption-layout-1",
+            attacker_player_id=mission.attacker_player_id,
+            attacker_force_disposition_id="take-and-hold",
+            defender_player_id=mission.defender_player_id,
+            defender_force_disposition_id="disruption",
+        )
+        mission = replace(
+            mission,
+            mission_pool_entry_id=match.mission_pool_entry_id,
+            primary_mission_assignments=match.primary_mission_assignments,
+        )
     config = replace(
         config,
         army_muster_requests=tuple(selected_rosters),
@@ -1628,24 +1658,45 @@ def _gnarlmaw_native_attack(
             else:
                 assert screened == candidates
 
+    # The compact Precision and geometry-only probes use local component
+    # placements. Preserve those fixtures. Native replay starts after real setup.
+    from tests.formation_setup_helpers import through_formations
+
+    replay_required = (screen == "singleton" and not ignores_cover and not ordinary_cover) or (
+        screen == "mixed"
+        and (attacks == 1 or check_native_save_split or damage is not None or first_pool)
+    )
+    if replay_required:
+        prefix = through_formations(config)
+        prepared = prefix.state
+        assert prepared is not None
+        assert state.battlefield_state is not None
+        prepared.replace_army_definitions([owner, opponent])
+        prepared.replace_battlefield_state(state.battlefield_state)
+        state = prepared
+        decisions = prefix.decision_controller
+    else:
+        decisions = DecisionController()
+        for player in state.player_ids:
+            state.record_secondary_mission_choice(
+                SecondaryMissionChoice(
+                    player, SecondaryMissionMode.FIXED, ("assassination", "bring-it-down")
+                )
+            )
+
     # Start a real shooting phase with the mustered native units.
     state.stage = GameLifecycleStage.BATTLE
     state.setup_step_index = None
     state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.SHOOTING)
     state.battle_round = 1
     state.active_player_id = owner.player_id
-    for player in state.player_ids:
-        state.record_secondary_mission_choice(
-            SecondaryMissionChoice(
-                player, SecondaryMissionMode.FIXED, ("assassination", "bring-it-down")
-            )
-        )
     handler = ShootingPhaseHandler(
         ruleset_descriptor=config.ruleset_descriptor, army_catalog=config.army_catalog
     )
     session = LocalGameSession(
         GameLifecycle(
             state=state,
+            decision_controller=decisions,
             _config=config,
             _shooting_phase_handler=handler,
             _battle_round_flow=BattleRoundFlow(
@@ -1682,15 +1733,7 @@ def _gnarlmaw_native_attack(
     used_rows = [lash]
     if first_pool:
         used_rows.insert(0, next(row for row in rows if row["wargear_id"] == prior_weapon_id))
-    replay_start = (
-        session.lifecycle.to_payload()
-        if (screen == "singleton" and not ignores_cover and not ordinary_cover)
-        or (
-            screen == "mixed"
-            and (attacks == 1 or check_native_save_split or damage is not None or first_pool)
-        )
-        else None
-    )
+    replay_start = session.lifecycle.to_payload() if replay_required else None
     if replay_start is not None:
         session = LocalGameSession(GameLifecycle.from_payload(replay_start))
         replay_start = session.lifecycle.to_payload()
@@ -1781,7 +1824,9 @@ def _assert_gnarlmaw_natural_two(session: LocalGameSession, *, target_number: in
 def test_gnarlmaw_records_allocation_cover_after_unmodified_hit_roll(tmp_path: Path) -> None:
     from warhammer40k_core.engine.saves import SaveOptionPayload
 
-    session, source, target = _gnarlmaw_native_attack(tmp_path, screen="singleton")
+    session, source, target = _gnarlmaw_native_attack(
+        tmp_path, screen="singleton", seed="gnarlmaw-dice-4"
+    )
     _assert_gnarlmaw_natural_two(session, target_number=3)
     save = next(
         step["payload"]
@@ -1823,7 +1868,7 @@ def test_gnarlmaw_pre_hit_cover_reaches_only_allocation_within_pool(
         attacks=attack_count,
         wounded_front=first_model_wounds,
         one_screened_model=attack_count > 1,
-        seed="gnarlmaw-dice-12" if attack_count == 1 else "gnarlmaw-dice-1",
+        seed="gnarlmaw-dice-1",
     )
     hits = [
         cast(HitRollPayload, step["payload"])
@@ -1869,7 +1914,7 @@ def test_gnarlmaw_pre_hit_cover_keeps_healthy_prior_allocation_options(tmp_path:
         screen="mixed",
         attacks=1,
         first_pool=True,
-        seed="gnarlmaw-dice-4",
+        seed="gnarlmaw-dice-5",
     )
     steps = events(session, "attack_sequence_step")
     final_hit = next(step for step in reversed(steps) if step["step"] == "hit")
@@ -1920,7 +1965,7 @@ def test_gnarlmaw_pre_hit_cover_requires_clearing_the_whole_save_group(
             wounded_front=1,
             check_native_save_split=True,
             damage=DamageProfile.fixed(30),
-            seed="gnarlmaw-dice-2",
+            seed="gnarlmaw-dice-7",
         )
         order_steps = events(order_session, "attack_sequence_step")
         final_order = next(
@@ -2017,7 +2062,7 @@ def test_gnarlmaw_pre_hit_cover_retains_finite_damage_bound(
         crusher_wounds=5,
         devastating=devastating,
         damage=DamageProfile.fixed(1) if devastating else DamageProfile.dice(DiceExpression(1, 3)),
-        seed="gnarlmaw-dice-9" if devastating else "gnarlmaw-dice-3",
+        seed="gnarlmaw-dice-9" if devastating else "gnarlmaw-dice-1",
     )
     steps = events(session, "attack_sequence_step")
     hits = [cast(HitRollPayload, row["payload"]) for row in steps if row["step"] == "hit"]

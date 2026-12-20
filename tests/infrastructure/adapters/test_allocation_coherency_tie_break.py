@@ -11,6 +11,8 @@ from unittest.mock import patch
 
 import pytest
 
+from tests.formation_setup_helpers import through_formations
+from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.phase15c_fight_order_helpers import fight_config, unit_placement_at
 from tests.setup_completion_helpers import (
     record_current_battlefield_placements_for_fixture,
@@ -31,14 +33,7 @@ from warhammer40k_core.ai.allocation_coherency import (
     AllocationCoherencyTieBreakPolicy,
 )
 from warhammer40k_core.ai.player_policy import PlayerDecisionContext
-from warhammer40k_core.engine.army_mustering import muster_army
-from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.event_log import JsonValue
-from warhammer40k_core.engine.game_state import (
-    GameState,
-    SecondaryMissionChoice,
-    SecondaryMissionMode,
-)
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage, LifecycleStatusKind
 from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
@@ -126,7 +121,9 @@ def _native_shooting_start(*, mixed_oval: bool = False) -> tuple[LocalGameSessio
     )
     config = replace(
         config,
-        private_rng_seed=fixture_private_rng_seed(6),
+        # The formation choices participate in the RNG journal. The standard
+        # fork needs four failed saves followed by one success on the Bloodhunter.
+        private_rng_seed=fixture_private_rng_seed(6 if mixed_oval else 30),
         army_muster_requests=(
             replace(attack, unit_selections=(shooter,)),
             replace(defend, unit_selections=(target,)),
@@ -134,12 +131,10 @@ def _native_shooting_start(*, mixed_oval: bool = False) -> tuple[LocalGameSessio
         model_geometries=model_geometries,
         ruleset_descriptor=CAVALCADE_RULESET,
     )
-    armies = tuple(
-        muster_army(
-            catalog=config.army_catalog, request=request, model_geometries=config.model_geometries
-        )
-        for request in config.army_muster_requests
-    )
+    prefix = through_formations(config)
+    state = prefix.state
+    assert state is not None
+    armies = tuple(state.army_definitions)
     mission = config.mission_setup
     assert mission is not None
     battlefield = create_deterministic_battlefield_scenario(
@@ -153,28 +148,20 @@ def _native_shooting_start(*, mixed_oval: bool = False) -> tuple[LocalGameSessio
         (Pose.at(29, 11),),
         tuple(Pose.at(x, 20, 0, 90) for x in (29, 31.15, 33.30, 35.45, 37.60, bloodhunter_x)),
     )
-    state = GameState.from_config(config)
     for army, unit_poses in zip(armies, poses, strict=True):
         (unit,) = army.units
-        state.record_army_definition(army)
         battlefield = battlefield.with_unit_placement(
             unit_placement_at(
                 unit, army_id=army.army_id, player_id=army.player_id, poses=unit_poses
             )
         )
-    state.record_battlefield_state(battlefield)
+    state.replace_battlefield_state(battlefield)
     state.stage = GameLifecycleStage.BATTLE
     state.setup_step_index = None
     state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.SHOOTING)
     state.battle_round = 1
     state.active_player_id = _ATTACKER
-    for player in state.player_ids:
-        state.record_secondary_mission_choice(
-            SecondaryMissionChoice(
-                player, SecondaryMissionMode.FIXED, ("assassination", "bring_it_down")
-            )
-        )
-    decisions = DecisionController()
+    decisions = prefix.decision_controller
     record_current_battlefield_placements_for_fixture(state, decisions=decisions)
     record_primary_turn_start_evidence_for_fixture(state, decisions=decisions)
     lifecycle = GameLifecycle.from_payload(
@@ -186,7 +173,7 @@ def _native_shooting_start(*, mixed_oval: bool = False) -> tuple[LocalGameSessio
             "reaction_queue": {"frames": []},
         }
     )
-    return LocalGameSession(lifecycle), armies[1].units[0].own_model_ids()
+    return session_from_casualty_checkpoint(lifecycle), armies[1].units[0].own_model_ids()
 
 
 def _request(view: GameViewPayload) -> DecisionRequestViewPayload:
@@ -261,6 +248,7 @@ def _declare_rod(session: LocalGameSession, view: GameViewPayload) -> None:
 
 def _reach_native_frontier(*, mixed_oval: bool = False) -> NativeFrontier:
     session, ids = _native_shooting_start(mixed_oval=mixed_oval)
+    setup_count = session.decision_record_count()
     view = _pending_view(session)
     request = _request(view)
     assert request["decision_type"] == "select_faction_rule_shooting_phase_start_option"
@@ -281,7 +269,7 @@ def _reach_native_frontier(*, mixed_oval: bool = False) -> NativeFrontier:
     view = _pending_view(session)
     pending = session.lifecycle.pending_decision_request()
     assert pending is not None
-    assert pending.request_id == "decision-request-000008"
+    assert pending.request_id == f"decision-request-{setup_count + 8:06d}"
     assert pending.decision_type == _DAMAGE
     assert pending.actor_id == _DEFENDER
     return session, ids, view
@@ -336,11 +324,13 @@ def _continued_branch(
         if event.event_type == "attack_sequence_step"
     ]
     save_faces: list[int] = []
+    resolved_saves: list[tuple[JsonValue, JsonValue, JsonValue]] = []
     damage: list[tuple[JsonValue, JsonValue, JsonValue]] = []
     for step in steps:
         row = cast(dict[str, JsonValue], step["payload"])
         if step["step"] == "save":
             save_faces.append(cast(int, row["unmodified_roll"]))
+            resolved_saves.append((row["final_roll"], row["target_number"], row["successful"]))
         if step["step"] == "damage" and row["damage_application"] is not None:
             receipt = cast(dict[str, JsonValue], row["damage_application"])
             damage.append(
@@ -350,6 +340,8 @@ def _continued_branch(
                     receipt["final_wounds_remaining"],
                 )
             )
+    # The -1 modifier floors both natural ones and twos at one.
+    assert resolved_saves == [(1, 3, False)] * 4 + [(3, 3, True)]
     assert damage == [(ids[3], 4, 2), (ids[3], 2, 0), (choice, 4, 2), (choice, 2, 0)]
     battlefield = view["battlefield_view"]
     assert battlefield is not None
@@ -393,12 +385,12 @@ def test_native_defender_tie_break_saves_one_model_with_exact_fork_and_replay(
     assert old.to_persistence_payload() == better.to_persistence_payload() == checkpoint
     assert _continued_branch(old, ids, ids[0]) == (
         [ids[5], ids[4]],
-        [1, 1, 2, 2, 4],
+        [1, 1, 1, 2, 4],
         [ids[1], ids[2]],
     )
     assert _continued_branch(better, ids, ids[4]) == (
         [ids[5]],
-        [1, 1, 2, 2, 4],
+        [1, 1, 1, 2, 4],
         [ids[0], ids[1], ids[2]],
     )
     for fork in (old, better):

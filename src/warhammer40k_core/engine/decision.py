@@ -56,11 +56,14 @@ from warhammer40k_core.engine.mortal_wound_application_authority import (
 __all__ = [
     "DICE_REROLL_COMPONENTS_DECISION_TYPE",
     "DICE_REROLL_DECISION_TYPE",
+    "_RNG_HISTORY_NEUTRAL_EVENT_TYPES",
     "DecisionError",
     "DecisionOption",
     "DecisionRequest",
     "DecisionResult",
     "DiceRollManager",
+    "_rng_history_event_id",
+    "_validated_rng_history_projection",
 ]
 
 
@@ -132,14 +135,19 @@ def _new_random_move_characteristic_rolls() -> dict[
     return {}
 
 
-def _rng_history_token(event: EventRecord, *, neutral_event_count: int) -> str:
+def _rng_history_event_id(event: EventRecord, *, neutral_event_count: int) -> str:
     if neutral_event_count == 0:
-        return _rng_payload_history_token(cast(JsonValue, event.to_payload()))
+        return event.event_id
     history_sequence_number = _event_sequence_number(event.event_id) - neutral_event_count
     if history_sequence_number <= 0:
         raise DecisionError("RNG history-neutral event count exceeds event sequence.")
+    return f"{_EVENT_ID_PREFIX}{history_sequence_number:06d}"
+
+
+def _rng_history_token(event: EventRecord, *, neutral_event_count: int) -> str:
     payload = event.to_payload()
-    payload["event_id"] = f"{_EVENT_ID_PREFIX}{history_sequence_number:06d}"
+    if neutral_event_count:
+        payload["event_id"] = _rng_history_event_id(event, neutral_event_count=neutral_event_count)
     return _rng_payload_history_token(cast(JsonValue, payload))
 
 
@@ -356,6 +364,16 @@ class DiceRollManager:
         self._rng_history_neutral_event_count = 0
         self._rng_history_scanned_event_count = 0
         self._seed_existing_event_history()
+
+    @property
+    def history_counters(self) -> tuple[int, int, int, int]:
+        """Return scanned events, neutral events, requests and rolls without changing RNG."""
+        return (
+            self._rng_history_scanned_event_count,
+            self._rng_history_neutral_event_count,
+            self._decision_request_counter,
+            self._roll_counter,
+        )
 
     @property
     def decision_records(self) -> tuple[DecisionRecord, ...]:
@@ -794,8 +812,11 @@ class DiceRollManager:
         )
 
     def _seed_existing_event_history(self) -> None:
-        neutral_event_count = 0
-        records = self.event_log.records
+        self._seed_history_segment(self.event_log.records)
+
+    def _seed_history_segment(self, records: tuple[EventRecord, ...]) -> None:
+        """Project the next contiguous, already recorded segment exactly once."""
+        neutral_event_count = self._rng_history_neutral_event_count
         for event in records:
             if event.event_type in _RNG_HISTORY_NEUTRAL_EVENT_TYPES:
                 neutral_event_count += 1
@@ -831,7 +852,7 @@ class DiceRollManager:
                 self._roll_counter += 1
                 self.rng.draw_count += _restored_rng_draw_count(event.payload)
         self._rng_history_neutral_event_count = neutral_event_count
-        self._rng_history_scanned_event_count = len(records)
+        self._rng_history_scanned_event_count += len(records)
 
     def validate_reroll_decision(
         self,
