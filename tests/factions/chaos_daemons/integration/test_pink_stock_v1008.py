@@ -3,9 +3,9 @@
 from dataclasses import replace
 
 import pytest
+
 from tests.factions.chaos_daemons.december_game import december_config, exact_restore
 from tests.support.section11_fixtures import begin, choose
-
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.datasheet import DatasheetDefinition
 from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
