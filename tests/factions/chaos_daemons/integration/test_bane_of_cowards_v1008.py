@@ -175,7 +175,12 @@ def test_two_bearers_keep_native_sources_but_apply_one_penalty_and_replay() -> N
     assert context is not None
     sources = cast(list[dict[str, JsonValue]], context["forced_desperate_escape_sources"])
     assert len(sources) == 2
-    assert {row["forcing_unit_instance_id"] for row in sources} == {left, right}
+    forcing_units: set[str] = set()
+    for row in sources:
+        forcing_unit = row["forcing_unit_instance_id"]
+        assert isinstance(forcing_unit, str)
+        forcing_units.add(forcing_unit)
+    assert forcing_units == {left, right}
     assert all(row["ability_id"] == f"{LETTERS}:bane-of-cowards" for row in sources)
     assert context["forced_desperate_escape_source_rule_ids"] == [sources[0]["source_rule_id"]]
     assert (

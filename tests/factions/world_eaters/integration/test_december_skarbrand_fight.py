@@ -25,6 +25,7 @@ from warhammer40k_core.engine.direct_mortal_wound_application import (
     apply_direct_mortal_wounds_to_unit,
 )
 from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
 from warhammer40k_core.engine.fight_resolution import (
     MeleeDeclarationProposal,
     MeleeDeclarationProposalRequest,
@@ -109,7 +110,7 @@ def _request(
 
 def _checkpoint(
     phase: BattlePhase, coords: dict[str, tuple[float, float]], *, bloodletters: bool = False
-) -> GameLifecycle:
+) -> tuple[GameLifecycle, GameConfig]:
     catalog, geometry = prices.roster_catalog("berzerkers", detachment_id="khorne-daemonkin")
     requests = (
         _request(catalog, "owner", ally=True, bloodletters=bloodletters),
@@ -190,7 +191,7 @@ def _checkpoint(
     record_current_battlefield_placements_for_fixture(state, decisions=lc.decision_controller)
     record_primary_turn_start_evidence_for_fixture(state, decisions=lc.decision_controller)
 
-    return lc
+    return lc, config
 
 
 def _fixture_poses(point: tuple[float, float], count: int) -> tuple[Pose, ...]:
@@ -208,7 +209,7 @@ def _fight() -> LocalGameSession:
         "owner:warlord": (37, 43),
         ATTACKER: (16, 22),
     }
-    lc = _checkpoint(BattlePhase.FIGHT, coords)
+    lc, _ = _checkpoint(BattlePhase.FIGHT, coords)
     state = lc.state
     assert state is not None
     assert current_physically_engaged_enemy_rules_unit_ids(
@@ -391,7 +392,7 @@ def test_murderlust_after_witnessed_advance() -> None:
     # Both 100 mm owner models finish equally close to the same enemy.
     # Keep both Advances outside Engagement Range and charge directly forward.
     control = "owner:warlord"
-    lc = _checkpoint(
+    lc, _ = _checkpoint(
         BattlePhase.MOVEMENT, {TARGET: (24, 22), control: (24, 14.8), ATTACKER: (16.8, 22)}
     )
     game = session_from_casualty_checkpoint(GameLifecycle.from_payload(lc.to_payload()))
@@ -461,7 +462,7 @@ def test_rage_embodied_aura_real_bearer_and_recipient_filters(extra: float) -> N
 
     # 100mm Skarbrand and 32mm Bloodletter bases: first model's edge is 6"
     # away (or 0.01" further); the rest of the unit is placed further away.
-    lc = _checkpoint(
+    lc, config = _checkpoint(
         BattlePhase.FIGHT,
         {
             ATTACKER: (16, 16),
@@ -474,8 +475,11 @@ def test_rage_embodied_aura_real_bearer_and_recipient_filters(extra: float) -> N
     )
     state = lc.state
     assert state is not None
-    catalog, _ = prices.roster_catalog("berzerkers", detachment_id="khorne-daemonkin")
-    registry = lc._require_runtime_content_bundle().runtime_modifier_registry
+    catalog = config.army_catalog
+    registry = build_runtime_content_bundle_for_armies(
+        config=config,
+        armies=tuple(state.army_definitions),
+    ).runtime_modifier_registry
 
     def aura_delta(unit_id: str, gear_id: str, mode: str | None = None) -> int:
         owner = unit_id.split(":")[0]

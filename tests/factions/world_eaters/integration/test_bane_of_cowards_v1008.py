@@ -5,9 +5,7 @@ from typing import cast
 
 from tests.factions.world_eaters.cult_of_blood_battle_smoke import assert_exact_replay
 from tests.factions.world_eaters.gameplay_helpers import submit_gameplay_request
-from tests.factions.world_eaters.world_eaters_helpers import (
-    _fixed_secondary_choice,  # pyright: ignore[reportPrivateUsage]
-)
+from tests.factions.world_eaters.world_eaters_helpers import _fixed_secondary_choice
 from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.setup_completion_helpers import (
     record_current_battlefield_placements_for_fixture,
