@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e649f342ed070aa5cf2cbbe17a000ce9b123c52f567fa03afc4b563a1b140326",
-  "fingerprint": "e649f342ed070aa5cf2cbbe17a000ce9b123c52f567fa03afc4b563a1b140326",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2a4e203a3ebb47ebe12360562e28611e8739ef77419641e5a20aea6e96169a25",
+  "fingerprint": "2a4e203a3ebb47ebe12360562e28611e8739ef77419641e5a20aea6e96169a25",
   "resource_count": 3549,
   "resources": [
     {
@@ -205,9 +205,9 @@
       "sha256": "ef5292be1a1d55c89f1b6e75bd9989c0686ab7c9c311911db30ee1ed5b2843e7"
     },
     {
-      "byte_length": 7677,
+      "byte_length": 8075,
       "path": "warhammer40k_core/adapters/setup_smoke.py",
-      "sha256": "d35a3ab55ca84ffb017ead8ec18aef6ec016fca326b2be90da298984b0f39399"
+      "sha256": "c2a5e1278a314dc5d9f8234288ba1fef8dfab3001cc7a013511d5b318a7dec90"
     },
     {
       "byte_length": 15596,
@@ -240,9 +240,9 @@
       "sha256": "b94ca90b6fd80e23fdb26c849edabd375fc313eb6d8bf0b4e57a6551a8b2ae00"
     },
     {
-      "byte_length": 17556,
+      "byte_length": 17751,
       "path": "warhammer40k_core/ai/canonical_deployment.py",
-      "sha256": "5e25062327a4f0680d3ed53fe252b8df26bc7d9d8e7732015c38f3e92406f5e5"
+      "sha256": "f5a84ab699eb728b902f36d0c99debbb257ee2e8cf527a8c6001e437065c4b9e"
     },
     {
       "byte_length": 15378,
