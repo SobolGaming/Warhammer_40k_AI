@@ -13,7 +13,8 @@ from warhammer40k_core.engine.runtime_modifiers import (
 )
 
 DATASHEET = "000001589"
-SOURCE = f"40k-app:v1008:chaos-daemons:infernal-enrapturess:{DATASHEET}:discordant-disruption"
+ABILITY = DATASHEET + ":discordant-disruption"
+SOURCE = f"40k-app:v1008:chaos-daemons:infernal-enrapturess:{ABILITY}"
 
 
 def _disrupt(state: GameState, unit_id: str, profile: WeaponProfile) -> WeaponProfile:

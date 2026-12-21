@@ -7,7 +7,9 @@ from warhammer40k_core.engine.catalog_descriptor_consumption import (
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
     army_rule,
     datasheets,
+    discordant_disruption,
     epidemius,
+    harmonic_alignment,
 )
 
 SHADOW_OF_CHAOS_CATALOG_ABILITY_ID = "000008433"
@@ -20,6 +22,18 @@ def descriptor_consumption_records() -> tuple[CatalogDescriptorConsumptionRecord
             source_kind=CatalogAbilitySourceKind.FACTION,
             semantic_categories=("faction.army_rule.shadow_of_chaos",),
             runtime_consumer_ids=(army_rule.JULY_HOOK_ID,),
+        ),
+        CatalogDescriptorConsumptionRecord(
+            ability_id=harmonic_alignment.ABILITY,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.leading.command_bodyguard_revival",),
+            runtime_consumer_ids=(harmonic_alignment.ABILITY,),
+        ),
+        CatalogDescriptorConsumptionRecord(
+            ability_id=discordant_disruption.ABILITY,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.aura.weapon_keyword_grant",),
+            runtime_consumer_ids=(discordant_disruption.SOURCE,),
         ),
         CatalogDescriptorConsumptionRecord(
             ability_id=epidemius.ABILITY,

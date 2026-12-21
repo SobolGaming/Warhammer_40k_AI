@@ -394,6 +394,8 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "The detachment rating covers stock builds" in document
     assert "Epidemius \u2014 Tally of Pestilence" not in document
     assert "This is a rules interpretation." in document
+    assert "Harmonic Alignment" in document
+    assert "Discordant Disruption" in document
     assert "Rotigus can select" in document
     assert "Rotigus \u2014 Virulent Blessing" not in document
     assert (
@@ -406,7 +408,7 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "| [Detachment rules](#detachment-rules) | 13 | 0 | 0 |" in document
     assert "| [Enhancements](#enhancements) | 29 | 0 | 0 |" in document
     assert "| [Stratagems](#stratagems) | 46 | 0 | 0 |" in document
-    assert "| [Unit datasheets](#unit-datasheets) | 43 | 10 | 0 |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 44 | 9 | 0 |" in document
     reviews = {r.datasheet_id: r for g in _chaos_daemons_datasheet_review_groups() for r in g.rows}
     beast = reviews["000001134"]
     assert "Grotesque Regeneration restores" in beast.supported_semantics
@@ -419,6 +421,7 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Rotigus" in nurgle[1]
     for allegiance, unit in (
         ("Nurgle", "Epidemius"),
+        ("Slaanesh", "Infernal Enrapturess"),
         ("Nurgle", "Great Unclean One"),
         ("Tzeentch", "Changecaster"),
         ("Undivided", "Daemon Prince of Chaos"),

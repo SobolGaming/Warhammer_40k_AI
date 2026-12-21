@@ -5035,6 +5035,12 @@ def _chaos_daemons_support_markdown(
             "Daemonica models earn 1CP and reset the whole tally. The simulator also resets "
             "the tally when the CP cap prevents the gain. This is a rules interpretation.",
             "",
+            "The [Infernal Enrapturess](https://www.40k.app/1008/factions/chaos-daemons/"
+            "units/infernal-enrapturess) can use Harmonic Alignment in your Command phase "
+            "to return D3 destroyed Daemonettes while leading them. Discordant Disruption "
+            'gives Hazardous to the Psychic weapons of enemy Psyker units within 12" of '
+            "the Enrapturess herself.",
+            "",
             "[Infected Outbreak](https://www.40k.app/1008/factions/chaos-daemons/units/"
             "plaguebearers) follows v1008 over pack page 78. Plaguebearers secure a controlled "
             "marker in range at the end of their Command phase. They retain it on a tie and "
@@ -5927,16 +5933,13 @@ def _chaos_daemons_slaanesh_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Infernal Enrapturess",
             datasheet_id="000001589",
-            source_basis="PDF pages 92-93; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis="40k.app v1008 and December pack pages 92-93.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, Fights First, Leader, and The Shadow of Chaos are known "
-                "structured paths."
+                "Deep Strike, Fights First, Leader, The Shadow of Chaos, Harmonic Alignment, "
+                "Discordant Disruption, both Heartstring lyre profiles and Ravaging claws."
             ),
-            semantics_needed=(
-                "Harmonic Alignment bodyguard-model return; Discordant Disruption Hazardous "
-                "grant to enemy Psykers."
-            ),
+            semantics_needed="None for the listed rules.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
         DatasheetGroupReviewRow(
