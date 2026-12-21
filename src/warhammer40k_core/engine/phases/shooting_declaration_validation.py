@@ -305,6 +305,7 @@ def _attack_pools_or_validation(
         out_of_phase_state=out_of_phase_state,
     )
     available_weapon_by_key = _available_weapon_by_declaration_key_for_rules_unit(
+        runtime_modifier_registry=runtime_modifier_registry,
         state=state,
         rules_unit=rules_unit,
         army_catalog=army_catalog,

@@ -67,6 +67,7 @@ def record_current_battlefield_placements_for_fixture(
     state: GameState,
     *,
     decisions: DecisionController,
+    reserve_model_ids: tuple[str, ...] = (),
 ) -> None:
     battlefield = state.battlefield_state
     if battlefield is None:
@@ -78,9 +79,13 @@ def record_current_battlefield_placements_for_fixture(
         for model in unit.own_models
     }
     placed_model_ids = set(battlefield.placed_model_ids())
+    if reserve_model_ids:
+        if set(reserve_model_ids) != set(state.unarrived_reserve_model_ids()):
+            raise AssertionError("Deployment-history reserve IDs disagree with declarations.")
+        mustered_model_ids.difference_update(reserve_model_ids)
     if battlefield.removed_model_ids or placed_model_ids != mustered_model_ids:
         raise AssertionError(
-            "Deployment-history fixture requires every mustered model to be placed."
+            "Deployment-history fixture requires every non-reserve model to be placed."
         )
     placements = tuple(
         ModelPlacementRecord(

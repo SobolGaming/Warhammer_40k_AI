@@ -52246,6 +52246,248 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "daemons-pair-v1008-attack-weapon-inventory": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_weapon_inventory.py"
+      ],
+      "owners": [
+        "@module",
+        "EquippedWeaponGrant",
+        "EquippedWeaponGrant.__call__"
+      ],
+      "families": [
+        "fight",
+        "dice"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-command-bodyguard-revival": {
+      "paths": [
+        "src/warhammer40k_core/engine/command_bodyguard_revival.py"
+      ],
+      "owners": [
+        "@module",
+        "CommandBodyguardRevival",
+        "CommandBodyguardRevival.candidates",
+        "CommandBodyguardRevival.direct_dispatch",
+        "RevivalOffer",
+        "RevivalOffer.candidate",
+        "_offers",
+        "apply_return",
+        "current_offer"
+      ],
+      "families": [
+        "revival",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-discordant-disruption": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/discordant_disruption.py"
+      ],
+      "owners": [
+        "@module",
+        "_disrupt",
+        "runtime_contribution"
+      ],
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-epidemius": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/epidemius.py"
+      ],
+      "owners": [
+        "@module",
+        "_active",
+        "_blessed",
+        "_eligible",
+        "_verify_reset",
+        "candidates",
+        "resolve",
+        "runtime_contribution",
+        "unspent_command_tally"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-harmonic-alignment": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/harmonic_alignment.py"
+      ],
+      "owners": [
+        "@module",
+        "runtime_contribution"
+      ],
+      "families": [
+        "revival",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-healing-decision-dispatch": {
+      "paths": [
+        "src/warhammer40k_core/engine/healing_decision_dispatch.py"
+      ],
+      "owners": [
+        "@module",
+        "apply_recorded_healing_decision",
+        "healing_source_rule_id_for_request",
+        "invalid_healing_decision_status"
+      ],
+      "families": [
+        "revival",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-shooting-firing-deck": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_firing_deck.py"
+      ],
+      "owners": [
+        "_available_weapon_by_declaration_key_for_rules_unit",
+        "_available_weapons_for_rules_unit"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-fixture-enrapturess": {
+      "paths": [
+        "tests/factions/chaos_daemons/enrapturess.py"
+      ],
+      "owners": [
+        "@module",
+        "_muster",
+        "_unit",
+        "assert_replay",
+        "enrapturess_config",
+        "psychic_melee_config",
+        "resume"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-fixture-test-discordant-disruption-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_discordant_disruption_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_distance",
+        "test_disruption",
+        "test_melee_weapon"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-fixture-test-enrapturess-loadout-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_enrapturess_loadout_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_check_damage",
+        "_session",
+        "_steps",
+        "test_both_lyre_profiles_allow_assault_after_advancing",
+        "test_heartstring_lyre",
+        "test_ravaging_claws_fight_first_and_bypass_saves_on_critical_wounds"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-fixture-test-enrapturess-stock-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_enrapturess_stock_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "test_require_stock_source_and_selected_bearer",
+        "test_unattached_enrapturess_can_declare_deep_strike"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-fixture-test-epidemius-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_epidemius_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_check_saves",
+        "_config",
+        "_fight",
+        "_guard",
+        "_melee",
+        "_replay",
+        "_targets",
+        "_unit",
+        "test_balesword_and_excluded_kills_in_same_fight",
+        "test_blessed",
+        "test_blessing_expires_after_precision_kill",
+        "test_dead_bearer_cannot_claim_seven_kills",
+        "test_deadly_demise_counts_enemy_losses_from_the_dying_model",
+        "test_epidemius_consumers_require_selected_december_bearer",
+        "test_fresh_threshold_after_full_reset",
+        "test_seven_kills_in_reserves_or_with_previous_extra_cp",
+        "test_tally"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-fixture-test-harmonic-alignment-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_harmonic_alignment_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_finish",
+        "_offer",
+        "_open",
+        "_removed",
+        "_rolls",
+        "test_decline_preserves_all_losses_and_does_not_roll",
+        "test_return_bodyguards",
+        "test_unavailable"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-pair-v1008-fixture-setup-completion-helpers": {
+      "paths": [
+        "tests/setup_completion_helpers.py"
+      ],
+      "owners": [
+        "record_current_battlefield_placements_for_fixture"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
