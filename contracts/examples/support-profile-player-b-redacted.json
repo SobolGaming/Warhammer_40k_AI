@@ -232,6 +232,13 @@
         "submission_kind": "finite"
       },
       {
+        "decision_type": "select_command_bodyguard_revival",
+        "interaction_kinds": [
+          "opportunity_window"
+        ],
+        "submission_kind": "finite"
+      },
+      {
         "decision_type": "select_core_ability_instance",
         "interaction_kinds": [
           "finite_option_list"
@@ -2261,6 +2268,13 @@
       "decision_type": "select_coherency_casualty",
       "interaction_kinds": [
         "entity_selection"
+      ],
+      "submission_kind": "finite"
+    },
+    {
+      "decision_type": "select_command_bodyguard_revival",
+      "interaction_kinds": [
+        "opportunity_window"
       ],
       "submission_kind": "finite"
     },

@@ -31,7 +31,9 @@ _CHOICES = (
 FORMATION_DECISIONS = 2 * len(_CHOICES)
 
 
-def before_deployment(config: GameConfig, *, deep_strike_units: int = 0) -> GameLifecycle:
+def before_deployment(
+    config: GameConfig, *, deep_strike_units: int = 0, reserve_id: str | None = None
+) -> GameLifecycle:
     """Finish actual muster, terrain, formation hooks and reserve declarations."""
     assert deep_strike_units in (0, 1, 2)
     session = LocalGameSession()
@@ -65,6 +67,17 @@ def before_deployment(config: GameConfig, *, deep_strike_units: int = 0) -> Game
             request.options[:2],
         )
         assert request.actor_id == config.player_ids[i % 2]
+        if reserve_id is not None and i == 2:
+            status = session.submit_option(
+                request_id=request.request_id,
+                option_id="declare_deep_strike:" + reserve_id,
+                result_id="formation-reserve",
+            )
+            assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+            request = status.decision_request
+            assert request is not None
+            assert request.decision_type == kind
+            assert request.actor_id == config.player_ids[0]
         result_id = f"formation-{i}"
         if i + 1 < FORMATION_DECISIONS:
             status = session.submit_option(
@@ -105,7 +118,9 @@ def before_deployment(config: GameConfig, *, deep_strike_units: int = 0) -> Game
         assert state.current_setup_step is SetupStep.DEPLOY_ARMIES
         assert not decisions.queue.pending_requests
         assert core_choices == 8 * deep_strike_units
-        assert len(decisions.records) == FORMATION_DECISIONS + core_choices
+        assert len(decisions.records) == FORMATION_DECISIONS + core_choices + int(
+            reserve_id is not None
+        )
     return life
 
 
@@ -126,19 +141,25 @@ def formation_model_scene(
     config: GameConfig,
     poses: dict[str, tuple[Pose, ...]],
     deep_strike_units: int = 0,
+    reserve_id: str | None = None,
     battle_phase: BattlePhase,
     turn_player_id: str,
 ) -> tuple[GameLifecycle, dict[str, UnitInstance]]:
     """Keep the authenticated formation prefix for units with multiple physical models."""
-    life = before_deployment(config, deep_strike_units=deep_strike_units)
+    life = before_deployment(config, deep_strike_units=deep_strike_units, reserve_id=reserve_id)
     state = life.state
     assert state is not None
     assert state.battlefield_state is not None
     battlefield = state.battlefield_state
+    reserve_models: tuple[str, ...] = ()
     units: dict[str, UnitInstance] = {}
     for army in state.army_definitions:
         assert army.roster_legality_report.is_legal
         for unit in army.units:
+            if unit.unit_instance_id == reserve_id:
+                reserve_models = unit.own_model_ids()
+                assert set(reserve_models) == set(state.unarrived_reserve_model_ids())
+                continue
             key = unit.unit_instance_id.split(":", 1)[1]
             assert key not in units
             assert len(unit.own_models) == len(poses[key])
@@ -155,7 +176,9 @@ def formation_model_scene(
     state.battle_phase_index = state.battle_phase_sequence.index(battle_phase)
     state.battle_round = 1
     state.active_player_id = turn_player_id
-    record_current_battlefield_placements_for_fixture(state, decisions=life.decision_controller)
+    record_current_battlefield_placements_for_fixture(
+        state, decisions=life.decision_controller, reserve_model_ids=reserve_models
+    )
     record_primary_turn_start_evidence_for_fixture(state, decisions=life.decision_controller)
     return exact_restore(life), units
 

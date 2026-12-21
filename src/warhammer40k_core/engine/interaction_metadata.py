@@ -261,6 +261,7 @@ _FINITE_INTERACTION_SPECS = MappingProxyType(
         "select_fight_activation_ability": InteractionSpec(InteractionKind.OPPORTUNITY_WINDOW),
         "select_fight_completion_option": InteractionSpec(InteractionKind.FINITE_OPTION_LIST),
         "select_fight_unit_grant": InteractionSpec(InteractionKind.OPPORTUNITY_WINDOW),
+        "select_command_bodyguard_revival": InteractionSpec(InteractionKind.OPPORTUNITY_WINDOW),
         "select_healing_model": InteractionSpec(
             InteractionKind.ENTITY_SELECTION,
             ("model",),

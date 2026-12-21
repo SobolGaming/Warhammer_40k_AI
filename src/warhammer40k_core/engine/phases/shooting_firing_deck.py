@@ -314,12 +314,14 @@ def _available_weapon_by_declaration_key_for_rules_unit(
     state: GameState,
     rules_unit: RulesUnitView,
     army_catalog: ArmyCatalog,
+    runtime_modifier_registry: RuntimeModifierRegistry | None = None,
     player_id: str | None = None,
     selected_shooting_type: ShootingType | None = None,
 ) -> dict[tuple[str, str, str, str, str | None, str | None], _AvailableWeapon]:
     return {
         _available_weapon_key(weapon): weapon
         for weapon in _available_weapons_for_rules_unit(
+            runtime_modifier_registry=runtime_modifier_registry,
             state=state,
             rules_unit=rules_unit,
             army_catalog=army_catalog,
@@ -475,6 +477,7 @@ def _available_weapons_for_rules_unit(
     state: GameState,
     rules_unit: RulesUnitView,
     army_catalog: ArmyCatalog,
+    runtime_modifier_registry: RuntimeModifierRegistry | None = None,
     player_id: str | None = None,
     selected_shooting_type: ShootingType | None = None,
 ) -> tuple[_AvailableWeapon, ...]:
@@ -492,6 +495,17 @@ def _available_weapons_for_rules_unit(
                 selected_shooting_type=selected_shooting_type,
             )
         )
+    # The request and declaration validator must see identical physical copies.
+    # A targetless weapon never enters the per-target modifier pipeline.
+    if runtime_modifier_registry is not None:
+        from warhammer40k_core.engine.attack_weapon_inventory import EquippedWeaponGrant
+
+        for binding in runtime_modifier_registry.weapon_profile_modifier_bindings:
+            if isinstance(binding.handler, EquippedWeaponGrant):
+                for weapon in weapons:
+                    weapon["weapon_profile"] = binding.handler.apply(
+                        state, rules_unit.unit_instance_id, weapon["weapon_profile"]
+                    )
     if retained is not None:
         weapons = [
             weapon

@@ -4915,6 +4915,7 @@ def _chaos_daemons_support_markdown(
     # Plaguebearer test exercises the v1008 phase boundary and strict comparison.
     checked_handlers = {
         "000001120:daemon-lord-of-tzeentch-aura",
+        "000001129:tally-of-pestilence",
         "000001132:infected-outbreak",
         "000001133:mischief-makers",
         "000002582:relentless-carnage",
@@ -5027,6 +5028,18 @@ def _chaos_daemons_support_markdown(
             "[Sloppity Bilepiper](https://www.40k.app/1008/factions/chaos-daemons/units/"
             "sloppity-bilepiper) grants +1 Move and an optional Advance reroll while leading "
             "Plaguebearers. This focused test uses provisional heights outside the owner lists.",
+            "",
+            "[Epidemius](https://www.40k.app/1008/factions/chaos-daemons/units/epidemius) "
+            "grants a 4+ invulnerable save while leading Plaguebearers. At the start of your "
+            "Command phase, seven or more enemy models destroyed by your Nurgle Legiones "
+            "Daemonica models earn 1CP and reset the whole tally. The simulator also resets "
+            "the tally when the CP cap prevents the gain. This is a rules interpretation.",
+            "",
+            "The [Infernal Enrapturess](https://www.40k.app/1008/factions/chaos-daemons/"
+            "units/infernal-enrapturess) can use Harmonic Alignment in your Command phase "
+            "to return D3 destroyed Daemonettes while leading them. Discordant Disruption "
+            'gives Hazardous to the Psychic weapons of enemy Psyker units within 12" of '
+            "the Enrapturess herself.",
             "",
             "[Infected Outbreak](https://www.40k.app/1008/factions/chaos-daemons/units/"
             "plaguebearers) follows v1008 over pack page 78. Plaguebearers secure a controlled "
@@ -5676,15 +5689,15 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
         DatasheetGroupReviewRow(
             datasheet="Epidemius",
             datasheet_id="000001129",
-            source_basis="PDF pages 72-73; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis="App v1008 and December pack pages 72-73.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, The Shadow of Chaos, and led-unit 4+ invulnerable save "
-                "semantics are structured paths."
+                "Deep Strike, Leader, The Shadow of Chaos and the Balesword with Lethal Hits. "
+                "Blessed by the Plague God grants a 4+ invulnerable save while leading. "
+                "Tally of Pestilence counts qualifying model kills and resets at the owner's "
+                "Command start on seven or more, subject to the CP gain cap."
             ),
-            semantics_needed=(
-                "Tally of Pestilence destroyed-model counter and Command phase CP reward."
-            ),
+            semantics_needed="None for the listed rules.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
         DatasheetGroupReviewRow(
@@ -5920,16 +5933,13 @@ def _chaos_daemons_slaanesh_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Infernal Enrapturess",
             datasheet_id="000001589",
-            source_basis="PDF pages 92-93; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis="40k.app v1008 and December pack pages 92-93.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, Fights First, Leader, and The Shadow of Chaos are known "
-                "structured paths."
+                "Deep Strike, Fights First, Leader, The Shadow of Chaos, Harmonic Alignment, "
+                "Discordant Disruption, both Heartstring lyre profiles and Ravaging claws."
             ),
-            semantics_needed=(
-                "Harmonic Alignment bodyguard-model return; Discordant Disruption Hazardous "
-                "grant to enemy Psykers."
-            ),
+            semantics_needed="None for the listed rules.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
         DatasheetGroupReviewRow(

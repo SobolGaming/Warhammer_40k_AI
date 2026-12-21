@@ -168,6 +168,7 @@ def _request_shooting_declaration(
         unit_instance_id=active_selection.unit_instance_id,
     )
     available_weapons = _available_weapons_for_rules_unit(
+        runtime_modifier_registry=runtime_modifier_registry,
         state=state,
         rules_unit=rules_unit,
         army_catalog=army_catalog,
