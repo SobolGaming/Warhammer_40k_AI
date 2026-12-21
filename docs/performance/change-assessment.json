@@ -21,62 +21,72 @@
         }
       }
     },
-    "docs/performance/current/bane-rage-c58b367d/dice.json": {
-      "after_sha256": "30ed711842c4d0e220ba28ef1e35bf38f7d158ff42a14261c2e2b5bc43e64130",
+    "docs/performance/bane-rage-v1008-static-fix-external-contract.sha256": {
+      "after_sha256": "c853cb247b01ceaae790dfca5e3cf5bcd7d56a8f1e2bd41548cfa791949ef4c9",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "30ed711842c4d0e220ba28ef1e35bf38f7d158ff42a14261c2e2b5bc43e64130",
+          "after": "c853cb247b01ceaae790dfca5e3cf5bcd7d56a8f1e2bd41548cfa791949ef4c9",
           "before": null
         }
       }
     },
-    "docs/performance/current/bane-rage-c58b367d/external_contract_source_reuse.json": {
-      "after_sha256": "c1e9bb9a2de5e33e6d9343fdb8b2d771259ef4262124036701c6bdf9bbccb5c6",
+    "docs/performance/current/bane-rage-c58b367d-static-fix/dice.json": {
+      "after_sha256": "23ca93ae625c847a9f8f320c18596a791e235e21ea944c9deb115c531da87785",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "c1e9bb9a2de5e33e6d9343fdb8b2d771259ef4262124036701c6bdf9bbccb5c6",
+          "after": "23ca93ae625c847a9f8f320c18596a791e235e21ea944c9deb115c531da87785",
           "before": null
         }
       }
     },
-    "docs/performance/current/bane-rage-c58b367d/fight.json": {
-      "after_sha256": "4cc71721d8b79111b2da92b94c21409339ca057294794a65a3b2de5f099d341e",
+    "docs/performance/current/bane-rage-c58b367d-static-fix/external_contract_source_reuse.json": {
+      "after_sha256": "a70d4efa7ed7d335d43204278561fcf5a5d2b59ee40fc3d31dd9cf77cfcb04c8",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "4cc71721d8b79111b2da92b94c21409339ca057294794a65a3b2de5f099d341e",
+          "after": "a70d4efa7ed7d335d43204278561fcf5a5d2b59ee40fc3d31dd9cf77cfcb04c8",
           "before": null
         }
       }
     },
-    "docs/performance/current/bane-rage-c58b367d/movement.json": {
-      "after_sha256": "3befcc487a02095819968f29f03a2950f0472612c27b5f3544cdc98804f8bb4f",
+    "docs/performance/current/bane-rage-c58b367d-static-fix/fight.json": {
+      "after_sha256": "53db5ede89db894f1c7199c9a0854cf53862c86b54e882902258405b50471109",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3befcc487a02095819968f29f03a2950f0472612c27b5f3544cdc98804f8bb4f",
+          "after": "53db5ede89db894f1c7199c9a0854cf53862c86b54e882902258405b50471109",
           "before": null
         }
       }
     },
-    "docs/performance/current/bane-rage-c58b367d/reconstruction.json": {
-      "after_sha256": "27a8279bf48cc06e46c9fd45842217ceadbe3b7a70da5e2939833b9438c458f5",
+    "docs/performance/current/bane-rage-c58b367d-static-fix/movement.json": {
+      "after_sha256": "1a5abcae2fae4283acc704ffdfae0efbfddb8a168ff04949d4fdecef2cb7d0d6",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "27a8279bf48cc06e46c9fd45842217ceadbe3b7a70da5e2939833b9438c458f5",
+          "after": "1a5abcae2fae4283acc704ffdfae0efbfddb8a168ff04949d4fdecef2cb7d0d6",
           "before": null
         }
       }
     },
-    "docs/performance/current/bane-rage-c58b367d/shock_reconstruction.json": {
-      "after_sha256": "fa513a603ed9b2c38c6a3c9c405e5a9953a0bebf7e783516e74b8619b16be7cb",
+    "docs/performance/current/bane-rage-c58b367d-static-fix/reconstruction.json": {
+      "after_sha256": "0e90b51442faf6a855acae1c099939b450683d1d54a2919be611956b0f20e469",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "fa513a603ed9b2c38c6a3c9c405e5a9953a0bebf7e783516e74b8619b16be7cb",
+          "after": "0e90b51442faf6a855acae1c099939b450683d1d54a2919be611956b0f20e469",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/bane-rage-c58b367d-static-fix/shock_reconstruction.json": {
+      "after_sha256": "bd5279c8e149df3fb6ff19329e21f8b586d5f5569a943f9261f22132ae7cc6f1",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "bd5279c8e149df3fb6ff19329e21f8b586d5f5569a943f9261f22132ae7cc6f1",
           "before": null
         }
       }
@@ -214,7 +224,7 @@
       }
     },
     "tests/factions/chaos_daemons/integration/test_bane_of_cowards_v1008.py": {
-      "after_sha256": "25528d13e70cead2d1b6f16f3099554a3c4965aa1a80c8a67ea5b18740dc82ac",
+      "after_sha256": "fb9b4c857dc980c31c5ee6a94d8b5e608a7dbfa8d168060cbd7e6e76a30e2c7c",
       "before_sha256": null,
       "owners": {
         "@module": {
@@ -234,13 +244,13 @@
           "before": null
         },
         "test_two_bearers_keep_native_sources_but_apply_one_penalty_and_replay": {
-          "after": "6e77f969407a54071a3cc28eea8c888f140cf3be0bc904068923d64d2c3b51a9",
+          "after": "738ee528847e756a9743b39dafcda269b77015382015ad755eb67f256ea53fef",
           "before": null
         }
       }
     },
     "tests/factions/world_eaters/integration/test_bane_of_cowards_v1008.py": {
-      "after_sha256": "2a1987f7e0a43454e4c4db4bbc602c2f1a9781c6f6d214f63ad722160161242e",
+      "after_sha256": "68d29785d83c52f8e9373e55fda98dcf24cc2caa0e67ecf3aee81540b144ba17",
       "before_sha256": null,
       "owners": {
         "@module": {
@@ -262,16 +272,24 @@
       }
     },
     "tests/factions/world_eaters/integration/test_december_skarbrand_fight.py": {
-      "after_sha256": "86bea896f4a8c451789e0697879a03d61180b1300ad1c22759d7ef7486c2c751",
+      "after_sha256": "26a779c3ce849474247c2b369683f3a9354b30c1e980009891a20ed4cfa07641",
       "before_sha256": "be99700b98885a2e72c7581f650d00d50ef9fc464e8183b693e92241bf7a60b5",
       "owners": {
+        "@module": {
+          "after": "097c10cccabf712edf8472691cda5dc216e87070624a1ae17b2e70cd7490232e",
+          "before": "9c63b93caa6a73743af2531b624d6790f42aebdafc122fb6317fe406a61c0e70"
+        },
         "_assert_mode": {
           "after": "ded269f9c633dc8359adaf1fe8ad75c3db2be5373e3b9694ccf22097afcb91c2",
           "before": "b78fb7a4c68768b211372b35097d07eccfd713cbd1ab7f98e6310aea1bddbd92"
         },
         "_checkpoint": {
-          "after": "75871004356aed9dd2e2c4e4a5fc0de84eb355ed7031b2a915c4ce2d2f577edb",
+          "after": "fd40412b616ee0a5594651d231357fba24b19db8c69865bd811bced4ac197965",
           "before": "c0f49cef819cccd94d3d386d0876c8822136e5cd3d1d033f7e43e89c657cc59c"
+        },
+        "_fight": {
+          "after": "daf1de04a9f0760571b14fb869a8ea90d44ee21a1fba997d61d119b1fb5a8352",
+          "before": "dd0a10a0fbfd35fbebebaccaadeeadb1ced39a45f0dc7ae4f58c93189203b59b"
         },
         "_fixture_poses": {
           "after": "a246ef6c7e02e136a7ab8b85036d6665fdefe07633dde450cda6c403b26f7d2c",
@@ -281,8 +299,12 @@
           "after": "3526017180e2576c8faba8292d43e6ef0d73afc32c2a7efadaa6e7d8a6711191",
           "before": "f6c560bb98ef6dc23d64577d0fe06579830a2141a532fff53ace294e45095fe1"
         },
+        "test_murderlust_after_witnessed_advance": {
+          "after": "18360c67cfbd1ec79cca2a871a3d219abdac2bd0e13029ff835d73b8d2e57980",
+          "before": "fdf3bc4f876cf2201af8e95a04d34c63a8ef8ff3c2025197e39ebcb18236099c"
+        },
         "test_rage_embodied_aura_real_bearer_and_recipient_filters": {
-          "after": "da681321f301e390d906aa60f6b71261e6a9ef79f629b593fa067058abadb3a0",
+          "after": "231cecf27cf73bd5ab92e5e3286c0dfb40f75b5a7871d53186945f6d9ecb0da0",
           "before": null
         }
       }
@@ -314,15 +336,25 @@
           "before": null
         }
       }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "8deb827c74971569452f162cf5c93cbcb161d4b4269f0f189620bc6bead51259",
+      "before_sha256": "212d3dd50ddb2806cea7cdc324087fbb63641cbe48a4267e2ccec356dd66cbb6",
+      "owners": {
+        "registered_provenance_text": {
+          "after": "afd745bbfa985d9c440f0a9b3a6921665daefa780b3f4da78030ad6a19a77cb9",
+          "before": "8c73f69868191e545b52c0aa88329049d4131460e87bc96b2f0b68611ca4deca"
+        }
+      }
     }
   },
   "comparisons": {
-    "dice": "docs/performance/current/bane-rage-c58b367d/dice.json",
-    "external_contract_source_reuse": "docs/performance/current/bane-rage-c58b367d/external_contract_source_reuse.json",
-    "fight": "docs/performance/current/bane-rage-c58b367d/fight.json",
-    "movement": "docs/performance/current/bane-rage-c58b367d/movement.json",
-    "reconstruction": "docs/performance/current/bane-rage-c58b367d/reconstruction.json",
-    "shock_reconstruction": "docs/performance/current/bane-rage-c58b367d/shock_reconstruction.json"
+    "dice": "docs/performance/current/bane-rage-c58b367d-static-fix/dice.json",
+    "external_contract_source_reuse": "docs/performance/current/bane-rage-c58b367d-static-fix/external_contract_source_reuse.json",
+    "fight": "docs/performance/current/bane-rage-c58b367d-static-fix/fight.json",
+    "movement": "docs/performance/current/bane-rage-c58b367d-static-fix/movement.json",
+    "reconstruction": "docs/performance/current/bane-rage-c58b367d-static-fix/reconstruction.json",
+    "shock_reconstruction": "docs/performance/current/bane-rage-c58b367d-static-fix/shock_reconstruction.json"
   },
   "full_game": null,
   "milestone": "ordinary",
@@ -350,7 +382,7 @@
       "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
       "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "docs/performance/current/bane-rage-c58b367d/dice.json": {
+    "docs/performance/bane-rage-v1008-static-fix-external-contract.sha256": {
       "category": "governance",
       "operations": [],
       "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
@@ -358,7 +390,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/bane-rage-c58b367d/external_contract_source_reuse.json": {
+    "docs/performance/current/bane-rage-c58b367d-static-fix/dice.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
@@ -366,7 +398,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/bane-rage-c58b367d/fight.json": {
+    "docs/performance/current/bane-rage-c58b367d-static-fix/external_contract_source_reuse.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
@@ -374,7 +406,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/bane-rage-c58b367d/movement.json": {
+    "docs/performance/current/bane-rage-c58b367d-static-fix/fight.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
@@ -382,7 +414,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/bane-rage-c58b367d/reconstruction.json": {
+    "docs/performance/current/bane-rage-c58b367d-static-fix/movement.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
@@ -390,7 +422,15 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/bane-rage-c58b367d/shock_reconstruction.json": {
+    "docs/performance/current/bane-rage-c58b367d-static-fix/reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/bane-rage-c58b367d-static-fix/shock_reconstruction.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
@@ -596,6 +636,18 @@
       ],
       "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
       "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
       "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     }
