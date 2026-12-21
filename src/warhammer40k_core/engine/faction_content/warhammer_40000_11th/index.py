@@ -74,11 +74,13 @@ def candidate_runtime_content(
         source_package_id
         == mfm_2026_12.faction_package().source_catalog.package_id.stable_identity()
     ):
-        from .chaos_daemons import epidemius, harmonic_alignment
+        from .chaos_daemons import discordant_disruption, epidemius, harmonic_alignment
 
         contributions = _december_daemons(contributions)
         if epidemius.DATASHEET in selected_datasheet_ids:
             contributions = (*contributions, epidemius.runtime_contribution())
+        if discordant_disruption.DATASHEET in selected_datasheet_ids:
+            contributions = (*contributions, discordant_disruption.runtime_contribution())
         if harmonic_alignment.DATASHEET in selected_datasheet_ids:
             contributions = (*contributions, harmonic_alignment.runtime_contribution())
         if chaos_daemons_december.PRINCE_ID in selected_datasheet_ids:

@@ -32,25 +32,44 @@ def _unit(key: str, points: int, *profiles: tuple[str, int]) -> PlayerArmyListUn
 
 def enrapturess_config(*, attached: bool, seed: str, solo: bool = False) -> GameConfig:
     assert not (solo and attached)
+    leader = _unit("harp", 60, (PROFILE, 1))
+    guard = _unit("claws", 90, ("000001142:alluress", 1), ("000001142:daemonettes", 9))
+    return _muster(seed, (leader,) if solo else (leader, guard), (), attached=attached)
+
+
+def psychic_melee_config(*, friendly: bool) -> GameConfig:
+    caster = _unit("caster", 60, ("000001462:changecaster", 1))
+    harp = _unit("harp", 60, (PROFILE, 1))
+    return _muster("01", (caster, harp) if friendly else (caster,), () if friendly else (harp,))
+
+
+def _muster(
+    seed: str,
+    own: tuple[PlayerArmyListUnit, ...],
+    allies_of_belakor: tuple[PlayerArmyListUnit, ...],
+    *,
+    attached: bool = False,
+) -> GameConfig:
     base = december_config()
     original = player_army_list_from_json_bytes(prices.roster_bytes("monster-mash"))
     cavalry = player_army_list_from_json_bytes(
         prices.roster_bytes("cavalcade-shadow-bloodthirster")
     )
     assert original.warlord_selection
-    leader = _unit("harp", 60, (PROFILE, 1))
-    guard = _unit("claws", 90, ("000001142:alluress", 1), ("000001142:daemonettes", 9))
     (monster,) = (u for u in cavalry.units if u.selection.unit_selection_id == "belakor")
-    enemies = (monster,)
+    enemies = (monster, *allies_of_belakor)
+    warlord = own[0].selection
     ours = replace(
         original,
-        units=(leader,) if solo else (leader, guard),
-        declared_total_points=60 if solo else 150,
+        units=own,
+        declared_total_points=sum(u.declared_points for u in own),
         detachment_selection=replace(original.detachment_selection, enhancement_ids=()),
         enhancement_assignments=(),
         attachment_declarations=(AttachmentDeclaration("harp", "claws"),) if attached else (),
         warlord_selection=replace(
-            original.warlord_selection, unit_selection_id="harp", model_profile_id=PROFILE
+            original.warlord_selection,
+            unit_selection_id=warlord.unit_selection_id,
+            model_profile_id=warlord.model_profile_selections[0].model_profile_id,
         ),
     )
     theirs = replace(

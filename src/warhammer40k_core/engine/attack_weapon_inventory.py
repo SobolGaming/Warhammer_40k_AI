@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.weapon_profiles import WeaponProfile
@@ -15,6 +17,16 @@ from warhammer40k_core.engine.weapon_selection_context import WeaponSelectionCon
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.rules_units import RulesUnitView
+
+
+@dataclass(frozen=True, slots=True)
+class EquippedWeaponGrant:
+    """A target-independent, idempotent grant, including weapons selected without attacks."""
+
+    apply: Callable[[GameState, str, WeaponProfile], WeaponProfile]
+
+    def __call__(self, context: WeaponProfileModifierContext) -> WeaponProfile:
+        return self.apply(context.state, context.attacking_unit_instance_id, context.weapon_profile)
 
 
 def shooting_weapon_selection_targets(
