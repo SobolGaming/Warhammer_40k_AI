@@ -545,7 +545,9 @@ def test_world_eaters_document_uses_supplied_component_evidence(
     _, readiness, supported, gaps, catalog = with_catalog["Skarbrand"]
     assert readiness == "Partial"
     assert "Murderlust (Advance-and-Charge)" in supported
-    assert "Rage Embodied (Aura) (compiled IR, execution unverified)" in gaps
+    assert "Rage Embodied adds one melee Attack" in supported
+    assert "separate damaged +2 and exact replay" in supported
+    assert "Rage Embodied" not in gaps
     assert "December Khorne Daemonkin opt-in muster" in catalog
     assert "Blood Tithe remains unverified" in catalog
     _, readiness, supported, gaps, catalog = with_catalog["Helbrute"]

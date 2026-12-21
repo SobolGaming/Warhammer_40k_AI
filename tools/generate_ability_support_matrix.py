@@ -3853,10 +3853,48 @@ def _world_eaters_datasheet_tables(
             gap = "Frenzy (execution unverified)"
             catalog = "December Warband stock and melee swaps with provisional height."
         elif datasheet_id == "000004104":
+            from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+            roster_catalog, _ = mfm_2026_12.roster_catalog(
+                "berzerkers", detachment_id="khorne-daemonkin"
+            )
+            (rage,) = (
+                ability
+                for ability in roster_catalog.datasheet_by_id(datasheet_id).abilities
+                if ability.ability_id == f"{datasheet_id}:rage-embodied"
+                and ability.source_id == "faction-app:blood-legions:datasheet:skarbrand"
+                and ability.support is CatalogAbilitySupport.GENERIC_RULE_IR
+            )
+            source = "Blood Legions v1008"
             status = "Partial"
-            evidence = "Murderlust (Advance-and-Charge) with a completed charge and replay."
-            gap = _markdown_line_list(gaps)
+            evidence = (
+                "Murderlust (Advance-and-Charge); "
+                f"{rage.name} adds one melee Attack to friendly Blood Legions units within "
+                "6 inches. Strike and sweep preserve the separate damaged +2 and exact replay."
+            )
+            gap = "Other datasheet and detachment interactions are not certified here."
             catalog = "December Khorne Daemonkin opt-in muster. Blood Tithe remains unverified."
+        elif datasheet_id == "000004106":
+            from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+            roster_catalog, _ = mfm_2026_12.roster_catalog(
+                "vehicle-zerkers", detachment_id="khorne-daemonkin"
+            )
+            (bane,) = (
+                ability
+                for ability in roster_catalog.datasheet_by_id(datasheet_id).abilities
+                if ability.ability_id == f"{datasheet_id}:bane-of-cowards"
+                and ability.source_id == "faction-app:blood-legions:datasheet:bloodletters"
+                and ability.support is CatalogAbilitySupport.GENERIC_RULE_IR
+            )
+            source = "Blood Legions v1008 (Bane of Cowards)"
+            status = "Partial"
+            evidence = (
+                f"{bane.name} forces Desperate Escape and applies one -1 to a Battle-shocked "
+                "enemy. Native Fall Back, restore and replay verified."
+            )
+            gap = "Current-source wargear rules and wider unit interactions remain open."
+            catalog = "December Khorne Daemonkin opt-in muster, with provisional height."
         elif datasheet_id == "000002634":
             status = "Partial"
             evidence = "Murder-forged Entity, Trail of Destruction and a Normal move."

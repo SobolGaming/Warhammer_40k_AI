@@ -6,7 +6,7 @@ This offline projection has no roster, source-registration or gameplay authority
 
 import argparse
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 from pathlib import Path
 from typing import TypedDict, cast
@@ -51,6 +51,16 @@ from warhammer40k_core.rules.faction_source_governance import (
 from warhammer40k_core.rules.mfm_source import source_label_slug
 from warhammer40k_core.rules.parsed_tokens import parse_normalized_tokens
 from warhammer40k_core.rules.rule_compiler import compile_normalized_rule_text
+from warhammer40k_core.rules.rule_ir import (
+    RuleCondition,
+    RuleConditionKind,
+    RuleDuration,
+    RuleDurationKind,
+    RuleIR,
+    RuleParameter,
+    RuleTargetKind,
+    parameter_payload,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     core_abilities_2026_09,
 )
@@ -60,6 +70,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     mfm_2026_12 as prices,
 )
+from warhammer40k_core.rules.text_normalization import normalize_rule_text
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "data/source_audits/world_eaters_2026_12"
@@ -69,9 +80,17 @@ HEIGHTS = "2a69c56e1084b104d39f73e3a5a62e5e4949a239cb50ab25f71e376a617e5648"
 PDF = "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c"
 OWNER = "faction-app:blood-legions"
 _COMPILED_CARDS = {
+    ("000004104", "Rage Embodied"): (
+        "skarbrand",
+        "b6e3b12da4e491ec3326ab6e35abbb6802bd56dd9da1732caa4a854d074532cd",
+    ),
     ("000004104", "Murderlust"): (
         "skarbrand",
         "b6e3b12da4e491ec3326ab6e35abbb6802bd56dd9da1732caa4a854d074532cd",
+    ),
+    ("000004106", "Bane of Cowards"): (
+        "bloodletters",
+        "d040b7704e9a21facae113fc05f1c359eb2f99dcb77988b158ff74fc59334431",
     ),
     ("000004107", "Brass Stampede"): (
         "bloodcrushers",
@@ -350,6 +369,65 @@ def _options(
     return tuple(options)
 
 
+def _rage_embodied_aura(rule: RuleIR) -> RuleIR:
+    # The historical compiler retains all the text but labels this as a contextual
+    # characteristic modifier, not a continuous model-anchored Aura.
+    (clause,) = rule.clauses
+    keyword, distance = clause.conditions
+    target = clause.target
+    if (
+        not rule.normalized_text.startswith("While a friendly BLOOD LEGIONS unit is within ")
+        or target is None
+        or target.kind is not RuleTargetKind.FRIENDLY_UNIT
+        or keyword.kind is not RuleConditionKind.KEYWORD_GATE
+        or parameter_payload(keyword.parameters) != {"required_keyword": "BLOOD_LEGIONS"}
+        or distance.kind is not RuleConditionKind.DISTANCE_PREDICATE
+        or parameter_payload(distance.parameters)
+        != {
+            "distance_inches": 6.0,
+            "negated": False,
+            "object_kind": "model",
+            "object_reference": "this",
+            "predicate": "within",
+            "qualifier": None,
+            "range_kind": "numeric_range",
+        }
+    ):
+        raise ValueError("Review Blood Legions Rage Embodied in the pinned December source.")
+    return replace(
+        rule,
+        clauses=(
+            replace(
+                clause,
+                clause_id=f"{rule.source_id}:rage-embodied:aura",
+                template_id="phase17p:unconditional-blood-legions-melee-attacks-aura",
+                conditions=(
+                    RuleCondition(RuleConditionKind.AURA, target.source_span),
+                    replace(
+                        distance,
+                        parameters=(
+                            RuleParameter("distance_inches", 6),
+                            RuleParameter("object_kind", "unit"),
+                            RuleParameter("object_reference", "this_model"),
+                            RuleParameter("predicate", "within"),
+                        ),
+                    ),
+                    keyword,
+                ),
+                target=replace(
+                    target,
+                    kind=RuleTargetKind.AURA_UNITS,
+                    parameters=(
+                        RuleParameter("allegiance", "friendly"),
+                        RuleParameter("include_source_unit", True),
+                    ),
+                ),
+                duration=RuleDuration(RuleDurationKind.WHILE_CONDITION_TRUE, target.source_span),
+            ),
+        ),
+    )
+
+
 def _abilities(
     stock: Stock, card: FactionSourceObservation, pact: FactionSourceObservation
 ) -> tuple[DatasheetAbilityDescriptor, ...]:
@@ -413,18 +491,24 @@ def _abilities(
                         or card.capture_sha256 != capture
                     ):
                         raise ValueError(f"Review the Blood Legions {name} source.")
+                    # Preserve the card verbatim in the descriptor. Only the compiler
+                    # input normalizes the non-breaking hyphen in Battle-shocked.
+                    bane = (stock.uid, name) == ("000004106", "Bane of Cowards")
+                    normalized = normalize_rule_text(body) if bane else body
                     rule = compile_normalized_rule_text(
                         source_id=card.source_id,
-                        normalized_text=body,
-                        parsed_tokens=parse_normalized_tokens(body),
+                        normalized_text=normalized,
+                        parsed_tokens=parse_normalized_tokens(normalized),
                         source_keyword_sequence_parts=("BLOOD LEGIONS",),
                     )
                     if (
                         rule.diagnostics
-                        or len(rule.clauses) != 1
-                        or not rule.clauses[0].is_supported
+                        or len(rule.clauses) != (2 if bane else 1)
+                        or not all(clause.is_supported for clause in rule.clauses)
                     ):
                         raise ValueError(f"Review the compiled {name} clause.")
+                    if name == "Rage Embodied":
+                        rule = _rage_embodied_aura(rule)
                     payload = cast(CatalogJsonObject, rule.to_payload())
                 grants.append(
                     DatasheetAbilityDescriptor(

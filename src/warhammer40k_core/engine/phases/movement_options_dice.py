@@ -710,6 +710,7 @@ def _desperate_escape_roll_modifiers(
     if not isinstance(raw_sources, list):
         raise GameLifecycleError("forced_desperate_escape_sources must be a list.")
     modifiers: list[RollModifier] = []
+    applied_catalog_modifiers: dict[str, RollModifier] = {}
     for raw_source in raw_sources:
         if not isinstance(raw_source, dict):
             raise GameLifecycleError("forced_desperate_escape_sources must contain objects.")
@@ -727,7 +728,15 @@ def _desperate_escape_roll_modifiers(
                 != source["desperate_escape_roll_modifier"]
             ):
                 raise GameLifecycleError("Desperate Escape catalog modifier total drifted.")
-            modifiers.extend(source_modifiers)
+            # Each bearer remains in the source ledger. Identical applications
+            # of the same catalog effect are one modifier, not one per bearer.
+            for modifier in source_modifiers:
+                existing = applied_catalog_modifiers.get(modifier.modifier_id)
+                if existing is None:
+                    applied_catalog_modifiers[modifier.modifier_id] = modifier
+                    modifiers.append(modifier)
+                elif existing != modifier:
+                    raise GameLifecycleError("Conflicting Desperate Escape catalog modifiers.")
             continue
         delta = source.get("desperate_escape_roll_modifier", 0)
         if type(delta) is not int:

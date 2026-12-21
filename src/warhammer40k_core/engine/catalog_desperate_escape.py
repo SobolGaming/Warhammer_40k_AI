@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.keyword_membership import keyword_inventory_contains
@@ -45,6 +45,19 @@ if TYPE_CHECKING:
 CATALOG_FORCED_DESPERATE_ESCAPE_SOURCE_KIND = "catalog_rule_ir"
 
 _validate_identifier = IdentifierValidator(GameLifecycleError)
+
+
+def forced_desperate_escape_rule_ids(
+    sources: Iterable[Mapping[str, JsonValue]],
+) -> tuple[str, ...]:
+    """Project a canonical rule inventory without collapsing source occurrences."""
+    rule_ids: set[str] = set()
+    for source in sources:
+        source_rule_id = source.get("source_rule_id")
+        if type(source_rule_id) is not str:
+            raise GameLifecycleError("Forced Desperate Escape source rule ID must be a string.")
+        rule_ids.add(_validate_identifier("source_rule_id", source_rule_id))
+    return tuple(sorted(rule_ids))
 
 
 def catalog_forced_desperate_escape_sources_for_unit(
