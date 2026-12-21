@@ -1,867 +1,399 @@
 {
-  "base": "4a102aef23580e8ea99929cbe948b86b38f44fe9",
+  "base": "c58b367d99e15de7a1561059f7733906aa2ace84",
   "changes": {
-    "contracts/examples/decisions/family-coverage.json": {
-      "after_sha256": "89dc8b4916fc91c9442b3ab96677a53b78920193c8d19e99557e7ab31c5c7dd3",
-      "before_sha256": "20b4ab14a46beb643462b6300b04e10c33cce8ae9d2f0a4f234250d18ef9ad60",
+    "data/source_audits/world_eaters_2026_12/blood-legions-catalog-v1008.json": {
+      "after_sha256": "6af3f7ec6382e8d571bdeffb05b8c9664a9ecd4f6676e679c0c35b8078ceba0a",
+      "before_sha256": "35bc4b5a8cb67575747736eba6e77a3c3c8d52f1bde9751eca7c3fe03bb091b2",
       "owners": {
         "@document": {
-          "after": "89dc8b4916fc91c9442b3ab96677a53b78920193c8d19e99557e7ab31c5c7dd3",
-          "before": "20b4ab14a46beb643462b6300b04e10c33cce8ae9d2f0a4f234250d18ef9ad60"
+          "after": "6af3f7ec6382e8d571bdeffb05b8c9664a9ecd4f6676e679c0c35b8078ceba0a",
+          "before": "35bc4b5a8cb67575747736eba6e77a3c3c8d52f1bde9751eca7c3fe03bb091b2"
         }
       }
     },
-    "contracts/examples/decisions/interaction-conformance.json": {
-      "after_sha256": "0986ad33b28fc853be0aead916c29cb9a1f764e25c533763e6302afdd28976c2",
-      "before_sha256": "b651813aa3f3642132155693f0b96f5ce3716ccd5681b688e7fe5249ebb62d7b",
+    "docs/factions/world-eaters.md": {
+      "after_sha256": "2a3ecf53bb880d65a6cd1b7a017c82652fc6132476a51cd380abfd0d7859037c",
+      "before_sha256": "a58f4e07b650a14b82f29d261d465a6263daf477f12fe9346ebf251638d90ec8",
       "owners": {
         "@document": {
-          "after": "0986ad33b28fc853be0aead916c29cb9a1f764e25c533763e6302afdd28976c2",
-          "before": "b651813aa3f3642132155693f0b96f5ce3716ccd5681b688e7fe5249ebb62d7b"
+          "after": "2a3ecf53bb880d65a6cd1b7a017c82652fc6132476a51cd380abfd0d7859037c",
+          "before": "a58f4e07b650a14b82f29d261d465a6263daf477f12fe9346ebf251638d90ec8"
         }
       }
     },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "3a372d8db6909a19edb441b74d057aa980fec2feffbfe4bf16bebbcd50122799",
-      "before_sha256": "24ce0a277af57eec6e29cf4e0f8e8c7f3c4545881ebb2e2ddf1b8231ebbf4acd",
-      "owners": {
-        "@document": {
-          "after": "3a372d8db6909a19edb441b74d057aa980fec2feffbfe4bf16bebbcd50122799",
-          "before": "24ce0a277af57eec6e29cf4e0f8e8c7f3c4545881ebb2e2ddf1b8231ebbf4acd"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "d607f74b40cad8a41fba2400b39e5566e67297ea910a8c4a44418718da0ee115",
-      "before_sha256": "8f480896c6c3caf232b0fa5b1c6492497b1d8c183115fc6126fd5fd287fc7930",
-      "owners": {
-        "@document": {
-          "after": "d607f74b40cad8a41fba2400b39e5566e67297ea910a8c4a44418718da0ee115",
-          "before": "8f480896c6c3caf232b0fa5b1c6492497b1d8c183115fc6126fd5fd287fc7930"
-        }
-      }
-    },
-    "contracts/examples/support-profile.json": {
-      "after_sha256": "275d481d4909ccdc1b6aa0fd23dde7cb32f9645c3a816bed211ffe16eca552cb",
-      "before_sha256": "6a0edc08fda51e6ca79e3d7dcc9f18a77f2915b3a35d6a341686ecee899e948d",
-      "owners": {
-        "@document": {
-          "after": "275d481d4909ccdc1b6aa0fd23dde7cb32f9645c3a816bed211ffe16eca552cb",
-          "before": "6a0edc08fda51e6ca79e3d7dcc9f18a77f2915b3a35d6a341686ecee899e948d"
-        }
-      }
-    },
-    "contracts/manifest.json": {
-      "after_sha256": "35995fc2882249d9866544dbf146a93776be13cb04f3c0c937ecaf41cd9ae890",
-      "before_sha256": "00d5cd46bfe1733d5c0cf45e8b65a2e14b8af44b0537394989ba00e622bdc6ce",
-      "owners": {
-        "@document": {
-          "after": "35995fc2882249d9866544dbf146a93776be13cb04f3c0c937ecaf41cd9ae890",
-          "before": "00d5cd46bfe1733d5c0cf45e8b65a2e14b8af44b0537394989ba00e622bdc6ce"
-        }
-      }
-    },
-    "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "27c73f2bc1585af0835311c7b76aeaf919f017392475aa9bda50739350601b19",
-      "before_sha256": "3e19618d081ed6b5693028a806779f36f55a7f32d1d638d9c9e27d1daf5c5e2d",
-      "owners": {
-        "@document": {
-          "after": "27c73f2bc1585af0835311c7b76aeaf919f017392475aa9bda50739350601b19",
-          "before": "3e19618d081ed6b5693028a806779f36f55a7f32d1d638d9c9e27d1daf5c5e2d"
-        }
-      }
-    },
-    "docs/DECISION_SUBMISSION_CATALOG.md": {
-      "after_sha256": "f518691218212bdc9d1df3883db865570d8801b12b5d613ee747dc51e7799831",
-      "before_sha256": "c9de28745bff0e52e7a1344552d93049ed13e2768078a262534bb2aa01734cb8",
-      "owners": {
-        "@document": {
-          "after": "f518691218212bdc9d1df3883db865570d8801b12b5d613ee747dc51e7799831",
-          "before": "c9de28745bff0e52e7a1344552d93049ed13e2768078a262534bb2aa01734cb8"
-        }
-      }
-    },
-    "docs/factions/chaos-daemons.md": {
-      "after_sha256": "f23b27b9d52aba4797ba1d3b1283db208935b9ec97f81f26665528b1b930a415",
-      "before_sha256": "f0640a71a5276dc5882f9eeffc895944a1f0b7dcfccddae9adf7ace2fba7cd56",
-      "owners": {
-        "@document": {
-          "after": "f23b27b9d52aba4797ba1d3b1283db208935b9ec97f81f26665528b1b930a415",
-          "before": "f0640a71a5276dc5882f9eeffc895944a1f0b7dcfccddae9adf7ace2fba7cd56"
-        }
-      }
-    },
-    "docs/performance/current/daemons-pair-4a102aef/dice.json": {
-      "after_sha256": "afbbc988980bfc723ae6ff119367680946948376cb5b10ec252a516c60d5f986",
+    "docs/performance/current/bane-rage-c58b367d/dice.json": {
+      "after_sha256": "30ed711842c4d0e220ba28ef1e35bf38f7d158ff42a14261c2e2b5bc43e64130",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "afbbc988980bfc723ae6ff119367680946948376cb5b10ec252a516c60d5f986",
+          "after": "30ed711842c4d0e220ba28ef1e35bf38f7d158ff42a14261c2e2b5bc43e64130",
           "before": null
         }
       }
     },
-    "docs/performance/current/daemons-pair-4a102aef/external_contract_source_reuse.json": {
-      "after_sha256": "0cdfaa08c8ee1029be524b2be3a9044d20bc088d7d6caca9f2c19b3eaaee7dba",
+    "docs/performance/current/bane-rage-c58b367d/external_contract_source_reuse.json": {
+      "after_sha256": "c1e9bb9a2de5e33e6d9343fdb8b2d771259ef4262124036701c6bdf9bbccb5c6",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "0cdfaa08c8ee1029be524b2be3a9044d20bc088d7d6caca9f2c19b3eaaee7dba",
+          "after": "c1e9bb9a2de5e33e6d9343fdb8b2d771259ef4262124036701c6bdf9bbccb5c6",
           "before": null
         }
       }
     },
-    "docs/performance/current/daemons-pair-4a102aef/fight.json": {
-      "after_sha256": "644585750b78419e6b5b0e6e457e04d3ce9ba2f63988cbe2d37b1a4893a747fe",
+    "docs/performance/current/bane-rage-c58b367d/fight.json": {
+      "after_sha256": "4cc71721d8b79111b2da92b94c21409339ca057294794a65a3b2de5f099d341e",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "644585750b78419e6b5b0e6e457e04d3ce9ba2f63988cbe2d37b1a4893a747fe",
+          "after": "4cc71721d8b79111b2da92b94c21409339ca057294794a65a3b2de5f099d341e",
           "before": null
         }
       }
     },
-    "docs/performance/current/daemons-pair-4a102aef/reconstruction.json": {
-      "after_sha256": "6fe25a480a836e2e3e7715b2726328900d984618334573b51153a45390954e21",
+    "docs/performance/current/bane-rage-c58b367d/movement.json": {
+      "after_sha256": "3befcc487a02095819968f29f03a2950f0472612c27b5f3544cdc98804f8bb4f",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "6fe25a480a836e2e3e7715b2726328900d984618334573b51153a45390954e21",
+          "after": "3befcc487a02095819968f29f03a2950f0472612c27b5f3544cdc98804f8bb4f",
           "before": null
         }
       }
     },
-    "docs/performance/current/daemons-pair-4a102aef/revival.json": {
-      "after_sha256": "849365c32015da4b19fddbaf450d5b79cbba332ec90da24fdd2f32923ed9f01a",
+    "docs/performance/current/bane-rage-c58b367d/reconstruction.json": {
+      "after_sha256": "27a8279bf48cc06e46c9fd45842217ceadbe3b7a70da5e2939833b9438c458f5",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "849365c32015da4b19fddbaf450d5b79cbba332ec90da24fdd2f32923ed9f01a",
+          "after": "27a8279bf48cc06e46c9fd45842217ceadbe3b7a70da5e2939833b9438c458f5",
           "before": null
         }
       }
     },
-    "docs/performance/current/daemons-pair-4a102aef/setup.json": {
-      "after_sha256": "6877f0535212f5a5639c126b15dd80d1add6922db5e3e892669324294e72cdf5",
+    "docs/performance/current/bane-rage-c58b367d/shock_reconstruction.json": {
+      "after_sha256": "fa513a603ed9b2c38c6a3c9c405e5a9953a0bebf7e783516e74b8619b16be7cb",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "6877f0535212f5a5639c126b15dd80d1add6922db5e3e892669324294e72cdf5",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/daemons-pair-4a102aef-external-contract.sha256": {
-      "after_sha256": "336c4ddcc419896b51d3d658855e71c04adb2a04e4688639b6dffff0fd4ad633",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "336c4ddcc419896b51d3d658855e71c04adb2a04e4688639b6dffff0fd4ad633",
+          "after": "fa513a603ed9b2c38c6a3c9c405e5a9953a0bebf7e783516e74b8619b16be7cb",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "e5a81fc1ca47f9c37326da146f874825aea2127e83b3eddf67ba1484f7ca7bdb",
-      "before_sha256": "d253675bc8500ff9c17a5ea343f50e95e592224d8561b64946b21c337b7882c3",
+      "after_sha256": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239",
+      "before_sha256": "e5a81fc1ca47f9c37326da146f874825aea2127e83b3eddf67ba1484f7ca7bdb",
       "owners": {
         "@document": {
-          "after": "e5a81fc1ca47f9c37326da146f874825aea2127e83b3eddf67ba1484f7ca7bdb",
-          "before": "d253675bc8500ff9c17a5ea343f50e95e592224d8561b64946b21c337b7882c3"
+          "after": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239",
+          "before": "e5a81fc1ca47f9c37326da146f874825aea2127e83b3eddf67ba1484f7ca7bdb"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "876feb721fd253d48897df39c2e6c96a3a7bde3f5e6555b41ba802c5e149fd65",
-      "before_sha256": "ba71c47dfa22ec258776eb688f0d3b8d80471b7f0839fcee530d2b6689191416",
+      "after_sha256": "7f59cf33c65e977f6fd1e39113bfb8b3077b89c2114c72179d8044f222b87ff2",
+      "before_sha256": "876feb721fd253d48897df39c2e6c96a3a7bde3f5e6555b41ba802c5e149fd65",
       "owners": {
         "@document": {
-          "after": "876feb721fd253d48897df39c2e6c96a3a7bde3f5e6555b41ba802c5e149fd65",
-          "before": "ba71c47dfa22ec258776eb688f0d3b8d80471b7f0839fcee530d2b6689191416"
+          "after": "7f59cf33c65e977f6fd1e39113bfb8b3077b89c2114c72179d8044f222b87ff2",
+          "before": "876feb721fd253d48897df39c2e6c96a3a7bde3f5e6555b41ba802c5e149fd65"
         }
       }
     },
-    "src/warhammer40k_core/engine/attack_weapon_inventory.py": {
-      "after_sha256": "3a134cd64b68335ba930fdc91350f90071d520d197dff82470c99874a6108eae",
-      "before_sha256": "e503ea9191802f2e8be33666aa967e5215bf7d9ffe512c70e3e7145e476913c5",
+    "src/warhammer40k_core/engine/battle_shock_source_family_authority.py": {
+      "after_sha256": "5d757758f82ea3eecf0a35abc162c09f0ef9c932bc1ab0bbc2595a93df5b680e",
+      "before_sha256": "33fe7884f99b370f8f3b42473b6a1278fa665fd139766c8c5ca683031027f63e",
+      "owners": {
+        "_validate_forced_desperate_escape_source": {
+          "after": "28a0d6926965700bbf17cc67457eb9f695de26ded0a83f16c5c8a9ad52d3fdca",
+          "before": "61b150550d56ecda6bc6acb51c5d59ec5159afc59b4e78e69329d7ab3d9e7721"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py": {
+      "after_sha256": "34ccbd425cdcafcfedd0ca4bed077ff6fbe49384da2a220220ec432efe7285e0",
+      "before_sha256": "b12f8bd39e996bc25f7d64c801f6919761012c6913ef76bb49306bc67d196aff",
       "owners": {
         "@module": {
-          "after": "558bab09e3b7426c9e9056fbb78ce5d14dc39d25c22d05cc2896d45982a0ec73",
-          "before": "ec7af62c01cd3d89c45a7565e267d8ea5bd573e688ac3eef7fa65d849ea196ea"
+          "after": "fff608b90863b56a49d3b9cf9e4fd53f333e6e84d27802b0cc2e3491d4e57dc5",
+          "before": "e4fc1cb9def30b26d9e8327fcdb9cce3b9e36303524b56b924f455196828ff16"
         },
-        "EquippedWeaponGrant": {
-          "after": "c8300ce796a6c9f42f04af5f0fc862104bc982ba1fa4508b7a3bf8df6edaba50",
-          "before": null
-        },
-        "EquippedWeaponGrant.__call__": {
-          "after": "79f4f4f89b9554bd62b7fde03a80df10ad17caefe951e89ff7434866ea8b41f8",
-          "before": null
+        "CatalogDatasheetRuleRuntime.weapon_profile_modifier_bindings": {
+          "after": "a6b51e3e78faa3180fd4ced8619139bdac63a8cfa5f7f7135a66eaa86e282f49",
+          "before": "224eb5df17ea7567632723ac1ac469eae0d77464e4b702995ba42967454c3c98"
         }
       }
     },
-    "src/warhammer40k_core/engine/command_bodyguard_revival.py": {
-      "after_sha256": "c069722e2f5f03242107da202b6f5d67b53ddafe09f8f0dc76051006b0feef07",
-      "before_sha256": null,
+    "src/warhammer40k_core/engine/catalog_desperate_escape.py": {
+      "after_sha256": "3742598c1f5df0dee16380357ab3b0b297fe51164a81ab2ba51b5b7990ec71ff",
+      "before_sha256": "09d0dbb93797192a4fb0471e1a7c4d4c1abf2e16a05b5648a358719894ac52ee",
       "owners": {
         "@module": {
-          "after": "f73210170eb784e47c27c00450c06be0ff7a7dc87d01519c8840e50ff1410f31",
-          "before": null
+          "after": "b61ebd02ea4411de7b8cec73a4acaf074870da49caf91532b8deba249aeeae33",
+          "before": "bc3e17d225a7d2ae98337141da1f10ab85955f4e0ff0f7195b9538097f1c9e44"
         },
-        "CommandBodyguardRevival": {
-          "after": "e9a93240ce46fa38469b2f8b471bcf68073c8e952237c25e0dd667825aa93780",
-          "before": null
-        },
-        "CommandBodyguardRevival.candidates": {
-          "after": "e53fcc4bbdf91e76f50c9f46f63e455def78d5ec837cae33d59a9f1be400e66e",
-          "before": null
-        },
-        "CommandBodyguardRevival.direct_dispatch": {
-          "after": "bf541c8ee2a544f4b2f4af87be4da1806f57674e71acab520c01c7d86f00de36",
-          "before": null
-        },
-        "RevivalOffer": {
-          "after": "4e2a451a5d01e5db0386cd58b145189b6765fbc8fe9d0cd2e33803cd5eafa6f2",
-          "before": null
-        },
-        "RevivalOffer.candidate": {
-          "after": "ee2c402826da3525b20a65c1bfbf53b0774964c83a5f490ff7e10eda94a08092",
-          "before": null
-        },
-        "_offers": {
-          "after": "86a9cb5fcaa758de8a3b86e3e6d943b0f2c3582f827546f1826c30a8f72b5b71",
-          "before": null
-        },
-        "apply_return": {
-          "after": "443c19194b045e9f211356492b7c241e8c0ee890f239bdf1427c613b023a38a0",
-          "before": null
-        },
-        "current_offer": {
-          "after": "a6f88e1a53186fe58cd8173b9cbaed30778930f81bf480cf9315c0e53786bc07",
+        "forced_desperate_escape_rule_ids": {
+          "after": "937689d5a53ab0ed84b8537d2a272bfc3d328d3ed6c06cb44519c58e53550da9",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/descriptor_consumption.py": {
-      "after_sha256": "42766c7326d34c51d053f124ae2dbb74c685c2a20b5020d46b3c0f9818965c64",
-      "before_sha256": "2d5c8678bf374ca04e4cb58fced453cbbf50ef36faf5181a07376f469cbe79bf",
+    "src/warhammer40k_core/engine/catalog_weapon_characteristic_aura_runtime.py": {
+      "after_sha256": "6f9ab1a7305444888979c57a2acf78679ad1c352ee266565382354527d9e7c19",
+      "before_sha256": "cd7bf6d3841c24fcc7454d291aac1efa813cff56a3cefb81d2e1bce562f7ef04",
       "owners": {
         "@module": {
-          "after": "2fd96f388d8d6a0ca210986b281ac0bfda0d24e26f1d98f862f6d09397957513",
-          "before": "87b00062a58d0f4d0454cb9e74b0c7a72a2905113704310f21432caaaf75137f"
+          "after": "35eb461eace9fc369cceb724a55c1674900bf3e4fb0fb006171cfdaf3c0e5502",
+          "before": "eb43d9e2a97d298e9a8c7aa16b6f469ba413572cbf7a8136ed4d9da17af7f1e1"
         },
-        "descriptor_consumption_records": {
-          "after": "bd7033ee9d36325e962f802209da85a3bbfd12acabc3a6cd0229982be555701b",
-          "before": "be832008062205b595e76a2b1398b96a939893cb9d53ee5c4a53dce400c796a6"
+        "rage_embodied_aura_binding": {
+          "after": "158df0920d131f020f893a9e8529a3a6ecce167ed0c711c93c68f503784dc71e",
+          "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/discordant_disruption.py": {
-      "after_sha256": "7b82d24a7538366260b4f25fb349d7b91f745300d64847e0e4e30775d6615bc5",
-      "before_sha256": null,
+    "src/warhammer40k_core/engine/phases/movement_action_decisions.py": {
+      "after_sha256": "d38eb3788cc9c94448daa131b7564354b22630e1aa130630295091c3b85f8b4b",
+      "before_sha256": "a03cdb98d78b910b9ece84245c29345d7c92b333798da66e664c23d6c9b937d7",
+      "owners": {
+        "_request_pending_movement_action_proposal": {
+          "after": "ea39a4ff8c0d7ff07fb5e2238e5c8d1fe226a7fe3621ceab82143cc119ab0acf",
+          "before": "92cac7ec4b22a3d4217d521de068cfe350489f15b776685434cbbe01bc49abb3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/movement_options_dice.py": {
+      "after_sha256": "10fea7da91d0d57dca15e85eba561b08e9863efd6e8515ab62127d8676774c3c",
+      "before_sha256": "758b3da983ad4838b2fcd7f5709493f7bab799c9e06c29b026097203ff67972f",
+      "owners": {
+        "_desperate_escape_roll_modifiers": {
+          "after": "2aabb169df0a7354d759057419579d871d2a4ff7068fd4e836684575cad4b6ca",
+          "before": "83d559b3da0a46d245bac231b7e00f3004caf59c92bd93084d5bfe38a73ef5f0"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/movement_resolution_flow.py": {
+      "after_sha256": "10124498deba452e1fc4e93f1539fafe8380eabb48ef3e9b90ce267e45202db1",
+      "before_sha256": "6e856c305784586bf8cc8342576321d692a02345cc0e8f6abfe74190208a3479",
+      "owners": {
+        "_apply_movement_proposal_decision": {
+          "after": "59b7355d05f35e887a85c4b4b200baed6c55a929a877035bdf910adcbf7d80e3",
+          "before": "5a8e52269fccb5f4b48320e2d0c95421fb6ccdf27b4ef89e382cd62b1519a116"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/blood-legions-catalog-v1008.json": {
+      "after_sha256": "6af3f7ec6382e8d571bdeffb05b8c9664a9ecd4f6676e679c0c35b8078ceba0a",
+      "before_sha256": "35bc4b5a8cb67575747736eba6e77a3c3c8d52f1bde9751eca7c3fe03bb091b2",
+      "owners": {
+        "@document": {
+          "after": "6af3f7ec6382e8d571bdeffb05b8c9664a9ecd4f6676e679c0c35b8078ceba0a",
+          "before": "35bc4b5a8cb67575747736eba6e77a3c3c8d52f1bde9751eca7c3fe03bb091b2"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_daemonkin_v1008.py": {
+      "after_sha256": "7b6c4bd1ed3c3afae80016b6165c0f87e98b73648b64a6bdcf5a31cbd37730f1",
+      "before_sha256": "0b20fc0cc3a4e9f153a1903934d57f68171273efcf7a25f196cfdc0849c02301",
       "owners": {
         "@module": {
-          "after": "d07e7b309ef2ba45167aedd1ecc804441d8ea3a9efe908b9db77ce2ee60dae40",
-          "before": null
-        },
-        "_disrupt": {
-          "after": "4d98e644fa98d4dced3e5654b0b62d75a3bf2a90047330989f17630e999a0bd5",
-          "before": null
-        },
-        "runtime_contribution": {
-          "after": "1a89da4a4e956126b00fdff5b5ad09d32fc037717e85eecf14b726c1ba1a021e",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/epidemius.py": {
-      "after_sha256": "c28f2807cf02e88c494c9c282ff1346474d99ee5bcbbfcb8382fff35914282b6",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "33fb35b7d6b03784535f201526ca5dd304f2bd4b4f7e4d4e8043dd03f9d5f1a8",
-          "before": null
-        },
-        "_active": {
-          "after": "c5f67a920b142e4d1fa1b5ca5a78321ee7f8a6f3d1476594b58687812fddede4",
-          "before": null
-        },
-        "_blessed": {
-          "after": "5f0194947858819de223c625dda887227fc8dbf8957c6cf298e2641e02d1ec28",
-          "before": null
-        },
-        "_eligible": {
-          "after": "8f937be5eadd5a20f835aac2033e0dcb99466f5c44f8266a284b6767b7b18902",
-          "before": null
-        },
-        "_verify_reset": {
-          "after": "5b74c8ca94982570d1fc3698ffa9b43aa365f2e027b685fc0495688557f610f1",
-          "before": null
-        },
-        "candidates": {
-          "after": "db7af92c1dd86803679ae5a5d2643a050184416daf4f956b35551206b2fbc5f9",
-          "before": null
-        },
-        "resolve": {
-          "after": "b0b6e4b80e96a02fa4aaf198fd436b0da38b8b7a74c6b9f981013f487a9a7c47",
-          "before": null
-        },
-        "runtime_contribution": {
-          "after": "3a7c276575c15459cc8b55f3ccc4f26252fdf446071202c42f51332f3147eeb8",
-          "before": null
-        },
-        "unspent_command_tally": {
-          "after": "6b23e132741cd54199cc78f4fd21e5d08ad5e97b83e5311c3bf0364ca281e86e",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/harmonic_alignment.py": {
-      "after_sha256": "c535406020d0cf4d8f28d320cc978efcbecec0c436d4c3ab4184707d9f8007bc",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "3723fd7ddd1c6bd6064b0ce5bbb9a8f21fb963fec982902477eb2e9839f1c20c",
-          "before": null
-        },
-        "runtime_contribution": {
-          "after": "ac80a038cb1dd67694599c785636dd16643795f6d9c95d455b73670a85bf99c8",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py": {
-      "after_sha256": "a6534463e879ddf0fcd4910f5505657bfea1a7a192ce468b7d2b2440e909c9b2",
-      "before_sha256": "ddbd08726725e319c5377da373463ff5ceae45bf05b731b425c9db01626c8a5a",
-      "owners": {
-        "candidate_runtime_content": {
-          "after": "ea0b6c3b9694070fa35958e45e966c18a063b335bf7495005d85d638ba3f6552",
-          "before": "feb0b295a32b5c6e23db711ea11c6261c2bac9491066ab1701f0aa8da2c326f1"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/healing_decision_dispatch.py": {
-      "after_sha256": "83f4708a82120fd3796b37ce7476e8987a21ff788170aa10a487b1bb3aeb9f73",
-      "before_sha256": "0ee188456e5c549e0e8e0cfe2d4e4d042f26deceefad496e958d8d2ad4ba3f59",
-      "owners": {
-        "@module": {
-          "after": "e443425151eabe85939a870c46aef2dd1f2f1ac21dbe40738fddf76e12ba2669",
-          "before": "0661be19c9b94634e6d431843710add75245f665ed69a2350e7d1fb78b833cf8"
-        },
-        "apply_recorded_healing_decision": {
-          "after": "bc3ab2813cc66c83a050c29802c6a0a3f244fc61723acf67176582b96a8c0ee8",
-          "before": "58fb9f6960c9d3a39aedfc67da96621d70a793adc89f6635beaf5b0b27978b04"
-        },
-        "healing_source_rule_id_for_request": {
-          "after": "24ce6d079adbce4afa4de9cc330309cd6e75186ddcd849be7682142a8f6acc65",
-          "before": "c90cb9220d4772b09f987f470c32edb6f401b046dc2d9ac99d262bd3c19e80db"
-        },
-        "invalid_healing_decision_status": {
-          "after": "61a8068b1b193fc2e679c3051ec8d5645c1dd2c1943112d300d7e6aaf7287744",
-          "before": "364277c90ac151127884cb8028aacf38fdbbae05784d5d6735b25e2e6cdde956"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/interaction_metadata.py": {
-      "after_sha256": "14d3ede19c9671c975483074db6f66a824405738729a1a785da8dc2e67577835",
-      "before_sha256": "384fecdede98b8c86894565acd5492e04e7db482f40e0abd79170aa06254a10d",
-      "owners": {
-        "@module": {
-          "after": "7c82052b914785e09bfb5ed4eb75b1b01e513c15ae8c58c0e0d68e09c153d77b",
-          "before": "c252ea8511e8b3049731562293ad3bf316d731716df50a40be78f50d53248a73"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/shooting_declaration_validation.py": {
-      "after_sha256": "785fa0ced3702c6a7f72ca18a75125d987748c8fb37a96b290c05ab2e14264cb",
-      "before_sha256": "a6e7932cd49fd7b2a11987a0b5290122bbd725069209d245861a7a641d97c101",
-      "owners": {
-        "_attack_pools_or_validation": {
-          "after": "16370afc77b48e9b96ef769e444816b4346dc0f452d3873e49818c60d1a7e51d",
-          "before": "f9713b7ff8271d689ee9725684a12c552d66c3528fa91203ea0a1580a81203aa"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/shooting_firing_deck.py": {
-      "after_sha256": "0f187db037316ce60bfb067587986f90f022c4b5d9f24689defe750aacd849ea",
-      "before_sha256": "d0e6dc2cced07166d54c0fc9b4a45f4482e20bee754dbeff19ec190ef99eb702",
-      "owners": {
-        "_available_weapon_by_declaration_key_for_rules_unit": {
-          "after": "ff4456485bd6f8020404b2565ee4e2993febe58c15020ce579ea79883f127cfd",
-          "before": "df2570736a40a5e347770794b92e42e3274545b82603d5ced659f28d5ee715bc"
-        },
-        "_available_weapons_for_rules_unit": {
-          "after": "4a66f2dc65034e0a51cbb9e6ebf05a0005d2b92a3434f765d700ea8ae94563bb",
-          "before": "c77bc49039c81c7168fee7b019d7a7468da3ea73eb9c13feb44b4367ec7a7dbb"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/shooting_requests.py": {
-      "after_sha256": "b91b8f5651570bebc77fd24a382a41d4518388bb37e0c255c2196a33a304629e",
-      "before_sha256": "7bf51a24fb0d270cb6c32a9c3cf0827acadadd9eb8ceb4082d97c4891d59f1a7",
-      "owners": {
-        "_request_shooting_declaration": {
-          "after": "8a1588b0c706297f650398859d8a78571840aa68bc97f1afd528fa5de7c588ca",
-          "before": "481b8c991b985a43d57ef477fb1e830893fdf44a10d4f16862210972d25f91c9"
+          "after": "5e1370e18577b6ffdee0ea6f4477c8059979dd7548e5f7c2a95ee75a043573c6",
+          "before": "33d8f1c06cb5763c47449e288344cd662673d4b12f1b13a9f90e3e0d90021d60"
         }
       }
     },
     "tests/code_quality/test_generated_faction_docs.py": {
-      "after_sha256": "78beb7b89ae516bc0a9dee19dec74b837ef14af4c8116230db204c32b5ddfd07",
-      "before_sha256": "eb293452d564795ee96bec410ba72695bbd54b7edf81390072fe64226ac542ff",
+      "after_sha256": "fd065edd1e8d96eb092fec31e57141470bf0863c4669c77e810720fced9b2c16",
+      "before_sha256": "78beb7b89ae516bc0a9dee19dec74b837ef14af4c8116230db204c32b5ddfd07",
       "owners": {
-        "test_chaos_daemons_document_scopes_checked_in_roster_evidence": {
-          "after": "741c9e21880dd948264f0ce24c8f2a4f37c187a39961794044f183a7c43dba86",
-          "before": "2d1b19e8f48a9bb3eedfd6407b2a2563b083c9808fd0eb77101810d03ffa50d2"
+        "test_world_eaters_document_uses_supplied_component_evidence": {
+          "after": "573455a181c049b4ef0083ecc996b13dcf7d1bcc3d0cbb3b4966827a21ec7eb0",
+          "before": "ac96d2ea95e9d1eb823695f24bfb35321b3ac6917c7eea6341d1be8d7cc1e91e"
         }
       }
     },
-    "tests/factions/chaos_daemons/december_formation.py": {
-      "after_sha256": "68e05709522e812bf0b822d5f0f062ef9640870b6c26f5a1501a007263a81450",
-      "before_sha256": "d4cc2836a771b7e4c1eeab5930b823bd2cc2f96d1e9a953207fcb0da9467939d",
-      "owners": {
-        "before_deployment": {
-          "after": "2a0c3c2fcbf881550cf0fb95e05a0960b5df94bb78116644bf89e8ab51510852",
-          "before": "eaa844890a70bcbc9934f4ac3b02236afa94d2b864a0b05ba50b185df7cb87a0"
-        },
-        "formation_model_scene": {
-          "after": "0406aa4a127e3374022128cb6c115d2fd598275d791b34069088c76c7b9495de",
-          "before": "163dcdb4f0b69ff0b54508bbc43589dfc5a6d977ac26d95bfbf1efed2c87d489"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/enrapturess.py": {
-      "after_sha256": "819fb311c0d3e7a6828a777edaf94e0d6b7399c44135959b93c6347b02b50d5e",
+    "tests/factions/chaos_daemons/integration/test_bane_of_cowards_v1008.py": {
+      "after_sha256": "25528d13e70cead2d1b6f16f3099554a3c4965aa1a80c8a67ea5b18740dc82ac",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "0a9e7fb5bba4464257353cb7bf0c74aacb1966800627ba883df2b9cd5011cbb3",
+          "after": "608f40e00d2bb7a9dc687f5f4536f5aa04c14718d7ad87a701c60d2eb4e72313",
           "before": null
         },
-        "_muster": {
-          "after": "d37a8e2463c47d1605220f45be684ea67aaeca5ee4387e4deeebb1ab0fae35c8",
+        "_decline_paid": {
+          "after": "9d03e0716c99edf43bea441aadaedc7847922ff03aa1780c6d5817eda2bdd5ff",
           "before": null
         },
-        "_unit": {
-          "after": "df03ee0653fb02285c8d0a71f7dc7f78af7038dbd74d74803c86d86bce7e1f76",
+        "_position_bearers": {
+          "after": "11aee18fdfb88e7c3b4fb398ea9df9634b5db561619364a0d3c27229464e1a45",
           "before": null
         },
-        "assert_replay": {
-          "after": "d819366c7d93d32c9aac8935888c21a76b88740cb51d764e1227f2d95ab6f196",
+        "test_rule_inventory_is_order_independent_without_deduplicating_source_rows": {
+          "after": "c9919efb1600a5ec3d18da82aa7df36e5924a17bab0201144b43003c44628587",
           "before": null
         },
-        "enrapturess_config": {
-          "after": "54727092edbf9b10475fddc3e2790d64a4902d3e090fe45532b91b14cfc46d74",
-          "before": null
-        },
-        "psychic_melee_config": {
-          "after": "901f076268e478daaec1af365826732a4344523ad6de23c6e3adf8b09cd37797",
-          "before": null
-        },
-        "resume": {
-          "after": "fe098313094f0439682777deff83ce726699a94530eed506e7f5b2e49e7172c2",
+        "test_two_bearers_keep_native_sources_but_apply_one_penalty_and_replay": {
+          "after": "6e77f969407a54071a3cc28eea8c888f140cf3be0bc904068923d64d2c3b51a9",
           "before": null
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_discordant_disruption_v1008.py": {
-      "after_sha256": "46e74588af4a5fc599b3a7b97b43f9596d532b7f88a38d130f60a48ff278dac1",
+    "tests/factions/world_eaters/integration/test_bane_of_cowards_v1008.py": {
+      "after_sha256": "2a1987f7e0a43454e4c4db4bbc602c2f1a9781c6f6d214f63ad722160161242e",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "fad6689af08442dcadc42621a247e2e5745210ff9efca0584a3c21ec033299fb",
+          "after": "18643c8ecc28b153471fa4892ee4c5167581b4e47b1d2ddd7037db1ad4fcaa54",
           "before": null
         },
-        "_distance": {
-          "after": "e3d4920d2a823351cafe751398240304519ec867474a990d157518b52cc18693",
+        "_checkpoint": {
+          "after": "4f63cca158b8d8420daed225d896394e063403cf16568a809da8db04d911d5a2",
           "before": null
         },
-        "test_disruption": {
-          "after": "ad1021c7beed5f911566bd00c560636dc8845221067cc43f2028f453e4c900fb",
+        "_request": {
+          "after": "a6fccfdecaac144b10aab496a73d23f239a27302984f74baf42ab480a0e93bad",
           "before": null
         },
-        "test_melee_weapon": {
-          "after": "f7e20913f284ede174424e92fcfeae6fd574fda31ece6f35fbea6b60a5b8e27c",
+        "test_native_blood_legions_bane_modifies_a_shocked_world_eaters_retreat": {
+          "after": "f48144a62dfa49762e6980bace88c9fdb444fa99b91fa268092e93588525f17e",
           "before": null
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_enrapturess_loadout_v1008.py": {
-      "after_sha256": "ab89efaeb38f192495f5da7c9be3c7dfae9a5477417301d92bd0464843fe7a06",
-      "before_sha256": null,
+    "tests/factions/world_eaters/integration/test_december_skarbrand_fight.py": {
+      "after_sha256": "86bea896f4a8c451789e0697879a03d61180b1300ad1c22759d7ef7486c2c751",
+      "before_sha256": "be99700b98885a2e72c7581f650d00d50ef9fc464e8183b693e92241bf7a60b5",
       "owners": {
-        "@module": {
-          "after": "1af0ad97628c618f3fad8d1c316697a5caf4e898e36b574f888f6c9c2d63f786",
+        "_assert_mode": {
+          "after": "ded269f9c633dc8359adaf1fe8ad75c3db2be5373e3b9694ccf22097afcb91c2",
+          "before": "b78fb7a4c68768b211372b35097d07eccfd713cbd1ab7f98e6310aea1bddbd92"
+        },
+        "_checkpoint": {
+          "after": "75871004356aed9dd2e2c4e4a5fc0de84eb355ed7031b2a915c4ce2d2f577edb",
+          "before": "c0f49cef819cccd94d3d386d0876c8822136e5cd3d1d033f7e43e89c657cc59c"
+        },
+        "_fixture_poses": {
+          "after": "a246ef6c7e02e136a7ab8b85036d6665fdefe07633dde450cda6c403b26f7d2c",
           "before": null
         },
-        "_check_damage": {
-          "after": "74b7a0789975ac8dea4944537b99b37fad5af11ea4523493d97032f7965ad16b",
-          "before": null
+        "_request": {
+          "after": "3526017180e2576c8faba8292d43e6ef0d73afc32c2a7efadaa6e7d8a6711191",
+          "before": "f6c560bb98ef6dc23d64577d0fe06579830a2141a532fff53ace294e45095fe1"
         },
-        "_session": {
-          "after": "2c0d3bf54cc71f033fe1d7f7537fa94283743af9a9bb7a8ad69541e9228136be",
+        "test_rage_embodied_aura_real_bearer_and_recipient_filters": {
+          "after": "da681321f301e390d906aa60f6b71261e6a9ef79f629b593fa067058abadb3a0",
           "before": null
-        },
-        "_steps": {
-          "after": "63dad422fa47a588f39afd4560f607c546a02430c100ca2d65967ce5d4fca20d",
-          "before": null
-        },
-        "test_both_lyre_profiles_allow_assault_after_advancing": {
-          "after": "48153db66b89630a309ed2856711809f5e10582232b152fdccf0fec8f4272056",
-          "before": null
-        },
-        "test_heartstring_lyre": {
-          "after": "f7affd79c57e308dc66bf8d6b92845f9869de7f91413a6c34b084d8db116aa72",
-          "before": null
-        },
-        "test_ravaging_claws_fight_first_and_bypass_saves_on_critical_wounds": {
-          "after": "23b8b73ed4537ab447718b4704d88f64bfaeff48ceeea3df729c803fe0097a88",
-          "before": null
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_enrapturess_stock_v1008.py": {
-      "after_sha256": "9b8235e55a6506b08f07f6571b5d8f891fe69fdeca96bc9ffd4fd9aad0ef9701",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "52dea748273c42a0436db2a5f618208a4252f01a13a45127b3dbff15c3bbda96",
-          "before": null
-        },
-        "test_require_stock_source_and_selected_bearer": {
-          "after": "a6e61a9d375f317baaa2987dce80820d6f4ec3352d53f7ff3e2c62cd6672249f",
-          "before": null
-        },
-        "test_unattached_enrapturess_can_declare_deep_strike": {
-          "after": "0326a64e2db49f16e3e90e9df812c34b4550449fbc537440244583bf47ff5aa5",
-          "before": null
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_epidemius_v1008.py": {
-      "after_sha256": "d78c7d53b55342807a5b69a8862e00e562a3fd14298d4f23f67c05fae88e9f25",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "45129b47a155f7b045aa71d944514c1ba243caad291dad63df1fee3cbcda57ed",
-          "before": null
-        },
-        "_check_saves": {
-          "after": "57f872ff44003cc52000fef0c20b96d2c2c71357c1882555cd97d2fd92841eba",
-          "before": null
-        },
-        "_config": {
-          "after": "9fcb1243307d9054da5caab38b18278de196b0947e34e19f453ce4ac9574ef9d",
-          "before": null
-        },
-        "_fight": {
-          "after": "e0146308e27654af0fb0c5a098ac9c1a3133eff28b3a6d9c4e5c69f16c2c9c7a",
-          "before": null
-        },
-        "_guard": {
-          "after": "e22d417c124e98d0832d948c73b5fc681be8c1369614cd9763883badba9d1d37",
-          "before": null
-        },
-        "_melee": {
-          "after": "8cf8b4a3d1533ed1a02e0cc27d9a0adc9cb8dcf1ec2acc9175c4000403968d10",
-          "before": null
-        },
-        "_replay": {
-          "after": "8f7aa1ba15ac6b7720e98b4df2aa591bb08e5941e79b430fa4340a9310d5b634",
-          "before": null
-        },
-        "_targets": {
-          "after": "cb54a79e71d5be4579fc927b826a310d4540f2b7b87bdda208420bdb559bc31f",
-          "before": null
-        },
-        "_unit": {
-          "after": "df03ee0653fb02285c8d0a71f7dc7f78af7038dbd74d74803c86d86bce7e1f76",
-          "before": null
-        },
-        "test_balesword_and_excluded_kills_in_same_fight": {
-          "after": "cceb54ff033160ccb82bdd67e95a97a8ef248d843ac0dea2f89c39efd102e003",
-          "before": null
-        },
-        "test_blessed": {
-          "after": "8a43fa698d8e9d355dd5b3ebf28e775004fc2ac80171449671f2727b51367927",
-          "before": null
-        },
-        "test_blessing_expires_after_precision_kill": {
-          "after": "d485698d0e55513aa27661bf21211f14132607d4da66e5769880506f0520242e",
-          "before": null
-        },
-        "test_dead_bearer_cannot_claim_seven_kills": {
-          "after": "30c90386735535eef3e588e9ce633949c536791cafab895c573d09ebd10fda66",
-          "before": null
-        },
-        "test_deadly_demise_counts_enemy_losses_from_the_dying_model": {
-          "after": "cc156caae62d308befc3df0c5cff7db170c2085d7b2691660a1283938da3ad0a",
-          "before": null
-        },
-        "test_epidemius_consumers_require_selected_december_bearer": {
-          "after": "7dbdedc5ad2b623f2bb66e988e3ce58cf2fd1dc82b6602725c1759f8ef2de066",
-          "before": null
-        },
-        "test_fresh_threshold_after_full_reset": {
-          "after": "6014df6b1f15b9833e96d658a91419edf2818e589685cb97f2b5f0b8e51c5bba",
-          "before": null
-        },
-        "test_seven_kills_in_reserves_or_with_previous_extra_cp": {
-          "after": "111966d83fb8988ecfa9b1808669c7bf750f24bbc60d727fda824de352a164dd",
-          "before": null
-        },
-        "test_tally": {
-          "after": "b788928166e745c7979341295705a9fbaf97f401466868345a5a1b4e80b264cb",
-          "before": null
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_harmonic_alignment_v1008.py": {
-      "after_sha256": "6c9b99a0f251b0a8b3f22557c11c5169f35aa8e535866138f57646120f01fd21",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "d7c3dc44ac243b8666958899fbb5c74ce1491c08455b7e7cb4a83ac75a504ca0",
-          "before": null
-        },
-        "_finish": {
-          "after": "8950d94706dad2011b7394c22ae49e7915f116397645a089a1d000673006e194",
-          "before": null
-        },
-        "_offer": {
-          "after": "9ac26aa67bf72b2e50601ceeb39d9d889c7e9849d9b9688f4c6dd39a71ab77b1",
-          "before": null
-        },
-        "_open": {
-          "after": "9051651bed4e139402c6ab8660f3d6e9476b2fc9420d0ff1edcb3e7b91043d1b",
-          "before": null
-        },
-        "_removed": {
-          "after": "624e879715a2da0f6a5255399a796cba2c0030dc37377ed33a82da15fa284baf",
-          "before": null
-        },
-        "_rolls": {
-          "after": "6574ed7fe06b7836e37ebeb93fe63992a4ccf6b0e27e9fa98f818651123e6beb",
-          "before": null
-        },
-        "test_decline_preserves_all_losses_and_does_not_roll": {
-          "after": "ab17fa7265c26f348a9ec3b9be5638e9ff7addf12431d7a9966078bd1d68ee98",
-          "before": null
-        },
-        "test_return_bodyguards": {
-          "after": "81e6d8c242fa5c0a4cd3e3d4f05499cc7e7b0a2aef326d2b03791cb821c78270",
-          "before": null
-        },
-        "test_unavailable": {
-          "after": "22a56882c0519a26455bb93fbfba13cb18099be0cc752234d7dbacd59fd8a954",
-          "before": null
-        }
-      }
-    },
-    "tests/setup_completion_helpers.py": {
-      "after_sha256": "520c176b9d5481968adcb5109d528a09d43a8772a02bab0140549bcd8d4310f8",
-      "before_sha256": "c9017081c728c69471d3a08a8a127156f84e388303767dd18deda20dbfa34907",
-      "owners": {
-        "record_current_battlefield_placements_for_fixture": {
-          "after": "d9164d2e6cfd08269de14b03b2580b6280d52d7d991a5db551454a1d868c6759",
-          "before": "00dbd87988e4e278daf8f937a10df30b22f4a907debd232ef350ebf49b1e4aba"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "d505eda07701acec26f7efbc71d5df2a167c32e4cf6700a554dbb6ef1b04dc9d",
-      "before_sha256": "0f8fbde212d09b505493a3cf764d5daf15fb721db21e17df79381ff96923bbf8",
+      "after_sha256": "604d12e097df9917d7b2a3391654c53decd40d750a59523e4236dc166c627fdb",
+      "before_sha256": "d505eda07701acec26f7efbc71d5df2a167c32e4cf6700a554dbb6ef1b04dc9d",
       "owners": {
-        "_chaos_daemons_nurgle_review_rows": {
-          "after": "9e9dcc40e289e61df0e37fc9079a87630e896e90297a0553064cdd77bc07fa72",
-          "before": "06477320a00f05f9322fc811f28f8dd814471b6cf6a1c18d763dfd2d4bde7749"
-        },
-        "_chaos_daemons_slaanesh_review_rows": {
-          "after": "0d5368444910ae7c482ed08de109b7752642a61d2ad099e58b1061c7ddc972d4",
-          "before": "b2f5664be99e501ef11ccaf6a51ac4095f9940947129a47aa0f5a410cda97774"
-        },
-        "_chaos_daemons_support_markdown": {
-          "after": "56cd3ddb29e1e5415d2c8ae798420efd4958a30ce9252b2137f51c25d1008b56",
-          "before": "9f4ebf8998a7f2b002f2c179cbaa9236a1f17fa96ae44c2483e0b4d359172eb7"
+        "_world_eaters_datasheet_tables": {
+          "after": "e794a6fa8a8bc2a8c4a398ed65f927e26df8284b657074de7ea91b3f023fba9a",
+          "before": "c9ae4845cba49df2d76f5e1843a4af7e88a22694620c874bcc75641be50c3a5e"
         }
       }
     },
-    "tools/source_scope_provenance.py": {
-      "after_sha256": "212d3dd50ddb2806cea7cdc324087fbb63641cbe48a4267e2ccec356dd66cbb6",
-      "before_sha256": "99e5d2b90736d929d212a477c49f08914fe4b474ed58c01542a8477504a5b639",
+    "tools/generate_december_blood_legions.py": {
+      "after_sha256": "65690a0790c6b31cca5b39e960ac2ad538dc5387a0dcfa59a26dbd72592b9458",
+      "before_sha256": "76611e8f1bfad7497ce425908d7daeffc564ee45177100265beae7904d23f9cc",
       "owners": {
-        "registered_provenance_text": {
-          "after": "8c73f69868191e545b52c0aa88329049d4131460e87bc96b2f0b68611ca4deca",
-          "before": "87aeccabcf559a713ecda9be074e512b50f2b33ee9ee148d75459569fe4416eb"
+        "@module": {
+          "after": "d8daaa7102b24b257c6e1ec8833e55c726017969349f1d213b397cd58b67a70b",
+          "before": "c0c68e9328d1674ab1f42491314f9a77672ce4e370f2e888fee26ddb72b589d2"
+        },
+        "_abilities": {
+          "after": "7970ccb9febe62015a2ddf1b648f852d8e0d86bc9b12cfa60028111034327ff6",
+          "before": "6c4f28db40a408a8ef647bdc4e7503115203b9eec4a12e7217c483ebbf29e816"
+        },
+        "_rage_embodied_aura": {
+          "after": "6a979608bff89422c486fe2cbd665434ccf3d78cc67f64286313e1c0e745a56f",
+          "before": null
         }
       }
     }
   },
   "comparisons": {
-    "dice": "docs/performance/current/daemons-pair-4a102aef/dice.json",
-    "external_contract_source_reuse": "docs/performance/current/daemons-pair-4a102aef/external_contract_source_reuse.json",
-    "fight": "docs/performance/current/daemons-pair-4a102aef/fight.json",
-    "reconstruction": "docs/performance/current/daemons-pair-4a102aef/reconstruction.json",
-    "revival": "docs/performance/current/daemons-pair-4a102aef/revival.json",
-    "setup": "docs/performance/current/daemons-pair-4a102aef/setup.json"
+    "dice": "docs/performance/current/bane-rage-c58b367d/dice.json",
+    "external_contract_source_reuse": "docs/performance/current/bane-rage-c58b367d/external_contract_source_reuse.json",
+    "fight": "docs/performance/current/bane-rage-c58b367d/fight.json",
+    "movement": "docs/performance/current/bane-rage-c58b367d/movement.json",
+    "reconstruction": "docs/performance/current/bane-rage-c58b367d/reconstruction.json",
+    "shock_reconstruction": "docs/performance/current/bane-rage-c58b367d/shock_reconstruction.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "c6bfe3ece034fe667f45120c977920085e83d31d6ae8708f2973fdf7403a8c4b",
+  "operation_map_sha256": "7b7d07a8653bee98d9262f18be555fd3036a9325fca760d0b8a3a60a60c8ee8d",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "contracts/examples/decisions/family-coverage.json": {
+    "data/source_audits/world_eaters_2026_12/blood-legions-catalog-v1008.json": {
       "category": "rule_semantics",
       "operations": [
-        "skulls-interaction-and-contract-examples"
+        "queue7-december-world-eaters-retained-observations"
       ],
-      "rationale": "Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/decisions/family-coverage.json.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/decisions/family-coverage.json.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/decisions/family-coverage.json."
-    },
-    "contracts/examples/decisions/interaction-conformance.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-interaction-and-contract-examples"
-      ],
-      "rationale": "Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/decisions/interaction-conformance.json.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/decisions/interaction-conformance.json.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/decisions/interaction-conformance.json."
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/support-profile-player-a-redacted.json.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/support-profile-player-a-redacted.json.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/support-profile-player-a-redacted.json."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "contracts/examples/support-profile-player-b-redacted.json": {
+    "docs/factions/world-eaters.md": {
       "category": "rule_semantics",
       "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
+        "hack-and-slash-source-and-qualification",
+        "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/support-profile-player-b-redacted.json.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/support-profile-player-b-redacted.json.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/support-profile-player-b-redacted.json."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "contracts/examples/support-profile.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/support-profile.json.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/support-profile.json.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/examples/support-profile.json."
-    },
-    "contracts/manifest.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/manifest.json.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/manifest.json.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Publish the finite Bodyguard return decision and corresponding generated contract evidence for contracts/manifest.json."
-    },
-    "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "native-ranged-attack-count-reroll",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Publish the finite Bodyguard return decision and corresponding generated contract evidence for docs/ADAPTER_DECISION_CONTRACT.md.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Publish the finite Bodyguard return decision and corresponding generated contract evidence for docs/ADAPTER_DECISION_CONTRACT.md.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Publish the finite Bodyguard return decision and corresponding generated contract evidence for docs/ADAPTER_DECISION_CONTRACT.md."
-    },
-    "docs/DECISION_SUBMISSION_CATALOG.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-reactive-disembark-decision-catalog"
-      ],
-      "rationale": "Publish the finite Bodyguard return decision and corresponding generated contract evidence for docs/DECISION_SUBMISSION_CATALOG.md.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Publish the finite Bodyguard return decision and corresponding generated contract evidence for docs/DECISION_SUBMISSION_CATALOG.md.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Publish the finite Bodyguard return decision and corresponding generated contract evidence for docs/DECISION_SUBMISSION_CATALOG.md."
-    },
-    "docs/factions/chaos-daemons.md": {
+    "docs/performance/current/bane-rage-c58b367d/dice.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Publish the reviewed December Daemons support summary.",
+      "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/daemons-pair-4a102aef/dice.json": {
+    "docs/performance/current/bane-rage-c58b367d/external_contract_source_reuse.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Retain the matched dice report for the December pair against 4a102aef23580e8ea99929cbe948b86b38f44fe9.",
+      "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/daemons-pair-4a102aef/external_contract_source_reuse.json": {
+    "docs/performance/current/bane-rage-c58b367d/fight.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Retain the matched external_contract_source_reuse report for the December pair against 4a102aef23580e8ea99929cbe948b86b38f44fe9.",
+      "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/daemons-pair-4a102aef/fight.json": {
+    "docs/performance/current/bane-rage-c58b367d/movement.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Retain the matched fight report for the December pair against 4a102aef23580e8ea99929cbe948b86b38f44fe9.",
+      "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/daemons-pair-4a102aef/reconstruction.json": {
+    "docs/performance/current/bane-rage-c58b367d/reconstruction.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Retain the matched reconstruction report for the December pair against 4a102aef23580e8ea99929cbe948b86b38f44fe9.",
+      "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/daemons-pair-4a102aef/revival.json": {
+    "docs/performance/current/bane-rage-c58b367d/shock_reconstruction.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Retain the matched revival report for the December pair against 4a102aef23580e8ea99929cbe948b86b38f44fe9.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/daemons-pair-4a102aef/setup.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Retain the matched setup report for the December pair against 4a102aef23580e8ea99929cbe948b86b38f44fe9.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/daemons-pair-4a102aef-external-contract.sha256": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Pin the exact bytes of the external contract comparison outside the measured source inventory.",
+      "rationale": "Fresh exact-base matched comparison generated after measurement of the frozen input commit.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -876,12 +408,12 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Map precisely the seven runtime and seven test files with uncovered owners in the two-card release.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Map precisely the seven runtime and seven test files with uncovered owners in the two-card release.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Map precisely the seven runtime and seven test files with uncovered owners in the two-card release."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -890,157 +422,121 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Bind the runtime manifest to the reviewed December pair and existing engine build identity scheme.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Bind the runtime manifest to the reviewed December pair and existing engine build identity scheme.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Bind the runtime manifest to the reviewed December pair and existing engine build identity scheme."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "src/warhammer40k_core/engine/attack_weapon_inventory.py": {
-      "category": "hot_query_or_data_structure",
+    "src/warhammer40k_core/engine/battle_shock_source_family_authority.py": {
+      "category": "rule_semantics",
       "operations": [
-        "daemons-pair-v1008-attack-weapon-inventory"
+        "gameplay-escape-battle-shock-source-authority"
       ],
-      "rationale": "Represent the idempotent equipped-weapon grant before any target is chosen.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [
         "dice",
+        "movement",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
+    },
+    "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-catalog-attack-rule-binding",
+        "queue7-cult-charge-binding"
+      ],
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
+      "selected_families": [
         "fight"
       ],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "src/warhammer40k_core/engine/command_bodyguard_revival.py": {
-      "category": "hot_query_or_data_structure",
-      "operations": [
-        "daemons-pair-v1008-command-bodyguard-revival"
-      ],
-      "rationale": "Validate the attached Bodyguard deficit and record the optional return before rolling D3.",
-      "selected_families": [
-        "reconstruction",
-        "revival"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/descriptor_consumption.py": {
+    "src/warhammer40k_core/engine/catalog_desperate_escape.py": {
       "category": "rule_semantics",
       "operations": [
-        "cavalcade-v995-roster-admission"
+        "bane-of-cowards-source-inventory-projection",
+        "order123-datasheet-identity"
       ],
-      "rationale": "Resolve the stock Epidemius and Enrapturess descriptor IDs to the selected runtime consumers.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Resolve the stock Epidemius and Enrapturess descriptor IDs to the selected runtime consumers.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Resolve the stock Epidemius and Enrapturess descriptor IDs to the selected runtime consumers."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/discordant_disruption.py": {
-      "category": "hot_query_or_data_structure",
-      "operations": [
-        "daemons-pair-v1008-discordant-disruption"
-      ],
-      "rationale": "Grant Hazardous once to enemy Psyker weapons within twelve inches of the actual bearer.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [
         "dice",
+        "movement",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
+    },
+    "src/warhammer40k_core/engine/catalog_weapon_characteristic_aura_runtime.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-legions-rage-embodied-melee-profile-aura"
+      ],
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
+      "selected_families": [
         "fight"
       ],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/epidemius.py": {
-      "category": "hot_query_or_data_structure",
-      "operations": [
-        "daemons-pair-v1008-epidemius"
-      ],
-      "rationale": "Attribute enemy model destruction to Nurgle sources, validate the last reset and apply the led save.",
-      "selected_families": [
-        "fight",
-        "reconstruction"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/harmonic_alignment.py": {
-      "category": "hot_query_or_data_structure",
-      "operations": [
-        "daemons-pair-v1008-harmonic-alignment"
-      ],
-      "rationale": "Register the leading Enrapturess for the optional Command-phase Bodyguard return.",
-      "selected_families": [
-        "revival",
-        "setup"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py": {
-      "category": "hot_query_or_data_structure",
-      "operations": [
-        "december-faction-runtime-assembly"
-      ],
-      "rationale": "Assemble only selected December Daemons consumers for the reviewed source package.",
-      "selected_families": [
-        "reconstruction",
-        "setup"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/healing_decision_dispatch.py": {
-      "category": "hot_query_or_data_structure",
-      "operations": [
-        "daemons-pair-v1008-healing-decision-dispatch"
-      ],
-      "rationale": "Validate and consume the recorded Bodyguard decision before invoking normal placement.",
-      "selected_families": [
-        "reconstruction",
-        "revival"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/interaction_metadata.py": {
+    "src/warhammer40k_core/engine/phases/movement_action_decisions.py": {
       "category": "rule_semantics",
       "operations": [
-        "skulls-interaction-and-contract-examples"
+        "movement-rule-branch"
       ],
-      "rationale": "Publish the finite Bodyguard return decision and corresponding generated contract evidence for src/warhammer40k_core/engine/interaction_metadata.py.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Publish the finite Bodyguard return decision and corresponding generated contract evidence for src/warhammer40k_core/engine/interaction_metadata.py.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Publish the finite Bodyguard return decision and corresponding generated contract evidence for src/warhammer40k_core/engine/interaction_metadata.py."
-    },
-    "src/warhammer40k_core/engine/phases/shooting_declaration_validation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "d10-physical-profile-validation",
-        "native-ranged-attack-count-reroll"
-      ],
-      "rationale": "Pass existing equipped weapon modifiers through shooting_declaration_validation so request and validation agree on weapon-only declarations.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Pass existing equipped weapon modifiers through shooting_declaration_validation so request and validation agree on weapon-only declarations.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Pass existing equipped weapon modifiers through shooting_declaration_validation so request and validation agree on weapon-only declarations."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "src/warhammer40k_core/engine/phases/shooting_firing_deck.py": {
-      "category": "hot_query_or_data_structure",
-      "operations": [
-        "daemons-pair-v1008-shooting-firing-deck"
-      ],
-      "rationale": "Expose the same granted profile to weapon-only declaration and validation by physical weapon ID.",
-      "selected_families": [
-        "dice",
-        "reconstruction"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/phases/shooting_requests.py": {
+    "src/warhammer40k_core/engine/phases/movement_options_dice.py": {
       "category": "rule_semantics",
       "operations": [
-        "issue533-public-firing-deck-authority"
+        "movement-rule-branch"
       ],
-      "rationale": "Pass existing equipped weapon modifiers through shooting_requests so request and validation agree on weapon-only declarations.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Pass existing equipped weapon modifiers through shooting_requests so request and validation agree on weapon-only declarations.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Pass existing equipped weapon modifiers through shooting_requests so request and validation agree on weapon-only declarations."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
+    },
+    "src/warhammer40k_core/engine/phases/movement_resolution_flow.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fortification-survivor-retry-movement",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
+      "selected_families": [
+        "movement",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/blood-legions-catalog-v1008.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
+      "selected_families": [],
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_daemonkin_v1008.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
+      "selected_families": [],
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "category": "rule_semantics",
@@ -1048,115 +544,61 @@
         "skulls-exact-source-and-native-qualification",
         "speedup-test-admission"
       ],
-      "rationale": "Exercise the exact December model, setup, decision or replay path in test_generated_faction_docs without changing a registered measurement driver.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Exercise the exact December model, setup, decision or replay path in test_generated_faction_docs without changing a registered measurement driver.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Exercise the exact December model, setup, decision or replay path in test_generated_faction_docs without changing a registered measurement driver."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "tests/factions/chaos_daemons/december_formation.py": {
+    "tests/factions/chaos_daemons/integration/test_bane_of_cowards_v1008.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-shadow-v1008-fixture-december-formation"
+        "bane-of-cowards-cross-view-native-verification"
       ],
-      "rationale": "Exercise the exact December model, setup, decision or replay path in december_formation without changing a registered measurement driver.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Exercise the exact December model, setup, decision or replay path in december_formation without changing a registered measurement driver.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Exercise the exact December model, setup, decision or replay path in december_formation without changing a registered measurement driver."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "tests/factions/chaos_daemons/enrapturess.py": {
+    "tests/factions/world_eaters/integration/test_bane_of_cowards_v1008.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-pair-v1008-fixture-enrapturess"
+        "bane-of-cowards-cross-view-native-verification"
       ],
-      "rationale": "Exercise the exact December model, setup, decision or replay path in enrapturess without changing a registered measurement driver.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Exercise the exact December model, setup, decision or replay path in enrapturess without changing a registered measurement driver.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Exercise the exact December model, setup, decision or replay path in enrapturess without changing a registered measurement driver."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "tests/factions/chaos_daemons/integration/test_discordant_disruption_v1008.py": {
+    "tests/factions/world_eaters/integration/test_december_skarbrand_fight.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-pair-v1008-fixture-test-discordant-disruption-v1008"
+        "queue7-december-skarbrand-fight-proof"
       ],
-      "rationale": "Exercise the exact December model, setup, decision or replay path in test_discordant_disruption_v1008 without changing a registered measurement driver.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Exercise the exact December model, setup, decision or replay path in test_discordant_disruption_v1008 without changing a registered measurement driver.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Exercise the exact December model, setup, decision or replay path in test_discordant_disruption_v1008 without changing a registered measurement driver."
-    },
-    "tests/factions/chaos_daemons/integration/test_enrapturess_loadout_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemons-pair-v1008-fixture-test-enrapturess-loadout-v1008"
-      ],
-      "rationale": "Exercise the exact December model, setup, decision or replay path in test_enrapturess_loadout_v1008 without changing a registered measurement driver.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Exercise the exact December model, setup, decision or replay path in test_enrapturess_loadout_v1008 without changing a registered measurement driver.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Exercise the exact December model, setup, decision or replay path in test_enrapturess_loadout_v1008 without changing a registered measurement driver."
-    },
-    "tests/factions/chaos_daemons/integration/test_enrapturess_stock_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemons-pair-v1008-fixture-test-enrapturess-stock-v1008"
-      ],
-      "rationale": "Exercise the exact December model, setup, decision or replay path in test_enrapturess_stock_v1008 without changing a registered measurement driver.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Exercise the exact December model, setup, decision or replay path in test_enrapturess_stock_v1008 without changing a registered measurement driver.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Exercise the exact December model, setup, decision or replay path in test_enrapturess_stock_v1008 without changing a registered measurement driver."
-    },
-    "tests/factions/chaos_daemons/integration/test_epidemius_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemons-pair-v1008-fixture-test-epidemius-v1008"
-      ],
-      "rationale": "Exercise the exact December model, setup, decision or replay path in test_epidemius_v1008 without changing a registered measurement driver.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Exercise the exact December model, setup, decision or replay path in test_epidemius_v1008 without changing a registered measurement driver.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Exercise the exact December model, setup, decision or replay path in test_epidemius_v1008 without changing a registered measurement driver."
-    },
-    "tests/factions/chaos_daemons/integration/test_harmonic_alignment_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemons-pair-v1008-fixture-test-harmonic-alignment-v1008"
-      ],
-      "rationale": "Exercise the exact December model, setup, decision or replay path in test_harmonic_alignment_v1008 without changing a registered measurement driver.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Exercise the exact December model, setup, decision or replay path in test_harmonic_alignment_v1008 without changing a registered measurement driver.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Exercise the exact December model, setup, decision or replay path in test_harmonic_alignment_v1008 without changing a registered measurement driver."
-    },
-    "tests/setup_completion_helpers.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemons-pair-v1008-fixture-setup-completion-helpers"
-      ],
-      "rationale": "Exercise the exact December model, setup, decision or replay path in setup_completion_helpers without changing a registered measurement driver.",
-      "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Exercise the exact December model, setup, decision or replay path in setup_completion_helpers without changing a registered measurement driver.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Exercise the exact December model, setup, decision or replay path in setup_completion_helpers without changing a registered measurement driver."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
-        "faction-support-summary",
-        "horrifying-beauty-generate-ability-support-matrix",
-        "phase-end-healing-guide-summary"
+        "world-eaters-support-report"
       ],
-      "rationale": "Report both reviewed stock datasheets and preserve the explicit capped CP reset interpretation.",
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
       "selected_families": [],
-      "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Report both reviewed stock datasheets and preserve the explicit capped CP reset interpretation.",
-      "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Report both reviewed stock datasheets and preserve the explicit capped CP reset interpretation."
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     },
-    "tools/source_scope_provenance.py": {
+    "tools/generate_december_blood_legions.py": {
       "category": "rule_semantics",
       "operations": [
-        "registered-source-provenance-projection"
+        "queue7-december-blood-legions-catalog-generation"
       ],
-      "rationale": "Register only the reviewed pair comparison for the existing exact historical snapshot projection.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Verify the five historical hash keys against their snapshots and the exact report pin. Leave adjacent identity text visible.",
-      "unchanged_work": "No change to the external contract workload, comparison measurements, timing gates or engine execution."
+      "rationale": "Bane source occurrence canonicalization, scoped December binding and associated proof only.",
+      "selected_families": [],
+      "source_obligation": "The closed December Bane of Cowards text requires one or more opposing bearers and subtracts one from a Battle-shocked enemy's Desperate Escape roll.",
+      "unchanged_work": "Preserves authenticated source occurrences, movement geometry and hazard rolls, independent costs and modifiers, and surrounding Battle-shock timing and replay controls."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a6ace15bf1b5ac9b7ce4b0079f88323b9f0b0326ac04879ad756a990f12a484c"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e649f342ed070aa5cf2cbbe17a000ce9b123c52f567fa03afc4b563a1b140326"
 }
