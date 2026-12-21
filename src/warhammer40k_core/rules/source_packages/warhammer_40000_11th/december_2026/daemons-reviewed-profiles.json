@@ -6985,6 +6985,401 @@
           ]
         }
       ]
+    },
+    {
+      "base": {
+        "base": "32mm",
+        "page": 65,
+        "record_id": "page-65-chaos-daemons-pink-horrors",
+        "unit": "Pink Horrors"
+      },
+      "datasheet": {
+        "abilities": [
+          {
+            "ability_id": "000008343",
+            "effect_description": "Each time this unit makes an ingress move (20.04), if every model in this unit has this ability, it can be set up anywhere on the battlefield that is more than 8\" horizontally from all enemy units, even if that is within your opponent’s deployment zone.",
+            "name": "Deep Strike",
+            "parameter_tokens": [],
+            "rule_ir_diagnostics": [],
+            "rule_ir_payload": null,
+            "source_id": "40k-app:v1008:chaos-daemons:pink-horrors:deep-strike",
+            "source_kind": "core",
+            "source_wargear_id": null,
+            "support": "descriptor_only",
+            "timing_tags": [
+              "deployment",
+              "reserves"
+            ]
+          },
+          {
+            "ability_id": "000008433",
+            "effect_description": "If your Army Faction is LEGIONES DAEMONICA, certain areas of the battlefield are considered to be within your army’s Shadow of Chaos, as follows:\n\nYour deployment zone is always within your army’s Shadow of Chaos.\nAt the start of any phase, if you control at least half of the objective markers within No Man’s Land, until the end of that phase, No Man’s Land is within your army’s Shadow of Chaos.\nAt the start of any phase, if you control at least half of the objective markers within your opponent’s deployment zone, until the end of that phase, your opponent’s deployment zone is within your army’s Shadow of Chaos.\nDAEMONIC MANIFESTATION\n\nWhile a friendly LEGIONES DAEMONICA unit is within your army’s Shadow of Chaos, each time that unit makes a battle-shock roll, that unit has +1 to that battle-shock roll and, if that roll is successful, one model in that unit heals D3 wounds (if that unit is a BATTLELINE unit and that roll is successful, up to D3 destroyed models (excluding CHARACTER models) can be returned to that unit instead).\n\nDAEMONIC TERROR\n\nWhile an enemy unit is within your army’s Shadow of Chaos and/or it is within 6\" of one or more BLOODTHIRSTER, GREAT UNCLEAN ONE, KAIROS FATEWEAVER, KEEPER OF SECRETS, LORD OF CHANGE, ROTIGUS, SHALAXI HELBANE or SKARBRAND units from your army, each time that unit takes a Battle-shock test, subtract 1 from that test and, if that test is failed, that enemy unit suffers D3 mortal wounds.",
+            "name": "The Shadow of Chaos",
+            "parameter_tokens": [],
+            "rule_ir_diagnostics": [],
+            "rule_ir_payload": null,
+            "source_id": "40k-app:v1008:chaos-daemons:pink-horrors:the-shadow-of-chaos",
+            "source_kind": "faction",
+            "source_wargear_id": null,
+            "support": "descriptor_only",
+            "timing_tags": []
+          }
+        ],
+        "attachment_eligibilities": [],
+        "composition": [
+          {
+            "max_models": 10,
+            "min_models": 10,
+            "model_profile_id": "000002584:pink-horror"
+          }
+        ],
+        "content_scope": "matched_play",
+        "damaged_effects": [],
+        "datasheet_id": "000002584",
+        "keywords": {
+          "faction_keywords": [
+            "LEGIONES DAEMONICA"
+          ],
+          "keywords": [
+            "BATTLELINE",
+            "CHAOS",
+            "DAEMON",
+            "INFANTRY",
+            "PINK HORRORS",
+            "TZEENTCH"
+          ]
+        },
+        "max_unit_models": 10,
+        "model_profiles": [
+          {
+            "base_size": {
+              "diameter_mm": 32,
+              "kind": "circular",
+              "length_mm": null,
+              "width_mm": null
+            },
+            "characteristics": [
+              {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "ballistic_skill",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "source_dash"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "invulnerable_save",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 7,
+                "characteristic": "leadership",
+                "final": 7,
+                "raw": 7,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 6,
+                "characteristic": "movement",
+                "final": 6,
+                "raw": 6,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 2,
+                "characteristic": "objective_control",
+                "final": 2,
+                "raw": 2,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 7,
+                "characteristic": "save",
+                "final": 7,
+                "raw": 7,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "toughness",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "weapon_skill",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "source_dash"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 1,
+                "characteristic": "wounds",
+                "final": 1,
+                "raw": 1,
+                "value_kind": "numeric"
+              }
+            ],
+            "model_profile_id": "000002584:pink-horror",
+            "name": "Pink Horror",
+            "requires_geometry_record": true,
+            "source_ids": [
+              "40k-app:v1008:chaos-daemons:pink-horrors"
+            ]
+          }
+        ],
+        "mustering_options": [],
+        "name": "Pink Horrors",
+        "source_ids": [
+          "40k-app:v1008:chaos-daemons:pink-horrors"
+        ],
+        "wargear_options": [
+          {
+            "allowed_wargear_ids": [
+              "000002584:coruscating-pink-flames"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [
+              "000002584:coruscating-pink-flames"
+            ],
+            "effects": [],
+            "max_selections": 1,
+            "min_selections": 1,
+            "model_profile_id": "000002584:pink-horror",
+            "option_id": "000002584:pink-horror:default:coruscating-pink-flames",
+            "source_ids": [
+              "40k-app:v1008:chaos-daemons:pink-horrors"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "000002584:pink-claws"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [
+              "000002584:pink-claws"
+            ],
+            "effects": [],
+            "max_selections": 1,
+            "min_selections": 1,
+            "model_profile_id": "000002584:pink-horror",
+            "option_id": "000002584:pink-horror:default:pink-claws",
+            "source_ids": [
+              "40k-app:v1008:chaos-daemons:pink-horrors"
+            ]
+          }
+        ]
+      },
+      "geometry": {
+        "evidence": [
+          {
+            "canonical_dimensions": {
+              "diameter": 1.2598425196850394
+            },
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "document_reference": "Event Companion, December 2026, page 65",
+            "evidence_id": "000002584:pink-horror:footprint",
+            "evidence_kind": "official_base_size",
+            "measurement_kind": "footprint",
+            "origin": "footprint_center_table_surface",
+            "reviewer_status": "accepted",
+            "source_dimensions": {
+              "diameter": 32
+            },
+            "source_id": "gw-11e-warhammer-event-companion-2026-12:base-size:page-65-chaos-daemons-pink-horrors",
+            "source_units": "millimeters",
+            "url": "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf"
+          },
+          {
+            "canonical_dimensions": {
+              "height": 1.4960629921259843
+            },
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "document_reference": "Owner-relayed simulation estimate, December 13 2026, Pasted text(4).txt lines 303-306, Pink Horrors",
+            "evidence_id": "000002584:pink-horror:height",
+            "evidence_kind": "user_supplied_estimate",
+            "measurement_kind": "height",
+            "origin": "footprint_center_table_surface",
+            "reviewer_status": "provisional_estimate",
+            "source_dimensions": {
+              "height": 38
+            },
+            "source_id": "owner-estimate:2026-12-13:pink-horrors:height",
+            "source_units": "millimeters",
+            "url": null
+          }
+        ],
+        "footprint": {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "000002584:pink-horror:footprint",
+          "footprint_id": "000002584:pink-horror:footprint",
+          "footprint_kind": "circular",
+          "origin": "footprint_center_table_surface",
+          "parts": [
+            {
+              "canonical_units": "inches",
+              "coordinate_frame": "model_centered_z_up",
+              "evidence_id": "000002584:pink-horror:footprint",
+              "footprint_kind": "circular",
+              "offset_x_inches": 0.0,
+              "offset_y_inches": 0.0,
+              "origin": "footprint_center_table_surface",
+              "part_id": "base",
+              "radius_x_inches": 0.6299212598425197,
+              "radius_y_inches": 0.6299212598425197,
+              "source_units": "millimeters"
+            }
+          ],
+          "source_units": "millimeters"
+        },
+        "height": {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "000002584:pink-horror:height",
+          "height_inches": 1.4960629921259843,
+          "origin": "footprint_center_table_surface",
+          "source_units": "millimeters"
+        },
+        "model_geometry_id": "000002584:pink-horror:geometry",
+        "model_profile_id": "000002584:pink-horror",
+        "rules_footprint_policy": "use_footprint",
+        "source_ids": [
+          "40k-app:v1008:chaos-daemons:pink-horrors",
+          "gw-11e-warhammer-event-companion-2026-12:base-size:page-65-chaos-daemons-pink-horrors",
+          "owner-estimate:2026-12-13:pink-horrors:height"
+        ],
+        "support_base": null,
+        "z_offset": null
+      },
+      "source_id": "faction-app:chaos-daemons:datasheet:pink-horrors",
+      "wargear": [
+        {
+          "name": "Coruscating Pink Flames",
+          "source_ids": [
+            "40k-app:v1008:chaos-daemons:pink-horrors"
+          ],
+          "wargear_id": "000002584:coruscating-pink-flames",
+          "weapon_profiles": [
+            {
+              "abilities": [],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -1,
+                "characteristic": "armor_penetration",
+                "final": -1,
+                "raw": -1,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 2
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Pistol",
+                "Psychic"
+              ],
+              "name": "Coruscating Pink Flames",
+              "profile_id": "000002584:coruscating-pink-flames:standard",
+              "range_profile": {
+                "distance_inches": 18,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "ballistic_skill",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-daemons:pink-horrors"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "strength",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pink claws",
+          "source_ids": [
+            "40k-app:v1008:chaos-daemons:pink-horrors"
+          ],
+          "wargear_id": "000002584:pink-claws",
+          "weapon_profiles": [
+            {
+              "abilities": [],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "armor_penetration",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 1
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [],
+              "name": "Pink claws",
+              "profile_id": "000002584:pink-claws:standard",
+              "range_profile": {
+                "distance_inches": null,
+                "kind": "melee"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "weapon_skill",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-daemons:pink-horrors"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "strength",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "event_companion": {
