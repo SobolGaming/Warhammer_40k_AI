@@ -92,61 +92,71 @@
       }
     },
     "docs/performance/current/daemons-pair-4a102aef/dice.json": {
-      "after_sha256": "db4083cd5fb8dbb8821b4e64c4927f561361f7fec384419fd9f7acd58d4e0ab0",
+      "after_sha256": "afbbc988980bfc723ae6ff119367680946948376cb5b10ec252a516c60d5f986",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "db4083cd5fb8dbb8821b4e64c4927f561361f7fec384419fd9f7acd58d4e0ab0",
+          "after": "afbbc988980bfc723ae6ff119367680946948376cb5b10ec252a516c60d5f986",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-pair-4a102aef/external_contract_source_reuse.json": {
-      "after_sha256": "3295397af449ffaa22068e297657c97922f13a4ac9413ad87882d6012a9da78c",
+      "after_sha256": "0cdfaa08c8ee1029be524b2be3a9044d20bc088d7d6caca9f2c19b3eaaee7dba",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3295397af449ffaa22068e297657c97922f13a4ac9413ad87882d6012a9da78c",
+          "after": "0cdfaa08c8ee1029be524b2be3a9044d20bc088d7d6caca9f2c19b3eaaee7dba",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-pair-4a102aef/fight.json": {
-      "after_sha256": "dc0c78c761116873e7fd40c5900f5e31e1fb3186b2b245a587b2598a0bee6b36",
+      "after_sha256": "644585750b78419e6b5b0e6e457e04d3ce9ba2f63988cbe2d37b1a4893a747fe",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "dc0c78c761116873e7fd40c5900f5e31e1fb3186b2b245a587b2598a0bee6b36",
+          "after": "644585750b78419e6b5b0e6e457e04d3ce9ba2f63988cbe2d37b1a4893a747fe",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-pair-4a102aef/reconstruction.json": {
-      "after_sha256": "095f39ccc9571f2b8edbb9b7f6e1f77f5dd47d64a274f5c6a64c8b3b26c95da5",
+      "after_sha256": "6fe25a480a836e2e3e7715b2726328900d984618334573b51153a45390954e21",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "095f39ccc9571f2b8edbb9b7f6e1f77f5dd47d64a274f5c6a64c8b3b26c95da5",
+          "after": "6fe25a480a836e2e3e7715b2726328900d984618334573b51153a45390954e21",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-pair-4a102aef/revival.json": {
-      "after_sha256": "782ee0247ec0f6f18c733528c7ff73d43c385aa98830ef5af0cc448ef0c6a540",
+      "after_sha256": "849365c32015da4b19fddbaf450d5b79cbba332ec90da24fdd2f32923ed9f01a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "782ee0247ec0f6f18c733528c7ff73d43c385aa98830ef5af0cc448ef0c6a540",
+          "after": "849365c32015da4b19fddbaf450d5b79cbba332ec90da24fdd2f32923ed9f01a",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-pair-4a102aef/setup.json": {
-      "after_sha256": "9889a6a8f114285d97916251ede033050b0911a94a96019cd6f5aa363018b9f0",
+      "after_sha256": "6877f0535212f5a5639c126b15dd80d1add6922db5e3e892669324294e72cdf5",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "9889a6a8f114285d97916251ede033050b0911a94a96019cd6f5aa363018b9f0",
+          "after": "6877f0535212f5a5639c126b15dd80d1add6922db5e3e892669324294e72cdf5",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/daemons-pair-4a102aef-external-contract.sha256": {
+      "after_sha256": "336c4ddcc419896b51d3d658855e71c04adb2a04e4688639b6dffff0fd4ad633",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "336c4ddcc419896b51d3d658855e71c04adb2a04e4688639b6dffff0fd4ad633",
           "before": null
         }
       }
@@ -674,6 +684,16 @@
           "before": "9f4ebf8998a7f2b002f2c179cbaa9236a1f17fa96ae44c2483e0b4d359172eb7"
         }
       }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "212d3dd50ddb2806cea7cdc324087fbb63641cbe48a4267e2ccec356dd66cbb6",
+      "before_sha256": "99e5d2b90736d929d212a477c49f08914fe4b474ed58c01542a8477504a5b639",
+      "owners": {
+        "registered_provenance_text": {
+          "after": "8c73f69868191e545b52c0aa88329049d4131460e87bc96b2f0b68611ca4deca",
+          "before": "87aeccabcf559a713ecda9be074e512b50f2b33ee9ee148d75459569fe4416eb"
+        }
+      }
     }
   },
   "comparisons": {
@@ -834,6 +854,14 @@
       "category": "governance",
       "operations": [],
       "rationale": "Retain the matched setup report for the December pair against 4a102aef23580e8ea99929cbe948b86b38f44fe9.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/daemons-pair-4a102aef-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact bytes of the external contract comparison outside the measured source inventory.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1116,6 +1144,18 @@
       "selected_families": [],
       "source_obligation": "Preserve v1008 identities and bearer, phase and source restrictions. Report both reviewed stock datasheets and preserve the explicit capped CP reset interpretation.",
       "unchanged_work": "No measurement driver, timing boundary, sample size, fixture selection, or search algorithm changes. Report both reviewed stock datasheets and preserve the explicit capped CP reset interpretation."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Register only the reviewed pair comparison for the existing exact historical snapshot projection.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Verify the five historical hash keys against their snapshots and the exact report pin. Leave adjacent identity text visible.",
+      "unchanged_work": "No change to the external contract workload, comparison measurements, timing gates or engine execution."
     }
   },
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a6ace15bf1b5ac9b7ce4b0079f88323b9f0b0326ac04879ad756a990f12a484c"
