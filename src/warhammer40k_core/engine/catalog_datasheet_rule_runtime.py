@@ -141,6 +141,7 @@ from warhammer40k_core.engine.catalog_scoped_attack_rerolls import (
 )
 from warhammer40k_core.engine.catalog_weapon_characteristic_aura_runtime import (
     charged_melee_weapon_characteristic_aura_binding,
+    rage_embodied_aura_binding,
 )
 from warhammer40k_core.engine.damage_allocation import (
     DestructionReactionKind,
@@ -560,6 +561,15 @@ class CatalogDatasheetRuleRuntime:
             for source, descriptor in self._described_sources(
                 charged_melee_weapon_characteristic_aura_descriptor_for_clause
             )
+        )
+        bindings.extend(
+            binding
+            for source in self._sources(
+                lambda clause: (
+                    clause.template_id == "phase17p:unconditional-blood-legions-melee-attacks-aura"
+                )
+            )
+            if (binding := rage_embodied_aura_binding(source)) is not None
         )
         return tuple(bindings)
 

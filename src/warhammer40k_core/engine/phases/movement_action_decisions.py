@@ -1148,9 +1148,13 @@ def _request_pending_movement_action_proposal(
         )
     if forced_sources:
         context["declared_fall_back_mode"] = pending_action.fall_back_mode.value
-        context["forced_desperate_escape_source_rule_ids"] = [
-            source["source_rule_id"] for source in forced_sources
-        ]
+        from warhammer40k_core.engine.catalog_desperate_escape import (
+            forced_desperate_escape_rule_ids,
+        )
+
+        context["forced_desperate_escape_source_rule_ids"] = list(
+            forced_desperate_escape_rule_ids(forced_sources)
+        )
         stratagem_use_ids = [
             source["stratagem_use_id"] for source in forced_sources if "stratagem_use_id" in source
         ]

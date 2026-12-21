@@ -48513,8 +48513,8 @@
         "test_cult_command_and_exact_replay",
         "test_cult_duplicate_limit_requires_catalog_grant",
         "test_cult_muster_is_local_to_the_selected_detachment",
-          "test_cult_runtime_binds_the_six_reviewed_cards_once_per_player",
-          "test_december_catalog_offers_cult_without_granting_it",
+        "test_cult_runtime_binds_the_six_reviewed_cards_once_per_player",
+        "test_december_catalog_offers_cult_without_granting_it",
         "test_cult_two_rounds_and_exact_replay"
       ],
       "families": [],
@@ -50296,7 +50296,9 @@
         "pre_activation",
         "test_murderlust_after_witnessed_advance",
         "test_skarbrand_damaged_strike_budget_and_replay",
-        "test_skarbrand_damaged_sweep_budget_and_replay"
+        "test_skarbrand_damaged_sweep_budget_and_replay",
+        "_fixture_poses",
+        "test_rage_embodied_aura_real_bearer_and_recipient_filters"
       ],
       "families": [],
       "mandatory": true,
@@ -50496,7 +50498,8 @@
         "_project",
         "_weapons",
         "load_candidate",
-        "main"
+        "main",
+        "_rage_embodied_aura"
       ],
       "families": [],
       "mandatory": true,
@@ -52488,6 +52491,55 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "bane-of-cowards-source-inventory-projection": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_desperate_escape.py"
+      ],
+      "owners": [
+        "forced_desperate_escape_rule_ids"
+      ],
+      "families": [
+        "movement",
+        "shock_reconstruction",
+        "reconstruction",
+        "dice"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "bane-of-cowards-cross-view-native-verification": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_bane_of_cowards_v1008.py",
+        "tests/factions/world_eaters/integration/test_bane_of_cowards_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_checkpoint",
+        "_decline_paid",
+        "_position_bearers",
+        "_request",
+        "test_native_blood_legions_bane_modifies_a_shocked_world_eaters_retreat",
+        "test_rule_inventory_is_order_independent_without_deduplicating_source_rows",
+        "test_two_bearers_keep_native_sources_but_apply_one_penalty_and_replay"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "blood-legions-rage-embodied-melee-profile-aura": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_weapon_characteristic_aura_runtime.py"
+      ],
+      "owners": [
+        "@module",
+        "rage_embodied_aura_binding"
+      ],
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

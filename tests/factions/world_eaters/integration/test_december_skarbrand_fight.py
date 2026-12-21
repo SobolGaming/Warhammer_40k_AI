@@ -62,10 +62,14 @@ ATTACKER = "owner:skarbrand"
 TARGET = "opponent:warlord"
 
 
-def _request(catalog: ArmyCatalog, player: str, *, ally: bool) -> ArmyMusterRequest:
+def _request(
+    catalog: ArmyCatalog, player: str, *, ally: bool, bloodletters: bool = False
+) -> ArmyMusterRequest:
     units = {"warlord": "000002621"}
     if ally:
         units["skarbrand"] = SHEET
+    if bloodletters:
+        units["bloodletters"] = "000004106"
     choices = tuple(
         UnitMusterSelection(
             key,
@@ -103,9 +107,14 @@ def _request(catalog: ArmyCatalog, player: str, *, ally: bool) -> ArmyMusterRequ
     )
 
 
-def _checkpoint(phase: BattlePhase, coords: dict[str, tuple[float, float]]) -> GameLifecycle:
+def _checkpoint(
+    phase: BattlePhase, coords: dict[str, tuple[float, float]], *, bloodletters: bool = False
+) -> GameLifecycle:
     catalog, geometry = prices.roster_catalog("berzerkers", detachment_id="khorne-daemonkin")
-    requests = (_request(catalog, "owner", ally=True), _request(catalog, "opponent", ally=False))
+    requests = (
+        _request(catalog, "owner", ally=True, bloodletters=bloodletters),
+        _request(catalog, "opponent", ally=False, bloodletters=bloodletters),
+    )
     layout = "reconnaissance-vs-reconnaissance-layout-3"
     mission = MissionSetup.from_mission_pack(
         mission_pack=current_tournament_mission_pack(),
@@ -155,7 +164,10 @@ def _checkpoint(phase: BattlePhase, coords: dict[str, tuple[float, float]]) -> G
                 army.player_id,
                 tuple(
                     unit_placement(
-                        army.army_id, army.player_id, u, (Pose.at(*coords[u.unit_instance_id]),)
+                        army.army_id,
+                        army.player_id,
+                        u,
+                        _fixture_poses(coords[u.unit_instance_id], len(u.own_models)),
                     )
                     for u in army.units
                 ),
@@ -179,6 +191,14 @@ def _checkpoint(phase: BattlePhase, coords: dict[str, tuple[float, float]]) -> G
     record_primary_turn_start_evidence_for_fixture(state, decisions=lc.decision_controller)
 
     return lc
+
+
+def _fixture_poses(point: tuple[float, float], count: int) -> tuple[Pose, ...]:
+    x, y = point
+    if count == 1:
+        return (Pose.at(x, y),)
+    assert count == 10
+    return tuple(Pose.at(x + 1.5 * (i // 5), y + 1.5 * (i % 5)) for i in range(count))
 
 
 def _fight() -> LocalGameSession:
@@ -328,11 +348,18 @@ def _assert_mode(game: LocalGameSession, mode: str, base: int, stats: str) -> No
     assert pool.attacker_model_instance_id == bearer.model_instance_id
     attacks = pool.weapon_profile.attack_profile
     assert attacks.source_fixed_value == base
-    (bonus,) = attacks.modifiers
+    by_id = {bonus.modifier_id: bonus for bonus in attacks.modifiers}
+    assert attacks.fixed_attacks == pool.attacks == base + 3
+    (aura,) = (
+        modifier for modifier in attacks.modifiers if modifier.modifier_id != SHEET + ":damaged"
+    )
+    assert aura.modifier_id == SHEET + ":rage-embodied:aura"
+    assert aura.source_id == SOURCE
+    assert aura.operand == 1
+    bonus = by_id[SHEET + ":damaged"]
     assert bonus.modifier_id == SHEET + ":damaged"
     assert bonus.source_id == SOURCE
     assert bonus.operand == 2
-    assert attacks.fixed_attacks == pool.attacks == base + 2
     hits = [
         r
         for r in events(game, "attack_sequence_step")
@@ -426,3 +453,78 @@ def test_murderlust_after_witnessed_advance() -> None:
         state=game.lifecycle.state, unit_instance_id=ATTACKER
     ) == (TARGET,)
     assert_exact_replay(game)
+
+
+@pytest.mark.parametrize("extra", [0.0, 0.01])
+def test_rage_embodied_aura_real_bearer_and_recipient_filters(extra: float) -> None:
+    from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
+
+    # 100mm Skarbrand and 32mm Bloodletter bases: first model's edge is 6"
+    # away (or 0.01" further); the rest of the unit is placed further away.
+    lc = _checkpoint(
+        BattlePhase.FIGHT,
+        {
+            ATTACKER: (16, 16),
+            "owner:bloodletters": (22 + 66 / 25.4 + extra, 16),
+            "opponent:bloodletters": (16, 20),
+            "owner:warlord": (16, 11),
+            TARGET: (35, 35),
+        },
+        bloodletters=True,
+    )
+    state = lc.state
+    assert state is not None
+    catalog, _ = prices.roster_catalog("berzerkers", detachment_id="khorne-daemonkin")
+    registry = lc._require_runtime_content_bundle().runtime_modifier_registry
+
+    def aura_delta(unit_id: str, gear_id: str, mode: str | None = None) -> int:
+        owner = unit_id.split(":")[0]
+        army = state.army_definition_for_player(owner)
+        assert army is not None
+        model = army.source_unit_by_id(unit_id).own_models[0]
+        gear = next(g for g in catalog.wargear if g.wargear_id == gear_id)
+        profile = next(
+            p for p in gear.weapon_profiles if mode is None or p.profile_id.endswith(mode)
+        )
+        context = WeaponProfileModifierContext(
+            state,
+            BattlePhase.FIGHT,
+            unit_id,
+            model.model_instance_id,
+            TARGET if owner == "owner" else "owner:warlord",
+            profile,
+        )
+        modified = registry.modified_weapon_profile(context)
+        found = tuple(
+            m.operand
+            for m in modified.attack_profile.modifiers
+            if m.modifier_id == SHEET + ":rage-embodied:aura"
+        )
+        assert found in ((), (1,))
+        return int(bool(found))
+
+    assert aura_delta("opponent:bloodletters", "000004106:hellblade") == 0
+    assert aura_delta("owner:warlord", "000002621:samniarius-and-spinegrinder", ":strike") == 0
+    assert aura_delta(ATTACKER, SHEET + ":bellow-of-endless-fury") == 0
+    assert aura_delta("owner:bloodletters", "000004106:hellblade") == (extra == 0.0)
+
+    if extra == 0.0:
+        apply_direct_mortal_wounds_to_unit(
+            state=state,
+            decisions=lc.decision_controller,
+            application_id="fixture:rage-source-destroyed",
+            source_rule_id="fixture:prior-damage",
+            source_context={"source_kind": "fixture_preexisting_casualties"},
+            destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
+                state=state,
+                destroying_player_id="opponent",
+                source_rules_unit_instance_id=None,
+                source_model_instance_id=None,
+                destruction_source_kind=DestructionSourceKind.ABILITY,
+                action_phase=BattlePhase.FIGHT,
+                source_step="fixture_preexisting_casualties",
+            ),
+            target_unit_instance_id=ATTACKER,
+            mortal_wounds=20,
+        )
+        assert aura_delta("owner:bloodletters", "000004106:hellblade") == 0

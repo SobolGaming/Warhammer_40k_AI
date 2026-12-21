@@ -392,13 +392,12 @@ def _apply_movement_proposal_decision(
             raise GameLifecycleError(
                 "Forced Desperate Escape source IDs and source payloads must both be present."
             )
+        from warhammer40k_core.engine.catalog_desperate_escape import (
+            forced_desperate_escape_rule_ids,
+        )
+
         if (
-            tuple(
-                sorted(
-                    cast(str, source["source_rule_id"])
-                    for source in forced_desperate_escape_sources
-                )
-            )
+            forced_desperate_escape_rule_ids(forced_desperate_escape_sources)
             != forced_desperate_escape_source_rule_ids
         ):
             raise GameLifecycleError("Forced Desperate Escape source payload IDs drift.")

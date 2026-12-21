@@ -135,10 +135,10 @@ The source basis follows the [July inventory](audit/world-eaters.md). The [v995 
 | Datasheet | Source basis | Readiness | Supported semantics | Remaining rule gaps | Catalog / roster status |
 | --- | --- | --- | --- | --- | --- |
 | Bloodcrushers | Unchanged predecessor | Partial | Brass Stampede<br>Daemonic Icon<br>Instrument of Chaos | Full source and interaction review remains open. | World Eaters catalog and Khorne Daemonkin mustering unverified. |
-| Bloodletters | Unchanged predecessor | Partial | Bane of Cowards<br>Daemonic Icon<br>Instrument of Chaos | Full source and interaction review remains open. | World Eaters catalog and Khorne Daemonkin mustering unverified. |
+| Bloodletters | Blood Legions v1008 (Bane of Cowards) | Partial | Bane of Cowards forces Desperate Escape and applies one -1 to a Battle-shocked enemy. Native Fall Back, restore and replay verified. | Current-source wargear rules and wider unit interactions remain open. | December Khorne Daemonkin opt-in muster, with provisional height. |
 | Bloodthirster | Unchanged predecessor | Missing | None | Daemon Lord of Khorne (Aura) (compiled IR, execution unverified)<br>Relentless Carnage (execution unverified) | World Eaters catalog and Khorne Daemonkin mustering unverified. |
 | Flesh Hounds | Unchanged predecessor | Partial | Hunters from the Warp<br>Collar of Khorne | Full source and interaction review remains open. | World Eaters catalog and Khorne Daemonkin mustering unverified. |
-| Skarbrand | Unchanged predecessor | Partial | Murderlust (Advance-and-Charge) with a completed charge and replay. | Rage Embodied (Aura) (compiled IR, execution unverified) | December Khorne Daemonkin opt-in muster. Blood Tithe remains unverified. |
+| Skarbrand | Blood Legions v1008 | Partial | Murderlust (Advance-and-Charge); Rage Embodied adds one melee Attack to friendly Blood Legions units within 6 inches. Strike and sweep preserve the separate damaged +2 and exact replay. | Other datasheet and detachment interactions are not certified here. | December Khorne Daemonkin opt-in muster. Blood Tithe remains unverified. |
 
 ### Cross-source Semantic Equivalence
 

@@ -1267,6 +1267,7 @@ def _validate_forced_desperate_escape_source(
     certified_fall_back: FallBackActionResult | None = None,
 ) -> DecisionRecord:
     from warhammer40k_core.engine.battle_shock import BattleShockTestRequest
+    from warhammer40k_core.engine.catalog_desperate_escape import forced_desperate_escape_rule_ids
     from warhammer40k_core.engine.decision_result import DecisionResult, DecisionResultPayload
     from warhammer40k_core.engine.movement_proposals import MovementProposalRequest
     from warhammer40k_core.engine.phases.movement_options_dice import (
@@ -1324,14 +1325,9 @@ def _validate_forced_desperate_escape_source(
     raw_source_ids = base.get("source_rule_ids")
     if not isinstance(raw_sources, list) or not raw_sources or not isinstance(raw_source_ids, list):
         raise GameLifecycleError("Desperate Escape source inventory is invalid.")
-    source_ids_list: list[str] = []
-    for source in raw_sources:
-        if not isinstance(source, dict):
-            continue
-        source_id = source.get("source_rule_id")
-        if type(source_id) is str:
-            source_ids_list.append(source_id)
-    source_ids = tuple(sorted(source_ids_list))
+    if any(not isinstance(source, dict) for source in raw_sources):
+        raise GameLifecycleError("Desperate Escape source occurrence drifted.")
+    source_ids = forced_desperate_escape_rule_ids(cast(list[dict[str, JsonValue]], raw_sources))
     expected_action_payload = {
         "movement_phase_action": "fall_back",
         "unit_instance_id": fall_back.unit_instance_id,
@@ -1339,8 +1335,7 @@ def _validate_forced_desperate_escape_source(
         **fall_back.movement_payload,
     }
     if (
-        len(source_ids) != len(raw_sources)
-        or list(source_ids) != raw_source_ids
+        list(source_ids) != raw_source_ids
         or base.get("source_rule_id") != FORCED_DESPERATE_ESCAPE_BATTLE_SHOCK_SOURCE_RULE_ID
         or base.get("phase") != "movement"
         or base.get("unit_instance_id") != fall_back.unit_instance_id
