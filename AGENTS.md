@@ -14,6 +14,47 @@ Before coding or reviewing, read this file, `README.md`, `pyproject.toml`, and r
 
 If a request conflicts with this file, stop and ask.
 
+## Project workflow
+
+Use this file for durable repository policy. Treat prior plans, handoffs and
+issue comments as historical context. Stop routine polling and posting on
+#854. Keep private settings and current assignments out of repository policy.
+
+- Develop by cross-faction mechanics. Map known consumers by trigger, timing
+  and effect (T1-T6). Test ordering, eligibility, stacking, interruption and
+  expiry together. Reuse shared behavior and native tests. Verify each faction
+  and variant separately. Respect the AI build order and player visibility.
+- On startup or resume, check applicable instructions, base and saved work.
+  Brief active workers directly. At the next safe checkpoint, map unfinished
+  work to its owner, mechanic, shared functions, dependencies and missing
+  tests. Preserve patches, evidence and frozen candidates. Do not restart,
+  rebase or invalidate work solely to adopt a new plan.
+- Parallelize independent changes. Assign one writer per shared change and
+  one integrator for shared outputs. Review incrementally. Combine compatible
+  work without fixed PR sizes. Run cheap checks before freezing inputs.
+  Preserve all scope, review and CI requirements below.
+
+## Local disk and post-merge cleanup
+
+Use dedicated per-job scratch directories with recorded owners. Check free
+space before large jobs. After every merge, the coordinator tracks cleanup
+on each host, including Windows and WSL separately. Revisit pending items
+on resume. Confirm required post-merge verification, the merged PR head
+and the actual merge result, including squashes, before retiring worktrees.
+
+Start with a read-only inventory and dry run. Verify ownership, later commits,
+dependent branches, active jobs, locks, tracked edits, untracked and ignored
+files, patches and unique evidence. Recheck exact paths before removal.
+Within existing authority, remove confirmed disposable job outputs and
+clean, inactive linked worktrees only when all unique work is preserved.
+Retire branches only when proven obsolete and authorized. Never force,
+bulk-clean a parent, follow links into other projects or delete user files,
+shared caches, the main checkout or required evidence. Keep uncertain items.
+
+Record free space before and after, removals, retained items and reasons in
+the local handoff. Mark unreachable hosts pending. Keep local cleanup
+independent of CI gates.
+
 ## Pull request publishing
 
 When a user says "create a new PR", treat that as a requirement and authorization
