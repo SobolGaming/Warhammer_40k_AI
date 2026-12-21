@@ -25,6 +25,9 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     aeldari_current_2026_11 as aeldari_current,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    aeldari_foot_warlock_v1008 as foot_warlock,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     aeldari_vyper_title_2026_10 as vyper_title_overlay,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -204,7 +207,14 @@ def load_before_daemons_native_sources(source_json_dir: Path) -> tuple[BridgeSou
 
 
 def load_ability_support_sources(source_json_dir: Path) -> tuple[BridgeSourceArtifact, ...]:
-    return daemons_native.apply_current_daemons(load_before_daemons_native_sources(source_json_dir))
+    prior = daemons_native.apply_current_daemons(
+        load_before_daemons_native_sources(source_json_dir)
+    )
+    return apply_source_release_overlays(
+        source_artifacts=prior,
+        release_manifest=foot_warlock.source_release_manifest(),
+        overlay_packs=(foot_warlock.overlay_pack(),),
+    )
 
 
 def ability_support_index_inputs(source_json_dir: Path) -> tuple[Path, ...]:
@@ -243,6 +253,8 @@ def ability_support_index_inputs(source_json_dir: Path) -> tuple[Path, ...]:
                 Path(vyper_title_overlay.__file__).with_name(vyper_title_overlay.ARTIFACT_NAME),
                 Path(ec_current.__file__).with_name(ec_current.ARTIFACT_NAME),
                 Path(aeldari_current.__file__).with_name(aeldari_current.ARTIFACT_NAME),
+                Path(foot_warlock.__file__).parent / foot_warlock.ARTIFACT_NAME,
+                Path(foot_warlock.__file__).parent / "december_2026" / "observations.json",
                 Path(banshee_eldrad.__file__).with_name(banshee_eldrad.ARTIFACT_NAME),
                 Path(banshee_eldrad.__file__).with_name(banshee_eldrad.AUDIT_ARTIFACT_NAME),
                 Path(aeldari_current.__file__).with_name(aeldari_current.AUDIT_ARTIFACT_NAME),

@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e649f342ed070aa5cf2cbbe17a000ce9b123c52f567fa03afc4b563a1b140326",
-  "fingerprint": "e649f342ed070aa5cf2cbbe17a000ce9b123c52f567fa03afc4b563a1b140326",
-  "resource_count": 3549,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f726c9c7aaf9b05245cd7ed4b0f558da88e2cc6b89155d89de6f256022f6b33b",
+  "fingerprint": "f726c9c7aaf9b05245cd7ed4b0f558da88e2cc6b89155d89de6f256022f6b33b",
+  "resource_count": 3551,
   "resources": [
     {
       "byte_length": 113,
@@ -15380,6 +15380,11 @@
       "sha256": "99bafe0091b515cd766b2679322c3dcd698a1ff42cbce5ba71961b15569b7030"
     },
     {
+      "byte_length": 4369,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_foot_warlock_v1008.py",
+      "sha256": "093946eba6fe30543ec830881369b6344e80ffd508484a30e3faa8b3f2ae6c48"
+    },
+    {
       "byte_length": 12489,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_harlequins_v1008.py",
       "sha256": "589023a361950262529c0d547177e4ab5120b3a7828b5af784dcd8a1ed9bbe43"
@@ -16393,6 +16398,11 @@
       "byte_length": 6565,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/ec-rhino.json",
       "sha256": "380214bd63fe7c66d727a399e8864966fcca622fa516d4d337a9fcca4c62f89e"
+    },
+    {
+      "byte_length": 2190,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/foot-warlock-overlay.json",
+      "sha256": "b781b6af1633851b4021ef74dfae29b4facb7835490ba961a41694506e2b841a"
     },
     {
       "byte_length": 282816,
