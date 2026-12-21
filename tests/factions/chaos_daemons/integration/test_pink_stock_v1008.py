@@ -1,6 +1,7 @@
 """Strict December Pink Horrors stock admission and reserve choice."""
 
 from dataclasses import replace
+from math import isclose
 
 import pytest
 
@@ -58,8 +59,13 @@ def test_reviewed_pink_stock() -> None:
     assert shape.model_geometry_id == PROFILE + ":geometry"
     assert ModelGeometryCatalogRecord.from_payload(shape.to_payload()) == shape
     (base,) = shape.footprint.parts
-    assert base.radius_x_inches == base.radius_y_inches == pytest.approx(16 / 25.4)
-    assert shape.height.height_inches == pytest.approx(38 / 25.4)
+    expected_radius = 16 / 25.4
+    expected_height = 38 / 25.4
+    assert base.radius_x_inches == base.radius_y_inches
+    assert isclose(base.radius_y_inches, expected_radius, rel_tol=0, abs_tol=expected_radius * 1e-6)
+    assert isclose(
+        shape.height.height_inches, expected_height, rel_tol=0, abs_tol=expected_height * 1e-6
+    )
     assert shape.evidence[1].reviewer_status.value == "provisional_estimate"
 
 
