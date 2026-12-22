@@ -1,6 +1,26 @@
 {
   "base": "5429e04139c7378ed6e5e95ee0ec537a90f53a95",
   "changes": {
+    "ci/quality_shards/all.txt": {
+      "after_sha256": "ed377713d6486cfcf4bace0b16af786ab76f3a2cd4ac0558b943ef720310a4c2",
+      "before_sha256": "dd0ef7dceab2e4ec70dc14552adf2a2630b978643d8b0bae24a32f3991d3f0bf",
+      "owners": {
+        "@document": {
+          "after": "ed377713d6486cfcf4bace0b16af786ab76f3a2cd4ac0558b943ef720310a4c2",
+          "before": "dd0ef7dceab2e4ec70dc14552adf2a2630b978643d8b0bae24a32f3991d3f0bf"
+        }
+      }
+    },
+    "ci/quality_shards/shard-1.txt": {
+      "after_sha256": "900f54484740f3a0103174801d483c6292ee8d96eca24596a8ba09405c9edc51",
+      "before_sha256": "92759435f2e09233872b94e8c79b703ef71e325adb8d992062c5485dda533d64",
+      "owners": {
+        "@document": {
+          "after": "900f54484740f3a0103174801d483c6292ee8d96eca24596a8ba09405c9edc51",
+          "before": "92759435f2e09233872b94e8c79b703ef71e325adb8d992062c5485dda533d64"
+        }
+      }
+    },
     "contracts/examples/decisions/finite-submission.json": {
       "after_sha256": "0b123f3fc98ca45460f0336cda3bd3313516a04c354b513f9f5b836edc080f04",
       "before_sha256": "cb0128d11c813575420d702ca1fed019dddcccc4c973c0bc19a4881600db8984",
@@ -92,31 +112,31 @@
       }
     },
     "docs/performance/current/issue-881-command-secondary-5429e041/external_contract_source_reuse.json": {
-      "after_sha256": "6a97266fd5b73314c0a82a0e90f183cfdc7ee0fab5f832a97946853d57c9caf7",
+      "after_sha256": "bbd5a05b7bafa6b05a579b65c6fd8f9c2d1587011eb1b5135503414ae0076b34",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "6a97266fd5b73314c0a82a0e90f183cfdc7ee0fab5f832a97946853d57c9caf7",
+          "after": "bbd5a05b7bafa6b05a579b65c6fd8f9c2d1587011eb1b5135503414ae0076b34",
           "before": null
         }
       }
     },
     "docs/performance/issue-881-command-secondary-external-contract.sha256": {
-      "after_sha256": "dee495aa44de7ba0b76c9cf76da16a9d13aa306141218d9402b877f02848553f",
+      "after_sha256": "72c1c2eb51318e7336940e3d3660b3dd6c28da27f0e83d860036ef5bf797207b",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "dee495aa44de7ba0b76c9cf76da16a9d13aa306141218d9402b877f02848553f",
+          "after": "72c1c2eb51318e7336940e3d3660b3dd6c28da27f0e83d860036ef5bf797207b",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "d8e9735b1b64bb069443c418293fea0af8e8fdf4e19d28f8558483296648abc8",
+      "after_sha256": "6d3e4f56e062aa285409c8a68008a5b514dc4066eaf0ef1d7034bcd60241a1ce",
       "before_sha256": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239",
       "owners": {
         "@document": {
-          "after": "d8e9735b1b64bb069443c418293fea0af8e8fdf4e19d28f8558483296648abc8",
+          "after": "6d3e4f56e062aa285409c8a68008a5b514dc4066eaf0ef1d7034bcd60241a1ce",
           "before": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239"
         }
       }
@@ -163,6 +183,16 @@
         }
       }
     },
+    "tests/code_quality/test_category_migration_preservation.py": {
+      "after_sha256": "90887c143b61348294029579c3df296cbc7f6a0d1d40b5e970f091679650f563",
+      "before_sha256": "5eb6915340f4daa111d84ef4621a8047ec642b46d138876d8bd66a31348a9122",
+      "owners": {
+        "test_issue_881_current_fixture_successor_preserves_archived_inputs": {
+          "after": "21b3753c9c4567dcc1435277a7280e23af265e82693a1e587776f6e082ef749e",
+          "before": null
+        }
+      }
+    },
     "tests/infrastructure/adapters/test_finite_candidates.py": {
       "after_sha256": "ce1acedd4799b8c66427cd04b07cbe037538cd34420faf72c9d797fa2ed9b535",
       "before_sha256": "6f636ad166396b3bc94676ac6edce8fdee445d310ec63592f077e9a6cf419795",
@@ -178,6 +208,52 @@
         "test_smoke_secondary_offer_excludes_tactical_only_cleanse": {
           "after": "aba198ff4a15af7fb1401aa897a538f5e778a7cc3ec75e4c1ceb3d0e10bc0b7b",
           "before": null
+        }
+      }
+    },
+    "tests/infrastructure/adapters/test_issue_881_cleanse.py": {
+      "after_sha256": "ee62aad628539a365e41684c00116f975559e1d5f5efcb6717e0abd21221a888",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "e0384d40be1ae7ba9bb2c4046d9a581c309d042569fd253c4be948668df20982",
+          "before": null
+        },
+        "test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes": {
+          "after": "bd3e8166a55901f96a1f6a06c23660af0b49340003d45e4f216dba8692d08a31",
+          "before": null
+        }
+      }
+    },
+    "tests/shared/category_migration/phase18f_session_commands.py": {
+      "after_sha256": "dd093b7bee50976ac66b542dc86e9717d2f1d99ae2a67939042b3a3364969281",
+      "before_sha256": "5d63c68c6bd91fca2ef80148bf80769e2ceaee871fbb90f199e1718688c910ff",
+      "owners": {
+        "@module": {
+          "after": "05890b3eaa4ae88538be078b90bd7cfb085f816baa5a48f85460185c00b3b617",
+          "before": "bb0ebe3ac273090dd1b911ba400d639511802000e9886795b3b70fb02a24a22c"
+        },
+        "_advance_to_deployment_placement": {
+          "after": "1807150851849461978b8338b32e9514402954df4d6989cd21ce7df005817a63",
+          "before": "3ab884e08c3f5ec6a8b1641c216cce9c19c7d6d7139ad4b0ba03702bb6baabcd"
+        }
+      }
+    },
+    "tests/support/private_rng_fixture_preservation.py": {
+      "after_sha256": "1d493e90a6d57077f6fb5c57cf17f4dd21a68425f9a859de352a9bf02cc93c58",
+      "before_sha256": "fe2a512e9f4e4efeff5879f83dc42d72560ab5c76df7800f1d6b52143fe6b26f",
+      "owners": {
+        "@module": {
+          "after": "b9c6cf214b4e7fe3e3612bef577361841dcac4ae94ddc68829734d9c983a98d3",
+          "before": "94c53d82583c5c3cea3522df83d8a7a89798ce81041ca3b2e05e0f141209d528"
+        },
+        "issue_881_fixture_predecessor": {
+          "after": "a45b154ff167dd4e4f35346191b5dceb6f5e32c234c5e3f0457f8619af48bcc2",
+          "before": null
+        },
+        "private_rng_fixture_predecessor": {
+          "after": "0c9db7071eb1685a64a504041d8342b9a4859199ea0d00fd2a1e9e6cecc2165f",
+          "before": "7c5404e248c54d759654ab9ac49b158e36b9835ca16539d71532169e52c5bb2b"
         }
       }
     },
@@ -197,9 +273,25 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "c0fc94ccd0cc2b48b78ac7d42f0c5bbbcef905db067cbcc0c52d6ddbd6e00a6c",
+  "operation_map_sha256": "b03facf31a26a5f9d2a0512afae08ec113d0ff8cd97b3e972b50e76d77b72574",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "ci/quality_shards/all.txt": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Include the new fixture preservation control in the complete inventory and its assigned shard.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "ci/quality_shards/shard-1.txt": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Include the new fixture preservation control in the complete inventory and its assigned shard.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "contracts/examples/decisions/finite-submission.json": {
       "category": "rule_semantics",
       "operations": [
@@ -364,6 +456,16 @@
       "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
       "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
     },
+    "tests/code_quality/test_category_migration_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue-881-current-fixture-admission-quality"
+      ],
+      "rationale": "Verify the historical fixture digest against both archived inventories and reject altered current bytes.",
+      "selected_families": [],
+      "source_obligation": "The mission pack restricts Fixed eligibility. Cleanse stays Tactical and awards two points on the single objective route.",
+      "unchanged_work": "Preserves the archived fixture bytes, native decision paths, workload drivers, scoring semantics and all timing thresholds."
+    },
     "tests/infrastructure/adapters/test_finite_candidates.py": {
       "category": "rule_semantics",
       "operations": [
@@ -377,6 +479,37 @@
       "selected_families": [],
       "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
       "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+    },
+    "tests/infrastructure/adapters/test_issue_881_cleanse.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue-881-tactical-cleanse-two-routes"
+      ],
+      "rationale": "Exercise Tactical Cleanse with and without a remaining shooting unit, including replay.",
+      "selected_families": [],
+      "source_obligation": "The mission pack restricts Fixed eligibility. Cleanse stays Tactical and awards two points on the single objective route.",
+      "unchanged_work": "Preserves the archived fixture bytes, native decision paths, workload drivers, scoring semantics and all timing thresholds."
+    },
+    "tests/shared/category_migration/phase18f_session_commands.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci-restructure-tests-shared-category_migration-phase18f_session_commands.py"
+      ],
+      "rationale": "Select the ordinary Fixed option for deployment without changing the compact mission fixture.",
+      "selected_families": [],
+      "source_obligation": "The mission pack restricts Fixed eligibility. Cleanse stays Tactical and awards two points on the single objective route.",
+      "unchanged_work": "Preserves the archived fixture bytes, native decision paths, workload drivers, scoring semantics and all timing thresholds."
+    },
+    "tests/support/private_rng_fixture_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue-881-current-fixture-admission",
+        "private-rng-owner-c6512a8b8ee3d0e9"
+      ],
+      "rationale": "Authenticate the current Phase18F fixture before reconstructing its exact archived predecessor.",
+      "selected_families": [],
+      "source_obligation": "The mission pack restricts Fixed eligibility. Cleanse stays Tactical and awards two points on the single objective route.",
+      "unchanged_work": "Preserves the archived fixture bytes, native decision paths, workload drivers, scoring semantics and all timing thresholds."
     },
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
