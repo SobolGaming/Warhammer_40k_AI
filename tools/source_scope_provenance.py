@@ -236,7 +236,7 @@ def registered_provenance_text(
             "docs/performance/bane-rage-v1008-static-fix-external-contract.sha256"
         ),
         "docs/performance/current/"
-        "issue-881-command-secondary-5429e041/external_contract_source_reuse.json": (
+        "issue-881-command-secondary/external_contract_source_reuse.json": (
             "docs/performance/issue-881-command-secondary-external-contract.sha256"
         ),
     }
