@@ -40119,6 +40119,17 @@
       "sensitive": false,
       "mandatory": true
     },
+    "issue-881-command-secondary-finite-example": {
+      "paths": [
+        "contracts/examples/decisions/finite-submission.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "canonical-deployment-coverage": {
       "paths": [
         "src/warhammer40k_core/ai/canonical_deployment_coverage.py",
