@@ -52563,6 +52563,40 @@
       ],
       "mandatory": true,
       "sensitive": true
+    },
+    "issue-881-current-fixture-admission": {
+      "paths": [
+        "tests/support/private_rng_fixture_preservation.py"
+      ],
+      "owners": [
+        "issue_881_fixture_predecessor"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "issue-881-current-fixture-admission-quality": {
+      "paths": [
+        "tests/code_quality/test_category_migration_preservation.py"
+      ],
+      "owners": [
+        "test_issue_881_current_fixture_successor_preserves_archived_inputs"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "issue-881-tactical-cleanse-two-routes": {
+      "paths": [
+        "tests/infrastructure/adapters/test_issue_881_cleanse.py"
+      ],
+      "owners": [
+        "@module",
+        "test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

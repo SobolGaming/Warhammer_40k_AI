@@ -77,6 +77,7 @@ PLAYER_B = "player-b"
 PARTICIPANT_A = "participant-a"
 PARTICIPANT_B = "participant-b"
 FIXED_SECONDARY_OPTION_ID = "fixed:assassination:bring_it_down"
+ORDINARY_FIXED_SECONDARY_OPTION_ID = "fixed:assassination:bring-it-down"
 NORMAL_MOVE_ACTION_OPTION_ID = "normal_move"
 SELECT_DEPLOYMENT_UNIT = "select_deployment_unit"
 SUBMIT_DEPLOYMENT_PLACEMENT = "submit_deployment_placement"
@@ -359,7 +360,7 @@ def _advance_to_deployment_placement(
         if decision_type == SUBMIT_DEPLOYMENT_PLACEMENT:
             return pending
         if decision_type == SECONDARY_MISSION_DECISION_TYPE:
-            option_id = FIXED_SECONDARY_OPTION_ID
+            option_id = ORDINARY_FIXED_SECONDARY_OPTION_ID
         else:
             assert decision_type in {"select_reserve_declaration", SELECT_DEPLOYMENT_UNIT}
             option_id = _first_option_id(pending)
@@ -418,7 +419,7 @@ def _advance_to_movement_selection(
             )
             continue
         if decision_type == SECONDARY_MISSION_DECISION_TYPE:
-            option_id = FIXED_SECONDARY_OPTION_ID
+            option_id = ORDINARY_FIXED_SECONDARY_OPTION_ID
         else:
             assert decision_type == SELECT_DEPLOYMENT_UNIT
             option_id = _first_option_id(pending)

@@ -81,6 +81,9 @@ def private_rng_fixture_predecessor(relative: str, current: bytes, *, root: Path
         return current
     record = records[relative]
     digest = hashlib.sha256(current).hexdigest()
+    if relative == _ISSUE_881_FIXTURE and digest == _ISSUE_881_SUCCESSOR_SHA256:
+        current = issue_881_fixture_predecessor(root, relative, current)
+        digest = hashlib.sha256(current).hexdigest()
     if digest == record["before_sha256"]:
         return current
     if digest != record["after_sha256"]:
@@ -129,3 +132,25 @@ def _stage4_grey_knights_predecessor(
     ):
         raise ValueError(drift)
     return subprocess.check_output(["git", "show", f"{transition['base']}:{relative}"], cwd=root)
+
+
+_ISSUE_881_BASE = "5429e04139c7378ed6e5e95ee0ec537a90f53a95"
+_ISSUE_881_FIXTURE = "tests/shared/category_migration/phase18f_session_commands.py"
+_ISSUE_881_PREDECESSOR_SHA256 = "5d63c68c6bd91fca2ef80148bf80769e2ceaee871fbb90f199e1718688c910ff"
+_ISSUE_881_SUCCESSOR_SHA256 = "dd369082a076c612129f904948e0a5e680e04fda019c4b0e09efc1bdb7374c46"
+
+
+def issue_881_fixture_predecessor(root: Path, relative: str, current: bytes) -> bytes:
+    """Admit only reviewed live fixture bytes before serving historical proof."""
+    from tests.d07_geometry_containment import read_owned_geometry_member
+    from tools.performance_policy import git
+
+    if relative != _ISSUE_881_FIXTURE:
+        raise ValueError("Issue 881 fixture has no declared current successor: " + relative)
+    live = read_owned_geometry_member(root, relative)
+    if live != current or hashlib.sha256(live).hexdigest() != _ISSUE_881_SUCCESSOR_SHA256:
+        raise ValueError("Issue 881 fixture successor bytes drifted: " + relative)
+    prior = git(root, "show", f"{_ISSUE_881_BASE}:{relative}")
+    if hashlib.sha256(prior).hexdigest() != _ISSUE_881_PREDECESSOR_SHA256:
+        raise ValueError("Issue 881 fixture predecessor bytes drifted: " + relative)
+    return prior
