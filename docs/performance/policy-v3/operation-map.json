@@ -52542,6 +52542,21 @@
       "mandatory": true,
       "sensitive": true
     },
+    "rng-history-token-key-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/decision.py"
+      ],
+      "owners": [
+        "_project_rng_value",
+        "_validated_rng_history_projection"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
     "dice-history-restore-controls": {
       "paths": [
         "tests/infrastructure/decisions/unit/test_dice_history_restore.py"
@@ -52550,7 +52565,8 @@
         "@module",
         "test_history_failure_preserves_caller_prefix_and_error_order",
         "test_nonsequential_decision_preserves_only_the_valid_prefix",
-        "test_restored_history_follows_nested_mutation_and_equal_length_replacement"
+        "test_restored_history_follows_nested_mutation_and_equal_length_replacement",
+        "test_rng_repeated_keys_still_validate_every_value_and_each_fresh_payload"
       ],
       "families": [],
       "sensitive": false,

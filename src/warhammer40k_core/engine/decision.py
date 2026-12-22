@@ -182,12 +182,16 @@ def _unfused_rng_payload_history_token(payload: JsonValue) -> str:
 
 def _validated_rng_history_projection(value: JsonValue) -> JsonValue:
     """Project and validate fresh RNG input without retaining payload identity."""
+    return _project_rng_value(value, set())
+
+
+def _project_rng_value(value: JsonValue, validated_keys: set[str]) -> JsonValue:
     if isinstance(value, dict):
         if "rng_compatibility_projection" in value:
             # Keep typed LOS interpretation and its projection on the old path.
             return validate_json_value(_without_rng_history_neutral_metadata(value))
-        omit_absent_override = value.get("result_override") is None and any(
-            field in value for field in ("component_values", "components", "component_id")
+        omit_absent_override = value.get("result_override") is None and (
+            "component_values" in value or "components" in value or "component_id" in value
         )
         omit_single_die_index = (
             value.get("component_index") == 0
@@ -233,11 +237,17 @@ def _validated_rng_history_projection(value: JsonValue) -> JsonValue:
                 continue
             if not isinstance(key, str):
                 raise EventLogError("JSON payload dictionary keys must be strings.")
-            validate_json_value(key)
-            projected[key] = _validated_rng_history_projection(item)
+            # Only exact immutable strings share a key check within this token.
+            # Subclasses may redefine equality. Always validate every value.
+            if type(key) is not str:
+                validate_json_value(key)
+            elif key not in validated_keys:
+                validate_json_value(key)
+                validated_keys.add(key)
+            projected[key] = _project_rng_value(item, validated_keys)
         return projected
     if isinstance(value, list):
-        return [_validated_rng_history_projection(item) for item in value]
+        return [_project_rng_value(item, validated_keys) for item in value]
     # Tuples were not projected by the old normalizer. Keep ordinary JSON
     # validation/conversion for them, including any dictionaries inside them.
     return validate_json_value(value)

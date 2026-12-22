@@ -1,10 +1,13 @@
 """Restore each event history independently and retain caller-owned RNG behavior."""
 
+from typing import cast
+
 import pytest
 
 from warhammer40k_core.core.rng import RandomSource
+from warhammer40k_core.engine import decision as decision_module
 from warhammer40k_core.engine.decision import DecisionError, DiceRollManager
-from warhammer40k_core.engine.event_log import EventLog
+from warhammer40k_core.engine.event_log import EventLog, EventLogError, JsonValue
 
 
 def test_restored_history_follows_nested_mutation_and_equal_length_replacement() -> None:
@@ -94,3 +97,25 @@ def test_nonsequential_decision_preserves_only_the_valid_prefix() -> None:
         with pytest.raises(DecisionError, match="Decision records must be sequential"):
             DiceRollManager(source, event_log=log)
     assert rng.history == valid.rng.history
+
+
+def test_rng_repeated_keys_still_validate_every_value_and_each_fresh_payload() -> None:
+    rows: list[JsonValue] = [{"roll": 2}, {"roll": 5}]
+    project = decision_module._validated_rng_history_projection
+    original = project(rows)
+    rows[1] = {"roll": 6}
+    assert project(rows) != original
+    assert project(rows) == [{"roll": 2}, {"roll": 6}]
+    invalid = "<Thing object at 0x123abc>"
+
+    class CollidingKey(str):
+        def __hash__(self) -> int:
+            return hash("roll")
+
+        def __eq__(self, other: object) -> bool:
+            return other == "roll"
+
+    for bad in ({"roll": invalid}, {invalid: "roll"}, {CollidingKey(invalid): 1}):
+        rows[1] = cast(JsonValue, bad)
+        with pytest.raises(EventLogError, match="Python object reprs"):
+            project(rows)
