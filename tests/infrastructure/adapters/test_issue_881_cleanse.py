@@ -4,7 +4,10 @@ from dataclasses import replace
 
 import pytest
 
-from tests.deployment_submission_helpers import deployment_placement_payload_for_request
+from tests.deployment_submission_helpers import (
+    DeploymentPoseFactory,
+    deployment_placement_payload_for_request,
+)
 from tests.sequential_translation_helpers import leading_first_translation_paths
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.adapters.setup_smoke import canonical_setup_prebattle_smoke_config
@@ -22,7 +25,7 @@ from warhammer40k_core.engine.stratagems_requests import (
     stratagem_decline_payload,
     stratagem_window_context_from_request,
 )
-from warhammer40k_core.geometry.pathing import PathWitness
+from warhammer40k_core.geometry.pathing import ModelPath, PathWitness
 from warhammer40k_core.geometry.pose import Pose
 
 
@@ -58,7 +61,13 @@ def test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes(
     scouts = "army-alpha:scout-redeploy-unit"
     vehicle = "army-alpha:strategic-reserve-unit"
     deep_strike = "army-alpha:deep-strike-unit"
-    deployment = {
+
+    def deployment_poses(
+        positions: tuple[tuple[float, float], ...], angle: int
+    ) -> DeploymentPoseFactory:
+        return lambda i, _player, _model: Pose.at(*positions[i], facing_degrees=angle)
+
+    deployment: dict[str, tuple[tuple[float, float], ...]] = {
         scouts: ((37.6, 43), (37.6, 44.8), (37.6, 46.6), (35.8, 43), (35.8, 44.8)),
         "army-beta:scout-redeploy-unit": ((3, 3), (3, 4.8), (3, 6.6), (4.8, 3), (4.8, 4.8)),
         vehicle: ((7, 57),),
@@ -107,13 +116,11 @@ def test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes(
             unit_id = context.unit_instance_id
             assert unit_id in deployment
             coords = deployment[unit_id]
-            facing = 0 if request.actor_id == "player-a" else 180
+            deployment_facing = 0 if request.actor_id == "player-a" else 180
             payload = deployment_placement_payload_for_request(
                 session.lifecycle,
                 request=request,
-                pose_factory=lambda i, _player, _model, positions=coords, angle=facing: Pose.at(
-                    *positions[i], facing_degrees=angle
-                ),
+                pose_factory=deployment_poses(coords, deployment_facing),
             )
             status = session.submit_parameterized_payload(
                 request_id=request.request_id, payload=payload, result_id=result_id
@@ -160,7 +167,7 @@ def test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes(
                 for unit in army.unit_placements
                 if unit.unit_instance_id == scouts
             )
-            paths = []
+            paths: list[ModelPath] = []
             for model in formation.model_placements:
                 pose = model.pose
                 x, y, z = pose.position.x, pose.position.y, pose.position.z
@@ -315,10 +322,14 @@ def test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes(
     assert drawn["player_id"] == "player-a"
     cards = drawn["secondary_mission_card_states"]
     assert isinstance(cards, list)
-    assert {card["secondary_mission_id"] for card in cards if isinstance(card, dict)} == {
-        "cleanse",
-        "assassination",
-    }
+    assert len(cards) == 2
+    drawn_ids: set[str] = set()
+    for card in cards:
+        assert isinstance(card, dict)
+        mission_id = card["secondary_mission_id"]
+        assert isinstance(mission_id, str)
+        drawn_ids.add(mission_id)
+    assert drawn_ids == {"cleanse", "assassination"}
     (action_started,) = (
         record.payload
         for record in records
@@ -345,8 +356,8 @@ def test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes(
         for record in records
         if record.event_type == "tactical_secondary_mission_scored"
         and isinstance(record.payload, dict)
-        and isinstance(record.payload.get("victory_point_transaction"), dict)
-        and record.payload["victory_point_transaction"].get("source_id") == "cleanse"
+        and isinstance(score_transaction := record.payload.get("victory_point_transaction"), dict)
+        and score_transaction.get("source_id") == "cleanse"
     )
     assert isinstance(score, dict)
     assert score["player_id"] == "player-a"
