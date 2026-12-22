@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
 from typing import cast
 
@@ -357,6 +358,58 @@ def _validate_assignments(assignments: list[list[str]], expected: set[str]) -> N
             raise ValueError("Behavioral plan split a shared fixture group.")
 
 
+def peerless_transfer(
+    assignments: list[list[str]], groups: dict[str, list[str]], hints: dict[str, float]
+) -> tuple[str, ...]:
+    """Recognize the default-weight collision in hosted run 51171040468."""
+    if len(assignments) != 12:
+        return ()
+    donor, receiver = assignments[8], assignments[11]
+    peerless = f"{EC_MUSTER_MODULE}::test_peerless_two_round_restore_and_replay"
+    modules = (
+        "tests/factions/chaos_daemons/integration/test_epidemius_v1008.py",
+        "tests/factions/world_eaters/integration/test_december_maulerfiend.py",
+        "tests/factions/chaos_daemons/integration/test_discordant_disruption_v1008.py",
+    )
+    if (
+        peerless not in donor
+        or not FIXTURE_REUSE_GROUPS[1].issubset(donor)
+        or not set(modules).issubset(donor)
+        or _MONO_GOD_PLAGUE_CASE not in receiver
+        or EC_COURT_MODULE in receiver
+        or any(name.startswith(f"{EC_MUSTER_MODULE}::") for name in receiver)
+        or not (ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}).isdisjoint(receiver)
+        or any(not group.isdisjoint(modules) for group in FIXTURE_REUSE_GROUPS)
+    ):
+        return ()
+    for module, size in zip(modules, (15, 11, 10), strict=True):
+        if len(groups[module]) != size or any(node in hints for node in groups[module]):
+            return ()
+    if f"{modules[0]}::test_fresh_threshold_after_full_reset" not in groups[modules[0]]:
+        return ()
+    return modules
+
+
+def apply_peerless_transfer(
+    assignments: list[list[str]],
+    groups: dict[str, list[str]],
+    hints: dict[str, float],
+    allowed: Callable[[tuple[str, ...], int], bool],
+    score: Callable[[tuple[str, ...], int], tuple[float, float, int]],
+) -> None:
+    # Keep Peerless first and the two canonical coverage consumers together.
+    # Move only intact unmeasured modules, without modifying their weights.
+    transfer = peerless_transfer(assignments, groups, hints)
+    if (
+        transfer
+        and allowed(transfer, 11)
+        and score(transfer, 11)[0] < min(APPROVAL_SECONDS, score((), 8)[0])
+    ):
+        for name in transfer:
+            assignments[8].remove(name)
+        assignments[11].extend(transfer)
+
+
 def _shard_11_transfers(
     assignments: list[list[str]], groups: dict[str, list[str]]
 ) -> tuple[tuple[int, tuple[str, ...]], ...]:
@@ -574,6 +627,7 @@ def _final_assignments(
     if moved:
         assignments[6].remove(EC_COURT_MODULE)
         assignments[11].extend(court)
+    apply_peerless_transfer(assignments, groups, hints, allowed, score)
     return assignments, moved
 
 

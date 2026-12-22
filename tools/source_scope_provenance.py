@@ -219,6 +219,9 @@ def registered_provenance_text(
     # The report hashes this module. Its separately reviewed byte pin must
     # remain outside those inputs so refreshing evidence cannot hash itself.
     daemons_reports = {
+        "docs/performance/current/combined-5429e041/external_contract_source_reuse.json": (
+            "docs/performance/combined-5429e041-external-contract.sha256"
+        ),
         "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json": (
             "docs/performance/daemons-v1008-external-contract.sha256"
         ),

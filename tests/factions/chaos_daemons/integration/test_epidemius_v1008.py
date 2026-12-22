@@ -10,7 +10,12 @@ from tests.factions.chaos_daemons.december_formation import (
     formation_model_scene,
     formation_session,
 )
-from tests.factions.chaos_daemons.december_game import december_config, events, exact_restore
+from tests.factions.chaos_daemons.december_game import (
+    december_config,
+    december_config_with_cavalry,
+    events,
+    exact_restore,
+)
 from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
 from tests.support.section02_consumers import payload_object
@@ -75,11 +80,8 @@ def _config(
     commander: bool = False,
     scene: str = "",
 ) -> GameConfig:
-    base = december_config()
+    base, cavalry = december_config_with_cavalry()
     original = player_army_list_from_json_bytes(prices.roster_bytes("monster-mash"))
-    cavalry = player_army_list_from_json_bytes(
-        prices.roster_bytes("cavalcade-shadow-bloodthirster")
-    )
     assert original.warlord_selection
     leader = _unit("epidemius", 80, (PROFILE, 1))
     (guard,) = (u for u in original.units if u.selection.unit_selection_id == "plaguebearers")
