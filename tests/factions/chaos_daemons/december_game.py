@@ -31,7 +31,11 @@ def december_config_with_cavalry() -> tuple[GameConfig, PlayerArmyList]:
         "cavalcade-shadow-bloodthirster", army_id="cav", player_id="player-b"
     )
     assert set(cavalry.model_geometries) <= set(mash.model_geometries)
-    assert all(d in mash.catalog.datasheets for d in cavalry.catalog.datasheets)
+    mash_by_id = {sheet.datasheet_id: sheet for sheet in mash.catalog.datasheets}
+    assert all(
+        sheet.datasheet_id in mash_by_id and mash_by_id[sheet.datasheet_id] == sheet
+        for sheet in cavalry.catalog.datasheets
+    )
     # A session requires both requests to use the same catalog. Monster Mash is the superset.
     roster = player_army_list_from_json_bytes(prices.roster_bytes("cavalcade-shadow-bloodthirster"))
     request = army_muster_request_from_player_army_list(
