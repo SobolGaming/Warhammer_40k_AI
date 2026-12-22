@@ -323,6 +323,7 @@
       "owners": [
         "@module",
         "december_config",
+        "december_config_with_cavalry",
         "events",
         "exact_restore"
       ],
