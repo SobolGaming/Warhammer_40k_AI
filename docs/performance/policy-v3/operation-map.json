@@ -323,6 +323,7 @@
       "owners": [
         "@module",
         "december_config",
+        "december_config_with_cavalry",
         "events",
         "exact_restore"
       ],
@@ -4412,6 +4413,35 @@
         "reconstruction"
       ],
       "sensitive": true,
+      "mandatory": true
+    },
+    "replay-payload-canonical-hash": {
+      "paths": [
+        "src/warhammer40k_core/engine/replay.py"
+      ],
+      "owners": [
+        "_payload_hash"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "replay-payload-hash-controls": {
+      "paths": [
+        "tests/infrastructure/decisions/unit/test_replay_payload_hash.py"
+      ],
+      "owners": [
+        "@module",
+        "_digest",
+        "test_request_hash_revalidates_nested_input",
+        "test_replay_event_hashes_identify_both_sides_of_drift",
+        "test_append_isolates_payload_and_preserves_history_on_restore",
+        "test_append_rejects_bad_payload_before_bad_type_without_consuming_id"
+      ],
+      "families": [],
+      "sensitive": false,
       "mandatory": true
     },
     "serialization-replay": {
@@ -46216,6 +46246,9 @@
         "_check_rapid_distribution",
         "_check_shard_11_distribution",
         "_shard_11_transfers",
+        "peerless_transfer",
+        "apply_peerless_transfer",
+        "_check_peerless_distribution",
         "court_collision",
         "court_priority",
         "_check_court_distribution"
@@ -52540,6 +52573,51 @@
       ],
       "mandatory": true,
       "sensitive": true
+    },
+    "rng-history-token-key-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/decision.py"
+      ],
+      "owners": [
+        "_project_rng_value",
+        "_validated_rng_history_projection"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "dice-history-restore-controls": {
+      "paths": [
+        "tests/infrastructure/decisions/unit/test_dice_history_restore.py"
+      ],
+      "owners": [
+        "@module",
+        "test_history_failure_preserves_caller_prefix_and_error_order",
+        "test_nonsequential_decision_preserves_only_the_valid_prefix",
+        "test_restored_history_follows_nested_mutation_and_equal_length_replacement",
+        "test_rng_repeated_keys_still_validate_every_value_and_each_fresh_payload"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "event-log-append-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/event_log.py"
+      ],
+      "owners": [
+        "EventLog.append"
+      ],
+      "families": [
+        "dice",
+        "reconstruction",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
