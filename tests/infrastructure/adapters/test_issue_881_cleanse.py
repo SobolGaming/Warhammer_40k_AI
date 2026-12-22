@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 import pytest
+
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.sequential_translation_helpers import leading_first_translation_paths
 from warhammer40k_core.adapters.local_session import LocalGameSession

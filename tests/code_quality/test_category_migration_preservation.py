@@ -1010,11 +1010,12 @@ def test_defiler_registration_retains_exact_acts_predecessor(mutation: str | Non
 
 
 def test_issue_881_current_fixture_successor_preserves_archived_inputs(tmp_path: Path) -> None:
+    from tools.performance_category_migration import read_archive
+
     from tests.support.private_rng_fixture_preservation import (
         issue_881_fixture_predecessor,
         private_rng_fixture_predecessor,
     )
-    from tools.performance_category_migration import read_archive
 
     relative = "tests/shared/category_migration/phase18f_session_commands.py"
     live = (ROOT / relative).read_bytes()
