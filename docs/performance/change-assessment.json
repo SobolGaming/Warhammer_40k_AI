@@ -2,81 +2,103 @@
   "base": "5429e04139c7378ed6e5e95ee0ec537a90f53a95",
   "changes": {
     "docs/performance/combined-5429e041-external-contract.sha256": {
-      "after_sha256": "f0f927d557658fdff4710c0f6cc7b9397444e4971b0ea4710249edeb84de458b",
+      "after_sha256": "67700d76bbec776e19484480f4be17f1e760d561dd9aade4db060084aec55936",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f0f927d557658fdff4710c0f6cc7b9397444e4971b0ea4710249edeb84de458b",
+          "after": "67700d76bbec776e19484480f4be17f1e760d561dd9aade4db060084aec55936",
           "before": null
         }
       }
     },
     "docs/performance/current/combined-5429e041/dice.json": {
-      "after_sha256": "659f2e5fcb6fe941e6c7cbf6a8a914f98da0f5690b881ce22321d219cb28bcf7",
+      "after_sha256": "6c494eb6213a367190158967fddb120781888298032d4dd8070301685eeea394",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "659f2e5fcb6fe941e6c7cbf6a8a914f98da0f5690b881ce22321d219cb28bcf7",
+          "after": "6c494eb6213a367190158967fddb120781888298032d4dd8070301685eeea394",
           "before": null
         }
       }
     },
     "docs/performance/current/combined-5429e041/external_contract_source_reuse.json": {
-      "after_sha256": "63dd0617fce466f85333815055df0f616f3c2773143c9b6d55f04ecd5c69b723",
+      "after_sha256": "583543ccf41661fb5fd6d95c9b969facefade6cc2f194ecdb624cf17435c7d98",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "63dd0617fce466f85333815055df0f616f3c2773143c9b6d55f04ecd5c69b723",
+          "after": "583543ccf41661fb5fd6d95c9b969facefade6cc2f194ecdb624cf17435c7d98",
           "before": null
         }
       }
     },
     "docs/performance/current/combined-5429e041/reconstruction.json": {
-      "after_sha256": "00df313b06556358306c78806860fdc8d7af015d126951330a93bc35c5dd9782",
+      "after_sha256": "10db2ac9300399f613bed61b4fa8d8965e20faded4c72337862c8f14c21914fd",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "00df313b06556358306c78806860fdc8d7af015d126951330a93bc35c5dd9782",
+          "after": "10db2ac9300399f613bed61b4fa8d8965e20faded4c72337862c8f14c21914fd",
           "before": null
         }
       }
     },
     "docs/performance/current/combined-5429e041/setup.json": {
-      "after_sha256": "31ab28fd651cb69f158249a50ef0da0a2113ef0dea22066d3cbafee612d7ed2b",
+      "after_sha256": "b3f738a7e907ff2ea1d54a1884a8ce49a4570df45ee2bff94c35924a8df1666a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "31ab28fd651cb69f158249a50ef0da0a2113ef0dea22066d3cbafee612d7ed2b",
+          "after": "b3f738a7e907ff2ea1d54a1884a8ce49a4570df45ee2bff94c35924a8df1666a",
           "before": null
         }
       }
     },
     "docs/performance/current/combined-5429e041/visibility.json": {
-      "after_sha256": "3ce04165bdbe0403f876c978e7b16a4590e788caca3d99940f246bcac9845608",
+      "after_sha256": "1686d240da628753b4f1ad81fd4edae247c4b9b4818e15451cde9b25ef9177d6",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3ce04165bdbe0403f876c978e7b16a4590e788caca3d99940f246bcac9845608",
+          "after": "1686d240da628753b4f1ad81fd4edae247c4b9b4818e15451cde9b25ef9177d6",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "b55178d36c852ed6c09e6ec6658abb17dc52d271eae85f795bcfc24ab04a9655",
+      "after_sha256": "368ba88758f67fded856ccd87232869bd3b55832679bb6a48453db3235c908d0",
       "before_sha256": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239",
       "owners": {
         "@document": {
-          "after": "b55178d36c852ed6c09e6ec6658abb17dc52d271eae85f795bcfc24ab04a9655",
+          "after": "368ba88758f67fded856ccd87232869bd3b55832679bb6a48453db3235c908d0",
           "before": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239"
         }
       }
     },
+    "scripts/live_behavioral_shards.py": {
+      "after_sha256": "95cc668a818b4645e6c1baccdb2c43a9c72958e707d9ca4f3c7a6ff67e93c863",
+      "before_sha256": "e9656328f72375a9049821c66ad01f306aadbdc795c39268e8fa443ff215e679",
+      "owners": {
+        "@module": {
+          "after": "7a8e0e90624b940dea71736bb17aa2a663750a35f5f0670ec102f63a41e9bbf6",
+          "before": "6f1e65f84facef9b082442c8d05ee262d62f5e387e9ff2aaf9ee460ba10bc149"
+        },
+        "_final_assignments": {
+          "after": "0d86297b99325c9de142bfef247ee5a5aebd17287348aac52500a1395dbc1436",
+          "before": "fac512ac37cfe518ffe6a56ccc65820d37ecc55841ce9c4ce1be5d383b0e825e"
+        },
+        "apply_peerless_transfer": {
+          "after": "f2e243f6a474ea1de2da9f706ad564c1dc2b26c988eb5580ebe18b3cb69c8fdb",
+          "before": null
+        },
+        "peerless_transfer": {
+          "after": "84297beb7c7fded2493b41fc5a2a15d7d12e132fdec380b03ab8912d68ad44a5",
+          "before": null
+        }
+      }
+    },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "083c2d0ba2a26e2762eec3b6c6f119de1fb0715005da79bb0c8a5ab74aaa0e8d",
+      "after_sha256": "72a3a9801ee6cfcf7709e17a982a7e4829ea3f8242f7643da982b463d684ecbc",
       "before_sha256": "7f59cf33c65e977f6fd1e39113bfb8b3077b89c2114c72179d8044f222b87ff2",
       "owners": {
         "@document": {
-          "after": "083c2d0ba2a26e2762eec3b6c6f119de1fb0715005da79bb0c8a5ab74aaa0e8d",
+          "after": "72a3a9801ee6cfcf7709e17a982a7e4829ea3f8242f7643da982b463d684ecbc",
           "before": "7f59cf33c65e977f6fd1e39113bfb8b3077b89c2114c72179d8044f222b87ff2"
         }
       }
@@ -103,6 +125,16 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/event_log.py": {
+      "after_sha256": "a3e37fd885b29a51878d74f88262ab9f6c385472ee641ec559e2d98f79e72abe",
+      "before_sha256": "e88c04aa73e3ded342823a53f59e15b114d0d7288912b19891ee9eeaac432ab7",
+      "owners": {
+        "EventLog.append": {
+          "after": "a7786b89a0656dfe22ebdb2df00079bb9aeb166e279ccb1675a18e1fe7ec6390",
+          "before": "b770da9a68b4a2c52b0eb5f884abd5af989c373bd7c01afbda924e6b1d1d53a3"
+        }
+      }
+    },
     "src/warhammer40k_core/engine/replay.py": {
       "after_sha256": "43112486ba26a422a7f3bfdfd02396fe120a92c79282f4b509c82c52bea32deb",
       "before_sha256": "6e8e6584f27ff46be81bec9661e1051975bd653fb113a25051623ce7589b2152",
@@ -114,6 +146,20 @@
         "_payload_hash": {
           "after": "39ad76a0e214b0725e93ada0c94e2c4248e5f11050e2fb66fd116baf3a4eb39d",
           "before": "57f2e68b881aee3bf01234f74ca1540b0bb3f8e25b2519a8677f9fc32ddf58bf"
+        }
+      }
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "after_sha256": "8329d9bca71f10af0ba731d22499273825b32c88d008687fb4f045847e332a98",
+      "before_sha256": "6ec53a7fa5d1fc023e09631f1e1d769db3b82d32279fcac21dbba4f78029707d",
+      "owners": {
+        "_check_peerless_distribution": {
+          "after": "2b1a0599781be7f239344e8454fc8694364e328e191d26dbafbd5d79bd652f51",
+          "before": null
+        },
+        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
+          "after": "896debc5d21929813981f1091ad62e5de966c0fd77ea544b120330f8fa444ceb",
+          "before": "45e26eb4151a0ea5a0ec431a6b561e5a20e2fa0b484d7fcbf3f26a502d6e6900"
         }
       }
     },
@@ -194,15 +240,23 @@
       }
     },
     "tests/infrastructure/decisions/unit/test_replay_payload_hash.py": {
-      "after_sha256": "4a32182c7bc4f43958b6e4497926eb90bda34ed88bc28c16ed7a3087bde18665",
+      "after_sha256": "43caf734d3eb79985e533b5fdbc9d162cd7bc3b993fae4fc20477651966d8a58",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "11ddc3ca588febcafb67742507441121561f77a51faa0eea62b5a54b289a7beb",
+          "after": "ea88da5c2bd44c9ffa47775c7e2eca2c84e6e95a005d8fb1eef5f3af6cf8dee2",
           "before": null
         },
         "_digest": {
           "after": "7b1a324c6c0d9c178d82e5a6677ba49cb44abdcd740625b710795c541edfba49",
+          "before": null
+        },
+        "test_append_isolates_payload_and_preserves_history_on_restore": {
+          "after": "0291c81bbc0002d22e801de4d18c3435ad1c76893197165fd1da33939d21aaa9",
+          "before": null
+        },
+        "test_append_rejects_bad_payload_before_bad_type_without_consuming_id": {
+          "after": "b853456d7567f503fca056cbc41f97c1c6e4776a899c9ba348eca6d10159d350",
           "before": null
         },
         "test_replay_event_hashes_identify_both_sides_of_drift": {
@@ -235,7 +289,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "05f9d6e4cbeadcc1dbbae52302e4a5a6d3e8813b815754aff2bfe647974405da",
+  "operation_map_sha256": "88af9fb7eb55c23a9f3bf764d49f8c10aeb009dae24265375be258c8cc430c60",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "docs/performance/combined-5429e041-external-contract.sha256": {
@@ -296,10 +350,20 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "operation-map.json \u2014 Include reconstruction and dice families for key validation and register restoration, key collision and replay hash owners and controls.",
+      "rationale": "operation-map.json \u2014 Map event appends and controls. Include reconstruction and dice families for key validation and register restoration, key collision and replay hash owners and controls.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
+      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
+      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+    },
+    "scripts/live_behavioral_shards.py": {
+      "category": "measured_workload",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "rationale": "live_behavioral_shards.py \u2014 Move three intact unmeasured selectors only on the observed Peerless collision, keeping every case and all established shard restrictions.",
+      "selected_families": [],
       "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
       "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
     },
@@ -314,7 +378,7 @@
         "phase-end-healing-source-and-report",
         "source-record"
       ],
-      "rationale": "_engine_build_manifest.json \u2014 Regenerate runtime identity for the dice manager, token projection and replay hashing.",
+      "rationale": "_engine_build_manifest.json \u2014 Regenerate runtime identity for the dice manager, token projection and replay hashing and event construction.",
       "selected_families": [
         "setup"
       ],
@@ -337,6 +401,20 @@
       "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
       "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
     },
+    "src/warhammer40k_core/engine/event_log.py": {
+      "category": "serialization_or_replay_work",
+      "operations": [
+        "event-log-append-validation"
+      ],
+      "rationale": "event_log.py \u2014 Rely on record construction for the deep copy of ordinary appends and preserve malformed event error ordering.",
+      "selected_families": [
+        "dice",
+        "reconstruction",
+        "setup"
+      ],
+      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
+      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+    },
     "src/warhammer40k_core/engine/replay.py": {
       "category": "serialization_or_replay_work",
       "operations": [
@@ -347,6 +425,16 @@
       "selected_families": [
         "reconstruction"
       ],
+      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
+      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "category": "measured_workload",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "rationale": "test_parallel_pr_validation.py \u2014 Reject a partial or hinted collision, disallowed transfer and crowded receiver. Verify exact transfer membership.",
+      "selected_families": [],
       "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
       "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
     },
@@ -395,7 +483,7 @@
       "operations": [
         "replay-payload-hash-controls"
       ],
-      "rationale": "test_replay_payload_hash.py \u2014 Test nested mutations, malformed values, replay and both diagnostic hashes.",
+      "rationale": "test_replay_payload_hash.py \u2014 Test append isolation, error precedence, nested mutations, malformed values, replay and both diagnostic hashes.",
       "selected_families": [],
       "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
       "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
@@ -413,5 +501,5 @@
       "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:dc089e9cacc13ef609457a686c5aefae6cb02bbcf7483d16ad3728b2a3c11281"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:30baca5d4f9af3e4df4d9b0c88e900203e8bce25162dfecc9d44786f5244817b"
 }

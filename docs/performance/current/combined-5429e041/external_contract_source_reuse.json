@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e649f342ed070aa5cf2cbbe17a000ce9b123c52f567fa03afc4b563a1b140326",
     "samples": {
       "orphan-write-independent-check": [
-        93.84,
-        94.169,
-        93.739
+        91.858,
+        92.703,
+        92.654
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
@@ -52,18 +52,18 @@
       "role": "provisional"
     },
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:dc089e9cacc13ef609457a686c5aefae6cb02bbcf7483d16ad3728b2a3c11281",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:30baca5d4f9af3e4df4d9b0c88e900203e8bce25162dfecc9d44786f5244817b",
     "samples": {
       "orphan-write-independent-check": [
-        94.1,
-        94.25,
-        93.792
+        92.612,
+        92.378,
+        92.522
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "head_input_digest": "fb9fded57b271728ea244e48f0c7f522272f3f20a5cdfe8ab8f61c526e4d92d6",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:dc089e9cacc13ef609457a686c5aefae6cb02bbcf7483d16ad3728b2a3c11281",
+  "head_input_digest": "ea8d26dc449f482f7485e07041dc4a73f6b2397f33d6f1b9d5fb30c6c0048fca",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:30baca5d4f9af3e4df4d9b0c88e900203e8bce25162dfecc9d44786f5244817b",
   "historical_failures": [],
   "input_binding": {
     "common": {
@@ -89,10 +89,10 @@
       "head": "efa2621303d8775c28b0b971cdeec1ac4b8bc281264dc5d845306a4791410ffa"
     },
     "family": "external_contract_source_reuse",
-    "head_input_digest": "fb9fded57b271728ea244e48f0c7f522272f3f20a5cdfe8ab8f61c526e4d92d6",
+    "head_input_digest": "ea8d26dc449f482f7485e07041dc4a73f6b2397f33d6f1b9d5fb30c6c0048fca",
     "inventories_sha256": {
       "base": "16f2399a38567b8b6617bd6a0f5334ad60f22424b58c4893fac8fc7ecdd4407e",
-      "head": "aef2e834dc81111307c297a5452f2a425c9d33649f50d4f6c4adeb5f086681e5"
+      "head": "399d67c655946c6cefa623cebf557241f3a0029b9f3e85749b92d632036950fb"
     },
     "schema": "tool-input-content-v1"
   },
