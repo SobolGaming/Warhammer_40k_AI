@@ -137,7 +137,7 @@ def _stage4_grey_knights_predecessor(
 _ISSUE_881_BASE = "5429e04139c7378ed6e5e95ee0ec537a90f53a95"
 _ISSUE_881_FIXTURE = "tests/shared/category_migration/phase18f_session_commands.py"
 _ISSUE_881_PREDECESSOR_SHA256 = "5d63c68c6bd91fca2ef80148bf80769e2ceaee871fbb90f199e1718688c910ff"
-_ISSUE_881_SUCCESSOR_SHA256 = "dd369082a076c612129f904948e0a5e680e04fda019c4b0e09efc1bdb7374c46"
+_ISSUE_881_SUCCESSOR_SHA256 = "dd093b7bee50976ac66b542dc86e9717d2f1d99ae2a67939042b3a3364969281"
 
 
 def issue_881_fixture_predecessor(root: Path, relative: str, current: bytes) -> bytes:

@@ -419,7 +419,7 @@ def _advance_to_movement_selection(
             )
             continue
         if decision_type == SECONDARY_MISSION_DECISION_TYPE:
-            option_id = ORDINARY_FIXED_SECONDARY_OPTION_ID
+            option_id = FIXED_SECONDARY_OPTION_ID
         else:
             assert decision_type == SELECT_DEPLOYMENT_UNIT
             option_id = _first_option_id(pending)
