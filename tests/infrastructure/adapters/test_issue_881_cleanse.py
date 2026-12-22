@@ -68,6 +68,7 @@ def test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes(
     movement_unit: str | None = None
     moved = cleanse_started = vehicle_shooting_skipped = cleanse_scored = False
     declined_overwatch = False
+    cleanse_result_id: str | None = None
     target_id: str | None = None
     for step in range(40):
         request = session.advance_until_decision_or_terminal().decision_request
@@ -145,7 +146,7 @@ def test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes(
             assert movement_option["unit_instance_id"] == movement_unit
             if movement_unit != scouts:
                 if movement_unit == deep_strike or not vehicle_deployed:
-                    assert set(options) == {"remain_stationary"}
+                    assert set(options) == {"remain_stationary", "ingress"}
                     assert movement_option["unit_location"] == "strategic_reserves"
                 assert movement_option["movement_inches"] == 0
                 stationary.add(movement_unit)
@@ -215,6 +216,7 @@ def test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes(
             assert isinstance(target, str)
             target_id = target
             assert selected == f"start:cleanse-objective:{scouts}:{target_id}"
+            cleanse_result_id = result_id
             cleanse_started = True
         elif kind == "select_shooting_unit":
             assert cleanse_started
@@ -227,6 +229,15 @@ def test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes(
             assert isinstance(skip, dict)
             assert skip["skipped_unit_ids"] == [vehicle]
             vehicle_shooting_skipped = True
+        elif kind == "resolve_sequencing_order":
+            assert request.actor_id == "player-a"
+            assert cleanse_started
+            assert cleanse_result_id is not None
+            selected = f"next:secondary-action:mission-action:{cleanse_result_id}"
+            (primary,) = (
+                key for key in options if key.startswith("next:primary-scoring:player-a:")
+            )
+            assert set(options) == {selected, primary}
         elif kind == "score_tactical_secondary_mission" and "score:cleanse" in options:
             assert request.actor_id == "player-a"
             assert cleanse_started
