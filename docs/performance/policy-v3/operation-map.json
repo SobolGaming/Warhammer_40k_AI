@@ -4415,6 +4415,33 @@
       "sensitive": true,
       "mandatory": true
     },
+    "replay-payload-canonical-hash": {
+      "paths": [
+        "src/warhammer40k_core/engine/replay.py"
+      ],
+      "owners": [
+        "_payload_hash"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "replay-payload-hash-controls": {
+      "paths": [
+        "tests/infrastructure/decisions/unit/test_replay_payload_hash.py"
+      ],
+      "owners": [
+        "@module",
+        "_digest",
+        "test_request_hash_revalidates_nested_input",
+        "test_replay_event_hashes_identify_both_sides_of_drift"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "serialization-replay": {
       "paths": [
         "src/warhammer40k_core/engine/replay.py",

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.factions.chaos_daemons.december_game import december_config
+from tests.factions.chaos_daemons.december_game import december_config, december_config_with_cavalry
 from tests.support.section12_fixtures import events as _move_events
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.model_geometry_catalog import GeometryReviewStatus
@@ -2050,12 +2050,11 @@ def test_fearsome_enemy_pact(x: float, penalty: int) -> None:
     from tests.factions.chaos_daemons.december_formation import formation_model_scene
     from tests.order130_helpers import session_from_casualty_checkpoint
     from warhammer40k_core.engine.mission_setup import MissionSetup
+    from warhammer40k_core.engine.missions import current_tournament_mission_pack
     from warhammer40k_core.engine.rules_unit_geometry import present_geometry_models_for_rules_unit
-    from warhammer40k_core.engine.tournament import current_tournament_muster
     from warhammer40k_core.geometry.pose import Pose
 
-    config = december_config()
-    roster = player_army_list_from_json_bytes(mfm.roster_bytes("cavalcade-shadow-bloodthirster"))
+    config, roster = december_config_with_cavalry()
     assert roster.warlord_selection is not None
     (lord,) = (u for u in roster.units if u.selection.unit_selection_id == "belakor")
     lord = replace(lord, selection=replace(lord.selection, unit_selection_id="alpha-lord"))
@@ -2080,9 +2079,7 @@ def test_fearsome_enemy_pact(x: float, penalty: int) -> None:
     beta = _request(config, ("chaos-lord-with-jump-pack", "raptors"))
     layout = "purge-the-foe-vs-purge-the-foe-layout-1"
     mission = MissionSetup.from_mission_pack(
-        mission_pack=current_tournament_muster(
-            "cavalcade-shadow-bloodthirster", army_id="cav", player_id="player-b"
-        ).mission_pack,
+        mission_pack=current_tournament_mission_pack(),
         mission_pool_entry_id=f"mission-{layout}",
         terrain_layout_id=layout,
         attacker_player_id="player-a",
@@ -2274,11 +2271,10 @@ def _demagogue_scene(*, outside: bool) -> LocalGameSession:
     from tests.factions.chaos_daemons.december_formation import formation_model_scene
     from tests.order130_helpers import session_from_casualty_checkpoint
     from warhammer40k_core.engine.mission_setup import MissionSetup
-    from warhammer40k_core.engine.tournament import current_tournament_muster
+    from warhammer40k_core.engine.missions import current_tournament_mission_pack
     from warhammer40k_core.geometry.pose import Pose
 
-    config = december_config()
-    roster = player_army_list_from_json_bytes(mfm.roster_bytes("cavalcade-shadow-bloodthirster"))
+    config, roster = december_config_with_cavalry()
     assert roster.warlord_selection is not None
     (lord,) = (u for u in roster.units if u.selection.unit_selection_id == "belakor")
     lord = replace(lord, selection=replace(lord.selection, unit_selection_id="alpha-lord"))
@@ -2303,9 +2299,7 @@ def _demagogue_scene(*, outside: bool) -> LocalGameSession:
     beta = _request(config, ("dark-apostle", "cultist-mob"))
     layout = "purge-the-foe-vs-purge-the-foe-layout-1"
     mission = MissionSetup.from_mission_pack(
-        mission_pack=current_tournament_muster(
-            "cavalcade-shadow-bloodthirster", army_id="cav", player_id="player-b"
-        ).mission_pack,
+        mission_pack=current_tournament_mission_pack(),
         mission_pool_entry_id=f"mission-{layout}",
         terrain_layout_id=layout,
         attacker_player_id="player-a",
