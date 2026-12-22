@@ -4436,7 +4436,9 @@
         "@module",
         "_digest",
         "test_request_hash_revalidates_nested_input",
-        "test_replay_event_hashes_identify_both_sides_of_drift"
+        "test_replay_event_hashes_identify_both_sides_of_drift",
+        "test_append_isolates_payload_and_preserves_history_on_restore",
+        "test_append_rejects_bad_payload_before_bad_type_without_consuming_id"
       ],
       "families": [],
       "sensitive": false,
@@ -52597,6 +52599,21 @@
       ],
       "families": [],
       "sensitive": false,
+      "mandatory": true
+    },
+    "event-log-append-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/event_log.py"
+      ],
+      "owners": [
+        "EventLog.append"
+      ],
+      "families": [
+        "dice",
+        "reconstruction",
+        "setup"
+      ],
+      "sensitive": true,
       "mandatory": true
     }
   },

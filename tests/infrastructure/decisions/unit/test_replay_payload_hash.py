@@ -8,7 +8,7 @@ import pytest
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.adapters.setup_smoke import canonical_setup_prebattle_smoke_config
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
-from warhammer40k_core.engine.event_log import EventLogError
+from warhammer40k_core.engine.event_log import EventLog, EventLogError, EventRecord
 from warhammer40k_core.engine.replay import (
     ReplayDiagnosticCode,
     ReplayRunner,
@@ -76,3 +76,33 @@ def test_replay_event_hashes_identify_both_sides_of_drift() -> None:
     assert diagnostic.diagnostic_code is ReplayDiagnosticCode.EVENT_STREAM_DRIFT
     assert diagnostic.expected == {"event_stream_hash": altered}
     assert diagnostic.actual == {"event_stream_hash": original}
+
+
+def test_append_isolates_payload_and_preserves_history_on_restore() -> None:
+    log = EventLog()
+    nested = [1, 2]
+    event = log.append("example", {"items": (nested, "<legal>", "é")})
+    nested.append(3)
+    expected = EventRecord("event-000001", "example", {"items": [[1, 2], "<legal>", "é"]})
+    assert event == expected
+    restored = EventLog.from_payload(log.to_payload())
+    assert restored.records == (expected,)
+    assert restored.records[0].history_token() == expected.history_token()
+    assert isinstance(event.payload, dict)
+    event.payload.clear()
+    assert restored.records == (expected,)
+
+
+def test_append_rejects_bad_payload_before_bad_type_without_consuming_id() -> None:
+    log = EventLog()
+    for kind in ("example", " "):
+        with pytest.raises(EventLogError, match="must be finite"):
+            log.append(kind, {"items": ([float("nan")],)})
+        with pytest.raises(EventLogError, match="object reprs"):
+            log.append(kind, {"items": ["prefix <Thing object at 0xAbC>"]})
+        with pytest.raises(EventLogError, match="keys must not contain"):
+            log.append(kind, {"<Thing object at 0xAbC>": 1})
+    with pytest.raises(EventLogError, match="event_type must not be empty"):
+        log.append(" ", {})
+    assert log.records == ()
+    assert log.append("example", {}).event_id == "event-000001"
