@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from warhammer40k_core.engine.attack_gathering_wound_rules import WoundGatheringContext
 from warhammer40k_core.engine.catalog_attack_context_rule_runtime import rules_units_within
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
+from warhammer40k_core.engine.movement_end_area_damage import MovementEndAreaDamage
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
@@ -15,6 +16,10 @@ from warhammer40k_core.engine.runtime_modifiers import (
     WoundRollModifierContext,
 )
 from warhammer40k_core.engine.weapon_abilities import is_psychic_weapon_profile
+from warhammer40k_core.rules.ability_damage_source import (
+    AbilityDamageClassification,
+    AbilityDamageSource,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_admission_v1008,
 )
@@ -28,6 +33,8 @@ SHEET_SOURCE = "40k-app:v1008:chaos-daemons:the-blue-scribes"
 ABILITY = f"{DATASHEET}:sorcerous-syphon"
 SOURCE = f"{SHEET_SOURCE}:{ABILITY}"
 RANGE_INCHES = 12.0
+BARRAGES_ABILITY = DATASHEET + ":sorcerous-barrages"
+BARRAGES_SOURCE = SHEET_SOURCE + ":" + BARRAGES_ABILITY
 
 
 @cache
@@ -80,6 +87,8 @@ def _syphon(context: WoundRollModifierContext | WoundGatheringContext) -> int:
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id=SHEET_SOURCE,
+        turn_end_hook_bindings=(_barrages().binding(),),
+        mortal_wound_feel_no_pain_hook_bindings=(_barrages().continuation(),),
         wound_roll_modifier_bindings=(
             WoundRollModifierBinding(
                 modifier_id=ABILITY,
@@ -88,4 +97,33 @@ def runtime_contribution() -> RuntimeContentContribution:
                 gathering_handler=_syphon,
             ),
         ),
+    )
+
+
+@cache
+def _barrages() -> MovementEndAreaDamage:
+    catalog, _ = chaos_daemons_admission_v1008.expanded_catalog()
+    ability = BARRAGES_ABILITY
+    source_id = BARRAGES_SOURCE
+    (row,) = (
+        a
+        for a in catalog.datasheet_by_id(DATASHEET).abilities
+        if a.ability_id == ability and a.source_id == source_id
+    )
+    if row.effect_description != (
+        "At the end of your Movement phase, roll one D6 for each enemy unit "
+        'within 6" of this model: '
+        "on a 2-3, that unit suffers 1 mortal wound; on a 4-5, that unit suffers D3 mortal wounds; "
+        "on a 6, that unit suffers D6 mortal wounds."
+    ):
+        raise GameLifecycleError("December Sorcerous Barrages descriptor drift.")
+    # The v1008 capture omitted title tags. The owner's ruling (23 December 2026)
+    # confirms Psychic for this ability and Aura for Syphon. Preserve the app text hash.
+    source = AbilityDamageSource(
+        source_id,
+        "7aa98bd32d91b795deea737eb93caf0ac15bb8faa913c38066a43147f462b878",
+        AbilityDamageClassification.PSYCHIC_ATTACK,
+    )
+    return MovementEndAreaDamage(
+        DATASHEET, SHEET_SOURCE, MODEL_PROFILE, row, source, 6, (0, 1, 1, "D3", "D3", "D6")
     )

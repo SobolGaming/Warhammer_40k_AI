@@ -53612,7 +53612,8 @@
         "@module",
         "_descriptor",
         "_syphon",
-        "runtime_contribution"
+        "runtime_contribution",
+        "_barrages"
       ],
       "families": [
         "dice",
@@ -53756,7 +53757,10 @@
         "@module",
         "_scribes_config",
         "test_sorcerous_syphon_at_physical_boundary",
-        "test_sorcerous_syphon_ends_between_enemy_psychic_volleys_on_bearer_death"
+        "test_sorcerous_syphon_ends_between_enemy_psychic_volleys_on_bearer_death",
+        "test_barrage_trigger",
+        "test_barrage_multi",
+        "test_barrage_first_death_at_movement_end"
       ],
       "families": [],
       "sensitive": false,
@@ -54595,6 +54599,37 @@
       ],
       "mandatory": true,
       "sensitive": true
+    },
+    "movement-end-area-damage": {
+      "paths": [
+        "src/warhammer40k_core/engine/movement_end_area_damage.py"
+      ],
+      "owners": [
+        "@module",
+        "_text",
+        "MovementEndAreaDamage",
+        "MovementEndAreaDamage.__post_init__",
+        "MovementEndAreaDamage.kind",
+        "MovementEndAreaDamage.binding",
+        "MovementEndAreaDamage.continuation",
+        "MovementEndAreaDamage._discover",
+        "MovementEndAreaDamage._apply",
+        "MovementEndAreaDamage._targets_before",
+        "MovementEndAreaDamage._dice_authority",
+        "MovementEndAreaDamage._history",
+        "MovementEndAreaDamage._opening",
+        "MovementEndAreaDamage._resume",
+        "MovementEndAreaDamage._complete",
+        "_route",
+        "_record"
+      ],
+      "families": [
+        "movement",
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

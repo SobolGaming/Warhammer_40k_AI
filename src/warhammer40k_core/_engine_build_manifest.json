@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b0dacd3ebc74b2f2cabad96b578ae524a820fe4160e90fd23fe2011bc480edde",
-  "fingerprint": "b0dacd3ebc74b2f2cabad96b578ae524a820fe4160e90fd23fe2011bc480edde",
-  "resource_count": 3566,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2f420cbecf76e5dc4faef39ce1eff24ab4fa9b77b60065cbded5680c55da56f3",
+  "fingerprint": "2f420cbecf76e5dc4faef39ce1eff24ab4fa9b77b60065cbded5680c55da56f3",
+  "resource_count": 3567,
   "resources": [
     {
       "byte_length": 113,
@@ -4930,9 +4930,9 @@
       "sha256": "578903520d2a29721188a11a0ee3a176ec30f4a4cf8f4e0d8f4abda3a9a446f7"
     },
     {
-      "byte_length": 7010,
+      "byte_length": 7382,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/descriptor_consumption.py",
-      "sha256": "e660a8e7aecb388a111b05b98d2353ccf223c260f91617b5234c36a6e1ef8183"
+      "sha256": "97499578f95809e9e53adec86860ee2678fe05f00ae1f1fece7ba8ff2f72f70d"
     },
     {
       "byte_length": 172,
@@ -5435,9 +5435,9 @@
       "sha256": "38df2111d7c4a3c48753fb672dfe43d1132d87e07548f02d4f02b3751ef1c59a"
     },
     {
-      "byte_length": 3483,
+      "byte_length": 5152,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/sorcerous_syphon.py",
-      "sha256": "b5d7434989785b9d95347411f11069e2d3aa555bd1054358fb1a6fb2a4ae39ce"
+      "sha256": "1cdb923b5f26047995f55bc62720ebfa8c86e48cfb1c9f5a63571a083615ab38"
     },
     {
       "byte_length": 3561,
@@ -12053,6 +12053,11 @@
       "byte_length": 44664,
       "path": "warhammer40k_core/engine/movement_decision_authority.py",
       "sha256": "25e0e019e70656ba23a34a060b4cf9758f3e0ce4911146f69407c4b612752f31"
+    },
+    {
+      "byte_length": 30183,
+      "path": "warhammer40k_core/engine/movement_end_area_damage.py",
+      "sha256": "6d1491106ff0f2fa58c54899fe15ac6ee153c17bcca4196f41b51aadec6a50c7"
     },
     {
       "byte_length": 14890,

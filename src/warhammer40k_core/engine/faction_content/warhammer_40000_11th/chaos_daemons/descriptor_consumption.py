@@ -12,6 +12,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons
     formless_horror,
     harmonic_alignment,
     shooting_disruption,
+    sorcerous_syphon,
     tormentbringer,
 )
 
@@ -20,6 +21,12 @@ SHADOW_OF_CHAOS_CATALOG_ABILITY_ID = "000008433"
 
 def descriptor_consumption_records() -> tuple[CatalogDescriptorConsumptionRecord, ...]:
     return (
+        CatalogDescriptorConsumptionRecord(
+            ability_id=sorcerous_syphon.BARRAGES_ABILITY,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.movement_phase_end.mortal_wounds",),
+            runtime_consumer_ids=("movement_area_damage:" + sorcerous_syphon.BARRAGES_SOURCE,),
+        ),
         CatalogDescriptorConsumptionRecord(
             ability_id=formless_horror.ABILITY,
             source_kind=CatalogAbilitySourceKind.DATASHEET,
