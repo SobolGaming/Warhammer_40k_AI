@@ -17,7 +17,7 @@ from warhammer40k_core.core.terrain_display import TerrainDisplayGeometry
 from warhammer40k_core.engine.battlefield_state import ModelDisplacementKind
 from warhammer40k_core.engine.movement_legality import MovementLegalityContext
 from warhammer40k_core.engine.phases.movement import MovementPhaseActionKind
-from warhammer40k_core.geometry import shapely_backend
+from warhammer40k_core.geometry import polygons, shapely_backend
 from warhammer40k_core.geometry.base import BaseShape, CircularBase, OvalBase, RectangularBase
 from warhammer40k_core.geometry.pathing import (
     PathWitness,
@@ -453,3 +453,78 @@ def test_horizontal_query_caches_evict_and_recompute_exact_values() -> None:
     for cache in caches:
         assert cache.cache_info().misses == 4098
         cache.cache_clear()
+
+
+def test_footprint_shape_cache_preserves_validation_and_returns_fresh_coordinates() -> None:
+    validate = polygons.validate_footprint_polygon
+    field = "polygon union member 2"
+    triangle = ((0.0, 0.0), (1.0, 0.0), (0.0, 1.0))
+    collision = ((0.0, 0.0), (True, 0.0), (0.0, 1.0))
+    bowtie = ((0.0, 0.0), (4.0, 4.0), (0.0, 4.0), (2.0, 0.0))
+    assert polygons.signed_polygon_area(bowtie) == 4.0
+    assert polygons.polygon_self_intersects(bowtie)
+    tiny = ((0.0, 0.0), (1.0, 0.0), (0.0, 1e-9))
+    assert 0 < polygons.signed_polygon_area(tiny) < 1e-9
+    assert validate(field, triangle) == triangle
+    with pytest.raises(
+        GeometryError, match=r"^polygon union member 2 coordinates must be numbers\.$"
+    ):
+        validate(field, collision)
+
+    cache = polygons._cached_validate_footprint_shape
+    cache.cache_clear()
+    first = validate(field, triangle)
+    second = validate(field, ((-0.0, 0), (1, 0), (0, 1)))
+    assert first == second == triangle
+    assert first is not second
+    assert math.copysign(1, first[0][0]) == 1
+    assert math.copysign(1, second[0][0]) == -1
+    assert all(type(value) is float for point in second for value in point)
+    assert cache.cache_info().maxsize == 4096
+    assert cache.cache_info().hits == cache.cache_info().misses == 1
+    warm = cache.cache_info()
+
+    class DisplayField(str):
+        def __hash__(self) -> int:
+            raise TypeError("Diagnostic labels must never be cache keys.")
+
+    label = DisplayField("other area")
+    assert validate(label, triangle) == triangle
+    with pytest.raises(GeometryError, match="other area must be a simple polygon"):
+        validate(label, bowtie)
+    assert cache.cache_info().hits == warm.hits + 1
+    warm = cache.cache_info()
+    for malformed, reason in (
+        (collision, "coordinates must be numbers"),
+        (list(triangle), "must be a tuple"),
+        (triangle[:2], "must contain at least three points"),
+        (((), *triangle[1:]), "points must be 2-tuples"),
+        (((math.nan, 0.0), *triangle[1:]), "coordinates must be finite"),
+        (((0.0, math.inf), *triangle[1:]), "coordinates must be finite"),
+    ):
+        with pytest.raises(GeometryError) as error:
+            validate(field, malformed)
+        assert str(error.value) == f"{field} {reason}."
+        assert cache.cache_info() == warm
+
+    for name in (field, "Visibility polygon"):
+        for invalid, message in (
+            ((*triangle, triangle[0]), "must be unclosed"),
+            (tiny, "must be a simple polygon with positive area"),
+            (bowtie, "must be a simple polygon with positive area"),
+        ):
+            for _ in range(2):
+                with pytest.raises(GeometryError) as error:
+                    validate(name, invalid)
+                assert str(error.value) == f"{name} {message}."
+                assert cache.cache_info().currsize == 1
+                assert cache.cache_info().hits == warm.hits
+
+    for x in range(1, 4097):
+        shifted = tuple((px + x, py) for px, py in triangle)
+        assert validate(field, shifted) == shifted
+    full = cache.cache_info()
+    assert full.currsize == full.maxsize == 4096
+    assert validate(field, triangle) == first
+    assert cache.cache_info().misses == full.misses + 1
+    cache.cache_clear()

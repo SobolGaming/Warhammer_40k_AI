@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:531d4198631b8f4663e024243df8c4450645ad13e5f6e18e3171f29d3db5f25f",
-  "fingerprint": "531d4198631b8f4663e024243df8c4450645ad13e5f6e18e3171f29d3db5f25f",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b518945408baa380c7593021ea2d16996286a28d65752f98a0ac8fb1cd2b46c3",
+  "fingerprint": "b518945408baa380c7593021ea2d16996286a28d65752f98a0ac8fb1cd2b46c3",
   "resource_count": 3549,
   "resources": [
     {
@@ -14800,9 +14800,9 @@
       "sha256": "7878894891d3182b1cd53bf3e928494e4d3c69b7730f5280dec3ddfd8b266d8a"
     },
     {
-      "byte_length": 13833,
+      "byte_length": 14408,
       "path": "warhammer40k_core/geometry/polygons.py",
-      "sha256": "249ef8a5aafe546e5fc9becef1c4651d563f260e034f7dbdab454ccf5b4ffc41"
+      "sha256": "e7992978baad060badf28aed7e510e05e55f66a1b79dcd66adb20496b2775f1c"
     },
     {
       "byte_length": 5387,
