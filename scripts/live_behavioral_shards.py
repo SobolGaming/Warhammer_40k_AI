@@ -732,16 +732,19 @@ def _final_assignments(
             allowed,
             score,
         )
-    # Run 51250410683 completed these selectors. Bind the inventory, grouping,
-    # weights and original placement for the scheduled cache and CI fallback.
+    # Bind both cache paths to exact inventory, grouping, weights and placement.
     # Any change to those inputs retires the corresponding transfers.
     elif shard_count == 12 and layout in {
+        # 8,489 cases, completed selectors from run 51250410683.
         "d9f374dfd002f3537118ff18b47ed20ab6c60211322fa8791c6288ceb76e0c53",
         "0e0314a64a141a6465190bd1f9176bb0033bf990bd893b7243533230a9c67a1e",
+        # 8,490 cases. Only move selectors completed in PR run 51307489893.
+        "118549d3f417c447d4b35cbc7086b3c06bf705e17cf0172467db549b1705933d",
+        "a2181a222d182927e934eae1a03108a7c3fb3c0ea963ee24c7b03f1b92717f32",
     }:
         raw = (ROOT / "ci/behavioral-selector-transfers-v1.json").read_bytes()
         if hashlib.sha256(raw).hexdigest() != (
-            "efd8a94c060656a14ff2171a320addb10b18a6414047ddd13ec2514a5166d1bc"
+            "bfaf4e4c08b136a40bb18211c7f4c4d7ea6704ed5156eb9e08cbd9aa3ffe3f3e"
         ):
             raise ValueError("Behavioral selector transfer data changed.")
         moves = cast(list[tuple[int, int, str]], json.loads(raw)[layout])
