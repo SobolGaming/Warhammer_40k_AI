@@ -1,619 +1,137 @@
 {
-  "base": "a52cc8b0b91595593f4b09725de97917932e49b2",
+  "base": "ba065759f65a382d24757db774b5362ab448db63",
   "changes": {
-    "ci/behavioral-hosted-timing-hints.json": {
-      "after_sha256": "17f1fb6f05812815dba8e8d45d9af9c3fbd7832cb5f78ab0ef570b5aa5c08ed1",
-      "before_sha256": "b65024a5930f1d2300b341760ca3230df87fad2f0975b299f80677023f84eebe",
-      "owners": {
-        "@document": {
-          "after": "17f1fb6f05812815dba8e8d45d9af9c3fbd7832cb5f78ab0ef570b5aa5c08ed1",
-          "before": "b65024a5930f1d2300b341760ca3230df87fad2f0975b299f80677023f84eebe"
-        }
-      }
-    },
-    "ci/behavioral-selector-transfers-v1.json": {
-      "after_sha256": "efd8a94c060656a14ff2171a320addb10b18a6414047ddd13ec2514a5166d1bc",
+    "docs/performance/aeldari-foot-warlock-v1008-external-contract.sha256": {
+      "after_sha256": "f59072ab13e0364fb5f2e150e6c94b5dbe84f28dd5e89d5a62c244548ddbe7f6",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "efd8a94c060656a14ff2171a320addb10b18a6414047ddd13ec2514a5166d1bc",
+          "after": "f59072ab13e0364fb5f2e150e6c94b5dbe84f28dd5e89d5a62c244548ddbe7f6",
           "before": null
         }
       }
     },
-    "docs/performance/current/paired-enumeration-6a634979/external_contract_source_reuse.json": {
-      "after_sha256": "75477ca4d2ea7ab4e681c2da6cf6a21569b18a3ad15a5c769bd80919cbcf2c8f",
+    "docs/performance/current/aeldari-foot-warlock-v1008/external_contract_source_reuse.json": {
+      "after_sha256": "f0f1221b03538946ba14f4a5698bce062f4ac7d31eef41109b75a10cdfadeb06",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "75477ca4d2ea7ab4e681c2da6cf6a21569b18a3ad15a5c769bd80919cbcf2c8f",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paired-enumeration-6a634979/fight.json": {
-      "after_sha256": "b0004067d0b6e06ae5752f7d08656e117c0ee53595064ea352d8a66100c357d6",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "b0004067d0b6e06ae5752f7d08656e117c0ee53595064ea352d8a66100c357d6",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paired-enumeration-6a634979/movement.json": {
-      "after_sha256": "f27f0451be40f080a3d05a623e0777dad737c37e52c99c5bb72769964ec23896",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "f27f0451be40f080a3d05a623e0777dad737c37e52c99c5bb72769964ec23896",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paired-enumeration-6a634979/player_boundary.json": {
-      "after_sha256": "129f539bf4333cc106d6e465faec11bbb2428bac2e32d69743226ddf8750edd7",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "129f539bf4333cc106d6e465faec11bbb2428bac2e32d69743226ddf8750edd7",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paired-enumeration-6a634979/reconstruction.json": {
-      "after_sha256": "7874ed625d732d0dd6a77768ebbacf3f71805fd8f2e2d7d84b85c9da773a5a42",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "7874ed625d732d0dd6a77768ebbacf3f71805fd8f2e2d7d84b85c9da773a5a42",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paired-enumeration-6a634979/setup.json": {
-      "after_sha256": "3af9a30757f9f88b3e9bc0551c6cbd10161d148d2763a64e42f08431990d0a64",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "3af9a30757f9f88b3e9bc0551c6cbd10161d148d2763a64e42f08431990d0a64",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paired-enumeration-6a634979/visibility.json": {
-      "after_sha256": "b6268f54902f1b2e0da29e8dbeff5fb2424b2153059aadc2ab5a0e857d236b5f",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "b6268f54902f1b2e0da29e8dbeff5fb2424b2153059aadc2ab5a0e857d236b5f",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/paired-enumeration-6a634979-external-contract.sha256": {
-      "after_sha256": "c7ee449b0667d43fd9ec22f851e1771efd7dc4e29ca9026548146f6e7c337dab",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "c7ee449b0667d43fd9ec22f851e1771efd7dc4e29ca9026548146f6e7c337dab",
+          "after": "f0f1221b03538946ba14f4a5698bce062f4ac7d31eef41109b75a10cdfadeb06",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "938c8cae375a4d45f4cbce26c7628bd381a1746604083687c81e90fd2ef89121",
-      "before_sha256": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4",
+      "after_sha256": "3f905613f89ec126a7d043c7d050bc2cf23321c759b2562cd6fec08ac43d67b2",
+      "before_sha256": "938c8cae375a4d45f4cbce26c7628bd381a1746604083687c81e90fd2ef89121",
       "owners": {
         "@document": {
-          "after": "938c8cae375a4d45f4cbce26c7628bd381a1746604083687c81e90fd2ef89121",
-          "before": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4"
-        }
-      }
-    },
-    "scripts/build_test_shards.py": {
-      "after_sha256": "6d522677f154c188ca97554d053591bf2dd61c60748c7a5a545f1b370d9b0656",
-      "before_sha256": "cf4d142c95f54e3100c735beb81b3a7c488fa39a8d0fe9cfefd68e2da6ce4e73",
-      "owners": {
-        "duration_worksteal_order": {
-          "after": "ea97c35117d3c01f6d92846355bc6c772545357885ec2bb49fd74c56097b18b2",
-          "before": "44e07f853c4ec405aef4587cff4525f42b3bee56d554a8af6e64795d54e947b2"
-        },
-        "lead_third_queue": {
-          "after": "eefb962f77b5b1df823b87b92c8857f1200df00a32275ae0762cd950e8bbeac4",
-          "before": null
-        }
-      }
-    },
-    "scripts/live_behavioral_shards.py": {
-      "after_sha256": "b21be8ca5c6501d30f3d2ff31589acf01d4f2e851e6febe5f876e157b11009ba",
-      "before_sha256": "95cc668a818b4645e6c1baccdb2c43a9c72958e707d9ca4f3c7a6ff67e93c863",
-      "owners": {
-        "@module": {
-          "after": "572efe9291025a6731b99d4e4dbb4b600898dc47cf894522da2a4bfb59b6a59d",
-          "before": "7a8e0e90624b940dea71736bb17aa2a663750a35f5f0670ec102f63a41e9bbf6"
-        },
-        "_final_assignments": {
-          "after": "edfc68a4816fb1d9c1a6babf7561a6ad74f27d937b0f1d843410b0dd79a92e2d",
-          "before": "0d86297b99325c9de142bfef247ee5a5aebd17287348aac52500a1395dbc1436"
-        },
-        "_layout_digest": {
-          "after": "fec9df7c6fb0f68bbf973bc8ffcf8afe5b35d99b144c03336238e538c3044234",
-          "before": null
-        },
-        "reassign_completed_selectors": {
-          "after": "58719646e890f8a5016ac143cca6fef8421d7389af9ae1a341808d22db65820d",
-          "before": null
-        },
-        "transfer_completed_selectors": {
-          "after": "c0a5c912d74449157872287f086b318bc11587a09d9ec067fa3a186a28b1ef24",
-          "before": null
+          "after": "3f905613f89ec126a7d043c7d050bc2cf23321c759b2562cd6fec08ac43d67b2",
+          "before": "938c8cae375a4d45f4cbce26c7628bd381a1746604083687c81e90fd2ef89121"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "9241bf467377abb966354cb0a9aa33b261694e52b346b8f0304b9edf3dc6595c",
-      "before_sha256": "f10dc446f64a68c36bafc2d5af95f1fe004e1640385bb42ec0452ce0012ce448",
+      "after_sha256": "7b252d117a98b485a096bb39f658069c50bd664c40e7f4a6d1673879cf88f2d0",
+      "before_sha256": "9241bf467377abb966354cb0a9aa33b261694e52b346b8f0304b9edf3dc6595c",
       "owners": {
         "@document": {
-          "after": "9241bf467377abb966354cb0a9aa33b261694e52b346b8f0304b9edf3dc6595c",
-          "before": "f10dc446f64a68c36bafc2d5af95f1fe004e1640385bb42ec0452ce0012ce448"
+          "after": "7b252d117a98b485a096bb39f658069c50bd664c40e7f4a6d1673879cf88f2d0",
+          "before": "9241bf467377abb966354cb0a9aa33b261694e52b346b8f0304b9edf3dc6595c"
         }
       }
     },
-    "src/warhammer40k_core/adapters/local_session.py": {
-      "after_sha256": "c9e50cc7585420f9b77d5d2de9336264b7113950ecd8008c423e18aea90d3dbf",
-      "before_sha256": "70805f988e4aa2254bda36a5e97e083b945363459ec86ed87cd3e09beaf1341b",
-      "owners": {
-        "LocalGameSession._persistence_payload_with_lifecycle_hash": {
-          "after": "9301da2c38512490729c347a47c4e50f04e1a6c843b43c175207980e0f642ee7",
-          "before": "4746121dabfcc307e09c765a6dec90d88b08e9a56ec25fca3fc8ef6e73645302"
-        }
-      }
-    },
-    "src/warhammer40k_core/adapters/redaction.py": {
-      "after_sha256": "ecb89efdc978844919e65cf7f279a50f7e928a1e2adb186f71a17a914e683859",
-      "before_sha256": "631e0cdfebd06d1897c6108738711b93224c0f7255c0e8a8f88df012945ca0c6",
-      "owners": {
-        "_bind_viewer_history": {
-          "after": "b33ed6c179fc67e9e219e0874eb555e80dfcaa22f183d181a871e3c2eb7b36d7",
-          "before": null
-        },
-        "viewer_event_records": {
-          "after": "129253c1003b020ff1d84b2ba367b73a72aeb8bcd7bf3c7e2e7562f6e49091be",
-          "before": "b02c9dec36e57274f0c173b0fcff57c7b15cb04b823698dd5e0d3cd03afc54e3"
-        },
-        "viewer_identity_map": {
-          "after": "98ac8b176b6659603b3a0138367c3dca89bd1a330d7f21928e4f22a88580c5fc",
-          "before": "6be7f6122bda1fa46125a401b199c54ad11660406e8fa67859df1c74f956d2c5"
-        }
-      }
-    },
-    "src/warhammer40k_core/ai/followthrough_scenario.py": {
-      "after_sha256": "c2d414d1b22564b3e7a80a27e17b8fc96e30af768f76e74df19fbebcd58f9ef7",
-      "before_sha256": "fb55bc50b76af052ea926b42869ac2495ec015152172879b9730f9225c662ea4",
-      "owners": {
-        "_reproduce": {
-          "after": "9e5a0a8de17616b85aa93ef0b1b7f42943c3a4ec1289c3e5c9a7d2d26a34ed75",
-          "before": "83421314bd17aef7db1c07bea146f960ce885487ca9d69704eb6d7415d31107c"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/explosives_selection.py": {
-      "after_sha256": "c3e161d7a0c43751d970003f27d9d7b37d8d68e889a1bc6050d78016635bb921",
-      "before_sha256": "987ba0ad5b02c6d399d8557d9f97d9cb73f8ae10d69184015918af7c5146d150",
-      "owners": {
-        "explosives_effect_selections": {
-          "after": "6647193e9a01bb944f1dada01f071fa8ef9baa4df9eb8243db6fd04c7e8cd5f6",
-          "before": "b3af82047af5a41a0650c3ff1eb0708686cf754609fab166281ba33821232227"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/stratagems_geometry.py": {
-      "after_sha256": "53840eed480c9bb28826388f9e3050654421a27fcc9fcf988645df4fdd5a9ce1",
-      "before_sha256": "1c2b6ba246d24e914a59f75774a07f9dd8ee3386f568099103560c26872f2dfa",
-      "owners": {
-        "@module": {
-          "after": "bc7c11158a43f1026ab9db7077bba219a58e21f9c0e45a203574bd20c73a2c65",
-          "before": "6ee66e0bcb68d17a0d9446a652dd50d422a7d3992c4143d366addef6d0c591be"
-        },
-        "_explosives_context_error": {
-          "after": "148e71353d2fbd16d1f16814a71d586286d924c4112ca9a63fc8bdbafc991026",
-          "before": "4eb6e61903fa6f8e18a5b4cf960d8042221d85b296fef044b1e95fb386df4f72"
-        },
-        "_explosives_pair_error": {
-          "after": "e585691fd3f32757899a0f38e63e3d6199107545efef6ac47209174050195b32",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/geometry/polygons.py": {
-      "after_sha256": "e7992978baad060badf28aed7e510e05e55f66a1b79dcd66adb20496b2775f1c",
-      "before_sha256": "249ef8a5aafe546e5fc9becef1c4651d563f260e034f7dbdab454ccf5b4ffc41",
-      "owners": {
-        "@module": {
-          "after": "60b534089723ec51d9fa9734a38c6413c1b453ceb45362867495d1a9c9a08a51",
-          "before": "b572cb00fa6debdafeb1b25987c4c02738ed4f6d191f74168c93cd11a29f8381"
-        },
-        "_InvalidFootprintShape": {
-          "after": "e0b5ac53ca88de20457650e231ff153e3eea8a7eb3537598d4bda85b69495993",
-          "before": null
-        },
-        "_cached_validate_footprint_shape": {
-          "after": "288d3b39f1dc43418fa74a6090da9c161e1ce4af437416b7f73be8afa35a685b",
-          "before": null
-        },
-        "validate_footprint_polygon": {
-          "after": "70f3e7593f5244540b4f67246df6fe0bd20bb2eb636306db570ca9cd43571d6e",
-          "before": "d0fbd963a5454336958f7ebfdfe4e7dc00e69dbce2274525ef22d2a8f176226a"
-        }
-      }
-    },
-    "src/warhammer40k_core/geometry/shapely_backend.py": {
-      "after_sha256": "5e1bda7041f053208692b1e363cf848841665d2b1526b19f796a91dc55586948",
-      "before_sha256": "1878aceeac9eb330bcbc2d5a0965e055321f54f7058f05160234db77084bf05d",
-      "owners": {
-        "_base_footprint_key": {
-          "after": "40588e01e30d943dcb9e01044cc38d57addc1dea79b1dbbc8096afe5931ee273",
-          "before": null
-        },
-        "_cached_base_distance": {
-          "after": "a19ff6c6a43c384569a11c35eea852bfcee8b59a0e835e2dc420ef112a71ac15",
-          "before": null
-        },
-        "_cached_polygon_distance": {
-          "after": "8a74fc61931620a0418ad785f2bddb3ed16fed077d440dce036e7cf24c942d2e",
-          "before": null
-        },
-        "_cached_union_intersection": {
-          "after": "9e9efc82a0d5d696078a719d48da492305e6f3262c9065442f537eb8cc4683a1",
-          "before": null
-        },
-        "_polygon_union_key": {
-          "after": "4fae3a32bc630888d5ca02182178e0717ab4978fe8e6cb30b6d0b4ec361b59bd",
-          "before": null
-        },
-        "base_footprint_distance": {
-          "after": "028ee352b032bb2b9f2d61705615a0b35ffa255635dfe0151b4695f5068548f4",
-          "before": "d96719e97d2b84b49ea6c4b9941ac9bd538c784321c597e10de83c12c2c2cee5"
-        },
-        "base_footprint_distance_to_polygon": {
-          "after": "3f4bc1b9b9c185316f0cb1d28701a8e1cf2f840cc45bb7a7000e11855f3fe928",
-          "before": "be6edc011529effe0fa8843220963299a6037057ad404a257df44b16eeb1b594"
-        },
-        "base_footprint_intersects_polygon_union": {
-          "after": "7b8f37696c0bf0a1727ceb6112e86214e06dddffb111b8a5a22906fae998ad59",
-          "before": "c24fd59f5950d6e7ead61dbc2c604f3fd6858375744d777ea97cd885712a6c29"
-        },
-        "footprint_for_base": {
-          "after": "16b62663b779500e53fb26390a6c7042deba458bd1f4f717191d85c29555867f",
-          "before": "455fe329192cc35c4c3907ae7f9220521a4c65b8fde429ba505efd44251f5992"
-        },
-        "footprint_for_polygon_union": {
-          "after": "29d0d7a6326531795c21eeb85ed273a73c8ccd70b881be7c674b2ec9ce354c33",
-          "before": "ceb6308e447a5745485dd6526cb5de5393a1183b92978c2b297d7ee304f4a7af"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_admission_v1008.py": {
-      "after_sha256": "0254d1c250382f0926e7b4a7a6211f6aaac0037b4d7c6fba2f8dc5a1c90353c6",
-      "before_sha256": "d3e81db325d0c1ebbff4ff2d78c7939a2faa603f0a226b5a19b5a84b9856098a",
-      "owners": {
-        "@module": {
-          "after": "2532281c784a2243d48e685849ac03326bb677e9188d392f08d0e5f5465d4f4e",
-          "before": "3029c6a41f2b24969678f78ca940839c45423a47b7fca12a703ade8d95130cd1"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-reviewed-profiles.json": {
-      "after_sha256": "28f560d7107eaf494d3bf10ff314b95e262130e1df17ad7d565276b3576cc59c",
-      "before_sha256": "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8",
-      "owners": {
-        "@document": {
-          "after": "28f560d7107eaf494d3bf10ff314b95e262130e1df17ad7d565276b3576cc59c",
-          "before": "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8"
-        }
-      }
-    },
-    "tests/code_quality/test_parallel_pr_validation.py": {
-      "after_sha256": "2a82024bd893654924fe05247b72e1ca70f36f6969ee7d181c141d1f08826e20",
-      "before_sha256": "8329d9bca71f10af0ba731d22499273825b32c88d008687fb4f045847e332a98",
-      "owners": {
-        "_check_completed_transfers": {
-          "after": "dc417d0b9c9ba5e183d30e1a89112ab5858349d09300c23b15d5ce3c3401e02c",
-          "before": null
-        },
-        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
-          "after": "56c9445f9e0c602acbf5856e6b2d8ea6363cf4612b590d8e946715d4199a9351",
-          "before": "896debc5d21929813981f1091ad62e5de966c0fd77ea544b120330f8fa444ceb"
-        }
-      }
-    },
-    "tests/explosives_helpers.py": {
-      "after_sha256": "403d437cc5d0de4508b157d3692efd7ddec2931b0ec91daf4296b359026b8a8c",
-      "before_sha256": "a779c89a42c2c217117617856427c930eb8df0494eb7ba638ef57dc616e2cae7",
-      "owners": {
-        "explosives_scene": {
-          "after": "013fc7b109233bf4d0d47d7ad5b06021173b3487625efb198e66aa67143075fd",
-          "before": "7d1aff1aef7d160996d431ae4a1966d76a0c0020a420ec3f9495a87a80fd67c3"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py": {
-      "after_sha256": "09befe96692062bd8d0a594efd89d97263461a0197e0ce5c6b7d280ed510ee6f",
-      "before_sha256": "b31021aea919c7f38ac80c64877f505dc3c2ab60a40710e5963ee4b5e37dea26",
-      "owners": {
-        "test_restored_session_detaches_current_and_initial_input_snapshots": {
-          "after": "fd58a64796ae643d03aa65d494f66f2c37a8150fd57099b93ba47f1a9d3a3d33",
-          "before": "b00a6f45bda8fa069804e7226a6821f02f639d572d8f22a84637dfa7457db56a"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
-      "after_sha256": "05506bdb742058cd9cabba15738af22c3ac13c415c1380b8ffad169f5761d3b7",
-      "before_sha256": "762f40fe0095544b739ef6c53ed8812d8f5f5f1445e5c6d70e385d0d1bbd70e0",
-      "owners": {
-        "@module": {
-          "after": "ceeb5d19a6f41046f937ef2f4000d7e94f2af04e8e382250ff1f52e8e7035d4b",
-          "before": "85c49cee6b5ca392e1c869729a82e4143d7e2ff81878240c5953ca13114bbf2b"
-        },
-        "_build_disease_catalog": {
-          "after": "39b66a56c32ef87f8a819d6254d4db70e72db4442579e6c6f16440816705a2c2",
-          "before": null
-        },
-        "_restore_disease_catalog": {
-          "after": "e3d0d34913dc02e7dea584f6aec6ee0bc3a79b4aad8604c90df6b4cf74fbbd0c",
-          "before": null
-        },
-        "disease_definitions": {
-          "after": "1876ccca94a255992fb0bb3fcf300c2eca0c3a91d1c2b66345d9e05de75c43ca",
-          "before": "c601331b4c37250838430e4440136f257bf279affea277645a30f651907c450d"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_pink_stock_v1008.py": {
-      "after_sha256": "6445e9107541be5cf67b16833af381599ec85abff6f38de1a651137c1067057d",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_foot_warlock_v1008.py": {
+      "after_sha256": "093946eba6fe30543ec830881369b6344e80ffd508484a30e3faa8b3f2ae6c48",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "d754130fedd78d7f260f9a50d4bc079a2722244184ada8ca9d43bc09b449df78",
+          "after": "ba59c46737e0510f8d35322888a10f031a8384378703eaf773986d4f797f4f10",
           "before": null
         },
-        "_pink_config": {
-          "after": "db9976948d2e7d5f1d1323c44a63d2e219ab5c410fb1290952ef760ef84a4974",
+        "overlay_pack": {
+          "after": "94d3e715173cf48258e59e2aa347c0533539899a62838e733449ce733a254d12",
           "before": null
         },
-        "test_pink_stock_rejects_wrong_price": {
-          "after": "a8c6eea78dc84b1555f5cba223674538452b38f35b1081342b6268ca551312d6",
-          "before": null
-        },
-        "test_pink_stock_strict_reserves_restore_and_replay": {
-          "after": "060259f0ed46490c5dfe476c986e292ad60d13e64381f2b3635f70227e789b86",
-          "before": null
-        },
-        "test_reviewed_pink_stock": {
-          "after": "6cf1214161eeb3796cac8379307592a8afb68a8bf4a80c5e1ddd7c8791554708",
+        "source_release_manifest": {
+          "after": "71d43be633c3a57d743a04cfcc43d031ed410a737988114f1e53ed1db2e51ff0",
           "before": null
         }
       }
     },
-    "tests/infrastructure/adapters/test_explosives_enumeration.py": {
-      "after_sha256": "88892782e9fe80dc06f60331df311fe7d6ad61a35682e6279632d3a1dfbb062e",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/foot-warlock-overlay.json": {
+      "after_sha256": "b781b6af1633851b4021ef74dfae29b4facb7835490ba961a41694506e2b841a",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "b781b6af1633851b4021ef74dfae29b4facb7835490ba961a41694506e2b841a",
+          "before": null
+        }
+      }
+    },
+    "tests/infrastructure/test_foot_warlock_v1008_source_overlay.py": {
+      "after_sha256": "203a241b813324bb4a5f2bf1c8db8b1b2d505303692e29c30c599e0cab8d2400",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "2ca4dfae150892b33c02aaaab06671cf229cc54999e6449bfe166b85d5f16b07",
+          "after": "8792aa5fd678787a8fdfda09d5c43fce366b9288a4ded82da469d37f20bec4fc",
           "before": null
         },
-        "test_engagement_is_reused_only_within_one_explosives_enumeration": {
-          "after": "ce5c202814c5c9abb252859f88fae085ab91e4d3d3923bbcbb12d9bc11bf7040",
-          "before": null
-        },
-        "test_explosives_second_model_submission_restores_and_replays": {
-          "after": "d834946908da74d9396d24c0a86311902144bf9267510d0dcd3ea9c7cb7b5b34",
+        "test_selected_source_updates_only_two_pinned_foot_warlock_rows": {
+          "after": "9b395456b27e1b4e8c32c7f76d9813e24f6aacc0d29c4a62ea1d408745547f83",
           "before": null
         }
       }
     },
-    "tests/infrastructure/adapters/test_followthrough_scenario.py": {
-      "after_sha256": "c8a4c1f8ca5a95633251b49ad6d31f939cfe3c39ad02e7dd604a37b4a52d2238",
-      "before_sha256": "16c750c496b60b6b77c6165197109d5dfe86a9363210a60a732da6a5c43a7a59",
-      "owners": {
-        "pair": {
-          "after": "c9d0282c27438c2fac9678161cfc8f7e856991c83af2741e54b2accca1d682d3",
-          "before": "79915311234fb408dd2ebe94e8f9e2b771c3011ee1a5df8c8ab73a7d637f549f"
-        }
-      }
-    },
-    "tests/infrastructure/adapters/test_reaction_projection.py": {
-      "after_sha256": "da337cdfcc8b77321cd703ae3f5a66f715b8a18317f1ebbdf60e940fd1b92192",
-      "before_sha256": "140bf52581f635ff182304a66e241c34cb629531c4f5766bef73dcbf38319129",
+    "tools/ability_support_sources.py": {
+      "after_sha256": "a0e920f0b672e07e4a1d070bb73488ab72c302d4a0df676d4ede9a711c637bc7",
+      "before_sha256": "973fb5964bacc4e2d4bc2dbdb0f2d218406674f0cbca05e65e1055fedafa96f7",
       "owners": {
         "@module": {
-          "after": "b912a5218eeb5ee758ec5fa08d50f8afdb373b1a6790b1cdfc770b1f35b229b7",
-          "before": "fb8336976fd51b539a6bff0d36661c762159d693703bcc73e305202014528c57"
+          "after": "016cf5e97a405989e7ec4c68f528c196f6071e3ba6280b28942e24d00aa1bbf5",
+          "before": "af64734884857792a2bbc3b131a9a2f1fbfccaf7962ee9e9e237e9ef9cfce5f6"
         },
-        "test_reaction_history_aliases_are_viewer_local_and_detached": {
-          "after": "bcb8f9f2556bf3f33b234a715143951a010400e6e1074a114d955af593af9e8c",
-          "before": null
+        "ability_support_index_inputs": {
+          "after": "86b596397cf1d080ae34f088067482038bd3f87b59d8a8b9500d91da542e754f",
+          "before": "718646ddcee016ca2536cd83c7c0ef30bba5f7014bc7ff8a9520e9436d493b66"
         },
-        "test_reaction_history_rejects_a_sequence_before_it_is_bound": {
-          "after": "f768f7dd8a4fb8d258f898950133ed68c5527ac57c2f5ae1fc0cfffd760fa061",
-          "before": null
-        }
-      }
-    },
-    "tests/infrastructure/adapters/test_training_admission.py": {
-      "after_sha256": "a1d7b58ae568e8442fd5a035219f3efefec7fa1ee285f6ee44e40791036d68f4",
-      "before_sha256": "26ec230eb248fb840bae22117c1a802bfd209578f906895ae4e0e182aea5643c",
-      "owners": {
-        "@module": {
-          "after": "fdc831e2dd4c836bdecd5b8f4f1eee526662ecbdab1da42e662d9d342e3ff0b1",
-          "before": "fd24777dd1fc57b59d8f1f5a6ec00e433d836e2ac8e8f9e708b5c0ee993f346d"
-        },
-        "test_early_terminal_does_not_shorten_a_local_horizon": {
-          "after": "19da3a18d3cd6b446fc9226b8a3b1664429c0dc92469d76cbcd351dd66bc4abc",
-          "before": "f347326d31206f2fe4eebdb546c28a5058f0fdd3f6be56f949bf944b3019e3a6"
-        },
-        "test_local_resource_target_recomputes_terminal_balance_without_mutation": {
-          "after": "b258d433f7067c183037623eadfbde08a25a25aaf910aefdb3cd1c007f44547e",
-          "before": "7d20ea00b202f180ebf30ff78f2fbd2ca80de53e83475d5e42df2f3d61a76e71"
-        },
-        "test_target_rejects_unverified_value_evidence_producer_and_horizon": {
-          "after": "1130dcfbee390d4d6fbf74ab6027efd05fa059257e2618f66275b463cee32489",
-          "before": "edd830f32c2c9eec0d3d52d43273f46db5383e0c168ad5953b35b28634fa30d5"
-        },
-        "test_terminal_labels_match_engine_scoring_from_both_perspectives": {
-          "after": "fde82a5f8746edcb491ac3b4e870cc36f802de05c05a20296176b4e9042975bb",
-          "before": "03553198c96e5edf41410bd37322aec1ef54eb0b331341d679a475d07cef8c71"
-        }
-      }
-    },
-    "tests/rules/section03/test_terrain_path_preparation.py": {
-      "after_sha256": "50dbfcebf160e02e701cdaf1d75e7f9c9565e0e5b60082d491e9fdad86e87c61",
-      "before_sha256": "869ce37ba5d43d7a1c5558c94fceaf33eb81bfff62c2e5f13019551f2c071438",
-      "owners": {
-        "@module": {
-          "after": "39bde0a584f0c1988c64346d10c1578f3a041fc2cef47ad5993df9ae3e2fb737",
-          "before": "8e815b0f1e94cb2b31a147fce1df0c241ca5288329b9a4f5b341161cb2f00030"
-        },
-        "test_base_distance_cache_preserves_order_and_exact_horizontal_keys": {
-          "after": "361e0e74c3e5e17bb1e6033341247676359ccca389dd59f1fd43184d9d8b3633",
-          "before": null
-        },
-        "test_footprint_shape_cache_preserves_validation_and_returns_fresh_coordinates": {
-          "after": "fde47059c0dfb80d1988c3810a2129aa4efe2a49d8b275fac4b7414f580763b4",
-          "before": null
-        },
-        "test_horizontal_query_caches_evict_and_recompute_exact_values": {
-          "after": "4d8faef96de080f7cbb013ce6e151d329cf5a7738a468e7b0b16fe472c5333c9",
-          "before": null
-        },
-        "test_polygon_query_caches_validate_before_lookup_and_retain_member_order": {
-          "after": "21a446ca93c9973d11548839b19690660a75fe9b0d1a037afd1dc0a6f8f9fb49",
-          "before": null
-        }
-      }
-    },
-    "tests/shared/ai_training_admission_helpers.py": {
-      "after_sha256": "18b7877dc505eaa2228d01e66eb4c89aac431aa7e695695adb2489f2e1cc656d",
-      "before_sha256": "6f13a56f662e575c8f6cb0d95637b2aac53c2b971969ba1a4159d795d17e7d3a",
-      "owners": {
-        "@module": {
-          "after": "da7e3b1386e415742bdbe0e4377d8e5d42d51a3dd975c58fa05d4ba5377e7193",
-          "before": "e60645eec03c8227858029b621fbea6ca6963e841f7515549a430c0333a23689"
-        },
-        "terminal_proofs": {
-          "after": "7d79063ad3b7e33406da2941a76dea9a46436708460f404d01227d156bf97e47",
-          "before": "4f8ca1f4b838414e2bd1062836ea20a7ce88e21c47479ae4d9410d7e3e5ae1d2"
+        "load_ability_support_sources": {
+          "after": "ac49643c86ab41bc6b029cf760952baefb5d434794aba673ea93c985394a1dcc",
+          "before": "a411c3c3dcedaeae4b4ec98426f34fbe1987c8f4791c4c6735743699bc2d92c7"
         }
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "3145b7cbec5ac109e18dddf42eea8530b5fbb3910c543672f162dac4aa930813",
-      "before_sha256": "5228e7f5bebef06caabc9b2f35b9adf6e4f22b97222a77199bfab93467a8d0bf",
+      "after_sha256": "ec5dda1ae2eca1577b2966bcf8a4fe1f7d0cf5d4efc88c74ff32c98bbf16c52e",
+      "before_sha256": "3145b7cbec5ac109e18dddf42eea8530b5fbb3910c543672f162dac4aa930813",
       "owners": {
         "registered_provenance_text": {
-          "after": "e6761601e100b1a53b08aa375e58ac9ff97b478e37562b253b5a0b3917dd0ddf",
-          "before": "dbf0eaf4425fcee9f27afe83a92ccfb5df754379f4a3268b7fd321585f6eb00c"
+          "after": "8b97d609911821477d09bd4f330942a73bb2c0740cb3605c54d96fa61af971d9",
+          "before": "e6761601e100b1a53b08aa375e58ac9ff97b478e37562b253b5a0b3917dd0ddf"
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/paired-enumeration-6a634979/external_contract_source_reuse.json",
-    "fight": "docs/performance/current/paired-enumeration-6a634979/fight.json",
-    "movement": "docs/performance/current/paired-enumeration-6a634979/movement.json",
-    "player_boundary": "docs/performance/current/paired-enumeration-6a634979/player_boundary.json",
-    "reconstruction": "docs/performance/current/paired-enumeration-6a634979/reconstruction.json",
-    "setup": "docs/performance/current/paired-enumeration-6a634979/setup.json",
-    "visibility": "docs/performance/current/paired-enumeration-6a634979/visibility.json"
+    "external_contract_source_reuse": "docs/performance/current/aeldari-foot-warlock-v1008/external_contract_source_reuse.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "e20419517fd7859255af9594c950893e3d4b2a286b698abf0a29f67dc8779bee",
+  "operation_map_sha256": "6dafad9f90f4dd8b0ef2808c459a5af13aa2f284b2f3e473e056f649e929a759",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "ci/behavioral-hosted-timing-hints.json": {
-      "category": "measured_workload",
-      "operations": [
-        "queue6-behavioral-hosted-timing-hints"
-      ],
-      "rationale": "Add 162 previously absent JUnit totals with source jobs from approved run 51206406343.",
+    "docs/performance/aeldari-foot-warlock-v1008-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the matched comparison evidence or its independently verified content pin for aeldari-foot-warlock-v1008-external-contract.sha256.",
       "selected_families": [],
-      "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
-      "unchanged_work": "Retain all tests, approval rules, coverage and deadlines, including the unchanged serial and checkpoint constraints."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "ci/behavioral-selector-transfers-v1.json": {
-      "category": "measured_workload",
-      "operations": [
-        "behavioral-selector-transfers"
-      ],
-      "rationale": "Bind complete selectors to the two verified layouts. Both preserve all serial assignments.",
-      "selected_families": [],
-      "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
-      "unchanged_work": "Retain all tests, approval rules, coverage and deadlines, including the unchanged serial and checkpoint constraints."
-    },
-    "docs/performance/current/paired-enumeration-6a634979/external_contract_source_reuse.json": {
+    "docs/performance/current/aeldari-foot-warlock-v1008/external_contract_source_reuse.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the matched comparison evidence or its independently verified content pin for external_contract_source_reuse.json.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/paired-enumeration-6a634979/fight.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for fight.json.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/paired-enumeration-6a634979/movement.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for movement.json.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/paired-enumeration-6a634979/player_boundary.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for player_boundary.json.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/paired-enumeration-6a634979/reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for reconstruction.json.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/paired-enumeration-6a634979/setup.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for setup.json.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/paired-enumeration-6a634979/visibility.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for visibility.json.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/paired-enumeration-6a634979-external-contract.sha256": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for paired-enumeration-6a634979-external-contract.sha256.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -628,32 +146,12 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Register affected Explosives, reaction, scheduling and placement-data owners while retaining existing operation coverage.",
+      "rationale": "Map the exact loader, resource and focused proof owners while retaining the mandatory external contract selector.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "scripts/build_test_shards.py": {
-      "category": "measured_workload",
-      "operations": [
-        "behavioral-worksteal-dispatch"
-      ],
-      "rationale": "Prioritize Court inside its third worker queue only for the affected shard 9 collection and order.",
-      "selected_families": [],
-      "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
-      "unchanged_work": "Retain all tests, approval rules, coverage and deadlines, including the unchanged serial and checkpoint constraints."
-    },
-    "scripts/live_behavioral_shards.py": {
-      "category": "measured_workload",
-      "operations": [
-        "canonical-deployment-behavioral-shard-selectors"
-      ],
-      "rationale": "Move whole selectors only under exact layout, weight and inventory hashes. Retain Court dispatch constraints.",
-      "selected_families": [],
-      "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
-      "unchanged_work": "Retain all tests, approval rules, coverage and deadlines, including the unchanged serial and checkpoint constraints."
+      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
+      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -662,248 +160,66 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Regenerate runtime identity after source changes using the official build generator.",
+      "rationale": "Refresh the generated runtime identity for the frozen Foot Warlock source admission.",
       "selected_families": [],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
+      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
+      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
     },
-    "src/warhammer40k_core/adapters/local_session.py": {
-      "category": "algorithm_or_search",
-      "operations": [
-        "player-visible-boundary"
-      ],
-      "rationale": "Use the independent replay capture identity, with fresh serialization and a detached private origin.",
-      "selected_families": [
-        "player_boundary"
-      ],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "src/warhammer40k_core/adapters/redaction.py": {
-      "category": "algorithm_or_search",
-      "operations": [
-        "player-visible-boundary"
-      ],
-      "rationale": "Use each visible event projection once in the original binding order, retaining per-viewer hidden-event filtering and no state beyond the call.",
-      "selected_families": [
-        "player_boundary"
-      ],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "src/warhammer40k_core/ai/followthrough_scenario.py": {
-      "category": "algorithm_or_search",
-      "operations": [
-        "paired-followthrough-admission"
-      ],
-      "rationale": "Fork the validated common deployment within each new pair and preserve both independent continuations.",
-      "selected_families": [],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "src/warhammer40k_core/engine/explosives_selection.py": {
-      "category": "algorithm_or_search",
-      "operations": [
-        "explosives-engagement-query"
-      ],
-      "rationale": "Reuse engagement checks only during a single read-only Explosives enumeration and verify independent revalidation.",
-      "selected_families": [
-        "visibility"
-      ],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "src/warhammer40k_core/engine/stratagems_geometry.py": {
-      "category": "algorithm_or_search",
-      "operations": [
-        "order135-visibility-hot-consumers",
-        "skulls-beget-blood-shooting-resolution"
-      ],
-      "rationale": "Reuse engagement checks only during a single read-only Explosives enumeration and verify independent revalidation.",
-      "selected_families": [
-        "visibility"
-      ],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "src/warhammer40k_core/geometry/polygons.py": {
-      "category": "cache_policy",
-      "operations": [
-        "cache-policy",
-        "geometry-search"
-      ],
-      "rationale": "Memoize successful area and intersection validation after exact finite coordinate normalization, retaining field diagnostics and fresh tuple output.",
-      "selected_families": [
-        "movement",
-        "reconstruction",
-        "setup",
-        "visibility"
-      ],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "src/warhammer40k_core/geometry/shapely_backend.py": {
-      "category": "cache_policy",
-      "operations": [
-        "cache-policy",
-        "geometry-search"
-      ],
-      "rationale": "Bound repeated exact GEOS distance and union intersection queries by ordered validated horizontal geometry values.",
-      "selected_families": [
-        "movement",
-        "reconstruction",
-        "setup",
-        "visibility"
-      ],
-      "source_obligation": "Preserve polygon validation, pose and shape dimensions, ordered operands and exact footprint outputs. No unit state or vertical or targeting decisions are memoized.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_admission_v1008.py": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_foot_warlock_v1008.py": {
       "category": "rule_semantics",
       "operations": [
-        "source-record"
+        "foot-warlock-v1008-overlay-loader-integrity"
       ],
-      "rationale": "Admit the reviewed stock Pink Horrors selection through existing December faction source registration.",
+      "rationale": "Load the approved pinned Foot Warlock overlay with the inherited historical source-package authority.",
       "selected_families": [],
-      "source_obligation": "The pinned December v1008 Pink Horrors stock profile and reviewed points define the admitted selection; this change does not support Split or alternative loadouts.",
-      "unchanged_work": "Preserves existing muster, movement, geometry and other unit behavior; no new measured driver, benchmark budget, threshold or qualification policy behavior is introduced."
+      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
+      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/daemons-reviewed-profiles.json": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/foot-warlock-overlay.json": {
       "category": "rule_semantics",
       "operations": [
-        "source-record"
+        "foot-warlock-v1008-overlay-resource-integrity"
       ],
-      "rationale": "Record the reviewed December stock Pink Horrors profile and leave other faction identities intact.",
+      "rationale": "Retain the reviewed Foot Warlock overlay resource with exact scoped source operations.",
       "selected_families": [],
-      "source_obligation": "The pinned December v1008 Pink Horrors stock profile and reviewed points define the admitted selection; this change does not support Split or alternative loadouts.",
-      "unchanged_work": "Preserves existing muster, movement, geometry and other unit behavior; no new measured driver, benchmark budget, threshold or qualification policy behavior is introduced."
+      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
+      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
     },
-    "tests/code_quality/test_parallel_pr_validation.py": {
-      "category": "measured_workload",
+    "tests/infrastructure/test_foot_warlock_v1008_source_overlay.py": {
+      "category": "rule_semantics",
       "operations": [
-        "canonical-deployment-behavioral-shard-selectors"
+        "foot-warlock-v1008-selected-source-integrity"
       ],
-      "rationale": "Verify transfer atomicity, joint receiver capacity and Court membership under reordering.",
+      "rationale": "Cover exact two-row source replacement and verify surrounding selected source behavior.",
       "selected_families": [],
-      "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
-      "unchanged_work": "Retain all tests, approval rules, coverage and deadlines, including the unchanged serial and checkpoint constraints."
+      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
+      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
     },
-    "tests/explosives_helpers.py": {
-      "category": "measured_workload",
+    "tools/ability_support_sources.py": {
+      "category": "rule_semantics",
       "operations": [
-        "explosives-scene-fixture"
+        "qualification40-exact-b0712fa66a9cc38e",
+        "supported-vyper-source-title-binding"
       ],
-      "rationale": "Reuse engagement checks only during a single read-only Explosives enumeration and verify independent revalidation.",
-      "selected_families": [],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py": {
-      "category": "measured_workload",
-      "operations": [
-        "cavalcade-v995-roster-admission"
-      ],
-      "rationale": "Prove nested checkpoint source lists and initial states are independent across public exports, fork and restore.",
+      "rationale": "Wire the exact approved Foot Warlock source into the existing selected-source loader and inventory.",
       "selected_families": [
-        "fight",
-        "setup"
+        "external_contract_source_reuse"
       ],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
-      "category": "measured_workload",
-      "operations": [
-        "disease-of-mirth-test-admission"
-      ],
-      "rationale": "Build one catalog per test run and restore independently verified catalog payloads per worker. Retain every native scenario and independent replay.",
-      "selected_families": [],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "tests/factions/chaos_daemons/integration/test_pink_stock_v1008.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemons-v1008-pink-stock-native-regression"
-      ],
-      "rationale": "Cover the reviewed stock profile, wrong-price rejection, and strict reserves restore and replay in focused native tests.",
-      "selected_families": [],
-      "source_obligation": "The pinned December v1008 Pink Horrors stock profile and reviewed points define the admitted selection; this change does not support Split or alternative loadouts.",
-      "unchanged_work": "The focused native tests passed three of three and are not themselves the selected external-contract measurement driver; full successor smoke is still required."
-    },
-    "tests/infrastructure/adapters/test_explosives_enumeration.py": {
-      "category": "measured_workload",
-      "operations": [
-        "explosives-enumeration-regression"
-      ],
-      "rationale": "Reuse engagement checks only during a single read-only Explosives enumeration and verify independent revalidation.",
-      "selected_families": [],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "tests/infrastructure/adapters/test_followthrough_scenario.py": {
-      "category": "measured_workload",
-      "operations": [
-        "paired-followthrough-admission"
-      ],
-      "rationale": "Check distinct state owners, equal fifteen-record history and exact fork divergence.",
-      "selected_families": [],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "tests/infrastructure/adapters/test_reaction_projection.py": {
-      "category": "measured_workload",
-      "operations": [
-        "queue7-december-reaction-projection-proof"
-      ],
-      "rationale": "Preserve detached event aliases and sequence visibility, including rejection of future sequence references.",
-      "selected_families": [],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "tests/infrastructure/adapters/test_training_admission.py": {
-      "category": "measured_workload",
-      "operations": [
-        "deployment-candidate-row-linkage",
-        "finite-episode-target-admission"
-      ],
-      "rationale": "Check requested perspective identity and fail closed on an unknown player.",
-      "selected_families": [],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "tests/rules/section03/test_terrain_path_preparation.py": {
-      "category": "measured_workload",
-      "operations": [
-        "terrain-preparation-regressions"
-      ],
-      "rationale": "Check uncached equivalence, invalid warm calls, coordinate precision and deterministic eviction for all three query caches and the success-only polygon shape validation cache.",
-      "selected_families": [],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
-    },
-    "tests/shared/ai_training_admission_helpers.py": {
-      "category": "measured_workload",
-      "operations": [
-        "deployment-candidate-row-linkage"
-      ],
-      "rationale": "Construct each immutable terminal admission proof only for a requested perspective within its original fixture.",
-      "selected_families": [],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
+      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
+      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
     },
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
       "operations": [
         "registered-source-provenance-projection"
       ],
-      "rationale": "Pin the exact external comparison report at a new immutable path without changing historical records.",
+      "rationale": "Register the exact current Foot Warlock report and its separate byte pin using the existing strict scanner path.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Preserve the original 11th Edition physical model targeting, ordinary decisions, player authority, branch traces and replay.",
-      "unchanged_work": "All admission controls, independent origin checks and native behavioral cases remain required."
+      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
+      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b518945408baa380c7593021ea2d16996286a28d65752f98a0ac8fb1cd2b46c3"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0358829a53631380d50791ff3991c6c8db8a2d410900234e55844f171cab9b08"
 }
