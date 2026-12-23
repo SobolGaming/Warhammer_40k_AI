@@ -346,6 +346,128 @@ def test_december_blue_casualty_materializes_a_brimstone_after_shooting() -> Non
         .reproduced_exactly
     )
 
+    # After restoring the Split, take the first shot with the mixed unit next turn.
+    from tests.support.section02_consumers import payload_text
+    from tests.support.section10_fixtures import accepted_pools
+    from warhammer40k_core.adapters.local_session import LocalGameSession
+    from warhammer40k_core.engine.stratagems import stratagem_decline_payload
+
+    saved = session.to_persistence_payload()
+    recovered = LocalGameSession.from_persistence_payload(saved)
+    assert recovered.to_persistence_payload() == saved
+    for i in range(14):
+        pending = begin(recovered)
+        if pending.decision_type == "select_shooting_unit":
+            assert pending.actor_id == "player-a"
+            break
+        rid = f"next-stage-{i}"
+        if pending.decision_type == "submit_stratagem_target_proposal":
+            declined = recovered.submit_parameterized_payload(
+                request_id=pending.request_id, result_id=rid, payload=stratagem_decline_payload()
+            )
+            assert declined.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+        else:
+            first = pending.options[0].option_id
+            choice = {
+                "select_charging_unit": "complete_charge_phase",
+                "resolve_sequencing_order": first,
+                "select_faction_rule_battle_round_option": first,
+                "select_movement_unit": first,
+                "select_movement_action": "remain_stationary",
+                "use_stratagem": "decline_stratagem_window",
+            }[pending.decision_type]
+            choose(recovered, choice, result_id=rid)
+    else:
+        pytest.fail("No Shooting offer after Split")
+
+    mode = choose(recovered, target.unit_instance_id, result_id="mixed-unit")
+    assert mode.decision_type == "select_shooting_type"
+    mixed = choose(recovered, "normal", result_id="mixed-normal")
+    assert mixed.decision_type == "submit_shooting_declaration"
+    rows = weapon_rows(mixed)
+    (yellow,) = [item for item in rows if item["model_instance_id"] == new_id]
+    blues = [item for item in rows if item["model_instance_id"] != new_id]
+    assert len(blues) == 6
+    survivors = {payload_text(item["model_instance_id"]) for item in blues}
+    assert len(survivors) == 6
+    assert survivors <= set(target.own_model_ids()) - {casualty}
+    assert yellow["weapon_profile_id"] == "000002583:coruscating-yellow-flames:1"
+    assert all(item["weapon_profile_id"] == "000002583:coruscating-blue-flames:1" for item in blues)
+    blue = blues[0]
+    assert yellow["weapon_instance_id"] != blue["weapon_instance_id"]
+    enemy = units["belakor"].unit_instance_id
+    volley = submit(recovered, [yellow, blue], [enemy, enemy], "normal", result_id="return-volley")
+    assert volley.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, volley.message
+    group = begin(recovered)
+    assert (group.actor_id, group.decision_type, len(group.options)) == (
+        "player-a",
+        "select_attack_weapon_group",
+        2,
+    )
+    pools = accepted_pools(recovered)
+    assert len(pools) == 2
+    for issued, skill, strength in ((yellow, 5, 2), (blue, 4, 3)):
+        (pool,) = [p for p in pools if p["weapon_instance_id"] == issued["weapon_instance_id"]]
+        assert pool["attacker_model_instance_id"] == issued["model_instance_id"]
+        assert pool["weapon_profile_id"] == issued["weapon_profile_id"]
+        assert pool["target_unit_instance_id"] == enemy
+        assert pool["attacks"] == 2
+        profile = payload_object(pool["weapon_profile"])
+        assert profile["keywords"] == ["Pistol", "Psychic"]
+        assert payload_object(profile["range_profile"])["distance_inches"] == 18
+        assert payload_object(profile["skill"])["final"] == skill
+        assert payload_object(profile["strength"])["final"] == strength
+        assert payload_object(profile["armor_penetration"])["final"] == -1
+        assert payload_object(profile["damage_profile"])["fixed_damage"] == 1
+    for j in range(16):
+        pending = begin(recovered)
+
+        if pending.decision_type in ("select_shooting_unit", "select_charging_unit"):
+            break
+        if pending.decision_type in {
+            "select_attack_weapon_group",
+            "select_attack_allocation_order",
+            "select_damage_allocation_model",
+            "select_post_roll_attack_pool",
+        }:
+            choice = pending.options[0].option_id
+        else:
+            choice = next(
+                o.option_id
+                for o in pending.options
+                if o.option_id
+                in {
+                    "decline_stratagem_window",
+                    "keep",
+                    "keep_all_modifiers",
+                    "keep-all-modifiers",
+                    "keep-all-rerolls",
+                    "decline",
+                }
+            )
+        choose(recovered, choice, result_id=f"roll-{j}")
+    else:
+        pytest.fail("Return volley did not complete")
+    steps = [
+        payload_object(e.payload)
+        for e in events(recovered.lifecycle, "attack_sequence_step")[
+            len(events(life, "attack_sequence_step")) :
+        ]
+    ]
+    hits = [payload_object(step["payload"]) for step in steps if step["step"] == "hit"]
+
+    assert len(hits) == 4
+    for issued in (yellow, blue):
+        rolls = [hit for hit in hits if hit["weapon_profile_id"] == issued["weapon_profile_id"]]
+        assert len(rolls) == 2
+        assert all(hit["unmodified_roll"] in (1, 2, 3, 4, 5, 6) for hit in rolls)
+    exact_restore(recovered.lifecycle)
+    assert (
+        ReplayRunner.from_payload(recovered.replay_artifact(artifact_id="mixed-flames"))
+        .run()
+        .reproduced_exactly
+    )
+
 
 def test_last_blue_removal_ends_sullen() -> None:
     """Two volleys after six recorded casualties. Probe the request, without forcing a roll."""
