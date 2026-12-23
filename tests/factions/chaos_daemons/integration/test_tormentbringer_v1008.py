@@ -272,3 +272,149 @@ def test_tormentbringer_equipped_weapon_eligibility(phase: BattlePhase) -> None:
             assert result.abilities.count(AbilityDescriptor.sustained_hits(1)) == 1
             assert binding.handler(replace(context, weapon_profile=result)) == result
     assert checked == {"harp", "chariot", "second", "enemy", "caster"}
+
+
+def test_tormentbringer_self_aura_on_primary_and_extra_attacks() -> None:
+    from tests.epic_challenge_helpers import submit_all_melee
+    from tests.support.section02_consumers import payload_text
+    from tests.support.section11_fixtures import begin
+    from warhammer40k_core.engine.lethal_hits import (
+        AUTO_WOUND_OPTION_ID,
+        ROLL_TO_WOUND_OPTION_ID,
+        SELECT_LETHAL_HIT_WOUND_DECISION_TYPE,
+    )
+
+    life, units = formation_scene(
+        config=_config("04"),
+        origins={"chariot": Pose.at(25, 55), "harp": Pose.at(15, 55), "belakor": Pose.at(30, 55)},
+        battle_phase=BattlePhase.FIGHT,
+        turn_player_id="player-a",
+    )
+    session = formation_session(life)
+    assert decline_moves(session).decision_type == "select_fight_activation"
+    chariot = units["chariot"]
+    (bearer,) = chariot.own_model_ids()
+    enemy = units["belakor"].unit_instance_id
+    declaration = select_fight(session, chariot.unit_instance_id)
+    if declaration.decision_type == "select_fight_unit_grant":
+        declaration = choose(session, "decline_fight_unit_grant", result_id="no-grant")
+    assert declaration.decision_type == "submit_melee_declaration"
+    assert declaration.actor_id == "player-a"
+    claws = "000004100:slashing-claws:1"
+    lashes = "000004100:lashes-of-torment:2"
+    tongues = "000004100:seeker-tongues:1"
+    counts = {claws: 8, lashes: 6, tongues: 4}
+    rows = weapon_rows(declaration)
+    issued = {payload_text(r["weapon_profile_id"]): r for r in rows}
+    assert len(rows) == len(issued) == 3
+    assert issued.keys() == counts.keys()
+    for key, r in issued.items():
+        assert r["model_instance_id"] == bearer
+        assert r["engaged_target_unit_instance_ids"] == [enemy]
+        assert r["is_extra_attacks"] is (key != claws)
+        assert r["fixed_attacks"] == counts[key]
+        context = payload_object(r["weapon_ability_selection_context"])
+        targets = context["target_profiles"]
+        assert isinstance(targets, list)
+        (target,) = targets
+        assert payload_object(target)["target_unit_instance_id"] == enemy
+        profile = payload_object(payload_object(target)["weapon_profile"])
+        abilities = profile["abilities"]
+        assert isinstance(abilities, list)
+        sustained = AbilityDescriptor.sustained_hits(1).to_payload()
+        assert sum(a == sustained for a in abilities) == 1
+        assert (AbilityDescriptor.lethal_hits().to_payload() in abilities) is (key == tongues)
+        assert (AbilityDescriptor.devastating_wounds().to_payload() in abilities) is (key == claws)
+        sources = profile["ability_sources"]
+        assert isinstance(sources, list)
+        assert [
+            payload_object(s)["source_instance_id"]
+            for s in sources
+            if payload_object(s)["source_id"] == AURA
+        ] == [bearer]
+    submit_all_melee(session, declaration)
+    (accepted,) = events(life, "melee_declaration_accepted")
+    record = payload_object(accepted.payload)
+    assert record["request_id"] == declaration.request_id
+    declarations = payload_object(record["proposal"])["declarations"]
+    assert isinstance(declarations, list)
+    assert sorted(
+        payload_text(payload_object(d)["weapon_profile_id"]) for d in declarations
+    ) == sorted(counts)
+    assert len({payload_text(r["weapon_instance_id"]) for r in rows}) == 3
+    for value in declarations:
+        declared = payload_object(value)
+        assert declared["attacker_model_instance_id"] == bearer
+        weapon = issued[payload_text(declared["weapon_profile_id"])]
+        assert declared["weapon_instance_id"] == weapon["weapon_instance_id"]
+        assert declared["target_allocations"] == [{"target_unit_instance_id": enemy}]
+
+    lethal: set[str] = set()
+    for i in range(32):
+        if events(life, "attack_sequence_completed"):
+            break
+        q = begin(session)
+        if q.decision_type == SELECT_LETHAL_HIT_WOUND_DECISION_TYPE:
+            assert q.actor_id == "player-a"
+            data = payload_object(q.payload)
+            assert data["sequence_id"] == record["attack_sequence_id"]
+            assert data["attacker_model_instance_id"] == bearer
+            assert data["target_unit_instance_id"] == enemy
+            assert data["weapon_profile_id"] == tongues
+            assert {o.option_id for o in q.options} == {
+                AUTO_WOUND_OPTION_ID,
+                ROLL_TO_WOUND_OPTION_ID,
+            }
+            aid = payload_text(data["attack_context_id"])
+            assert aid not in lethal
+            if not lethal:
+                session = resume(session)
+                life = session.lifecycle
+            lethal.add(aid)
+            option = AUTO_WOUND_OPTION_ID
+        else:
+            assert q.decision_type in {
+                "select_attack_weapon_group",
+                "select_attack_allocation_order",
+                "select_resolve_target_unit",
+            }, q.decision_type
+            option = q.options[0].option_id
+        choose(session, option, result_id=f"chariot-{i}")
+    assert len(events(life, "attack_sequence_completed")) == 1
+    steps = [payload_object(e.payload) for e in events(life, "attack_sequence_step")]
+    hits = {
+        payload_text(s["attack_context_id"]): payload_object(s["payload"])
+        for s in steps
+        if s["step"] == "hit"
+    }
+    wounds = {
+        payload_text(s["attack_context_id"]): payload_object(s["payload"])
+        for s in steps
+        if s["step"] == "wound"
+    }
+    assert len(hits) == sum(s["step"] == "hit" for s in steps)
+    assert len(wounds) == sum(s["step"] == "wound" for s in steps)
+    assert {payload_text(h["weapon_profile_id"]) for h in hits.values() if h["critical"]} == {
+        claws,
+        tongues,
+    }
+    for aid, hit in hits.items():
+        assert hit["generated_hits"] == (2 if hit["critical"] else 1)
+        if hit["critical"]:
+            # The additional hit doesn't inherit the original's Lethal Hits choice.
+            extra = wounds[f"{aid}:generated-hit-002"]
+            assert extra["skipped"] is False
+            assert extra["unmodified_roll"] in range(1, 7)
+    assert len(hits) == sum(counts.values())
+    for key, count in counts.items():
+        assert sum(h["weapon_profile_id"] == key for h in hits.values()) == count
+    assert lethal
+    assert lethal == {
+        k for k, h in hits.items() if h["weapon_profile_id"] == tongues and h["critical"]
+    }
+    assert lethal == {k for k, w in wounds.items() if w["skipped"]}
+    for aid in lethal:
+        assert hits[aid]["generated_hits"] == 2
+        assert wounds[aid]["successful"] is True
+        assert wounds[aid]["unmodified_roll"] is None
+    assert_replay(session)

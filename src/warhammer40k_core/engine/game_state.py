@@ -1083,6 +1083,9 @@ class GameState:
     )
     faction_rule_states: list[FactionRuleState] = field(default_factory=_new_faction_rule_states)
     army_definitions: list[ArmyDefinition] = field(default_factory=_new_army_definitions)
+    catalog_predecessors: tuple[tuple[str, str, int], ...] = field(
+        default=(), init=False, compare=False, repr=False
+    )
     starting_strength_records: list[StartingStrengthRecord] = field(
         default_factory=_new_starting_strength_records
     )
@@ -2200,6 +2203,14 @@ class GameState:
         self._record_starting_strength_records_for_army(army_definition)
         self._record_starting_attached_unit_records_for_army(army_definition)
         self._record_static_core_ability_sources_for_army(army_definition)
+
+    def bind_catalog_predecessors(self, rows: tuple[tuple[str, str, int], ...]) -> None:
+        """Bind only original physical ownership and wounds for pruned models."""
+        if len({mid for _, mid, _ in rows}) != len(rows) or any(
+            not uid or not mid or type(w) is not int or w <= 0 for uid, mid, w in rows
+        ):
+            raise GameLifecycleError("Malformed catalog predecessor inventory.")
+        self.catalog_predecessors = tuple(sorted(rows))
 
     def replace_army_definitions(self, army_definitions: list[ArmyDefinition]) -> None:
         validated_armies = _config_validation.validate_army_definitions(

@@ -8,6 +8,7 @@ from warhammer40k_core.engine.model_destruction_cause_authority import (
 from warhammer40k_core.engine.phase import GameLifecycleError
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.event_log import EventRecord
     from warhammer40k_core.engine.game_state import GameState
 
 
@@ -48,3 +49,29 @@ def historical_model_ids_by_physical_unit(state: GameState) -> dict[str, tuple[s
             raise GameLifecycleError("Historical model ownership references a missing unit.")
         models_by_unit[physical_id].add(authority.model_instance_id)
     return {unit_id: tuple(sorted(models)) for unit_id, models in models_by_unit.items()}
+
+
+def _model_ids(event: EventRecord, key: str) -> tuple[str, ...]:
+    raw = event.payload[key] if isinstance(event.payload, dict) and key in event.payload else None
+    if not isinstance(raw, list) or not all(isinstance(v, str) and v for v in raw):
+        raise GameLifecycleError("Historical catalog inventory malformed.")
+    return tuple(v for v in raw if isinstance(v, str))
+
+
+def pruned_ids(event: EventRecord) -> tuple[str, ...]:
+    if event.event_type != "catalog_unit_datasheet_replaced":
+        return ()
+    return _model_ids(event, "pruned_model_instance_ids")
+
+
+def catalog_ids_before(
+    current: frozenset[str], events: tuple[EventRecord, ...], cutoff: int
+) -> frozenset[str]:
+    """Reverse only the changes that occurred at or after this boundary."""
+    ids = set(current)
+    for event in reversed(events[cutoff:]):
+        if event.event_type == "catalog_models_materialized":
+            ids.difference_update(_model_ids(event, "model_instance_ids"))
+        elif event.event_type == "catalog_unit_datasheet_replaced":
+            ids.update(pruned_ids(event))
+    return frozenset(ids)

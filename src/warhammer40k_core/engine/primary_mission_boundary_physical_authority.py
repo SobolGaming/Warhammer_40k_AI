@@ -25,6 +25,7 @@ from warhammer40k_core.engine.destroyed_transport_rules_unit_disembark import (
     emergency_disembark_omitted_model_evidence_from_event_payload,
 )
 from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue
+from warhammer40k_core.engine.model_ownership_history import catalog_ids_before, pruned_ids
 from warhammer40k_core.engine.mortal_wound_application_authority import (
     validate_direct_mortal_wound_application_event_authority,
 )
@@ -226,7 +227,8 @@ def physical_model_authority_before_event(
         embark_movement_completions=embark_movement_completions,
     )
     pending = _pending_models(creations, event_index)
-    if not frozenset(before) <= current_model_ids - pending:
+    available = catalog_ids_before(current_model_ids, event_records, event_index) - pending
+    if not frozenset(before) <= available:
         raise GameLifecycleError("Physical event-bound model inventory drifted.")
     replay_start_index = event_index
     forward_anchor = _forward_scoring_commit_anchor_or_none(
@@ -236,8 +238,8 @@ def physical_model_authority_before_event(
         event_index=event_index,
         expected_game_id=state.game_id,
         expected_battlefield_id=_current_battlefield_id(state=state),
-        allowed_model_ids=current_model_ids - pending,
-        initial_model_ids=initial_model_ids,
+        allowed_model_ids=available,
+        initial_model_ids=catalog_ids_before(initial_model_ids, event_records, event_index),
         model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
         starting_wounds_by_model_id=starting_wounds_by_model_id,
         destruction_by_id=destruction_by_id,
@@ -263,20 +265,23 @@ def physical_model_authority_before_event(
     later_mutated_model_ids = {
         model_id
         for event in event_records[replay_start_index:]
-        for model_id in _physical_authority_by_model(
-            (event,),
-            event_history=event_records,
-            model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
-            starting_wounds_by_model_id=starting_wounds_by_model_id,
-            destruction_by_id=destruction_by_id,
-            departure_by_id=departure_by_id,
-            no_trigger_destroyed_departure_ids=no_trigger_destroyed_departure_ids,
-            embark_movement_completions=embark_movement_completions,
+        for model_id in (
+            pruned_ids(event)
+            or _physical_authority_by_model(
+                (event,),
+                event_history=event_records,
+                model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
+                starting_wounds_by_model_id=starting_wounds_by_model_id,
+                destruction_by_id=destruction_by_id,
+                departure_by_id=departure_by_id,
+                no_trigger_destroyed_departure_ids=no_trigger_destroyed_departure_ids,
+                embark_movement_completions=embark_movement_completions,
+            )
         )
     }
     for model_instance_id, current_authority in current.items():
         # These models enter during forward replay, never from the terminal roster.
-        if model_instance_id in pending:
+        if model_instance_id not in available:
             continue
         prior = before.get(model_instance_id)
         if (
@@ -369,15 +374,19 @@ def _forward_scoring_commit_anchor_or_none(
         event_records[event_index:],
         start=event_index,
     ):
-        if anchor_index in creations or _physical_authority_by_model(
-            (event,),
-            event_history=event_records,
-            model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
-            starting_wounds_by_model_id=starting_wounds_by_model_id,
-            destruction_by_id=destruction_by_id,
-            departure_by_id=departure_by_id,
-            no_trigger_destroyed_departure_ids=no_trigger_destroyed_departure_ids,
-            embark_movement_completions=embark_movement_completions,
+        if (
+            pruned_ids(event)
+            or anchor_index in creations
+            or _physical_authority_by_model(
+                (event,),
+                event_history=event_records,
+                model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
+                starting_wounds_by_model_id=starting_wounds_by_model_id,
+                destruction_by_id=destruction_by_id,
+                departure_by_id=departure_by_id,
+                no_trigger_destroyed_departure_ids=no_trigger_destroyed_departure_ids,
+                embark_movement_completions=embark_movement_completions,
+            )
         ):
             return None
         if event.event_type != PRIMARY_SCORING_COMMIT_CHECKPOINT_EVENT:
@@ -523,8 +532,10 @@ def validate_primary_mission_boundary_physical_authority(
         checkpoint=checkpoint,
         expected_game_id=state.game_id,
         expected_battlefield_id=_current_battlefield_id(state=state),
-        allowed_model_ids=current_model_ids - _pending_models(creations, checkpoint_index),
-        required_model_ids=frozenset(before) | initial_model_ids,
+        allowed_model_ids=catalog_ids_before(current_model_ids, event_records, checkpoint_index)
+        - _pending_models(creations, checkpoint_index),
+        required_model_ids=frozenset(before)
+        | catalog_ids_before(initial_model_ids, event_records, checkpoint_index),
     )
     later_records = event_records[checkpoint_index + 1 :]
     later = _physical_authority_by_model(
@@ -560,6 +571,8 @@ def primary_mission_boundary_physical_event_model_ids(
 ) -> tuple[str, ...]:
     """Return model IDs mutated by an authenticated physical event family."""
 
+    if removed := pruned_ids(event):
+        return tuple(sorted(removed))
     return tuple(sorted(_physical_authority_by_model((event,), event_history=event_records)))
 
 
@@ -618,6 +631,9 @@ def _physical_authority_by_model(
     ):
         mirror_index = validated_materialization_mirror_index(event_history, start_index - 1)
     for index, event in enumerate(event_records, start_index):
+        for mid in pruned_ids(event):
+            if authority.pop(mid, None) != _PhysicalAuthority("destroyed", None, 0):
+                raise GameLifecycleError("Catalog handoff requires a destroyed historical model.")
         if creations and index in creations:
             for model_id in creations[index]:
                 if model_id in authority:
@@ -808,8 +824,10 @@ def _physical_authority_before_event(
             checkpoint=prior_checkpoint,
             expected_game_id=expected_game_id,
             expected_battlefield_id=expected_battlefield_id,
-            allowed_model_ids=allowed_model_ids - _pending_models(creations, prior_index),
-            required_model_ids=frozenset(authority) | initial_model_ids,
+            allowed_model_ids=catalog_ids_before(allowed_model_ids, event_records, prior_index)
+            - _pending_models(creations, prior_index),
+            required_model_ids=frozenset(authority)
+            | catalog_ids_before(initial_model_ids, event_records, prior_index),
         )
         for row in prior_checkpoint.model_states:
             preceding = authority.get(row.model_instance_id)
@@ -1304,6 +1322,10 @@ def _starting_wounds_by_model_id(*, state: GameState) -> dict[str, int]:
         len(unit.own_models) for army in state.army_definitions for unit in army.units
     ):
         raise GameLifecycleError("Primary mission physical model inventory is duplicated.")
+    for _, mid, wounds in state.catalog_predecessors:
+        if mid in values:
+            raise GameLifecycleError("Pruned physical identity still present.")
+        values[mid] = wounds
     return values
 
 

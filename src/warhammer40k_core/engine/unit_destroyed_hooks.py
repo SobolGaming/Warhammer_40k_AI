@@ -1334,11 +1334,14 @@ def _validate_model_destroyed_event_interval(
         raise GameLifecycleError("Unit-destruction interval lookup requires GameState.")
     if type(model_destroyed_events) is not tuple:
         raise GameLifecycleError("Unit-destruction event interval must be a tuple.")
+    from warhammer40k_core.engine.model_ownership_history import (
+        historical_model_ids_by_physical_unit,
+    )
+
     component_by_model_id = {
-        model.model_instance_id: unit.unit_instance_id
-        for army in state.army_definitions
-        for unit in army.units
-        for model in unit.own_models
+        model_id: unit_id
+        for unit_id, ids in historical_model_ids_by_physical_unit(state).items()
+        for model_id in ids
     }
     historical_by_component = {
         component_id: record

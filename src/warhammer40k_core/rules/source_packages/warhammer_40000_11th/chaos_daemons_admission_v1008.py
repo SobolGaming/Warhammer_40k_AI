@@ -28,7 +28,7 @@ from . import chaos_daemons_sources_v1008 as sources
 from . import chaos_daemons_thralls_2026_12 as thralls
 from . import shadow_legion_allies_v1008
 
-_PROFILES = "28f560d7107eaf494d3bf10ff314b95e262130e1df17ad7d565276b3576cc59c"
+_PROFILES = "86b65b6941c12757d439590cf394fb1538b5dd8b7ceb07972d391ae2690bd29d"
 
 type RosterCatalog = tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]
 
@@ -149,6 +149,13 @@ def expanded_catalog() -> RosterCatalog:
         sheets.append(sheet)
         gear.extend(Wargear.from_payload(w) for w in row["wargear"])
         footprints.append(ModelGeometryCatalogRecord.from_payload(row["geometry"]))
+        if sheet.datasheet_id == "000002584":
+            # Split-only models use the Blue Horrors 25 mm footprint, not the
+            # Pink card's 32 mm listing (owner ruling, 16 December 2026).
+            materialized = ModelGeometryCatalogRecord.from_payload(row["materialization_geometry"])
+            if materialized.model_profile_id != "000002584:blue-horror-brimstone-horror":
+                raise SourcePackageArtifactError("Pink Split geometry profile changed.")
+            footprints.append(materialized)
 
     # The Prince belongs to the MFM audit, outside the bounded card supplement.
     foot = data["foot_prince"]

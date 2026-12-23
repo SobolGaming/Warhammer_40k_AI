@@ -1,5 +1,6 @@
 """Strict December Pink Horrors stock admission and reserve choice."""
 
+from copy import deepcopy
 from dataclasses import replace
 from math import isclose
 
@@ -10,8 +11,13 @@ from tests.support.section11_fixtures import begin, choose
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.datasheet import DatasheetDefinition
 from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
+from warhammer40k_core.engine.catalog_model_materialization_runtime import (
+    CATALOG_UNIT_DATASHEET_REPLACED_EVENT,
+)
 from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import UnitMusterSelection
+from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.player_army_list import (
     PlayerArmyListError,
     PlayerArmyListUnit,
@@ -120,3 +126,504 @@ def test_pink_stock_strict_reserves_restore_and_replay() -> None:
     exact_restore(restored.lifecycle)
     artifact = restored.replay_artifact(artifact_id="pink-stock")
     assert ReplayRunner.from_payload(artifact).run().reproduced_exactly
+
+    # A reserve declaration cannot authorize a datasheet handoff.
+    changed = deepcopy(restored.lifecycle.to_payload())
+    log = changed["decisions"]["event_log"]
+    orphan = deepcopy(log[-1])
+    orphan["event_type"] = CATALOG_UNIT_DATASHEET_REPLACED_EVENT
+    orphan["event_id"] = f"event-{len(log) + 1:06d}"
+    orphan["payload"] = {
+        "game_id": state.game_id,
+        "battle_round": state.battle_round,
+        "attack_sequence_id": None,
+        "source_phase": "shooting",
+        "action_phase": "shooting",
+        "parent_battle_phase": "shooting",
+        "source_step": "attack_sequence_completed",
+        "source_event_id": log[-1]["event_id"],
+        "catalog_record_id": "unissued",
+        "clause_id": "unissued",
+        "source_rule_id": "unissued",
+        "unit_instance_id": "mash:pink",
+        "previous_datasheet_id": SHEET,
+        "replacement_datasheet_id": "000002583",
+        "retained_model_instance_ids": [*sorted(state.unarrived_reserve_model_ids())],
+        "pruned_model_instance_ids": [],
+        "starting_strength_preserved": True,
+    }
+    log.append(orphan)
+    with pytest.raises(GameLifecycleError, match="active replacement source"):
+        GameLifecycle.from_payload(changed)
+
+
+@pytest.mark.parametrize(("seed", "casualties"), [("01", 2), ("02", 4)])
+def test_stock_pink_split_after_casualty(seed: str, casualties: int) -> None:
+
+    from tests.factions.chaos_daemons.december_formation import (
+        formation_model_scene,
+        formation_session,
+    )
+    from tests.factions.chaos_daemons.december_game import events
+    from tests.factions.chaos_daemons.enrapturess import enrapturess_config
+    from tests.support.section02_consumers import payload_object
+    from tests.support.section04_fixtures import weapon_rows
+    from tests.support.section10_fixtures import submit
+    from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+    from warhammer40k_core.geometry.pose import Pose
+
+    # Preserve the paid ten-model selection in a compact legal roster against Be'lakor.
+    pink_request = _pink_config(150).army_muster_requests[0]
+    base = enrapturess_config(attached=False, solo=True, seed=seed)
+    own, enemy = base.army_muster_requests
+    assert own.points_source_package_id == pink_request.points_source_package_id
+    assert pink_request.unit_selections[-1].unit_selection_id == "pink"
+    assert pink_request.unit_points[-1].unit_selection_id == "pink"
+    own = replace(
+        own,
+        unit_selections=(*own.unit_selections, pink_request.unit_selections[-1]),
+        unit_points=(*own.unit_points, pink_request.unit_points[-1]),
+    )
+    life, units = formation_model_scene(
+        config=replace(base, army_muster_requests=(own, enemy)),
+        poses={
+            "harp": (Pose.at(18, 55),),
+            "pink": tuple(Pose.at(29 + i * 1.4, y) for y in (55, 56.4) for i in range(5)),
+            "belakor": (Pose.at(40.5, 55),),
+        },
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id="player-b",
+    )
+    session = formation_session(life)
+    pink = units["pink"]
+    belakor = units["belakor"]
+    assert len(pink.own_models) == 10
+    assert begin(session).decision_type == "select_shooting_unit"
+
+    choose(session, belakor.unit_instance_id, result_id="attacker")
+    choose(session, "decline_shooting_unit_grant", result_id="decline")
+    declaration = choose(session, "normal", result_id="normal")
+    (shade,) = [
+        r
+        for r in weapon_rows(declaration)
+        if r["weapon_profile_id"] == "000001148:betraying-shades:witchfire"
+    ]
+    status = submit(session, [shade], [pink.unit_instance_id], "normal")
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    for i in range(12):
+        request = begin(session)
+        if request.decision_type not in (
+            "select_damage_allocation_model",
+            "select_mortal_wound_model",
+        ):
+            break
+        assert request.actor_id == "player-a"
+        victim = next(o.option_id for o in request.options if o.option_id in pink.own_model_ids())
+        choose(session, victim, result_id=f"allocate-{i}")
+    else:
+        pytest.fail("Incomplete attack")
+    (completed,) = events(life, "attack_sequence_completed")
+    assert life.state is not None
+    assert life.state.battlefield_state is not None
+    dead = set(life.state.battlefield_state.removed_model_ids).intersection(pink.own_model_ids())
+    rolls = [
+        payload_object(e.payload)
+        for e in events(life, "catalog_model_materialization_roll_resolved")
+        if payload_object(e.payload)["attack_sequence_completed_event_id"] == completed.event_id
+    ]
+    assert len(dead) == casualties
+    exact_restore(life)
+    assert (
+        ReplayRunner.from_payload(session.replay_artifact(artifact_id="pink-split"))
+        .run()
+        .reproduced_exactly
+    )
+    assert rolls
+    assert rolls[0]["clause_id"] == "000002584-split-pink-into-blue"
+    assert rolls[0]["destroyed_model_instance_id"] in dead
+    assert rolls[0]["success_threshold"] == 4
+    from warhammer40k_core.engine.battlefield_state import (
+        BattlefieldPlacementKind,
+        ModelPlacement,
+        UnitPlacement,
+    )
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.movement_proposals import PlacementProposalPayload, ProposalKind
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+    created: set[str] = set()
+    if seed == "01":
+        assert request.decision_type == "select_charging_unit"
+        assert len(rolls) == 2
+        assert all(r["successful"] is False for r in rolls)
+        assert not events(life, "catalog_models_materialized")
+        assert not events(life, "catalog_unit_datasheet_replaced")
+        return
+    assert [payload_object(r["roll"])["current_total"] for r in rolls] == [3, 6]
+    assert request.decision_type == "submit_catalog_model_materialization_placement"
+    assert life.config.model_geometries is not None
+    profile = "000002584:blue-horror-brimstone-horror"
+    (shape,) = (g for g in life.config.model_geometries if g.model_profile_id == profile)
+    assert isclose(shape.footprint.parts[0].radius_x_inches * 2 * 25.4, 25)
+    for j in range(casualties):
+        q = begin(session)
+        if q.decision_type != "submit_catalog_model_materialization_placement":
+            break
+        assert q.actor_id == "player-a"
+        payload = payload_object(q.payload)
+        assert payload["materialization_descriptor_id"] == "horror-materialization:blue-horror"
+        roll_event = events(life, "catalog_model_materialization_roll_resolved")[-1]
+        assert payload["roll_event_id"] == roll_event.event_id
+        ids = tuple(
+            f"{pink.unit_instance_id}:materialized:{roll_event.event_id}:{i:02d}" for i in (1, 2)
+        )
+        assert payload["model_instance_ids"] == list(ids)
+        spots = tuple(
+            ModelPlacement(
+                army_id=own.army_id,
+                player_id=q.actor_id,
+                unit_instance_id=pink.unit_instance_id,
+                model_instance_id=mid,
+                pose=Pose.at(31.2 + 2.4 * j + 1.2 * k, 53.5),
+            )
+            for k, mid in enumerate(ids)
+        )
+        proposal = PlacementProposalPayload(
+            proposal_request_id=q.request_id,
+            proposal_kind=ProposalKind.MODEL_MATERIALIZATION,
+            unit_instance_id=pink.unit_instance_id,
+            placement_kind=BattlefieldPlacementKind.SPLIT_UNIT,
+            attempted_placement=UnitPlacement(
+                army_id=own.army_id,
+                player_id=q.actor_id,
+                unit_instance_id=pink.unit_instance_id,
+                model_placements=spots,
+            ),
+        )
+        result = session.submit_parameterized_payload(
+            request_id=q.request_id,
+            result_id=f"blue-{j}",
+            payload=validate_json_value(proposal.to_payload()),
+        )
+        assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, result
+        created.update(ids)
+    assert created
+    assert begin(session).decision_type != "submit_catalog_model_materialization_placement"
+    final_rolls = [
+        payload_object(e.payload)
+        for e in events(life, "catalog_model_materialization_roll_resolved")
+    ]
+    assert len(final_rolls) == casualties
+    assert {str(r["destroyed_model_instance_id"]) for r in final_rolls} == dead
+    assert len(created) == 2 * sum(r["successful"] is True for r in final_rolls)
+    assert not events(life, "catalog_unit_datasheet_replaced")
+    assert life.state
+    view = rules_unit_view_by_id(state=life.state, unit_instance_id=pink.unit_instance_id)
+    assert {
+        m.model_instance_id for m in view.alive_models() if m.model_profile_id == profile
+    } == created
+    exact_restore(life)
+    assert (
+        ReplayRunner.from_payload(session.replay_artifact(artifact_id="pink-after"))
+        .run()
+        .reproduced_exactly
+    )
+
+
+def test_final_pink_handoff() -> None:
+
+    from tests.factions.chaos_daemons.december_formation import (
+        formation_model_scene,
+    )
+    from tests.factions.chaos_daemons.december_game import events
+    from tests.factions.chaos_daemons.enrapturess import psychic_melee_config
+    from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
+    from tests.support.section02_consumers import payload_object
+    from tests.support.section04_fixtures import weapon_rows
+    from tests.support.section10_fixtures import submit
+    from warhammer40k_core.engine.battle_shock import battle_shock_leadership_target_for_rules_unit
+    from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+    from warhammer40k_core.engine.rules_unit_geometry import present_geometry_models_for_rules_unit
+    from warhammer40k_core.engine.shooting_selection_range import target_in_range_model_ids
+    from warhammer40k_core.geometry.pose import Pose
+
+    # Preserve the paid ten-model selection in a compact legal roster against Be'lakor.
+    pink_request = _pink_config(150).army_muster_requests[0]
+    base = psychic_melee_config(friendly=False)
+    own, enemy = base.army_muster_requests
+    assert own.points_source_package_id == pink_request.points_source_package_id
+    assert pink_request.unit_selections[-1].unit_selection_id == "pink"
+    assert pink_request.unit_points[-1].unit_selection_id == "pink"
+    own = replace(
+        own,
+        unit_selections=(*own.unit_selections, pink_request.unit_selections[-1]),
+        unit_points=(*own.unit_points, pink_request.unit_points[-1]),
+    )
+    life, units = formation_model_scene(
+        config=replace(base, army_muster_requests=(own, enemy)),
+        poses={
+            "caster": (Pose.at(18, 55),),
+            "harp": (Pose.at(39, 58.5),),
+            "pink": tuple(Pose.at(29 + i * 1.4, y) for y in (55, 56.4) for i in range(5)),
+            "belakor": (Pose.at(40.5, 55),),
+        },
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id="player-b",
+    )
+
+    from tests.factions.chaos_daemons.enrapturess import assert_replay
+    from tests.order130_helpers import session_from_casualty_checkpoint
+    from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
+    from warhammer40k_core.engine.battlefield_state import (
+        BattlefieldPlacementKind,
+        ModelPlacement,
+        UnitPlacement,
+    )
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.movement_proposals import PlacementProposalPayload, ProposalKind
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+    created: list[str] = []
+    assert life.state is not None
+    field = life.state.battlefield_state
+    assert field is not None
+    target = units["pink"]
+    uid = target.unit_instance_id
+
+    destroy_models_with_recorded_mortal_wounds(
+        state=life.state,
+        decisions=life.decision_controller,
+        unit_instance_id=uid,
+        model_instance_ids=tuple(
+            mid for i, mid in enumerate(target.own_model_ids()) if i not in (3, 4, 8, 9)
+        ),
+        application_id="prior-attrition",
+        destroying_player_id="player-b",
+    )
+    life = exact_restore(life)
+    session = session_from_casualty_checkpoint(life)
+
+    for shooter, profile in (
+        ("harp", "000001589:heartstring-lyre:1"),
+        ("belakor", "000001148:betraying-shades:witchfire"),
+    ):
+        request = begin(session)
+        assert request.decision_type == "select_shooting_unit"
+        request = choose(session, units[shooter].unit_instance_id, result_id=shooter)
+        if request.decision_type == "select_shooting_unit_grant":
+            choose(session, "decline_shooting_unit_grant", result_id="decline-" + shooter)
+        declaration = choose(session, "normal", result_id="normal-" + shooter)
+        (row,) = (w for w in weapon_rows(declaration) if w["weapon_profile_id"] == profile)
+        status = submit(session, [row], [uid], "normal", result_id="shoot-" + shooter)
+        assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
+        for i in range(8):
+            q = begin(session)
+
+            if q.decision_type == "resolve_sequencing_order":
+                assert shooter == "belakor"
+                assert q.actor_id == "player-a"
+                assert not events(life, "catalog_unit_datasheet_replaced")
+                (split,) = (
+                    o.option_id
+                    for o in q.options
+                    if o.option_id.endswith(f":000002584-split-pink-into-blue:{uid}")
+                )
+                assert len(q.options) == 2
+                assert any(
+                    o.option_id.endswith(f":000002584:horrors-datasheet-handoff:{uid}")
+                    for o in q.options
+                )
+                exact_restore(life)
+                choose(session, split, result_id=f"order-{shooter}-{i}")
+            elif q.decision_type in {"select_damage_allocation_model", "select_mortal_wound_model"}:
+                assert q.actor_id == "player-a"
+                opt = min(
+                    (o.option_id for o in q.options),
+                    key=lambda mid: (mid not in target.own_model_ids(), mid),
+                )
+                choose(session, opt, result_id=f"{shooter}-wound-{i}")
+            elif q.decision_type == "submit_catalog_model_materialization_placement":
+                assert q.actor_id == "player-a"
+                data = payload_object(q.payload)
+                assert data["source_unit_instance_id"] == uid
+
+                assert (
+                    data["source_rule_id"]
+                    == "40k-app:v1008:chaos-daemons:pink-horrors:000002584:split"
+                )
+                assert data["materialization_descriptor_id"] == "horror-materialization:blue-horror"
+                assert data["clause_id"] == "000002584-split-pink-into-blue"
+                ids = data["model_instance_ids"]
+                assert isinstance(ids, list)
+                assert ids == [
+                    f"{uid}:materialized:{data['roll_event_id']}:{j:02d}" for j in (1, 2)
+                ]
+                slot = field.model_placement_by_id(target.own_model_ids()[3])
+                spots: list[ModelPlacement] = []
+                for mid in ids:
+                    assert isinstance(mid, str)
+                    spots.append(
+                        replace(
+                            slot,
+                            model_instance_id=mid,
+                            pose=Pose.at(
+                                34.4 - 1.1 * (len(created) % 4), 53.7 - 1.1 * (len(created) // 4)
+                            ),
+                        )
+                    )
+                    created.append(mid)
+                proposal = PlacementProposalPayload(
+                    proposal_request_id=q.request_id,
+                    proposal_kind=ProposalKind.MODEL_MATERIALIZATION,
+                    unit_instance_id=uid,
+                    placement_kind=BattlefieldPlacementKind.SPLIT_UNIT,
+                    attempted_placement=UnitPlacement(
+                        army_id=slot.army_id,
+                        player_id=slot.player_id,
+                        unit_instance_id=uid,
+                        model_placements=tuple(spots),
+                    ),
+                )
+                result = session.submit_parameterized_payload(
+                    request_id=q.request_id,
+                    result_id=f"{shooter}-split-{i}",
+                    payload=validate_json_value(proposal.to_payload()),
+                )
+                assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, result
+            else:
+                break
+        assert life.state is not None
+        live = rules_unit_view_by_id(state=life.state, unit_instance_id=uid).alive_models()
+        rolls = [
+            payload_object(e.payload)
+            for e in events(life, "catalog_model_materialization_roll_resolved")
+        ]
+        assert all(
+            r["success_threshold"] == 4 and r["clause_id"] == "000002584-split-pink-into-blue"
+            for r in rolls
+        )
+        assert len(created) == 2 * sum(r["successful"] is True for r in rolls)
+        if shooter == "harp":
+            assert [payload_object(r["roll"])["current_total"] for r in rolls] == [5, 6]
+            assert not events(life, "catalog_unit_datasheet_replaced")
+            assert len(live) == 6
+            assert all(m.datasheet_id == SHEET for m in live)
+            assert {m.model_instance_id for m in live if m.model_profile_id == PROFILE} == set(
+                target.own_model_ids()[8:]
+            )
+            assert {
+                m.model_instance_id
+                for m in live
+                if m.model_profile_id == "000002584:blue-horror-brimstone-horror"
+            } == set(created)
+        else:
+            assert len(rolls) == 4
+            assert {str(r["destroyed_model_instance_id"]) for r in rolls} == {
+                target.own_model_ids()[i] for i in (3, 4, 8, 9)
+            }
+            (handoff,) = events(life, "catalog_unit_datasheet_replaced")
+            data = payload_object(handoff.payload)
+            assert data["source_event_id"] == events(life, "attack_sequence_completed")[-1].event_id
+            assert data["unit_instance_id"] == uid
+            assert data["previous_datasheet_id"] == SHEET
+            assert data["replacement_datasheet_id"] == "000002583"
+            assert data["pruned_model_instance_ids"] == list(target.own_model_ids())
+            assert data["retained_model_instance_ids"] == created
+            assert {m.model_instance_id for m in live} == set(created)
+            for m in live:
+                assert (m.datasheet_id, m.model_profile_id) == (
+                    "000002583",
+                    "000002583:blue-horrors",
+                )
+                assert "horror-materialization:blue-horror" in m.source_ids
+                assert set(m.wargear_ids) == {
+                    "000002583:blue-claws",
+                    "000002583:coruscating-blue-flames",
+                }
+        # The same physical Blue Horror is within six inches in both volleys.
+        # Only the change to the Blue datasheet enables Sullen Malevolence.
+        for current in (life, exact_restore(life)):
+            state = current.state
+            assert state is not None
+            enemy_id = units["belakor"].unit_instance_id
+            assert created[0] in target_in_range_model_ids(
+                attacker_models=present_geometry_models_for_rules_unit(
+                    state=state, unit_instance_id=enemy_id
+                ),
+                target_models=present_geometry_models_for_rules_unit(
+                    state=state, unit_instance_id=uid
+                ),
+                range_inches=6,
+            )
+            bundle = runtime_content_bundle(current)
+            view = rules_unit_view_by_id(state=state, unit_instance_id=enemy_id)
+            ids_in_view = tuple(m.model_instance_id for m in view.alive_models())
+            index = bundle.ability_indexes_by_player_id[view.owner_player_id]
+            base_ld = battle_shock_leadership_target_for_rules_unit(
+                view, current_model_ids=ids_in_view, ability_index=index, state=None
+            )
+            actual_ld = battle_shock_leadership_target_for_rules_unit(
+                view,
+                current_model_ids=ids_in_view,
+                ability_index=index,
+                state=state,
+                runtime_modifier_registry=bundle.runtime_modifier_registry,
+            )
+            assert actual_ld == base_ld + (0 if shooter == "harp" else 1)
+    assert_replay(session)
+    from warhammer40k_core.engine.primary_mission_boundary_physical_authority import (
+        physical_model_authority_before_event,
+    )
+
+    assert life.state is not None
+    restored = exact_restore(life)
+    assert restored.state is not None
+    assert life.state.catalog_predecessors == restored.state.catalog_predecessors
+    assert len(life.state.catalog_predecessors) == 10
+    records = restored.decision_controller.event_log.records
+    born = records.index(events(restored, "catalog_models_materialized")[0])
+    replaced_at = records.index(events(restored, "catalog_unit_datasheet_replaced")[0])
+    for at in (born, born + 1, replaced_at, replaced_at + 1):
+        rows = physical_model_authority_before_event(
+            state=restored.state,
+            event_records=records,
+            decision_records=restored.decision_controller.records,
+            event_index=at,
+        )
+        authority_ids = {r.model_instance_id for r in rows}
+        assert (created[0] in authority_ids) == (at > born)
+        assert authority_ids.intersection(target.own_model_ids()) == (
+            set(target.own_model_ids()) if at <= replaced_at else set()
+        )
+    # Agreement between two copies cannot establish event-time membership.
+    for inject_future in (True, False):
+        checkpoint = deepcopy(restored.to_payload())
+        snapshot = checkpoint["state"]["primary_rules_unit_turn_start_snapshots"][0]
+        (component,) = (
+            c
+            for membership in snapshot["rules_unit_memberships"]
+            for c in membership["component_memberships"]
+            if c["unit_instance_id"] == uid
+        )
+        before_ids = component["evaluated_model_instance_ids"]
+        assert set(before_ids) == set(target.own_model_ids())
+        if inject_future:
+            before_ids.append(created[0])
+            before_ids.sort()
+        else:
+            witnessed = {
+                mid
+                for witness in component["objective_marker_witnesses"]
+                for mid in witness["model_instance_ids"]
+            }
+            before_ids.remove(next(mid for mid in before_ids if mid not in witnessed))
+        first = next(
+            event
+            for event in checkpoint["decisions"]["event_log"]
+            if event["event_type"] == "primary_turn_start_evidence_recorded"
+        )
+        raw = payload_object(first["payload"])
+        raw["primary_rules_unit_turn_start_snapshot"] = validate_json_value(snapshot)
+        first["payload"] = raw
+        with pytest.raises(GameLifecycleError, match="replacement turn-start membership drift"):
+            GameLifecycle.from_payload(checkpoint)

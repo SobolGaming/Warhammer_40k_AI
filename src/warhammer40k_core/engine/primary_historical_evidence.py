@@ -6,6 +6,7 @@ from warhammer40k_core.engine import mission_terrain
 from warhammer40k_core.engine.destruction_source_attribution import (
     validate_destruction_source_identity,
 )
+from warhammer40k_core.engine.model_ownership_history import historical_model_ids_by_physical_unit
 from warhammer40k_core.engine.primary_battlefield_departure import (
     PrimaryBattlefieldDepartureState,
     validate_primary_battlefield_departure_states,
@@ -35,11 +36,7 @@ def validate_primary_historical_evidence_state(
 ]:
     """Validate the related Phase 17N Step 3 evidence families as one graph."""
     views = rules_unit_views_from_armies(armies=tuple(state.army_definitions))
-    physical_model_ids_by_unit_id = {
-        unit.unit_instance_id: unit.own_model_ids()
-        for army in state.army_definitions
-        for unit in army.units
-    }
+    physical_model_ids_by_unit_id = historical_model_ids_by_physical_unit(state)
     model_ids_by_unit_id = {
         **physical_model_ids_by_unit_id,
         **{

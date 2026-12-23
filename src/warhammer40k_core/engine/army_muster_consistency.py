@@ -11,7 +11,7 @@ from warhammer40k_core.engine.army_mustering import (
 )
 from warhammer40k_core.engine.catalog_materialization_integrity import (
     MaterializedModelPayloadsByUnitId,
-    authenticated_catalog_materialized_model_payloads_by_unit_id,
+    authenticated_catalog_history,
 )
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.empty_dedicated_transport_destruction import (
@@ -79,15 +79,13 @@ def validate_mustered_army_consistency(
         state=state,
         expected_armies=expected_armies,
     )
-    materialized_model_payloads_by_unit_id = (
-        authenticated_catalog_materialized_model_payloads_by_unit_id(
-            game_id=state.game_id,
-            catalog=config.army_catalog,
-            model_geometries=config.model_geometries or (),
-            expected_armies=expected_armies,
-            event_records=event_records,
-            decision_records=decision_records,
-        )
+    history = authenticated_catalog_history(
+        game_id=state.game_id,
+        catalog=config.army_catalog,
+        model_geometries=config.model_geometries or (),
+        expected_armies=expected_armies,
+        event_records=event_records,
+        decision_records=decision_records,
     )
     if _state_requires_mustered_armies(state) and not state_armies:
         raise GameLifecycleError("Lifecycle state is missing mustered army definitions.")
@@ -108,6 +106,79 @@ def validate_mustered_army_consistency(
             event_records=event_records,
             decision_records=decision_records,
         )
+    if history.handoffs:
+        from warhammer40k_core.engine.catalog_model_materialization_runtime import (
+            CATALOG_UNIT_DATASHEET_REPLACED_EVENT,
+            armies_with_materialized_unit,
+        )
+        from warhammer40k_core.engine.fight_model_authority_history import (
+            build_model_authority_timeline,
+        )
+
+        if state.stage not in {GameLifecycleStage.BATTLE, GameLifecycleStage.COMPLETE}:
+            raise GameLifecycleError("Unexpected catalog replacement before battle.")
+        timeline = build_model_authority_timeline(
+            state=state, event_records=event_records, decision_records=decision_records
+        )
+        from warhammer40k_core.engine.model_ownership_history import (
+            historical_model_ids_by_physical_unit,
+        )
+        from warhammer40k_core.engine.primary_historical_events import (
+            PRIMARY_TURN_START_EVIDENCE_RECORDED_EVENT,
+        )
+        from warhammer40k_core.engine.primary_turn_start_evidence import (
+            PrimaryRulesUnitTurnStartSnapshot,
+        )
+
+        affected = {unit.unit_instance_id for unit in history.handoffs}
+        owners = historical_model_ids_by_physical_unit(state)
+        for order, record in enumerate(event_records):
+            if record.event_type != PRIMARY_TURN_START_EVIDENCE_RECORDED_EVENT:
+                continue
+            if not isinstance(record.payload, dict):
+                raise GameLifecycleError("Malformed turn-start replacement evidence.")
+            snapshot = PrimaryRulesUnitTurnStartSnapshot.from_payload(
+                record.payload.get("primary_rules_unit_turn_start_snapshot")
+            )
+            for membership in snapshot.rules_unit_memberships:
+                for component in membership.component_memberships:
+                    if component.unit_instance_id not in affected:
+                        continue
+                    expected = tuple(
+                        mid
+                        for mid in owners[component.unit_instance_id]
+                        if timeline.has_placed_living_model_before_event(
+                            model_instance_id=mid, event_index=order
+                        )
+                    )
+                    if tuple(sorted(component.evaluated_model_instance_ids)) != expected:
+                        raise GameLifecycleError("Catalog replacement turn-start membership drift.")
+        surviving = {u.unit_instance_id: set(u.own_model_ids()) for u in history.handoffs}
+        state.bind_catalog_predecessors(
+            tuple(
+                (unit.unit_instance_id, m.model_instance_id, m.initial_wounds)
+                for army in formation_armies
+                for unit in army.units
+                if unit.unit_instance_id in affected
+                for m in unit.own_models
+                if m.model_instance_id not in surviving[unit.unit_instance_id]
+            )
+        )
+        indices = (
+            i
+            for i, event in enumerate(event_records)
+            if event.event_type == CATALOG_UNIT_DATASHEET_REPLACED_EVENT
+        )
+        for handoff, index in zip(history.handoffs, indices, strict=True):
+            if any(
+                model.is_alive
+                != timeline.has_living_model_before_event(
+                    model_instance_id=model.model_instance_id, event_index=index
+                )
+                for model in handoff.own_models
+            ):
+                raise GameLifecycleError("Catalog replacement survivor history drift.")
+            split_armies = armies_with_materialized_unit(armies=split_armies, updated_unit=handoff)
     setup_casualty_model_ids: frozenset[str] = frozenset()
     if state.stage is GameLifecycleStage.SETUP:
         setup_casualty_model_ids = authenticated_empty_dedicated_transport_casualty_model_ids(
@@ -118,7 +189,7 @@ def validate_mustered_army_consistency(
         state=state,
         state_armies=state_armies,
         expected_armies=split_armies,
-        materialized_model_payloads_by_unit_id=(materialized_model_payloads_by_unit_id),
+        materialized_model_payloads_by_unit_id=history.placements,
         setup_casualty_model_ids=setup_casualty_model_ids,
     ):
         raise GameLifecycleError("Lifecycle state army definitions do not match config.")

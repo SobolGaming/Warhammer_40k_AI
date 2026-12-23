@@ -649,7 +649,7 @@ def _validated_materialization_submission(
             )
         ),
     )
-    hypothetical_armies = _armies_with_unit(
+    hypothetical_armies = armies_with_materialized_unit(
         armies=tuple(state.army_definitions), updated_unit=hypothetical_unit
     )
     battlefield = _battlefield(state)
@@ -862,6 +862,45 @@ def datasheet_replacement_is_eligible(
     )
 
 
+def _non_attack_trigger_owns_transition(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    source: CatalogMaterializationSource,
+    descriptor: UnitDatasheetReplacementDescriptor,
+    source_event_id: str,
+) -> bool:
+    """A prior death cannot claim the later loss of the last required profile."""
+    unit, _ = _unit_and_army_for_id(
+        armies=tuple(state.army_definitions), unit_instance_id=source.source_unit_instance_id
+    )
+    required = {
+        model.model_instance_id
+        for model in unit.own_models
+        if model.model_profile_id in descriptor.required_absent_model_profile_ids
+    }
+    records = decisions.event_log.records
+    for record in reversed(records):
+        if record.event_type != "model_destroyed":
+            continue
+        casualty = event_payload(record.payload, "model destroyed")
+        if _payload_string(casualty, "model_instance_id") not in required:
+            continue
+        if record.event_id == source_event_id:
+            return True
+        return any(
+            event.event_id == source_event_id
+            and event.event_type == MORTAL_WOUND_MODEL_DESTRUCTIONS_FINALIZED_EVENT
+            and record.event_id
+            in _payload_string_tuple(
+                event_payload(event.payload, "mortal wound destructions finalized"),
+                "model_destroyed_event_ids",
+            )
+            for event in records
+        )
+    return False
+
+
 def apply_available_datasheet_replacements(
     *,
     state: GameState,
@@ -887,6 +926,14 @@ def apply_available_datasheet_replacements(
             affected_unit_instance_ids=affected_unit_instance_ids,
         ):
             continue
+        if attack_sequence_id is None and not _non_attack_trigger_owns_transition(
+            state=state,
+            decisions=decisions,
+            source=source,
+            descriptor=descriptor,
+            source_event_id=source_event_id,
+        ):
+            continue
         replaced = (
             _replace_unit_datasheet(
                 state=state,
@@ -906,23 +953,15 @@ def apply_available_datasheet_replacements(
     return replaced
 
 
-def _replace_unit_datasheet(
+def remap_materialized_unit(
     *,
-    state: GameState,
-    decisions: DecisionController,
+    unit: UnitInstance,
     army_catalog: ArmyCatalog,
     model_geometries: tuple[ModelGeometryCatalogRecord, ...],
     source: CatalogMaterializationSource,
     descriptor: UnitDatasheetReplacementDescriptor,
-    attack_sequence_id: str | None,
-    action_phase: BattlePhase,
-    parent_battle_phase: BattlePhase,
-    source_step: str,
-    source_event_id: str,
-) -> bool:
-    unit, _army = _unit_and_army_for_id(
-        armies=tuple(state.army_definitions), unit_instance_id=source.source_unit_instance_id
-    )
+) -> tuple[UnitInstance, tuple[str, ...]] | None:
+    """Compute the same physical handoff for live play and historical verification."""
     replacement_datasheet = army_catalog.datasheet_by_id(descriptor.replacement_datasheet_id)
     retained_models = tuple(
         model
@@ -932,7 +971,7 @@ def _replace_unit_datasheet(
         )
     )
     if not any(model.is_alive for model in retained_models):
-        return False
+        return None
     remapped_models: list[ModelInstance] = []
     for model in retained_models:
         matching_variants = tuple(
@@ -976,8 +1015,50 @@ def _replace_unit_datasheet(
     pruned_model_ids = tuple(
         model.model_instance_id for model in unit.own_models if model not in retained_models
     )
+    return updated_unit, pruned_model_ids
+
+
+def _replace_unit_datasheet(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    army_catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...],
+    source: CatalogMaterializationSource,
+    descriptor: UnitDatasheetReplacementDescriptor,
+    attack_sequence_id: str | None,
+    action_phase: BattlePhase,
+    parent_battle_phase: BattlePhase,
+    source_step: str,
+    source_event_id: str,
+) -> bool:
+    unit, _army = _unit_and_army_for_id(
+        armies=tuple(state.army_definitions), unit_instance_id=source.source_unit_instance_id
+    )
+    handoff = remap_materialized_unit(
+        unit=unit,
+        army_catalog=army_catalog,
+        model_geometries=model_geometries,
+        source=source,
+        descriptor=descriptor,
+    )
+    if handoff is None:
+        return False
+    updated_unit, pruned_model_ids = handoff
+    state.bind_catalog_predecessors(
+        state.catalog_predecessors
+        + tuple(
+            (unit.unit_instance_id, m.model_instance_id, m.initial_wounds)
+            for m in unit.own_models
+            if m.model_instance_id in pruned_model_ids
+        )
+    )
     state.replace_army_definitions(
-        list(_armies_with_unit(armies=tuple(state.army_definitions), updated_unit=updated_unit))
+        list(
+            armies_with_materialized_unit(
+                armies=tuple(state.army_definitions), updated_unit=updated_unit
+            )
+        )
     )
     if pruned_model_ids:
         state.replace_battlefield_state(
@@ -1285,7 +1366,7 @@ def _battlefield_without_removed_model_ids(
     )
 
 
-def _armies_with_unit(
+def armies_with_materialized_unit(
     *, armies: tuple[ArmyDefinition, ...], updated_unit: UnitInstance
 ) -> tuple[ArmyDefinition, ...]:
     updated_armies: list[ArmyDefinition] = []

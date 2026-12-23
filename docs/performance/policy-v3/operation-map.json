@@ -53841,7 +53841,8 @@
         "_config",
         "_eligibility_scene_config",
         "test_tormentbringer_equipped_weapon_eligibility",
-        "test_tormentbringer_grants_sustained_hits_to_nearby_melee"
+        "test_tormentbringer_grants_sustained_hits_to_nearby_melee",
+        "test_tormentbringer_self_aura_on_primary_and_extra_attacks"
       ],
       "families": [],
       "sensitive": false,
@@ -54788,6 +54789,144 @@
       "owners": [
         "_assert_sacrifice_integrity",
         "_assert_sacrifice_viewers"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-pink-handoff-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_materialization_integrity.py"
+      ],
+      "owners": [
+        "CatalogMaterializationHistory",
+        "_validate_replacement",
+        "authenticated_catalog_history"
+      ],
+      "families": [
+        "reconstruction",
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-pink-handoff-materialization": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_model_materialization_runtime.py"
+      ],
+      "owners": [
+        "_armies_with_unit",
+        "_non_attack_trigger_owns_transition",
+        "armies_with_materialized_unit",
+        "remap_materialized_unit"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction",
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-pink-handoff-predecessors": {
+      "paths": [
+        "src/warhammer40k_core/engine/game_state.py"
+      ],
+      "owners": [
+        "GameState",
+        "GameState.bind_catalog_predecessors"
+      ],
+      "families": [
+        "reconstruction",
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-pink-handoff-inventory": {
+      "paths": [
+        "src/warhammer40k_core/engine/model_ownership_history.py"
+      ],
+      "owners": [
+        "@module",
+        "_model_ids",
+        "catalog_ids_before",
+        "pruned_ids"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-pink-handoff-component-membership": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_historical_evidence.py"
+      ],
+      "owners": [
+        "@module",
+        "validate_primary_historical_evidence_state"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-pink-handoff-physical-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_mission_boundary_physical_authority.py"
+      ],
+      "owners": [
+        "_starting_wounds_by_model_id",
+        "primary_mission_boundary_physical_event_model_ids"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-pink-handoff-destruction-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_destroyed_hooks.py"
+      ],
+      "owners": [
+        "_validate_model_destroyed_event_interval"
+      ],
+      "families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-pink-handoff-materialization-regression": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_horror_split_materialization.py"
+      ],
+      "owners": [
+        "test_handoff_requires_exact_prior_model_and_casualty_evidence"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-pink-handoff-native-regression": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_pink_stock_v1008.py"
+      ],
+      "owners": [
+        "test_final_pink_handoff",
+        "test_stock_pink_split_after_casualty"
       ],
       "families": [],
       "mandatory": true,
