@@ -1,43 +1,43 @@
 {
-  "base": "5429e04139c7378ed6e5e95ee0ec537a90f53a95",
+  "base": "a52cc8b0b91595593f4b09725de97917932e49b2",
   "changes": {
     "docs/performance/current/daemons-pink-stock-v1008/external_contract_source_reuse.json": {
-      "after_sha256": "2d0e84c346e256591d4d78a59fc74c2a97608dec078c3f0bdc8952101d1cac8e",
+      "after_sha256": "b2059d63e83cb040fcc758f0771c8b63630ebb0b94e23f9f3026827f0417a94f",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "2d0e84c346e256591d4d78a59fc74c2a97608dec078c3f0bdc8952101d1cac8e",
+          "after": "b2059d63e83cb040fcc758f0771c8b63630ebb0b94e23f9f3026827f0417a94f",
           "before": null
         }
       }
     },
     "docs/performance/daemons-pink-stock-v1008-external-contract.sha256": {
-      "after_sha256": "a149d612c16d0c08cde7e7fc8632c9fc5240ca85f73df9947c561db864a49a7e",
+      "after_sha256": "e4a12a758a6cdda1e7c71ced412ac8b4cf221fd4283d605f64e64898fbc6f54d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a149d612c16d0c08cde7e7fc8632c9fc5240ca85f73df9947c561db864a49a7e",
+          "after": "e4a12a758a6cdda1e7c71ced412ac8b4cf221fd4283d605f64e64898fbc6f54d",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "c3672d38251d64eabc7009e8e3ff494580b9223341ed07d5bb90bb9e8463f3a6",
-      "before_sha256": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239",
+      "after_sha256": "34d49f7b00c6cf74d9ff85ae7514a54c71b0de0136bebbbaa8136e223695c73f",
+      "before_sha256": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4",
       "owners": {
         "@document": {
-          "after": "c3672d38251d64eabc7009e8e3ff494580b9223341ed07d5bb90bb9e8463f3a6",
-          "before": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239"
+          "after": "34d49f7b00c6cf74d9ff85ae7514a54c71b0de0136bebbbaa8136e223695c73f",
+          "before": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "a90bcf19b68fa5e701a48142c5354a4cfba76594596919c251d9cd9855789a3d",
-      "before_sha256": "7f59cf33c65e977f6fd1e39113bfb8b3077b89c2114c72179d8044f222b87ff2",
+      "after_sha256": "efff482f4f67fb0337fa2926e67124f7e680c667f6271c3b030698d285b713b3",
+      "before_sha256": "f10dc446f64a68c36bafc2d5af95f1fe004e1640385bb42ec0452ce0012ce448",
       "owners": {
         "@document": {
-          "after": "a90bcf19b68fa5e701a48142c5354a4cfba76594596919c251d9cd9855789a3d",
-          "before": "7f59cf33c65e977f6fd1e39113bfb8b3077b89c2114c72179d8044f222b87ff2"
+          "after": "efff482f4f67fb0337fa2926e67124f7e680c667f6271c3b030698d285b713b3",
+          "before": "f10dc446f64a68c36bafc2d5af95f1fe004e1640385bb42ec0452ce0012ce448"
         }
       }
     },
@@ -88,12 +88,12 @@
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "de8f7b1692b96ddbe4ba40da1c41f7398c375c61367eb2902e2db59094ba4244",
-      "before_sha256": "8deb827c74971569452f162cf5c93cbcb161d4b4269f0f189620bc6bead51259",
+      "after_sha256": "280bef2bcf3bee72e51832e7d8322573615da6c8f5366c172c15b0b9db2980dd",
+      "before_sha256": "5228e7f5bebef06caabc9b2f35b9adf6e4f22b97222a77199bfab93467a8d0bf",
       "owners": {
         "registered_provenance_text": {
-          "after": "a8037da0a09ba5e293344ffd4c858c377f7e4657a7918a5a0903b8e0547f21fc",
-          "before": "afd745bbfa985d9c440f0a9b3a6921665daefa780b3f4da78030ad6a19a77cb9"
+          "after": "08a224b8e9cd18a121586e5177f96c8071d8e87a92ef942a88f50b0f55bfbb08",
+          "before": "dbf0eaf4425fcee9f27afe83a92ccfb5df754379f4a3268b7fd321585f6eb00c"
         }
       }
     }
@@ -103,7 +103,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "7a875824553f75073dc2a19c5fd3512fd427cc04daddafcb2ccc2d548895371f",
+  "operation_map_sha256": "807caf460a8043ce0ad3a4c7c0984ffd9813bc8f66f8b0fb3245710a3c999280",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "docs/performance/current/daemons-pink-stock-v1008/external_contract_source_reuse.json": {
@@ -194,5 +194,5 @@
       "unchanged_work": "Retains prior registrations, strict digest and historical path/hash validation, and the mandatory external comparison; no raw evidence is rewritten."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d62a86fa22b67648309bcbd138f10fb4f7faa65bec0104d3b503ac5f273b27a0"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bb159f2b6b1ffed23874346b229189a0fe2890f5ac59a8147060214d9e671d47"
 }
