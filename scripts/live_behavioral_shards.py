@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from collections import defaultdict
@@ -484,6 +485,35 @@ def court_priority(
     return None
 
 
+# Run 51229827361, attempt 1. Bind the original post-packing groups and hints.
+# A changed plan retires this transfer.
+def _layout_digest(layout: object) -> str:
+    encoded = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def transfer_completed_selectors(
+    assignments: list[list[str]],
+    transfers: dict[int, tuple[str, ...]],
+    allowed: Callable[[tuple[str, ...], int], bool],
+    score: Callable[[tuple[str, ...], int], tuple[float, float, int]],
+) -> None:
+    # Check combined bundles before changing any shard.
+    donor = assignments[6]
+    for shard, bundle in transfers.items():
+        index = shard - 1
+        if (
+            not set(bundle).issubset(donor)
+            or not allowed(bundle, index)
+            or score(bundle, index)[0] >= APPROVAL_SECONDS
+        ):
+            return
+    for shard, bundle in transfers.items():
+        for name in bundle:
+            donor.remove(name)
+        assignments[shard - 1].extend(bundle)
+
+
 def _final_assignments(
     groups: dict[str, list[str]],
     seconds: dict[str, float],
@@ -628,6 +658,38 @@ def _final_assignments(
         assignments[6].remove(EC_COURT_MODULE)
         assignments[11].extend(court)
     apply_peerless_transfer(assignments, groups, hints, allowed, score)
+    if (
+        shard_count == 12
+        and _layout_digest(([sorted(batch) for batch in assignments], groups, hints))
+        == "b06d5a20411a2ac26944e82ede4a53c55a28103f79a2391a797c76704d4945f1"
+    ):
+        # Keep incomplete and unseen cases in place. Transfer only whole selectors.
+        transfer_completed_selectors(
+            assignments,
+            {
+                3: ("tests/factions/world_eaters/unit/test_blood_offering.py",),
+                4: (
+                    "tests/rules/rules04/unit/test_s25_permission_relevance.py::test_normal_native_relevant_operations_and_owned_selected_sources[duplicate-rapid-fire-player-b]",
+                ),
+                5: ("tests/factions/chaos_daemons/integration/test_december_deployment.py",),
+                6: ("tests/infrastructure/missions/unit/test_step6g_secondary_certification.py",),
+                8: (
+                    "tests/rules/rules04/unit/test_s25_permission_relevance.py::test_normal_native_relevant_operations_and_owned_selected_sources[unused-characteristics-player-a]",
+                ),
+                10: (
+                    "tests/rules/rules04/unit/test_s25_permission_relevance.py::test_normal_native_relevant_operations_and_owned_selected_sources[unused-wound-one-player-a]",
+                ),
+                11: (
+                    "tests/factions/world_eaters/unit/test_queue6_detachments.py::test_daemonic_strength_uses_the_allocated_models_keywords",
+                    "tests/factions/chaos_daemons/integration/test_penumbral_puppetry_v1008.py",
+                ),
+                12: (
+                    "tests/rules/section07/test_mission_boundary.py::test_fixed_secondary_keeps_native_menu_ownership[vital-link]",
+                ),
+            },
+            allowed,
+            score,
+        )
     return assignments, moved
 
 

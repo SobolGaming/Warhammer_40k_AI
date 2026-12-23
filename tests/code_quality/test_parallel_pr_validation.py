@@ -140,6 +140,41 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     _check_shard_11_distribution(native_nodes)
     _check_court_distribution()
     _check_peerless_distribution()
+    _check_completed_transfers()
+
+
+def _check_completed_transfers() -> None:
+    initial = [[str(i)] for i in range(12)]
+    initial[6].extend(("a", "b", "c"))
+    transfers = {3: ("a",), 11: ("b", "c")}
+    for eligible, load in ((False, 1000.0), (True, 2700.0), (True, 2600.0)):
+        batches = [row.copy() for row in initial]
+
+        def allowed(bundle: tuple[str, ...], index: int, ok: bool = eligible) -> bool:
+            assert bundle == transfers[index + 1]
+            return index == 2 or ok
+
+        def score(
+            bundle: tuple[str, ...], index: int, wall: float = load
+        ) -> tuple[float, float, int]:
+            assert bundle == transfers[index + 1]
+            return (wall if index == 10 else 1100.0, 0.0, index)
+
+        planner.transfer_completed_selectors(batches, transfers, allowed, score)
+        expected = [row.copy() for row in initial]
+        if eligible and load == 2600.0:
+            expected[6] = ["6"]
+            expected[2].append("a")
+            expected[10].extend(("b", "c"))
+        assert batches == expected
+
+    from scripts.build_test_shards import lead_third_queue
+
+    indices = tuple(reversed(range(8)))
+    assert lead_third_queue(indices, 5) == (7, 6, 5, 4, 2, 3, 1, 0)
+    for sequence, pos in ((indices[:-1], 5), (indices, 3), (indices, 6)):
+        with pytest.raises(ValueError, match="third of four equal queues"):
+            lead_third_queue(sequence, pos)
 
 
 def _check_peerless_distribution() -> None:
