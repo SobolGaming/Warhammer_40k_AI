@@ -1,153 +1,198 @@
 {
-  "base": "ba065759f65a382d24757db774b5362ab448db63",
+  "base": "ce1bd5d388affb3232fc8d5a28daef8a2213e12d",
   "changes": {
     "ci/behavioral-selector-transfers-v1.json": {
-      "after_sha256": "bfaf4e4c08b136a40bb18211c7f4c4d7ea6704ed5156eb9e08cbd9aa3ffe3f3e",
-      "before_sha256": "efd8a94c060656a14ff2171a320addb10b18a6414047ddd13ec2514a5166d1bc",
+      "after_sha256": "de0a601487ddac08f5e2de320e63b3fcb5d76367544f5f35f9c48cec79549c08",
+      "before_sha256": "bfaf4e4c08b136a40bb18211c7f4c4d7ea6704ed5156eb9e08cbd9aa3ffe3f3e",
       "owners": {
         "@document": {
-          "after": "bfaf4e4c08b136a40bb18211c7f4c4d7ea6704ed5156eb9e08cbd9aa3ffe3f3e",
-          "before": "efd8a94c060656a14ff2171a320addb10b18a6414047ddd13ec2514a5166d1bc"
+          "after": "de0a601487ddac08f5e2de320e63b3fcb5d76367544f5f35f9c48cec79549c08",
+          "before": "bfaf4e4c08b136a40bb18211c7f4c4d7ea6704ed5156eb9e08cbd9aa3ffe3f3e"
         }
       }
     },
-    "docs/performance/aeldari-foot-warlock-v1008-external-contract.sha256": {
-      "after_sha256": "cf8e9008bf4f4e6a60f5a5e117bacec4a6c40558532398fd05909e0758097216",
+    "docs/performance/current/trigger-history-refresh/external_contract_source_reuse.json": {
+      "after_sha256": "acc13dadc94b64996497a6b47877555b742cbe941f3011a7cdbfd480e3496943",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "cf8e9008bf4f4e6a60f5a5e117bacec4a6c40558532398fd05909e0758097216",
+          "after": "acc13dadc94b64996497a6b47877555b742cbe941f3011a7cdbfd480e3496943",
           "before": null
         }
       }
     },
-    "docs/performance/current/aeldari-foot-warlock-v1008/external_contract_source_reuse.json": {
-      "after_sha256": "98e096ca12d8ec82ba3b88964005865267314e7d66fa9d03cda71fdb4bbc3580",
+    "docs/performance/current/trigger-history-refresh/fight.json": {
+      "after_sha256": "1b5b2ed2c42e1e15b1d32445293a82ba7d27518554439797199c9ea353c978e8",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "98e096ca12d8ec82ba3b88964005865267314e7d66fa9d03cda71fdb4bbc3580",
+          "after": "1b5b2ed2c42e1e15b1d32445293a82ba7d27518554439797199c9ea353c978e8",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/trigger-history-refresh/objective_control.json": {
+      "after_sha256": "7e616976cd728bd7bb9dd04fb4800c4848216589b4fc3c0262530eea81eac7a6",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "7e616976cd728bd7bb9dd04fb4800c4848216589b4fc3c0262530eea81eac7a6",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/trigger-history-refresh/reconstruction.json": {
+      "after_sha256": "9f4144d97af4bbf588b9c803a2a09c13f9f68c6a611b53d64d3e91c0a415825d",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "9f4144d97af4bbf588b9c803a2a09c13f9f68c6a611b53d64d3e91c0a415825d",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "3f905613f89ec126a7d043c7d050bc2cf23321c759b2562cd6fec08ac43d67b2",
-      "before_sha256": "938c8cae375a4d45f4cbce26c7628bd381a1746604083687c81e90fd2ef89121",
+      "after_sha256": "a0ccf3a7b2d8c56ea8d6e87267f7a8bb0a663051a87da2b389efc41e9cc41ca5",
+      "before_sha256": "3f905613f89ec126a7d043c7d050bc2cf23321c759b2562cd6fec08ac43d67b2",
       "owners": {
         "@document": {
-          "after": "3f905613f89ec126a7d043c7d050bc2cf23321c759b2562cd6fec08ac43d67b2",
-          "before": "938c8cae375a4d45f4cbce26c7628bd381a1746604083687c81e90fd2ef89121"
+          "after": "a0ccf3a7b2d8c56ea8d6e87267f7a8bb0a663051a87da2b389efc41e9cc41ca5",
+          "before": "3f905613f89ec126a7d043c7d050bc2cf23321c759b2562cd6fec08ac43d67b2"
+        }
+      }
+    },
+    "docs/performance/trigger-history-refresh-external-contract.sha256": {
+      "after_sha256": "a462c742f2a7930fa300cd15914d68f80ed1f1485db608fa2a8174205bbb3d54",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "a462c742f2a7930fa300cd15914d68f80ed1f1485db608fa2a8174205bbb3d54",
+          "before": null
         }
       }
     },
     "scripts/live_behavioral_shards.py": {
-      "after_sha256": "e94fea54774812c6e76647856a54f04a57a48d4c621c79cc0c40fbb798fb255d",
-      "before_sha256": "b21be8ca5c6501d30f3d2ff31589acf01d4f2e851e6febe5f876e157b11009ba",
+      "after_sha256": "ab2dda8bbf508303945b5ca7339d9ca909967b53baa5187da197a6ae4b7c1619",
+      "before_sha256": "e94fea54774812c6e76647856a54f04a57a48d4c621c79cc0c40fbb798fb255d",
       "owners": {
         "_final_assignments": {
-          "after": "7240ee12f64e5c7ef3d6dbfb6bbe7f1414217cba40ae550154f802209c2dad46",
-          "before": "edfc68a4816fb1d9c1a6babf7561a6ad74f27d937b0f1d843410b0dd79a92e2d"
+          "after": "060c4e74f646808f6ebc81b3edd87f36b5ac4281d6e317344430fceacd3dd0b8",
+          "before": "7240ee12f64e5c7ef3d6dbfb6bbe7f1414217cba40ae550154f802209c2dad46"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "7b252d117a98b485a096bb39f658069c50bd664c40e7f4a6d1673879cf88f2d0",
-      "before_sha256": "9241bf467377abb966354cb0a9aa33b261694e52b346b8f0304b9edf3dc6595c",
+      "after_sha256": "12a04fa895d9898a0bf50d063d23a0118e0952fda5733bc6c84243070ea289c7",
+      "before_sha256": "7b252d117a98b485a096bb39f658069c50bd664c40e7f4a6d1673879cf88f2d0",
       "owners": {
         "@document": {
-          "after": "7b252d117a98b485a096bb39f658069c50bd664c40e7f4a6d1673879cf88f2d0",
-          "before": "9241bf467377abb966354cb0a9aa33b261694e52b346b8f0304b9edf3dc6595c"
+          "after": "12a04fa895d9898a0bf50d063d23a0118e0952fda5733bc6c84243070ea289c7",
+          "before": "7b252d117a98b485a096bb39f658069c50bd664c40e7f4a6d1673879cf88f2d0"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_foot_warlock_v1008.py": {
-      "after_sha256": "093946eba6fe30543ec830881369b6344e80ffd508484a30e3faa8b3f2ae6c48",
-      "before_sha256": null,
+    "src/warhammer40k_core/engine/battle_round_flow.py": {
+      "after_sha256": "fbfa9b201144691a8424b5dfcc6855d8e86f6dd2a1c5e9808ca9bd1b25f1ea9c",
+      "before_sha256": "5a373659f75fbc962368885d6346f7a12ee98ece536ceec791f820db4ab983f6",
+      "owners": {
+        "BattleRoundFlow.advance": {
+          "after": "f6f8fd99a214552e0641713d3fb2a827dbe40a71ce1a47d8043662b6a2048dfb",
+          "before": "55a567b5858db6207ffe0cb9864549e9aeb12616963016de4d3a660aca993988"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/model_destruction_triggers.py": {
+      "after_sha256": "72142703039ad68c85d2b95fd950a5129c7b6265346496b2a2d2aeef47a064da",
+      "before_sha256": "8ae62768a69d6b3388c6704016dd4405e5e138a92a6035d6006b47aa21c444e5",
       "owners": {
         "@module": {
-          "after": "ba59c46737e0510f8d35322888a10f031a8384378703eaf773986d4f797f4f10",
-          "before": null
+          "after": "a88aa3edcfcd4840471d4ab828d913c54221787c9b419663d8f7af9f0f397c1b",
+          "before": "73e826f7267666ce521fdc6f55b42bd3fcdd1c8deb47ad8c64bc15299784240d"
         },
-        "overlay_pack": {
-          "after": "94d3e715173cf48258e59e2aa347c0533539899a62838e733449ce733a254d12",
-          "before": null
+        "advance_model_destruction_triggers": {
+          "after": "da2dcc186c3f267b5687ef27e9d467367c441395bf6b7dc1f7560e2f7cab5cbf",
+          "before": "85ab422c7b181ed2a164849b0adadad7b27c7b092651192c8d55a9290b9f1ca8"
         },
-        "source_release_manifest": {
-          "after": "71d43be633c3a57d743a04cfcc43d031ed410a737988114f1e53ed1db2e51ff0",
-          "before": null
+        "record_model_destruction_occurrences": {
+          "after": "23ababf5abd55df2e2ab81288aac2e7f1d206c3c697cbeba7db2ead276a1c882",
+          "before": "05dc0630c2f7a4f4099cb8ae5a8e6b421412de99e33ead407c8196841cecbf20"
+        },
+        "validate_model_destruction_observations": {
+          "after": "ffdf1e880a87df25a415758cadd5085eee434e580eac9e0fb2bd4a13ff10a43a",
+          "before": "f5a71e301d79a23e9c5157d3a5ea8b192b9b8950e64ede5f59f3c08386db739f"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/foot-warlock-overlay.json": {
-      "after_sha256": "b781b6af1633851b4021ef74dfae29b4facb7835490ba961a41694506e2b841a",
-      "before_sha256": null,
+    "src/warhammer40k_core/engine/rule_trigger_runtime.py": {
+      "after_sha256": "0fc3bedcaaf8be5e85347fd60dc97534d4bece0fdf642dae7bab29d99f0a07f2",
+      "before_sha256": "5a32cdc2532756d85c2f7e7ec85af156b5bbd764012ff9614982810957ad9bf3",
       "owners": {
-        "@document": {
-          "after": "b781b6af1633851b4021ef74dfae29b4facb7835490ba961a41694506e2b841a",
+        "@module": {
+          "after": "8235896ff02363a128b884d71ce81ce5e2403e32493cae8298e7474dbba5a570",
+          "before": "f36c72d62e981bc08f19cf5a7995b32cf9a6e2340bc3de60805dd9b2c5fa66ee"
+        },
+        "_record_loaded_destructions": {
+          "after": "4d829d401b5eddda7589b03373192d87068df8a37e443e35a354e21439e8c392",
           "before": null
+        },
+        "advance_rule_triggers": {
+          "after": "832dda41733f99f6342f1b4eafb28767b68bde47150eece2ed7110720812fbac",
+          "before": "e66a049a01d7c35708f2acf02dd1f82aa4c4b35841c4eebb23f806ffbe50b810"
+        },
+        "record_loaded_model_destruction_occurrences": {
+          "after": "a3af827e8571a1498f7686084a00157e4f2f6437f974fd83dab56b6a6c6a4db7",
+          "before": "75ad08a5ce25495e1d07de3a2be23fe6c959d746adb92de02a1fc567d0aeddd9"
+        },
+        "validate_rule_trigger_history": {
+          "after": "db5a077fc819900570439dc3a983b91d63026106c44ef06243d18f1ab3ea8044",
+          "before": "8592d4fa996d29d8e7c0adcc5e60791e799aa6e2acf22ef24f16c7fb09889a15"
         }
       }
     },
     "tests/code_quality/test_parallel_pr_validation.py": {
-      "after_sha256": "52eb2ccd8d7f7a80b2c6955911367f6dd9fae1806bc0705b9d41c84efd86314e",
-      "before_sha256": "2a82024bd893654924fe05247b72e1ca70f36f6969ee7d181c141d1f08826e20",
+      "after_sha256": "cef7d5dc5f423a1f6258ce8e46b23ffb2d17faeb79e03489c306bb26febacc7d",
+      "before_sha256": "52eb2ccd8d7f7a80b2c6955911367f6dd9fae1806bc0705b9d41c84efd86314e",
       "owners": {
         "_check_completed_transfers": {
-          "after": "38e4f7e05a977624d94d3b8364eaee2d2726662091ec07655fe6ebf501e3d5e5",
-          "before": "dc417d0b9c9ba5e183d30e1a89112ab5858349d09300c23b15d5ce3c3401e02c"
+          "after": "d5b51465a42f02fa54097aec945c0afc80bffe9ba03117cfd0d774318d698395",
+          "before": "38e4f7e05a977624d94d3b8364eaee2d2726662091ec07655fe6ebf501e3d5e5"
         }
       }
     },
-    "tests/infrastructure/test_foot_warlock_v1008_source_overlay.py": {
-      "after_sha256": "203a241b813324bb4a5f2bf1c8db8b1b2d505303692e29c30c599e0cab8d2400",
+    "tests/infrastructure/decisions/unit/test_trigger_history_refresh.py": {
+      "after_sha256": "77c4fdb0f22efa001a33d642504201fef1674a8be5d8645e17b949c89040b258",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "8792aa5fd678787a8fdfda09d5c43fce366b9288a4ded82da469d37f20bec4fc",
+          "after": "eda67216d0a2e51786d3e217226b14787e92fe8469b79dc7096df907cecb23ff",
           "before": null
         },
-        "test_selected_source_updates_only_two_pinned_foot_warlock_rows": {
-          "after": "9b395456b27e1b4e8c32c7f76d9813e24f6aacc0d29c4a62ea1d408745547f83",
+        "test_trigger_history_refreshes_between_advances_and_after_nested_mutation": {
+          "after": "ab2a48a8ddc798f708c40644e57edb9651697c9e2b9ffd0be2683d7b850c9887",
           "before": null
-        }
-      }
-    },
-    "tools/ability_support_sources.py": {
-      "after_sha256": "a0e920f0b672e07e4a1d070bb73488ab72c302d4a0df676d4ede9a711c637bc7",
-      "before_sha256": "973fb5964bacc4e2d4bc2dbdb0f2d218406674f0cbca05e65e1055fedafa96f7",
-      "owners": {
-        "@module": {
-          "after": "016cf5e97a405989e7ec4c68f528c196f6071e3ba6280b28942e24d00aa1bbf5",
-          "before": "af64734884857792a2bbc3b131a9a2f1fbfccaf7962ee9e9e237e9ef9cfce5f6"
-        },
-        "ability_support_index_inputs": {
-          "after": "86b596397cf1d080ae34f088067482038bd3f87b59d8a8b9500d91da542e754f",
-          "before": "718646ddcee016ca2536cd83c7c0ef30bba5f7014bc7ff8a9520e9436d493b66"
-        },
-        "load_ability_support_sources": {
-          "after": "ac49643c86ab41bc6b029cf760952baefb5d434794aba673ea93c985394a1dcc",
-          "before": "a411c3c3dcedaeae4b4ec98426f34fbe1987c8f4791c4c6735743699bc2d92c7"
         }
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "ec5dda1ae2eca1577b2966bcf8a4fe1f7d0cf5d4efc88c74ff32c98bbf16c52e",
-      "before_sha256": "3145b7cbec5ac109e18dddf42eea8530b5fbb3910c543672f162dac4aa930813",
+      "after_sha256": "6f50b2a1b6b2204f163dc7fca1101b1428cd393410802845a7df021c270b8fbc",
+      "before_sha256": "ec5dda1ae2eca1577b2966bcf8a4fe1f7d0cf5d4efc88c74ff32c98bbf16c52e",
       "owners": {
         "registered_provenance_text": {
-          "after": "8b97d609911821477d09bd4f330942a73bb2c0740cb3605c54d96fa61af971d9",
-          "before": "e6761601e100b1a53b08aa375e58ac9ff97b478e37562b253b5a0b3917dd0ddf"
+          "after": "72599e3f1c419e4a50ca4450ef4d603cc426ada979bedd41266a8bfbcb0948b0",
+          "before": "8b97d609911821477d09bd4f330942a73bb2c0740cb3605c54d96fa61af971d9"
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/aeldari-foot-warlock-v1008/external_contract_source_reuse.json"
+    "external_contract_source_reuse": "docs/performance/current/trigger-history-refresh/external_contract_source_reuse.json",
+    "fight": "docs/performance/current/trigger-history-refresh/fight.json",
+    "objective_control": "docs/performance/current/trigger-history-refresh/objective_control.json",
+    "reconstruction": "docs/performance/current/trigger-history-refresh/reconstruction.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "6dafad9f90f4dd8b0ef2808c459a5af13aa2f284b2f3e473e056f649e929a759",
+  "operation_map_sha256": "87a46b257617fd269dbfac4ccbf2e39b8e8013b8130d671df01d48abddf73c82",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/behavioral-selector-transfers-v1.json": {
@@ -155,23 +200,39 @@
       "operations": [
         "behavioral-selector-transfers"
       ],
-      "rationale": "Place only previously completed selectors under an exact inventory, grouping, hint and predecessor assignment digest. Keep every case and the independent controller limits.",
+      "rationale": "Bind completed selectors to exact 8491-node layouts for both timing sources.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "Preserve every collected case, fixture grouping, mirror and serial ownership.",
+      "unchanged_work": "All assertions, approval and hard limits, coverage and reporting remain mandatory."
     },
-    "docs/performance/aeldari-foot-warlock-v1008-external-contract.sha256": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for aeldari-foot-warlock-v1008-external-contract.sha256.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/aeldari-foot-warlock-v1008/external_contract_source_reuse.json": {
+    "docs/performance/current/trigger-history-refresh/external_contract_source_reuse.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the matched comparison evidence or its independently verified content pin for external_contract_source_reuse.json.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/trigger-history-refresh/fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the matched comparison evidence or its independently verified content pin for fight.json.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/trigger-history-refresh/objective_control.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the matched comparison evidence or its independently verified content pin for objective_control.json.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/trigger-history-refresh/reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the matched comparison evidence or its independently verified content pin for reconstruction.json.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -186,22 +247,30 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Map the exact loader, resource and focused proof owners while retaining the mandatory external contract selector.",
+      "rationale": "Register the six changed destruction and trigger dispatch owners and regression test owners with fight and reconstruction comparisons.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
-      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
+      "source_obligation": "Preserve all destruction observations, eligibility, event ordering and decision authority.",
+      "unchanged_work": "Exact replay, nested event integrity, validation and mutation checks remain mandatory."
+    },
+    "docs/performance/trigger-history-refresh-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the matched comparison evidence or its independently verified content pin for trigger-history-refresh-external-contract.sha256.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "scripts/live_behavioral_shards.py": {
       "category": "measured_workload",
       "operations": [
         "canonical-deployment-behavioral-shard-selectors"
       ],
-      "rationale": "Place only previously completed selectors under an exact inventory, grouping, hint and predecessor assignment digest. Keep every case and the independent controller limits.",
+      "rationale": "Bind completed selectors to exact 8491-node layouts for both timing sources.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "Preserve every collected case, fixture grouping, mirror and serial ownership.",
+      "unchanged_work": "All assertions, approval and hard limits, coverage and reporting remain mandatory."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -210,76 +279,91 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Refresh the generated runtime identity for the frozen Foot Warlock source admission.",
+      "rationale": "Recompute the build identity from the current runtime sources.",
       "selected_families": [],
-      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
-      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
+      "source_obligation": "Preserve all destruction observations, eligibility, event ordering and decision authority.",
+      "unchanged_work": "Exact replay, nested event integrity, validation and mutation checks remain mandatory."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_foot_warlock_v1008.py": {
-      "category": "rule_semantics",
+    "src/warhammer40k_core/engine/battle_round_flow.py": {
+      "category": "algorithm_or_search",
       "operations": [
-        "foot-warlock-v1008-overlay-loader-integrity"
+        "phase-rule-branch"
       ],
-      "rationale": "Load the approved pinned Foot Warlock overlay with the inherited historical source-package authority.",
-      "selected_families": [],
-      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
-      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
+      "rationale": "Reuse history within a single read-only dispatch step. Reconstruct after recording callbacks and before subsequent iterations.",
+      "selected_families": [
+        "fight",
+        "reconstruction"
+      ],
+      "source_obligation": "Preserve all destruction observations, eligibility, event ordering and decision authority.",
+      "unchanged_work": "Exact replay, nested event integrity, validation and mutation checks remain mandatory."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/foot-warlock-overlay.json": {
-      "category": "rule_semantics",
+    "src/warhammer40k_core/engine/model_destruction_triggers.py": {
+      "category": "algorithm_or_search",
       "operations": [
-        "foot-warlock-v1008-overlay-resource-integrity"
+        "blood-offering-destruction-occurrence",
+        "skulls-attack-casualty-and-return-authority",
+        "trigger-history-refresh-destruction"
       ],
-      "rationale": "Retain the reviewed Foot Warlock overlay resource with exact scoped source operations.",
-      "selected_families": [],
-      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
-      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
+      "rationale": "Reuse history within a single read-only dispatch step. Reconstruct after recording callbacks and before subsequent iterations.",
+      "selected_families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "source_obligation": "Preserve all destruction observations, eligibility, event ordering and decision authority.",
+      "unchanged_work": "Exact replay, nested event integrity, validation and mutation checks remain mandatory."
+    },
+    "src/warhammer40k_core/engine/rule_trigger_runtime.py": {
+      "category": "algorithm_or_search",
+      "operations": [
+        "attack-reroll-casualty-order",
+        "december-trigger-history",
+        "skulls-attack-casualty-and-return-authority",
+        "trigger-history-refresh-dispatch"
+      ],
+      "rationale": "Reuse history within a single read-only dispatch step. Reconstruct after recording callbacks and before subsequent iterations.",
+      "selected_families": [
+        "fight",
+        "reconstruction"
+      ],
+      "source_obligation": "Preserve all destruction observations, eligibility, event ordering and decision authority.",
+      "unchanged_work": "Exact replay, nested event integrity, validation and mutation checks remain mandatory."
     },
     "tests/code_quality/test_parallel_pr_validation.py": {
       "category": "measured_workload",
       "operations": [
         "canonical-deployment-behavioral-shard-selectors"
       ],
-      "rationale": "Place only previously completed selectors under an exact inventory, grouping, hint and predecessor assignment digest. Keep every case and the independent controller limits.",
+      "rationale": "Bind completed selectors to exact 8491-node layouts for both timing sources.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "Preserve every collected case, fixture grouping, mirror and serial ownership.",
+      "unchanged_work": "All assertions, approval and hard limits, coverage and reporting remain mandatory."
     },
-    "tests/infrastructure/test_foot_warlock_v1008_source_overlay.py": {
-      "category": "rule_semantics",
+    "tests/infrastructure/decisions/unit/test_trigger_history_refresh.py": {
+      "category": "measured_workload",
       "operations": [
-        "foot-warlock-v1008-selected-source-integrity"
+        "trigger-history-refresh-controls"
       ],
-      "rationale": "Cover exact two-row source replacement and verify surrounding selected source behavior.",
-      "selected_families": [],
-      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
-      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
-    },
-    "tools/ability_support_sources.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "qualification40-exact-b0712fa66a9cc38e",
-        "supported-vyper-source-title-binding"
-      ],
-      "rationale": "Wire the exact approved Foot Warlock source into the existing selected-source loader and inventory.",
+      "rationale": "Require exact refresh across nested payload changes, repeated advancement and independent event restoration.",
       "selected_families": [
-        "external_contract_source_reuse"
+        "fight",
+        "reconstruction"
       ],
-      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
-      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
+      "source_obligation": "Preserve all destruction observations, eligibility, event ordering and decision authority.",
+      "unchanged_work": "Exact replay, nested event integrity, validation and mutation checks remain mandatory."
     },
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
       "operations": [
         "registered-source-provenance-projection"
       ],
-      "rationale": "Register the exact current Foot Warlock report and its separate byte pin using the existing strict scanner path.",
+      "rationale": "Bind the trigger history comparison report to its own exact SHA-256 pin via the existing source scanner.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The reviewed December v1008 Foot Warlock overlay binds only the two pinned Foot Warlock source rows with inherited source-package identity.",
-      "unchanged_work": "The candidate does not alter unrelated faction sources, geometry, benchmark driver, performance budgets, or skip policy."
+      "source_obligation": "Validate all historical source snapshots and the complete comparison binding.",
+      "unchanged_work": "Preserve the source scanner, comparison requirements and timing budgets."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0358829a53631380d50791ff3991c6c8db8a2d410900234e55844f171cab9b08"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:59616887e8acdcc58fc5138857083ef771d78f7f4323fcf4987b486d320ae82b"
 }

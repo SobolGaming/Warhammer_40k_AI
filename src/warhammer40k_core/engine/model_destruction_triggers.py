@@ -17,6 +17,7 @@ from warhammer40k_core.engine.model_destruction_primary_events import (
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.rule_trigger_state import (
     RuleTrigger,
+    RuleTriggerHistory,
     RuleTriggerKind,
     complete_rule_trigger,
     observe_rule_trigger,
@@ -178,8 +179,10 @@ def _destroyed_unit_context(
 
 def record_model_destruction_occurrences(
     *, state: GameState, decisions: DecisionController, registry: UnitDestroyedHookRegistry
-) -> None:
+) -> RuleTriggerHistory | None:
+    """Return the validated history only when no occurrence handlers ran."""
     history = rule_trigger_history(decisions)
+    unchanged: RuleTriggerHistory | None = history
     recorded = recorded_model_destruction_occurrences(decisions)
     for trigger in history.observed:
         if trigger.kind is not RuleTriggerKind.MODEL_DESTRUCTION or trigger.trigger_id in recorded:
@@ -216,6 +219,7 @@ def record_model_destruction_occurrences(
                 if item[0] == event.event_id
             ),
         )
+        unchanged = None
         registry.record_model_occurrence(
             ModelDestroyedContext(
                 state=state,
@@ -227,6 +231,7 @@ def record_model_destruction_occurrences(
         if context is not None:
             registry.record_occurrence(context)
         decisions.event_log.append(OCCURRENCE_RECORDED_EVENT, {"trigger_id": trigger.trigger_id})
+    return unchanged
 
 
 def model_destruction_sequencing_authority(
@@ -369,10 +374,13 @@ def resolve_model_destruction_trigger(
 def advance_model_destruction_triggers(
     *, state: GameState, decisions: DecisionController, registry: UnitDestroyedHookRegistry
 ) -> LifecycleStatus | None:
-    record_model_destruction_occurrences(state=state, decisions=decisions, registry=registry)
+    history = record_model_destruction_occurrences(
+        state=state, decisions=decisions, registry=registry
+    )
     if decisions.queue.pending_requests:
         return None
-    while ready := rule_trigger_history(decisions).ready():
+    while ready := (history if history is not None else rule_trigger_history(decisions)).ready():
+        history = None
         if ready[0].kind is not RuleTriggerKind.MODEL_DESTRUCTION:
             return None
         status = resolve_model_destruction_trigger(
@@ -410,7 +418,7 @@ def recorded_model_destruction_occurrences(decisions: DecisionController) -> tup
 
 def validate_model_destruction_observations(
     *, state: GameState, decisions: DecisionController
-) -> None:
+) -> RuleTriggerHistory:
     history = rule_trigger_history(decisions)
     triggers = tuple(
         trigger for trigger in history.observed if trigger.kind is RuleTriggerKind.MODEL_DESTRUCTION
@@ -429,3 +437,4 @@ def validate_model_destruction_observations(
             "Model destruction source events require exact trigger observations."
         )
     recorded_model_destruction_occurrences(decisions)
+    return history

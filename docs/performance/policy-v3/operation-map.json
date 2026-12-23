@@ -47756,6 +47756,51 @@
       "sensitive": true,
       "mandatory": true
     },
+    "trigger-history-refresh-destruction": {
+      "paths": [
+        "src/warhammer40k_core/engine/model_destruction_triggers.py"
+      ],
+      "owners": [
+        "advance_model_destruction_triggers",
+        "validate_model_destruction_observations"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "trigger-history-refresh-dispatch": {
+      "paths": [
+        "src/warhammer40k_core/engine/rule_trigger_runtime.py"
+      ],
+      "owners": [
+        "_record_loaded_destructions",
+        "advance_rule_triggers"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "trigger-history-refresh-controls": {
+      "paths": [
+        "tests/infrastructure/decisions/unit/test_trigger_history_refresh.py"
+      ],
+      "owners": [
+        "@module",
+        "test_trigger_history_refreshes_between_advances_and_after_nested_mutation"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
     "december-trigger-history": {
       "paths": [
         "src/warhammer40k_core/engine/rule_trigger_runtime.py"

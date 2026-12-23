@@ -46,6 +46,7 @@ from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.rule_trigger_state import (
     RuleTrigger,
+    RuleTriggerHistory,
     RuleTriggerKind,
     rule_trigger_history,
 )
@@ -73,14 +74,15 @@ def advance_rule_triggers(
     if destruction_status is not None:
         return destruction_status
 
-    record_loaded_model_destruction_occurrences(
+    history = _record_loaded_destructions(
         state=state,
         decisions=decisions,
         runtime_bundle_provider=runtime_bundle_provider,
     )
     if decisions.queue.pending_requests:
         return None
-    while ready := rule_trigger_history(decisions).ready():
+    while ready := (history if history is not None else rule_trigger_history(decisions)).ready():
+        history = None
         trigger = ready[0]
         if _internal_action_in_progress(state, trigger):
             return None
@@ -148,8 +150,7 @@ def validate_rule_trigger_history(
         validate_model_destruction_observations,
     )
 
-    validate_model_destruction_observations(state=state, decisions=decisions)
-    history = rule_trigger_history(decisions)
+    history = validate_model_destruction_observations(state=state, decisions=decisions)
     from warhammer40k_core.engine.command_battle_shock_batch_history import (
         validate_command_test_batches,
     )
@@ -401,20 +402,36 @@ def record_loaded_model_destruction_occurrences(
     decisions: DecisionController,
     runtime_bundle_provider: Callable[[], RuntimeContentBundle],
 ) -> bool:
+    return (
+        _record_loaded_destructions(
+            state=state, decisions=decisions, runtime_bundle_provider=runtime_bundle_provider
+        )
+        is None
+    )
+
+
+def _record_loaded_destructions(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    runtime_bundle_provider: Callable[[], RuntimeContentBundle],
+) -> RuleTriggerHistory | None:
+    """A lazy registry lookup can run code, so never reuse history across it."""
     from warhammer40k_core.engine.model_destruction_triggers import (
         record_model_destruction_occurrences,
         recorded_model_destruction_occurrences,
     )
 
     recorded = set(recorded_model_destruction_occurrences(decisions))
+    history = rule_trigger_history(decisions)
     if any(
         trigger.kind is RuleTriggerKind.MODEL_DESTRUCTION and trigger.trigger_id not in recorded
-        for trigger in rule_trigger_history(decisions).observed
+        for trigger in history.observed
     ):
         record_model_destruction_occurrences(
             state=state,
             decisions=decisions,
             registry=runtime_bundle_provider().unit_destroyed_hook_registry,
         )
-        return True
-    return False
+        return None
+    return history
