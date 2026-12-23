@@ -8,6 +8,7 @@ from tests.factions.world_eaters.cult_of_blood_battle_smoke import SETUP, assert
 from tests.factions.world_eaters.gameplay_helpers import events
 from tests.factions.world_eaters.vehicle_zerkers import config_for_vehicles
 from tests.factions.world_eaters.world_eaters_helpers import _runtime_content_bundle
+from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.phase13b_shooting_declaration_helpers import _proposal_from_request
 from tests.psychic_modifier_helpers import pending_request
 
@@ -35,17 +36,23 @@ from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12 as prices
 
 LORD = "vehicles-a:khorne-lord-of-skulls"
+RAIDER = "vehicles-a:chaos-land-raider"
+LASCANNON = "000002634:soulshatter-lascannon:standard"
 TARGET = "vehicles-b:angron"
 PROFILE = "000002642:skullhurler:standard"
 LAYOUT = "purge-the-foe-vs-purge-the-foe-layout-3"
 SOURCE = "faction-app:world-eaters:datasheet:khorne-lord-of-skulls"
 
 
-def _config() -> GameConfig:
+def _config(*, raider: bool = False) -> GameConfig:
     cfg = config_for_vehicles()
     requests: list[ArmyMusterRequest] = []
     for army in cfg.army_muster_requests:
-        ids = ("angron", "khorne-lord-of-skulls") if army.player_id == "player-a" else ("angron",)
+        heavy = "chaos-land-raider" if raider else "khorne-lord-of-skulls"
+        ids = ("angron", heavy) if army.player_id == "player-a" else ("angron",)
+        grants = tuple(
+            g for g in army.enhancement_assignments if raider and g.target_unit_selection_id in ids
+        )
         requests.append(
             replace(
                 army,
@@ -54,9 +61,16 @@ def _config() -> GameConfig:
                 ),
                 unit_points=tuple(u for u in army.unit_points if u.unit_selection_id in ids),
                 attachment_declarations=(),
-                enhancement_assignments=(),
-                enhancement_point_values=(),
-                detachment_selection=replace(army.detachment_selection, enhancement_ids=()),
+                enhancement_assignments=grants,
+                enhancement_point_values=tuple(
+                    p
+                    for p in army.enhancement_point_values
+                    if raider and p.target_unit_selection_id in ids
+                ),
+                detachment_selection=replace(
+                    army.detachment_selection,
+                    enhancement_ids=tuple(g.enhancement_id for g in grants),
+                ),
             )
         )
     return replace(
@@ -75,12 +89,17 @@ def _config() -> GameConfig:
 
 
 def _pose(index: int, player: str, model: str) -> Pose:
+    if model.startswith(RAIDER + ":"):
+        # The sponsons extend beyond the chassis. Keep both inside the zone.
+        return Pose.at(3.5, 57, facing_degrees=180)
     if model.startswith(LORD + ":"):
         return Pose.at(6.6, 57.4)
     return Pose.at(2.5, 3) if player == "player-a" else Pose.at(38.75, 58)
 
 
-def _reach(session: LocalGameSession, *, setup: bool) -> None:
+def _reach(session: LocalGameSession, *, setup: bool, raider: bool = False) -> None:
+    attacker = RAIDER if raider else LORD
+    profile = LASCANNON if raider else PROFILE
     state = session.lifecycle.state
     assert state is not None
     choices = ContinuationChoices()
@@ -105,14 +124,34 @@ def _reach(session: LocalGameSession, *, setup: bool) -> None:
         elif family == "submit_stratagem_target_proposal":
             payload = choices.generate_payload(request=request)
         elif family == "select_shooting_unit":
-            assert LORD in ids
-            option = LORD
+            assert attacker in ids
+            option = attacker
         elif family == "select_shooting_type":
             option = "normal"
         elif family == "submit_shooting_declaration":
             proposal = _proposal_from_request(
-                request=request, target_unit_id=TARGET, weapon_profile_id=PROFILE
+                request=request, target_unit_id=TARGET, weapon_profile_id=profile
             )
+            if raider:
+                assert isinstance(request.payload, dict)
+                context = request.payload["proposal_request"]
+                assert isinstance(context, dict)
+                available = context["available_weapons"]
+                assert isinstance(available, list)
+                copies: list[str] = []
+                for row in available:
+                    assert isinstance(row, dict)
+                    if row["weapon_profile_id"] == LASCANNON:
+                        instance = row["weapon_instance_id"]
+                        assert isinstance(instance, str)
+                        assert instance
+                        copies.append(instance)
+                assert len(copies) == len(set(copies)) == 2
+                (weapon,) = proposal.declarations
+                assert weapon.weapon_instance_id in copies
+                assert proposal.unit_instance_id == RAIDER
+                assert weapon.weapon_profile_id == LASCANNON
+                assert weapon.target_unit_instance_id == TARGET
             payload = validate_json_value(proposal.to_payload())
         else:
             option = choices.choose_option(request=request)
@@ -131,15 +170,15 @@ def _reach(session: LocalGameSession, *, setup: bool) -> None:
     raise AssertionError("No Skullhurler sequence")
 
 
-def _damage(session: LocalGameSession, hp: int) -> None:
+def _damage(session: LocalGameSession, hp: int, *, unit_id: str = LORD) -> None:
     state = session.lifecycle.state
     assert state is not None
     assert state.current_battle_phase is not None
-    (m,) = state.army_definitions[0].source_unit_by_id(LORD).own_models
+    (m,) = state.army_definitions[0].source_unit_by_id(unit_id).own_models
     apply_direct_mortal_wounds_to_unit(
         state=state,
         decisions=session.lifecycle.decision_controller,
-        application_id=f"fixture:prior-damage:{LORD}:{hp}",
+        application_id=f"fixture:prior-damage:{unit_id}:{hp}",
         source_rule_id="fixture:prior-damage",
         source_context={"source_kind": "fixture_preexisting_casualties"},
         destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
@@ -151,10 +190,10 @@ def _damage(session: LocalGameSession, hp: int) -> None:
             action_phase=state.current_battle_phase,
             source_step="fixture_preexisting_casualties",
         ),
-        target_unit_instance_id=LORD,
+        target_unit_instance_id=unit_id,
         mortal_wounds=m.current_wounds - hp,
     )
-    assert state.army_definitions[0].source_unit_by_id(LORD).own_models[0].current_wounds == hp
+    assert state.army_definitions[0].source_unit_by_id(unit_id).own_models[0].current_wounds == hp
 
 
 def _check_threshold(session: LocalGameSession, *, hp: int, delta: int) -> None:
@@ -293,3 +332,99 @@ def test_lord_of_skulls_damaged_control_and_skullhurler() -> None:
     _check_threshold(damaged, hp=1, delta=-1)
     _volley(session, oc=8, hit=0)
     assert_exact_replay(session)
+
+
+def test_land_raider_damaged_soulshatter_with_murder_forged_entity() -> None:
+    source = "faction-app:world-eaters:datasheet:chaos-land-raider"
+    (card,) = (c for c in prices.vehicle_audit().observations if c.source_id == source)
+    assert card.app_version == "1008"
+    assert card.capture_sha256 == "c4105c4d299e7136137f65d4543c2d0a78a95e457dc04b70ae32a33861193b91"
+    assert (
+        "While this model has 1-5 wounds remaining, each time this model makes an attack, "
+        "subtract 1 from the Hit roll." in card.operative_text
+    )
+    assert 'Soulshatter lascannon\nRAPID FIRE 2\n48"\n2\n4+\n12\n-3\nD6+1' in card.operative_text
+    cfg = _config(raider=True)
+    # Isolate the Hit threshold on an open component board. The stock
+    # vehicle and separate damage checkpoints retain their physical models.
+    assert cfg.mission_setup is not None
+    cfg = replace(
+        cfg,
+        mission_setup=replace(
+            cfg.mission_setup,
+            battlefield_layout_id=None,
+            terrain_layout_id="raider-open",
+            deployment_map_id="raider-open",
+            terrain_features=(),
+            terrain_areas=(),
+            objective_terrain_areas=(),
+        ),
+    )
+    assert cfg.army_catalog is not None
+    (effect,) = cfg.army_catalog.datasheet_by_id("000002634").damaged_effects
+    assert effect.effect_kind.value == "hit_roll_modifier"
+    assert effect.source_id == source
+    assert (effect.wounds_min, effect.wounds_max, effect.modifier) == (1, 5, -1)
+    session = LocalGameSession()
+    session.start(cfg)
+    _reach(session, setup=True, raider=True)
+    state = session.lifecycle.state
+    assert state is not None
+    army = state.army_definitions[0]
+    (line,) = (u for u in army.unit_points if u.unit_selection_id == "chaos-land-raider")
+    assert "COSTS\n1 model\n200 pts" in card.operative_text
+    assert line.points == 200
+    (grant,) = army.enhancement_assignments
+    (cost,) = army.enhancement_point_values
+    assert line.points + cost.points == 215
+    assert grant.enhancement_id == cost.enhancement_id == "murder-forged-entity"
+    assert grant.target_unit_selection_id == cost.target_unit_selection_id == "chaos-land-raider"
+    assert (grant.model_profile_id, grant.model_index, cost.points) == (
+        "000002634:chaos-land-raider",
+        1,
+        15,
+    )
+    vehicle = army.unit_by_id(RAIDER)
+    assert {"FRAME", "DAEMON"}.issubset(vehicle.keywords)
+    (model,) = vehicle.own_models
+    assert model.current_wounds == 16
+    assert model.wargear_ids.count("000002634:soulshatter-lascannon") == 2
+
+    # Each continuation starts after independent prior damage to the same stock model.
+    for hp, penalty in ((1, -1), (5, -1), (6, 0)):
+        fork = session.fork()
+        _damage(fork, hp, unit_id=RAIDER)
+        game = session_from_casualty_checkpoint(fork.lifecycle)
+        _reach(game, setup=False, raider=True)
+        (completion,) = events(game, "attack_sequence_completion_state_recorded")
+        sequence_id = completion["sequence_id"]
+        assert isinstance(sequence_id, str)
+        sequence = completed_attack_sequence(
+            event_records=game.lifecycle.decision_controller.event_log.records,
+            sequence_id=sequence_id,
+        )
+        assert sequence.source_phase is BattlePhase.SHOOTING
+        assert sequence.attacking_unit_instance_id == RAIDER
+        (pool,) = sequence.attack_pools
+        assert pool.attacker_model_instance_id == model.model_instance_id
+        assert pool.weapon_profile_id == LASCANNON
+        assert pool.target_unit_instance_id == TARGET
+        # Only one of the two issued weapons fires, beyond half range.
+        assert pool.attacks == 2
+        skill = 4 + int("core-rules:benefit-of-cover" in pool.targeting_rule_ids)
+        hits = [row for row in events(game, "attack_sequence_step") if row["step"] == "hit"]
+        assert len(hits) == pool.attacks
+        for row in hits:
+            assert row["sequence_id"] == sequence_id
+            data = row["payload"]
+            assert isinstance(data, dict)
+            assert data["weapon_profile_id"] == LASCANNON
+            assert data["target_number"] == skill
+            assert data["modifier"] == data["capped_modifier"] == penalty
+            raw = data["unmodified_roll"]
+            assert isinstance(raw, int)
+            assert 1 <= raw <= 6
+            final = max(1, raw + penalty)
+            assert data["final_roll"] == final
+            assert data["successful"] is (final >= skill)
+        assert_exact_replay(game)

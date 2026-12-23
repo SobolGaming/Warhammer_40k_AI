@@ -9,7 +9,10 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons
     datasheets,
     discordant_disruption,
     epidemius,
+    formless_horror,
     harmonic_alignment,
+    shooting_disruption,
+    tormentbringer,
 )
 
 SHADOW_OF_CHAOS_CATALOG_ABILITY_ID = "000008433"
@@ -17,6 +20,21 @@ SHADOW_OF_CHAOS_CATALOG_ABILITY_ID = "000008433"
 
 def descriptor_consumption_records() -> tuple[CatalogDescriptorConsumptionRecord, ...]:
     return (
+        CatalogDescriptorConsumptionRecord(
+            ability_id=formless_horror.ABILITY,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.pre_attack_target.battle_shock",),
+            runtime_consumer_ids=(formless_horror.TEST.hook,),
+        ),
+        *(
+            CatalogDescriptorConsumptionRecord(
+                ability_id=p.sheet + ":" + p.slug,
+                source_kind=CatalogAbilitySourceKind.DATASHEET,
+                semantic_categories=("datasheet.shooting_start.selected_enemy",),
+                runtime_consumer_ids=(p.hook,),
+            )
+            for p in shooting_disruption.PROFILES
+        ),
         CatalogDescriptorConsumptionRecord(
             ability_id=SHADOW_OF_CHAOS_CATALOG_ABILITY_ID,
             source_kind=CatalogAbilitySourceKind.FACTION,
@@ -28,6 +46,12 @@ def descriptor_consumption_records() -> tuple[CatalogDescriptorConsumptionRecord
             source_kind=CatalogAbilitySourceKind.DATASHEET,
             semantic_categories=("datasheet.leading.command_bodyguard_revival",),
             runtime_consumer_ids=(harmonic_alignment.ABILITY,),
+        ),
+        CatalogDescriptorConsumptionRecord(
+            ability_id=tormentbringer.ABILITY,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.aura.weapon_keyword_grant",),
+            runtime_consumer_ids=(tormentbringer.SOURCE,),
         ),
         CatalogDescriptorConsumptionRecord(
             ability_id=discordant_disruption.ABILITY,

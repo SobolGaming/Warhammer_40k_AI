@@ -97,6 +97,32 @@ def expanded_catalog() -> RosterCatalog:
                 or ability.effect_description not in text
             ):
                 raise SourcePackageArtifactError("Daemon ability does not match the reviewed page.")
+        if sheet.datasheet_id == "000001649":
+            from .chaos_daemons_syllesske_v1008 import bind_prince
+
+            sheet = bind_prince(sheet)
+        if sheet.datasheet_id == "000001118":
+            from warhammer40k_core.core.datasheet import CatalogAbilitySupport
+
+            protected = tuple(
+                a for a in sheet.abilities if a.ability_id == "000001118:formless-horror"
+            )
+            if (
+                len(protected) != 1
+                or protected[0].support is not CatalogAbilitySupport.UNSUPPORTED
+                or sha256(protected[0].effect_description.encode()).hexdigest()
+                != "032d8530e092c135042a0f0aa00089a24f4adb9870c72fb5565f10dfaa5209fe"
+            ):
+                raise SourcePackageArtifactError("Reviewed target restriction changed.")
+            sheet = replace(
+                sheet,
+                abilities=tuple(
+                    replace(a, support=CatalogAbilitySupport.DESCRIPTOR_ONLY)
+                    if a == protected[0]
+                    else a
+                    for a in sheet.abilities
+                ),
+            )
         sheets.append(sheet)
         gear.extend(Wargear.from_payload(w) for w in row["wargear"])
         footprints.append(ModelGeometryCatalogRecord.from_payload(row["geometry"]))

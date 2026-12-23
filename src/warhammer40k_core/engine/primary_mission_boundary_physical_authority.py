@@ -14,6 +14,7 @@ from warhammer40k_core.engine.battlefield_state import (
 )
 from warhammer40k_core.engine.battlefield_transition_history import (
     authoritative_battlefield_transition_batch_or_none,
+    validated_materialization_mirror_index,
 )
 from warhammer40k_core.engine.damage_allocation import (
     DamageApplication,
@@ -608,6 +609,14 @@ def _physical_authority_by_model(
     )
     applied_fall_back_transitions: dict[tuple[str, str], BattlefieldTransitionBatch] = {}
     applied_direct_mortal_wound_damage: dict[str, set[DamageApplication]] = {}
+    # A restored prefix may end between creation and its placement receipt.
+    mirror_index: int | None = None
+    if (
+        initial is not None
+        and start_index > 0
+        and event_history[start_index - 1].event_type == "catalog_models_materialized"
+    ):
+        mirror_index = validated_materialization_mirror_index(event_history, start_index - 1)
     for index, event in enumerate(event_records, start_index):
         if creations and index in creations:
             for model_id in creations[index]:
@@ -632,6 +641,13 @@ def _physical_authority_by_model(
                 )
                 applied.add(damage)
         transition = authoritative_battlefield_transition_batch_or_none(event=event)
+        # Single-event queries inventory physical evidence independently. Only
+        # collapse a receipt when this traversal applied its source placement.
+        if event.event_type == "catalog_models_materialized":
+            source_index = event_history.index(event) if len(event_records) == 1 else index
+            mirror_index = validated_materialization_mirror_index(event_history, source_index)
+        elif index == mirror_index:
+            transition = None
         if (embark_move := embark_moves.get(event.event_id)) is not None:
             # Accepted movement is applied before the Embark choice is requested.
             transition = embark_move.transition_at_request

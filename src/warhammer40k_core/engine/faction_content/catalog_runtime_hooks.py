@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
+from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
 from warhammer40k_core.engine.abilities import AbilityCatalogIndex
 from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.attack_sequence_completion_hooks import (
@@ -220,6 +221,7 @@ def attack_sequence_completed_hook_bindings(
     ability_indexes_by_player_id: Mapping[str, AbilityCatalogIndex],
     armies: tuple[ArmyDefinition, ...],
     army_catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...] = (),
 ) -> tuple[AttackSequenceCompletedHookBinding, ...]:
     return (
         *catalog_selected_target_attack_sequence_completed_hook_bindings(
@@ -230,6 +232,7 @@ def attack_sequence_completed_hook_bindings(
             ability_indexes_by_player_id=ability_indexes_by_player_id,
             armies=armies,
             army_catalog=army_catalog,
+            model_geometries=model_geometries,
         ).bindings(),
     )
 

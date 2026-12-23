@@ -6,6 +6,7 @@ import msgspec
 
 from warhammer40k_core.core.deployment_zones import DeploymentZone
 from warhammer40k_core.engine.battlefield_state import BattlefieldScenario
+from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.pose import Pose
@@ -29,7 +30,9 @@ class ArrivalAnchor(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
         )
 
 
-class ArrivalPlacementCondition(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
+class ArrivalPlacementCondition(
+    msgspec.Struct, frozen=True, forbid_unknown_fields=True, omit_defaults=True
+):
     """Whole unit in a zone union OR every model within an eligible anchor's range.
 
     Empty conditions explicitly mean an unconditional grant. Anchor eligibility is
@@ -40,10 +43,18 @@ class ArrivalPlacementCondition(msgspec.Struct, frozen=True, forbid_unknown_fiel
     includes_no_mans_land: bool
     anchors: tuple[ArrivalAnchor, ...]
     anchor_distance_inches: float | None
+    logical_terrain_area_ids: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         import math
 
+        ids = self.logical_terrain_area_ids
+        if (
+            type(ids) is not tuple
+            or any(type(i) is not str or not i or i.strip() != i for i in ids)
+            or tuple(sorted(set(ids))) != ids
+        ):
+            raise GameLifecycleError("Arrival area identities must be nonempty, sorted and unique.")
         if type(self.includes_no_mans_land) is not bool:
             raise GameLifecycleError("Arrival region no-man's-land flag is invalid.")
         if len(set(self.deployment_zone_ids)) != len(self.deployment_zone_ids):
@@ -68,6 +79,7 @@ class ArrivalPlacementCondition(msgspec.Struct, frozen=True, forbid_unknown_fiel
         models: tuple[Model, ...],
         scenario: BattlefieldScenario,
         deployment_zones: tuple[DeploymentZone, ...],
+        mission_setup: MissionSetup | None = None,
     ) -> bool:
         if self == self.unconditional():
             return True
@@ -80,6 +92,17 @@ class ArrivalPlacementCondition(msgspec.Struct, frozen=True, forbid_unknown_fiel
         for zone_id in self.deployment_zone_ids:
             zone_surface = shapely_backend.footprint_for_deployment_zone(zones[zone_id])
             surface = zone_surface if surface is None else surface.union(zone_surface)
+        if self.logical_terrain_area_ids:
+            from warhammer40k_core.engine.mission_terrain import mission_logical_terrain_area_by_id
+
+            if mission_setup is None or mission_setup.deployment_zones != deployment_zones:
+                raise GameLifecycleError("Arrival areas require matching mission geometry.")
+            for identifier in self.logical_terrain_area_ids:
+                area = mission_logical_terrain_area_by_id(
+                    mission_setup, logical_terrain_area_id=identifier
+                )
+                region = shapely_backend.footprint_for_polygon_union(area.footprint_polygons())
+                surface = region if surface is None else surface.union(region)
         if self.includes_no_mans_land:
             battlefield = scenario.battlefield_state
             no_mans_land = shapely_backend.footprint_for_no_mans_land(

@@ -12,6 +12,7 @@ from warhammer40k_core.engine.ingress_placement_restrictions import (
     IngressPlacementRestrictions,
     inherited_disembark_violations,
 )
+from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
 from warhammer40k_core.engine.transports import (
@@ -43,6 +44,7 @@ def resolve_disembark(
     ingress_restrictions: IngressPlacementRestrictions | None = None,
     enemy_deployment_zones: tuple[DeploymentZone, ...] | None = None,
     deployment_zones: tuple[DeploymentZone, ...] | None = None,
+    mission_setup: MissionSetup | None = None,
     ingress_rules_unit_placement: RulesUnitPlacement | None = None,
 ) -> DisembarkResolution:
     if selection.disembark_mode is DisembarkModeKind.COMBAT_DISEMBARK:
@@ -75,6 +77,7 @@ def resolve_disembark(
         scenario=scenario,
         enemy_deployment_zones=enemy_deployment_zones,
         deployment_zones=deployment_zones,
+        mission_setup=mission_setup,
         ingress_rules_unit_placement=ingress_rules_unit_placement,
     )
     if not violations:

@@ -136,6 +136,7 @@ from warhammer40k_core.engine.catalog_rule_consumption import (
     catalog_rule_record_source_matches_unit,
 )
 from warhammer40k_core.engine.catalog_scoped_attack_rerolls import (
+    is_melee_attack_reroll,
     scoped_attack_reroll,
     scoped_attack_reroll_bindings,
 )
@@ -1003,6 +1004,7 @@ class CatalogDatasheetRuleRuntime:
                 or (descriptor.phase is not None and context.source_phase.value != descriptor.phase)
                 or context.timing_window != context.roll_type
                 or descriptor_roll_type not in descriptor.roll_types
+                or (descriptor.attack_kind == "melee" and not is_melee_attack_reroll(context))
                 or not _source_applies_to_rules_unit(
                     source=source,
                     context_unit_id=context.attacking_unit_instance_id,

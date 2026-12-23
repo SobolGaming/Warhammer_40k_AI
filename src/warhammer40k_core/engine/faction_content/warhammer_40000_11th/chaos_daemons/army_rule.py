@@ -65,7 +65,6 @@ from warhammer40k_core.engine.mortal_wound_model_allocation import (
 )
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlContext,
-    ObjectiveControlRecord,
     ObjectiveControlStatus,
     ObjectiveControlTiming,
     resolve_objective_control,
@@ -494,6 +493,7 @@ def historical_unit_within_shadow_of_chaos(
     daemon_army: ArmyDefinition,
     target: RulesUnitView,
 ) -> bool | None:
+    from . import terrain_shadow
     from .detachments.plague_legion.rule import historical_melancholic_miasma_reaches
     from .detachments.scintillating_legion import impossible_eclipse
 
@@ -502,7 +502,8 @@ def historical_unit_within_shadow_of_chaos(
     if not target_models:
         return False
     if (
-        historical_melancholic_miasma_reaches(context=context, army=daemon_army, enemy=target)
+        terrain_shadow.historical(context, daemon_army, target_models)
+        or historical_melancholic_miasma_reaches(context=context, army=daemon_army, enemy=target)
         or shadow_objective_authority.historical_unit_intersects_owner_deployment(
             context=context, player_id=player_id, target=target, include_retained=True
         )
@@ -1212,18 +1213,7 @@ def shadow_regions_for_player(
     from .detachments.scintillating_legion import impossible_eclipse
 
     additional_regions = impossible_eclipse.live_regions(state, requested_player_id)
-    from warhammer40k_core.engine.fight_opening_objective_control import fight_opening_control
-
-    active_player_id = state.effective_active_player_id()
-    objective_record: ObjectiveControlRecord | None = (
-        fight_opening_control(
-            tuple(state.objective_control_records),
-            battle_round=state.battle_round,
-            active_player_id=active_player_id,
-        )
-        if state.current_battle_phase is BattlePhase.FIGHT and active_player_id is not None
-        else None
-    )
+    objective_record = shadow_objective_authority.live_regional_control(state)
     if objective_record is None:
         objective_state = state
         if battle_shocked_unit_ids is not None:
@@ -1243,6 +1233,10 @@ def shadow_regions_for_player(
             states=tuple(state.sticky_objective_control_states),
             check_expiry=False,
         )
+    elif (
+        state.current_battle_phase is not BattlePhase.FIGHT and battle_shocked_unit_ids is not None
+    ):
+        _validate_identifier_tuple("battle_shocked_unit_ids", battle_shocked_unit_ids)
     return shadow_objective_authority.controlled_live_regions(
         requested_player_id,
         objective_record,
@@ -1346,10 +1340,12 @@ def _unit_within_shadow(
         )
     ):
         return True
+    from . import terrain_shadow
     from .detachments.plague_legion.rule import melancholic_miasma_reaches
 
     return (
-        melancholic_miasma_reaches(
+        terrain_shadow.reaches(state, player_id, unit_instance_id)
+        or melancholic_miasma_reaches(
             state=state, player_id=player_id, enemy_unit_instance_id=unit_instance_id
         )
         or _unit_within_greater_daemon_shadow_aura(

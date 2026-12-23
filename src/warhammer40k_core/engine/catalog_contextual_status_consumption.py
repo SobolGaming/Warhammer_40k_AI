@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.datasheet import CatalogAbilitySupport
 from warhammer40k_core.engine import catalog_fight_start_battle_shock_support as fight_start_shock
+from warhammer40k_core.engine import catalog_leading_wounds
 from warhammer40k_core.engine.catalog_self_hit_thresholds import charged_melee_self_threshold
 from warhammer40k_core.engine.mission_action_battle_shock import (
     ACTION_BATTLE_SHOCK_CONSUMER_ID,
@@ -54,6 +55,7 @@ def registered_hook_ids() -> tuple[str, ...]:
     return (
         ACTION_BATTLE_SHOCK_CONSUMER_ID,
         fight_start_shock.CONSUMER_ID,
+        catalog_leading_wounds.CONSUMER_ID,
         CATALOG_IR_CRITICAL_HIT_THRESHOLD_CONSUMER_ID,
         CATALOG_IR_BATTLE_SHOCK_FAILED_HEAL_CONSUMER_ID,
         CATALOG_IR_BATTLE_SHOCK_FORCED_TEST_CONSUMER_ID,
@@ -71,6 +73,8 @@ def consumer_ids_for_clause(clause: RuleClause) -> tuple[str, ...]:
     if type(clause) is not RuleClause:
         raise GameLifecycleError("Catalog contextual status consumer requires RuleClause values.")
     consumer_ids: set[str] = set()
+    if catalog_leading_wounds.leading_threshold(clause) is not None:
+        consumer_ids.add(catalog_leading_wounds.CONSUMER_ID)
     if clause_grants_action_battle_shock_permission(clause):
         consumer_ids.add(ACTION_BATTLE_SHOCK_CONSUMER_ID)
     if (

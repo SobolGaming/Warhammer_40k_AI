@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from dataclasses import replace
 
+import pytest
+
 from tests.factions.chaos_daemons.december_formation import formation_model_scene, formation_session
 from tests.factions.chaos_daemons.december_game import december_config, events, exact_restore
 from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
@@ -20,6 +22,7 @@ from tests.support.section11_fixtures import begin
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.weapon_profiles import WeaponKeyword
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
+from warhammer40k_core.engine.battle_shock import battle_shock_leadership_target_for_rules_unit
 from warhammer40k_core.engine.catalog_selected_target_effects import (
     SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_DECISION_TYPE as CHOICE,
 )
@@ -33,8 +36,13 @@ from warhammer40k_core.engine.player_army_list import (
     player_army_list_from_json_bytes,
 )
 from warhammer40k_core.engine.replay import ReplayRunner
+from warhammer40k_core.engine.rules_unit_geometry import (
+    placed_alive_geometry_models_for_component_unit,
+    present_geometry_models_for_rules_unit,
+)
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
+from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_sources_v1008 as sources,
@@ -59,7 +67,7 @@ FIREBALL = "000001462:arcane-fireball:1"
 FLAMES = "000002583:coruscating-blue-flames:1"
 
 
-def _config(attached: bool) -> GameConfig:
+def _config(attached: bool, *, syll_leading: bool | None = None) -> GameConfig:
     cfg = december_config()
     assert not cfg.allow_legacy_non_strict_rosters
     entries = (
@@ -78,7 +86,11 @@ def _config(attached: bool) -> GameConfig:
         pid = cfg.player_ids[idx]
         aid = f"storm-{idx}"
         units: list[PlayerArmyListUnitPayload] = []
-        for key, did, pts in items:
+        roster = list(items)
+        if idx == 1 and syll_leading is not None:
+            det, disp = "daemonic-incursion", "take-and-hold"
+            roster[0] = ("syll", "000001649", 120)
+        for key, did, pts in roster:
             ds = cfg.army_catalog.datasheet_by_id(did)
             units.append(
                 {
@@ -105,6 +117,8 @@ def _config(attached: bool) -> GameConfig:
                 {"bodyguard_unit_selection_id": "guard", "source_unit_selection_id": "leader"}
             ]
             if attached and not idx
+            else [{"bodyguard_unit_selection_id": "infantry", "source_unit_selection_id": "syll"}]
+            if idx == 1 and syll_leading
             else [],
             "detachment_selection": {
                 "detachment_ids": [det],
@@ -129,11 +143,33 @@ def _config(attached: bool) -> GameConfig:
                 player_id=pid,
             )
         )
+    if syll_leading is not None:
+        # Shadow Legion excludes Epic Heroes other than Be'lakor.
+        from warhammer40k_core.engine.mission_setup import MissionSetup
+        from warhammer40k_core.engine.tournament import current_tournament_muster
+
+        mash = current_tournament_muster("monster-mash", army_id="mash", player_id="player-a")
+        layout = "take-and-hold-vs-take-and-hold-layout-1"
+        return replace(
+            cfg,
+            army_muster_requests=tuple(reqs),
+            mission_setup=MissionSetup.from_mission_pack(
+                mission_pack=mash.mission_pack,
+                mission_pool_entry_id=f"mission-{layout}",
+                terrain_layout_id=layout,
+                attacker_player_id=reqs[0].player_id,
+                attacker_force_disposition_id=reqs[0].force_disposition_id,
+                defender_player_id=reqs[1].player_id,
+                defender_force_disposition_id=reqs[1].force_disposition_id,
+            ),
+        )
     return replace(cfg, army_muster_requests=tuple(reqs))
 
 
-def _formation(attached: bool) -> GameLifecycle:
-    cfg = _config(attached)
+def _formation(
+    attached: bool, *, rear_guard: bool = False, syll_leading: bool | None = None
+) -> GameLifecycle:
+    cfg = _config(attached, syll_leading=syll_leading)
     page = (
         sources.source_package(sources.BOUNDED_ID)
         .source_catalog.source_text_by_id("faction-app:chaos-daemons:datasheet:changecaster")
@@ -149,6 +185,15 @@ def _formation(attached: bool) -> GameLifecycle:
         "anchor": (Pose.at(30, 5.25),),
         "infantry": tuple(Pose.at(23 + 1.5 * (i % 5), 2 + 1.5 * (i // 5)) for i in range(10)),
     }
+    if syll_leading is not None:
+        del poses["anchor"]
+        poses["syll"] = (Pose.at(23.2, 5.25),)
+    if syll_leading is False:
+        # Keep the unrelated infantry outside the caster's fire lane.
+        poses["infantry"] = tuple(Pose.at(30 + i * 1.30, y) for y in (55, 56.3) for i in range(5))
+    if rear_guard:
+        # Mirror the Blue ranks behind the stationary caster, preserving his fire lane.
+        poses["guard"] = tuple(Pose.at(10.4 - 1.2 * (i % 5), 2 + 1.3 * (i // 5)) for i in range(10))
     life, us = formation_model_scene(
         config=cfg, poses=poses, battle_phase=BattlePhase.SHOOTING, turn_player_id="player-a"
     )
@@ -200,7 +245,7 @@ def _advance(s: LocalGameSession, q: DecisionRequest) -> None:
     )
 
 
-def _shoot(life: GameLifecycle, *, bearer: bool, target: str) -> None:
+def _shoot(life: GameLifecycle, *, bearer: bool, target: str, sullen: bool = True) -> None:
     session = formation_session(life)
     q = begin(session)
     for _ in range(10):
@@ -227,7 +272,7 @@ def _shoot(life: GameLifecycle, *, bearer: bool, target: str) -> None:
     steps = [payload_object(e.payload) for e in events(life, "attack_sequence_step")]
     hits = [payload_object(step["payload"]) for step in steps if step["step"] == "hit"]
     assert any(h["successful"] for h in hits)
-    if not bearer or target != "storm-1:infantry":
+    if not bearer or target not in {"storm-1:infantry", "attached-unit:storm-1:infantry"}:
         assert q.decision_type != CHOICE
         assert not events(life, "catalog_post_shoot_hit_target_effect_requested")
         assert not events(life, "battle_shock_test_resolved")
@@ -235,10 +280,46 @@ def _shoot(life: GameLifecycle, *, bearer: bool, target: str) -> None:
             critical = [h for h in hits if h["critical"]]
             assert critical
             assert all(h["generated_hits"] == 2 for h in critical)
+        if target == "storm-1:syll":
+            restored = exact_restore(life)
+            assert restored.state is not None
+            assert rules_unit_view_by_id(
+                state=restored.state, unit_instance_id=target
+            ).alive_models()
+            assert (
+                ReplayRunner.from_payload(
+                    session.replay_artifact(artifact_id="storm-monster-alone")
+                )
+                .run()
+                .reproduced_exactly
+            )
         return
     assert q.decision_type == CHOICE
     assert payload_object(q.payload)["available_target_unit_instance_ids"] == [target]
     assert exact_restore(life).pending_decision_request() == q
+    # Measure after the volley, since casualties can remove the nearest targets.
+    state = life.state
+    assert state is not None
+    victims = rules_unit_view_by_id(state=state, unit_instance_id=target)
+    survivors = present_geometry_models_for_rules_unit(state=state, unit_instance_id=target)
+    for component, in_range in (("storm-0:guard", sullen), ("storm-0:leader", False)):
+        models = placed_alive_geometry_models_for_component_unit(
+            state=state, component_unit_instance_id=component
+        )
+        distance = min(
+            shapely_backend.base_footprint_distance(a.base, a.pose, b.base, b.pose)
+            for a in models
+            for b in survivors
+        )
+        assert (distance <= 6) is in_range
+    base = battle_shock_leadership_target_for_rules_unit(
+        victims,
+        current_model_ids=tuple(model.model_instance_id for model in victims.alive_models()),
+        ability_index=runtime_content_bundle(life).ability_indexes_by_player_id[
+            victims.owner_player_id
+        ],
+        state=None,
+    )
     (option,) = q.options
     choose(session, q, option.option_id)
     (shock,) = events(life, "battle_shock_test_resolved")
@@ -246,6 +327,14 @@ def _shoot(life: GameLifecycle, *, bearer: bool, target: str) -> None:
     assert evidence["target_unit_instance_id"] == target
     assert evidence["selection_clause_id"] == f"{STORM}:clause:001"
     assert evidence["effect_clause_id"] == f"{STORM}:clause:002"
+    result = payload_object(evidence["battle_shock_result"])
+    request = payload_object(result["request"])
+    assert request["unit_instance_id"] == target
+    threshold = base + int(sullen)
+    assert request["leadership_target"] == result["leadership_target"] == threshold
+    total = result["total"]
+    assert type(total) is int
+    assert result["passed"] is (total >= threshold)
     exact_restore(life)
     stats = ReplayRunner.from_payload(
         session.replay_artifact(artifact_id="changecaster-storm-native")
@@ -261,3 +350,25 @@ def test_storm_requires_the_bearer_to_hit_infantry() -> None:
     start = _formation(True).to_payload()
     for bearer, target in ((True, "infantry"), (False, "infantry"), (True, "anchor")):
         _shoot(GameLifecycle.from_payload(start), bearer=bearer, target="storm-1:" + target)
+
+
+def test_storm_outside_sullen_range_uses_unmodified_leadership() -> None:
+    _shoot(_formation(True, rear_guard=True), bearer=True, target="storm-1:infantry", sullen=False)
+
+
+@pytest.mark.parametrize("leading", [False, True])
+def test_storm_checks_the_hit_rules_unit_infantry_keyword(leading: bool) -> None:
+    life = _formation(True, syll_leading=leading)
+    state = life.state
+    assert state is not None
+    view = rules_unit_view_by_id(state=state, unit_instance_id="storm-1:syll")
+    assert view.unit_instance_id == (
+        "attached-unit:storm-1:infantry" if leading else "storm-1:syll"
+    )
+    (prince,) = (c.unit for c in view.components if c.unit.unit_instance_id == "storm-1:syll")
+    assert prince.datasheet_id == "000001649"
+    assert "MONSTER" in prince.keywords
+    assert "INFANTRY" not in prince.keywords
+    assert ("INFANTRY" in view.keywords) is leading
+    assert "MONSTER" in view.keywords
+    _shoot(life, bearer=True, target=view.unit_instance_id)

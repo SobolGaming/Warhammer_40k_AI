@@ -41,9 +41,44 @@ def clause_is_supported_command_point_gain(clause: RuleClause) -> bool:
         return False
     if not _has_single_command_point_effect(clause, operation="gain"):
         return False
+    if destroyed_model_gain_keyword(clause) is not None:
+        return True
     return clause_is_supported_destroyed_unit_command_point_gain(
         clause
     ) or clause_is_supported_phase_command_point_gain(clause)
+
+
+def destroyed_model_gain_keyword(clause: RuleClause) -> str | None:
+    """Exact mandatory bearer-unit kill, physical victim, and capped owner gain."""
+    _validate_clause(clause)
+    trigger = clause.trigger
+    if (
+        not clause.is_supported
+        or trigger is None
+        or trigger.kind is not RuleTriggerKind.MODEL_DESTROYED
+        or parameter_payload(trigger.parameters) != {"actor": "this_models_unit"}
+        or clause.duration is not None
+        or len(clause.conditions) != 1
+        or len(clause.effects) != 1
+        or not _has_source_player_target(clause)
+        or clause.target is None
+        or parameter_payload(clause.target.parameters) != {"relationship": "source_player"}
+        or not _has_single_command_point_effect(clause, operation="gain")
+        or parameter_payload(clause.effects[0].parameters)
+        != {"affected_player": "source_player", "operation": "gain", "delta": 1}
+    ):
+        return None
+    (gate,) = clause.conditions
+    params = parameter_payload(gate.parameters)
+    keyword = params.get("required_keyword")
+    if (
+        gate.kind is RuleConditionKind.KEYWORD_GATE
+        and isinstance(keyword, str)
+        and keyword
+        and params == {"gate_subject": "destroyed_model", "required_keyword": keyword}
+    ):
+        return keyword
+    return None
 
 
 def clause_is_supported_destroyed_unit_command_point_gain(clause: RuleClause) -> bool:

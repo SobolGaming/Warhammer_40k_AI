@@ -83,6 +83,7 @@ def validate_mustered_army_consistency(
         authenticated_catalog_materialized_model_payloads_by_unit_id(
             game_id=state.game_id,
             catalog=config.army_catalog,
+            model_geometries=config.model_geometries or (),
             expected_armies=expected_armies,
             event_records=event_records,
             decision_records=decision_records,

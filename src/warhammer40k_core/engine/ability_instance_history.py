@@ -46,9 +46,14 @@ def validate_ability_instance_history(*, state: GameState, decisions: DecisionCo
             raw_pool = _object(raw)
             if raw_pool.get("selected_weapon_ability_ids"):
                 pools.append(RangedAttackPool.from_payload(cast(RangedAttackPoolPayload, raw_pool)))
+    from warhammer40k_core.engine.attack_target_battle_shock import uncommitted_intents
+
+    suspended = uncommitted_intents(decisions.event_log.records)
     for pool in pools:
         if pool.selected_weapon_ability_ids:
-            validate_weapon_pool_choice(pool, tuple(decisions.records))
+            validate_weapon_pool_choice(
+                pool, tuple(r for r in decisions.records if r.request.request_id not in suspended)
+            )
     _validate_deadly_demise_events(decisions)
 
 

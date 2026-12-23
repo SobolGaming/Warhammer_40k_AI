@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from functools import partial
 from types import MappingProxyType
@@ -34,6 +34,7 @@ from warhammer40k_core.engine.catalog_command_point_support import (
     clause_is_supported_stratagem_cost_modifier,
     clause_requires_source_unit_enemy_destruction,
     command_point_effect_parameters,
+    destroyed_model_gain_keyword,
 )
 from warhammer40k_core.engine.catalog_command_point_test_evaluation import (
     resolve_phase_command_point_gain as _resolve_phase_command_point_gain,
@@ -85,6 +86,7 @@ from warhammer40k_core.engine.stratagem_cost_modifiers import (
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.unit_destroyed_hooks import (
+    ModelDestroyedContext,
     UnitDestroyedContext,
     UnitDestroyedHookBinding,
     unit_destruction_completion_events_for_phase,
@@ -180,13 +182,21 @@ class CatalogCommandPointRuntime:
         object.__setattr__(self, "armies", armies)
 
     def unit_destroyed_hook_bindings(self) -> tuple[UnitDestroyedHookBinding, ...]:
-        if not self._has_destroyed_unit_gain_records():
+        has_unit = self._has_destroyed_unit_gain_records()
+        has_model = any(
+            self._has_roster_source(player, record)
+            for player, index in self.ability_indexes_by_player_id.items()
+            for record, _, _ in _model_gain_records(index)
+        )
+        if not has_unit and not has_model:
             return ()
         return (
             UnitDestroyedHookBinding(
                 hook_id=CATALOG_IR_COMMAND_POINT_GAIN_CONSUMER_ID,
                 source_id=CATALOG_IR_COMMAND_POINT_GAIN_CONSUMER_ID,
-                candidate_handler=self.unit_destroyed_candidates,
+                candidate_handler=self.unit_destroyed_candidates if has_unit else None,
+                model_candidate_handler=self.model_destroyed_candidates if has_model else None,
+                model_candidates_after_attack_sequence=has_model,
             ),
         )
 
@@ -310,16 +320,98 @@ class CatalogCommandPointRuntime:
                             requirement=SequencingRequirement.MANDATORY,
                         ),
                         activate=partial(
-                            self._gain_command_points_from_destroyed_unit,
+                            self._gain_command_points_from_destruction,
                             context=context,
                             record=record,
                             clause=clause,
-                            attacking_model_id=attacking_model_id,
+                            player_id=context.destroying_player_id,
+                            evidence={
+                                "source_model_instance_id": attacking_model_id,
+                                "destroyed_unit_instance_id": context.destroyed_unit_instance_id,
+                            },
                             resolution_id=resolution_id,
                         ),
                     )
                 )
         return tuple(candidates)
+
+    def model_destroyed_candidates(
+        self, context: ModelDestroyedContext
+    ) -> tuple[TimingRuleCandidate, ...]:
+        from warhammer40k_core.engine.damage_allocation import model_by_id
+        from warhammer40k_core.engine.primary_destruction_evidence import (
+            RulesUnitObjectiveProximityWitness,
+        )
+
+        raw = _payload_object(context.event.payload, label="model destruction")
+        attribution = ModelDestructionAttribution.from_model_destroyed_payload(raw)
+        source = attribution.source_rules_unit_instance_id
+        killer = attribution.source_model_instance_id
+        if source is None:
+            return ()
+        player = attribution.destroying_player_id
+        witness = RulesUnitObjectiveProximityWitness.from_payload(
+            raw["source_rules_unit_objective_proximity_witness"]
+        )
+        if witness.rules_unit_instance_id != source:
+            raise GameLifecycleError("Destroyed-model CP source identity drift.")
+        victim = model_by_id(
+            state=context.state, model_instance_id=_payload_identifier(raw, key="model_instance_id")
+        )
+        army = context.state.army_definition_for_player(player)
+        if army is None:
+            raise GameLifecycleError("Destroyed-model CP source army is missing.")
+        result: list[TimingRuleCandidate] = []
+        for record, clause, keyword in _model_gain_records(
+            self.ability_indexes_by_player_id[player]
+        ):
+            if keyword not in victim.keywords:
+                continue
+            for component in witness.component_unit_instance_ids:
+                unit = army.source_unit_by_id(component)
+                if unit.datasheet_id != record.datasheet_id:
+                    continue
+                if not any(
+                    descriptor.ability_id == record.definition.ability_id
+                    and descriptor.source_id == record.definition.source_id
+                    and isinstance(record.definition.replay_payload, dict)
+                    and descriptor.rule_ir_payload == record.definition.replay_payload["rule_ir"]
+                    for descriptor in unit.datasheet_abilities
+                ):
+                    raise GameLifecycleError("Destroyed-model CP bearer descriptor drift.")
+                for bearer in active_ability_model_ids_for_unit(state=context.state, unit=unit):
+                    identity = (
+                        f"{context.event.event_id}:{record.record_id}:{clause.clause_id}:{bearer}"
+                    )
+                    if _command_point_resolution_exists(
+                        context.decisions.event_log.records, resolution_id=identity
+                    ):
+                        continue
+                    result.append(
+                        TimingRuleCandidate(
+                            participant=SequencingParticipant(
+                                participant_id=identity,
+                                player_id=player,
+                                source_rule_id=record.definition.source_id,
+                                requirement=SequencingRequirement.MANDATORY,
+                            ),
+                            activate=partial(
+                                self._gain_command_points_from_destruction,
+                                context=context,
+                                record=record,
+                                clause=clause,
+                                player_id=player,
+                                resolution_id=identity,
+                                evidence={
+                                    "destroyed_model_instance_id": victim.model_instance_id,
+                                    "source_rules_unit_instance_id": source,
+                                    "source_model_instance_id": killer,
+                                    "bearer_model_instance_id": bearer,
+                                },
+                            ),
+                        )
+                    )
+        return tuple(result)
 
     def resolve_unit_destroyed(self, context: UnitDestroyedContext) -> LifecycleStatus | None:
         from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedHookRegistry
@@ -402,18 +494,19 @@ class CatalogCommandPointRuntime:
         )
         return True
 
-    def _gain_command_points_from_destroyed_unit(
+    def _gain_command_points_from_destruction(
         self,
         *,
-        context: UnitDestroyedContext,
+        context: UnitDestroyedContext | ModelDestroyedContext,
         record: AbilityCatalogRecord,
         clause: RuleClause,
-        attacking_model_id: str,
+        player_id: str,
+        evidence: dict[str, JsonValue],
         resolution_id: str,
     ) -> None:
         amount = _command_point_gain_amount(clause)
         gain = context.state.gain_command_points(
-            player_id=context.destroying_player_id,
+            player_id=player_id,
             amount=amount,
             source_id=record.definition.source_id,
             source_kind=CommandPointSourceKind.OTHER,
@@ -430,14 +523,17 @@ class CatalogCommandPointRuntime:
                 "resolution_id": resolution_id,
                 "game_id": context.state.game_id,
                 "battle_round": context.state.battle_round,
-                "phase": context.completed_phase.value,
-                "player_id": context.destroying_player_id,
+                "phase": context.completed_phase.value
+                if isinstance(context, UnitDestroyedContext)
+                else context.phase.value,
+                "player_id": player_id,
                 "source_rule_id": record.definition.source_id,
                 "source_record_id": record.record_id,
                 "source_clause_id": clause.clause_id,
-                "source_model_instance_id": attacking_model_id,
-                "destroyed_unit_instance_id": context.destroyed_unit_instance_id,
-                "model_destroyed_event_id": context.model_destroyed_event_id,
+                **evidence,
+                "model_destroyed_event_id": context.model_destroyed_event_id
+                if isinstance(context, UnitDestroyedContext)
+                else context.event.event_id,
                 "command_point_result": gain.to_payload(),
             },
         )
@@ -774,6 +870,21 @@ class CatalogCommandPointRuntime:
         if len(matches) != 1:
             raise GameLifecycleError("Catalog Stratagem cost opportunity is unknown.")
         return matches[0]
+
+
+def _model_gain_records(
+    index: AbilityCatalogIndex,
+) -> Iterator[tuple[AbilityCatalogRecord, RuleClause, str]]:
+    for record in index.records_for(TimingTriggerKind.AFTER_MODEL_DESTROYED):
+        if (
+            record.source_kind is not AbilitySourceKind.DATASHEET
+            or record.definition.handler_id != GENERIC_RULE_IR_ABILITY_HANDLER_ID
+        ):
+            continue
+        for clause in catalog_rule_clauses_from_record(record):
+            keyword = destroyed_model_gain_keyword(clause)
+            if keyword is not None:
+                yield record, clause, keyword
 
 
 def _cost_choice_request(

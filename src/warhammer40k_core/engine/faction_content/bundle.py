@@ -6,6 +6,7 @@ from types import MappingProxyType
 from typing import cast
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
+from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
 from warhammer40k_core.engine import (
     catalog_conditional_charge_runtime as _conditional_charge,
 )
@@ -1189,6 +1190,7 @@ class RuntimeContentBundle:
         activation: RuntimeContentActivation,
         armies: tuple[ArmyDefinition, ...],
         catalog: ArmyCatalog,
+        model_geometries: tuple[ModelGeometryCatalogRecord, ...] = (),
         contributions: tuple[RuntimeContentContribution, ...],
         base_ability_records: tuple[AbilityCatalogRecord, ...] = (),
         base_stratagem_records: tuple[StratagemCatalogRecord, ...] = (),
@@ -1609,6 +1611,7 @@ class RuntimeContentBundle:
                     ability_indexes_by_player_id=ability_indexes_by_player_id,
                     armies=validated_armies,
                     army_catalog=catalog,
+                    model_geometries=model_geometries,
                 ),
                 *_contribution_values(
                     validated_contributions,

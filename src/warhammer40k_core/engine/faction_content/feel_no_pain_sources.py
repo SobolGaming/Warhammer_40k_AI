@@ -36,8 +36,12 @@ type ModelProvider = Callable[["GameState", "RulesUnitView", str], "FeelNoPainSo
 @cache
 def _model_providers() -> dict[str, ModelProvider]:
     from .warhammer_40000_11th.chaos_daemons.detachments.shadow_legion import rule, stock_allies
+    from .warhammer_40000_11th.world_eaters import collar
 
-    return {rule.DETACHMENT_ID: stock_allies.mutated_bodyguard}
+    return {
+        rule.DETACHMENT_ID: stock_allies.mutated_bodyguard,
+        collar.DETACHMENT: collar.damage_source,
+    }
 
 
 def feel_no_pain_sources_for_damage(
@@ -47,17 +51,29 @@ def feel_no_pain_sources_for_damage(
     native = state.feel_no_pain_sources_for_model(model_instance_id=model_instance_id)
     if state.battlefield_state is None:
         return native
+    from .warhammer_40000_11th.chaos_daemons import swallow_energy
+
     providers = _providers()
     model_providers = _model_providers()
     # Unrelated armies should not need a model or formation lookup.
-    if not any(
-        tag in model_providers
-        for army in state.army_definitions
-        for tag in army.detachment_selection.detachment_ids
-    ) and not any(
-        assignment.enhancement_id in providers
-        for army in state.army_definitions
-        for assignment in army.enhancement_assignments
+    if (
+        not any(
+            tag in model_providers
+            for army in state.army_definitions
+            for tag in army.detachment_selection.detachment_ids
+        )
+        and not any(
+            assignment.enhancement_id in providers
+            for army in state.army_definitions
+            for assignment in army.enhancement_assignments
+        )
+        and not any(
+            unit.datasheet_id == swallow_energy.DATASHEET
+            and swallow_energy.SHEET_SOURCE in unit.datasheet_source_ids
+            for army in state.army_definitions
+            for unit in army.units
+            if army.attached_units
+        )
     ):
         return native
     if model_instance_id not in state.battlefield_state.placed_model_ids():
@@ -83,8 +99,10 @@ def feel_no_pain_sources_for_damage(
         if (lookup := model_providers.get(tag)) is not None
         and (grant := lookup(state, unit, model_instance_id)) is not None
     )
+    swallow = swallow_energy.feel_no_pain_source(state, unit)
+    additional = () if swallow is None else (swallow,)
     return validate_unique_sorted_exact_type_tuple(
-        (*native, *dynamic, *by_model),
+        (*native, *dynamic, *by_model, *additional),
         item_type=FeelNoPainSource,
         collection_label="Feel No Pain damage sources",
         identity=lambda source: source.source_id,

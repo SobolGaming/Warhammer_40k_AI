@@ -97,6 +97,7 @@ def warp_rifts_distance_grants(
         raise GameLifecycleError("Warp Rifts requires MissionSetup.")
     models = _attempted_geometry_models(context)
     within_shadow = shadow is not None and shadow.allows(
+        mission_setup=zones,
         models=models,
         scenario=context.scenario,
         deployment_zones=zones.deployment_zones,
@@ -248,9 +249,12 @@ def _shadow_condition(context: ReserveArrivalDistanceContext) -> ArrivalPlacemen
         )
     )
     includes_no_mans_land = ShadowRegion.NO_MANS_LAND in regions
-    if not zone_ids and not includes_no_mans_land:
+    from ...terrain_shadow import granted_area_ids
+
+    areas = granted_area_ids(state, context.reserve_state.player_id)
+    if not zone_ids and not includes_no_mans_land and not areas:
         return None
-    return ArrivalPlacementCondition(zone_ids, includes_no_mans_land, (), None)
+    return ArrivalPlacementCondition(zone_ids, includes_no_mans_land, (), None, areas)
 
 
 def _matching_anchor_condition(

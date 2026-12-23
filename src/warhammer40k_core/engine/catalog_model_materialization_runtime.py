@@ -13,6 +13,7 @@ from warhammer40k_core.core.dice import (
     DiceRollState,
     DiceRollStatePayload,
 )
+from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.abilities import (
     GENERIC_RULE_IR_ABILITY_HANDLER_ID,
@@ -148,6 +149,7 @@ class CatalogModelMaterializationRuntime:
     ability_indexes_by_player_id: Mapping[str, AbilityCatalogIndex]
     armies: tuple[ArmyDefinition, ...]
     army_catalog: ArmyCatalog
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...] = ()
 
     def __post_init__(self) -> None:
         indexes = _validate_indexes(self.ability_indexes_by_player_id)
@@ -263,6 +265,7 @@ class CatalogModelMaterializationRuntime:
                         state=state,
                         decisions=decisions,
                         army_catalog=self.army_catalog,
+                        model_geometries=self.model_geometries,
                         sources=sources,
                         affected_unit_instance_ids=affected_unit_ids,
                         attack_sequence_id=None,
@@ -314,6 +317,7 @@ class CatalogModelMaterializationRuntime:
                     state=state,
                     decisions=decisions,
                     army_catalog=self.army_catalog,
+                    model_geometries=self.model_geometries,
                     sources=sources,
                     affected_unit_instance_ids=(
                         consumed_model_destruction_cause_authority_for_event(
@@ -340,6 +344,7 @@ def invalid_catalog_model_materialization_placement_status(
     ability_indexes_by_player_id: Mapping[str, AbilityCatalogIndex],
     ruleset_descriptor: RulesetDescriptor,
     army_catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...] = (),
 ) -> LifecycleStatus | None:
     try:
         _validated_materialization_submission(
@@ -350,6 +355,7 @@ def invalid_catalog_model_materialization_placement_status(
             ability_indexes_by_player_id=ability_indexes_by_player_id,
             ruleset_descriptor=ruleset_descriptor,
             army_catalog=army_catalog,
+            model_geometries=model_geometries,
         )
     except (
         DecisionError,
@@ -384,6 +390,7 @@ def apply_recorded_catalog_model_materialization_placement(
     ability_indexes_by_player_id: Mapping[str, AbilityCatalogIndex],
     ruleset_descriptor: RulesetDescriptor,
     army_catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...] = (),
 ) -> tuple[ModelPlacementRecord, ...]:
     decisions.record_for_result(result)
     validated = _validated_materialization_submission(
@@ -394,6 +401,7 @@ def apply_recorded_catalog_model_materialization_placement(
         ability_indexes_by_player_id=ability_indexes_by_player_id,
         ruleset_descriptor=ruleset_descriptor,
         army_catalog=army_catalog,
+        model_geometries=model_geometries,
     )
     state.replace_army_definitions(list(validated.hypothetical_armies))
     state.replace_battlefield_state(validated.hypothetical_battlefield)
@@ -458,6 +466,7 @@ def materialization_request(
     parent_battle_phase: BattlePhase,
     roll_event_id: str,
     army_catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...] = (),
 ) -> DecisionRequest:
     source_unit, army = _unit_and_army_for_id(
         armies=tuple(state.army_definitions),
@@ -469,6 +478,7 @@ def materialization_request(
         descriptor=descriptor,
         roll_event_id=roll_event_id,
         army_catalog=army_catalog,
+        model_geometries=model_geometries,
     )
     from warhammer40k_core.core.attributes import Characteristic
     from warhammer40k_core.engine.random_profile_evaluation import evaluate_model_profile_inventory
@@ -523,6 +533,7 @@ def _validated_materialization_submission(
     ability_indexes_by_player_id: Mapping[str, AbilityCatalogIndex],
     ruleset_descriptor: RulesetDescriptor,
     army_catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...],
 ) -> ValidatedCatalogModelMaterialization:
     payload = _request_payload(request)
     result.validate_for_request(request)
@@ -545,6 +556,7 @@ def _validated_materialization_submission(
         ability_indexes_by_player_id=ability_indexes_by_player_id,
         armies=tuple(state.army_definitions),
         army_catalog=army_catalog,
+        model_geometries=model_geometries,
     )
     source = _authoritative_materialization_source(runtime=runtime, payload=payload)
     descriptor = source.materialization
@@ -603,6 +615,7 @@ def _validated_materialization_submission(
         descriptor=descriptor,
         roll_event_id=roll_event_id,
         army_catalog=army_catalog,
+        model_geometries=model_geometries,
     )
     from warhammer40k_core.engine.random_wounds_initialization import (
         restore_initialized_model_wounds,
@@ -732,9 +745,10 @@ def _authoritative_materialized_models(
     descriptor: MaterializeModelsDescriptor,
     roll_event_id: str,
     army_catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...],
 ) -> tuple[ModelInstance, ...]:
     return tuple(
-        UnitFactory(army_catalog).instantiate_materialized_model(
+        UnitFactory(army_catalog, model_geometries).instantiate_materialized_model(
             datasheet_id=source_unit.datasheet_id,
             model_profile_id=descriptor.result_model_profile_id,
             model_instance_id=(
@@ -853,6 +867,7 @@ def apply_available_datasheet_replacements(
     state: GameState,
     decisions: DecisionController,
     army_catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...] = (),
     sources: tuple[CatalogMaterializationSource, ...],
     affected_unit_instance_ids: tuple[str, ...],
     attack_sequence_id: str | None,
@@ -877,6 +892,7 @@ def apply_available_datasheet_replacements(
                 state=state,
                 decisions=decisions,
                 army_catalog=army_catalog,
+                model_geometries=model_geometries,
                 source=source,
                 descriptor=descriptor,
                 attack_sequence_id=attack_sequence_id,
@@ -895,6 +911,7 @@ def _replace_unit_datasheet(
     state: GameState,
     decisions: DecisionController,
     army_catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...],
     source: CatalogMaterializationSource,
     descriptor: UnitDatasheetReplacementDescriptor,
     attack_sequence_id: str | None,
@@ -926,7 +943,7 @@ def _replace_unit_datasheet(
         if len(matching_variants) != 1:
             raise GameLifecycleError("Datasheet handoff found a model without materialization ID.")
         variant = matching_variants[0]
-        template = UnitFactory(army_catalog).instantiate_materialized_model(
+        template = UnitFactory(army_catalog, model_geometries).instantiate_materialized_model(
             datasheet_id=descriptor.replacement_datasheet_id,
             model_profile_id=descriptor.replacement_model_profile_id,
             model_instance_id=model.model_instance_id,

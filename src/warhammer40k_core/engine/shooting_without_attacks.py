@@ -200,7 +200,11 @@ def validate_no_attack_completions(
     host_stack: list[str] = []
     clock: tuple[int, str | None, str | None] | None = None
     accepted_results: set[str] = set()
+    from warhammer40k_core.engine.attack_target_battle_shock import RESOLVED
+
     declarations: set[str] = set()
+    proposed: dict[str, list[str]] = {}
+    denied: set[str] = set()
     for event in events:
         boundary = _canonical_phase_start_context_or_none(state=state, event=event)
         if boundary is not None:
@@ -245,7 +249,17 @@ def validate_no_attack_completions(
             result_id = payload["source_decision_result_id"]
             if not isinstance(result_id, str):
                 raise GameLifecycleError("No-attack declaration identity is invalid.")
+            request_id = payload["request_id"]
+            if not isinstance(request_id, str):
+                raise GameLifecycleError("No-attack declaration request identity drifted.")
+            proposed.setdefault(result_id, []).append(request_id)
             declarations.add(result_id)
+        elif event.event_type == RESOLVED:
+            # The target-test validator authenticates the exact batch and its outcome.
+            data = _object(event.payload)
+            request_id = data.get("request_id")
+            if data.get("passed") is False and isinstance(request_id, str):
+                denied.add(request_id)
         elif event.event_type == NO_ATTACK_COMPLETION_EVENT:
             row = completion_from_event(event)
             record = by_result.get(row.source_decision_result_id)
@@ -256,7 +270,12 @@ def validate_no_attack_completions(
                 or row.game_id != state.game_id
                 or clock != (row.battle_round, row.active_player_id, row.phase.value)
                 or row.source_decision_result_id in completed
-                or row.source_decision_result_id in declarations
+                or (
+                    row.source_decision_result_id in declarations
+                    and not _all_attempts_denied(
+                        row, proposed[row.source_decision_result_id], denied, decisions
+                    )
+                )
                 or rules_unit_view_by_id(
                     state=state, unit_instance_id=row.unit_instance_id
                 ).owner_player_id
@@ -347,3 +366,32 @@ def _object(payload: JsonValue) -> dict[str, JsonValue]:
     if not isinstance(payload, dict):
         raise GameLifecycleError("No-attack shooting history requires an object.")
     return payload
+
+
+def _all_attempts_denied(
+    row: NoAttackCompletion,
+    requests: list[str],
+    denied: set[str],
+    decisions: tuple[DecisionRecord, ...],
+) -> bool:
+    """No declaration may have survived the exact target tests for this selection."""
+    if len(set(requests)) != len(requests) or not set(requests) <= denied:
+        return False
+    matching = tuple(r for r in decisions if r.request.request_id in requests)
+    if len(matching) != len(requests):
+        return False
+    for record in matching:
+        if (
+            record.request.decision_type != "submit_shooting_declaration"
+            or record.request.actor_id != row.player_id
+        ):
+            return False
+        proposal = _object(_object(record.request.payload).get("proposal_request"))
+        if (
+            proposal.get("source_decision_request_id") != row.source_decision_request_id
+            or proposal.get("source_decision_result_id") != row.source_decision_result_id
+            or proposal.get("unit_instance_id") != row.unit_instance_id
+            or proposal.get("request_id") != record.request.request_id
+        ):
+            return False
+    return True

@@ -300,6 +300,36 @@
         "timing_tags": []
       }
     },
+    "000002625": {
+      "strategic_commander": {
+        "ability_id": "000002625:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:world-eaters:army-rules",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
+    "000002757": {
+      "strategic_commander": {
+        "ability_id": "000002757:strategic-commander",
+        "effect_description": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+        "name": "Strategic Commander",
+        "parameter_tokens": [],
+        "rule_ir_diagnostics": [],
+        "rule_ir_payload": null,
+        "source_id": "faction-app:world-eaters:army-rules",
+        "source_kind": "datasheet",
+        "source_wargear_id": null,
+        "support": "descriptor_only",
+        "timing_tags": []
+      }
+    },
     "000002759": {
       "strategic_commander": {
         "ability_id": "strategic-commander",
@@ -456,6 +486,14 @@
     "000002624": {
       "faction-app:world-eaters:army-rules": "1269993dd70d68e459e598ba03a336bf9abc0d9ef90b36bd689a172773ddbe0f",
       "faction-app:world-eaters:datasheet:daemon-prince-of-khorne": "fd687e941fe3ab5cb0dbd7d88490c5f20f5123cbf5d503003d178e21c6bb055d"
+    },
+    "000002625": {
+      "faction-app:world-eaters:army-rules": "1269993dd70d68e459e598ba03a336bf9abc0d9ef90b36bd689a172773ddbe0f",
+      "faction-app:world-eaters:datasheet:lord-on-juggernaut": "3e241602197251b41d2bb380ee4b5435ace8b2b19cf0759262155868f75e5839"
+    },
+    "000002757": {
+      "faction-app:world-eaters:army-rules": "1269993dd70d68e459e598ba03a336bf9abc0d9ef90b36bd689a172773ddbe0f",
+      "faction-app:world-eaters:datasheet:daemon-prince-of-khorne-with-wings": "be429ebaba84c0a2817daae0c35b99e14ea09818129a0bf9ad930d5b90c1a9d0"
     },
     "000002759": {
       "faction-app:aeldari:army-rules": "1a8a01f5a7d43b2e173b1907ff84d5cce1e79af37e25a9b1d433cb06536a14c2",

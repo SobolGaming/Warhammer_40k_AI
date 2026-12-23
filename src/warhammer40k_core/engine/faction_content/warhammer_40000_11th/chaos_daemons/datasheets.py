@@ -229,18 +229,26 @@ def _nurgle_toughness(context: UnitCharacteristicModifierContext) -> tuple[Modif
 def december_contribution() -> RuntimeContentContribution:
     from warhammer40k_core.engine.runtime_modifiers import UnitCharacteristicModifierBinding
 
-    from . import allied_leaders
+    from . import (
+        allied_leaders,
+        formless_horror,
+        shooting_disruption,
+        sullen_malevolence,
+        terrain_shadow,
+    )
     from .allied_defence import defence_binding
     from .weapon_revival import WeaponKillReturn
 
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID + ":december",
+        turn_end_hook_bindings=(terrain_shadow.binding(),),
         save_option_modifier_bindings=(defence_binding(), allied_leaders.flock()),
         advance_roll_modifier_bindings=(allied_leaders.daemonkin_advance(),),
         charge_roll_modifier_bindings=(allied_leaders.daemonkin_charge(),),
         wound_roll_modifier_bindings=(allied_leaders.zealotry(),),
         unit_destroyed_hook_bindings=(WeaponKillReturn().binding(),),
         unit_characteristic_modifier_bindings=(
+            sullen_malevolence.binding(),
             UnitCharacteristicModifierBinding(
                 modifier_id=CONTRIBUTION_ID + ":daemon-lord-nurgle",
                 source_id="faction-app:chaos-daemons:datasheet:great-unclean-one:daemon-lord-of-nurgle-aura",
@@ -248,7 +256,14 @@ def december_contribution() -> RuntimeContentContribution:
                 historical_leadership_handler=_toughness_only_leadership,
             ),
         ),
-        hit_roll_modifier_bindings=(allied_leaders.prescience(),),
+        battle_shock_hook_bindings=(formless_horror.TEST.binding(),),
+        shooting_target_restriction_hook_bindings=(formless_horror.TEST.restriction(),),
+        shooting_phase_start_hook_bindings=tuple(p.binding() for p in shooting_disruption.PROFILES),
+        mortal_wound_feel_no_pain_hook_bindings=(shooting_disruption.continuation(),),
+        hit_roll_modifier_bindings=(
+            allied_leaders.prescience(),
+            *(p.modifier() for p in shooting_disruption.PROFILES),
+        ),
     )
 
 

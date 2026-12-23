@@ -13,6 +13,7 @@ from warhammer40k_core.engine.generic_rule_strength_constraints import (
     TARGET_CONSTRAINT_SOURCE_UNIT_BELOW_STARTING_STRENGTH,
     TARGET_CONSTRAINT_TARGET_UNIT_BELOW_HALF_STRENGTH,
     TARGET_CONSTRAINT_TARGET_UNIT_BELOW_STARTING_STRENGTH,
+    TARGET_CONSTRAINT_TARGET_UNIT_SHOCKED_OR_BELOW_HALF,
 )
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.retained_model_presence import model_is_present_on_battlefield
@@ -269,6 +270,21 @@ def generic_rule_target_constraints_apply(
                 attacker_model_instance_id=attacker_model_instance_id,
                 target_unit_instance_id=target_unit_instance_id,
                 distance_inches=12.0,
+            ):
+                return False
+            continue
+        if constraint == TARGET_CONSTRAINT_TARGET_UNIT_SHOCKED_OR_BELOW_HALF:
+            from warhammer40k_core.engine.game_state import GameState
+
+            if target_unit_instance_id is None:
+                return False
+            if type(state) is not GameState:
+                raise GameLifecycleError("Generic RuleIR target status requires GameState.")
+            if (
+                target_unit_instance_id not in state.battle_shocked_unit_ids
+                and _target_is_not_below_half_strength(
+                    state=state, target_unit_instance_id=target_unit_instance_id
+                )
             ):
                 return False
             continue

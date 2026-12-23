@@ -60,6 +60,7 @@ def build_runtime_content_bundle_for_armies(
         activation=activation,
         armies=armies,
         catalog=config.army_catalog,
+        model_geometries=config.model_geometries or (),
         base_ability_records=(
             *eleventh_edition_core_ability_catalog_records(),
             *catalog_ability_records_from_catalog(config.army_catalog),

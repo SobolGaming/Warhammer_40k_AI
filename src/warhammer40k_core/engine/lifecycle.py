@@ -904,9 +904,9 @@ class GameLifecycle:
                 ).applier(record, result)
         else:
             record = self._record_submitted_decision(pending_request, result)
-            status = self._decision_dispatch_registry.handler_for(
-                record.request.decision_type
-            ).applier(record, result)
+            from warhammer40k_core.engine.attack_target_commitment import apply_recorded_choice
+
+            status = apply_recorded_choice(self, record)
         from warhammer40k_core.engine.rule_trigger_runtime import (
             record_loaded_model_destruction_occurrences,
         )
@@ -1152,6 +1152,9 @@ class GameLifecycle:
         refreshed_bundle = lifecycle._runtime_content_bundle
         if refreshed_bundle is not None:
             refreshed_bundle.battle_round_start_hook_registry.validate_history(
+                state=lifecycle._require_state(), decisions=lifecycle.decision_controller
+            )
+            refreshed_bundle.turn_end_hook_registry.validate_history(
                 state=lifecycle._require_state(), decisions=lifecycle.decision_controller
             )
         from warhammer40k_core.engine.stratagems_generic_persisted import (
@@ -3239,6 +3242,7 @@ class GameLifecycle:
             ),
             armies=tuple(state.army_definitions),
             army_catalog=self._config.army_catalog,
+            model_geometries=self._config.model_geometries or (),
         ).reconcile_non_attack_model_destruction_events(
             state=state,
             decisions=self.decision_controller,

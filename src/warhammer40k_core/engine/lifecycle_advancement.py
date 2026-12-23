@@ -65,6 +65,11 @@ def advance_once(host: GameLifecycle) -> LifecycleStatus:
     )
     if batch_status is not None:
         return batch_status
+    from warhammer40k_core.engine.attack_target_commitment import continue_attack
+
+    resumed_attack = continue_attack(host)
+    if resumed_attack is not None:
+        return resumed_attack
     interrupted = advance_interrupted_charge(
         state=state,
         decisions=host.decision_controller,

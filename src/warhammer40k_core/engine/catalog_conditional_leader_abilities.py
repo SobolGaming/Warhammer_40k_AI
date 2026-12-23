@@ -68,6 +68,7 @@ from warhammer40k_core.rules.rule_ir import (
     RuleTriggerKind,
     parameter_payload,
 )
+from warhammer40k_core.rules.rule_template_ids import REROLL_PERMISSION_TEMPLATE_ID
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
@@ -379,17 +380,30 @@ def _conditional_descriptor_id_for_clause(clause: RuleClause) -> str | None:
 def conditional_leading_reroll_roll_type(clause: RuleClause) -> str | None:
     if (
         not clause.is_supported
-        or clause.trigger is None
-        or clause.trigger.kind is not RuleTriggerKind.DICE_ROLL
         or clause.target is None
         or clause.target.kind is not RuleTargetKind.SELECTED_UNIT
         or len(clause.effects) != 1
         or not _has_leading_relationship(clause)
     ):
         return None
-    trigger = parameter_payload(clause.trigger.parameters)
     effect = clause.effects[0]
     effect_parameters = parameter_payload(effect.parameters)
+    # The single charge permission has no separate dice trigger. Only this
+    # exact unconditional-on-the-roll shape grants the whole roll while leading.
+    if clause.trigger is None:
+        if (
+            clause.template_id == REROLL_PERMISSION_TEMPLATE_ID
+            and clause.duration is None
+            and len(clause.conditions) == 1
+            and not clause.target.parameters
+            and effect.kind is RuleEffectKind.REROLL_PERMISSION
+            and effect_parameters == {"roll_type": "charge"}
+        ):
+            return "charge_roll"
+        return None
+    if clause.trigger.kind is not RuleTriggerKind.DICE_ROLL:
+        return None
+    trigger = parameter_payload(clause.trigger.parameters)
     roll_type = trigger.get("roll_type")
     if (
         trigger.get("edge") != "after"

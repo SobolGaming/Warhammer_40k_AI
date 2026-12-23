@@ -209,6 +209,7 @@ def _activate(
                 parent_battle_phase=parent_battle_phase,
                 roll_event_id=roll_event.event_id,
                 army_catalog=runtime.army_catalog,
+                model_geometries=runtime.model_geometries,
             )
             return LifecycleStatus.waiting_for_decision(
                 stage=GameLifecycleStage.BATTLE,
@@ -226,6 +227,7 @@ def _activate(
         state=context.state,
         decisions=context.decisions,
         army_catalog=runtime.army_catalog,
+        model_geometries=runtime.model_geometries,
         sources=sources,
         affected_unit_instance_ids=_materialization.model_state_changed_unit_ids_for_sequence(
             context

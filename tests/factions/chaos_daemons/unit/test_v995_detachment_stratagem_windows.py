@@ -1836,11 +1836,11 @@ def test_cavalcade_inescapable_manifestations_native_window(choice: str, shocked
         enemy,
         tuple(Pose.at(30 + i * 2.5, 12.5) for i, _ in enumerate(battle.units[enemy].own_models)),
     )
+    grant_cp(battle.state, player_id="owner", amount=1)
+    anchor(battle)
     assert not unit_within_shadow_of_chaos(
         state=battle.state, player_id="owner", unit_instance_id=enemy
     )
-    grant_cp(battle.state, player_id="owner", amount=1)
-    anchor(battle)
     destroy_models_with_recorded_mortal_wounds(
         state=battle.state,
         decisions=battle.session.lifecycle.decision_controller,

@@ -27,6 +27,7 @@ from warhammer40k_core.engine.hazard import (
     hazard_mortal_wounds_per_failed_roll,
 )
 from warhammer40k_core.engine.ingress_placement_restrictions import IngressPlacementRestrictions
+from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
 from warhammer40k_core.engine.rules_units import RulesUnitView
@@ -294,6 +295,7 @@ def resolve_rules_unit_disembark(
     ingress_restrictions: IngressPlacementRestrictions | None = None,
     enemy_deployment_zones: tuple[DeploymentZone, ...] | None = None,
     deployment_zones: tuple[DeploymentZone, ...] | None = None,
+    mission_setup: MissionSetup | None = None,
 ) -> RulesUnitDisembarkResolution:
     from warhammer40k_core.engine.battlefield_state import UnitPlacement
 
@@ -364,6 +366,7 @@ def resolve_rules_unit_disembark(
                 ingress_restrictions=ingress_restrictions,
                 enemy_deployment_zones=enemy_deployment_zones,
                 deployment_zones=deployment_zones,
+                mission_setup=mission_setup,
                 ingress_rules_unit_placement=selection.attempted_placement,
                 scenario=validation_scenario,
                 ruleset_descriptor=ruleset_descriptor,

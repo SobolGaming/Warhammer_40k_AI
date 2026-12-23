@@ -72,6 +72,7 @@ def decision_dispatch_handlers(
             ability_indexes_by_player_id=bundle.ability_indexes_by_player_id,
             ruleset_descriptor=config.ruleset_descriptor,
             army_catalog=config.army_catalog,
+            model_geometries=config.model_geometries or (),
         )
 
     def applier(record: DecisionRecord, result: DecisionResult) -> LifecycleStatus:
@@ -88,6 +89,7 @@ def decision_dispatch_handlers(
             ability_indexes_by_player_id=bundle.ability_indexes_by_player_id,
             ruleset_descriptor=config.ruleset_descriptor,
             army_catalog=config.army_catalog,
+            model_geometries=config.model_geometries or (),
         )
         _dispatch_model_placed_events(
             state=state,

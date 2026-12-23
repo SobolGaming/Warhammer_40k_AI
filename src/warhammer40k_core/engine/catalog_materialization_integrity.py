@@ -10,6 +10,7 @@ from warhammer40k_core.core.dice import (
     DiceRollState,
     DiceRollStatePayload,
 )
+from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
 from warhammer40k_core.engine.ability_catalog import (
     build_player_ability_index,
     catalog_ability_records_from_catalog,
@@ -58,13 +59,16 @@ def authenticated_catalog_materialized_model_payloads_by_unit_id(
     *,
     game_id: str,
     catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...] = (),
     expected_armies: tuple[ArmyDefinition, ...],
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
 ) -> MaterializedModelPayloadsByUnitId:
     """Return only catalog-created models backed by the complete runtime evidence graph."""
 
-    runtime = _materialization_runtime(catalog=catalog, expected_armies=expected_armies)
+    runtime = _materialization_runtime(
+        catalog=catalog, expected_armies=expected_armies, model_geometries=model_geometries
+    )
     event_index_by_id = {event.event_id: index for index, event in enumerate(event_records)}
     if len(event_index_by_id) != len(event_records):
         raise GameLifecycleError("Catalog materialization event identities are duplicated.")
@@ -85,6 +89,7 @@ def authenticated_catalog_materialized_model_payloads_by_unit_id(
         unit_id, model_payloads, roll_id, record_id = _validated_materialization_event(
             game_id=game_id,
             catalog=catalog,
+            model_geometries=model_geometries,
             runtime=runtime,
             expected_armies=expected_armies,
             event_records=event_records,
@@ -106,6 +111,7 @@ def authenticated_catalog_materialized_model_payloads_by_unit_id(
 def _materialization_runtime(
     *,
     catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...],
     expected_armies: tuple[ArmyDefinition, ...],
 ) -> CatalogModelMaterializationRuntime:
     records = catalog_ability_records_from_catalog(catalog)
@@ -117,6 +123,7 @@ def _materialization_runtime(
         ability_indexes_by_player_id=indexes,
         armies=expected_armies,
         army_catalog=catalog,
+        model_geometries=model_geometries,
     )
 
 
@@ -124,6 +131,7 @@ def _validated_materialization_event(
     *,
     game_id: str,
     catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...],
     runtime: CatalogModelMaterializationRuntime,
     expected_armies: tuple[ArmyDefinition, ...],
     event_records: tuple[EventRecord, ...],
@@ -164,6 +172,7 @@ def _validated_materialization_event(
     )
     expected_models = _expected_models(
         catalog=catalog,
+        model_geometries=model_geometries,
         source=source,
         descriptor=descriptor,
         source_unit=source_unit,
@@ -492,13 +501,14 @@ def _validate_event_chain(
 def _expected_models(
     *,
     catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...],
     source: CatalogMaterializationSource,
     descriptor: MaterializeModelsDescriptor,
     source_unit: UnitInstance,
     roll_event_id: str,
 ) -> tuple[ModelInstance, ...]:
     return tuple(
-        UnitFactory(catalog).instantiate_materialized_model(
+        UnitFactory(catalog, model_geometries).instantiate_materialized_model(
             datasheet_id=source_unit.datasheet_id,
             model_profile_id=descriptor.result_model_profile_id,
             model_instance_id=f"{source.source_unit_instance_id}:materialized:{roll_event_id}:{index:02d}",

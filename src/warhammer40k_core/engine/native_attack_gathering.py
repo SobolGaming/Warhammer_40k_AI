@@ -613,6 +613,7 @@ def _current_applicable_rules(
 ) -> tuple[dict[str, JsonValue], dict[str, JsonValue]]:
     from warhammer40k_core.engine.attack_modifier_snapshots import attack_modifier_snapshots
     from warhammer40k_core.engine.attack_sequence_hit_wound import _critical_wound_threshold
+    from warhammer40k_core.engine.catalog_leading_wounds import leading_wound_sources
     from warhammer40k_core.engine.catalog_modifier_ignore import (
         ModifierIgnoreKind,
         modifier_ignore_sources_for_gathering,
@@ -703,6 +704,16 @@ def _current_applicable_rules(
         "value": wound_threshold.value,
         "inclusive": wound_threshold.inclusive,
     }
+    leading = leading_wound_sources(
+        state=state,
+        attacker_model_id=pool.attacker_model_instance_id,
+        profile=pool.weapon_profile,
+        ability_indexes=registry.modifier_permission_indexes,
+    )
+    if leading:
+        rules["successful_wound_thresholds"] = [
+            {"source_id": source, "threshold": value} for source, value in leading
+        ]
     generic_sources = tuple(
         effect
         for kind in (

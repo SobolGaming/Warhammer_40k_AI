@@ -1,4 +1,4 @@
-"""December Vehicle Zerkers subsets. One attached Kharn and one lone casualty."""
+"""December Vehicle Zerkers subsets for Khârn as leader and lone casualty."""
 
 from dataclasses import replace
 from typing import cast
@@ -42,15 +42,21 @@ GUN = "vehicles-a:forgefiend-1"
 CANNON = "000002638:ectoplasma-cannon:standard"
 
 
-def _config() -> GameConfig:
+def _config(*, melee: bool = False) -> GameConfig:
     cfg = config_for_vehicles()
     assert cfg.army_catalog is not None
     base = player_army_list_from_json_bytes(prices.roster_bytes("vehicle-zerkers"))
     requests: list[ArmyMusterRequest] = []
-    for side, ids in (("a", ("forgefiend-1", "khorne-berzerkers-1")), ("b", ())):
-        units = tuple(
-            u for u in base.units if u.selection.unit_selection_id in ("kharn-the-betrayer", *ids)
+    sides = (
+        (("a", ("kharn-the-betrayer", "khorne-berzerkers-1")), ("b", ("angron",)))
+        if melee
+        else (
+            ("a", ("kharn-the-betrayer", "forgefiend-1", "khorne-berzerkers-1")),
+            ("b", ("kharn-the-betrayer",)),
         )
+    )
+    for side, ids in sides:
+        units = tuple(u for u in base.units if u.selection.unit_selection_id in ids)
         leader = units[0].selection
         army = replace(
             base,
@@ -75,7 +81,9 @@ def _config() -> GameConfig:
                 catalog=cfg.army_catalog,
                 army_list=army,
                 points_source_package=prices.source_package(),
-                army_id=f"vehicles-{side}",
+                army_id=("army-alpha" if side == "a" else "army-beta")
+                if melee
+                else f"vehicles-{side}",
                 player_id=f"player-{side}",
             )
         )
@@ -263,3 +271,114 @@ def test_kharn_returns_after_ectoplasma_volley_and_replays() -> None:
     assert completed["phase"] == "shooting"
     assert completed["unit_instance_id"] == LEADER
     assert_exact_replay(resumed)
+
+
+def test_legendary_killer_requires_melee_rerolls_for_the_bodyguard() -> None:
+    from tests.factions.world_eaters.gameplay_helpers import submit_gameplay_request
+    from tests.order130_helpers import session_from_casualty_checkpoint
+    from tests.phase15c_fight_order_helpers import fight_lifecycle
+    from tests.support.faction_batch01 import events
+
+    from warhammer40k_core.core.dice import DiceRollState, DiceRollStatePayload
+    from warhammer40k_core.engine.faction_content.common import payload_object
+
+    (card,) = (
+        c
+        for c in prices.source_audit().observations
+        if c.source_id == "faction-app:world-eaters:datasheet:kharn-the-betrayer"
+    )
+    assert card.app_version == "1008"
+    assert card.capture_sha256 == "d18f07cc1f557829ae418d29c5090caa527ed59b3c2aa9accf42fc573a78f2f2"
+    assert (
+        "Legendary Killer\n\nWhile this model is leading a unit, each time a model in that unit "
+        "makes a melee attack, re-roll a Hit roll of 1 and re-roll a Wound roll of 1."
+    ) in card.operative_text
+    # The December catalog retains the reviewed earlier RuleIR source attribution.
+    source_id = "40k.app:995:world-eaters:kharn-the-betrayer:legendary-killer"
+    cfg = _config(melee=True)
+    mission = cfg.mission_setup
+    assert mission is not None
+    cfg = replace(
+        cfg,
+        mission_setup=replace(
+            mission,
+            battlefield_layout_id=None,
+            terrain_layout_id="kharn-open",
+            deployment_map_id="kharn-open",
+            terrain_features=(),
+            terrain_areas=(),
+            objective_terrain_areas=(),
+        ),
+    )
+    leader = "kharn-the-betrayer"
+    squad = "khorne-berzerkers-1"
+    life, units = fight_lifecycle(
+        config=cfg,
+        game_id=cfg.game_id,
+        alpha_unit_ids=(leader, squad),
+        enemy_unit_ids=("angron",),
+        origins={},
+        poses_by_unit_key={
+            "angron": (Pose.at(10, 12),),
+            leader: (Pose.at(16, 12),),
+            squad: tuple(Pose.at(x, 12 + 1.5 * i) for x in (12.8, 14.3) for i in range(-2, 3)),
+        },
+        turn_player_id="player-a",
+        record_deployment=True,
+    )
+    assert life.state is not None
+    assert all(a.roster_legality_report.is_legal for a in life.state.army_definitions)
+    (ability,) = (
+        a for a in units[leader].datasheet_abilities if a.ability_id == "000002622:legendary-killer"
+    )
+    assert ability.source_id == source_id
+    game = session_from_casualty_checkpoint(life)
+    accepted: dict[str, str] = {}
+    for _ in range(40):
+        request = pending_request(game)
+        assert not events(game, "attack_sequence_completed")
+        if request.decision_type != "select_dice_reroll":
+            submit_gameplay_request(game, request)
+            continue
+        assert request.actor_id == "player-a"
+        assert [o.option_id for o in request.options] == ["reroll:0"]
+        payload = payload_object(request.payload)
+        assert payload["current_values"] == [1]
+        assert payload_object(payload["permission"])["mandatory"] is True
+        roll = payload["roll_type"]
+        assert isinstance(roll, str)
+        assert roll in ("attack_sequence.hit", "attack_sequence.wound")
+        context = payload_object(payload["attack_context"])
+        assert context["phase"] == "fight"
+        assert context["unit_instance_id"] == "attached-unit:" + units[squad].unit_instance_id
+        weapon = context["weapon_profile_id"]
+        assert isinstance(weapon, str)
+        assert weapon.startswith("000002627:"), weapon
+        source = payload_object(context["source_payload"])
+        assert source["source_rule_id"] == source_id
+        assert source["source_unit_instance_id"] == units[leader].unit_instance_id
+        assert source[f"conditional_{roll.split('.')[1]}_reroll"] == {
+            "reroll_unmodified_values": [1]
+        }
+        if not accepted:
+            game = LocalGameSession.from_persistence_payload(game.to_persistence_payload())
+            assert pending_request(game) == request
+        result = game.submit_option(
+            request_id=request.request_id,
+            option_id="reroll:0",
+            result_id="required:" + request.request_id,
+        )
+        assert result.status_kind is not LifecycleStatusKind.INVALID, result.to_payload()
+        accepted[request.request_id] = roll
+        if len(set(accepted.values())) == 2:
+            break
+    assert set(accepted.values()) == {"attack_sequence.hit", "attack_sequence.wound"}
+    for row in events(game, "dice_reroll_resolved"):
+        dice = DiceRollState.from_payload(cast(DiceRollStatePayload, row))
+        (reroll,) = dice.rerolls
+        assert accepted.pop(reroll.request_id) == dice.original_result.spec.roll_type
+        assert dice.original_result.values == (1,)
+        assert reroll.selected_indices == (0,)
+        assert dice.current_values == reroll.replacement_result.values
+    assert not accepted
+    assert_exact_replay(game)

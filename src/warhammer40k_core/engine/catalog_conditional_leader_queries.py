@@ -18,6 +18,7 @@ from warhammer40k_core.engine.rules_units import (
     current_rules_unit_views_for_identity,
     rules_unit_view_by_id,
 )
+from warhammer40k_core.rules.rule_template_ids import REROLL_PERMISSION_TEMPLATE_ID
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
@@ -267,7 +268,11 @@ def conditional_leading_roll_reroll_permissions(
             )
         ):
             continue
-        if _rule_effect_parameter(payload, key="roll_type") != requested_rule_roll_type:
+        # Keep the source effect intact in the replay payload.
+        roll_type = _rule_effect_parameter(payload, key="roll_type")
+        if payload.get("template_id") == REROLL_PERMISSION_TEMPLATE_ID and roll_type == "charge":
+            roll_type = "charge_roll"
+        if roll_type != requested_rule_roll_type:
             continue
         permissions.append(
             RerollPermission(
