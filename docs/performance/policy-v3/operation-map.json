@@ -50107,7 +50107,9 @@
       ],
       "owners": [
         "@module",
-        "test_reaction_projection_keeps_other_fields_and_rejects_unknown_authority"
+        "test_reaction_projection_keeps_other_fields_and_rejects_unknown_authority",
+        "test_reaction_history_aliases_are_viewer_local_and_detached",
+        "test_reaction_history_rejects_a_sequence_before_it_is_bound"
       ],
       "families": [],
       "mandatory": true,
