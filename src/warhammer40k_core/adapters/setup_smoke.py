@@ -10,6 +10,7 @@ from warhammer40k_core.core.datasheet import (
     DatasheetDefinition,
     DatasheetKeywordSet,
 )
+from warhammer40k_core.core.missions import MissionPackDefinition
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
 from warhammer40k_core.engine.game_state import GameConfig
@@ -36,6 +37,12 @@ def canonical_setup_prebattle_smoke_config(
 ) -> GameConfig:
     """Deterministic test fixture; its public fixed seed is not for real games."""
     catalog = _setup_prebattle_smoke_catalog()
+    mission_pack = warhammer_event_companion_2026_07_mission_pack()
+    fixed_ids = {
+        mission.secondary_mission_id
+        for mission in mission_pack.secondary_missions
+        if mission.tournament_fixed_allowed is True
+    }
     return GameConfig(
         game_id=game_id,
         private_rng_seed=private_rng_seed,
@@ -76,8 +83,12 @@ def canonical_setup_prebattle_smoke_config(
         ),
         player_ids=("player-a", "player-b"),
         turn_order=("player-a", "player-b"),
-        fixed_secondary_mission_ids=("assassination", "bring_it_down", "cleanse"),
-        mission_setup=_setup_prebattle_smoke_mission_setup(),
+        fixed_secondary_mission_ids=tuple(
+            mission_id
+            for mission_id in ("a-grievous-blow", "assassination", "bring-it-down")
+            if mission_id in fixed_ids
+        ),
+        mission_setup=_setup_prebattle_smoke_mission_setup(mission_pack),
         reserve_unit_points=(
             ReserveUnitPointValue(
                 unit_instance_id="army-alpha:strategic-reserve-unit",
@@ -88,8 +99,7 @@ def canonical_setup_prebattle_smoke_config(
     )
 
 
-def _setup_prebattle_smoke_mission_setup() -> MissionSetup:
-    mission_pack = warhammer_event_companion_2026_07_mission_pack()
+def _setup_prebattle_smoke_mission_setup(mission_pack: MissionPackDefinition) -> MissionSetup:
     return MissionSetup.from_mission_pack(
         mission_pack=mission_pack,
         mission_pool_entry_id=f"mission-{_SMOKE_TYPED_BATTLEFIELD_LAYOUT_ID}",

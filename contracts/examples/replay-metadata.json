@@ -1545,9 +1545,9 @@
         }
       ],
       "fixed_secondary_mission_ids": [
+        "a-grievous-blow",
         "assassination",
-        "bring_it_down",
-        "cleanse"
+        "bring-it-down"
       ],
       "game_id": "phase18d-contract-session",
       "max_lifecycle_transitions": 128,
@@ -6565,34 +6565,34 @@
             "decision_type": "select_secondary_missions",
             "options": [
               {
-                "label": "Fixed assassination bring_it_down",
-                "option_id": "fixed:assassination:bring_it_down",
+                "label": "Fixed a-grievous-blow assassination",
+                "option_id": "fixed:a-grievous-blow:assassination",
                 "payload": {
                   "fixed_mission_ids": [
-                    "assassination",
-                    "bring_it_down"
+                    "a-grievous-blow",
+                    "assassination"
                   ],
                   "mode": "fixed"
                 }
               },
               {
-                "label": "Fixed assassination cleanse",
-                "option_id": "fixed:assassination:cleanse",
+                "label": "Fixed a-grievous-blow bring-it-down",
+                "option_id": "fixed:a-grievous-blow:bring-it-down",
                 "payload": {
                   "fixed_mission_ids": [
-                    "assassination",
-                    "cleanse"
+                    "a-grievous-blow",
+                    "bring-it-down"
                   ],
                   "mode": "fixed"
                 }
               },
               {
-                "label": "Fixed bring_it_down cleanse",
-                "option_id": "fixed:bring_it_down:cleanse",
+                "label": "Fixed assassination bring-it-down",
+                "option_id": "fixed:assassination:bring-it-down",
                 "payload": {
                   "fixed_mission_ids": [
-                    "bring_it_down",
-                    "cleanse"
+                    "assassination",
+                    "bring-it-down"
                   ],
                   "mode": "fixed"
                 }
@@ -6623,34 +6623,34 @@
             "decision_type": "select_secondary_missions",
             "options": [
               {
-                "label": "Fixed assassination bring_it_down",
-                "option_id": "fixed:assassination:bring_it_down",
+                "label": "Fixed a-grievous-blow assassination",
+                "option_id": "fixed:a-grievous-blow:assassination",
                 "payload": {
                   "fixed_mission_ids": [
-                    "assassination",
-                    "bring_it_down"
+                    "a-grievous-blow",
+                    "assassination"
                   ],
                   "mode": "fixed"
                 }
               },
               {
-                "label": "Fixed assassination cleanse",
-                "option_id": "fixed:assassination:cleanse",
+                "label": "Fixed a-grievous-blow bring-it-down",
+                "option_id": "fixed:a-grievous-blow:bring-it-down",
                 "payload": {
                   "fixed_mission_ids": [
-                    "assassination",
-                    "cleanse"
+                    "a-grievous-blow",
+                    "bring-it-down"
                   ],
                   "mode": "fixed"
                 }
               },
               {
-                "label": "Fixed bring_it_down cleanse",
-                "option_id": "fixed:bring_it_down:cleanse",
+                "label": "Fixed assassination bring-it-down",
+                "option_id": "fixed:assassination:bring-it-down",
                 "payload": {
                   "fixed_mission_ids": [
-                    "bring_it_down",
-                    "cleanse"
+                    "assassination",
+                    "bring-it-down"
                   ],
                   "mode": "fixed"
                 }
@@ -8219,9 +8219,9 @@
           }
         ],
         "fixed_secondary_mission_ids": [
+          "a-grievous-blow",
           "assassination",
-          "bring_it_down",
-          "cleanse"
+          "bring-it-down"
         ],
         "game_id": "phase18d-contract-session",
         "max_lifecycle_transitions": 128,
@@ -26808,8 +26808,8 @@
       "{\"event_id\":\"event-000006\",\"event_type\":\"battlefield_created\",\"payload\":{\"battlefield_id\":\"phase18d-contract-session:take-and-hold-vs-purge-the-foe-layout-3-deployment:battlefield\",\"deployment_map_id\":\"take-and-hold-vs-purge-the-foe-layout-3-deployment\",\"game_id\":\"phase18d-contract-session\",\"mission_pack_id\":\"11e-warhammer-event-companion-2026-07\",\"objective_marker_count\":6,\"placed_model_count\":0,\"setup_step\":\"create_battlefield\",\"terrain_feature_count\":30,\"terrain_layout_id\":\"take-and-hold-vs-purge-the-foe-layout-3\"}}",
       "{\"event_id\":\"event-000007\",\"event_type\":\"setup_step_completed\",\"payload\":{\"active_player_id\":null,\"battle_phase\":null,\"battle_round\":0,\"game_id\":\"phase18d-contract-session\",\"next_setup_step\":\"determine_attacker_defender\",\"stage\":\"setup\",\"step\":\"create_battlefield\"}}",
       "{\"event_id\":\"event-000008\",\"event_type\":\"setup_step_completed\",\"payload\":{\"active_player_id\":null,\"battle_phase\":null,\"battle_round\":0,\"game_id\":\"phase18d-contract-session\",\"next_setup_step\":\"select_secondary_missions\",\"stage\":\"setup\",\"step\":\"determine_attacker_defender\"}}",
-      "{\"actor_id\":\"player-a\",\"decision_type\":\"select_secondary_missions\",\"options\":[{\"label\":\"Fixed assassination bring_it_down\",\"option_id\":\"fixed:assassination:bring_it_down\",\"payload\":{\"fixed_mission_ids\":[\"assassination\",\"bring_it_down\"],\"mode\":\"fixed\"}},{\"label\":\"Fixed assassination cleanse\",\"option_id\":\"fixed:assassination:cleanse\",\"payload\":{\"fixed_mission_ids\":[\"assassination\",\"cleanse\"],\"mode\":\"fixed\"}},{\"label\":\"Fixed bring_it_down cleanse\",\"option_id\":\"fixed:bring_it_down:cleanse\",\"payload\":{\"fixed_mission_ids\":[\"bring_it_down\",\"cleanse\"],\"mode\":\"fixed\"}},{\"label\":\"Tactical\",\"option_id\":\"tactical\",\"payload\":{\"fixed_mission_ids\":[],\"mode\":\"tactical\"}}],\"payload\":{\"fixed_choices_required\":2,\"game_id\":\"phase18d-contract-session\",\"secret\":true,\"setup_step\":\"select_secondary_missions\"},\"request_id\":\"decision-request-000001\"}",
-      "{\"event_id\":\"event-000009\",\"event_type\":\"decision_requested\",\"payload\":{\"actor_id\":\"player-a\",\"decision_type\":\"select_secondary_missions\",\"options\":[{\"label\":\"Fixed assassination bring_it_down\",\"option_id\":\"fixed:assassination:bring_it_down\",\"payload\":{\"fixed_mission_ids\":[\"assassination\",\"bring_it_down\"],\"mode\":\"fixed\"}},{\"label\":\"Fixed assassination cleanse\",\"option_id\":\"fixed:assassination:cleanse\",\"payload\":{\"fixed_mission_ids\":[\"assassination\",\"cleanse\"],\"mode\":\"fixed\"}},{\"label\":\"Fixed bring_it_down cleanse\",\"option_id\":\"fixed:bring_it_down:cleanse\",\"payload\":{\"fixed_mission_ids\":[\"bring_it_down\",\"cleanse\"],\"mode\":\"fixed\"}},{\"label\":\"Tactical\",\"option_id\":\"tactical\",\"payload\":{\"fixed_mission_ids\":[],\"mode\":\"tactical\"}}],\"payload\":{\"fixed_choices_required\":2,\"game_id\":\"phase18d-contract-session\",\"secret\":true,\"setup_step\":\"select_secondary_missions\"},\"request_id\":\"decision-request-000001\"}}"
+      "{\"actor_id\":\"player-a\",\"decision_type\":\"select_secondary_missions\",\"options\":[{\"label\":\"Fixed a-grievous-blow assassination\",\"option_id\":\"fixed:a-grievous-blow:assassination\",\"payload\":{\"fixed_mission_ids\":[\"a-grievous-blow\",\"assassination\"],\"mode\":\"fixed\"}},{\"label\":\"Fixed a-grievous-blow bring-it-down\",\"option_id\":\"fixed:a-grievous-blow:bring-it-down\",\"payload\":{\"fixed_mission_ids\":[\"a-grievous-blow\",\"bring-it-down\"],\"mode\":\"fixed\"}},{\"label\":\"Fixed assassination bring-it-down\",\"option_id\":\"fixed:assassination:bring-it-down\",\"payload\":{\"fixed_mission_ids\":[\"assassination\",\"bring-it-down\"],\"mode\":\"fixed\"}},{\"label\":\"Tactical\",\"option_id\":\"tactical\",\"payload\":{\"fixed_mission_ids\":[],\"mode\":\"tactical\"}}],\"payload\":{\"fixed_choices_required\":2,\"game_id\":\"phase18d-contract-session\",\"secret\":true,\"setup_step\":\"select_secondary_missions\"},\"request_id\":\"decision-request-000001\"}",
+      "{\"event_id\":\"event-000009\",\"event_type\":\"decision_requested\",\"payload\":{\"actor_id\":\"player-a\",\"decision_type\":\"select_secondary_missions\",\"options\":[{\"label\":\"Fixed a-grievous-blow assassination\",\"option_id\":\"fixed:a-grievous-blow:assassination\",\"payload\":{\"fixed_mission_ids\":[\"a-grievous-blow\",\"assassination\"],\"mode\":\"fixed\"}},{\"label\":\"Fixed a-grievous-blow bring-it-down\",\"option_id\":\"fixed:a-grievous-blow:bring-it-down\",\"payload\":{\"fixed_mission_ids\":[\"a-grievous-blow\",\"bring-it-down\"],\"mode\":\"fixed\"}},{\"label\":\"Fixed assassination bring-it-down\",\"option_id\":\"fixed:assassination:bring-it-down\",\"payload\":{\"fixed_mission_ids\":[\"assassination\",\"bring-it-down\"],\"mode\":\"fixed\"}},{\"label\":\"Tactical\",\"option_id\":\"tactical\",\"payload\":{\"fixed_mission_ids\":[],\"mode\":\"tactical\"}}],\"payload\":{\"fixed_choices_required\":2,\"game_id\":\"phase18d-contract-session\",\"secret\":true,\"setup_step\":\"select_secondary_missions\"},\"request_id\":\"decision-request-000001\"}}"
     ],
     "seed": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
   },
@@ -26818,7 +26818,7 @@
   "source_identity": {
     "catalog_hash": "d919008fb1caec80042499fc0dc728c71330c5e38f4976fb8cc630bb49aee3de",
     "catalog_id": "phase9a-canonical",
-    "game_config_hash": "783909b064ddbe2f13bad214e046403fc6d523ede0c24afefafbbd16aece3ff2",
+    "game_config_hash": "5d9dc7d2c30b6fe10d0a91b3ca5c7abc6f292809f6d3e90dbe5859535792bcfb",
     "game_id": "phase18d-contract-session",
     "mission_pack_id": "11e-warhammer-event-companion-2026-07",
     "mission_source_package_hash": "4832f73e470caa4d0906fef06af3f05f53b00a68bbfdbb3d2c639eec6e323fb0",

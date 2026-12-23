@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from typing import cast
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
@@ -147,7 +147,11 @@ _STEPS = (
 
 def canonical_deployment_config() -> GameConfig:
     """Reconstruct the exact published test configuration, including its fixed seed."""
-    config = canonical_setup_prebattle_smoke_config(game_id=CANONICAL_DEPLOYMENT_GAME_ID)
+    # Preserve the published historical fixture, not the ordinary smoke offer.
+    config = replace(
+        canonical_setup_prebattle_smoke_config(game_id=CANONICAL_DEPLOYMENT_GAME_ID),
+        fixed_secondary_mission_ids=("assassination", "bring_it_down", "cleanse"),
+    )
     _require(
         payload_digest(config.to_payload()) == CANONICAL_DEPLOYMENT_CONFIG_HASH,
         "Canonical deployment configuration drifted; review and version the fixture.",

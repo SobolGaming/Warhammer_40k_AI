@@ -28,7 +28,7 @@ from . import chaos_daemons_sources_v1008 as sources
 from . import chaos_daemons_thralls_2026_12 as thralls
 from . import shadow_legion_allies_v1008
 
-_PROFILES = "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8"
+_PROFILES = "28f560d7107eaf494d3bf10ff314b95e262130e1df17ad7d565276b3576cc59c"
 
 type RosterCatalog = tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]
 

@@ -122,6 +122,16 @@ def _finite_context() -> tuple[LocalGameSession, PlayerDecisionContext]:
     return session, context
 
 
+def test_smoke_secondary_offer_excludes_tactical_only_cleanse() -> None:
+    _, context = _finite_context()
+    assert {option["option_id"] for option in context.request["options"]} == {
+        "tactical",
+        "fixed:assassination:bring-it-down",
+        "fixed:a-grievous-blow:assassination",
+        "fixed:a-grievous-blow:bring-it-down",
+    }
+
+
 def test_finite_candidates_preserve_order_payloads_hashes_and_detachment() -> None:
     _, context = _finite_context()
     candidates = FiniteCandidateSet.from_context(context)
@@ -260,7 +270,7 @@ def test_finite_candidate_rejects_malformed_option(value: str) -> None:
 
 def test_finite_candidate_identity_ignores_hidden_opponent_selection() -> None:
     sets: list[FiniteCandidateSet] = []
-    for selected in ("fixed:assassination:bring_it_down", "fixed:assassination:cleanse"):
+    for selected in ("fixed:assassination:bring-it-down", "fixed:a-grievous-blow:assassination"):
         session, context = _finite_context()
         action = FiniteCandidateSet.from_context(context).select(context, selected)
         session.submit_viewer_option(
@@ -889,7 +899,7 @@ def test_semantic_inputs_ignore_opaque_option_ids_labels_and_choice_seed() -> No
 def test_semantic_inputs_ignore_hidden_opponent_selection_and_future_rng() -> None:
     observations: list[SemanticObservation] = []
     for index, selected in enumerate(
-        ("fixed:assassination:bring_it_down", "fixed:assassination:cleanse")
+        ("fixed:assassination:bring-it-down", "fixed:a-grievous-blow:assassination")
     ):
         config = replace(
             canonical_setup_prebattle_smoke_config(), private_rng_seed=f"{index + 11:064x}"

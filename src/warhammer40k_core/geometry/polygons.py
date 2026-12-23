@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 from typing import cast
 
 from warhammer40k_core.geometry.pose import GeometryError, validate_finite_number
@@ -39,9 +40,23 @@ def validate_footprint_polygon(field_name: str, value: object) -> tuple[Point2D,
     polygon = tuple(points)
     if polygon[0] == polygon[-1]:
         raise GeometryError(f"{field_name} must be unclosed.")
-    if abs(signed_polygon_area(polygon)) <= 1e-9 or polygon_self_intersects(polygon):
-        raise GeometryError(f"{field_name} must be a simple polygon with positive area.")
+    try:
+        _cached_validate_footprint_shape(polygon)
+    except _InvalidFootprintShape as exc:
+        raise GeometryError(f"{field_name} must be a simple polygon with positive area.") from exc
     return polygon
+
+
+class _InvalidFootprintShape(GeometryError):
+    """Invalid normalized coordinates, independent of the calling field."""
+
+
+@lru_cache(maxsize=4096)
+def _cached_validate_footprint_shape(polygon: tuple[Point2D, ...]) -> None:
+    # Only finite, freshly normalized coordinates reach the key. Rejections raise
+    # before insertion, and callers keep their own coordinates (including signed zero).
+    if abs(signed_polygon_area(polygon)) <= 1e-9 or polygon_self_intersects(polygon):
+        raise _InvalidFootprintShape
 
 
 def signed_polygon_area(vertices: tuple[Point2D, ...]) -> float:

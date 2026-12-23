@@ -206,8 +206,10 @@ def _continue(session: LocalGameSession) -> list[dict[str, JsonValue]]:
 
 def _reproduce() -> tuple[tuple[LocalGameSession, list[dict[str, JsonValue]]], ...]:
     branches: list[tuple[LocalGameSession, list[dict[str, JsonValue]]]] = []
-    for moved in (False, True):
-        session, report = reproduce_canonical_deployment()
+    # Fork at the eleven-choice deployment boundary before either continuation.
+    # Every admission still reproduces its own ordinary deployment.
+    deployed, report = reproduce_canonical_deployment()
+    for moved, session in ((False, deployed), (True, deployed.fork())):
         trace = cast(
             list[dict[str, JsonValue]],
             [

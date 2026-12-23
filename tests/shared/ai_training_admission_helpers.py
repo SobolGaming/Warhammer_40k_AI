@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass, replace
+from functools import cache
 from pathlib import Path
 from typing import cast
 
@@ -113,14 +115,19 @@ class TerminalProof:
 
 
 @pytest.fixture(scope="module")
-def terminal_proofs(terminal: AdmissionCase) -> tuple[TerminalProof, ...]:
+def terminal_proofs(terminal: AdmissionCase) -> Callable[[str], TerminalProof]:
     # Target-only cases share genuinely verified, immutable positive evidence.
     # Origin/loader/boundary tests construct fresh evidence themselves.
     origin = VerifiedEpisodeOrigin.from_session(
         terminal.before, config=terminal.before.lifecycle.config
     )
-    proofs: list[TerminalProof] = []
-    for perspective in ("player-a", "player-b"):
+
+    # Shards often exercise only one perspective. Keep verification local to
+    # this module fixture and share evidence only for the same player.
+    @cache
+    def proof_for(perspective: str) -> TerminalProof:
+        if perspective not in ("player-a", "player-b"):
+            raise ValueError("Unknown terminal proof perspective.")
         transition = terminal.transition(perspective=perspective)
         episode = FiniteEpisodeAdmission.from_transitions(
             origin,
@@ -128,8 +135,9 @@ def terminal_proofs(terminal: AdmissionCase) -> tuple[TerminalProof, ...]:
             final_session=terminal.after,
             episode_end=TargetEpisodeEnd.TERMINAL,
         )
-        proofs.append(TerminalProof(transition, episode))
-    return tuple(proofs)
+        return TerminalProof(transition, episode)
+
+    return proof_for
 
 
 def _row(

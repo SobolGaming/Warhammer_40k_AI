@@ -17,7 +17,7 @@ from warhammer40k_core.core.terrain_display import TerrainDisplayGeometry
 from warhammer40k_core.engine.battlefield_state import ModelDisplacementKind
 from warhammer40k_core.engine.movement_legality import MovementLegalityContext
 from warhammer40k_core.engine.phases.movement import MovementPhaseActionKind
-from warhammer40k_core.geometry import shapely_backend
+from warhammer40k_core.geometry import polygons, shapely_backend
 from warhammer40k_core.geometry.base import BaseShape, CircularBase, OvalBase, RectangularBase
 from warhammer40k_core.geometry.pathing import (
     PathWitness,
@@ -337,3 +337,194 @@ def test_immutable_terrain_caches_are_bounded_and_eviction_preserves_values() ->
     footprint_cache.cache_clear()
     wall_cache.cache_clear()
     floor_cache.cache_clear()
+
+
+def test_base_distance_cache_preserves_order_and_exact_horizontal_keys() -> None:
+    cache = shapely_backend._cached_base_distance
+    cache.cache_clear()
+    distance = shapely_backend.base_footprint_distance
+    left = RectangularBase(2, 1)
+    right = CircularBase(0.5)
+    origin = Pose.at(1, 2, facing_degrees=17)
+    end = Pose.at(5, 3)
+    for index, (base, pose, other, target) in enumerate(
+        (
+            (left, origin, right, end),
+            (right, end, left, origin),
+            (right, end, left, Pose.at(1, 2, facing_degrees=18)),
+            (OvalBase(2, 1), origin, right, end),
+            (RectangularBase(2, 1.1), origin, right, end),
+            (left, Pose.at(1, 2, facing_degrees=18), right, end),
+            (left, origin, CircularBase(0.6), end),
+            (left, origin, right, Pose.at(math.nextafter(5, math.inf), 3)),
+            (left, origin, right, Pose.at(5, 4)),
+        ),
+        start=1,
+    ):
+        expected = shapely_backend.footprint_for_base(base, pose).distance(
+            shapely_backend.footprint_for_base(other, target)
+        )
+        assert distance(base, pose, other, target) == expected
+        assert cache.cache_info().misses == index
+        assert distance(base, pose, other, target) == expected
+        assert cache.cache_info().hits == index
+
+    raised = Pose.at(5, 3, 7, facing_degrees=90)
+    assert distance(left, origin, CircularBase(0.5), raised) == distance(left, origin, right, end)
+    assert cache.cache_info().hits == 11
+    warm = cache.cache_info()
+    with pytest.raises(GeometryError, match="base must be a BaseShape"):
+        distance(cast(BaseShape, []), origin, right, end)
+    with pytest.raises(GeometryError, match="pose must be a Pose"):
+        distance(left, origin, right, cast(Pose, []))
+    assert cache.cache_info() == warm
+
+
+def test_polygon_query_caches_validate_before_lookup_and_retain_member_order() -> None:
+    distance = shapely_backend.base_footprint_distance_to_polygon
+    intersects = shapely_backend.base_footprint_intersects_polygon_union
+    distances = shapely_backend._cached_polygon_distance
+    intersections = shapely_backend._cached_union_intersection
+    distances.cache_clear()
+    intersections.cache_clear()
+    base = CircularBase(0.5)
+    pose = Pose.at(0.5, 0.5)
+    footprint = shapely_backend.footprint_for_base(base, pose)
+    near = ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))
+    far = tuple((x + 3, y) for x, y in near)
+    changed = ((math.nextafter(3, math.inf), 0.0), *far[1:])
+    for polygon in (near, far, changed):
+        expected = shapely_backend.footprint_for_polygon(polygon).distance(footprint)
+        assert distance(base, pose, polygon) == expected
+        assert distance(CircularBase(0.5), Pose.at(0.5, 0.5, 2), polygon) == expected
+    for members in ((near, far), (far, near), (far,), (near, changed)):
+        expected_hit = shapely_backend.footprint_for_polygon_union(members).intersects(footprint)
+        assert intersects(base, pose, members) is expected_hit
+        assert intersects(base, Pose.at(0.5, 0.5, 1), members) is expected_hit
+    assert distances.cache_info().hits == distances.cache_info().misses == 3
+    assert intersections.cache_info().hits == intersections.cache_info().misses == 4
+    warm = distances.cache_info(), intersections.cache_info()
+    # True hashes and compares equal to 1.0, even inside a tuple key.
+    invalid: tuple[tuple[float, float], ...] = (near[0], (True, 0.0), *near[2:])
+    assert invalid == near
+    with pytest.raises(GeometryError, match="polygon coordinates must be numbers"):
+        distance(base, pose, invalid)
+    with pytest.raises(GeometryError, match="polygon union member 1 coordinates must be numbers"):
+        intersects(base, pose, (far, invalid))
+    with pytest.raises(GeometryError, match="polygon must be a tuple"):
+        distance(cast(BaseShape, []), pose, cast(tuple[tuple[float, float], ...], []))
+    with pytest.raises(GeometryError, match="polygon union must be a non-empty tuple"):
+        intersects(base, cast(Pose, []), ())
+    assert (distances.cache_info(), intersections.cache_info()) == warm
+
+
+def test_horizontal_query_caches_evict_and_recompute_exact_values() -> None:
+    caches = (
+        shapely_backend._cached_base_distance,
+        shapely_backend._cached_polygon_distance,
+        shapely_backend._cached_union_intersection,
+    )
+    base = RectangularBase(1, 1)
+    origin = Pose.at(0, 0)
+    polygon = ((0.0, 0.0), (1.0, 0.0), (0.0, 1.0))
+
+    def query(pose: Pose) -> tuple[float, float, bool]:
+        return (
+            shapely_backend.base_footprint_distance(base, pose, base, origin),
+            shapely_backend.base_footprint_distance_to_polygon(base, pose, polygon),
+            shapely_backend.base_footprint_intersects_polygon_union(base, pose, (polygon,)),
+        )
+
+    for cache in caches:
+        cache.cache_clear()
+    original = query(origin)
+    assert original == (0.0, 0.0, True)
+    for x in range(1, 4097):
+        result = query(Pose.at(x, 0))
+        if x == 1:
+            assert result == (0.0, 0.0, True)
+        else:
+            assert result == (x - 1.0, x - 1.5, False)
+    for cache in caches:
+        info = cache.cache_info()
+        assert info.maxsize == info.currsize == 4096
+        assert info.misses == 4097
+    assert query(origin) == original
+    for cache in caches:
+        assert cache.cache_info().misses == 4098
+        cache.cache_clear()
+
+
+def test_footprint_shape_cache_preserves_validation_and_returns_fresh_coordinates() -> None:
+    validate = polygons.validate_footprint_polygon
+    field = "polygon union member 2"
+    triangle = ((0.0, 0.0), (1.0, 0.0), (0.0, 1.0))
+    collision = ((0.0, 0.0), (True, 0.0), (0.0, 1.0))
+    bowtie = ((0.0, 0.0), (4.0, 4.0), (0.0, 4.0), (2.0, 0.0))
+    assert polygons.signed_polygon_area(bowtie) == 4.0
+    assert polygons.polygon_self_intersects(bowtie)
+    tiny = ((0.0, 0.0), (1.0, 0.0), (0.0, 1e-9))
+    assert 0 < polygons.signed_polygon_area(tiny) < 1e-9
+    assert validate(field, triangle) == triangle
+    with pytest.raises(
+        GeometryError, match=r"^polygon union member 2 coordinates must be numbers\.$"
+    ):
+        validate(field, collision)
+
+    cache = polygons._cached_validate_footprint_shape
+    cache.cache_clear()
+    first = validate(field, triangle)
+    second = validate(field, ((-0.0, 0), (1, 0), (0, 1)))
+    assert first == second == triangle
+    assert first is not second
+    assert math.copysign(1, first[0][0]) == 1
+    assert math.copysign(1, second[0][0]) == -1
+    assert all(type(value) is float for point in second for value in point)
+    assert cache.cache_info().maxsize == 4096
+    assert cache.cache_info().hits == cache.cache_info().misses == 1
+    warm = cache.cache_info()
+
+    class DisplayField(str):
+        def __hash__(self) -> int:
+            raise TypeError("Diagnostic labels must never be cache keys.")
+
+    label = DisplayField("other area")
+    assert validate(label, triangle) == triangle
+    with pytest.raises(GeometryError, match="other area must be a simple polygon"):
+        validate(label, bowtie)
+    assert cache.cache_info().hits == warm.hits + 1
+    warm = cache.cache_info()
+    for malformed, reason in (
+        (collision, "coordinates must be numbers"),
+        (list(triangle), "must be a tuple"),
+        (triangle[:2], "must contain at least three points"),
+        (((), *triangle[1:]), "points must be 2-tuples"),
+        (((math.nan, 0.0), *triangle[1:]), "coordinates must be finite"),
+        (((0.0, math.inf), *triangle[1:]), "coordinates must be finite"),
+    ):
+        with pytest.raises(GeometryError) as error:
+            validate(field, malformed)
+        assert str(error.value) == f"{field} {reason}."
+        assert cache.cache_info() == warm
+
+    for name in (field, "Visibility polygon"):
+        for invalid, message in (
+            ((*triangle, triangle[0]), "must be unclosed"),
+            (tiny, "must be a simple polygon with positive area"),
+            (bowtie, "must be a simple polygon with positive area"),
+        ):
+            for _ in range(2):
+                with pytest.raises(GeometryError) as error:
+                    validate(name, invalid)
+                assert str(error.value) == f"{name} {message}."
+                assert cache.cache_info().currsize == 1
+                assert cache.cache_info().hits == warm.hits
+
+    for x in range(1, 4097):
+        shifted = tuple((px + x, py) for px, py in triangle)
+        assert validate(field, shifted) == shifted
+    full = cache.cache_info()
+    assert full.currsize == full.maxsize == 4096
+    assert validate(field, triangle) == first
+    assert cache.cache_info().misses == full.misses + 1
+    cache.cache_clear()

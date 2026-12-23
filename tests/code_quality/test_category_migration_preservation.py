@@ -1007,3 +1007,34 @@ def test_defiler_registration_retains_exact_acts_predecessor(mutation: str | Non
         raw += addition
     with pytest.raises(ValueError, match="registered edition provenance inputs changed"):
         acts.defiler_provenance_predecessor(raw)
+
+
+def test_issue_881_current_fixture_successor_preserves_archived_inputs(tmp_path: Path) -> None:
+    from tools.performance_category_migration import read_archive
+
+    from tests.support.private_rng_fixture_preservation import (
+        issue_881_fixture_predecessor,
+        private_rng_fixture_predecessor,
+    )
+
+    relative = "tests/shared/category_migration/phase18f_session_commands.py"
+    live = (ROOT / relative).read_bytes()
+    predecessor = issue_881_fixture_predecessor(ROOT, relative, live)
+    assert predecessor != live
+    historical = private_rng_fixture_predecessor(relative, predecessor, root=ROOT)
+    assert private_rng_fixture_predecessor(relative, live, root=ROOT) == historical
+    historical_sha = hashlib.sha256(historical).hexdigest()
+    archive = read_archive(ROOT)
+    for role in ("POLICY_CURRENT_INPUTS.json.txt", "TOOL_CURRENT_INPUTS.json.txt"):
+        inventory = cast(dict[str, str], archive[role])
+        assert inventory[relative] == historical_sha
+    altered = live + b"\n"
+    with pytest.raises(ValueError, match="successor bytes drifted"):
+        issue_881_fixture_predecessor(ROOT, relative, altered)
+    tampered = tmp_path / relative
+    tampered.parent.mkdir(parents=True)
+    tampered.write_bytes(altered)
+    with pytest.raises(ValueError, match="successor bytes drifted"):
+        issue_881_fixture_predecessor(tmp_path, relative, altered)
+    with pytest.raises(ValueError, match="no declared current successor"):
+        issue_881_fixture_predecessor(ROOT, "tests/conftest.py", b"")

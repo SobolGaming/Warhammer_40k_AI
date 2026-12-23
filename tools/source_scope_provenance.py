@@ -219,6 +219,9 @@ def registered_provenance_text(
     # The report hashes this module. Its separately reviewed byte pin must
     # remain outside those inputs so refreshing evidence cannot hash itself.
     daemons_reports = {
+        "docs/performance/current/combined-5429e041/external_contract_source_reuse.json": (
+            "docs/performance/combined-5429e041-external-contract.sha256"
+        ),
         "docs/performance/current/daemons-v1008-a55a2870/external_contract_source_reuse.json": (
             "docs/performance/daemons-v1008-external-contract.sha256"
         ),
@@ -233,7 +236,14 @@ def registered_provenance_text(
             "docs/performance/bane-rage-v1008-static-fix-external-contract.sha256"
         ),
         "docs/performance/current/"
-        "aeldari-foot-warlock-v1008-5429e041/external_contract_source_reuse.json": (
+        "issue-881-command-secondary/external_contract_source_reuse.json": (
+            "docs/performance/issue-881-command-secondary-external-contract.sha256"
+        ),
+        "docs/performance/current/"
+        "paired-enumeration-6a634979/external_contract_source_reuse.json": (
+            "docs/performance/paired-enumeration-6a634979-external-contract.sha256"
+        ),
+        "docs/performance/current/aeldari-foot-warlock-v1008/external_contract_source_reuse.json": (
             "docs/performance/aeldari-foot-warlock-v1008-external-contract.sha256"
         ),
     }

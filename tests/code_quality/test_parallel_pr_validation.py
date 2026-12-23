@@ -139,6 +139,127 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     _check_rapid_distribution(native_nodes)
     _check_shard_11_distribution(native_nodes)
     _check_court_distribution()
+    _check_peerless_distribution()
+    _check_completed_transfers()
+
+
+def _check_completed_transfers() -> None:
+    initial = [[str(i)] for i in range(12)]
+    initial[6].extend(("a", "b", "c"))
+    transfers = {3: ("a",), 11: ("b", "c")}
+    for eligible, load in ((False, 1000.0), (True, 2700.0), (True, 2600.0)):
+        batches = [row.copy() for row in initial]
+
+        def allowed(bundle: tuple[str, ...], index: int, ok: bool = eligible) -> bool:
+            assert bundle == transfers[index + 1]
+            return index == 2 or ok
+
+        def score(
+            bundle: tuple[str, ...], index: int, wall: float = load
+        ) -> tuple[float, float, int]:
+            assert bundle == transfers[index + 1]
+            return (wall if index == 10 else 1100.0, 0.0, index)
+
+        planner.transfer_completed_selectors(batches, transfers, allowed, score)
+        expected = [row.copy() for row in initial]
+        if eligible and load == 2600.0:
+            expected[6] = ["6"]
+            expected[2].append("a")
+            expected[10].extend(("b", "c"))
+        assert batches == expected
+
+    # A shard may receive and donate, but every move refers to the original layout.
+    weights = {name: 1.0 for batch in initial for name in batch}
+    moves = [(7, 3, "a"), (3, 4, "2")]
+    shifted = planner.reassign_completed_selectors(initial, moves, weights, weights)
+    assert shifted[2:4] == [["a"], ["3", "2"]]
+    assert shifted[6] == ["6", "b", "c"]
+    for invalid in (
+        [(1, 2, "0")],
+        [(7, 1, "a")],
+        [(7, 7, "a")],
+        [(7, 3, "a"), (3, 5, "a")],
+        [(7, 3, "a"), (7, 4, "a")],
+        [(7, 3, "a"), (2, 5, "missing")],
+        [(7, 13, "a")],
+    ):
+        with pytest.raises(ValueError, match="transfer"):
+            planner.reassign_completed_selectors(initial, invalid, weights, weights)
+    with pytest.raises(ValueError, match="budget"):
+        planner.reassign_completed_selectors(initial, moves, weights, {**weights, "a": 2700.0})
+    assert initial[2:4] == [["2"], ["3"]]
+    assert initial[6] == ["6", "a", "b", "c"]
+
+    from scripts.build_test_shards import lead_third_queue
+
+    indices = tuple(reversed(range(8)))
+    assert lead_third_queue(indices, 5) == (7, 6, 5, 4, 2, 3, 1, 0)
+    for sequence, pos in ((indices[:-1], 5), (indices, 3), (indices, 6)):
+        with pytest.raises(ValueError, match="third of four equal queues"):
+            lead_third_queue(sequence, pos)
+
+
+def _check_peerless_distribution() -> None:
+    modules = (
+        "tests/factions/chaos_daemons/integration/test_epidemius_v1008.py",
+        "tests/factions/world_eaters/integration/test_december_maulerfiend.py",
+        "tests/factions/chaos_daemons/integration/test_discordant_disruption_v1008.py",
+    )
+    groups = {
+        module: [f"{module}::test_{i}" for i in range(size)]
+        for module, size in zip(modules, (15, 11, 10), strict=True)
+    }
+    groups[modules[0]][0] = f"{modules[0]}::test_fresh_threshold_after_full_reset"
+    peerless = f"{planner.EC_MUSTER_MODULE}::test_peerless_two_round_restore_and_replay"
+    plague = (
+        "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py"
+        "::test_mono_god_legions_play_two_rounds_on_official_layout[plague-vs-excess]"
+    )
+    batches = [[f"tests/test_{i}.py"] for i in range(12)]
+    batches[8].extend([peerless, *sorted(planner.FIXTURE_REUSE_GROUPS[1]), *modules])
+    batches[11].append(plague)
+    transfer = planner.peerless_transfer
+    before = [batch.copy() for batch in batches]
+    assert transfer(batches, groups, {}) == modules
+    assert batches == before
+    assert not transfer(batches[:-1], groups, {})
+    for module in modules:
+        assert not transfer(batches, groups, {groups[module][-1]: 0.0})
+        assert not transfer(batches, groups | {module: groups[module][1:]}, {})
+    for eligible, donor, receiver in (
+        (False, 1900.0, 1500.0),
+        (True, 1900.0, 1900.0),
+        (True, 2800.0, 2700.0),
+        (True, 1900.0, 1500.0),
+    ):
+        trial = [batch.copy() for batch in before]
+
+        def allowed(bundle: tuple[str, ...], index: int, ok: bool = eligible) -> bool:
+            assert (bundle, index) == (modules, 11)
+            return ok
+
+        def score(
+            bundle: tuple[str, ...], index: int, loads: tuple[float, float] = (donor, receiver)
+        ) -> tuple[float, float, int]:
+            assert (bundle, index) in (((), 8), (modules, 11))
+            return (loads[index == 11], 0.0, index)
+
+        planner.apply_peerless_transfer(trial, groups, {}, allowed, score)
+        expected = [batch.copy() for batch in before]
+        if eligible and receiver == 1500.0:
+            expected[8] = [name for name in expected[8] if name not in modules]
+            expected[11].extend(modules)
+        assert trial == expected
+
+    for selector in before[8][1:]:
+        batches[8] = [name for name in before[8] if name != selector]
+        assert not transfer(batches, groups, {})
+    batches[8] = before[8]
+    for selector in (planner.EC_COURT_MODULE, planner.EC_RAPID_REPLAY, SERIAL_BEHAVIORAL_CASE):
+        batches[11] = [plague, selector]
+        assert not transfer(batches, groups, {})
+    batches[11] = ["tests/test_other.py"]
+    assert not transfer(batches, groups, {})
 
 
 def _check_court_distribution() -> None:

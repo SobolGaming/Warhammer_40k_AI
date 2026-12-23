@@ -65,7 +65,7 @@ def explosives_effect_selections(
     target_binding: StratagemTargetBinding,
 ) -> tuple[JsonValue, ...]:
     from warhammer40k_core.engine.stratagems_geometry import (
-        _explosives_context_error,
+        _explosives_pair_error,
         explosives_source_error,
     )
 
@@ -79,6 +79,7 @@ def explosives_effect_selections(
         raise GameLifecycleError("Explosives requires a source rules unit.")
     source = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
     selections: list[JsonValue] = []
+    engaged_targets: dict[str, bool] = {}
     enemies = tuple(
         u
         for u in rules_unit_views_from_armies(armies=tuple(state.army_definitions))
@@ -92,11 +93,12 @@ def explosives_effect_selections(
                 model.model_instance_id, enemy.unit_instance_id
             ).to_payload()
             if (
-                _explosives_context_error(
+                _explosives_pair_error(
                     state=state,
                     context=context,
                     target_binding=target_binding,
                     effect_selection=payload,
+                    engaged_targets=engaged_targets,
                 )
                 is None
             ):
