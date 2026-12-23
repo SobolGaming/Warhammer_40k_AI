@@ -69,6 +69,7 @@ __all__ = (
     "_epic_challenge_character_model_id_or_none",
     "_epic_challenge_context_error",
     "_explosives_context_error",
+    "_explosives_pair_error",
     "_explosives_target_is_visible_and_in_range",
     "_explosives_target_unit_id",
     "_explosives_target_unit_id_or_none",

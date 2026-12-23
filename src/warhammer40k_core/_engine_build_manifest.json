@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:347274f410e953fe7497048377e732dd80484cb08e294689e148b0712d5616ef",
-  "fingerprint": "347274f410e953fe7497048377e732dd80484cb08e294689e148b0712d5616ef",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:4df4a06138c2f97d59c45e18cb3fae9fb82dc78ebe575dc0285736f2b4c13313",
+  "fingerprint": "4df4a06138c2f97d59c45e18cb3fae9fb82dc78ebe575dc0285736f2b4c13313",
   "resource_count": 3549,
   "resources": [
     {
@@ -14010,9 +14010,9 @@
       "sha256": "d33ca359bc2235c0162477d28ba2ed8df01c546420f9a66c587f8a809b313003"
     },
     {
-      "byte_length": 47001,
+      "byte_length": 47031,
       "path": "warhammer40k_core/engine/stratagems_geometry.py",
-      "sha256": "4de5a259ece7cf994c35bacb5633f8c9889be0e1528776dbae8d3f240ede1ee4"
+      "sha256": "53840eed480c9bb28826388f9e3050654421a27fcc9fcf988645df4fdd5a9ce1"
     },
     {
       "byte_length": 9687,
