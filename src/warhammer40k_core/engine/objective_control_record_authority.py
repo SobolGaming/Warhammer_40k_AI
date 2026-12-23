@@ -546,6 +546,7 @@ def validate_objective_control_record_authority_lifecycle_integrity(
             record=record,
             checkpoint=checkpoint,
             orders=orders,
+            event_records=event_records,
             boundary_index=boundary_indices[record.record_id],
         )
         validate_primary_mission_boundary_checkpoint(

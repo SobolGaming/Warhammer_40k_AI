@@ -479,7 +479,11 @@ def validate_primary_scoring_position_event_authority(
                 if creation_orders.get(unit.unit_instance_id, -1) < commit_event_index
                 for m in unit.own_models
             }
-            if at_commit != expected_models:
+            from warhammer40k_core.engine.model_ownership_history import catalog_ids_before
+
+            if frozenset(at_commit) != catalog_ids_before(
+                frozenset(expected_models), event_records, commit_event_index
+            ):
                 raise GameLifecycleError("Scoring-commit replacement inventory drifted.")
         authenticate_primary_scoring_commit_checkpoint(
             state=state,
@@ -521,6 +525,7 @@ def validate_primary_scoring_position_event_authority(
             model_placements = primary_mission_model_placements_from_checkpoint(
                 state=state,
                 checkpoint=commit_checkpoint,
+                subsequent_events=event_records[commit_event_index:],
             )
             placements_by_record_id[evidence.scoring_commit_checkpoint_id] = model_placements
         for witness in evidence.current_rules_unit_position_witnesses:

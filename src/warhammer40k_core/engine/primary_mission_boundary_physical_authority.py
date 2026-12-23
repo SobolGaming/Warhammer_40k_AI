@@ -25,7 +25,11 @@ from warhammer40k_core.engine.destroyed_transport_rules_unit_disembark import (
     emergency_disembark_omitted_model_evidence_from_event_payload,
 )
 from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue
-from warhammer40k_core.engine.model_ownership_history import catalog_ids_before, pruned_ids
+from warhammer40k_core.engine.model_ownership_history import (
+    catalog_ids_before,
+    component_model_history,
+    pruned_ids,
+)
 from warhammer40k_core.engine.mortal_wound_application_authority import (
     validate_direct_mortal_wound_application_event_authority,
 )
@@ -413,6 +417,7 @@ def primary_mission_model_placements_from_checkpoint(
     *,
     state: GameState,
     checkpoint: PrimaryMissionBoundaryCheckpoint,
+    subsequent_events: tuple[EventRecord, ...] = (),
 ) -> tuple[ModelPlacement, ...]:
     """Return exact placements frozen by one authenticated boundary checkpoint."""
     from warhammer40k_core.engine.game_state import GameState
@@ -429,8 +434,8 @@ def primary_mission_model_placements_from_checkpoint(
         checkpoint=checkpoint,
         expected_game_id=state.game_id,
         expected_battlefield_id=_current_battlefield_id(state=state),
-        allowed_model_ids=current_model_ids,
-        required_model_ids=initial_model_ids,
+        allowed_model_ids=catalog_ids_before(current_model_ids, subsequent_events, 0),
+        required_model_ids=catalog_ids_before(initial_model_ids, subsequent_events, 0),
     )
     return _model_placements_from_authority(state=state, authority=authority)
 
@@ -449,7 +454,7 @@ def _model_placements_from_authority(
         )
         for army in state.army_definitions
         for unit in army.units
-        for model in unit.own_models
+        for model in component_model_history(state, unit)
     }
     placements: list[ModelPlacement] = []
     for model_instance_id, row in sorted(authority.items()):
@@ -1322,7 +1327,8 @@ def _starting_wounds_by_model_id(*, state: GameState) -> dict[str, int]:
         len(unit.own_models) for army in state.army_definitions for unit in army.units
     ):
         raise GameLifecycleError("Primary mission physical model inventory is duplicated.")
-    for _, mid, wounds in state.catalog_predecessors:
+    for _, model in state.catalog_predecessors:
+        mid, wounds = model.model_instance_id, model.initial_wounds
         if mid in values:
             raise GameLifecycleError("Pruned physical identity still present.")
         values[mid] = wounds

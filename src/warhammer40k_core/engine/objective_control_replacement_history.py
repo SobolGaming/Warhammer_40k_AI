@@ -1,4 +1,4 @@
-"""Historical component identities for paid reserve replacements."""
+"""Historical component identities at Objective Control boundaries."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ if TYPE_CHECKING:
         PrimaryMissionBoundaryCheckpoint,
     )
     from warhammer40k_core.engine.stratagems_model import StratagemUseRecord
+    from warhammer40k_core.engine.unit_factory import UnitInstance
 
 
 def _replacements(state: GameState) -> tuple[StratagemUseRecord, ...]:
@@ -88,14 +89,16 @@ def boundary_roster(
     checkpoint: PrimaryMissionBoundaryCheckpoint | None = None,
     orders: dict[str, int] | None = None,
     boundary_index: int | None = None,
+    event_records: tuple[EventRecord, ...] | None = None,
 ) -> GameState:
     """Validate state-only lineage first, then require the exact lifecycle event cutoff."""
     uses = _replacements(state)
-    if not uses:
+    if (
+        not uses
+        and not state.catalog_materialized_model_ids
+        and not state.catalog_unit_predecessors
+    ):
         return state
-    from warhammer40k_core.engine.primary_mission_boundary_checkpoint import (
-        starting_strength_records_from_checkpoint,
-    )
 
     if checkpoint is None:
         matches = [
@@ -106,6 +109,83 @@ def boundary_roster(
         if len(matches) != 1:
             raise GameLifecycleError("Replacement positions lack an exact objective checkpoint.")
         checkpoint = matches[0]
+    paid = _paid_roster(state, record, checkpoint, uses, orders, boundary_index) if uses else state
+    if not state.catalog_materialized_model_ids and not state.catalog_unit_predecessors:
+        return paid
+    return _catalog_roster(paid, checkpoint, event_records, boundary_index)
+
+
+def _catalog_roster(
+    state: GameState,
+    checkpoint: PrimaryMissionBoundaryCheckpoint,
+    event_records: tuple[EventRecord, ...] | None,
+    boundary_index: int | None,
+) -> GameState:
+    from warhammer40k_core.engine.model_ownership_history import catalog_ids_before
+
+    prior = {unit.unit_instance_id: unit for unit in state.catalog_unit_predecessors}
+    if len(prior) != len(state.catalog_unit_predecessors):
+        raise GameLifecycleError("Objective-control catalog predecessors are duplicated.")
+    expected = frozenset(row.model_instance_id for row in checkpoint.model_states)
+    if event_records is not None:
+        if boundary_index is None:
+            raise GameLifecycleError("Objective-control catalog history requires a boundary event.")
+        current = frozenset(
+            mid
+            for army in state.army_definitions
+            for unit in army.units
+            for mid in unit.own_model_ids()
+        )
+        if catalog_ids_before(current, event_records, boundary_index) != expected:
+            raise GameLifecycleError("Objective-control catalog event cutoff drifted.")
+
+    def at_boundary(unit: UnitInstance) -> UnitInstance:
+        previous = prior.get(unit.unit_instance_id)
+        if previous is not None and expected.intersection(
+            set(previous.own_model_ids()) - set(unit.own_model_ids())
+        ):
+            # Retained physical IDs can change profile as well as their unit's datasheet.
+            unit = previous
+        models = tuple(
+            m
+            for m in unit.own_models
+            if m.model_instance_id not in state.catalog_materialized_model_ids
+            or m.model_instance_id in expected
+        )
+        if not models:
+            raise GameLifecycleError("Objective-control catalog component inventory is empty.")
+        return unit if models == unit.own_models else replace(unit, own_models=models)
+
+    result = copy(state)
+    result.army_definitions = [
+        replace(army, units=tuple(at_boundary(unit) for unit in army.units))
+        for army in state.army_definitions
+    ]
+    if (
+        frozenset(
+            mid
+            for army in result.army_definitions
+            for unit in army.units
+            for mid in unit.own_model_ids()
+        )
+        != expected
+    ):
+        raise GameLifecycleError("Objective-control catalog boundary inventory drifted.")
+    return result
+
+
+def _paid_roster(
+    state: GameState,
+    record: ObjectiveControlRecord,
+    checkpoint: PrimaryMissionBoundaryCheckpoint,
+    uses: tuple[StratagemUseRecord, ...],
+    orders: dict[str, int] | None,
+    boundary_index: int | None,
+) -> GameState:
+    from warhammer40k_core.engine.primary_mission_boundary_checkpoint import (
+        starting_strength_records_from_checkpoint,
+    )
+
     sources = {u.source_id for u in uses}
     created = {
         s.unit_instance_id for s in state.starting_strength_records if s.source_id in sources

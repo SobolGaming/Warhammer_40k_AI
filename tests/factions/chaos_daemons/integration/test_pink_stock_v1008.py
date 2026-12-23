@@ -75,8 +75,7 @@ def test_reviewed_pink_stock() -> None:
     assert shape.evidence[1].reviewer_status.value == "provisional_estimate"
 
 
-def _pink_config(points: int) -> GameConfig:
-    config = december_config()
+def _pink_config(config: GameConfig, points: int) -> GameConfig:
     assert config.army_catalog is not None
     original = player_army_list_from_json_bytes(prices.roster_bytes("monster-mash"))
     (leader,) = (u for u in original.units if u.selection.unit_selection_id == "belakor")
@@ -99,12 +98,12 @@ def _pink_config(points: int) -> GameConfig:
 
 def test_pink_stock_rejects_wrong_price() -> None:
     with pytest.raises(PlayerArmyListError, match="declared unit points"):
-        _pink_config(149)
+        _pink_config(december_config(), 149)
 
 
 def test_pink_stock_strict_reserves_restore_and_replay() -> None:
     session = LocalGameSession()
-    session.start(_pink_config(150))
+    session.start(_pink_config(december_config(), 150))
     for index in range(2):
         assert begin(session).decision_type == "select_secondary_missions"
         choose(session, "fixed:assassination:bring_it_down", result_id=f"mission-{index}")
@@ -173,8 +172,8 @@ def test_stock_pink_split_after_casualty(seed: str, casualties: int) -> None:
     from warhammer40k_core.geometry.pose import Pose
 
     # Preserve the paid ten-model selection in a compact legal roster against Be'lakor.
-    pink_request = _pink_config(150).army_muster_requests[0]
     base = enrapturess_config(attached=False, solo=True, seed=seed)
+    pink_request = _pink_config(base, 150).army_muster_requests[0]
     own, enemy = base.army_muster_requests
     assert own.points_source_package_id == pink_request.points_source_package_id
     assert pink_request.unit_selections[-1].unit_selection_id == "pink"
@@ -330,7 +329,35 @@ def test_stock_pink_split_after_casualty(seed: str, casualties: int) -> None:
     )
 
 
+def test_pre_muster_catalog_history_rejected() -> None:
+    from typing import cast
+
+    from warhammer40k_core.adapters.setup_smoke import canonical_setup_prebattle_smoke_config
+    from warhammer40k_core.engine.unit_factory import UnitInstancePayload
+
+    life = GameLifecycle()
+    life.start(canonical_setup_prebattle_smoke_config())
+    saved = life.to_payload()
+    assert not saved["state"]["army_definitions"]
+    assert GameLifecycle.from_payload(deepcopy(saved)).to_payload() == saved
+    malformed = deepcopy(saved)
+    malformed["state"]["catalog_unit_predecessors"] = [cast(UnitInstancePayload, {})]
+    with pytest.raises(GameLifecycleError, match="Invalid catalog predecessor template"):
+        GameLifecycle.from_payload(malformed)
+    saved["state"]["catalog_materialized_model_ids"] = ["invented"]
+    with pytest.raises(GameLifecycleError, match="requires mustered armies"):
+        GameLifecycle.from_payload(saved)
+
+
 def test_final_pink_handoff() -> None:
+    _pink_volleys(prior_scoring=False)
+
+
+def test_pink_split_preserves_prior_scoring_checkpoint() -> None:
+    _pink_volleys(prior_scoring=True)
+
+
+def _pink_volleys(*, prior_scoring: bool) -> None:
 
     from tests.factions.chaos_daemons.december_formation import (
         formation_model_scene,
@@ -348,8 +375,8 @@ def test_final_pink_handoff() -> None:
     from warhammer40k_core.geometry.pose import Pose
 
     # Preserve the paid ten-model selection in a compact legal roster against Be'lakor.
-    pink_request = _pink_config(150).army_muster_requests[0]
     base = psychic_melee_config(friendly=False)
+    pink_request = _pink_config(base, 150).army_muster_requests[0]
     own, enemy = base.army_muster_requests
     assert own.points_source_package_id == pink_request.points_source_package_id
     assert pink_request.unit_selections[-1].unit_selection_id == "pink"
@@ -367,8 +394,8 @@ def test_final_pink_handoff() -> None:
             "pink": tuple(Pose.at(29 + i * 1.4, y) for y in (55, 56.4) for i in range(5)),
             "belakor": (Pose.at(40.5, 55),),
         },
-        battle_phase=BattlePhase.SHOOTING,
-        turn_player_id="player-b",
+        battle_phase=BattlePhase.FIGHT if prior_scoring else BattlePhase.SHOOTING,
+        turn_player_id="player-a" if prior_scoring else "player-b",
     )
 
     from tests.factions.chaos_daemons.enrapturess import assert_replay
@@ -390,18 +417,105 @@ def test_final_pink_handoff() -> None:
     target = units["pink"]
     uid = target.unit_instance_id
 
-    destroy_models_with_recorded_mortal_wounds(
-        state=life.state,
-        decisions=life.decision_controller,
-        unit_instance_id=uid,
-        model_instance_ids=tuple(
-            mid for i, mid in enumerate(target.own_model_ids()) if i not in (3, 4, 8, 9)
-        ),
-        application_id="prior-attrition",
-        destroying_player_id="player-b",
+    from warhammer40k_core.engine.primary_mission_boundary_checkpoint import (
+        capture_primary_mission_boundary_checkpoint,
     )
+    from warhammer40k_core.engine.primary_mission_boundary_physical_authority import (
+        primary_mission_model_placements_from_checkpoint,
+    )
+    from warhammer40k_core.engine.primary_position_membership import (
+        build_primary_rules_unit_membership_from_model_placements,
+    )
+    from warhammer40k_core.engine.primary_scoring_commit_checkpoint import (
+        PRIMARY_SCORING_COMMIT_BOUNDARY_KIND,
+    )
+
+    early = capture_primary_mission_boundary_checkpoint(
+        state=life.state,
+        boundary_kind=PRIMARY_SCORING_COMMIT_BOUNDARY_KIND,
+        player_id="player-a" if prior_scoring else "player-b",
+        runtime_modifier_registry=runtime_content_bundle(life).runtime_modifier_registry,
+    )
+    original = primary_mission_model_placements_from_checkpoint(state=life.state, checkpoint=early)
+    original_membership = build_primary_rules_unit_membership_from_model_placements(
+        state=life.state,
+        rules_unit_instance_id=uid,
+        owner_player_id="player-a",
+        component_unit_instance_ids=(uid,),
+        model_placements=original,
+    )
+    early_index = len(life.decision_controller.event_log.records)
+    if not prior_scoring:
+        destroy_models_with_recorded_mortal_wounds(
+            state=life.state,
+            decisions=life.decision_controller,
+            unit_instance_id=uid,
+            model_instance_ids=tuple(
+                mid for i, mid in enumerate(target.own_model_ids()) if i not in (3, 4, 8, 9)
+            ),
+            application_id="prior-attrition",
+            destroying_player_id="player-b",
+        )
     life = exact_restore(life)
     session = session_from_casualty_checkpoint(life)
+
+    if prior_scoring:
+        # A's Fight turn end commits scoring evidence before B's actual Command and Movement.
+        from warhammer40k_core.engine.primary_scoring_commit_checkpoint import (
+            primary_scoring_commit_checkpoint_from_events,
+        )
+        from warhammer40k_core.engine.stratagems import stratagem_decline_payload
+
+        for ix in range(14):
+            q = begin(session)
+            rid = f"cmd-{ix}"
+            if q.decision_type == "select_shooting_unit":
+                assert q.actor_id == "player-b"
+                break
+            if q.decision_type == "submit_stratagem_target_proposal":
+                decline = session.submit_parameterized_payload(
+                    request_id=q.request_id, result_id=rid, payload=stratagem_decline_payload()
+                )
+                assert decline.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+            else:
+                opt = {
+                    "select_movement_unit": q.options[0].option_id,
+                    "select_movement_action": "remain_stationary",
+                    "use_stratagem": "decline_stratagem_window",
+                }[q.decision_type]
+                choose(session, opt, result_id=rid)
+        else:
+            pytest.fail("Shooting expected after genuine Command")
+        assert life.state is not None
+        (evidence,) = [
+            r
+            for r in life.state.primary_scoring_state_evidence_records
+            if r.phase == "fight" and r.scoring_player_id == "player-a"
+        ]
+        (oc,) = [
+            row
+            for row in life.state.objective_control_record_authorities
+            if row.boundary_checkpoint.phase == "command"
+        ]
+        assert oc.boundary_checkpoint.active_player_id == "player-b"
+        commit_i, commit = primary_scoring_commit_checkpoint_from_events(
+            event_records=life.decision_controller.event_log.records,
+            objective_control_record_id=evidence.objective_control_record_id,
+            scoring_boundary_kind=evidence.scoring_boundary_kind.value,
+            scoring_player_id="player-a",
+        )
+        assert commit.phase == "fight"
+        assert commit.boundary_kind == "primary_scoring_commit"
+        assert commit.battle_round == 1
+        assert {
+            r.model_instance_id for r in commit.model_states if r.component_unit_instance_id == uid
+        } == set(target.own_model_ids())
+        prior = primary_mission_model_placements_from_checkpoint(
+            state=life.state, checkpoint=commit
+        )
+        assert prior == original
+        early, early_index = commit, commit_i
+        exact_restore(life)
 
     for shooter, profile in (
         ("harp", "000001589:heartstring-lyre:1"),
@@ -416,10 +530,12 @@ def test_final_pink_handoff() -> None:
         (row,) = (w for w in weapon_rows(declaration) if w["weapon_profile_id"] == profile)
         status = submit(session, [row], [uid], "normal", result_id="shoot-" + shooter)
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
-        for i in range(8):
+        for i in range(44 if prior_scoring else 8):
             q = begin(session)
 
-            if q.decision_type == "resolve_sequencing_order":
+            if prior_scoring and q.decision_type == "use_stratagem":
+                choose(session, "decline_stratagem_window", result_id=f"{shooter}-skip-{i}")
+            elif q.decision_type == "resolve_sequencing_order":
                 assert shooter == "belakor"
                 assert q.actor_id == "player-a"
                 assert not events(life, "catalog_unit_datasheet_replaced")
@@ -503,6 +619,51 @@ def test_final_pink_handoff() -> None:
             for r in rolls
         )
         assert len(created) == 2 * sum(r["successful"] is True for r in rolls)
+        if prior_scoring:
+            assert shooter == "harp"
+            assert [payload_object(r["roll"])["current_total"] for r in rolls] == [3, 2, 6]
+            assert len(created) == 2
+            assert len(live) == 9
+            assert set(created) <= {m.model_instance_id for m in live}
+            assert not events(life, "catalog_unit_datasheet_replaced")
+            (birth,) = events(life, "catalog_models_materialized")
+            records = life.decision_controller.event_log.records
+            assert records.index(birth) > early_index
+            from warhammer40k_core.engine.objective_control_replacement_history import (
+                boundary_roster,
+            )
+
+            assert life.state is not None
+            (command,) = [
+                r
+                for r in life.state.objective_control_record_authorities
+                if r.boundary_checkpoint.phase == "command"
+            ]
+            (record,) = [
+                r
+                for r in life.state.objective_control_records
+                if r.record_id == command.objective_control_record_id
+            ]
+            with pytest.raises(GameLifecycleError, match="catalog event cutoff drifted"):
+                boundary_roster(
+                    state=life.state,
+                    record=record,
+                    checkpoint=command.boundary_checkpoint,
+                    event_records=records,
+                    boundary_index=records.index(birth) + 1,
+                )
+            prior_restore = exact_restore(life)
+            assert prior_restore.state is not None
+            assert (
+                primary_mission_model_placements_from_checkpoint(
+                    state=prior_restore.state,
+                    checkpoint=early,
+                    subsequent_events=records[early_index:],
+                )
+                == original
+            )
+            assert_replay(session)
+            return
         if shooter == "harp":
             assert [payload_object(r["roll"])["current_total"] for r in rolls] == [5, 6]
             assert not events(life, "catalog_unit_datasheet_replaced")
@@ -580,6 +741,23 @@ def test_final_pink_handoff() -> None:
     assert restored.state is not None
     assert life.state.catalog_predecessors == restored.state.catalog_predecessors
     assert len(life.state.catalog_predecessors) == 10
+    for viewer in restored.state.player_ids:
+        public = restored.state.to_public_payload(viewer_player_id=viewer)
+        assert "catalog_unit_predecessors" not in public
+        assert "catalog_materialized_model_ids" not in public
+    forged = deepcopy(restored.to_payload())
+    assert "catalog_unit_predecessors" in forged["state"]
+    old = forged["state"]["catalog_unit_predecessors"][0]["own_models"]
+    original_model = next(row for row in old if row["model_instance_id"] in target.own_model_ids())
+    original_model["starting_wounds"] = 2
+    with pytest.raises(GameLifecycleError, match="contradicts authenticated materialization"):
+        GameLifecycle.from_payload(forged)
+    duplicate = deepcopy(restored.to_payload())
+    assert "catalog_materialized_model_ids" in duplicate["state"]
+    birth_ids = duplicate["state"]["catalog_materialized_model_ids"]
+    birth_ids.append(birth_ids[0])
+    with pytest.raises(GameLifecycleError, match="Malformed catalog materialized"):
+        GameLifecycle.from_payload(duplicate)
     records = restored.decision_controller.event_log.records
     born = records.index(events(restored, "catalog_models_materialized")[0])
     replaced_at = records.index(events(restored, "catalog_unit_datasheet_replaced")[0])
@@ -627,3 +805,20 @@ def test_final_pink_handoff() -> None:
         first["payload"] = raw
         with pytest.raises(GameLifecycleError, match="replacement turn-start membership drift"):
             GameLifecycle.from_payload(checkpoint)
+
+    with pytest.raises(GameLifecycleError, match="model authority inventory drifted"):
+        primary_mission_model_placements_from_checkpoint(state=restored.state, checkpoint=early)
+    prior = primary_mission_model_placements_from_checkpoint(
+        state=restored.state, checkpoint=early, subsequent_events=records[early_index:]
+    )
+    assert prior == original
+    assert (
+        build_primary_rules_unit_membership_from_model_placements(
+            state=restored.state,
+            rules_unit_instance_id=uid,
+            owner_player_id="player-a",
+            component_unit_instance_ids=(uid,),
+            model_placements=prior,
+        )
+        == original_membership
+    )

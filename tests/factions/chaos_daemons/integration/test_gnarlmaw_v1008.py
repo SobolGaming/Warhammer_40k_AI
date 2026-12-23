@@ -112,3 +112,162 @@ def test_gnarlmaw_engaged_enemy(mixed: bool) -> None:
         .run()
         .reproduced_exactly
     )
+
+
+def test_diseased_cover_exact_december_sources() -> None:
+    from warhammer40k_core.engine.ability_coverage import (
+        AbilityCoverageSupportStage,
+        ability_clause_coverage_rows_for_ability,
+        ability_coverage_row_for_descriptor,
+    )
+    from warhammer40k_core.engine.native_gathering_cover_rules import (
+        approved_allocation_cover_bindings,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        chaos_daemons_gnarlmaw_2026_11 as legacy,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        mfm_2026_12,
+    )
+
+    (old,) = (
+        a
+        for a in legacy.catalog_package().army_catalog.datasheet_by_id("000001470").abilities
+        if a.ability_id == "000001470:diseased-cover"
+    )
+    for roster in ("monster-mash", "cavalcade-shadow-bloodthirster"):
+        catalog, _ = mfm_2026_12.roster_catalog(roster)
+        sheet = catalog.datasheet_by_id("000001470")
+        (ability,) = (a for a in sheet.abilities if a.ability_id == old.ability_id)
+        assert ability.effect_description == old.effect_description
+        (binding,) = (
+            b
+            for b in approved_allocation_cover_bindings()
+            if b.catalog_id == catalog.catalog_id and b.datasheet_id == sheet.datasheet_id
+        )
+        assert binding.convention_id == legacy.DISEASED_COVER_CONVENTION_ID
+        assert binding.matches_ability(ability)
+        assert not binding.matches_ability(old)
+        assert not legacy.is_reviewed_diseased_cover(ability)
+        assert not binding.matches_ability(replace(ability, source_id=old.source_id))
+        assert not binding.matches_ability(replace(ability, rule_ir_payload=old.rule_ir_payload))
+        (clause,) = ability_clause_coverage_rows_for_ability(ability)
+        assert binding.convention_id in clause.diagnostics
+        for cid in (catalog.catalog_id, legacy.CATALOG_ID):
+            row = ability_coverage_row_for_descriptor(
+                catalog_id=cid,
+                datasheet_id=sheet.datasheet_id,
+                datasheet_name=sheet.name,
+                ability=ability,
+            )
+            assert (binding.convention_id in row.diagnostic_reasons) is (cid == catalog.catalog_id)
+            assert (row.support_stage is AbilityCoverageSupportStage.IR_COMPILED_UNSUPPORTED) is (
+                cid != catalog.catalog_id
+            )
+
+
+@pytest.mark.parametrize("obscured", [False, True])
+def test_diseased_cover_changes_only_obscured_attack(obscured: bool) -> None:
+    from typing import cast
+
+    from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
+    from tests.support.section02_consumers import payload_object
+    from tests.support.section04_fixtures import finish_attacks, shooting_request, weapon_rows
+    from tests.support.section10_fixtures import accepted_pools, submit
+    from warhammer40k_core.core.ruleset_descriptor import CoverEffect
+    from warhammer40k_core.engine.attack_sequence_geometry_targets import cover_for_allocated_model
+    from warhammer40k_core.engine.attack_sequence_hazardous import approved_pre_hit_cover_sources
+    from warhammer40k_core.engine.weapon_declaration import (
+        RangedAttackPool,
+        RangedAttackPoolPayload,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        chaos_daemons_gnarlmaw_2026_11 as gnarlmaw,
+    )
+
+    # The admitted footprint and height are owner estimates.
+    life, units = formation_scene(
+        config=replace(
+            slimux_config(attached=False, gnarlmaw=True, opposed_casters=True),
+            private_rng_seed="01" * 32,
+        ),
+        origins={
+            "horticulous-slimux": Pose.at(5, 55),
+            "beasts-of-nurgle": Pose.at(9, 55),
+            "feculent-gnarlmaw": Pose.at(24, 56.75 if obscured else 49),
+            "changecaster": Pose.at(18, 55),
+            "enemy": Pose.at(30, 55),
+            "belakor": Pose.at(39, 49),
+        },
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id="player-a",
+    )
+    fort = units["feculent-gnarlmaw"]
+    source = "40k-app:v1008:chaos-daemons:feculent-gnarlmaw:000001470:diseased-cover"
+    assert any(a.source_id == source for a in fort.datasheet_abilities)
+    session = formation_session(life)
+    assert begin(session).decision_type == "select_shooting_unit"
+    shooter = units["changecaster"].unit_instance_id
+    target = units["enemy"].unit_instance_id
+    (victim,) = units["enemy"].own_model_ids()
+    req = shooting_request(session, shooter)
+    (row,) = (
+        r for r in weapon_rows(req) if r["weapon_profile_id"] == "000001462:arcane-fireball:1"
+    )
+    assert payload_object(row["weapon_profile"])["keywords"] == ["Psychic"]
+    state = life.state
+    assert state is not None
+    assert not current_physically_engaged_enemy_rules_unit_ids(
+        state=state, unit_instance_id=shooter
+    )
+    result = submit(session, [row], [target], "normal")
+    assert result.status_kind is not LifecycleStatusKind.INVALID, result.message
+    (pool,) = accepted_pools(session)
+    assert pool["target_unit_instance_id"] == target
+    actual = RangedAttackPool.from_payload(cast(RangedAttackPoolPayload, pool))
+    cover = cover_for_allocated_model(
+        state=state,
+        ruleset_descriptor=state.ruleset_descriptor_for_runtime_policy(),
+        pool=actual,
+        allocated_model_id=victim,
+    )
+    assert cover is not None
+    assert cover.has_benefit is obscured
+    approved = approved_pre_hit_cover_sources(
+        state=state,
+        pool=actual,
+        runtime_modifier_registry=runtime_content_bundle(life).runtime_modifier_registry,
+    )
+    if obscured:
+        assert cover.source_feature_ids == fort.own_model_ids()
+        assert cover.cover_effect is CoverEffect.ATTACKER_BS_MODIFIER
+        assert approved == {
+            "convention_id": gnarlmaw.DISEASED_COVER_CONVENTION_ID,
+            "source_ability_id": source,
+            "source_model_ids": list(fort.own_model_ids()),
+            "allocation_candidate_model_ids": [victim],
+        }
+    else:
+        assert approved is None
+    exact_restore(life)
+    for i in range(3):
+        if events(life, "attack_sequence_completed"):
+            break
+        q = begin(session)
+        assert q.decision_type == "select_psychic_attack_modifier_ignores", q.decision_type
+        choose(session, "keep-all-modifiers", result_id=f"keep-{i}")
+    finish_attacks(session)
+    hits = [
+        payload_object(s["payload"])
+        for e in events(life, "attack_sequence_step")
+        if (s := payload_object(e.payload))["step"] == "hit"
+    ]
+    assert len(hits) == 3
+    exact_restore(life)
+    assert (
+        ReplayRunner.from_payload(session.replay_artifact(artifact_id="diseased-cover"))
+        .run()
+        .reproduced_exactly
+    )
+    assert [h["target_number"] for h in hits] == [4 if obscured else 3] * 3
+    assert all(h["capped_modifier"] == 0 for h in hits)

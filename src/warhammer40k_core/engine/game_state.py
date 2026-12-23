@@ -340,7 +340,7 @@ from warhammer40k_core.engine.transports import (
 from warhammer40k_core.engine.turn_cleanup import (
     EndTurnCleanupState,
 )
-from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 from warhammer40k_core.engine.unit_keyword_queries import (
     unit_has_keyword as _unit_has_keyword,
 )
@@ -1083,9 +1083,8 @@ class GameState:
     )
     faction_rule_states: list[FactionRuleState] = field(default_factory=_new_faction_rule_states)
     army_definitions: list[ArmyDefinition] = field(default_factory=_new_army_definitions)
-    catalog_predecessors: tuple[tuple[str, str, int], ...] = field(
-        default=(), init=False, compare=False, repr=False
-    )
+    catalog_unit_predecessors: tuple[UnitInstance, ...] = ()
+    catalog_materialized_model_ids: frozenset[str] = frozenset()
     starting_strength_records: list[StartingStrengthRecord] = field(
         default_factory=_new_starting_strength_records
     )
@@ -2204,13 +2203,15 @@ class GameState:
         self._record_starting_attached_unit_records_for_army(army_definition)
         self._record_static_core_ability_sources_for_army(army_definition)
 
-    def bind_catalog_predecessors(self, rows: tuple[tuple[str, str, int], ...]) -> None:
-        """Bind only original physical ownership and wounds for pruned models."""
-        if len({mid for _, mid, _ in rows}) != len(rows) or any(
-            not uid or not mid or type(w) is not int or w <= 0 for uid, mid, w in rows
-        ):
-            raise GameLifecycleError("Malformed catalog predecessor inventory.")
-        self.catalog_predecessors = tuple(sorted(rows))
+    @property
+    def catalog_predecessors(self) -> tuple[tuple[str, ModelInstance], ...]:
+        """Only original models pruned from the live roster."""
+        return tuple(
+            (unit.unit_instance_id, m)
+            for unit in self.catalog_unit_predecessors
+            for m in unit.own_models
+            if m.model_instance_id not in self.catalog_materialized_model_ids
+        )
 
     def replace_army_definitions(self, army_definitions: list[ArmyDefinition]) -> None:
         validated_armies = _config_validation.validate_army_definitions(
@@ -4851,6 +4852,12 @@ class GameState:
             payload["random_weapon_ranges"] = [
                 record.to_payload() for record in self.random_weapon_ranges
             ]
+        if self.catalog_unit_predecessors:
+            payload["catalog_unit_predecessors"] = [
+                unit.to_payload() for unit in self.catalog_unit_predecessors
+            ]
+        if self.catalog_materialized_model_ids:
+            payload["catalog_materialized_model_ids"] = sorted(self.catalog_materialized_model_ids)
         return payload
 
     def to_public_payload(self, *, viewer_player_id: str) -> dict[str, JsonValue]:
@@ -4876,6 +4883,8 @@ class GameState:
             )
 
         payload = cast(dict[str, JsonValue], self.to_payload())
+        payload.pop("catalog_unit_predecessors", None)
+        payload.pop("catalog_materialized_model_ids", None)
         del payload["private_rng_seed"]
         del payload["tactical_secondary_draw_sequence"]
         del payload["decision_request_count"]
@@ -4988,6 +4997,11 @@ class GameState:
 
     @classmethod
     def from_payload(cls, payload: GameStatePayload) -> Self:
+        from warhammer40k_core.engine.model_ownership_history import (
+            validated_birth_ids,
+            validated_predecessors,
+        )
+
         identity = numerical_identity_from_payload(payload.get("numerical_identity"))
         if "hover_mode_states" in payload:
             raise GameLifecycleError(
@@ -5045,6 +5059,8 @@ class GameState:
             faction_rule_states=[
                 FactionRuleState.from_payload(state) for state in payload["faction_rule_states"]
             ],
+            catalog_unit_predecessors=validated_predecessors(payload),
+            catalog_materialized_model_ids=validated_birth_ids(payload),
             army_definitions=[
                 _army_definition_from_payload(army) for army in payload["army_definitions"]
             ],

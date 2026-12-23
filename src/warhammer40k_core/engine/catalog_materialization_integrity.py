@@ -70,6 +70,7 @@ MaterializedModelPayloadsByUnitId = dict[str, dict[str, dict[str, JsonValue]]]
 class CatalogMaterializationHistory:
     placements: MaterializedModelPayloadsByUnitId
     handoffs: tuple[UnitInstance, ...]
+    predecessors: tuple[UnitInstance, ...]
 
 
 def authenticated_catalog_materialized_model_payloads_by_unit_id(
@@ -122,6 +123,7 @@ def authenticated_catalog_history(
     consumed_roll_ids: set[str] = set()
     consumed_record_ids: set[str] = set()
     handoffs: dict[str, UnitInstance] = {}
+    predecessors: list[UnitInstance] = []
     for materialized_event in event_records:
         if materialized_event.event_type == CATALOG_UNIT_DATASHEET_REPLACED_EVENT:
             handoff = _validate_replacement(
@@ -133,6 +135,10 @@ def authenticated_catalog_history(
             unit_id = handoff.unit_instance_id
             if unit_id in handoffs:
                 raise GameLifecycleError("Duplicate catalog replacement.")
+            from warhammer40k_core.engine.model_ownership_history import predecessor_template
+
+            previous, _ = _unit_and_army(armies=expected_armies, unit_instance_id=unit_id)
+            predecessors.append(predecessor_template(previous))
             handoffs[unit_id] = handoff
             expected_armies = armies_with_materialized_unit(
                 armies=expected_armies, updated_unit=handoff
@@ -175,7 +181,9 @@ def authenticated_catalog_history(
             armies=expected_armies, updated_unit=extended
         )
         runtime = replace(runtime, armies=expected_armies)
-    return CatalogMaterializationHistory(payloads_by_unit_id, tuple(handoffs.values()))
+    return CatalogMaterializationHistory(
+        payloads_by_unit_id, tuple(handoffs.values()), tuple(predecessors)
+    )
 
 
 def _validate_replacement(

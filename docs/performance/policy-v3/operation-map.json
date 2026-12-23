@@ -54384,6 +54384,8 @@
       ],
       "owners": [
         "@module",
+        "test_diseased_cover_changes_only_obscured_attack",
+        "test_diseased_cover_exact_december_sources",
         "test_gnarlmaw_engaged_enemy"
       ],
       "families": [],
@@ -54567,6 +54569,22 @@
         "fight_selection_reconstruction",
         "fight",
         "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-diseased-cover-source": {
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_admission_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "is_reviewed_diseased_cover"
+      ],
+      "families": [
+        "roster",
+        "setup",
+        "visibility"
       ],
       "mandatory": true,
       "sensitive": true
@@ -54852,7 +54870,11 @@
         "@module",
         "_model_ids",
         "catalog_ids_before",
-        "pruned_ids"
+        "component_model_history",
+        "predecessor_template",
+        "pruned_ids",
+        "validated_birth_ids",
+        "validated_predecessors"
       ],
       "families": [
         "objective_control",
@@ -54883,8 +54905,10 @@
         "src/warhammer40k_core/engine/primary_mission_boundary_physical_authority.py"
       ],
       "owners": [
+        "_model_placements_from_authority",
         "_starting_wounds_by_model_id",
-        "primary_mission_boundary_physical_event_model_ids"
+        "primary_mission_boundary_physical_event_model_ids",
+        "primary_mission_model_placements_from_checkpoint"
       ],
       "families": [
         "objective_control",
@@ -54925,12 +54949,48 @@
         "tests/factions/chaos_daemons/integration/test_pink_stock_v1008.py"
       ],
       "owners": [
+        "_pink_volleys",
         "test_final_pink_handoff",
+        "test_pink_split_preserves_prior_scoring_checkpoint",
+        "test_pre_muster_catalog_history_rejected",
         "test_stock_pink_split_after_casualty"
       ],
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "december-pink-handoff-objective-control": {
+      "paths": [
+        "src/warhammer40k_core/engine/objective_control_replacement_history.py"
+      ],
+      "owners": [
+        "_catalog_roster",
+        "_paid_roster"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-pink-handoff-position-membership": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_position_membership.py"
+      ],
+      "owners": [
+        "@module",
+        "_build_membership",
+        "build_primary_rules_unit_membership_from_model_placements"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

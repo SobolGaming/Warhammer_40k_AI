@@ -10,6 +10,8 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 if TYPE_CHECKING:
     from warhammer40k_core.engine.event_log import EventRecord
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.game_state_payloads import GameStatePayload
+    from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 
 
 def historical_physical_unit_id(*, state: GameState, model_instance_id: str) -> str:
@@ -75,3 +77,51 @@ def catalog_ids_before(
         elif event.event_type == "catalog_unit_datasheet_replaced":
             ids.update(pruned_ids(event))
     return frozenset(ids)
+
+
+def component_model_history(state: GameState, unit: UnitInstance) -> tuple[ModelInstance, ...]:
+    """Use the authenticated placement set to select the boundary roster."""
+    if not state.catalog_predecessors:
+        return unit.own_models
+    return unit.own_models + tuple(
+        model for uid, model in state.catalog_predecessors if uid == unit.unit_instance_id
+    )
+
+
+def validated_birth_ids(payload: GameStatePayload) -> frozenset[str]:
+    ids = payload.get("catalog_materialized_model_ids", [])
+    if (
+        type(ids) is not list
+        or ("catalog_materialized_model_ids" in payload and not ids)
+        or any(type(mid) is not str or not mid for mid in ids)
+        or ids != sorted(set(ids))
+    ):
+        raise GameLifecycleError("Malformed catalog materialized model identities.")
+    return frozenset(ids)
+
+
+def validated_predecessors(payload: GameStatePayload) -> tuple[UnitInstance, ...]:
+    from warhammer40k_core.engine.unit_factory import UnitInstance
+
+    if "catalog_unit_predecessors" not in payload:
+        return ()
+    rows = payload["catalog_unit_predecessors"]
+    if type(rows) is not list or not rows:
+        raise GameLifecycleError("Malformed catalog predecessor templates.")
+    try:
+        units = tuple(UnitInstance.from_payload(row) for row in rows)
+    except (KeyError, TypeError, ValueError, AttributeError) as exc:
+        raise GameLifecycleError("Invalid catalog predecessor template.") from exc
+    if len({u.unit_instance_id for u in units}) != len(units) or any(
+        unit.to_payload() != row or any(m.is_alive for m in unit.own_models)
+        for unit, row in zip(units, rows, strict=True)
+    ):
+        raise GameLifecycleError("Noncanonical catalog predecessor templates.")
+    return units
+
+
+def predecessor_template(unit: UnitInstance) -> UnitInstance:
+    """Freeze identity and initial characteristics. Boundary wounds come from the checkpoint."""
+    from dataclasses import replace
+
+    return replace(unit, own_models=tuple(replace(m, wounds_remaining=0) for m in unit.own_models))

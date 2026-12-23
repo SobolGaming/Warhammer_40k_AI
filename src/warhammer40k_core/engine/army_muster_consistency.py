@@ -40,6 +40,8 @@ def validate_mustered_army_consistency(
     decision_records: tuple[DecisionRecord, ...],
 ) -> tuple[ArmyDefinition, ...]:
     if not state.army_definitions and not _state_requires_mustered_armies(state):
+        if state.catalog_unit_predecessors or state.catalog_materialized_model_ids:
+            raise GameLifecycleError("Catalog history requires mustered armies.")
         return ()
     try:
         expected_armies = tuple(
@@ -87,6 +89,14 @@ def validate_mustered_army_consistency(
         event_records=event_records,
         decision_records=decision_records,
     )
+    if (
+        history.predecessors != state.catalog_unit_predecessors
+        or state.catalog_materialized_model_ids
+        != frozenset(mid for models in history.placements.values() for mid in models)
+    ):
+        raise GameLifecycleError(
+            "Historical catalog roster contradicts authenticated materialization."
+        )
     if _state_requires_mustered_armies(state) and not state_armies:
         raise GameLifecycleError("Lifecycle state is missing mustered army definitions.")
     split_armies = authenticated_split_armies(
@@ -153,17 +163,6 @@ def validate_mustered_army_consistency(
                     )
                     if tuple(sorted(component.evaluated_model_instance_ids)) != expected:
                         raise GameLifecycleError("Catalog replacement turn-start membership drift.")
-        surviving = {u.unit_instance_id: set(u.own_model_ids()) for u in history.handoffs}
-        state.bind_catalog_predecessors(
-            tuple(
-                (unit.unit_instance_id, m.model_instance_id, m.initial_wounds)
-                for army in formation_armies
-                for unit in army.units
-                if unit.unit_instance_id in affected
-                for m in unit.own_models
-                if m.model_instance_id not in surviving[unit.unit_instance_id]
-            )
-        )
         indices = (
             i
             for i, event in enumerate(event_records)

@@ -4249,6 +4249,15 @@ record/clause/source-rule identity, the physical owning unit and army IDs, the
 materialization descriptor ID, and the complete engine-instantiated model
 payloads and model IDs.
 
+Private game checkpoints record sorted `catalog_materialized_model_ids` after
+placement. A datasheet replacement also records `catalog_unit_predecessors`
+with the previous unit's profiles, geometry and starting wounds. These templates
+have zero remaining wounds and never join the live army. The engine authenticates
+them against the original muster and the ordered materialization and replacement
+events. Historical scoring uses the models and wounds at its recorded boundary.
+Both fields are omitted when empty and excluded from public state. They add no
+player choice or new event payload.
+
 Adapters answer with `PlacementProposalPayload`. The payload must preserve the
 pending request ID, proposal kind, source physical unit ID, and `split_unit`
 placement kind, and must supply exactly one `attempted_placement` containing the

@@ -2002,7 +2002,11 @@ def test_approved_pre_hit_cover_binding_requires_exact_source_and_emits_its_prov
     state = session.lifecycle.state
     assert state is not None
     army = next(a for a in state.army_definitions if source in a.units)
-    (approved,) = approved_allocation_cover_bindings()
+    (approved,) = (
+        binding
+        for binding in approved_allocation_cover_bindings()
+        if binding.catalog_id == army.catalog_id and binding.datasheet_id == source.datasheet_id
+    )
     (reviewed,) = (
         ability for ability in source.datasheet_abilities if approved.matches_ability(ability)
     )

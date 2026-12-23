@@ -91,6 +91,7 @@ from warhammer40k_core.engine.transports import (
     TransportCargoStatePayload,
 )
 from warhammer40k_core.engine.turn_cleanup import EndTurnCleanupStatePayload
+from warhammer40k_core.engine.unit_factory import UnitInstancePayload
 from warhammer40k_core.engine.unit_resources import UnitResourceLedgerPayload
 from warhammer40k_core.engine.unit_state import StartingStrengthRecordPayload
 
@@ -194,6 +195,8 @@ class GameStatePayload(TypedDict):
     stratagem_use_records: list[StratagemUseRecordPayload]
     faction_rule_states: list[FactionRuleStatePayload]
     army_definitions: list[ArmyDefinitionPayload]
+    catalog_unit_predecessors: NotRequired[list[UnitInstancePayload]]
+    catalog_materialized_model_ids: NotRequired[list[str]]
     starting_strength_records: list[StartingStrengthRecordPayload]
     starting_attached_unit_records: list[StartingAttachedUnitRecordPayload]
     battlefield_state: BattlefieldRuntimeStatePayload | None
