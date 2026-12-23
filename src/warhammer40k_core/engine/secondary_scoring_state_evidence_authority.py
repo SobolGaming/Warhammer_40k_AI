@@ -86,6 +86,23 @@ _CLEANSE_TARGET_POLICY = "objective_marker"
 _PLUNDER_TARGET_POLICY = "plunderable_terrain_area"
 
 
+def secondary_scoring_boundary_state(
+    *, state: GameState, record: ObjectiveControlRecord
+) -> tuple[ObjectiveControlRecordAuthority, GameState]:
+    """Rebuild the roster at the control boundary before evaluating card evidence."""
+    authority = _objective_control_record_authority(record=record, state=state)
+    if not authority.boundary_checkpoint.has_secondary_scoring_authority_witnesses:
+        raise GameLifecycleError(
+            "Secondary scoring evidence lacks complete boundary authority witnesses."
+        )
+    from warhammer40k_core.engine.objective_control_replacement_history import boundary_roster
+
+    return authority, primary_mission_boundary_state_from_checkpoint(
+        state=boundary_roster(state=state, record=record, checkpoint=authority.boundary_checkpoint),
+        checkpoint=authority.boundary_checkpoint,
+    )
+
+
 def validate_secondary_scoring_state_evidence_authority(
     evidence: SecondaryScoringStateEvidence,
     *,
@@ -103,15 +120,7 @@ def validate_secondary_scoring_state_evidence_authority(
         raise GameLifecycleError("Secondary scoring authority requires MissionSetup.")
 
     record = _objective_control_record_for_evidence(evidence=evidence, state=state)
-    authority = _objective_control_record_authority(record=record, state=state)
-    if not authority.boundary_checkpoint.has_secondary_scoring_authority_witnesses:
-        raise GameLifecycleError(
-            "Secondary scoring evidence lacks complete boundary authority witnesses."
-        )
-    boundary_state = primary_mission_boundary_state_from_checkpoint(
-        state=state,
-        checkpoint=authority.boundary_checkpoint,
-    )
+    authority, boundary_state = secondary_scoring_boundary_state(state=state, record=record)
     card = _active_card_for_evidence(
         evidence=evidence,
         authority=authority,

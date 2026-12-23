@@ -654,6 +654,39 @@ def _pink_volleys(*, prior_scoring: bool) -> None:
                 )
             prior_restore = exact_restore(life)
             assert prior_restore.state is not None
+            from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
+            from warhammer40k_core.engine.secondary_scoring_state_evidence_authority import (
+                secondary_scoring_boundary_state,
+            )
+
+            # The earlier Fight control checkpoint carries both fixed-card witnesses.
+            restored_state = prior_restore.state
+            (fight,) = [
+                row
+                for row in restored_state.objective_control_records
+                if row.phase == "fight"
+                and row.active_player_id == "player-a"
+                and row.timing is ObjectiveControlTiming.TURN_END
+            ]
+            authority, historical = secondary_scoring_boundary_state(
+                state=restored_state, record=fight
+            )
+            frozen = authority.boundary_checkpoint
+            assert frozen.has_secondary_scoring_authority_witnesses
+            from warhammer40k_core.engine.primary_mission_boundary_checkpoint import (
+                starting_strength_records_from_checkpoint,
+            )
+
+            strength = starting_strength_records_from_checkpoint(frozen)
+            assert len(strength) == 4
+            assert strength == tuple(
+                sorted(historical.starting_strength_records, key=lambda item: item.unit_instance_id)
+            )
+            earlier = rules_unit_view_by_id(state=historical, unit_instance_id=uid)
+            assert (
+                tuple(m.model_instance_id for m in earlier.alive_models()) == target.own_model_ids()
+            )
+            assert set(created) <= set(restored_state.catalog_materialized_model_ids)
             assert (
                 primary_mission_model_placements_from_checkpoint(
                     state=prior_restore.state,

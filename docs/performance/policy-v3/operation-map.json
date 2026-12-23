@@ -44120,6 +44120,7 @@
         "retain_end_of_battle_primary_boundaries",
         "validate_pending_primary_scoring_boundary_restore_authority",
         "validate_primary_scoring_boundary_lifecycles",
+        "secondary_scoring_boundary_state",
         "validate_secondary_scoring_state_evidence_authority"
       ],
       "families": [
