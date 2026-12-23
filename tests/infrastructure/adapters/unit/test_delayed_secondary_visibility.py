@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
+from time import monotonic
 from typing import cast
 
 import pytest
@@ -27,10 +29,17 @@ from tests.shared.category_migration.phase18g_18h_session_security import (
     _submit_lifecycle_command,
 )
 from tests.support.private_randomness import fixture_private_rng_seed
+from tests.support.secondary_viewer_aliases import (
+    assert_owner_replacement,
+    assert_public_replacement,
+    assert_spectator_pages,
+    recovered_snapshot,
+)
 from warhammer40k_core.adapters.external_contract import (
     DECISION_REQUEST_VIEW_SCHEMA_VERSION,
     SESSION_COMMAND_ENVELOPE_SCHEMA_VERSION,
 )
+from warhammer40k_core.adapters.session_persistence import SQLiteSessionPersistenceStore
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
@@ -784,15 +793,15 @@ def _event_companion_deployment_pose(
     raise AssertionError(f"Unexpected deployment unit {unit_instance_id}.")
 
 
-def _actor_pending(
-    server: AdapterGameServer,
-    *,
-    session_id: str,
-) -> tuple[str, dict[str, JsonValue]]:
+type _IssuedView = tuple[str, dict[str, JsonValue], dict[str, JsonValue]]
+
+
+def _actor_pending(server: AdapterGameServer, *, session_id: str) -> _IssuedView:
     for player_id in (PLAYER_A, PLAYER_B):
-        pending = _pending(_view(server, session_id=session_id, token=PLAYER_TOKENS[player_id]))
+        view = _view(server, session_id=session_id, token=PLAYER_TOKENS[player_id])
+        pending = _pending(view)
         if pending is not None and pending.get("actor_id") == player_id:
-            return player_id, pending
+            return player_id, pending, view
     raise AssertionError("No actor-owned pending decision is visible.")
 
 
@@ -911,11 +920,11 @@ def _drive_draw_and_score_step(
     session_id: str,
     command_id: str,
     moved_beacon: bool,
+    issued: _IssuedView,
 ) -> bool:
-    player_id, pending = _actor_pending(server, session_id=session_id)
+    player_id, pending, view = issued
     decision_type = _string(pending, "decision_type")
     options = [_string(_object(item), "option_id") for item in _list(pending, "options")]
-    view = _view(server, session_id=session_id, token=PLAYER_TOKENS[player_id])
     if decision_type == "select_deployment_unit":
         _submit_pending_option(
             server,
@@ -945,9 +954,8 @@ def _drive_draw_and_score_step(
         )
         return moved_beacon
     if decision_type == "select_beacon_unit":
-        option_id = (
-            f"beacon:{BEACON_UNIT_ID}" if f"beacon:{BEACON_UNIT_ID}" in options else options[0]
-        )
+        beacon = f"beacon:{BEACON_UNIT_ID}"
+        option_id = beacon if beacon in options else options[0]
         _submit_pending_option(
             server,
             session_id=session_id,
@@ -1185,7 +1193,7 @@ def test_delayed_spectator_sees_public_tactical_draw_and_secondary_award() -> No
     draw_seen = False
     score_seen = False
     for step in range(80):
-        player_id, pending = _actor_pending(server, session_id=session_id)
+        player_id, pending, view = _actor_pending(server, session_id=session_id)
         decision_type = _string(pending, "decision_type")
         pre_cursors = {
             name: _string(_projection(server, session_id=session_id, token=token), "event_cursor")
@@ -1195,6 +1203,7 @@ def test_delayed_spectator_sees_public_tactical_draw_and_secondary_award() -> No
             server,
             session_id=session_id,
             command_id=f"{game_id}-step-{step}",
+            issued=(player_id, pending, view),
             moved_beacon=moved_beacon,
         )
         if decision_type == "draw_tactical_secondary_missions" and player_id == PLAYER_A:
@@ -1233,6 +1242,7 @@ def test_delayed_spectator_sees_public_tactical_draw_and_secondary_award() -> No
                 server,
                 session_id=session_id,
                 command_id=f"{game_id}-draw-catchup",
+                issued=_actor_pending(server, session_id=session_id),
                 moved_beacon=moved_beacon,
             )
             spectator_caught_up = _view(server, session_id=session_id, token=DEV_SPECTATOR_TOKEN)
@@ -1283,6 +1293,7 @@ def test_delayed_spectator_sees_public_tactical_draw_and_secondary_award() -> No
                 server,
                 session_id=session_id,
                 command_id=f"{game_id}-score-catchup",
+                issued=_actor_pending(server, session_id=session_id),
                 moved_beacon=moved_beacon,
             )
             spectator_caught_up = _view(server, session_id=session_id, token=DEV_SPECTATOR_TOKEN)
@@ -1300,3 +1311,189 @@ def test_delayed_spectator_sees_public_tactical_draw_and_secondary_award() -> No
     assert draw_seen
     assert score_seen
     assert moved_beacon
+
+
+def test_public_command_end_replacement_reveals_draw_and_spends_one_cp(tmp_path: Path) -> None:
+    started = monotonic()
+    deadline = started + 75.0
+    game_id = DRAW_SCORE_GAME_ID
+    server, session_id = _create_session(game_id=game_id, player_ids=(PLAYER_A, PLAYER_B))
+    _submit_lifecycle_command(
+        server,
+        session_id=session_id,
+        command_id="public-replace-start",
+        expected_revision=0,
+        submission_kind="start_session",
+    )
+    for player_id in (PLAYER_A, PLAYER_B):
+        _submit_pending_option(
+            server,
+            session_id=session_id,
+            player_id=player_id,
+            option_id=TACTICAL_OPTION_ID,
+            command_id=f"public-replace-{player_id}-tactical",
+        )
+
+    token = PLAYER_TOKENS[PLAYER_B]
+    moved_beacon = False
+    last = "secondary selection completed"
+    for step in range(32):
+        if monotonic() >= deadline:
+            pytest.fail(f"prefix time budget exhausted; last={last}")
+        actor, pending, view = _actor_pending(server, session_id=session_id)
+        decision_type = _string(pending, "decision_type")
+        details = _object(pending, "payload")
+        phase = details.get("phase")
+        battle_round = details.get("battle_round")
+        choices = [_string(_object(item), "option_id") for item in _list(pending, "options")]
+        last = (
+            f"actor={actor} decision={decision_type} phase={phase} "
+            f"round={battle_round} options={len(choices)}"
+        )
+        if decision_type == "replace_tactical_secondary_mission":
+            assert actor == PLAYER_A, last
+            assert battle_round == 1, last
+            assert details.get("timing") == "end_of_command_phase", last
+            replacement = next(
+                (option for option in choices if option.startswith("replace:")), None
+            )
+            assert replacement is not None, last
+            break
+        if (
+            decision_type
+            in {
+                "select_movement_unit",
+                "select_movement_action",
+                "submit_movement_proposal",
+                "select_shooting_unit",
+                "score_tactical_secondary_mission",
+            }
+            or phase in {"movement", "shooting", "charge", "fight", "end"}
+            or (type(battle_round) is int and battle_round > 1)
+            or (decision_type == "draw_tactical_secondary_missions" and actor != PLAYER_A)
+        ):
+            pytest.fail(f"left first A Command prefix without replacement; last={last}")
+        if monotonic() >= deadline:
+            pytest.fail(f"prefix time budget exhausted before legal step; last={last}")
+        moved_beacon = _drive_draw_and_score_step(
+            server,
+            session_id=session_id,
+            command_id=f"public-replace-drive-{step}",
+            issued=(actor, pending, view),
+            moved_beacon=moved_beacon,
+        )
+    else:
+        pytest.fail(f"prefix operation budget exhausted; last={last}")
+
+    discarded_id = replacement.removeprefix("replace:")
+    before = _view(server, session_id=session_id, token=token)
+    spectator = DEV_SPECTATOR_TOKEN
+    previous = _projection(server, session_id=session_id, token=spectator)
+    spectator_cursor = _string(previous, "event_cursor")
+    cursor = _string(_projection(server, session_id=session_id, token=token), "event_cursor")
+    _submit_pending_option(
+        server,
+        session_id=session_id,
+        player_id=PLAYER_A,
+        option_id=replacement,
+        command_id="public-replace-accept",
+    )
+
+    def observed_public(
+        server: AdapterGameServer,
+    ) -> tuple[list[dict[str, JsonValue]], list[dict[str, JsonValue]]]:
+        events = _assert_contiguous_events(
+            _delta_from_projection_cursor(
+                server,
+                session_id=session_id,
+                token=token,
+                cursor=cursor,
+            )
+        )
+        projection = _view(server, session_id=session_id, token=token)
+        return events, [card for card in _cards(projection) if card["player_id"] == PLAYER_A]
+
+    events, cards = observed_public(server)
+    (entry,) = (
+        event for event in events if event["event_type"] == "tactical_secondary_mission_replaced"
+    )
+    payload = _object(entry, "payload")
+    assert _string(payload, "timing") == "end_of_command_phase"
+    assert _integer(payload, "replacement_cost_cp") == 1
+    assert _string(payload, "discarded_secondary_mission_id") == discarded_id
+    (drawn,) = _list(payload, "drawn_secondary_mission_card_states")
+    assert _string(_object(drawn), "secondary_mission_id") in {
+        _string(card, "secondary_mission_id") for card in cards
+    }
+    (spend_entry,) = (event for event in events if event["event_type"] == "command_points_spent")
+    actual_spend = _object(spend_entry, "payload")
+    nested_spend = _object(payload, "command_point_spend")
+    actual_transaction = _object(actual_spend, "transaction")
+    nested_transaction = _object(nested_spend, "transaction")
+    transaction_id = _string(actual_transaction, "transaction_id")
+    assert transaction_id
+    assert transaction_id == _string(nested_transaction, "transaction_id")
+    assert _string(payload, "player_id") == PLAYER_A
+    assert _string(actual_spend, "player_id") == PLAYER_A
+    assert _string(actual_transaction, "player_id") == PLAYER_A
+    assert _string(actual_spend, "status") == "applied"
+    assert _integer(actual_spend, "requested_amount") == 1
+    assert _integer(actual_spend, "applied_amount") == 1
+    assert _integer(actual_transaction, "amount") == -1
+    assert actual_spend == nested_spend
+
+    # Reopen the exact post-command checkpoint. Do not drive another transition.
+    saved = server.persistence_payload()
+    store = SQLiteSessionPersistenceStore(tmp_path / "public-command-end.sqlite")
+    store.initialize(saved)
+    restored = AdapterGameServer(persistence_store=store)
+    assert restored.persistence_payload() == saved
+    assert_owner_replacement(restored, session_id, saved, BEACON_UNIT_ID, actual_spend)
+    assert observed_public(restored) == (events, cards)
+
+    delayed = _projection(server, session_id=session_id, token=spectator)
+    early_delta = _delta_from_projection_cursor(
+        server, session_id=session_id, token=spectator, cursor=spectator_cursor
+    )
+    assert recovered_snapshot(restored, session_id, spectator, spectator_cursor) == (
+        delayed,
+        early_delta,
+    )
+    early_view = _object(delayed, "projection")
+    assert early_view["viewer_role"] == "delayed_spectator"
+    early_cards = _cards(early_view)
+    ledgers = "public_command_point_ledgers"
+    assert _list(early_view, ledgers) == _list(before, ledgers)
+    for surface in (delayed, early_delta):
+        assert transaction_id not in _serialized(surface)
+        assert "tactical_secondary_mission_replaced" not in _serialized(surface)
+        assert "command_points_spent" not in _serialized(surface)
+
+    actor, movement, _ = _actor_pending(server, session_id=session_id)
+    assert actor == PLAYER_A
+    assert _string(movement, "decision_type") == "select_movement_unit"
+    assert BEACON_UNIT_ID in [_string(_object(o), "option_id") for o in _list(movement, "options")]
+    _submit_pending_option(
+        server,
+        session_id=session_id,
+        player_id=actor,
+        command_id="delayed-replace-catch-up",
+        option_id=BEACON_UNIT_ID,
+    )
+    later = _projection(server, session_id=session_id, token=spectator)
+    delta = _delta_from_projection_cursor(
+        server, session_id=session_id, token=spectator, cursor=_string(delayed, "event_cursor")
+    )
+    caught_up = _object(later, "projection")
+    published = [card for card in _cards(caught_up) if card["player_id"] == PLAYER_A]
+    recovered, recovered_delta = recovered_snapshot(restored, session_id, token, cursor)
+    assert _assert_contiguous_events(recovered_delta) == events
+    live = _object(recovered, "projection")
+    assert _list(caught_up, ledgers) == _list(live, ledgers) != _list(before, ledgers)
+    revealed = _assert_contiguous_events(delta)
+    assert_public_replacement(
+        _cards(before), early_cards, cards, published, events, revealed, payload
+    )
+    (spent,) = (event for event in revealed if event["event_type"] == "command_points_spent")
+    assert _object(spent, "payload") == actual_spend
+    assert_spectator_pages(server, session_id, spectator, delayed, later, delta, revealed, tmp_path)

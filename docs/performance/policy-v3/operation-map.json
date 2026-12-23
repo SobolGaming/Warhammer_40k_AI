@@ -52826,6 +52826,172 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "issue-877-secondary-viewer-aliases": {
+      "paths": [
+        "tests/support/secondary_viewer_aliases.py"
+      ],
+      "owners": [
+        "@module",
+        "assert_owner_replacement",
+        "assert_public_replacement",
+        "assert_spectator_pages",
+        "recovered_snapshot",
+        "replacement_result"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "issue-877-tactical-card-visibility": {
+      "paths": [
+        "tests/infrastructure/adapters/unit/test_tactical_card_visibility.py"
+      ],
+      "owners": [
+        "@module",
+        "_event",
+        "_project",
+        "test_hidden_card_transition_is_suppressed_before_nested_projection",
+        "test_public_tactical_card_event_retains_cards_without_private_selection",
+        "test_restored_tactical_event_rejects_card_shape_drift",
+        "test_tactical_card_event_rejects_drift_and_malformed_list"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "issue-877-tactical-discard-visibility": {
+      "paths": [
+        "tests/infrastructure/adapters/unit/test_tactical_discard_visibility.py"
+      ],
+      "owners": [
+        "@module",
+        "test_discard_retains_public_cards_and_reward_without_private_unit",
+        "test_new_orders_preserves_payment_discard_and_draw"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "issue-877-private-secondary-reveal-cursor": {
+      "paths": [
+        "tests/infrastructure/adapters/unit/test_secondary_reveal_cursor.py"
+      ],
+      "owners": [
+        "@module",
+        "test_private_secondary_pages_resume_at_public_reveal"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "fight-pile-in-actor-handoff": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_positions",
+        "_pile_in",
+        "test_heroic_charge_hands_pile_in_to_active_player_then_back",
+        "test_ordinary_charge_paths_preserve_formation_and_pile_in_authority"
+      ],
+      "paths": [
+        "tests/infrastructure/adapters/test_fight_actor_handoff.py"
+      ],
+      "sensitive": false
+    },
+    "heroic-charge-interrupt-actor": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_advance_four",
+        "test_intervening_player_owns_charge_on_opponents_turn"
+      ],
+      "paths": [
+        "tests/infrastructure/adapters/test_heroic_charge_actor.py"
+      ],
+      "sensitive": false
+    },
+    "insane-bravery-home-control": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_command_start",
+        "_ledger",
+        "_check_projection",
+        "_check_outcome",
+        "test_insane_bravery_changes_home_control_without_changing_movement_offer"
+      ],
+      "paths": [
+        "tests/infrastructure/adapters/test_insane_bravery_home_control.py"
+      ],
+      "sensitive": false
+    },
+    "melee-actor-target-handoff": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_activate_survivor",
+        "test_issued_melee_targets_preserve_damage_and_remaining_activations"
+      ],
+      "paths": [
+        "tests/infrastructure/adapters/test_melee_target_handoff.py"
+      ],
+      "sensitive": false
+    },
+    "public-command-score-viewer-binding": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "test_restored_primary_score_uses_each_viewers_command_boundary"
+      ],
+      "paths": [
+        "tests/rules/section08/test_public_scoring_boundary.py"
+      ],
+      "sensitive": false
+    },
+    "restored-normal-move-viewer-binding": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_south",
+        "test_restored_move_requires_new_inner_viewer_binding"
+      ],
+      "paths": [
+        "tests/rules/section09/test_restored_movement_binding.py"
+      ],
+      "sensitive": false
+    },
+    "shooting-actor-declaration-source": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "test_only_the_acting_player_can_commit_the_current_shooting_offer",
+        "test_each_focused_volley_binds_the_issued_weapon_targets_and_next_actor"
+      ],
+      "paths": [
+        "tests/infrastructure/adapters/test_shooting_actor_boundary.py"
+      ],
+      "sensitive": false
+    },
+    "issue-875-oval-visibility-regression": {
+      "paths": [
+        "tests/rules/section06/test_oval_visibility.py"
+      ],
+      "owners": [
+        "@module",
+        "_ranger_at",
+        "test_circular_observer_below_oval_target_behind_overlapping_walls"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
