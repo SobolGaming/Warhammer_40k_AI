@@ -105,6 +105,13 @@ def pair(
 ) -> _FollowthroughFixture:
     def _build() -> JsonValue:
         stationary, moved = reproduce_followthrough_pair()
+        left = stationary.lifecycle.decision_controller
+        right = moved.lifecycle.decision_controller
+        assert left is not right
+        assert stationary.lifecycle.state is not moved.lifecycle.state
+        assert (len(left.records), len(right.records)) == (22, 23)
+        assert left.records[:15] == right.records[:15]
+        assert left.records[15] != right.records[15]
         admission = FollowthroughPairAdmission.from_sessions(stationary, moved)
         return {
             "stationary": _capture_endpoint(stationary),

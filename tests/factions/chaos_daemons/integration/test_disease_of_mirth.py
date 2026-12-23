@@ -4,14 +4,17 @@ import math
 from copy import copy, deepcopy
 from dataclasses import replace
 from fractions import Fraction
+from pathlib import Path
+from typing import cast
 
 import pytest
-from tools.ability_support_sources import load_ability_support_sources
+from tools.ability_support_sources import ability_support_index_inputs, load_ability_support_sources
 from tools.generate_ability_support_matrix import DEFAULT_SOURCE_JSON_DIR
 
 from tests.factions.chaos_daemons.movement import move_formation
 from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
+from tests.support.cross_worker_fixture_cache import load_or_build_json_fixture
 from tests.support.faction_batch01 import Scene, anchor, events, locate, scene, selection, translate
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section11_fixtures import begin, choose
@@ -33,7 +36,7 @@ from warhammer40k_core.engine.battlefield_state import ModelPlacement, UnitPlace
 from warhammer40k_core.engine.catalog_fight_start_battle_shock import TARGETS_EVENT
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_request import DecisionRequest
-from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import army_rule
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.detachments.daemonic_incursion.rule import (  # noqa: E501
     DAEMONIC_INCURSION_DETACHMENT_ID,
@@ -89,6 +92,10 @@ from warhammer40k_core.geometry.base import CircularBase
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.geometry.volume import Model
 from warhammer40k_core.rules.catalog_generation import build_canonical_catalog_report
+from warhammer40k_core.rules.catalog_package import (
+    CanonicalCatalogPackage,
+    CanonicalCatalogPackagePayload,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_cavalcade_2026_11,
     faction_detachments_2026_27,
@@ -122,7 +129,38 @@ VEHICLE = "000001151"
 
 
 @pytest.fixture(scope="module")
-def disease_definitions() -> Section02Definitions:
+def disease_definitions(
+    tmp_path_factory: pytest.TempPathFactory, pytestconfig: pytest.Config
+) -> Section02Definitions:
+    # Workers share only this run's catalog bytes. Each restores its own typed definitions.
+    artifacts = Path(mirth.__file__).parent / "artifacts"
+    return load_or_build_json_fixture(
+        key="disease-of-mirth-catalog-v1",
+        source_files=(
+            Path(__file__),
+            Path(__file__).resolve().parents[3] / "support" / "wahapedia_source_fixtures.py",
+            artifacts / "sloppity-bilepiper-disease-of-mirth.json",
+            artifacts / "daemonettes-horrifying-beauty.json",
+            *ability_support_index_inputs(DEFAULT_SOURCE_JSON_DIR),
+        ),
+        tmp_path_factory=tmp_path_factory,
+        pytestconfig=pytestconfig,
+        build_payload=_build_disease_catalog,
+        restore_value=_restore_disease_catalog,
+    )
+
+
+def _restore_disease_catalog(raw: JsonValue) -> Section02Definitions:
+    package = CanonicalCatalogPackage.from_payload(cast(CanonicalCatalogPackagePayload, raw))
+    # Pin the independent seven-sheet package and reject extra unconsumed fields.
+    assert (
+        package.package_hash() == "a04724c04306723fb5cd8bab25bd5d253c440239d61f0315edba7773968e6ef7"
+    )
+    assert canonical_json(validate_json_value(package.to_payload())) == canonical_json(raw)
+    return Section02Definitions(package, 0.0)
+
+
+def _build_disease_catalog() -> JsonValue:
     model_names = {
         BILEPIPER: ("Sloppity Bilepiper",),
         PLAGUEBEARERS: ("Plaguebearers", "Plagueridden"),
@@ -204,7 +242,7 @@ def disease_definitions() -> Section02Definitions:
         source_ids=source.source_ids,
     )
     catalog = replace(catalog, datasheets=datasheets, detachments=(detachment,))
-    return Section02Definitions(replace(package, army_catalog=catalog), 0.0)
+    return validate_json_value(replace(package, army_catalog=catalog).to_payload())
 
 
 def _models(battle: Scene, unit_id: str) -> tuple[Model, ...]:

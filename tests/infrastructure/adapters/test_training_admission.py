@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import FrozenInstanceError, replace
 from typing import cast
 
@@ -215,12 +216,16 @@ def test_episode_rejects_false_terminal_and_unexplained_stop(
 @pytest.mark.parametrize("perspective", ["player-a", "player-b"])
 def test_terminal_labels_match_engine_scoring_from_both_perspectives(
     terminal: AdmissionCase,
-    terminal_proofs: tuple[TerminalProof, ...],
+    terminal_proofs: Callable[[str], TerminalProof],
     meaning: TargetMeaning,
     value: float,
     perspective: str,
 ) -> None:
-    proof = next(p for p in terminal_proofs if p.transition.perspective_player_id == perspective)
+    proof = terminal_proofs(perspective)
+    assert terminal_proofs(perspective) is proof
+    with pytest.raises(ValueError, match="Unknown terminal proof perspective"):
+        terminal_proofs("not-a-player")
+    assert proof.transition.perspective_player_id == perspective
     episode = proof.episode
     receipt = _admit(
         terminal,
@@ -239,9 +244,10 @@ def test_terminal_labels_match_engine_scoring_from_both_perspectives(
     "change", ["value", "producer", "evidence", "perspective", "local-reference"]
 )
 def test_target_rejects_unverified_value_evidence_producer_and_horizon(
-    terminal: AdmissionCase, terminal_proofs: tuple[TerminalProof, ...], change: str
+    terminal: AdmissionCase, terminal_proofs: Callable[[str], TerminalProof], change: str
 ) -> None:
-    proof = terminal_proofs[0]
+    proof = terminal_proofs("player-a")
+    assert proof.transition.perspective_player_id == "player-a"
     episode = proof.episode
     target = _target(terminal, episode)
     if change == "value":
@@ -424,9 +430,10 @@ def test_terminal_boundary_cannot_be_reclassified(
 
 @pytest.mark.parametrize("perspective", ["player-a", "player-b"])
 def test_local_resource_target_recomputes_terminal_balance_without_mutation(
-    terminal: AdmissionCase, terminal_proofs: tuple[TerminalProof, ...], perspective: str
+    terminal: AdmissionCase, terminal_proofs: Callable[[str], TerminalProof], perspective: str
 ) -> None:
-    proof = next(p for p in terminal_proofs if p.transition.perspective_player_id == perspective)
+    proof = terminal_proofs(perspective)
+    assert proof.transition.perspective_player_id == perspective
     episode = proof.episode
     transition = proof.transition
     original = terminal.after.to_persistence_payload()
@@ -638,9 +645,10 @@ def test_local_evidence_and_receipt_loaders_repeat_calculation(
 
 
 def test_early_terminal_does_not_shorten_a_local_horizon(
-    terminal: AdmissionCase, terminal_proofs: tuple[TerminalProof, ...]
+    terminal: AdmissionCase, terminal_proofs: Callable[[str], TerminalProof]
 ) -> None:
-    proof = terminal_proofs[0]
+    proof = terminal_proofs("player-a")
+    assert proof.transition.perspective_player_id == "player-a"
     episode = proof.episode
     target, _ = _local_target(terminal, episode, proof.transition, terminal.after)
     assert target.horizon_decisions is not None

@@ -22,6 +22,7 @@ def explosives_scene(
     target_x: float = 17,
     attached: bool = False,
     extra_friendly: bool = False,
+    extra_enemy: bool = False,
     catalog: ArmyCatalog | None = None,
 ) -> tuple[GameLifecycle, dict[str, UnitInstance]]:
     catalog = _compact_intercessor_catalog(_canonical_catalog() if catalog is None else catalog)
@@ -52,7 +53,9 @@ def explosives_scene(
         if attached
         else (),
         enemy_unit_specs=(("target", "core-intercessor-like-infantry", "core-intercessor-like", 2),)
-        + (("enemy-leader", "core-character-leader", "core-character-leader", 1),) * attached,
+        + (("enemy-leader", "core-character-leader", "core-character-leader", 1),) * attached
+        + (("target-z", "core-intercessor-like-infantry", "core-intercessor-like", 1),)
+        * extra_enemy,
         enemy_attachment_declarations=(
             AttachmentDeclaration(
                 source_unit_selection_id="enemy-leader", bodyguard_unit_selection_id="target"
@@ -76,6 +79,10 @@ def explosives_scene(
             _replace_unit_poses(
                 state, unit_instance_id=units[key].unit_instance_id, poses=(Pose.at(x, 14),)
             )
+    if extra_enemy:
+        _replace_unit_poses(
+            state, unit_instance_id=units["target-z"].unit_instance_id, poses=(Pose.at(4, 10),)
+        )
     if extra_friendly:
         _replace_unit_poses(
             state, unit_instance_id=units["other"].unit_instance_id, poses=(Pose.at(10, 22),)

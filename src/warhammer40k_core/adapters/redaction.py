@@ -79,6 +79,12 @@ HIDDEN_RESULT_ID = "hidden-result"
 
 def viewer_identity_map(*, event_log: EventLog, viewer: ViewerContext) -> ViewerIdentityMap:
     """Bind contract identities using only this viewer's redacted history."""
+    return _bind_viewer_history(event_log, viewer, None)
+
+
+def _bind_viewer_history(
+    event_log: EventLog, viewer: ViewerContext, output: list[EventRecordPayload] | None
+) -> ViewerIdentityMap:
     starts = [record for record in event_log.records if record.event_type == "lifecycle_started"]
     if len(starts) > 1:
         raise GameLifecycleError("Viewer identity stream contains multiple lifecycle origins.")
@@ -103,7 +109,11 @@ def viewer_identity_map(*, event_log: EventLog, viewer: ViewerContext) -> Viewer
             visible += 1
         identities.bind_sequence(index, visible)
         if public is not None:
-            identities.project(cast(JsonValue, public))
+            # Aliases are issued in visible order and never rebound. Preserve the
+            # first projection only for callers that need this viewer's events.
+            projected = identities.project(cast(JsonValue, public))
+            if output is not None:
+                output.append(cast(EventRecordPayload, projected))
     return identities
 
 
@@ -127,20 +137,9 @@ def authoritative_visible_event_prefix_counts(
 
 
 def viewer_event_records(*, event_log: EventLog, viewer: ViewerContext) -> list[EventRecordPayload]:
-    identities = viewer_identity_map(event_log=event_log, viewer=viewer)
-    return [
-        cast(EventRecordPayload, identities.project(cast(JsonValue, public)))
-        for record in event_log.records
-        if (
-            public := public_event_record_payload(
-                event_id=record.event_id,
-                event_type=record.event_type,
-                payload=record.payload,
-                viewer=viewer,
-            )
-        )
-        is not None
-    ]
+    records: list[EventRecordPayload] = []
+    _bind_viewer_history(event_log, viewer, records)
+    return records
 
 
 def public_army_roster_payload(

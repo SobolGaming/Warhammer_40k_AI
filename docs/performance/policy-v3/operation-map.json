@@ -38432,6 +38432,7 @@
         "_summary_payload",
         "_write_manifests",
         "duration_worksteal_order",
+        "lead_third_queue",
         "pytest_collection_modifyitems",
         "summary_case_seconds",
         "_calibrated_selectors",
@@ -46251,7 +46252,11 @@
         "_check_peerless_distribution",
         "court_collision",
         "court_priority",
-        "_check_court_distribution"
+        "_check_court_distribution",
+        "_layout_digest",
+        "transfer_completed_selectors",
+        "reassign_completed_selectors",
+        "_check_completed_transfers"
       ],
       "families": [],
       "mandatory": true,
@@ -47184,6 +47189,17 @@
         "refresh_hints",
         "test_full_roster_smokes_are_separated_from_contending_workloads",
         "test_weekly_timing_refresh_requires_the_complete_collected_nodes"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "behavioral-selector-transfers": {
+      "paths": [
+        "ci/behavioral-selector-transfers-v1.json"
+      ],
+      "owners": [
+        "@document"
       ],
       "families": [],
       "sensitive": false,
@@ -50103,7 +50119,9 @@
       ],
       "owners": [
         "@module",
-        "test_reaction_projection_keeps_other_fields_and_rejects_unknown_authority"
+        "test_reaction_projection_keeps_other_fields_and_rejects_unknown_authority",
+        "test_reaction_history_aliases_are_viewer_local_and_detached",
+        "test_reaction_history_rejects_a_sequence_before_it_is_bound"
       ],
       "families": [],
       "mandatory": true,
@@ -52671,6 +52689,58 @@
       "owners": [
         "@module",
         "test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v1008-pink-stock-native-regression": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_pink_stock_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_pink_config",
+        "test_pink_stock_rejects_wrong_price",
+        "test_pink_stock_strict_reserves_restore_and_replay",
+        "test_reviewed_pink_stock"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "explosives-engagement-query": {
+      "paths": [
+        "src/warhammer40k_core/engine/explosives_selection.py"
+      ],
+      "owners": [
+        "explosives_effect_selections"
+      ],
+      "families": [
+        "visibility"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "explosives-scene-fixture": {
+      "paths": [
+        "tests/explosives_helpers.py"
+      ],
+      "owners": [
+        "explosives_scene"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "explosives-enumeration-regression": {
+      "paths": [
+        "tests/infrastructure/adapters/test_explosives_enumeration.py"
+      ],
+      "owners": [
+        "@module",
+        "test_engagement_is_reused_only_within_one_explosives_enumeration",
+        "test_explosives_second_model_submission_restores_and_replays"
       ],
       "families": [],
       "sensitive": false,

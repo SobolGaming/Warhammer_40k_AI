@@ -1564,11 +1564,40 @@ def test_restored_session_detaches_current_and_initial_input_snapshots() -> None
     expected = json.loads(json.dumps(checkpoint))
     restored = LocalGameSession.from_persistence_payload(checkpoint)
     assert isinstance(checkpoint, dict)
+    fork = session.fork()
+    artifact = checkpoint["replay_artifact"]
+    assert isinstance(artifact, dict)
+    identity = checkpoint["source_identity"]
+    nested_identity = artifact["source_identity"]
+    assert isinstance(identity, dict)
+    assert isinstance(nested_identity, dict)
+    assert identity == nested_identity
+    ids = identity["source_ids"]
+    nested_ids = nested_identity["source_ids"]
+    assert isinstance(ids, list)
+    assert isinstance(nested_ids, list)
+    ids.append("caller-only")
+    assert nested_ids != ids
+    nested_ids.append("artifact-only")
+    assert ids[-1] == "caller-only"
+    initial = artifact["initial_lifecycle"]
+    assert isinstance(initial, dict)
+    nested_state = initial["state"]
+    assert isinstance(nested_state, dict)
+    assert initial == checkpoint["initial_replay_lifecycle"]
     for key in ("lifecycle", "initial_replay_lifecycle"):
         lifecycle = checkpoint[key]
         assert isinstance(lifecycle, dict)
         state = lifecycle["state"]
         assert isinstance(state, dict)
         state["game_id"] = "caller-mutated-game"
+    assert nested_state["game_id"] == "pr2-restore-input-detachment"
+    nested_state["game_id"] = "artifact-only"
+    outer = checkpoint["initial_replay_lifecycle"]
+    assert isinstance(outer, dict)
+    assert isinstance(outer["state"], dict)
+    assert outer["state"]["game_id"] == "caller-mutated-game"
+    assert fork.to_persistence_payload() == expected
+    assert session.to_persistence_payload() == expected
     assert restored.to_persistence_payload() == expected
     assert restored.view(viewer_player_id="player-a") == session.view(viewer_player_id="player-a")
