@@ -372,3 +372,99 @@ def test_storm_checks_the_hit_rules_unit_infantry_keyword(leading: bool) -> None
     assert ("INFANTRY" in view.keywords) is leading
     assert "MONSTER" in view.keywords
     _shoot(life, bearer=True, target=view.unit_instance_id)
+
+
+@pytest.mark.parametrize("attached", [False, True], ids=["blue-alone", "with-changecaster"])
+def test_blue_infiltration_requires_every_component(attached: bool) -> None:
+    from tests.deployment_submission_helpers import deployment_placement_payload_for_request
+    from tests.support.section02_consumers import payload_text
+    from warhammer40k_core.engine.phase import LifecycleStatusKind
+
+    session = LocalGameSession()
+    session.start(_config(attached))
+    for kind, option in (
+        ("select_secondary_missions", "fixed:assassination:bring_it_down"),
+        ("select_reserve_declaration", "complete_reserve_declarations"),
+    ):
+        for actor in ("player-a", "player-b"):
+            q = begin(session)
+            assert q.decision_type == kind
+            assert q.actor_id == actor
+            choose(session, q, option)
+    q = begin(session)
+    assert q.decision_type == "select_deployment_unit"
+    assert q.actor_id == "player-b"
+    choose(session, q, "deploy:storm-1:anchor")
+    q = begin(session)
+    placed = session.submit_parameterized_payload(
+        request_id=q.request_id,
+        result_id="defender",
+        payload=deployment_placement_payload_for_request(
+            session.lifecycle, request=q, pose_factory=lambda _i, _p, _m: Pose.at(40.8, 2.4)
+        ),
+    )
+    assert placed.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, placed
+    q = begin(session)
+    assert q.actor_id == "player-a"
+    assert q.decision_type == "select_deployment_unit"
+    state = session.lifecycle.state
+    assert state is not None
+    blue = rules_unit_view_by_id(state=state, unit_instance_id="storm-0:guard")
+    assert blue.is_attached_rules_unit is attached
+    assert len(blue.alive_models()) == 10 + int(attached)
+    choose(session, q, "deploy:" + blue.unit_instance_id)
+    q = begin(session)
+    assert q.actor_id == "player-a"
+    assert q.decision_type == "submit_deployment_placement"
+    saved = session.to_persistence_payload()
+    resumed = LocalGameSession.from_persistence_payload(saved)
+    assert resumed.to_persistence_payload() == saved
+    assert begin(resumed) == q
+
+    def place(index: int, _player: str, _model: str) -> Pose:
+        return Pose.at(2 + 1.4 * (index % 5), 37 + 1.4 * (index // 5))
+
+    midfield = deployment_placement_payload_for_request(
+        resumed.lifecycle, request=q, pose_factory=place
+    )
+    result = resumed.submit_parameterized_payload(
+        request_id=q.request_id, result_id="midfield", payload=midfield
+    )
+    expected = midfield
+    if attached:
+        assert result.status_kind is LifecycleStatusKind.INVALID, result
+        details = payload_object(result.payload)
+        assert details["invalid_reason"] == "deployment_placement_invalid"
+        violations = details["violations"]
+        assert isinstance(violations, list)
+        assert [payload_object(item)["violation_code"] for item in violations] == [
+            *(["deployment_zone_violation"] * 12),
+            "infiltrators_keyword_required",
+        ]
+        assert {
+            payload_text(payload_object(item)["model_instance_id"]) for item in violations[:-2]
+        } == {model.model_instance_id for model in blue.alive_models()}
+        assert resumed.to_persistence_payload() == saved
+        assert begin(resumed) == q
+        expected = deployment_placement_payload_for_request(
+            resumed.lifecycle,
+            request=q,
+            pose_factory=lambda i, _p, _m: Pose.at(3 + 1.4 * (i % 5), 55 + 1.4 * (i // 5)),
+        )
+        result = resumed.submit_parameterized_payload(
+            request_id=q.request_id, result_id="home", payload=expected
+        )
+    assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, result
+    defender, deployment = events(resumed.lifecycle, "deployment_unit_placed")
+    assert payload_object(defender.payload)["player_id"] == "player-b"
+    data = payload_object(deployment.payload)
+    assert data["player_id"] == "player-a"
+    assert data["unit_instance_id"] == blue.unit_instance_id
+    assert payload_object(data["resolution"])["proposal"] == expected
+    assert payload_object(data["resolution"])["violations"] == []
+    exact_restore(resumed.lifecycle)
+    replay = ReplayRunner.from_payload(
+        resumed.replay_artifact(artifact_id="blue-infiltration")
+    ).run()
+    assert replay.reproduced_exactly
+    assert replay.reproduced_decision_count == resumed.decision_record_count()

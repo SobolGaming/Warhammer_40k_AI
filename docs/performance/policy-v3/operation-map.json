@@ -52111,6 +52111,7 @@
         "_config",
         "_formation",
         "_shoot",
+        "test_blue_infiltration_requires_every_component",
         "test_storm_checks_the_hit_rules_unit_infantry_keyword",
         "test_storm_outside_sullen_range_uses_unmodified_leadership",
         "test_storm_requires_the_bearer_to_hit_infantry",
