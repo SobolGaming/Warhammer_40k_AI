@@ -141,17 +141,15 @@ class LocalGameSession(AdapterGameSession):
         ):
             return cached, lifecycle_hash
         initial_replay_payload = copy.deepcopy(initial_replay_payload)
+        # Capture validates the snapshot into its own JSON containers.
         effective_initial_payload = (
-            lifecycle_payload
-            if initial_replay_payload is None
-            else copy.deepcopy(initial_replay_payload)
+            lifecycle_payload if initial_replay_payload is None else initial_replay_payload
         )
         if initial_replay_payload is None and self.lifecycle.decision_controller.records:
             raise LocalGameSessionPersistenceError(
                 "LocalGameSession persistence requires its initial replay snapshot."
             )
         try:
-            source_identity = ReplaySourceIdentity.from_lifecycle(self.lifecycle)
             rng_state = _current_rng_state(self.lifecycle)
             replay_artifact = ReplayArtifact.capture(
                 artifact_id=f"session-persistence:{self.lifecycle.config.game_id}",
@@ -166,7 +164,8 @@ class LocalGameSession(AdapterGameSession):
             "schema_version": LOCAL_GAME_SESSION_PERSISTENCE_SCHEMA_VERSION,
             "lifecycle": cast(JsonValue, lifecycle_payload),
             "initial_replay_lifecycle": cast(JsonValue, initial_replay_payload),
-            "source_identity": cast(JsonValue, source_identity.to_payload()),
+            # Capture already verified the final lifecycle against this identity.
+            "source_identity": cast(JsonValue, replay_artifact.source_identity.to_payload()),
             "rng_state": cast(JsonValue, rng_state),
             "replay_artifact": cast(JsonValue, replay_artifact.to_payload()),
             "lifecycle_hash": lifecycle_hash,

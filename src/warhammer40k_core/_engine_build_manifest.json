@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:8ba4a157f7bb95678626add68285d3d1e306f2c4dece2156491b201d384131be",
-  "fingerprint": "8ba4a157f7bb95678626add68285d3d1e306f2c4dece2156491b201d384131be",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:efea793727fb458422f1f995ac05f934f41e0032174fdd3ee0cd7d3a32b8aca1",
+  "fingerprint": "efea793727fb458422f1f995ac05f934f41e0032174fdd3ee0cd7d3a32b8aca1",
   "resource_count": 3549,
   "resources": [
     {
@@ -105,9 +105,9 @@
       "sha256": "78ac218396507ef11f95a9b423739ac76c92e2f7801c0401ebd319e9323af212"
     },
     {
-      "byte_length": 38420,
+      "byte_length": 38468,
       "path": "warhammer40k_core/adapters/local_session.py",
-      "sha256": "70805f988e4aa2254bda36a5e97e083b945363459ec86ed87cd3e09beaf1341b"
+      "sha256": "c9e50cc7585420f9b77d5d2de9336264b7113950ecd8008c423e18aea90d3dbf"
     },
     {
       "byte_length": 2438,
