@@ -2,32 +2,68 @@
   "base": "a52cc8b0b91595593f4b09725de97917932e49b2",
   "changes": {
     "docs/performance/current/daemons-pink-stock-v1008/external_contract_source_reuse.json": {
-      "after_sha256": "b2059d63e83cb040fcc758f0771c8b63630ebb0b94e23f9f3026827f0417a94f",
+      "after_sha256": "015c0880337d6a893e6c5a15537c33500766f796a7d631d1f2828d40b28f7c73",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b2059d63e83cb040fcc758f0771c8b63630ebb0b94e23f9f3026827f0417a94f",
+          "after": "015c0880337d6a893e6c5a15537c33500766f796a7d631d1f2828d40b28f7c73",
           "before": null
         }
       }
     },
     "docs/performance/daemons-pink-stock-v1008-external-contract.sha256": {
-      "after_sha256": "e4a12a758a6cdda1e7c71ced412ac8b4cf221fd4283d605f64e64898fbc6f54d",
+      "after_sha256": "d55fc37603d08a977df89193e428607dbc03224f320a3e9f991cc43ae690c2d8",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "e4a12a758a6cdda1e7c71ced412ac8b4cf221fd4283d605f64e64898fbc6f54d",
+          "after": "d55fc37603d08a977df89193e428607dbc03224f320a3e9f991cc43ae690c2d8",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "34d49f7b00c6cf74d9ff85ae7514a54c71b0de0136bebbbaa8136e223695c73f",
+      "after_sha256": "d355aaf5e3cdcea98c11b9f5990ce84a1460afe92d108ce83a304f7020e11855",
       "before_sha256": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4",
       "owners": {
         "@document": {
-          "after": "34d49f7b00c6cf74d9ff85ae7514a54c71b0de0136bebbbaa8136e223695c73f",
+          "after": "d355aaf5e3cdcea98c11b9f5990ce84a1460afe92d108ce83a304f7020e11855",
           "before": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4"
+        }
+      }
+    },
+    "scripts/build_test_shards.py": {
+      "after_sha256": "6d522677f154c188ca97554d053591bf2dd61c60748c7a5a545f1b370d9b0656",
+      "before_sha256": "cf4d142c95f54e3100c735beb81b3a7c488fa39a8d0fe9cfefd68e2da6ce4e73",
+      "owners": {
+        "duration_worksteal_order": {
+          "after": "ea97c35117d3c01f6d92846355bc6c772545357885ec2bb49fd74c56097b18b2",
+          "before": "44e07f853c4ec405aef4587cff4525f42b3bee56d554a8af6e64795d54e947b2"
+        },
+        "lead_third_queue": {
+          "after": "eefb962f77b5b1df823b87b92c8857f1200df00a32275ae0762cd950e8bbeac4",
+          "before": null
+        }
+      }
+    },
+    "scripts/live_behavioral_shards.py": {
+      "after_sha256": "bc8f1d2cfac53d3cfab1b4f8585fd4e39c9125f49b75a069657e77096645ae50",
+      "before_sha256": "95cc668a818b4645e6c1baccdb2c43a9c72958e707d9ca4f3c7a6ff67e93c863",
+      "owners": {
+        "@module": {
+          "after": "572efe9291025a6731b99d4e4dbb4b600898dc47cf894522da2a4bfb59b6a59d",
+          "before": "7a8e0e90624b940dea71736bb17aa2a663750a35f5f0670ec102f63a41e9bbf6"
+        },
+        "_final_assignments": {
+          "after": "f0dd1df5155d32547815b924935164a24ea87388271a87f42d4a06602cbf9aaa",
+          "before": "0d86297b99325c9de142bfef247ee5a5aebd17287348aac52500a1395dbc1436"
+        },
+        "_layout_digest": {
+          "after": "fec9df7c6fb0f68bbf973bc8ffcf8afe5b35d99b144c03336238e538c3044234",
+          "before": null
+        },
+        "transfer_completed_selectors": {
+          "after": "c0a5c912d74449157872287f086b318bc11587a09d9ec067fa3a186a28b1ef24",
+          "before": null
         }
       }
     },
@@ -58,6 +94,20 @@
         "@document": {
           "after": "28f560d7107eaf494d3bf10ff314b95e262130e1df17ad7d565276b3576cc59c",
           "before": "b2e8acf9b7b4a9694c431a99900a3e440050c58be40a2987de1a6c1f2b0180a8"
+        }
+      }
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "after_sha256": "f9168a79ad61e27840e84bf86cad0fb4e370aeab3c17ee36ff416405262309e2",
+      "before_sha256": "8329d9bca71f10af0ba731d22499273825b32c88d008687fb4f045847e332a98",
+      "owners": {
+        "_check_completed_transfers": {
+          "after": "9d029f575c340da7ee9a5fe5d3bb8a42dcb0abce27aaa6bf23deb8d8a64f090e",
+          "before": null
+        },
+        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
+          "after": "56c9445f9e0c602acbf5856e6b2d8ea6363cf4612b590d8e946715d4199a9351",
+          "before": "896debc5d21929813981f1091ad62e5de966c0fd77ea544b120330f8fa444ceb"
         }
       }
     },
@@ -103,7 +153,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "807caf460a8043ce0ad3a4c7c0984ffd9813bc8f66f8b0fb3245710a3c999280",
+  "operation_map_sha256": "1ae49b2f1fa07a9fb81d7a0a2d96980a4e6dc6a12f4a29e6775a3f00d5daf33e",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "docs/performance/current/daemons-pink-stock-v1008/external_contract_source_reuse.json": {
@@ -132,12 +182,32 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Account for the exact Pink focused native proof with an owner-scoped operation; honor the existing mandatory contract selector.",
+      "rationale": "Register the Pink source and test owners plus only the new behavioral scheduling owners, retaining the existing families and sensitivity.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
       "source_obligation": "The reviewed Pink stock admission and native proof require a mapped operation for each exact changed test owner.",
       "unchanged_work": "Existing selectors, workload drivers, budgets and skip behavior are unchanged; the existing wire selector still requires the fresh external comparison."
+    },
+    "scripts/build_test_shards.py": {
+      "category": "measured_workload",
+      "operations": [
+        "behavioral-worksteal-dispatch"
+      ],
+      "rationale": "Prioritize Court inside its third worker queue only for the affected shard 9 collection and order.",
+      "selected_families": [],
+      "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
+      "unchanged_work": "No test omissions, timing hint updates, coverage changes, retries or changes to execution limits."
+    },
+    "scripts/live_behavioral_shards.py": {
+      "category": "measured_workload",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "rationale": "Limit transfer and Court queue priority to the recorded pre-change layouts and timing hints.",
+      "selected_families": [],
+      "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
+      "unchanged_work": "No test omissions, timing hint updates, coverage changes, retries or changes to execution limits."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -170,6 +240,16 @@
       "selected_families": [],
       "source_obligation": "The pinned December v1008 Pink Horrors stock profile and reviewed points define the admitted selection; this change does not support Split or alternative loadouts.",
       "unchanged_work": "Preserves existing muster, movement, geometry and other unit behavior; no new measured driver, benchmark budget, threshold or qualification policy behavior is introduced."
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "category": "measured_workload",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "rationale": "Verify transfer atomicity, joint receiver capacity and Court membership under reordering.",
+      "selected_families": [],
+      "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
+      "unchanged_work": "No test omissions, timing hint updates, coverage changes, retries or changes to execution limits."
     },
     "tests/factions/chaos_daemons/integration/test_pink_stock_v1008.py": {
       "category": "rule_semantics",
