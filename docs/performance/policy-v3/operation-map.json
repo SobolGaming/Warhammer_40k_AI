@@ -46255,6 +46255,7 @@
         "_check_court_distribution",
         "_layout_digest",
         "transfer_completed_selectors",
+        "reassign_completed_selectors",
         "_check_completed_transfers"
       ],
       "families": [],
@@ -47188,6 +47189,17 @@
         "refresh_hints",
         "test_full_roster_smokes_are_separated_from_contending_workloads",
         "test_weekly_timing_refresh_requires_the_complete_collected_nodes"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "behavioral-selector-transfers": {
+      "paths": [
+        "ci/behavioral-selector-transfers-v1.json"
+      ],
+      "owners": [
+        "@document"
       ],
       "families": [],
       "sensitive": false,

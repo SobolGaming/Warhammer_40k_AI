@@ -168,6 +168,28 @@ def _check_completed_transfers() -> None:
             expected[10].extend(("b", "c"))
         assert batches == expected
 
+    # A shard may receive and donate, but every move refers to the original layout.
+    weights = {name: 1.0 for batch in initial for name in batch}
+    moves = [(7, 3, "a"), (3, 4, "2")]
+    shifted = planner.reassign_completed_selectors(initial, moves, weights, weights)
+    assert shifted[2:4] == [["a"], ["3", "2"]]
+    assert shifted[6] == ["6", "b", "c"]
+    for invalid in (
+        [(1, 2, "0")],
+        [(7, 1, "a")],
+        [(7, 7, "a")],
+        [(7, 3, "a"), (3, 5, "a")],
+        [(7, 3, "a"), (7, 4, "a")],
+        [(7, 3, "a"), (2, 5, "missing")],
+        [(7, 13, "a")],
+    ):
+        with pytest.raises(ValueError, match="transfer"):
+            planner.reassign_completed_selectors(initial, invalid, weights, weights)
+    with pytest.raises(ValueError, match="budget"):
+        planner.reassign_completed_selectors(initial, moves, weights, {**weights, "a": 2700.0})
+    assert initial[2:4] == [["2"], ["3"]]
+    assert initial[6] == ["6", "a", "b", "c"]
+
     from scripts.build_test_shards import lead_third_queue
 
     indices = tuple(reversed(range(8)))

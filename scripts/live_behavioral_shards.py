@@ -514,6 +514,48 @@ def transfer_completed_selectors(
         assignments[shard - 1].extend(bundle)
 
 
+def reassign_completed_selectors(
+    assignments: list[list[str]],
+    moves: list[tuple[int, int, str]],
+    seconds: dict[str, float],
+    peaks: dict[str, float],
+) -> list[list[str]]:
+    """Apply one plan atomically before assign_nodes validates the entire partition."""
+    serial = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
+    protected = serial | _HEAVY_CASES | covered_native_checkpoint_cohort()
+    result = [batch.copy() for batch in assignments]
+    seen: set[str] = set()
+    receivers: set[int] = set()
+    for donor, receiver, name in moves:
+        if (
+            not 2 <= donor <= len(assignments)
+            or not 2 <= receiver <= len(assignments)
+            or donor == receiver
+            or name in protected
+            or name in seen
+            or name not in assignments[donor - 1]
+        ):
+            raise ValueError("Invalid completed selector transfer.")
+        seen.add(name)
+        receivers.add(receiver - 1)
+        result[donor - 1].remove(name)
+        result[receiver - 1].append(name)
+    for index in receivers:
+        batch = result[index]
+        if (
+            _estimated_parallel_wall(
+                batch,
+                seconds,
+                peaks,
+                serial_cases=serial,
+                contention=1.0 if serial.isdisjoint(batch) else _SMOKE_REMAINDER_CONTENTION,
+            )
+            >= APPROVAL_SECONDS
+        ):
+            raise ValueError("Completed selector transfers exceed the receiver budget.")
+    return result
+
+
 def _final_assignments(
     groups: dict[str, list[str]],
     seconds: dict[str, float],
@@ -658,10 +700,10 @@ def _final_assignments(
         assignments[6].remove(EC_COURT_MODULE)
         assignments[11].extend(court)
     apply_peerless_transfer(assignments, groups, hints, allowed, score)
+    layout = _layout_digest(([sorted(batch) for batch in assignments], groups, hints))
     if (
         shard_count == 12
-        and _layout_digest(([sorted(batch) for batch in assignments], groups, hints))
-        == "b06d5a20411a2ac26944e82ede4a53c55a28103f79a2391a797c76704d4945f1"
+        and layout == "b06d5a20411a2ac26944e82ede4a53c55a28103f79a2391a797c76704d4945f1"
     ):
         # Keep incomplete and unseen cases in place. Transfer only whole selectors.
         transfer_completed_selectors(
@@ -690,6 +732,20 @@ def _final_assignments(
             allowed,
             score,
         )
+    # Run 51250410683 completed these selectors. Bind the inventory, grouping,
+    # weights and original placement for the scheduled cache and CI fallback.
+    # Any change to those inputs retires the corresponding transfers.
+    elif shard_count == 12 and layout in {
+        "d9f374dfd002f3537118ff18b47ed20ab6c60211322fa8791c6288ceb76e0c53",
+        "0e0314a64a141a6465190bd1f9176bb0033bf990bd893b7243533230a9c67a1e",
+    }:
+        raw = (ROOT / "ci/behavioral-selector-transfers-v1.json").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != (
+            "efd8a94c060656a14ff2171a320addb10b18a6414047ddd13ec2514a5166d1bc"
+        ):
+            raise ValueError("Behavioral selector transfer data changed.")
+        moves = cast(list[tuple[int, int, str]], json.loads(raw)[layout])
+        assignments = reassign_completed_selectors(assignments, moves, seconds, peaks)
     return assignments, moved
 
 

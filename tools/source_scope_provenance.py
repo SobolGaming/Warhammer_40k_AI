@@ -239,8 +239,9 @@ def registered_provenance_text(
         "issue-881-command-secondary/external_contract_source_reuse.json": (
             "docs/performance/issue-881-command-secondary-external-contract.sha256"
         ),
-        "docs/performance/current/paired-enumeration/external_contract_source_reuse.json": (
-            "docs/performance/paired-enumeration-external-contract.sha256"
+        "docs/performance/current/"
+        "paired-enumeration-6a634979/external_contract_source_reuse.json": (
+            "docs/performance/paired-enumeration-6a634979-external-contract.sha256"
         ),
     }
     if relative in daemons_reports:
