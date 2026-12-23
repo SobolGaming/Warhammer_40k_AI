@@ -1,92 +1,112 @@
 {
   "base": "a52cc8b0b91595593f4b09725de97917932e49b2",
   "changes": {
-    "docs/performance/current/paired-enumeration/external_contract_source_reuse.json": {
-      "after_sha256": "44522627e6d828760f0dee229d955510899a791350faf1df02ae7be937799120",
+    "ci/behavioral-hosted-timing-hints.json": {
+      "after_sha256": "17f1fb6f05812815dba8e8d45d9af9c3fbd7832cb5f78ab0ef570b5aa5c08ed1",
+      "before_sha256": "b65024a5930f1d2300b341760ca3230df87fad2f0975b299f80677023f84eebe",
+      "owners": {
+        "@document": {
+          "after": "17f1fb6f05812815dba8e8d45d9af9c3fbd7832cb5f78ab0ef570b5aa5c08ed1",
+          "before": "b65024a5930f1d2300b341760ca3230df87fad2f0975b299f80677023f84eebe"
+        }
+      }
+    },
+    "ci/behavioral-selector-transfers-v1.json": {
+      "after_sha256": "efd8a94c060656a14ff2171a320addb10b18a6414047ddd13ec2514a5166d1bc",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "44522627e6d828760f0dee229d955510899a791350faf1df02ae7be937799120",
+          "after": "efd8a94c060656a14ff2171a320addb10b18a6414047ddd13ec2514a5166d1bc",
           "before": null
         }
       }
     },
-    "docs/performance/current/paired-enumeration/fight.json": {
-      "after_sha256": "2ec169c85be5a2187de31e6b99d347371be9cbfd47aaf720b27a34a0659f86c2",
+    "docs/performance/current/paired-enumeration-6a634979/external_contract_source_reuse.json": {
+      "after_sha256": "75477ca4d2ea7ab4e681c2da6cf6a21569b18a3ad15a5c769bd80919cbcf2c8f",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "2ec169c85be5a2187de31e6b99d347371be9cbfd47aaf720b27a34a0659f86c2",
+          "after": "75477ca4d2ea7ab4e681c2da6cf6a21569b18a3ad15a5c769bd80919cbcf2c8f",
           "before": null
         }
       }
     },
-    "docs/performance/current/paired-enumeration/movement.json": {
-      "after_sha256": "8ede18b3ff36e01277f288f806df4433af3905c69b0d829ab4e95b8d450ff520",
+    "docs/performance/current/paired-enumeration-6a634979/fight.json": {
+      "after_sha256": "b0004067d0b6e06ae5752f7d08656e117c0ee53595064ea352d8a66100c357d6",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8ede18b3ff36e01277f288f806df4433af3905c69b0d829ab4e95b8d450ff520",
+          "after": "b0004067d0b6e06ae5752f7d08656e117c0ee53595064ea352d8a66100c357d6",
           "before": null
         }
       }
     },
-    "docs/performance/current/paired-enumeration/player_boundary.json": {
-      "after_sha256": "7cdddb4a79563ab058a56608426d57a7c403a06830ae009e52f869309388d453",
+    "docs/performance/current/paired-enumeration-6a634979/movement.json": {
+      "after_sha256": "f27f0451be40f080a3d05a623e0777dad737c37e52c99c5bb72769964ec23896",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "7cdddb4a79563ab058a56608426d57a7c403a06830ae009e52f869309388d453",
+          "after": "f27f0451be40f080a3d05a623e0777dad737c37e52c99c5bb72769964ec23896",
           "before": null
         }
       }
     },
-    "docs/performance/current/paired-enumeration/reconstruction.json": {
-      "after_sha256": "22b5ac8b2fde0b6d4cf29304efd6b94e6a4342b9b072c4dca6e9734aea9636de",
+    "docs/performance/current/paired-enumeration-6a634979/player_boundary.json": {
+      "after_sha256": "129f539bf4333cc106d6e465faec11bbb2428bac2e32d69743226ddf8750edd7",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "22b5ac8b2fde0b6d4cf29304efd6b94e6a4342b9b072c4dca6e9734aea9636de",
+          "after": "129f539bf4333cc106d6e465faec11bbb2428bac2e32d69743226ddf8750edd7",
           "before": null
         }
       }
     },
-    "docs/performance/current/paired-enumeration/setup.json": {
-      "after_sha256": "3da2a2af5be7372251da05a92dfbd0e3b33836bc6f76ce18460a5e4c205e22ef",
+    "docs/performance/current/paired-enumeration-6a634979/reconstruction.json": {
+      "after_sha256": "7874ed625d732d0dd6a77768ebbacf3f71805fd8f2e2d7d84b85c9da773a5a42",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3da2a2af5be7372251da05a92dfbd0e3b33836bc6f76ce18460a5e4c205e22ef",
+          "after": "7874ed625d732d0dd6a77768ebbacf3f71805fd8f2e2d7d84b85c9da773a5a42",
           "before": null
         }
       }
     },
-    "docs/performance/current/paired-enumeration/visibility.json": {
-      "after_sha256": "92d2674b11155211d18f2ffd4db081c1f314cb91135d5da91d18d5e445e3e55d",
+    "docs/performance/current/paired-enumeration-6a634979/setup.json": {
+      "after_sha256": "3af9a30757f9f88b3e9bc0551c6cbd10161d148d2763a64e42f08431990d0a64",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "92d2674b11155211d18f2ffd4db081c1f314cb91135d5da91d18d5e445e3e55d",
+          "after": "3af9a30757f9f88b3e9bc0551c6cbd10161d148d2763a64e42f08431990d0a64",
           "before": null
         }
       }
     },
-    "docs/performance/paired-enumeration-external-contract.sha256": {
-      "after_sha256": "9daa61f0648674dd80936439fe9d7c49e7235b59abe05abc0595a71541d6b9a8",
+    "docs/performance/current/paired-enumeration-6a634979/visibility.json": {
+      "after_sha256": "b6268f54902f1b2e0da29e8dbeff5fb2424b2153059aadc2ab5a0e857d236b5f",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "9daa61f0648674dd80936439fe9d7c49e7235b59abe05abc0595a71541d6b9a8",
+          "after": "b6268f54902f1b2e0da29e8dbeff5fb2424b2153059aadc2ab5a0e857d236b5f",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/paired-enumeration-6a634979-external-contract.sha256": {
+      "after_sha256": "c7ee449b0667d43fd9ec22f851e1771efd7dc4e29ca9026548146f6e7c337dab",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "c7ee449b0667d43fd9ec22f851e1771efd7dc4e29ca9026548146f6e7c337dab",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "f58b3279f02ffd5eeecba0fbf8c1124ae75ad2ec2803c12d3bb29a512d50dccc",
+      "after_sha256": "938c8cae375a4d45f4cbce26c7628bd381a1746604083687c81e90fd2ef89121",
       "before_sha256": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4",
       "owners": {
         "@document": {
-          "after": "f58b3279f02ffd5eeecba0fbf8c1124ae75ad2ec2803c12d3bb29a512d50dccc",
+          "after": "938c8cae375a4d45f4cbce26c7628bd381a1746604083687c81e90fd2ef89121",
           "before": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4"
         }
       }
@@ -106,7 +126,7 @@
       }
     },
     "scripts/live_behavioral_shards.py": {
-      "after_sha256": "bc8f1d2cfac53d3cfab1b4f8585fd4e39c9125f49b75a069657e77096645ae50",
+      "after_sha256": "b21be8ca5c6501d30f3d2ff31589acf01d4f2e851e6febe5f876e157b11009ba",
       "before_sha256": "95cc668a818b4645e6c1baccdb2c43a9c72958e707d9ca4f3c7a6ff67e93c863",
       "owners": {
         "@module": {
@@ -114,11 +134,15 @@
           "before": "7a8e0e90624b940dea71736bb17aa2a663750a35f5f0670ec102f63a41e9bbf6"
         },
         "_final_assignments": {
-          "after": "f0dd1df5155d32547815b924935164a24ea87388271a87f42d4a06602cbf9aaa",
+          "after": "edfc68a4816fb1d9c1a6babf7561a6ad74f27d937b0f1d843410b0dd79a92e2d",
           "before": "0d86297b99325c9de142bfef247ee5a5aebd17287348aac52500a1395dbc1436"
         },
         "_layout_digest": {
           "after": "fec9df7c6fb0f68bbf973bc8ffcf8afe5b35d99b144c03336238e538c3044234",
+          "before": null
+        },
+        "reassign_completed_selectors": {
+          "after": "58719646e890f8a5016ac143cca6fef8421d7389af9ae1a341808d22db65820d",
           "before": null
         },
         "transfer_completed_selectors": {
@@ -292,11 +316,11 @@
       }
     },
     "tests/code_quality/test_parallel_pr_validation.py": {
-      "after_sha256": "f9168a79ad61e27840e84bf86cad0fb4e370aeab3c17ee36ff416405262309e2",
+      "after_sha256": "2a82024bd893654924fe05247b72e1ca70f36f6969ee7d181c141d1f08826e20",
       "before_sha256": "8329d9bca71f10af0ba731d22499273825b32c88d008687fb4f045847e332a98",
       "owners": {
         "_check_completed_transfers": {
-          "after": "9d029f575c340da7ee9a5fe5d3bb8a42dcb0abce27aaa6bf23deb8d8a64f090e",
+          "after": "dc417d0b9c9ba5e183d30e1a89112ab5858349d09300c23b15d5ce3c3401e02c",
           "before": null
         },
         "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
@@ -486,31 +510,51 @@
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "3d8554cbd80e999f470cb89ee977271af182e9d364591c8fafaca44269e9cf27",
+      "after_sha256": "3145b7cbec5ac109e18dddf42eea8530b5fbb3910c543672f162dac4aa930813",
       "before_sha256": "5228e7f5bebef06caabc9b2f35b9adf6e4f22b97222a77199bfab93467a8d0bf",
       "owners": {
         "registered_provenance_text": {
-          "after": "3642e5b756e0528af5d29a3f14348272daa3d796fc380a2e95ba9fc0d0f0afb8",
+          "after": "e6761601e100b1a53b08aa375e58ac9ff97b478e37562b253b5a0b3917dd0ddf",
           "before": "dbf0eaf4425fcee9f27afe83a92ccfb5df754379f4a3268b7fd321585f6eb00c"
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/paired-enumeration/external_contract_source_reuse.json",
-    "fight": "docs/performance/current/paired-enumeration/fight.json",
-    "movement": "docs/performance/current/paired-enumeration/movement.json",
-    "player_boundary": "docs/performance/current/paired-enumeration/player_boundary.json",
-    "reconstruction": "docs/performance/current/paired-enumeration/reconstruction.json",
-    "setup": "docs/performance/current/paired-enumeration/setup.json",
-    "visibility": "docs/performance/current/paired-enumeration/visibility.json"
+    "external_contract_source_reuse": "docs/performance/current/paired-enumeration-6a634979/external_contract_source_reuse.json",
+    "fight": "docs/performance/current/paired-enumeration-6a634979/fight.json",
+    "movement": "docs/performance/current/paired-enumeration-6a634979/movement.json",
+    "player_boundary": "docs/performance/current/paired-enumeration-6a634979/player_boundary.json",
+    "reconstruction": "docs/performance/current/paired-enumeration-6a634979/reconstruction.json",
+    "setup": "docs/performance/current/paired-enumeration-6a634979/setup.json",
+    "visibility": "docs/performance/current/paired-enumeration-6a634979/visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "0ba806a1128bf29da8a0855ec79d487b71606be3587f675822958582e3ebd2be",
+  "operation_map_sha256": "e20419517fd7859255af9594c950893e3d4b2a286b698abf0a29f67dc8779bee",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "docs/performance/current/paired-enumeration/external_contract_source_reuse.json": {
+    "ci/behavioral-hosted-timing-hints.json": {
+      "category": "measured_workload",
+      "operations": [
+        "queue6-behavioral-hosted-timing-hints"
+      ],
+      "rationale": "Add 162 previously absent JUnit totals with source jobs from approved run 51206406343.",
+      "selected_families": [],
+      "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
+      "unchanged_work": "Retain all tests, approval rules, coverage and deadlines, including the unchanged serial and checkpoint constraints."
+    },
+    "ci/behavioral-selector-transfers-v1.json": {
+      "category": "measured_workload",
+      "operations": [
+        "behavioral-selector-transfers"
+      ],
+      "rationale": "Bind complete selectors to the two verified layouts. Both preserve all serial assignments.",
+      "selected_families": [],
+      "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
+      "unchanged_work": "Retain all tests, approval rules, coverage and deadlines, including the unchanged serial and checkpoint constraints."
+    },
+    "docs/performance/current/paired-enumeration-6a634979/external_contract_source_reuse.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the matched comparison evidence or its independently verified content pin for external_contract_source_reuse.json.",
@@ -518,7 +562,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/paired-enumeration/fight.json": {
+    "docs/performance/current/paired-enumeration-6a634979/fight.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the matched comparison evidence or its independently verified content pin for fight.json.",
@@ -526,7 +570,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/paired-enumeration/movement.json": {
+    "docs/performance/current/paired-enumeration-6a634979/movement.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the matched comparison evidence or its independently verified content pin for movement.json.",
@@ -534,7 +578,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/paired-enumeration/player_boundary.json": {
+    "docs/performance/current/paired-enumeration-6a634979/player_boundary.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the matched comparison evidence or its independently verified content pin for player_boundary.json.",
@@ -542,7 +586,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/paired-enumeration/reconstruction.json": {
+    "docs/performance/current/paired-enumeration-6a634979/reconstruction.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the matched comparison evidence or its independently verified content pin for reconstruction.json.",
@@ -550,7 +594,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/paired-enumeration/setup.json": {
+    "docs/performance/current/paired-enumeration-6a634979/setup.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the matched comparison evidence or its independently verified content pin for setup.json.",
@@ -558,7 +602,7 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/paired-enumeration/visibility.json": {
+    "docs/performance/current/paired-enumeration-6a634979/visibility.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Record the matched comparison evidence or its independently verified content pin for visibility.json.",
@@ -566,10 +610,10 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/paired-enumeration-external-contract.sha256": {
+    "docs/performance/paired-enumeration-6a634979-external-contract.sha256": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for paired-enumeration-external-contract.sha256.",
+      "rationale": "Record the matched comparison evidence or its independently verified content pin for paired-enumeration-6a634979-external-contract.sha256.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -584,7 +628,7 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Register the affected Explosives owners and both focused reaction controls without changing existing mappings.",
+      "rationale": "Register affected Explosives, reaction, scheduling and placement-data owners while retaining existing operation coverage.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
@@ -599,17 +643,17 @@
       "rationale": "Prioritize Court inside its third worker queue only for the affected shard 9 collection and order.",
       "selected_families": [],
       "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
-      "unchanged_work": "No test omissions, timing hint updates, coverage changes, retries or changes to execution limits."
+      "unchanged_work": "Retain all tests, approval rules, coverage and deadlines, including the unchanged serial and checkpoint constraints."
     },
     "scripts/live_behavioral_shards.py": {
       "category": "measured_workload",
       "operations": [
         "canonical-deployment-behavioral-shard-selectors"
       ],
-      "rationale": "Limit transfer and Court queue priority to the recorded pre-change layouts and timing hints.",
+      "rationale": "Move whole selectors only under exact layout, weight and inventory hashes. Retain Court dispatch constraints.",
       "selected_families": [],
       "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
-      "unchanged_work": "No test omissions, timing hint updates, coverage changes, retries or changes to execution limits."
+      "unchanged_work": "Retain all tests, approval rules, coverage and deadlines, including the unchanged serial and checkpoint constraints."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -742,7 +786,7 @@
       "rationale": "Verify transfer atomicity, joint receiver capacity and Court membership under reordering.",
       "selected_families": [],
       "source_obligation": "Preserve all cases, source history, worker identity and behavioral approval requirements.",
-      "unchanged_work": "No test omissions, timing hint updates, coverage changes, retries or changes to execution limits."
+      "unchanged_work": "Retain all tests, approval rules, coverage and deadlines, including the unchanged serial and checkpoint constraints."
     },
     "tests/explosives_helpers.py": {
       "category": "measured_workload",
