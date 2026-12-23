@@ -812,6 +812,7 @@ def _event_record_hidden_from_context(
         )
     if event_type in {
         "tactical_secondary_missions_drawn",
+        "tactical_secondary_mission_replaced",
         "tactical_secondary_mission_discarded",
         "tactical_secondary_missions_discarded",
         "tactical_secondary_when_drawn_kept",
@@ -902,8 +903,12 @@ def _public_event_payload(
     if event_type == "tactical_secondary_missions_drawn":
         return _public_tactical_secondary_drawn_payload(payload, viewer=viewer)
     if event_type in {
+        "tactical_secondary_mission_replaced",
         "tactical_secondary_mission_discarded",
         "tactical_secondary_missions_discarded",
+    }:
+        return _public_tactical_card_change(event_type, payload, viewer=viewer)
+    if event_type in {
         "tactical_secondary_when_drawn_kept",
         "tactical_secondary_when_drawn_discarded",
         "tactical_secondary_when_drawn_shuffled",
@@ -1218,6 +1223,51 @@ def _public_tactical_secondary_drawn_payload(
         payload,
         viewer=viewer,
     )
+
+
+def _public_tactical_card_change(
+    event_type: str, payload: JsonValue, *, viewer: ViewerContext
+) -> JsonValue:
+    """Keep public card transitions while protecting the owner's selection."""
+    event = _json_object(event_type, payload)
+    owner = _required_string(event, key="player_id")
+
+    def project(value: JsonValue) -> JsonValue:
+        row = _json_object("Tactical card state", value)
+        # Only selection_payload may be absent in the serialized card schema.
+        if (
+            row.keys() | {"selection_payload"}
+            != SecondaryMissionCardStatePayload.__annotations__.keys()
+        ):
+            raise GameLifecycleError("Tactical card state fields differ from the shared schema.")
+        card = SecondaryMissionCardState.from_payload(cast(SecondaryMissionCardStatePayload, row))
+        if card.player_id != owner:
+            raise GameLifecycleError("Tactical card player drifted.")
+        if viewer.policy.omniscient or viewer.owns_player(owner) or card.selection_payload is None:
+            return row
+        # Event cards keep the event schema, without the projection-only hidden flag.
+        return {**row, "selection_payload": None}
+
+    def project_many(value: JsonValue) -> list[JsonValue]:
+        if not isinstance(value, list):
+            raise GameLifecycleError("Tactical card states must be a list.")
+        return [project(item) for item in value]
+
+    public = dict(event)
+    if event_type == "tactical_secondary_mission_replaced":
+        public["discarded_secondary_mission_card_state"] = project(
+            event["discarded_secondary_mission_card_state"]
+        )
+        public["drawn_secondary_mission_card_states"] = project_many(
+            event["drawn_secondary_mission_card_states"]
+        )
+    elif event_type == "tactical_secondary_mission_discarded":
+        public["secondary_mission_card_state"] = project(event["secondary_mission_card_state"])
+    else:
+        public["secondary_mission_card_states"] = project_many(
+            event["secondary_mission_card_states"]
+        )
+    return validate_json_value(public)
 
 
 def _public_tactical_secondary_discarded_payload(

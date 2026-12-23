@@ -190,7 +190,7 @@ def _check_completed_transfers() -> None:
     assert initial[2:4] == [["2"], ["3"]]
     assert initial[6] == ["6", "a", "b", "c"]
 
-    # Reconstruct the donor membership for the 8,490 and 8,491-node plans. Neither
+    # Reconstruct donor membership for the registered layouts below. Neither
     # the new unmeasured Warlock nor either incomplete tail may be moved.
     registered = json.loads(
         (planner.ROOT / "ci/behavioral-selector-transfers-v1.json").read_bytes()
@@ -200,6 +200,9 @@ def _check_completed_transfers() -> None:
         "a2181a222d182927e934eae1a03108a7c3fb3c0ea963ee24c7b03f1b92717f32",
         "7219d61193353ff652c80a99391afeeb65ca64fa3747f41ee340332c3846449b",
         "b991e835551018ba0fdbb73a69ae2c79f5ba0946ac767e0a8267eda2e41b5fc4",
+        # 8,517 cases. Only selectors completed in all five prior timing samples.
+        "7c2884fc16988b98603489337e2bb6b7a7d6f76cc7bf22b479347e9cc5e4c89c",
+        "40c5ad6ddecbfec362c51eab686f6cd462b8029aed665ed7054fdb0e5d319b65",
     ):
         plan_moves: list[tuple[int, int, str]] = registered[layout]
         original = [[str(i)] for i in range(12)]

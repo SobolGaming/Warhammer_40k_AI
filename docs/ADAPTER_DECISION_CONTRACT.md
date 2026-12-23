@@ -5093,6 +5093,14 @@ scoring audit entries from these fields. Future hidden mission rules must mark
 their data hidden explicitly and define their own reveal timing in the same
 contract update that introduces them.
 
+A public Tactical card can still carry a private selection, such as the unit
+chosen for Beacon. In replacement and single or multiple discard events,
+the owner, the owner's paired coach and omniscient viewers can see that
+selection. Coaches cannot submit decisions. For opponents, their paired
+coaches and delayed spectators, a present `selection_payload` is `null`.
+An omitted field stays omitted. These rules include cards drawn during
+replacement and apply only after the reveal gate permits the event.
+
 A delayed spectator is public-only. At each delayed visible revision that
 spectator applies the public reveal rules of that revision, independently of
 which player submitted first. Before that delayed revision reaches the reveal

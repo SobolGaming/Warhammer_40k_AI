@@ -405,7 +405,17 @@ def ellipse_wall_has_hidden_part(
     if not (
         observer.curved
         and target.curved
-        and not _circular_domain(observer)
+        and (
+            not _circular_domain(observer)
+            # With multiple blockers a facing point may see only a narrow
+            # cap of a circular observer. Keep the single-wall path unchanged.
+            or (
+                not circular_target
+                and len(blockers) > 1
+                and observer.lower == target.lower
+                and observer.upper <= target.upper
+            )
+        )
         and _circular_domain(target) == circular_target
         and observer.center != target.center
         and target.lower < target.upper

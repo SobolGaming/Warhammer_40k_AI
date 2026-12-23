@@ -33,11 +33,17 @@ from warhammer40k_core.ai.allocation_coherency import (
     AllocationCoherencyTieBreakPolicy,
 )
 from warhammer40k_core.ai.player_policy import PlayerDecisionContext
+from warhammer40k_core.engine.decision_request import DecisionError
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.lifecycle import GameLifecycle
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage, LifecycleStatusKind
+from warhammer40k_core.engine.phase import (
+    BattlePhase,
+    GameLifecycleError,
+    GameLifecycleStage,
+    LifecycleStatusKind,
+)
 from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
-from warhammer40k_core.engine.replay import ReplayRunner
+from warhammer40k_core.engine.replay import ReplayRunner, replay_event_log_hash
 from warhammer40k_core.engine.shooting_types import ShootingType
 from warhammer40k_core.engine.unit_coherency import UnitCoherencyContext, UnitCoherencyResult
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection, WargearSelection
@@ -265,6 +271,7 @@ def _reach_native_frontier(*, mixed_oval: bool = False) -> NativeFrontier:
     first = _pending_view(session)
     assert _request(first)["decision_type"] == _DAMAGE
     assert first["viewer_player_id"] == _DEFENDER
+    assert ids[3] in {o["option_id"] for o in _request(first)["options"]}
     _select(session, first, ids[3])
     view = _pending_view(session)
     pending = session.lifecycle.pending_decision_request()
@@ -293,13 +300,44 @@ def _continued_branch(
     choice: str,
 ) -> tuple[list[str], list[int], list[str]]:
     # The second wound on the chosen model is applied without another request.
-    _select(session, _pending_view(session), choice)
+    initial = _pending_view(session)
+    request = _request(initial)
+    offered = {option["option_id"] for option in request["options"]}
+    assert choice in offered
+    assert ids[3] not in offered
+    checkpoint = session.to_persistence_payload()
+    before = session.decision_record_count()
+    event_hash = replay_event_log_hash(session.lifecycle)
+    for player, allocation, error, reason in (
+        (_ATTACKER, choice, GameLifecycleError, "does not own"),
+        (_DEFENDER, ids[3], DecisionError, "not in the finite action space"),
+    ):
+        with pytest.raises(error, match=reason):
+            session.submit_viewer_option(
+                viewer=ViewerContext.for_player(player),
+                request_id=request["request_id"],
+                option_id=allocation,
+                result_id=f"native-bloodcrusher:{before}",
+            )
+        assert session.decision_record_count() == before
+        assert session.to_persistence_payload() == checkpoint
+        assert replay_event_log_hash(session.lifecycle) == event_hash
+        assert session.view(viewer_player_id=_DEFENDER) == initial
+    _select(session, initial, choice)
     final_save = _pending_view(session)
     assert _request(final_save)["decision_type"] == _DAMAGE
     assert choice not in [option["option_id"] for option in _request(final_save)["options"]]
-    _select(session, final_save, ids[-1])
+    assert final_save["viewer_player_id"] == _DEFENDER
+    final_ids = [option["option_id"] for option in _request(final_save)["options"]]
+    assert len(final_ids) == len(set(final_ids)) == 4
+    assert set(final_ids) == offered - {choice}
+    # Use the highest eligible fixture index, including when the Bloodhunter was lost.
+    final_index = max(ids.index(model_id) for model_id in final_ids)
+    assert final_index == (4 if choice == ids[5] else 5)
+    _select(session, final_save, ids[final_index])
     charge = _pending_view(session)
     assert _request(charge)["decision_type"] == "select_charging_unit"
+    assert "complete_charge_phase" in {o["option_id"] for o in _request(charge)["options"]}
     _select(session, charge, "complete_charge_phase")
 
     cleanups: list[str] = []
@@ -307,9 +345,14 @@ def _continued_branch(
     while _request(view)["decision_type"] == _CLEANUP:
         assert view["current_battle_phase"] == "fight"
         assert view["viewer_player_id"] == _DEFENDER
-        assert len(cleanups) < 2
+        # The two earlier forks require at most two removals. One survivor is coherent.
+        if choice in {ids[0], ids[4]}:
+            assert len(cleanups) < 2
+        assert len(cleanups) < 3
         offered = {option["option_id"] for option in _request(view)["options"]}
-        # Both forks use the same fixed, ordinary owner choice.
+        assert offered == set(final_ids) - set(cleanups)
+        assert len(offered) == len(_request(view)["options"])
+        # Use the same fixed, ordinary owner choice on every branch.
         pick = next(model_id for model_id in reversed(ids) if model_id in offered)
         _select(session, view, pick)
         cleanups.append(pick)
@@ -393,14 +436,33 @@ def test_native_defender_tie_break_saves_one_model_with_exact_fork_and_replay(
         [1, 1, 1, 2, 4],
         [ids[0], ids[1], ids[2]],
     )
-    for fork in (old, better):
-        save = json.loads(json.dumps(fork.to_persistence_payload()))
-        assert LocalGameSession.from_persistence_payload(save).to_persistence_payload() == save
-        assert (
-            ReplayRunner.from_payload(fork.replay_artifact(artifact_id="defender-native"))
-            .run()
-            .reproduced_exactly
+    for fork, count in ((old, 12), (better, 11)):
+        _assert_exact_continuation(fork, count)
+
+    for index, removed, survivors in (
+        (1, [5, 4, 2], [0]),
+        (2, [5, 4], [0, 1]),
+        (5, [4], [0, 1, 2]),
+    ):
+        fork = restored.fork()
+        assert fork.to_persistence_payload() == checkpoint
+        assert _context(fork.view(viewer_player_id=_DEFENDER)) == context
+        assert _continued_branch(fork, ids, ids[index]) == (
+            [ids[i] for i in removed],
+            [1, 1, 1, 2, 4],
+            [ids[i] for i in survivors],
         )
+        _assert_exact_continuation(fork, 10 + len(removed))
+    assert session.to_persistence_payload() == restored.to_persistence_payload() == checkpoint
+
+
+def _assert_exact_continuation(fork: LocalGameSession, count: int) -> None:
+    save = json.loads(json.dumps(fork.to_persistence_payload()))
+    assert LocalGameSession.from_persistence_payload(save).to_persistence_payload() == save
+    replay = ReplayRunner.from_payload(fork.replay_artifact(artifact_id="defender-native")).run()
+    assert replay.reproduced_exactly
+    assert replay.reproduced_decision_count == count
+    assert replay.final_event_log_hash == replay_event_log_hash(fork.lifecycle)
 
 
 @pytest.fixture
