@@ -1,347 +1,413 @@
 {
-  "base": "5429e04139c7378ed6e5e95ee0ec537a90f53a95",
+  "base": "919ad55d356aed76c2618b46b569913b48bbf55b",
   "changes": {
-    "docs/performance/combined-5429e041-external-contract.sha256": {
-      "after_sha256": "67700d76bbec776e19484480f4be17f1e760d561dd9aade4db060084aec55936",
+    "ci/quality_shards/all.txt": {
+      "after_sha256": "ed377713d6486cfcf4bace0b16af786ab76f3a2cd4ac0558b943ef720310a4c2",
+      "before_sha256": "dd0ef7dceab2e4ec70dc14552adf2a2630b978643d8b0bae24a32f3991d3f0bf",
+      "owners": {
+        "@document": {
+          "after": "ed377713d6486cfcf4bace0b16af786ab76f3a2cd4ac0558b943ef720310a4c2",
+          "before": "dd0ef7dceab2e4ec70dc14552adf2a2630b978643d8b0bae24a32f3991d3f0bf"
+        }
+      }
+    },
+    "ci/quality_shards/shard-1.txt": {
+      "after_sha256": "900f54484740f3a0103174801d483c6292ee8d96eca24596a8ba09405c9edc51",
+      "before_sha256": "92759435f2e09233872b94e8c79b703ef71e325adb8d992062c5485dda533d64",
+      "owners": {
+        "@document": {
+          "after": "900f54484740f3a0103174801d483c6292ee8d96eca24596a8ba09405c9edc51",
+          "before": "92759435f2e09233872b94e8c79b703ef71e325adb8d992062c5485dda533d64"
+        }
+      }
+    },
+    "contracts/examples/decisions/finite-submission.json": {
+      "after_sha256": "0b123f3fc98ca45460f0336cda3bd3313516a04c354b513f9f5b836edc080f04",
+      "before_sha256": "cb0128d11c813575420d702ca1fed019dddcccc4c973c0bc19a4881600db8984",
+      "owners": {
+        "@document": {
+          "after": "0b123f3fc98ca45460f0336cda3bd3313516a04c354b513f9f5b836edc080f04",
+          "before": "cb0128d11c813575420d702ca1fed019dddcccc4c973c0bc19a4881600db8984"
+        }
+      }
+    },
+    "contracts/examples/events/initial-player-a.json": {
+      "after_sha256": "59a2a0f105217b45d48c3f6bcb8788285dae6a01ac930d590ffb9ef4a47317c9",
+      "before_sha256": "f170fc0f4e5d754295b217399789d1c4dc998734ecdccfb8c36e5a76cc2cc52c",
+      "owners": {
+        "@document": {
+          "after": "59a2a0f105217b45d48c3f6bcb8788285dae6a01ac930d590ffb9ef4a47317c9",
+          "before": "f170fc0f4e5d754295b217399789d1c4dc998734ecdccfb8c36e5a76cc2cc52c"
+        }
+      }
+    },
+    "contracts/examples/persistence/session-persistence.json": {
+      "after_sha256": "60a40d49d4e38b43b48eac59ecb8597ec0142930ed500bb444408ff8fc29bde3",
+      "before_sha256": "8c8d9003ed8b03069ea8ca531b64b3ea09b6047e59470ba414fc241949a211b7",
+      "owners": {
+        "@document": {
+          "after": "60a40d49d4e38b43b48eac59ecb8597ec0142930ed500bb444408ff8fc29bde3",
+          "before": "8c8d9003ed8b03069ea8ca531b64b3ea09b6047e59470ba414fc241949a211b7"
+        }
+      }
+    },
+    "contracts/examples/replay-metadata.json": {
+      "after_sha256": "e1213c1d43bf4becf7e3e9763374c5d81a11c34faf656313c99051a3ce7c6792",
+      "before_sha256": "2f96e2a058caaa594bb68a6b39a27606a25a28a3fa254b96eab2e35f25d82c0f",
+      "owners": {
+        "@document": {
+          "after": "e1213c1d43bf4becf7e3e9763374c5d81a11c34faf656313c99051a3ce7c6792",
+          "before": "2f96e2a058caaa594bb68a6b39a27606a25a28a3fa254b96eab2e35f25d82c0f"
+        }
+      }
+    },
+    "contracts/examples/sessions/create-session.json": {
+      "after_sha256": "6a11fa3848eaa64e0364eecacc93f9a2f0a1e531e81bfb3b4a55d07912a10a9c",
+      "before_sha256": "c716f0ea05d0e819eb20a525b9a9a124f2ea7f310192554b67d148d387c5e512",
+      "owners": {
+        "@document": {
+          "after": "6a11fa3848eaa64e0364eecacc93f9a2f0a1e531e81bfb3b4a55d07912a10a9c",
+          "before": "c716f0ea05d0e819eb20a525b9a9a124f2ea7f310192554b67d148d387c5e512"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "after_sha256": "a588f6deac570fd59ee1de67593fda3b4bee426262626346b65a9b3684fc80b4",
+      "before_sha256": "9d4f44ce07a8f3254a2b0ea829bd256c7a9db19552da08235ca5cb27e4440b8f",
+      "owners": {
+        "@document": {
+          "after": "a588f6deac570fd59ee1de67593fda3b4bee426262626346b65a9b3684fc80b4",
+          "before": "9d4f44ce07a8f3254a2b0ea829bd256c7a9db19552da08235ca5cb27e4440b8f"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-command-started.json": {
+      "after_sha256": "1e0afd2989db135e981c4bebc20bd71ea4c40c19d57081cb66909c508f8423db",
+      "before_sha256": "69d621b97deb413e0e120c0d76232e3cc8852f41d18d2107ae4f05af24e26dc2",
+      "owners": {
+        "@document": {
+          "after": "1e0afd2989db135e981c4bebc20bd71ea4c40c19d57081cb66909c508f8423db",
+          "before": "69d621b97deb413e0e120c0d76232e3cc8852f41d18d2107ae4f05af24e26dc2"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-create.json": {
+      "after_sha256": "876a4687d1254f673836d997bde241003d21a67d948f042128f0d082d14dea6c",
+      "before_sha256": "e42a429ece3ad10ad4710cc351ade3308de10eb02992264a72960e7157fe87b3",
+      "owners": {
+        "@document": {
+          "after": "876a4687d1254f673836d997bde241003d21a67d948f042128f0d082d14dea6c",
+          "before": "e42a429ece3ad10ad4710cc351ade3308de10eb02992264a72960e7157fe87b3"
+        }
+      }
+    },
+    "contracts/manifest.json": {
+      "after_sha256": "cdee271ebe9da2ba089680c4fd7f1612002152e1410b52ed64cb5c86a698c291",
+      "before_sha256": "35995fc2882249d9866544dbf146a93776be13cb04f3c0c937ecaf41cd9ae890",
+      "owners": {
+        "@document": {
+          "after": "cdee271ebe9da2ba089680c4fd7f1612002152e1410b52ed64cb5c86a698c291",
+          "before": "35995fc2882249d9866544dbf146a93776be13cb04f3c0c937ecaf41cd9ae890"
+        }
+      }
+    },
+    "docs/performance/current/issue-881-command-secondary/external_contract_source_reuse.json": {
+      "after_sha256": "3a67a6ad5d35d78ef82d7d3798b61a617c45c9f9073d94f8bedac514d1dd335a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "67700d76bbec776e19484480f4be17f1e760d561dd9aade4db060084aec55936",
+          "after": "3a67a6ad5d35d78ef82d7d3798b61a617c45c9f9073d94f8bedac514d1dd335a",
           "before": null
         }
       }
     },
-    "docs/performance/current/combined-5429e041/dice.json": {
-      "after_sha256": "6c494eb6213a367190158967fddb120781888298032d4dd8070301685eeea394",
+    "docs/performance/issue-881-command-secondary-external-contract.sha256": {
+      "after_sha256": "a6e02f1617cc836b8d9d45c0371d93c47b0be3bb70907d93ecb56396829967f3",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "6c494eb6213a367190158967fddb120781888298032d4dd8070301685eeea394",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/combined-5429e041/external_contract_source_reuse.json": {
-      "after_sha256": "583543ccf41661fb5fd6d95c9b969facefade6cc2f194ecdb624cf17435c7d98",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "583543ccf41661fb5fd6d95c9b969facefade6cc2f194ecdb624cf17435c7d98",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/combined-5429e041/reconstruction.json": {
-      "after_sha256": "10db2ac9300399f613bed61b4fa8d8965e20faded4c72337862c8f14c21914fd",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "10db2ac9300399f613bed61b4fa8d8965e20faded4c72337862c8f14c21914fd",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/combined-5429e041/setup.json": {
-      "after_sha256": "b3f738a7e907ff2ea1d54a1884a8ce49a4570df45ee2bff94c35924a8df1666a",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "b3f738a7e907ff2ea1d54a1884a8ce49a4570df45ee2bff94c35924a8df1666a",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/combined-5429e041/visibility.json": {
-      "after_sha256": "1686d240da628753b4f1ad81fd4edae247c4b9b4818e15451cde9b25ef9177d6",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "1686d240da628753b4f1ad81fd4edae247c4b9b4818e15451cde9b25ef9177d6",
+          "after": "a6e02f1617cc836b8d9d45c0371d93c47b0be3bb70907d93ecb56396829967f3",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "368ba88758f67fded856ccd87232869bd3b55832679bb6a48453db3235c908d0",
-      "before_sha256": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239",
+      "after_sha256": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4",
+      "before_sha256": "368ba88758f67fded856ccd87232869bd3b55832679bb6a48453db3235c908d0",
       "owners": {
         "@document": {
-          "after": "368ba88758f67fded856ccd87232869bd3b55832679bb6a48453db3235c908d0",
-          "before": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239"
-        }
-      }
-    },
-    "scripts/live_behavioral_shards.py": {
-      "after_sha256": "95cc668a818b4645e6c1baccdb2c43a9c72958e707d9ca4f3c7a6ff67e93c863",
-      "before_sha256": "e9656328f72375a9049821c66ad01f306aadbdc795c39268e8fa443ff215e679",
-      "owners": {
-        "@module": {
-          "after": "7a8e0e90624b940dea71736bb17aa2a663750a35f5f0670ec102f63a41e9bbf6",
-          "before": "6f1e65f84facef9b082442c8d05ee262d62f5e387e9ff2aaf9ee460ba10bc149"
-        },
-        "_final_assignments": {
-          "after": "0d86297b99325c9de142bfef247ee5a5aebd17287348aac52500a1395dbc1436",
-          "before": "fac512ac37cfe518ffe6a56ccc65820d37ecc55841ce9c4ce1be5d383b0e825e"
-        },
-        "apply_peerless_transfer": {
-          "after": "f2e243f6a474ea1de2da9f706ad564c1dc2b26c988eb5580ebe18b3cb69c8fdb",
-          "before": null
-        },
-        "peerless_transfer": {
-          "after": "84297beb7c7fded2493b41fc5a2a15d7d12e132fdec380b03ab8912d68ad44a5",
-          "before": null
+          "after": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4",
+          "before": "368ba88758f67fded856ccd87232869bd3b55832679bb6a48453db3235c908d0"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "72a3a9801ee6cfcf7709e17a982a7e4829ea3f8242f7643da982b463d684ecbc",
-      "before_sha256": "7f59cf33c65e977f6fd1e39113bfb8b3077b89c2114c72179d8044f222b87ff2",
+      "after_sha256": "f10dc446f64a68c36bafc2d5af95f1fe004e1640385bb42ec0452ce0012ce448",
+      "before_sha256": "72a3a9801ee6cfcf7709e17a982a7e4829ea3f8242f7643da982b463d684ecbc",
       "owners": {
         "@document": {
-          "after": "72a3a9801ee6cfcf7709e17a982a7e4829ea3f8242f7643da982b463d684ecbc",
-          "before": "7f59cf33c65e977f6fd1e39113bfb8b3077b89c2114c72179d8044f222b87ff2"
+          "after": "f10dc446f64a68c36bafc2d5af95f1fe004e1640385bb42ec0452ce0012ce448",
+          "before": "72a3a9801ee6cfcf7709e17a982a7e4829ea3f8242f7643da982b463d684ecbc"
         }
       }
     },
-    "src/warhammer40k_core/engine/decision.py": {
-      "after_sha256": "5aae9b40e924bf77ebc6772c87c92f947e074342498e10740451d713ccacb9af",
-      "before_sha256": "3f37df2cd2c120bc2d5f0cce3b1dc2d5ac3273da91debc1ee70f21ea928bab37",
-      "owners": {
-        "DiceRollManager.__init__": {
-          "after": "a5c85404c62274d4aee316ff66439cbc0668842da837cd93f3e6cdbd83f13052",
-          "before": "7c6c98a33ac6fd67f440ee5b738ae0f8d1b0d3488f6f1c94ecfea5a95c378598"
-        },
-        "DiceRollManager._seed_history_segment": {
-          "after": "61e6b98317a20ddf5d812c91fda3390bda7ca1126c15db510c9c29fafc95307f",
-          "before": "6a765c96e2fc685d6315f2556dd9b3f09f45d8c8902af420e49956cd60ba7864"
-        },
-        "_project_rng_value": {
-          "after": "2be34edf2864b696985fcff29d3754aac8726cce7f071be507b0c88a92c9bf7a",
-          "before": null
-        },
-        "_validated_rng_history_projection": {
-          "after": "8e72247c867c3178e3c3ad9e51daffcdd48a42c3417d00ccc9ec5de7a250c36f",
-          "before": "1993f7701e958ba8b6f8083334f9889380bf2245c883fd55ac3c7b9ed5e9e3ab"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/event_log.py": {
-      "after_sha256": "a3e37fd885b29a51878d74f88262ab9f6c385472ee641ec559e2d98f79e72abe",
-      "before_sha256": "e88c04aa73e3ded342823a53f59e15b114d0d7288912b19891ee9eeaac432ab7",
-      "owners": {
-        "EventLog.append": {
-          "after": "a7786b89a0656dfe22ebdb2df00079bb9aeb166e279ccb1675a18e1fe7ec6390",
-          "before": "b770da9a68b4a2c52b0eb5f884abd5af989c373bd7c01afbda924e6b1d1d53a3"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/replay.py": {
-      "after_sha256": "43112486ba26a422a7f3bfdfd02396fe120a92c79282f4b509c82c52bea32deb",
-      "before_sha256": "6e8e6584f27ff46be81bec9661e1051975bd653fb113a25051623ce7589b2152",
-      "owners": {
-        "ReplayRunner.run": {
-          "after": "5c70bc5eb0ed2af8648a5b0ba0aeb73fdd9eedaa87d9b71b8a31ab9d3300ce98",
-          "before": "c107883b6a455fa1007bb8c642eda5bd773d9c38f54ac1996d1e61af844d101e"
-        },
-        "_payload_hash": {
-          "after": "39ad76a0e214b0725e93ada0c94e2c4248e5f11050e2fb66fd116baf3a4eb39d",
-          "before": "57f2e68b881aee3bf01234f74ca1540b0bb3f8e25b2519a8677f9fc32ddf58bf"
-        }
-      }
-    },
-    "tests/code_quality/test_parallel_pr_validation.py": {
-      "after_sha256": "8329d9bca71f10af0ba731d22499273825b32c88d008687fb4f045847e332a98",
-      "before_sha256": "6ec53a7fa5d1fc023e09631f1e1d769db3b82d32279fcac21dbba4f78029707d",
-      "owners": {
-        "_check_peerless_distribution": {
-          "after": "2b1a0599781be7f239344e8454fc8694364e328e191d26dbafbd5d79bd652f51",
-          "before": null
-        },
-        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
-          "after": "896debc5d21929813981f1091ad62e5de966c0fd77ea544b120330f8fa444ceb",
-          "before": "45e26eb4151a0ea5a0ec431a6b561e5a20e2fa0b484d7fcbf3f26a502d6e6900"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/december_game.py": {
-      "after_sha256": "1db26de1cb4bf1c6ae2292d9380fbae9b9d7d50335db09f637a604ce9bc0dc67",
-      "before_sha256": "f852826c5ab79564274a172d8925d661fd1750262d07fd5a26103a631258b972",
+    "src/warhammer40k_core/adapters/setup_smoke.py": {
+      "after_sha256": "c2a5e1278a314dc5d9f8234288ba1fef8dfab3001cc7a013511d5b318a7dec90",
+      "before_sha256": "d35a3ab55ca84ffb017ead8ec18aef6ec016fca326b2be90da298984b0f39399",
       "owners": {
         "@module": {
-          "after": "5cc7e42b7422ff1e5d1dab96b137428a82d3ac4cdbb4e2ec6d7947ae08385f05",
-          "before": "af8c69eb364d05774d29743ece8c0ddb12275a45ea0ed30a62511d89bbd5696b"
+          "after": "2f77b30f220dadf8dc37def7b758b93425d2c30287d7ed6b49a09f03be7803e8",
+          "before": "f8f28da6d80c2843b3f12c1482a2e06fc87451742a2277443d9f0eea61cc0e66"
         },
-        "december_config": {
-          "after": "474df3f8a75b2c10d572b303b93733773887d4387b7107a52307fff2c8d46097",
-          "before": "56e366641083f45b8f166868acdb41b4688eb2040b3f7aae081ff1141b4fe75e"
+        "_setup_prebattle_smoke_mission_setup": {
+          "after": "0794eb153a315ab8601043a86b7e2cbc6036f2dbc6fc0a311076253f47a944ec",
+          "before": "399924d5b77be485750c3590066a4de4f9a6a2ca2c6b1b4acad7d99dad4174aa"
         },
-        "december_config_with_cavalry": {
-          "after": "311445192a129da49e96a4a32b76d2f37aa6f90741d742648b0012cc0d5322d0",
+        "canonical_setup_prebattle_smoke_config": {
+          "after": "cbaf3472f5db70e6802bb9690de11e804a71c8689f73b12e4844e4711125e485",
+          "before": "ccb508f41677868f6af87b8d3d370a66ecebe5eeaa5d114a8088ed4ee7206a48"
+        }
+      }
+    },
+    "src/warhammer40k_core/ai/canonical_deployment.py": {
+      "after_sha256": "f5a84ab699eb728b902f36d0c99debbb257ee2e8cf527a8c6001e437065c4b9e",
+      "before_sha256": "5e25062327a4f0680d3ed53fe252b8df26bc7d9d8e7732015c38f3e92406f5e5",
+      "owners": {
+        "@module": {
+          "after": "5debfcc7cf2de251ae4b7d8d585b4d21dd00e1a12bd4686097b026206ca9014f",
+          "before": "cd64695e4c9abab62e706649e4068110677fb4e46242e1ee380ecf508a2c2c60"
+        },
+        "canonical_deployment_config": {
+          "after": "7a0d25fef583e161eac1547863c4ddf221a217e8dc1e5b595e19d75ff08f5c85",
+          "before": "491ae23c4fc5ba385b8c8d4794f2af6ced6a862363e5e4139c6152277f9e76cf"
+        }
+      }
+    },
+    "tests/code_quality/test_category_migration_preservation.py": {
+      "after_sha256": "90887c143b61348294029579c3df296cbc7f6a0d1d40b5e970f091679650f563",
+      "before_sha256": "5eb6915340f4daa111d84ef4621a8047ec642b46d138876d8bd66a31348a9122",
+      "owners": {
+        "test_issue_881_current_fixture_successor_preserves_archived_inputs": {
+          "after": "21b3753c9c4567dcc1435277a7280e23af265e82693a1e587776f6e082ef749e",
           "before": null
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_epidemius_v1008.py": {
-      "after_sha256": "283f8623444760fe244c3d473b11e2e0dfbee8099161ad357df6d72e47f5ded4",
-      "before_sha256": "d78c7d53b55342807a5b69a8862e00e562a3fd14298d4f23f67c05fae88e9f25",
+    "tests/infrastructure/adapters/test_finite_candidates.py": {
+      "after_sha256": "ce1acedd4799b8c66427cd04b07cbe037538cd34420faf72c9d797fa2ed9b535",
+      "before_sha256": "6f636ad166396b3bc94676ac6edce8fdee445d310ec63592f077e9a6cf419795",
       "owners": {
-        "@module": {
-          "after": "6d8cb9f5d1a4f714366366e3820764d98b5154c759a9eeb23eae545011e1e748",
-          "before": "45129b47a155f7b045aa71d944514c1ba243caad291dad63df1fee3cbcda57ed"
+        "test_finite_candidate_identity_ignores_hidden_opponent_selection": {
+          "after": "906fc2b4b336cdea25985f43efa7a8c59a5cf3489c78295688c85d462d76ed19",
+          "before": "ad21761d0c56e69525eb6968886ce451406225219f38e3e154d92521e0ace0bf"
         },
-        "_config": {
-          "after": "04e4303511d81a3e997de76746d9311a6f9141bde93f690fbe212e0cb182b74c",
-          "before": "9fcb1243307d9054da5caab38b18278de196b0947e34e19f453ce4ac9574ef9d"
+        "test_semantic_inputs_ignore_hidden_opponent_selection_and_future_rng": {
+          "after": "2c550329c98859255ca527bb61bc7fdcde908ba4bc58d674e592c88cae35f22e",
+          "before": "6292476b517e2ee2e8c9fa1c670f64a574c149186dcfa148f8c54a81b2b5dde5"
+        },
+        "test_smoke_secondary_offer_excludes_tactical_only_cleanse": {
+          "after": "aba198ff4a15af7fb1401aa897a538f5e778a7cc3ec75e4c1ceb3d0e10bc0b7b",
+          "before": null
         }
       }
     },
-    "tests/factions/chaos_daemons/unit/test_shadow_legion_allies.py": {
-      "after_sha256": "dfb152ed924ddf7ff55b13604f09e8064bd0323402ba936528c9fa15c1659f0b",
-      "before_sha256": "174aff61082b5f8ab4ee42de692c356d3781937c6f8e9d402d1de83651bd3d2a",
-      "owners": {
-        "@module": {
-          "after": "6ad378e898de2bdc7debda6be2bd2eb55286faa97d7b4210230600d785187e58",
-          "before": "fbe20a73ca839ca82d9c9a64a1ae523ab593ac05d0f628c96d6d66e524228362"
-        },
-        "_demagogue_scene": {
-          "after": "3675449f2868cb7f714cd35bb3155fd44d2548a4f1cd3df85c87f772f9935492",
-          "before": "31be9b843c915356b3421addd9508e03bdeaf230307cd88e1c1adc18a9085e25"
-        },
-        "test_fearsome_enemy_pact": {
-          "after": "23e55a03fb3f911c507e5b5f8f59f7cd8ca768df66df554594a56e53ba3482ea",
-          "before": "954d155ed0314caaa728985b3803f92b4b55588106ed867ad16606a2301bb8b8"
-        }
-      }
-    },
-    "tests/infrastructure/decisions/unit/test_dice_history_restore.py": {
-      "after_sha256": "b12103f9475fb739cda841e100c4732e6a8240abe44e84923aaf16567e50794e",
+    "tests/infrastructure/adapters/test_issue_881_cleanse.py": {
+      "after_sha256": "ee62aad628539a365e41684c00116f975559e1d5f5efcb6717e0abd21221a888",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "1e7edd779b241ca64317ce938ae7dc9d6525b1267b1ef310912d560a22df24c5",
+          "after": "e0384d40be1ae7ba9bb2c4046d9a581c309d042569fd253c4be948668df20982",
           "before": null
         },
-        "test_history_failure_preserves_caller_prefix_and_error_order": {
-          "after": "53ea80a3a22a9344275b4bcc35d2a92cdf6500e7ca409a2fcee2e57f893238d4",
-          "before": null
-        },
-        "test_nonsequential_decision_preserves_only_the_valid_prefix": {
-          "after": "d0b1e11edeb873d1d9be76d0d719c05897c08907b86ed4e2b4ce5198756bc5f3",
-          "before": null
-        },
-        "test_restored_history_follows_nested_mutation_and_equal_length_replacement": {
-          "after": "dcfadb740c7aa2c618b91249a6c71eb9783fad634fc0da05c7136758f03b4316",
-          "before": null
-        },
-        "test_rng_repeated_keys_still_validate_every_value_and_each_fresh_payload": {
-          "after": "58fb2af1a4366259eaa98a49ac03977d6545a2645dcef97d397aa6c97b0a89c1",
+        "test_issue_881_tactical_cleanse_scores_for_both_shooting_exit_routes": {
+          "after": "bd3e8166a55901f96a1f6a06c23660af0b49340003d45e4f216dba8692d08a31",
           "before": null
         }
       }
     },
-    "tests/infrastructure/decisions/unit/test_replay_payload_hash.py": {
-      "after_sha256": "43caf734d3eb79985e533b5fdbc9d162cd7bc3b993fae4fc20477651966d8a58",
-      "before_sha256": null,
+    "tests/shared/category_migration/phase18f_session_commands.py": {
+      "after_sha256": "dd093b7bee50976ac66b542dc86e9717d2f1d99ae2a67939042b3a3364969281",
+      "before_sha256": "5d63c68c6bd91fca2ef80148bf80769e2ceaee871fbb90f199e1718688c910ff",
       "owners": {
         "@module": {
-          "after": "ea88da5c2bd44c9ffa47775c7e2eca2c84e6e95a005d8fb1eef5f3af6cf8dee2",
+          "after": "05890b3eaa4ae88538be078b90bd7cfb085f816baa5a48f85460185c00b3b617",
+          "before": "bb0ebe3ac273090dd1b911ba400d639511802000e9886795b3b70fb02a24a22c"
+        },
+        "_advance_to_deployment_placement": {
+          "after": "1807150851849461978b8338b32e9514402954df4d6989cd21ce7df005817a63",
+          "before": "3ab884e08c3f5ec6a8b1641c216cce9c19c7d6d7139ad4b0ba03702bb6baabcd"
+        }
+      }
+    },
+    "tests/support/private_rng_fixture_preservation.py": {
+      "after_sha256": "1d493e90a6d57077f6fb5c57cf17f4dd21a68425f9a859de352a9bf02cc93c58",
+      "before_sha256": "fe2a512e9f4e4efeff5879f83dc42d72560ab5c76df7800f1d6b52143fe6b26f",
+      "owners": {
+        "@module": {
+          "after": "b9c6cf214b4e7fe3e3612bef577361841dcac4ae94ddc68829734d9c983a98d3",
+          "before": "94c53d82583c5c3cea3522df83d8a7a89798ce81041ca3b2e05e0f141209d528"
+        },
+        "issue_881_fixture_predecessor": {
+          "after": "a45b154ff167dd4e4f35346191b5dceb6f5e32c234c5e3f0457f8619af48bcc2",
           "before": null
         },
-        "_digest": {
-          "after": "7b1a324c6c0d9c178d82e5a6677ba49cb44abdcd740625b710795c541edfba49",
-          "before": null
-        },
-        "test_append_isolates_payload_and_preserves_history_on_restore": {
-          "after": "0291c81bbc0002d22e801de4d18c3435ad1c76893197165fd1da33939d21aaa9",
-          "before": null
-        },
-        "test_append_rejects_bad_payload_before_bad_type_without_consuming_id": {
-          "after": "b853456d7567f503fca056cbc41f97c1c6e4776a899c9ba348eca6d10159d350",
-          "before": null
-        },
-        "test_replay_event_hashes_identify_both_sides_of_drift": {
-          "after": "0dd92199dfdbb78e7e92f1874ee973366004db6aca857afd3f0079b3bafbf148",
-          "before": null
-        },
-        "test_request_hash_revalidates_nested_input": {
-          "after": "5ddafe1fec29bee0a9b71ccae320cfde9e70e39405e7afd1981878184ea782f5",
-          "before": null
+        "private_rng_fixture_predecessor": {
+          "after": "0c9db7071eb1685a64a504041d8342b9a4859199ea0d00fd2a1e9e6cecc2165f",
+          "before": "7c5404e248c54d759654ab9ac49b158e36b9835ca16539d71532169e52c5bb2b"
         }
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "853a43eceacfc2589e13615806f0de5c212bd31005b665b0d3b9a651bbd20403",
-      "before_sha256": "8deb827c74971569452f162cf5c93cbcb161d4b4269f0f189620bc6bead51259",
+      "after_sha256": "5228e7f5bebef06caabc9b2f35b9adf6e4f22b97222a77199bfab93467a8d0bf",
+      "before_sha256": "853a43eceacfc2589e13615806f0de5c212bd31005b665b0d3b9a651bbd20403",
       "owners": {
         "registered_provenance_text": {
-          "after": "ada119789adf68b1e592661733e31a5284c5c198aed080694d292c5a1b4b71fd",
-          "before": "afd745bbfa985d9c440f0a9b3a6921665daefa780b3f4da78030ad6a19a77cb9"
+          "after": "dbf0eaf4425fcee9f27afe83a92ccfb5df754379f4a3268b7fd321585f6eb00c",
+          "before": "ada119789adf68b1e592661733e31a5284c5c198aed080694d292c5a1b4b71fd"
         }
       }
     }
   },
   "comparisons": {
-    "dice": "docs/performance/current/combined-5429e041/dice.json",
-    "external_contract_source_reuse": "docs/performance/current/combined-5429e041/external_contract_source_reuse.json",
-    "reconstruction": "docs/performance/current/combined-5429e041/reconstruction.json",
-    "setup": "docs/performance/current/combined-5429e041/setup.json",
-    "visibility": "docs/performance/current/combined-5429e041/visibility.json"
+    "external_contract_source_reuse": "docs/performance/current/issue-881-command-secondary/external_contract_source_reuse.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "88af9fb7eb55c23a9f3bf764d49f8c10aeb009dae24265375be258c8cc430c60",
+  "operation_map_sha256": "2645dddc4ad41172412f2b0ecfcc5e17f3c232b731deebba385bdcba62ebdb57",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "docs/performance/combined-5429e041-external-contract.sha256": {
+    "ci/quality_shards/all.txt": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for combined-5429e041-external-contract.sha256.",
+      "rationale": "Include the new fixture preservation control in the complete inventory and its assigned shard.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/combined-5429e041/dice.json": {
+    "ci/quality_shards/shard-1.txt": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for dice.json.",
+      "rationale": "Include the new fixture preservation control in the complete inventory and its assigned shard.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/combined-5429e041/external_contract_source_reuse.json": {
+    "contracts/examples/decisions/finite-submission.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue-881-command-secondary-finite-example"
+      ],
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
+      "selected_families": [],
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+    },
+    "contracts/examples/events/initial-player-a.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "order123-contract-publication"
+      ],
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
+      "selected_families": [],
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+    },
+    "contracts/examples/persistence/session-persistence.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
+      "selected_families": [],
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+    },
+    "contracts/examples/replay-metadata.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-primary-replay-contract"
+      ],
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
+      "selected_families": [],
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+    },
+    "contracts/examples/sessions/create-session.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "d07-generated-current-contract-inventory"
+      ],
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
+      "selected_families": [],
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+    },
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
+      "selected_families": [],
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+    },
+    "contracts/examples/sessions/session-command-started.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
+      "selected_families": [],
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+    },
+    "contracts/examples/sessions/session-create.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "d07-generated-current-contract-inventory"
+      ],
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
+      "selected_families": [],
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+    },
+    "contracts/manifest.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
+      "selected_families": [],
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+    },
+    "docs/performance/current/issue-881-command-secondary/external_contract_source_reuse.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for external_contract_source_reuse.json.",
+      "rationale": "Retain the fresh exact-base matched comparison artifact and its verified byte pin.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/combined-5429e041/reconstruction.json": {
+    "docs/performance/issue-881-command-secondary-external-contract.sha256": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for reconstruction.json.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/combined-5429e041/setup.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for setup.json.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/combined-5429e041/visibility.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the matched comparison evidence or its independently verified content pin for visibility.json.",
+      "rationale": "Retain the fresh exact-base matched comparison artifact and its verified byte pin.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "category": "measured_workload",
+      "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-operation-map",
         "favoured-native-and-exact-source-evidence",
@@ -350,156 +416,113 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "operation-map.json \u2014 Map event appends and controls. Include reconstruction and dice families for key validation and register restoration, key collision and replay hash owners and controls.",
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
-    },
-    "scripts/live_behavioral_shards.py": {
-      "category": "measured_workload",
-      "operations": [
-        "canonical-deployment-behavioral-shard-selectors"
-      ],
-      "rationale": "live_behavioral_shards.py \u2014 Move three intact unmeasured selectors only on the observed Peerless collision, keeping every case and all established shard restrictions.",
-      "selected_families": [],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "category": "serialization_or_replay_work",
+      "category": "rule_semantics",
       "operations": [
         "cavalcade-authority-admission",
-        "order108-terrain-semantics",
-        "order109-unit-control-semantics",
-        "order110-action-battle-shock-semantics",
         "paid-fall-back-reaction-source",
-        "phase-end-healing-source-and-report",
-        "source-record"
+        "phase-end-healing-source-and-report"
       ],
-      "rationale": "_engine_build_manifest.json \u2014 Regenerate runtime identity for the dice manager, token projection and replay hashing and event construction.",
-      "selected_families": [
-        "setup"
-      ],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
-    },
-    "src/warhammer40k_core/engine/decision.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "order117-live-neutral-audit-accounting",
-        "order135-visibility-hot-consumers",
-        "rng-history-token-key-validation"
-      ],
-      "rationale": "decision.py \u2014 Batch restored history and check repeated plain-string keys per token, preserving entries, payload validation, neutral projections and ordering.",
-      "selected_families": [
-        "dice",
-        "reconstruction",
-        "visibility"
-      ],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
-    },
-    "src/warhammer40k_core/engine/event_log.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "event-log-append-validation"
-      ],
-      "rationale": "event_log.py \u2014 Rely on record construction for the deep copy of ordinary appends and preserve malformed event error ordering.",
-      "selected_families": [
-        "dice",
-        "reconstruction",
-        "setup"
-      ],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
-    },
-    "src/warhammer40k_core/engine/replay.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "replay-payload-canonical-hash",
-        "serialization-replay"
-      ],
-      "rationale": "replay.py \u2014 Validate each hash input in canonical JSON once and report both comparison digests on drift.",
-      "selected_families": [
-        "reconstruction"
-      ],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
-    },
-    "tests/code_quality/test_parallel_pr_validation.py": {
-      "category": "measured_workload",
-      "operations": [
-        "canonical-deployment-behavioral-shard-selectors"
-      ],
-      "rationale": "test_parallel_pr_validation.py \u2014 Reject a partial or hinted collision, disallowed transfer and crowded receiver. Verify exact transfer membership.",
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
       "selected_families": [],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
     },
-    "tests/factions/chaos_daemons/december_game.py": {
-      "category": "measured_workload",
+    "src/warhammer40k_core/adapters/setup_smoke.py": {
+      "category": "rule_semantics",
       "operations": [
-        "daemons-v1008-fixture-catalog"
+        "issue-881-smoke-secondary-eligibility",
+        "private-rng-owner-483e707284340a24"
       ],
-      "rationale": "december_game.py \u2014 Index unique sheet IDs before full equality checks and build cavalry directly with both armies mustered.",
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
       "selected_families": [],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
     },
-    "tests/factions/chaos_daemons/integration/test_epidemius_v1008.py": {
-      "category": "measured_workload",
+    "src/warhammer40k_core/ai/canonical_deployment.py": {
+      "category": "rule_semantics",
       "operations": [
-        "daemons-pair-v1008-fixture-test-epidemius-v1008"
+        "canonical-deployment-admission"
       ],
-      "rationale": "test_epidemius_v1008.py \u2014 Use the shared roster fixture once while retaining the same gameplay progression.",
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
       "selected_families": [],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
     },
-    "tests/factions/chaos_daemons/unit/test_shadow_legion_allies.py": {
-      "category": "measured_workload",
+    "tests/code_quality/test_category_migration_preservation.py": {
+      "category": "rule_semantics",
       "operations": [
-        "daemons-shadow-v1008-fixture-test-shadow-legion-allies"
+        "issue-881-current-fixture-admission-quality"
       ],
-      "rationale": "test_shadow_legion_allies.py \u2014 Reuse cavalry roster and current mission pack in the two native Shadow Legion fixtures.",
+      "rationale": "Verify the historical fixture digest against both archived inventories and reject altered current bytes.",
       "selected_families": [],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+      "source_obligation": "The mission pack restricts Fixed eligibility. Cleanse stays Tactical and awards two points on the single objective route.",
+      "unchanged_work": "Preserves the archived fixture bytes, native decision paths, workload drivers, scoring semantics and all timing thresholds."
     },
-    "tests/infrastructure/decisions/unit/test_dice_history_restore.py": {
-      "category": "measured_workload",
+    "tests/infrastructure/adapters/test_finite_candidates.py": {
+      "category": "rule_semantics",
       "operations": [
-        "dice-history-restore-controls"
+        "finite-accepted-transition-linkage",
+        "finite-training-candidate-linkage",
+        "named-training-targets",
+        "player-policy-boundary",
+        "semantic-finite-observations"
       ],
-      "rationale": "test_dice_history_restore.py \u2014 Verify mutated and restored history, caller ownership, invalid prefixes and repeated key collisions.",
+      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
       "selected_families": [],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
+      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
     },
-    "tests/infrastructure/decisions/unit/test_replay_payload_hash.py": {
-      "category": "measured_workload",
+    "tests/infrastructure/adapters/test_issue_881_cleanse.py": {
+      "category": "rule_semantics",
       "operations": [
-        "replay-payload-hash-controls"
+        "issue-881-tactical-cleanse-two-routes"
       ],
-      "rationale": "test_replay_payload_hash.py \u2014 Test append isolation, error precedence, nested mutations, malformed values, replay and both diagnostic hashes.",
+      "rationale": "Exercise Tactical Cleanse with and without a remaining shooting unit, including replay.",
       "selected_families": [],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+      "source_obligation": "The mission pack restricts Fixed eligibility. Cleanse stays Tactical and awards two points on the single objective route.",
+      "unchanged_work": "Preserves the archived fixture bytes, native decision paths, workload drivers, scoring semantics and all timing thresholds."
+    },
+    "tests/shared/category_migration/phase18f_session_commands.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci-restructure-tests-shared-category_migration-phase18f_session_commands.py"
+      ],
+      "rationale": "Select the ordinary Fixed option for deployment without changing the compact mission fixture.",
+      "selected_families": [],
+      "source_obligation": "The mission pack restricts Fixed eligibility. Cleanse stays Tactical and awards two points on the single objective route.",
+      "unchanged_work": "Preserves the archived fixture bytes, native decision paths, workload drivers, scoring semantics and all timing thresholds."
+    },
+    "tests/support/private_rng_fixture_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue-881-current-fixture-admission",
+        "private-rng-owner-c6512a8b8ee3d0e9"
+      ],
+      "rationale": "Authenticate the current Phase18F fixture before reconstructing its exact archived predecessor.",
+      "selected_families": [],
+      "source_obligation": "The mission pack restricts Fixed eligibility. Cleanse stays Tactical and awards two points on the single objective route.",
+      "unchanged_work": "Preserves the archived fixture bytes, native decision paths, workload drivers, scoring semantics and all timing thresholds."
     },
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
       "operations": [
         "registered-source-provenance-projection"
       ],
-      "rationale": "source_scope_provenance.py \u2014 Register the exact external comparison and verify its byte pin outside the measured source inputs.",
+      "rationale": "Register the Cleanse comparison at a stable path and verify its raw SHA-256 before projecting provenance.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Preserve native decision history, validated RNG inputs, restore and exact replay for identical configurations.",
-      "unchanged_work": "All gameplay and history entries remain in scope. No event, decision, replay or comparison driver is removed."
+      "source_obligation": "The report must match the reviewed byte pin and the current assessment must bind the exact base and head inputs.",
+      "unchanged_work": "Preserves every existing registration, raw digest check, source scan and comparison budget."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:30baca5d4f9af3e4df4d9b0c88e900203e8bce25162dfecc9d44786f5244817b"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:66b7995049293391b0bb5d3a0c4f4eb9e367ce7a415b6bb85de089c101a59b7e"
 }

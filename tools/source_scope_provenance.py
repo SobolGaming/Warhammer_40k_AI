@@ -235,6 +235,10 @@ def registered_provenance_text(
         "bane-rage-c58b367d-static-fix/external_contract_source_reuse.json": (
             "docs/performance/bane-rage-v1008-static-fix-external-contract.sha256"
         ),
+        "docs/performance/current/"
+        "issue-881-command-secondary/external_contract_source_reuse.json": (
+            "docs/performance/issue-881-command-secondary-external-contract.sha256"
+        ),
     }
     if relative in daemons_reports:
         pin = root / daemons_reports[relative]
