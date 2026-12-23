@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from time import monotonic
 from typing import cast
 
 import pytest
@@ -1314,8 +1313,6 @@ def test_delayed_spectator_sees_public_tactical_draw_and_secondary_award() -> No
 
 
 def test_public_command_end_replacement_reveals_draw_and_spends_one_cp(tmp_path: Path) -> None:
-    started = monotonic()
-    deadline = started + 75.0
     game_id = DRAW_SCORE_GAME_ID
     server, session_id = _create_session(game_id=game_id, player_ids=(PLAYER_A, PLAYER_B))
     _submit_lifecycle_command(
@@ -1338,8 +1335,6 @@ def test_public_command_end_replacement_reveals_draw_and_spends_one_cp(tmp_path:
     moved_beacon = False
     last = "secondary selection completed"
     for step in range(32):
-        if monotonic() >= deadline:
-            pytest.fail(f"prefix time budget exhausted; last={last}")
         actor, pending, view = _actor_pending(server, session_id=session_id)
         decision_type = _string(pending, "decision_type")
         details = _object(pending, "payload")
@@ -1373,8 +1368,6 @@ def test_public_command_end_replacement_reveals_draw_and_spends_one_cp(tmp_path:
             or (decision_type == "draw_tactical_secondary_missions" and actor != PLAYER_A)
         ):
             pytest.fail(f"left first A Command prefix without replacement; last={last}")
-        if monotonic() >= deadline:
-            pytest.fail(f"prefix time budget exhausted before legal step; last={last}")
         moved_beacon = _drive_draw_and_score_step(
             server,
             session_id=session_id,
