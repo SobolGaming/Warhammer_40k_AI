@@ -1,0 +1,46 @@
+{
+  "package_id": {
+    "namespace": "40k-app",
+    "package_name": "aeldari-foot-warlock",
+    "version": "reviewed-2026-12-12"
+  },
+  "catalog_version": {
+    "version_id": "warhammer-40000-11th-aeldari-foot-warlock-2026-12",
+    "source_date": "2026-12-12"
+  },
+  "target_edition": "warhammer-40000-11th",
+  "effective_date": "2026-12-12",
+  "schema_version": "phase17-source-overlay-v1",
+  "operations": [
+    {
+      "op_id": "aeldari-foot-warlock-v1008-runes-of-fortune",
+      "order_index": 1,
+      "operation_kind": "update_row",
+      "target_edition": "warhammer-40000-11th",
+      "source_table": "Datasheets_abilities",
+      "source_row_id": "000000585:3",
+      "source_reference": "https://www.40k.app/1008/factions/aeldari/units/warlock",
+      "effective_date": "2026-12-12",
+      "reason": "Bind the active foot Warlock's Runes of Fortune charge modifier to the December app without changing its inline runtime identity.",
+      "expected_preimage_hash": "3b6399e98b3d84e588e9e2ee94afdffa2ff060a6d678612b1b0e22150218403d",
+      "fields": {
+        "description": "Each time an enemy unit declares a charge, if one or more units with this ability are selected as a target of that charge, subtract 1 from the Charge roll."
+      }
+    },
+    {
+      "op_id": "aeldari-foot-warlock-v1008-psychic-communion",
+      "order_index": 2,
+      "operation_kind": "update_row",
+      "target_edition": "warhammer-40000-11th",
+      "source_table": "Datasheets_abilities",
+      "source_row_id": "000000585:4",
+      "source_reference": "https://www.40k.app/1008/factions/aeldari/units/warlock",
+      "effective_date": "2026-12-12",
+      "reason": "Bind the active foot Warlock's Psychic Communion description to the December app without changing its inline runtime identity.",
+      "expected_preimage_hash": "ba8462eeb47dbc09489a0883369c0dd66ddbafe71e52e23b138d44fc3145b7bf",
+      "fields": {
+        "description": "Each time this model is selected to shoot, until the end of the phase, add 1 to the Attacks and Strength characteristics of its Destructor weapon for each other friendly AELDARI PSYKER model within 6\" of this model (to a maximum of +2)."
+      }
+    }
+  ]
+}

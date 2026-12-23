@@ -52745,6 +52745,42 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "foot-warlock-v1008-overlay-loader-integrity": {
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/aeldari_foot_warlock_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "overlay_pack",
+        "source_release_manifest"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "foot-warlock-v1008-overlay-resource-integrity": {
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/foot-warlock-overlay.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "foot-warlock-v1008-selected-source-integrity": {
+      "paths": [
+        "tests/infrastructure/test_foot_warlock_v1008_source_overlay.py"
+      ],
+      "owners": [
+        "@module",
+        "test_selected_source_updates_only_two_pinned_foot_warlock_rows"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

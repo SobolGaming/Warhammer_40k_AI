@@ -190,6 +190,33 @@ def _check_completed_transfers() -> None:
     assert initial[2:4] == [["2"], ["3"]]
     assert initial[6] == ["6", "a", "b", "c"]
 
+    # Reconstruct the donor membership for both 8,490-node plans. Neither
+    # the new unmeasured Warlock nor either incomplete tail may be moved.
+    registered = json.loads(
+        (planner.ROOT / "ci/behavioral-selector-transfers-v1.json").read_bytes()
+    )
+    for layout in (
+        "118549d3f417c447d4b35cbc7086b3c06bf705e17cf0172467db549b1705933d",
+        "a2181a222d182927e934eae1a03108a7c3fb3c0ea963ee24c7b03f1b92717f32",
+    ):
+        plan_moves: list[tuple[int, int, str]] = registered[layout]
+        original = [[str(i)] for i in range(12)]
+        for donor, _, name in plan_moves:
+            assert name.partition("::")[0] not in {
+                "tests/infrastructure/test_foot_warlock_v1008_source_overlay.py",
+                "tests/factions/world_eaters/integration/test_cult_prince.py",
+                "tests/factions/emperors_children/integration/test_december_lucius.py",
+            }
+            original[donor - 1].append(name)
+        unit_costs = {name: 1.0 for batch in original for name in batch}
+        result = planner.reassign_completed_selectors(original, plan_moves, unit_costs, unit_costs)
+        assert result[0] == original[0]
+        assert sorted(name for batch in result for name in batch) == sorted(unit_costs)
+        assert any(donor == 11 for donor, _, _ in plan_moves)
+        for donor, receiver, name in plan_moves:
+            assert name in original[donor - 1]
+            assert name in result[receiver - 1]
+
     from scripts.build_test_shards import lead_third_queue
 
     indices = tuple(reversed(range(8)))
