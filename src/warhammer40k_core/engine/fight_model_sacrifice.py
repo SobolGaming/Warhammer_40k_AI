@@ -444,6 +444,22 @@ def _completion(r: DecisionRecord) -> dict[str, JsonValue]:
     }
 
 
+def sacrifice_in_progress(
+    state: GameState, decisions: DecisionController, registry: FightUnitSelectedGrantRegistry
+) -> bool:
+    """Keep an accepted commitment ahead of unrelated core ability choices."""
+    fight = state.fight_phase_state
+    if fight is None or fight.active_activation is None or not registry.sacrifices():
+        return False
+    records = _records(decisions, fight.active_activation)
+    if not records:
+        return False
+    if len(records) != 1:
+        raise GameLifecycleError("Multiple sacrifice commitments on one activation.")
+    rows = _rows(decisions, records[0].request.request_id)
+    return not rows or rows[-1].event_type != _DONE
+
+
 def advance_sacrifice(
     state: GameState,
     decisions: DecisionController,

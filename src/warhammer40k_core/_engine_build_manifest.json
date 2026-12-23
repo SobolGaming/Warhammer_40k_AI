@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:24720379c8f6122e5dc08689aa4b174bb9a2bb84ace4d2dcc08f195a915ee561",
-  "fingerprint": "24720379c8f6122e5dc08689aa4b174bb9a2bb84ace4d2dcc08f195a915ee561",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:20da84b027db339fcfc67ecd1406f51c35e190a4037ae8a9d2094d4b6475240e",
+  "fingerprint": "20da84b027db339fcfc67ecd1406f51c35e190a4037ae8a9d2094d4b6475240e",
   "resource_count": 3569,
   "resources": [
     {
@@ -11005,9 +11005,9 @@
       "sha256": "df1dc4fa260fcd8929f51d0ecfff5d3b84cedd16e3ff8813264bb4b47f33999e"
     },
     {
-      "byte_length": 33730,
+      "byte_length": 34409,
       "path": "warhammer40k_core/engine/fight_model_sacrifice.py",
-      "sha256": "a5905ff557e9bded39270a5576ed86af2b3a5e2ae114e0f1bd20f8aff336d855"
+      "sha256": "1f08bc8425d891a0c8af9707283c2adc7e43900cca3f664deca55f3dd26b1ffc"
     },
     {
       "byte_length": 3726,
@@ -11565,9 +11565,9 @@
       "sha256": "9a58eebb23eb4412a6f27bb28250f88f63cfa78975544c0f587846f88c322564"
     },
     {
-      "byte_length": 6071,
+      "byte_length": 6450,
       "path": "warhammer40k_core/engine/lifecycle_advancement.py",
-      "sha256": "86764cf1d76ee623694e52b25e42399b917972b9bdb9763165814c1ca363781d"
+      "sha256": "3b617f8d144c23350a44098205b973c9eda3ed5af3fa36d1c251dd3b5e75038c"
     },
     {
       "byte_length": 8624,

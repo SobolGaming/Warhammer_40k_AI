@@ -630,3 +630,161 @@ def test_last_blue_removal_ends_sullen() -> None:
                 current, enemy, BattlePhase.SHOOTING if first else BattlePhase.CHARGE, int(first)
             )
     assert_replay(session)
+
+    # B still owns the Charge phase. Its Enrapturess approaches the two actual survivors.
+    from tests.support.section11_fixtures import propose, select, targets, witness
+    from tests.support.section11_fixtures import roll as charge_roll
+    from tests.support.section12_fixtures import melee_payload, submit_move
+    from warhammer40k_core.engine.movement_proposals import MovementProposalRequest
+    from warhammer40k_core.engine.physical_engagement import (
+        current_physically_engaged_enemy_rules_unit_ids as engaged,
+    )
+
+    assert life.state is not None
+    state = life.state
+    assert state.battlefield_state is not None
+    assert not engaged(state=state, unit_instance_id=uid)
+    harp = units["harp"]
+    charge = select(session, harp)
+    assert charge_roll(session).value == 9
+    assert charge.decision_type == "select_charge_targets"
+    assert targets(session, (uid,)).decision_type == "submit_movement_proposal"
+    result = propose(
+        session, harp.unit_instance_id, (uid,), witness(state, harp.unit_instance_id, -3.0, -1.63)
+    )
+    assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    assert engaged(state=state, unit_instance_id=uid) == (harp.unit_instance_id,)
+    q = begin(session)
+    if q.decision_type == "select_charging_unit":
+        q = choose(session, "complete_charge_phase", result_id="no-more")
+    for num in range(6):
+        if q.decision_type == "select_core_ability_instance":
+            q = choose(session, min(o.option_id for o in q.options), result_id=f"core-{num}")
+        elif q.decision_type == "select_charging_unit":
+            q = choose(session, "complete_charge_phase", result_id="no-more-core")
+        else:
+            break
+    assert q.decision_type == "submit_movement_proposal", q.decision_type
+    assert (
+        MovementProposalRequest.from_decision_request_payload(q.payload).unit_instance_id
+        == harp.unit_instance_id
+    )
+    assert submit_move(session).status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    q = begin(session)
+    for num in range(6):
+        if q.decision_type == "select_core_ability_instance":
+            q = choose(session, min(o.option_id for o in q.options), result_id=f"after-core-{num}")
+        else:
+            break
+    assert q.decision_type == "submit_movement_proposal"
+    assert MovementProposalRequest.from_decision_request_payload(q.payload).unit_instance_id == uid
+    from warhammer40k_core.geometry.pathing import PathWitness
+
+    assert life.state is not None
+    state = life.state
+    assert state.battlefield_state is not None
+    route: list[tuple[str, tuple[Pose, ...]]] = []
+    for mid in sorted(brimstones):
+        start = state.battlefield_state.model_placement_by_id(mid).pose
+        end = Pose.at(34.0, 55.7) if start.position.x == 33.6 else Pose.at(36.46, 55.08)
+        route.append((mid, (start, end)))
+    moved = submit_move(
+        session, targets=(harp.unit_instance_id,), witness=PathWitness.for_paths(tuple(route))
+    )
+    assert moved.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    assert set(engaged(state=state, unit_instance_id=uid)) == {enemy, harp.unit_instance_id}
+    for idx in range(18):
+        q = begin(session)
+        if q.decision_type == "select_fight_activation" and q.actor_id == "player-b":
+            opt = next(
+                o.option_id for o in q.options if o.option_id.endswith(harp.unit_instance_id)
+            )
+            choose(session, opt, result_id="harp-fights")
+        elif q.decision_type == "select_core_ability_instance":
+            choose(session, min(o.option_id for o in q.options), result_id=f"fight-core-{idx}")
+        elif q.decision_type == "submit_movement_proposal":
+            movement = MovementProposalRequest.from_decision_request_payload(q.payload)
+            assert movement.unit_instance_id == enemy
+            assert submit_move(session).status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+        elif q.decision_type == "submit_melee_declaration":
+            status = session.submit_parameterized_payload(
+                request_id=q.request_id, payload=melee_payload(q), result_id="claws"
+            )
+            assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+        elif q.decision_type in ("select_damage_allocation_model", "select_mortal_wound_model"):
+            choose(session, min(o.option_id for o in q.options), result_id=f"after-shooting-{idx}")
+        else:
+            break
+    assert q.decision_type == "select_fight_activation"
+    assert q.actor_id == "player-a"
+    request = choose(session, "fight:normal:" + uid, result_id="brimstones-fight")
+    for i in range(3):
+        if request.decision_type != "select_core_ability_instance":
+            break
+        assert payload_object(request.payload)["ability_family"] == "fights_first"
+        request = choose(
+            session, min(o.option_id for o in request.options), result_id=f"selected-core-{i}"
+        )
+    assert request.decision_type == "submit_fight_model_sacrifice"
+    offer = payload_object(request.payload)
+    assert offer["activation_request_id"] == q.request_id
+    assert offer["activation_result_id"] == "brimstones-fight"
+    assert offer["eligible_target_unit_instance_ids"] == sorted((enemy, harp.unit_instance_id))
+    assert life.state is not None
+    (survivor,) = rules_unit_view_by_id(state=life.state, unit_instance_id=uid).alive_models()
+    assert survivor.model_instance_id in brimstones
+    assert offer["eligible_model_instance_ids"] == [survivor.model_instance_id]
+    before = (
+        rules_unit_view_by_id(state=life.state, unit_instance_id=enemy)
+        .alive_models()[0]
+        .wounds_remaining
+    )
+    assert before is not None
+    payload = validate_json_value(
+        {
+            "proposal_kind": "fight_model_sacrifice",
+            "proposal_request_id": request.request_id,
+            "target_unit_instance_id": enemy,
+            "model_instance_ids": [survivor.model_instance_id],
+        }
+    )
+    status = session.submit_parameterized_payload(
+        request_id=request.request_id, result_id="sacrifice", payload=payload
+    )
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    (die,) = events(life, "fight_model_sacrifice_rolled")
+    roll_data = payload_object(die.payload)
+    assert roll_data["d6"] == 6
+    assert roll_data["source_model_instance_id"] == survivor.model_instance_id
+    assert roll_data["target_unit_instance_id"] == enemy
+    (done,) = events(life, "fight_model_sacrifice_completed")
+    (damage,) = events(life, "fight_model_sacrifice_damage")
+    assert payload_object(done.payload)["request_id"] == request.request_id
+    logs = life.decision_controller.event_log.records
+    assert logs.index(die) < logs.index(damage) < logs.index(done)
+    assert life.state is not None
+    assert not rules_unit_view_by_id(state=life.state, unit_instance_id=uid).alive_models()
+    assert (
+        rules_unit_view_by_id(state=life.state, unit_instance_id=enemy)
+        .alive_models()[0]
+        .wounds_remaining
+        == before - 1
+    )
+    # The last Brimstone cannot make melee attacks. A recurrent Fights First
+    # source choice could previously interrupt before the first sacrifice die.
+    after = logs[logs.index(done) + 1 :]
+    assert [e.event_type for e in after[:3]] == [
+        "melee_declaration_not_available",
+        "fight_selection_completed",
+        "fight_activation_completed",
+    ]
+    assert payload_object(after[0].payload)["available_weapon_count"] == 0
+    assert payload_object(after[1].payload)["has_fought"] is False
+    assert payload_object(after[2].payload)["result_id"] == "brimstones-fight"
+    assert not any(e.event_type == "unit_has_fought" for e in after)
+    following = begin(session)
+    assert following.decision_type == "select_core_ability_instance"
+    assert payload_object(following.payload)["ability_family"] == "fights_first"
+    (issued,) = (e for e in after if e.event_type == "decision_requested")
+    assert payload_object(issued.payload)["request_id"] == following.request_id
+    assert_replay(session)

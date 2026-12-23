@@ -54721,6 +54721,7 @@
         "_without_death",
         "advance_sacrifice",
         "damage_continuation",
+        "sacrifice_in_progress",
         "validate_history",
         "validate_submission"
       ],
