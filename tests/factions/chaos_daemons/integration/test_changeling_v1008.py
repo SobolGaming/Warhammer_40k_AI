@@ -371,22 +371,74 @@ def test_formless_horror_tests_the_attacker_before_committing(
         )
 
     from warhammer40k_core.engine.decision_request import DecisionRequest
-    from warhammer40k_core.engine.phase import LifecycleStatus
+    from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
+
+    check_views = melee and not passes and not exhausted
+    viewers = (ViewerContext.for_player("player-a"), ViewerContext.for_player("player-b"))
+    aliases: list[tuple[str, str]] = []
 
     def attempt(request: DecisionRequest, recipient: str, identifier: str) -> LifecycleStatus:
         if not melee:
             return submit(session, [row], [recipient], "normal", result_id=identifier)
+        strike = row
+        if check_views:
+            from warhammer40k_core.engine.decision_request import DecisionRequestPayload
+
+            offers: list[DecisionRequest] = []
+            for viewer in viewers:
+                visible = session.view_for_context(viewer=viewer)["pending_decision"]
+                assert visible is not None
+                offer = DecisionRequest.from_payload(cast(DecisionRequestPayload, visible))
+                assert offer.actor_id == "player-b"
+                assert offer.decision_type == "submit_melee_declaration"
+                (strike,) = [
+                    w
+                    for w in weapon_rows(offer)
+                    if w["weapon_profile_id"] == row["weapon_profile_id"]
+                ]
+                assert strike["weapon_instance_id"] == row["weapon_instance_id"]
+                eligible = strike["engaged_target_unit_instance_ids"]
+                assert isinstance(eligible, list)
+                assert units["changecaster"].unit_instance_id in eligible
+                assert (target in eligible) == (identifier == "attempt")
+                offers.append(offer)
+            first, request = offers
+            pair = first.request_id, request.request_id
+            if identifier == "alternate":
+                assert pair == aliases[1]
+            else:
+                aliases.append(pair)
         payload = payload_object(melee_payload(request, attack=False))
         payload["declarations"] = [
             {
-                "attacker_model_instance_id": row["model_instance_id"],
-                "wargear_id": row["wargear_id"],
-                "weapon_profile_id": row["weapon_profile_id"],
-                "weapon_instance_id": row["weapon_instance_id"],
+                "attacker_model_instance_id": strike["model_instance_id"],
+                "wargear_id": strike["wargear_id"],
+                "weapon_profile_id": strike["weapon_profile_id"],
+                "weapon_instance_id": strike["weapon_instance_id"],
                 "selected_weapon_ability_ids": [],
                 "target_allocations": [{"target_unit_instance_id": recipient}],
             }
         ]
+        if check_views:
+            checkpoint = session.to_persistence_payload()
+            before_views = [session.view_for_context(viewer=v) for v in viewers]
+            if identifier == "alternate":
+                for wrong, alias, reason in (
+                    (viewers[0], aliases[1][0], "Viewer does not own"),
+                    (viewers[1], aliases[0][1], "stale or unissued"),
+                ):
+                    with pytest.raises(GameLifecycleError, match=reason):
+                        session.submit_viewer_parameterized_payload(
+                            viewer=wrong, request_id=alias, result_id=identifier, payload=payload
+                        )
+                    assert session.to_persistence_payload() == checkpoint
+                    assert [session.view_for_context(viewer=v) for v in viewers] == before_views
+            return session.submit_viewer_parameterized_payload(
+                viewer=viewers[1],
+                request_id=request.request_id,
+                result_id=identifier,
+                payload=payload,
+            )
         return session.submit_parameterized_payload(
             request_id=request.request_id, result_id=identifier, payload=payload
         )
@@ -441,7 +493,6 @@ def test_formless_horror_tests_the_attacker_before_committing(
         from copy import deepcopy
 
         from warhammer40k_core.engine.lifecycle import GameLifecycle
-        from warhammer40k_core.engine.phase import GameLifecycleError
 
         before = life.to_payload()
         changed = deepcopy(before)
@@ -468,6 +519,42 @@ def test_formless_horror_tests_the_attacker_before_committing(
         history = life.decision_controller.event_log.records
         assert history.index(test) < history.index(outcome) < history.index(commit)
         assert payload_object(commit.payload)["result_id"] == ("attempt" if passes else "alternate")
+        if check_views:
+            assert len(aliases) == 2
+            assert (
+                len(
+                    {
+                        *aliases[0],
+                        *aliases[1],
+                        declaration.request_id,
+                        payload_text(payload_object(commit.payload)["request_id"]),
+                    }
+                )
+                == 6
+            )
+            links: set[str] = set()
+            for viewer, initial, fresh in zip(viewers, aliases[0], aliases[1], strict=True):
+                stream = session.events_since_for_context(EventStreamCursor(), viewer=viewer)[
+                    "events"
+                ]
+                (failure,) = [e for e in stream if e["event_type"] == "attack_target_test_resolved"]
+                (continuation,) = [
+                    e for e in stream if e["event_type"] == "attack_target_test_continued"
+                ]
+                (attack,) = [e for e in stream if e["event_type"] == "melee_declaration_accepted"]
+                assert stream.index(failure) < stream.index(continuation) < stream.index(attack)
+                detail = payload_object(failure["payload"])
+                assert detail["passed"] is False
+                assert detail["request_id"] == initial
+                assert detail["protected_unit_instance_id"] == target
+                assert continuation["payload"] == {
+                    "request_id": initial,
+                    "resolution_event_id": failure["event_id"],
+                }
+                assert payload_object(attack["payload"])["request_id"] == fresh
+                links.add(failure["event_id"])
+            assert len(links) == 2
+            assert outcome.event_id not in links
     if not passes and not melee:
         assert life.state.current_battle_phase is BattlePhase.CHARGE
         assert not any(
