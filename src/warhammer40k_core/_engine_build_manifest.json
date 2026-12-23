@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:efea793727fb458422f1f995ac05f934f41e0032174fdd3ee0cd7d3a32b8aca1",
-  "fingerprint": "efea793727fb458422f1f995ac05f934f41e0032174fdd3ee0cd7d3a32b8aca1",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:531d4198631b8f4663e024243df8c4450645ad13e5f6e18e3171f29d3db5f25f",
+  "fingerprint": "531d4198631b8f4663e024243df8c4450645ad13e5f6e18e3171f29d3db5f25f",
   "resource_count": 3549,
   "resources": [
     {
@@ -14820,9 +14820,9 @@
       "sha256": "1b80654b6a8271823c957b188ea64f4b89a75b6cfb6425397bc5af9b5369e68c"
     },
     {
-      "byte_length": 27568,
+      "byte_length": 28599,
       "path": "warhammer40k_core/geometry/shapely_backend.py",
-      "sha256": "1878aceeac9eb330bcbc2d5a0965e055321f54f7058f05160234db77084bf05d"
+      "sha256": "5e1bda7041f053208692b1e363cf848841665d2b1526b19f796a91dc55586948"
     },
     {
       "byte_length": 6972,

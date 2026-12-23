@@ -98,6 +98,10 @@ class _AffinityModule(Protocol):
 
 
 def footprint_for_base(base: BaseShape, pose: Pose) -> _Geometry:
+    return _cached_base_footprint(_base_footprint_key(base, pose))
+
+
+def _base_footprint_key(base: BaseShape, pose: Pose) -> _BaseFootprintKey:
     from warhammer40k_core.geometry.base import (
         CircularBase,
         OvalBase,
@@ -123,15 +127,13 @@ def footprint_for_base(base: BaseShape, pose: Pose) -> _Geometry:
         facing_degrees = valid_pose.facing.degrees
     else:
         raise GeometryError("Unsupported BaseShape for Shapely footprint.")
-    return _cached_base_footprint(
-        (
-            base_kind,
-            dimensions[0],
-            dimensions[1],
-            valid_pose.position.x,
-            valid_pose.position.y,
-            facing_degrees,
-        )
+    return (
+        base_kind,
+        dimensions[0],
+        dimensions[1],
+        valid_pose.position.x,
+        valid_pose.position.y,
+        facing_degrees,
     )
 
 
@@ -198,13 +200,16 @@ def footprint_for_polygon(polygon: tuple[Point2D, ...]) -> _Geometry:
 def footprint_for_polygon_union(
     polygons: tuple[tuple[Point2D, ...], ...],
 ) -> _Geometry:
+    return _cached_polygon_union_footprint(_polygon_union_key(polygons))
+
+
+def _polygon_union_key(polygons: _PolygonUnionFootprintKey) -> _PolygonUnionFootprintKey:
     if type(polygons) is not tuple or not polygons:
         raise GeometryError("polygon union must be a non-empty tuple.")
-    validated_polygons = tuple(
+    return tuple(
         validate_footprint_polygon(f"polygon union member {index}", polygon)
         for index, polygon in enumerate(cast(tuple[object, ...], polygons))
     )
-    return _cached_polygon_union_footprint(validated_polygons)
 
 
 @lru_cache(maxsize=_FOOTPRINT_CACHE_MAXSIZE)
@@ -336,7 +341,14 @@ def base_footprint_intersects_polygon_union(
     pose: Pose,
     polygons: tuple[tuple[Point2D, ...], ...],
 ) -> bool:
-    return footprint_for_polygon_union(polygons).intersects(footprint_for_base(base, pose))
+    return _cached_union_intersection(_polygon_union_key(polygons), _base_footprint_key(base, pose))
+
+
+@lru_cache(maxsize=_FOOTPRINT_CACHE_MAXSIZE)
+def _cached_union_intersection(
+    polygons: _PolygonUnionFootprintKey, model: _BaseFootprintKey
+) -> bool:
+    return _cached_polygon_union_footprint(polygons).intersects(_cached_base_footprint(model))
 
 
 def base_footprint_intersects_deployment_zone(
@@ -416,7 +428,14 @@ def base_footprint_distance_to_polygon(
     pose: Pose,
     polygon: tuple[Point2D, ...],
 ) -> float:
-    return footprint_for_polygon(polygon).distance(footprint_for_base(base, pose))
+    return _cached_polygon_distance(
+        validate_footprint_polygon("polygon", polygon), _base_footprint_key(base, pose)
+    )
+
+
+@lru_cache(maxsize=_FOOTPRINT_CACHE_MAXSIZE)
+def _cached_polygon_distance(polygon: tuple[Point2D, ...], model: _BaseFootprintKey) -> float:
+    return _geometry_module().Polygon(polygon).distance(_cached_base_footprint(model))
 
 
 def base_footprint_distance_to_point(
@@ -526,7 +545,15 @@ def base_footprint_distance(
     second: BaseShape,
     second_pose: Pose,
 ) -> float:
-    return footprint_for_base(first, first_pose).distance(footprint_for_base(second, second_pose))
+    return _cached_base_distance(
+        _base_footprint_key(first, first_pose), _base_footprint_key(second, second_pose)
+    )
+
+
+@lru_cache(maxsize=_FOOTPRINT_CACHE_MAXSIZE)
+def _cached_base_distance(first: _BaseFootprintKey, second: _BaseFootprintKey) -> float:
+    # Preserve operand order and full precision, even at engagement boundaries.
+    return _cached_base_footprint(first).distance(_cached_base_footprint(second))
 
 
 def bounds_have_point_clear_of_model_footprints(
