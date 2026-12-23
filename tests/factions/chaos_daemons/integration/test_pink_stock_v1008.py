@@ -619,6 +619,26 @@ def _pink_volleys(*, prior_scoring: bool) -> None:
             for r in rolls
         )
         assert len(created) == 2 * sum(r["successful"] is True for r in rolls)
+        from warhammer40k_core.engine.secondary_scoring_state_evidence_authority import (
+            secondary_boundary_starting_strength,
+        )
+
+        assert life.state is not None
+        checkpoint_now = capture_primary_mission_boundary_checkpoint(
+            state=life.state,
+            boundary_kind="objective_control",
+            player_id="player-b",
+            runtime_modifier_registry=runtime_content_bundle(life).runtime_modifier_registry,
+        )
+        strengths = secondary_boundary_starting_strength(
+            boundary_state=life.state, checkpoint=checkpoint_now
+        )
+        (starting,) = [r for r in strengths if r.unit_instance_id == uid]
+        assert starting.starting_model_count == 10
+        assert {m.model_instance_id for m in live} <= {
+            row.model_instance_id for row in checkpoint_now.model_states
+        }
+
         if prior_scoring:
             assert shooter == "harp"
             assert [payload_object(r["roll"])["current_total"] for r in rolls] == [3, 2, 6]

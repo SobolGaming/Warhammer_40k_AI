@@ -13,6 +13,7 @@ from warhammer40k_core.engine.replacement_units import replacement_component, re
 from warhammer40k_core.engine.unit_state import StartingStrengthRecord
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.army_mustering import ArmyDefinition
     from warhammer40k_core.engine.decision_record import DecisionRecord
     from warhammer40k_core.engine.event_log import EventRecord
     from warhammer40k_core.engine.game_state import GameState
@@ -172,6 +173,31 @@ def _catalog_roster(
     ):
         raise GameLifecycleError("Objective-control catalog boundary inventory drifted.")
     return result
+
+
+def catalog_starting_armies(state: GameState) -> tuple[ArmyDefinition, ...]:
+    """Recover original strength inputs without changing the roster used for occupancy."""
+    if not state.catalog_materialized_model_ids and not state.catalog_unit_predecessors:
+        return tuple(state.army_definitions)
+    originals = {unit.unit_instance_id: unit for unit in state.catalog_unit_predecessors}
+    if len(originals) != len(state.catalog_unit_predecessors):
+        raise GameLifecycleError("Catalog starting roster has duplicate predecessors.")
+
+    def original_unit(unit: UnitInstance) -> UnitInstance:
+        source = originals.get(unit.unit_instance_id, unit)
+        initial = tuple(
+            m
+            for m in source.own_models
+            if m.model_instance_id not in state.catalog_materialized_model_ids
+        )
+        if not initial:
+            raise GameLifecycleError("Catalog starting roster has no original models.")
+        return source if initial == source.own_models else replace(source, own_models=initial)
+
+    return tuple(
+        replace(army, units=tuple(original_unit(u) for u in army.units))
+        for army in state.army_definitions
+    )
 
 
 def _paid_roster(

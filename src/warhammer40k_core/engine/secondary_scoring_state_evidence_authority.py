@@ -244,7 +244,7 @@ def validate_secondary_scoring_state_evidence_authority(
         record=record,
         checkpoint=authority.boundary_checkpoint,
     )
-    starting_strength_records = _starting_strength_records_for_boundary(
+    starting_strength_records = secondary_boundary_starting_strength(
         boundary_state=boundary_state,
         checkpoint=authority.boundary_checkpoint,
     )
@@ -420,12 +420,15 @@ def _model_placements(state: GameState) -> tuple[ModelPlacement, ...]:
     )
 
 
-def _starting_strength_records_for_boundary(
+def secondary_boundary_starting_strength(
     *,
     boundary_state: GameState,
     checkpoint: PrimaryMissionBoundaryCheckpoint,
 ) -> tuple[StartingStrengthRecord, ...]:
     from warhammer40k_core.engine.game_state import starting_strength_records_for_army
+    from warhammer40k_core.engine.objective_control_replacement_history import (
+        catalog_starting_armies,
+    )
 
     static_records = starting_strength_records_from_checkpoint(checkpoint)
     registered_records = tuple(
@@ -451,7 +454,7 @@ def _starting_strength_records_for_boundary(
                         record.source_id,
                     ),
                 )
-                for army in boundary_state.army_definitions
+                for army in catalog_starting_armies(boundary_state)
                 for record in starting_strength_records_for_army(army)
             ),
             key=lambda record: record.unit_instance_id,

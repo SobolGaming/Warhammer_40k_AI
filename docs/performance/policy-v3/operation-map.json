@@ -44120,6 +44120,8 @@
         "retain_end_of_battle_primary_boundaries",
         "validate_pending_primary_scoring_boundary_restore_authority",
         "validate_primary_scoring_boundary_lifecycles",
+        "_starting_strength_records_for_boundary",
+        "secondary_boundary_starting_strength",
         "secondary_scoring_boundary_state",
         "validate_secondary_scoring_state_evidence_authority"
       ],
@@ -54966,7 +54968,8 @@
       ],
       "owners": [
         "_catalog_roster",
-        "_paid_roster"
+        "_paid_roster",
+        "catalog_starting_armies"
       ],
       "families": [
         "objective_control",

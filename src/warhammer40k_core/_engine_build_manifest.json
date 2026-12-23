@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5c9a2c5a97480ff3fd7a2d4e87af5b7c66a198bfa224982ee46f7a40b01469ac",
-  "fingerprint": "5c9a2c5a97480ff3fd7a2d4e87af5b7c66a198bfa224982ee46f7a40b01469ac",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ddb83389ce73e7ca2291c1392e043b3dd6f3c0486146fbad88404094b91458dd",
+  "fingerprint": "ddb83389ce73e7ca2291c1392e043b3dd6f3c0486146fbad88404094b91458dd",
   "resource_count": 3569,
   "resources": [
     {
@@ -12245,9 +12245,9 @@
       "sha256": "782d25d69deb64af2422c3a3ceaea6c264ef4adea0458baaf76b97a40340a962"
     },
     {
-      "byte_length": 10735,
+      "byte_length": 11986,
       "path": "warhammer40k_core/engine/objective_control_replacement_history.py",
-      "sha256": "89a02f21ae2c72e5e1866bed782d327df1aac32b87a1fc4d0ebd8e65c2c3bdf0"
+      "sha256": "f9868284772566e58118ff875e6f86de5c0539b5f526b9f3d0a1e9edf929c20b"
     },
     {
       "byte_length": 4522,
@@ -13760,9 +13760,9 @@
       "sha256": "59b59ae47e6a1cf200f32e4f3712d3157877b5e174d138dcf29c499e7aedda1f"
     },
     {
-      "byte_length": 31686,
+      "byte_length": 31808,
       "path": "warhammer40k_core/engine/secondary_scoring_state_evidence_authority.py",
-      "sha256": "e0b9b8edb687d127a4f41e578a56278e6bf9fd655bd6b4a9947c7c27ab5db9e0"
+      "sha256": "719b5a69ba18cd692be3baf999963dc72cabc4a6b0aa20d511195ca7eec530bc"
     },
     {
       "byte_length": 21578,
