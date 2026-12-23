@@ -246,6 +246,9 @@ def registered_provenance_text(
         "docs/performance/current/aeldari-foot-warlock-v1008/external_contract_source_reuse.json": (
             "docs/performance/aeldari-foot-warlock-v1008-external-contract.sha256"
         ),
+        "docs/performance/current/trigger-history-refresh/external_contract_source_reuse.json": (
+            "docs/performance/trigger-history-refresh-external-contract.sha256"
+        ),
     }
     if relative in daemons_reports:
         pin = root / daemons_reports[relative]
