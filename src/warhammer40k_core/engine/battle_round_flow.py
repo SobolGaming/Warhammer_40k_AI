@@ -282,10 +282,10 @@ class BattleRoundFlow:
         )
         from warhammer40k_core.engine.rule_trigger_state import rule_trigger_history
 
-        record_model_destruction_occurrences(
+        history = record_model_destruction_occurrences(
             state=state, decisions=decisions, registry=self._unit_destroyed_hooks
         )
-        if rule_trigger_history(decisions).ready():
+        if (history if history is not None else rule_trigger_history(decisions)).ready():
             return LifecycleStatus.advanced(
                 stage=state.stage,
                 payload={"phase_body_status": "deferred_rules_ready"},
