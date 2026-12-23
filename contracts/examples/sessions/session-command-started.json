@@ -1,8 +1,8 @@
 {
   "accepted": true,
   "checkpoint": {
-    "event_cursor": "g68HkiYwNVANqMAIAfrefj_airMbdvheCJgKJcul_bveCmRxt5wRXoDbfC_mQ9p5",
-    "projection_state_hash": "481774b807e8d022beaf3d6430804a83a355ba50a94272eceace414b8ad7656e",
+    "event_cursor": "9qi2rkSuMA55bOVjNugla9k-xui7jCc6_i3f5jfpiQcdp8RLiW7FYvEQkolKdgD6",
+    "projection_state_hash": "420880034a49ab35ccdd8beb4ec05134683a51de0054bca49bdce5f6aa695099",
     "session_revision": 1,
     "viewer_player_id": null,
     "visibility_role": "administrator"
@@ -11,7 +11,7 @@
   "committed": true,
   "event_range": {
     "from_cursor": "NogwSWefvFu4Xr-1v8guDEOIe4EB6mcDb0_y5beZ6SfOXBleCgUiSoaUITJDBtLc",
-    "to_cursor": "g68HkiYwNVANqMAIAfrefj_airMbdvheCJgKJcul_bveCmRxt5wRXoDbfC_mQ9p5"
+    "to_cursor": "9qi2rkSuMA55bOVjNugla9k-xui7jCc6_i3f5jfpiQcdp8RLiW7FYvEQkolKdgD6"
   },
   "operation": "start_session",
   "outcome_code": "command_committed",
@@ -21,7 +21,7 @@
     "created_at": "2026-07-18T20:00:00Z",
     "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051",
     "engine_version": "0.1.0",
-    "event_cursor": "g68HkiYwNVANqMAIAfrefj_airMbdvheCJgKJcul_bveCmRxt5wRXoDbfC_mQ9p5",
+    "event_cursor": "9qi2rkSuMA55bOVjNugla9k-xui7jCc6_i3f5jfpiQcdp8RLiW7FYvEQkolKdgD6",
     "game_id": "phase18e-contract-session",
     "last_activity_at": "2026-07-18T20:00:00Z",
     "lifecycle_status": {
@@ -33,7 +33,7 @@
       "stage": "setup",
       "status_kind": "waiting_for_decision"
     },
-    "projection_state_hash": "481774b807e8d022beaf3d6430804a83a355ba50a94272eceace414b8ad7656e",
+    "projection_state_hash": "420880034a49ab35ccdd8beb4ec05134683a51de0054bca49bdce5f6aa695099",
     "rules_overlay_ids": [],
     "ruleset_descriptor_hash": "fac267ba1d5dab070a4ffc1f0e7f515e96a9ca5fa4bcb1e694b7777e1041427d",
     "ruleset_id": {

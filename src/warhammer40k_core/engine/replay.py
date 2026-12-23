@@ -816,13 +816,15 @@ class ReplayRunner:
             record.to_payload()
             for record in lifecycle.decision_controller.event_log.records[initial_event_count:]
         ]
-        if _payload_hash(expected_tail) != _payload_hash(actual_tail):
+        expected_hash = _payload_hash(expected_tail)
+        actual_hash = _payload_hash(actual_tail)
+        if expected_hash != actual_hash:
             diagnostic = ReplayDriftDiagnostic(
                 diagnostic_code=ReplayDiagnosticCode.EVENT_STREAM_DRIFT,
                 message="Replay event stream drifted from artifact tail.",
                 decision_record_index=len(self.artifact.decision_records),
-                expected={"event_stream_hash": _payload_hash(expected_tail)},
-                actual={"event_stream_hash": _payload_hash(actual_tail)},
+                expected={"event_stream_hash": expected_hash},
+                actual={"event_stream_hash": actual_hash},
             )
             return self._drifted_result(
                 lifecycle=lifecycle,
@@ -1274,7 +1276,8 @@ def _validate_diagnostic_tuple(
 
 
 def _payload_hash(payload: object) -> str:
-    encoded = canonical_json(validate_json_value(payload)).encode("utf-8")
+    # canonical_json validates and normalizes the entire payload on every call.
+    encoded = canonical_json(payload).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
 
 

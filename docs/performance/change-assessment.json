@@ -1,7 +1,7 @@
 {
   "base": "5429e04139c7378ed6e5e95ee0ec537a90f53a95",
   "changes": {
-    "docs/performance/current/daemons-pink-stock-v1008-5429e041/external_contract_source_reuse.json": {
+    "docs/performance/current/daemons-pink-stock-v1008/external_contract_source_reuse.json": {
       "after_sha256": "2d0e84c346e256591d4d78a59fc74c2a97608dec078c3f0bdc8952101d1cac8e",
       "before_sha256": null,
       "owners": {
@@ -99,14 +99,14 @@
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/daemons-pink-stock-v1008-5429e041/external_contract_source_reuse.json"
+    "external_contract_source_reuse": "docs/performance/current/daemons-pink-stock-v1008/external_contract_source_reuse.json"
   },
   "full_game": null,
   "milestone": "ordinary",
   "operation_map_sha256": "7a875824553f75073dc2a19c5fd3512fd427cc04daddafcb2ccc2d548895371f",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "docs/performance/current/daemons-pink-stock-v1008-5429e041/external_contract_source_reuse.json": {
+    "docs/performance/current/daemons-pink-stock-v1008/external_contract_source_reuse.json": {
       "category": "governance",
       "operations": [],
       "rationale": "Fresh exact-base matched comparison evidence and its exact digest were produced after freezing the Pink measurement inputs.",

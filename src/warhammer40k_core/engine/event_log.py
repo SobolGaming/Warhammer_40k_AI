@@ -85,7 +85,13 @@ class EventLog:
         record = EventRecord(
             event_id=f"event-{len(self._records) + 1:06d}",
             event_type=event_type,
-            payload=validate_json_value(payload),
+            # EventRecord validates and copies the entire payload. Only malformed
+            # or custom types need the original payload-before-type validation order.
+            payload=(
+                cast(JsonValue, payload)
+                if type(event_type) is str and event_type.strip()
+                else validate_json_value(payload)
+            ),
         )
         self._records.append(record)
         return record

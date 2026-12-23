@@ -1541,9 +1541,9 @@
       }
     ],
     "fixed_secondary_mission_ids": [
+      "a-grievous-blow",
       "assassination",
-      "bring_it_down",
-      "cleanse"
+      "bring-it-down"
     ],
     "game_id": "phase18d-contract-session",
     "max_lifecycle_transitions": 128,
