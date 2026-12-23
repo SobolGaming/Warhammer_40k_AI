@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:1a6b33f9c8b2369241b36d87e373a22ef9934b5de04330d6ba11e239b3bedf0f",
-  "fingerprint": "1a6b33f9c8b2369241b36d87e373a22ef9934b5de04330d6ba11e239b3bedf0f",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:347274f410e953fe7497048377e732dd80484cb08e294689e148b0712d5616ef",
+  "fingerprint": "347274f410e953fe7497048377e732dd80484cb08e294689e148b0712d5616ef",
   "resource_count": 3549,
   "resources": [
     {
@@ -2825,9 +2825,9 @@
       "sha256": "c1194d8c74cfe6743bc04dc9c7e86de43457b3fc9aaaf44fbb773fee3613f539"
     },
     {
-      "byte_length": 3756,
+      "byte_length": 3845,
       "path": "warhammer40k_core/engine/explosives_selection.py",
-      "sha256": "987ba0ad5b02c6d399d8557d9f97d9cb73f8ae10d69184015918af7c5146d150"
+      "sha256": "c3e161d7a0c43751d970003f27d9d7b37d8d68e889a1bc6050d78016635bb921"
     },
     {
       "byte_length": 67,
@@ -14010,9 +14010,9 @@
       "sha256": "d33ca359bc2235c0162477d28ba2ed8df01c546420f9a66c587f8a809b313003"
     },
     {
-      "byte_length": 46352,
+      "byte_length": 47001,
       "path": "warhammer40k_core/engine/stratagems_geometry.py",
-      "sha256": "1c2b6ba246d24e914a59f75774a07f9dd8ee3386f568099103560c26872f2dfa"
+      "sha256": "4de5a259ece7cf994c35bacb5633f8c9889be0e1528776dbae8d3f240ede1ee4"
     },
     {
       "byte_length": 9687,

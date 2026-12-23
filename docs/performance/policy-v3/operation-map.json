@@ -52694,6 +52694,43 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "explosives-engagement-query": {
+      "paths": [
+        "src/warhammer40k_core/engine/explosives_selection.py"
+      ],
+      "owners": [
+        "explosives_effect_selections"
+      ],
+      "families": [
+        "visibility"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "explosives-scene-fixture": {
+      "paths": [
+        "tests/explosives_helpers.py"
+      ],
+      "owners": [
+        "explosives_scene"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "explosives-enumeration-regression": {
+      "paths": [
+        "tests/infrastructure/adapters/test_explosives_enumeration.py"
+      ],
+      "owners": [
+        "@module",
+        "test_engagement_is_reused_only_within_one_explosives_enumeration",
+        "test_explosives_second_model_submission_restores_and_replays"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

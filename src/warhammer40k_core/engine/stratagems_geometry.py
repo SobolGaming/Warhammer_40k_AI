@@ -487,6 +487,24 @@ def _explosives_context_error(
     error = explosives_source_error(state=state, context=context, target_binding=target_binding)
     if error is not None:
         return error
+    return _explosives_pair_error(
+        state=state,
+        context=context,
+        target_binding=target_binding,
+        effect_selection=effect_selection,
+        engaged_targets={},
+    )
+
+
+def _explosives_pair_error(
+    *,
+    state: GameState,
+    context: StratagemEligibilityContext,
+    target_binding: StratagemTargetBinding,
+    effect_selection: JsonValue,
+    engaged_targets: dict[str, bool],
+) -> str | None:
+    """Check one pair after source eligibility in the same read-only query."""
     try:
         selection = ExplosivesSelection.from_payload(effect_selection)
     except GameLifecycleError as exc:
@@ -514,9 +532,12 @@ def _explosives_context_error(
         for m in target.alive_models()
     ):
         return "explosives_target_not_on_battlefield"
-    if current_physically_engaged_enemy_rules_unit_ids(
-        state=state, unit_instance_id=target.unit_instance_id
-    ):
+    enemy_id = target.unit_instance_id
+    if enemy_id not in engaged_targets:
+        engaged_targets[enemy_id] = bool(
+            current_physically_engaged_enemy_rules_unit_ids(state=state, unit_instance_id=enemy_id)
+        )
+    if engaged_targets[enemy_id]:
         return "explosives_target_engaged_with_friendly_unit"
     if not _explosives_target_is_visible_and_in_range(
         state=state,
