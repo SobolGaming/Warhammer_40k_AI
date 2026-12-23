@@ -1,5 +1,5 @@
 {
-  "base": "5429e04139c7378ed6e5e95ee0ec537a90f53a95",
+  "base": "919ad55d356aed76c2618b46b569913b48bbf55b",
   "changes": {
     "ci/quality_shards/all.txt": {
       "after_sha256": "ed377713d6486cfcf4bace0b16af786ab76f3a2cd4ac0558b943ef720310a4c2",
@@ -112,42 +112,42 @@
       }
     },
     "docs/performance/current/issue-881-command-secondary/external_contract_source_reuse.json": {
-      "after_sha256": "bbd5a05b7bafa6b05a579b65c6fd8f9c2d1587011eb1b5135503414ae0076b34",
+      "after_sha256": "3a67a6ad5d35d78ef82d7d3798b61a617c45c9f9073d94f8bedac514d1dd335a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "bbd5a05b7bafa6b05a579b65c6fd8f9c2d1587011eb1b5135503414ae0076b34",
+          "after": "3a67a6ad5d35d78ef82d7d3798b61a617c45c9f9073d94f8bedac514d1dd335a",
           "before": null
         }
       }
     },
     "docs/performance/issue-881-command-secondary-external-contract.sha256": {
-      "after_sha256": "72c1c2eb51318e7336940e3d3660b3dd6c28da27f0e83d860036ef5bf797207b",
+      "after_sha256": "a6e02f1617cc836b8d9d45c0371d93c47b0be3bb70907d93ecb56396829967f3",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "72c1c2eb51318e7336940e3d3660b3dd6c28da27f0e83d860036ef5bf797207b",
+          "after": "a6e02f1617cc836b8d9d45c0371d93c47b0be3bb70907d93ecb56396829967f3",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "6d3e4f56e062aa285409c8a68008a5b514dc4066eaf0ef1d7034bcd60241a1ce",
-      "before_sha256": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239",
+      "after_sha256": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4",
+      "before_sha256": "368ba88758f67fded856ccd87232869bd3b55832679bb6a48453db3235c908d0",
       "owners": {
         "@document": {
-          "after": "6d3e4f56e062aa285409c8a68008a5b514dc4066eaf0ef1d7034bcd60241a1ce",
-          "before": "f5ad94051b2a12e1d11e78109eec2b7ef45483569789e29613a947ab7a2a2239"
+          "after": "6ebf541cc8e544fb85fd1fd0d8561c4411ed823fdc5987a5df57d7508d4b37e4",
+          "before": "368ba88758f67fded856ccd87232869bd3b55832679bb6a48453db3235c908d0"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "52fbc10ea6cbca02280bdcbbb881921583812673428f8e9591162040af093fcf",
-      "before_sha256": "7f59cf33c65e977f6fd1e39113bfb8b3077b89c2114c72179d8044f222b87ff2",
+      "after_sha256": "f10dc446f64a68c36bafc2d5af95f1fe004e1640385bb42ec0452ce0012ce448",
+      "before_sha256": "72a3a9801ee6cfcf7709e17a982a7e4829ea3f8242f7643da982b463d684ecbc",
       "owners": {
         "@document": {
-          "after": "52fbc10ea6cbca02280bdcbbb881921583812673428f8e9591162040af093fcf",
-          "before": "7f59cf33c65e977f6fd1e39113bfb8b3077b89c2114c72179d8044f222b87ff2"
+          "after": "f10dc446f64a68c36bafc2d5af95f1fe004e1640385bb42ec0452ce0012ce448",
+          "before": "72a3a9801ee6cfcf7709e17a982a7e4829ea3f8242f7643da982b463d684ecbc"
         }
       }
     },
@@ -258,12 +258,12 @@
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "bbf213b06d4f116b0143a8be1bd83e570159b870f705eefc4dfff0c066e522d3",
-      "before_sha256": "8deb827c74971569452f162cf5c93cbcb161d4b4269f0f189620bc6bead51259",
+      "after_sha256": "5228e7f5bebef06caabc9b2f35b9adf6e4f22b97222a77199bfab93467a8d0bf",
+      "before_sha256": "853a43eceacfc2589e13615806f0de5c212bd31005b665b0d3b9a651bbd20403",
       "owners": {
         "registered_provenance_text": {
-          "after": "2af14efa446b74794ec2989d4038061607cf607bf90e0567b14181998bb08ec7",
-          "before": "afd745bbfa985d9c440f0a9b3a6921665daefa780b3f4da78030ad6a19a77cb9"
+          "after": "dbf0eaf4425fcee9f27afe83a92ccfb5df754379f4a3268b7fd321585f6eb00c",
+          "before": "ada119789adf68b1e592661733e31a5284c5c198aed080694d292c5a1b4b71fd"
         }
       }
     }
@@ -273,7 +273,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "b03facf31a26a5f9d2a0512afae08ec113d0ff8cd97b3e972b50e76d77b72574",
+  "operation_map_sha256": "2645dddc4ad41172412f2b0ecfcc5e17f3c232b731deebba385bdcba62ebdb57",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/quality_shards/all.txt": {
@@ -516,13 +516,13 @@
       "operations": [
         "registered-source-provenance-projection"
       ],
-      "rationale": "Align the Command-phase secondary selection examples, setup and focused checks with the legal mission pool.",
+      "rationale": "Register the Cleanse comparison at a stable path and verify its raw SHA-256 before projecting provenance.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The accepted mission source distinguishes cards permitted as Fixed secondaries from Tactical-only options, including Cleanse.",
-      "unchanged_work": "Preserves publication and replay requirements, tracked rule authority, existing benchmark budgets, thresholds and skip policy."
+      "source_obligation": "The report must match the reviewed byte pin and the current assessment must bind the exact base and head inputs.",
+      "unchanged_work": "Preserves every existing registration, raw digest check, source scan and comparison budget."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2a4e203a3ebb47ebe12360562e28611e8739ef77419641e5a20aea6e96169a25"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:66b7995049293391b0bb5d3a0c4f4eb9e367ce7a415b6bb85de089c101a59b7e"
 }

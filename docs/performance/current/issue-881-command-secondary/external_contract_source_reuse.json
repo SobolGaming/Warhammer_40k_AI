@@ -13,17 +13,17 @@
       "role": "provisional"
     },
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e649f342ed070aa5cf2cbbe17a000ce9b123c52f567fa03afc4b563a1b140326",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:30baca5d4f9af3e4df4d9b0c88e900203e8bce25162dfecc9d44786f5244817b",
     "samples": {
       "orphan-write-independent-check": [
-        92.782,
-        93.392,
-        93.324
+        90.529,
+        90.109,
+        89.934
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "base_revision": "5429e04139c7378ed6e5e95ee0ec537a90f53a95",
+  "base_revision": "919ad55d356aed76c2618b46b569913b48bbf55b",
   "budget_profile": "current-change-relative-v1",
   "family": "external_contract_source_reuse",
   "generated_output_binding": {
@@ -52,18 +52,18 @@
       "role": "provisional"
     },
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2a4e203a3ebb47ebe12360562e28611e8739ef77419641e5a20aea6e96169a25",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:66b7995049293391b0bb5d3a0c4f4eb9e367ce7a415b6bb85de089c101a59b7e",
     "samples": {
       "orphan-write-independent-check": [
-        92.688,
-        92.928,
-        93.182
+        90.073,
+        90.008,
+        90.263
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "head_input_digest": "f3d11be50b28dcbbef8a83adfa80c0c1abfcb531c78db5d9e90afe9ab3d38d35",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2a4e203a3ebb47ebe12360562e28611e8739ef77419641e5a20aea6e96169a25",
+  "head_input_digest": "c05340f7d4cd837e377c36639548dd638aa7e16b4470ffff121f278042f43481",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:66b7995049293391b0bb5d3a0c4f4eb9e367ce7a415b6bb85de089c101a59b7e",
   "historical_failures": [],
   "input_binding": {
     "common": {
@@ -89,10 +89,10 @@
       "head": "a5349d48b9e2315882d79fc1bf9bb09588c4c5ee0e86eaef2a2708480b87c218"
     },
     "family": "external_contract_source_reuse",
-    "head_input_digest": "f3d11be50b28dcbbef8a83adfa80c0c1abfcb531c78db5d9e90afe9ab3d38d35",
+    "head_input_digest": "c05340f7d4cd837e377c36639548dd638aa7e16b4470ffff121f278042f43481",
     "inventories_sha256": {
-      "base": "16f2399a38567b8b6617bd6a0f5334ad60f22424b58c4893fac8fc7ecdd4407e",
-      "head": "fb0222d9b18a509eb5027703d903f1d1f1ca3a741972a02a8598a914d88a33a6"
+      "base": "399d67c655946c6cefa623cebf557241f3a0029b9f3e85749b92d632036950fb",
+      "head": "828047908e59d17e30bfd2d20fbef24e2ae0942610c9f78b55ad8bacebe55aac"
     },
     "schema": "tool-input-content-v1"
   },
