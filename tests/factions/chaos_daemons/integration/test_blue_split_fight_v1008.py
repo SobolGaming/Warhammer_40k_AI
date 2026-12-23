@@ -355,3 +355,345 @@ def test_successful_split_uses_configured_geometry_for_placement_restore_and_rep
         assert payload["successful"] is (total >= 4)
     assert len(events(s.lifecycle, CATALOG_MODELS_MATERIALIZED_EVENT)) == 3
     assert_replay(s)
+
+    # This group has three Brimstones only because of the recorded attack and Split.
+    q = begin(s)
+    assert q.actor_id == "player-a"
+    grant = choose(s, "fight:normal:" + BLUE_UNIT_ID, result_id="fight-back")
+    assert grant.decision_type == "submit_fight_model_sacrifice"
+    assert grant.actor_id == "player-a"
+    offered = payload_object(grant.payload)
+    assert offered["activation_request_id"] == q.request_id
+    assert offered["activation_result_id"] == "fight-back"
+    assert offered["unit_instance_id"] == BLUE_UNIT_ID
+    assert offered["eligible_target_unit_instance_ids"] == [TARGET_UNIT_ID]
+    ids = [f"{BLUE_UNIT_ID}:materialized:{roll.event_id}:01" for roll in rolls[1:]]
+    assert offered["eligible_model_instance_ids"] == ids
+    _assert_sacrifice_viewers(s.fork(), grant, ids)
+
+    s = resume(s)
+    assert begin(s) == grant
+    commitment: dict[str, JsonValue] = {
+        "proposal_kind": "fight_model_sacrifice",
+        "proposal_request_id": grant.request_id,
+        "target_unit_instance_id": TARGET_UNIT_ID,
+        "model_instance_ids": [ids[2], ids[0], ids[1]],
+    }
+    snapshot = s.lifecycle.to_payload()
+    invalid: tuple[dict[str, JsonValue], ...] = (
+        {"proposal_request_id": q.request_id},
+        {"target_unit_instance_id": None},
+        {"target_unit_instance_id": BLUE_UNIT_ID},
+        {"model_instance_ids": []},
+        {"model_instance_ids": [_blue(1)]},
+        {"model_instance_ids": [ids[0], ids[0]]},
+        {"model_instance_ids": ids[0]},
+        {"unexpected": True},
+    )
+    for n, change in enumerate(invalid):
+        status = s.submit_parameterized_payload(
+            request_id=grant.request_id, result_id=f"denied-{n}", payload={**commitment, **change}
+        )
+        assert status.status_kind is LifecycleStatusKind.INVALID, (n, status)
+        assert s.lifecycle.to_payload() == snapshot
+    declined = s.fork()
+    status = declined.submit_parameterized_payload(
+        request_id=grant.request_id,
+        result_id="decline",
+        payload={**commitment, "target_unit_instance_id": None, "model_instance_ids": []},
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status
+    assert begin(declined).decision_type == "submit_melee_declaration"
+    assert not events(declined.lifecycle, "fight_model_sacrifice_rolled")
+    failed = s.fork()
+    status = failed.submit_parameterized_payload(
+        request_id=grant.request_id, result_id="commit", payload=commitment
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status
+    assert begin(failed).decision_type == "submit_melee_declaration"
+    assert [
+        payload_object(r.payload)["d6"]
+        for r in events(failed.lifecycle, "fight_model_sacrifice_rolled")
+    ] == [3, 2, 2]
+    assert not events(failed.lifecycle, "fight_model_sacrifice_destroyed")
+    assert not events(failed.lifecycle, "fight_model_sacrifice_damage")
+    status = s.submit_parameterized_payload(
+        request_id=grant.request_id,
+        result_id="commit",
+        payload={**commitment, "model_instance_ids": list(ids)},
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status
+    allocated: list[str] = []
+    for n, face in enumerate((5, 6, 4)):
+        step = begin(s)
+        assert step.decision_type == "select_mortal_wound_model"
+        assert step.actor_id == "player-b"
+        incoming = payload_object(step.payload)
+        assert incoming["target_unit_instance_id"] == TARGET_UNIT_ID
+        assert incoming["source_rule_id"] == offered["source_rule_id"]
+        assert incoming["remaining_mortal_wounds"] == 1
+        rolled = events(s.lifecycle, "fight_model_sacrifice_rolled")
+        assert len(rolled) == n + 1
+        shot = payload_object(rolled[-1].payload)
+        assert shot["d6"] == face
+        assert shot["model_index"] == n
+        assert shot["source_model_instance_id"] == ids[n]
+        assert shot["successful"] is True
+        assert shot["success_threshold"] == 4
+        assert shot["activation_result_id"] == "fight-back"
+        assert shot["activation_request_id"] == q.request_id
+        assert shot["request_id"] == grant.request_id
+        assert shot["result_id"] == "commit"
+        assert shot["target_unit_instance_id"] == TARGET_UNIT_ID
+        assert payload_object(shot["ability_damage_source"])["classification"] == "other"
+        assert len(events(s.lifecycle, "fight_model_sacrifice_destroyed")) == n + 1
+        assert len(events(s.lifecycle, "fight_model_sacrifice_damage")) == n
+        s = resume(s)
+        assert begin(s) == step
+        allocated.append(step.options[0].option_id)
+        choose(s, allocated[-1], result_id=f"allocate-{n}")
+    assert begin(s).decision_type == "submit_melee_declaration"
+    assert len(events(s.lifecycle, "fight_model_sacrifice_damage")) == 3
+    assert len(events(s.lifecycle, "fight_model_sacrifice_completed")) == 1
+    assert len(events(s.lifecycle, CATALOG_MODEL_MATERIALIZATION_ROLL_EVENT)) == 4
+    assert s.lifecycle.state is not None
+    root = rules_unit_view_by_id(state=s.lifecycle.state, unit_instance_id=BLUE_UNIT_ID)
+    assert {m.model_instance_id for m in root.alive_models()} == {_blue(i) for i in range(1, 7)}
+    enemy = rules_unit_view_by_id(state=s.lifecycle.state, unit_instance_id=TARGET_UNIT_ID)
+    assert len(set(allocated)) == 3
+    assert all(not enemy.model_by_id(mid).is_alive for mid in allocated)
+    _assert_sacrifice_integrity(s)
+    assert_replay(s)
+
+
+def _assert_sacrifice_integrity(s: LocalGameSession) -> None:
+    from copy import deepcopy
+
+    import pytest
+
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    saved = s.lifecycle.to_payload()
+    for event_type, key, value, reason in (
+        ("rolled", "model_index", False, "Fight sacrifice rolled evidence"),
+        (
+            "destroyed",
+            "model_destroyed_event_id",
+            "wrong",
+            "Rule destruction mode completion event",
+        ),
+        ("completed", "model_instance_ids", None, "Fight sacrifice completion"),
+    ):
+        changed = deepcopy(saved)
+        event = next(
+            e
+            for e in changed["decisions"]["event_log"]
+            if e["event_type"] == "fight_model_sacrifice_" + event_type
+        )
+        data = event["payload"]
+        assert isinstance(data, dict)
+        data[key] = value
+        with pytest.raises(GameLifecycleError, match=f"{reason} drift"):
+            GameLifecycle.from_payload(changed)
+
+
+def _assert_sacrifice_viewers(
+    session: LocalGameSession, grant: DecisionRequest, ids: list[str]
+) -> None:
+    import json
+
+    import pytest
+
+    from tests.support.section02_consumers import payload_text
+    from warhammer40k_core.adapters.access_control import (
+        ROLE_POLICY_BY_ROLE,
+        PrincipalRole,
+        ViewerContext,
+    )
+    from warhammer40k_core.adapters.event_stream import EventStreamCursor
+    from warhammer40k_core.adapters.session_protocol import AuthoritativeSession
+    from warhammer40k_core.adapters.session_revision import (
+        SessionNonCommandOrigin,
+        SessionRevisionOrigin,
+    )
+    from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
+
+    owner = ViewerContext.for_player("player-a")
+    opponent = ViewerContext.for_player("player-b")
+    role = PrincipalRole.DELAYED_SPECTATOR
+    spectator = ViewerContext("watch", role, None, ROLE_POLICY_BY_ROLE[role])
+    viewers = owner, opponent, spectator
+    stamp = "2026-12-23T00:00:00Z"
+    authority = AuthoritativeSession.create(
+        session_id="exploding",
+        adapter_session=session,
+        config=session.lifecycle.config,
+        lifecycle_status=session.advance_until_decision_or_terminal(),
+        created_at=stamp,
+        started=True,
+    )
+    before = session.to_persistence_payload()
+    views = [session.view_for_context(viewer=v) for v in viewers]
+    aliases: list[str] = []
+    choices: list[str] = []
+    activations: list[str] = []
+    models: list[list[str]] = []
+    for view in views:
+        request = view["pending_decision"]
+        assert request is not None
+        assert request["actor_id"] == "player-a"
+        assert request["decision_type"] == grant.decision_type
+        interaction = request["interaction"]
+        assert interaction is not None
+        assert interaction["interaction_kind"] == "entity_selection"
+        constraints = interaction["constraints"]
+        assert constraints["entity_kinds"] == ["target_unit", "model"]
+        assert constraints["minimum_selections"] == 0
+        assert constraints["maximum_selections"] == len(ids)
+        assert constraints["exact_model_count"] is None
+        aliases.append(request["request_id"])
+        data = payload_object(request["payload"])
+        assert view["pending_proposal"] == {
+            **data,
+            "request_id": request["request_id"],
+            "actor_id": request["actor_id"],
+            "decision_type": request["decision_type"],
+        }
+        assert data["proposal_kind"] == "fight_model_sacrifice"
+        assert data["eligible_target_unit_instance_ids"] == [TARGET_UNIT_ID]
+        choices.append(payload_text(data["activation_result_id"]))
+        activations.append(payload_text(data["activation_request_id"]))
+        eligible = data["eligible_model_instance_ids"]
+        assert isinstance(eligible, list)
+        projected = [payload_text(mid) for mid in eligible]
+        assert len(set(projected)) == len(projected) == len(ids)
+        assert all(mid in view["model_display_by_id"] for mid in projected)
+        models.append(projected)
+    assert (
+        len(
+            {
+                *aliases,
+                *activations,
+                grant.request_id,
+                payload_text(payload_object(grant.payload)["activation_request_id"]),
+            }
+        )
+        == 8
+    )
+    assert len({*choices, "fight-back"}) == 4
+    assert len(set(ids).union(*models)) == 4 * len(ids)
+
+    def submit(
+        viewer: ViewerContext,
+        alias: str,
+        mid: str,
+        *,
+        inner: str | None = None,
+        host: LocalGameSession = session,
+    ) -> LifecycleStatus:
+        return host.submit_viewer_parameterized_payload(
+            viewer=viewer,
+            request_id=alias,
+            result_id="one-brimstone",
+            payload={
+                "proposal_kind": "fight_model_sacrifice",
+                "proposal_request_id": alias if inner is None else inner,
+                "target_unit_instance_id": TARGET_UNIT_ID,
+                "model_instance_ids": [mid],
+            },
+        )
+
+    for v, alias, mid, text in (
+        (opponent, aliases[1], models[1][0], "Viewer does not own"),
+        (spectator, aliases[2], models[2][0], "Viewer is not permitted"),
+        (owner, activations[0], models[0][0], "stale or unissued"),
+    ):
+        with pytest.raises(GameLifecycleError, match=text):
+            submit(v, alias, mid)
+        assert session.to_persistence_payload() == before
+    stale = submit(owner, aliases[0], models[0][0], inner=activations[0])
+    assert stale.status_kind is LifecycleStatusKind.INVALID
+    assert stale.payload == {"invalid_reason": "invalid_fight_model_sacrifice"}
+    assert session.to_persistence_payload() == before
+    denied = submit(owner, aliases[0], models[1][0])
+    assert denied.status_kind is LifecycleStatusKind.INVALID
+    assert denied.payload == {"viewer_identity_validation": "unissued_or_stale_identity"}
+    assert session.to_persistence_payload() == before
+    assert [session.view_for_context(viewer=v) for v in viewers] == views
+    status = submit(owner, aliases[0], models[0][0])
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    (recorded,) = [
+        record
+        for record in session.lifecycle.decision_controller.records
+        if record.request.request_id == grant.request_id
+    ]
+    assert recorded.request == grant
+    assert payload_object(recorded.result.payload)["model_instance_ids"] == ids[:1]
+    authority.commit_status(
+        status,
+        timestamp=stamp,
+        origin=SessionRevisionOrigin.noncommand(
+            SessionNonCommandOrigin.LEGACY_PARAMETERIZED_DECISION
+        ),
+    )
+    checkpoint = authority.to_persistence_payload()
+    recovered = AuthoritativeSession.from_persistence_payload(
+        checkpoint, session_recovery_factory=LocalGameSession.from_persistence_payload
+    )
+    assert recovered.to_persistence_payload() == checkpoint
+    # A command that succeeded is no longer eligible after the authority is restored.
+    current = recovered.adapter_session
+    assert isinstance(current, LocalGameSession)
+    next_request = current.lifecycle.pending_decision_request()
+    assert next_request is not None
+    assert next_request.request_id != grant.request_id
+    error = "stale or unissued" if next_request.actor_id == "player-a" else "Viewer does not own"
+    with pytest.raises(GameLifecycleError, match=error):
+        submit(owner, aliases[0], models[0][0], host=current)
+    assert recovered.to_persistence_payload() == checkpoint
+    pending = recovered.snapshot_for_viewer(spectator)
+    assert pending.session_revision == 0
+    assert pending.adapter_session.view_for_context(viewer=spectator) == views[2]
+    for i, player in enumerate((owner, opponent)):
+        live = recovered.snapshot_for_viewer(player)
+        assert live.session_revision == 1
+        stream = live.adapter_session.events_since_for_context(EventStreamCursor(), viewer=player)[
+            "events"
+        ]
+        public_events = json.dumps(stream)
+        assert all(mid not in public_events for mid in ids)
+        (outcome,) = [
+            payload_object(e["payload"])
+            for e in stream
+            if e["event_type"] == "fight_model_sacrifice_rolled"
+        ]
+        assert outcome["request_id"] == aliases[i]
+        assert outcome["source_model_instance_id"] == models[i][0]
+        assert outcome["target_unit_instance_id"] == TARGET_UNIT_ID
+        (die,) = [
+            payload_object(e["payload"])
+            for e in stream
+            if e["event_type"] == "dice_rolled"
+            and payload_object(e["payload"])["roll_id"] == outcome["roll_id"]
+        ]
+        assert payload_object(die["spec"])["actor_id"] == "player-a"
+        assert die["total"] == outcome["d6"]
+        (decision,) = [
+            payload_object(e["payload"])
+            for e in stream
+            if e["event_type"] == "decision_recorded"
+            and payload_object(payload_object(e["payload"])["request"])["request_id"] == aliases[i]
+        ]
+        offer = payload_object(payload_object(decision["request"])["payload"])
+        assert offer["activation_request_id"] == activations[i]
+        assert offer["activation_result_id"] == choices[i]
+        assert offer["eligible_model_instance_ids"] == models[i]
+        result = payload_object(decision["result"])
+        assert result["request_id"] == aliases[i]
+        assert result["result_id"] == outcome["result_id"]
+        accepted = payload_object(result["payload"])
+        assert accepted["proposal_request_id"] == aliases[i]
+        assert accepted["target_unit_instance_id"] == TARGET_UNIT_ID
+        assert accepted["model_instance_ids"] == [models[i][0]]
+    assert_replay(session)

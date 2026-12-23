@@ -866,6 +866,27 @@ def _write_interaction_conformance_examples() -> None:
             proposal_payload=proposal_payload,
         )
         context: dict[str, JsonValue] = {"proposal_kind": proposal_kind}
+        if payload_kind == "fight_model_sacrifice":
+            context.update(
+                submission_kind="parameterized",
+                active_player_id="player-b",
+                game_id="interaction-conformance",
+                battle_round=1,
+                player_id="player-a",
+                source_phase="fight",
+                success_threshold=4,
+                activation_request_id="activation:request-1",
+                activation_result_id="activation:result-1",
+                source_rule_id=(
+                    "40k-app:v1008:chaos-daemons:blue-horrors:000002583:exploding-horrors"
+                ),
+                unit_instance_id="army-alpha:unit-1",
+                eligible_target_unit_instance_ids=["army-beta:unit-1"],
+                eligible_model_instance_ids=[
+                    "army-alpha:unit-1:model-1",
+                    "army-alpha:unit-1:model-2",
+                ],
+            )
         if payload_kind == "dice_reroll_components":
             context["max_selected_indices"] = 2
         request = DecisionRequest(
@@ -932,6 +953,8 @@ def _parameterized_decision_type(payload_kind: str) -> str:
         return "submit_scout_reserve_setup"
     if payload_kind == "shooting_declaration":
         return "submit_shooting_declaration"
+    if payload_kind == "fight_model_sacrifice":
+        return "submit_fight_model_sacrifice"
     if payload_kind == "melee_declaration":
         return "submit_melee_declaration"
     if payload_kind == "stratagem_target_binding":
@@ -1081,6 +1104,12 @@ def _supplemental_proposal_examples() -> dict[str, JsonValue]:
             "unit_instance_id": "army-alpha:unit-1",
             "placement_kind": "return_to_battlefield",
             "attempted_placement": placement,
+        },
+        "fight_model_sacrifice": {
+            "proposal_kind": "fight_model_sacrifice",
+            "proposal_request_id": "interaction-conformance:fight_model_sacrifice",
+            "target_unit_instance_id": "army-beta:unit-1",
+            "model_instance_ids": ["army-alpha:unit-1:model-1", "army-alpha:unit-1:model-2"],
         },
         "model_materialization_placement": {
             "proposal_request_id": "contract-model-materialization-request-000001",

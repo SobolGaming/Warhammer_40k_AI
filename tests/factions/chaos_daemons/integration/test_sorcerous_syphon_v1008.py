@@ -628,6 +628,20 @@ def test_barrage_multi(seed: str, face: int, amount: int) -> None:
     assert rows[0]["damage_roll_id"] == ("roll-000002" if amount else None)
     if face == 1:
         assert rows[0]["application"] is None
+        changed = deepcopy(life.to_payload())
+        first_result = next(
+            e
+            for e in changed["decisions"]["event_log"]
+            if e["event_type"] == "movement_area_damage_resolved"
+        )
+        resolved_data = first_result["payload"]
+        assert isinstance(resolved_data, dict)
+        assert type(resolved_data["target_index"]) is int
+        assert resolved_data["target_index"] == 0
+        resolved_data["target_index"] = False
+        with pytest.raises(GameLifecycleError, match="Movement area damage resolution drift"):
+            GameLifecycle.from_payload(changed)
+
         assert rows[1]["roll_id"] == "roll-000002"
     elif face == 6:
         assert not events(life, "d3_roll_resolved") or rows[1]["d6"] in (4, 5)
@@ -658,6 +672,25 @@ def test_barrage_multi(seed: str, face: int, amount: int) -> None:
             assert isinstance(data, dict)
             data[key] = value
             with pytest.raises(GameLifecycleError, match=f"Movement area damage {reason} drift"):
+                GameLifecycle.from_payload(changed)
+        from warhammer40k_core.engine.turn_end_hooks import TurnEndHookRegistry
+
+        with pytest.raises(GameLifecycleError, match="Unregistered movement area damage source"):
+            TurnEndHookRegistry.empty().validate_history(
+                state=state, decisions=life.decision_controller
+            )
+        for kind in ("movement_area_damage_rolled", "movement_area_damage_resolved"):
+            changed = deepcopy(before)
+            log = changed["decisions"]["event_log"]
+            orphan = deepcopy(next(e for e in log if e["event_type"] == kind))
+            orphan["event_id"] = f"event-{len(log) + 1:06d}"
+            orphan_data = orphan["payload"]
+            assert isinstance(orphan_data, dict)
+            orphan_data["source_rule_id"] = "unregistered-source"
+            log.append(orphan)
+            with pytest.raises(
+                GameLifecycleError, match="Unregistered movement area damage source"
+            ):
                 GameLifecycle.from_payload(changed)
         assert [
             (row["target_index"], row["roll_id"], row["d6"], row["mortal_wounds"]) for row in rows

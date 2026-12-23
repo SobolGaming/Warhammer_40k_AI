@@ -232,6 +232,7 @@ def december_contribution() -> RuntimeContentContribution:
     from . import (
         allied_leaders,
         formless_horror,
+        model_sacrifice,
         shooting_disruption,
         sullen_malevolence,
         terrain_shadow,
@@ -259,7 +260,11 @@ def december_contribution() -> RuntimeContentContribution:
         battle_shock_hook_bindings=(formless_horror.TEST.binding(),),
         shooting_target_restriction_hook_bindings=(formless_horror.TEST.restriction(),),
         shooting_phase_start_hook_bindings=tuple(p.binding() for p in shooting_disruption.PROFILES),
-        mortal_wound_feel_no_pain_hook_bindings=(shooting_disruption.continuation(),),
+        fight_unit_selected_grant_hook_bindings=(model_sacrifice.binding(),),
+        mortal_wound_feel_no_pain_hook_bindings=(
+            shooting_disruption.continuation(),
+            model_sacrifice.continuation(),
+        ),
         hit_roll_modifier_bindings=(
             allied_leaders.prescience(),
             *(p.modifier() for p in shooting_disruption.PROFILES),

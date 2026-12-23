@@ -11,6 +11,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons
     epidemius,
     formless_horror,
     harmonic_alignment,
+    model_sacrifice,
     shooting_disruption,
     sorcerous_syphon,
     tormentbringer,
@@ -21,6 +22,12 @@ SHADOW_OF_CHAOS_CATALOG_ABILITY_ID = "000008433"
 
 def descriptor_consumption_records() -> tuple[CatalogDescriptorConsumptionRecord, ...]:
     return (
+        CatalogDescriptorConsumptionRecord(
+            ability_id=model_sacrifice.ABILITY,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.selected_to_fight.mortal_wounds",),
+            runtime_consumer_ids=(model_sacrifice.HOOK,),
+        ),
         CatalogDescriptorConsumptionRecord(
             ability_id=sorcerous_syphon.BARRAGES_ABILITY,
             source_kind=CatalogAbilitySourceKind.DATASHEET,

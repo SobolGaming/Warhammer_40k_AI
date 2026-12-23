@@ -25,7 +25,12 @@ from warhammer40k_core.engine.damage_allocation import (
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
 from warhammer40k_core.engine.dice import DiceRollManager
-from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import (
+    EventRecord,
+    JsonValue,
+    canonical_json,
+    validate_json_value,
+)
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
     MortalWoundDestructionEvidence,
@@ -51,6 +56,8 @@ from warhammer40k_core.rules.ability_damage_source import AbilityDamageSource
 _KIND = "movement_area_damage"
 _ROLLED = _KIND + "_rolled"
 _DONE = _KIND + "_resolved"
+AREA_DAMAGE_EVENTS = (_ROLLED, _DONE)
+AREA_DAMAGE_HOOK_PREFIX = _KIND + ":"
 
 
 def _text(data: dict[str, JsonValue], key: str) -> str:
@@ -82,7 +89,7 @@ class MovementEndAreaDamage:
 
     @property
     def kind(self) -> str:
-        return _KIND + ":" + self.source.source_rule_id
+        return AREA_DAMAGE_HOOK_PREFIX + self.source.source_rule_id
 
     def binding(self) -> TurnEndHookBinding:
         return TurnEndHookBinding(
@@ -452,7 +459,7 @@ class MovementEndAreaDamage:
                 else:
                     completed.add(pid)
                 continue
-            if event.event_type not in (_ROLLED, _DONE):
+            if event.event_type not in AREA_DAMAGE_EVENTS:
                 continue
             if not isinstance(data, dict):
                 raise GameLifecycleError("Malformed movement area damage event.")
@@ -463,7 +470,9 @@ class MovementEndAreaDamage:
                 raise GameLifecycleError("Movement area damage outside its activation.")
             if event.event_type == _DONE:
                 rolled = pending.pop(pid, None)
-                if rolled is None or data != {**rolled, "application": data.get("application")}:
+                if rolled is None or canonical_json(data) != canonical_json(
+                    {**rolled, "application": data.get("application")}
+                ):
                     raise GameLifecycleError("Movement area damage resolution drift.")
                 if data["mortal_wounds"] == 0:
                     if data["application"] is not None:
@@ -476,7 +485,7 @@ class MovementEndAreaDamage:
                     pair = authorities.get(f"{pid}:{data['target_index']}")
                     if (
                         pair is None
-                        or pair[1].source_context != rolled
+                        or canonical_json(pair[1].source_context) != canonical_json(rolled)
                         or pair[1].target_unit_instance_id != data["target_unit_instance_id"]
                         or pair[1].mortal_wounds != data["mortal_wounds"]
                     ):
@@ -490,7 +499,8 @@ class MovementEndAreaDamage:
                     if (
                         len(ends) != 1
                         or not isinstance(ends[0].payload, dict)
-                        or data["application"] != ends[0].payload.get("application")
+                        or canonical_json(data["application"])
+                        != canonical_json(ends[0].payload.get("application"))
                     ):
                         raise GameLifecycleError("Movement area damage result drift.")
                 continue
@@ -538,7 +548,8 @@ class MovementEndAreaDamage:
                     raise GameLifecycleError("Movement area damage lost a target.")
             elif pid not in pending or not any(
                 is_mortal_wound_resolution_request(q)
-                and mortal_wound_resolution_progress(q).source_context == pending[pid]
+                and canonical_json(mortal_wound_resolution_progress(q).source_context)
+                == canonical_json(pending[pid])
                 for q in decisions.queue.pending_requests
             ):
                 raise GameLifecycleError("Movement area damage lacks its pending request.")
@@ -670,7 +681,7 @@ def _record(ctx: MortalWoundApplicationCompletionContext) -> None:
         or data.get("target_unit_instance_id") != ctx.progress.target_unit_instance_id
         or data.get("mortal_wounds") != ctx.progress.mortal_wounds
         or rows[-1].event_type != _ROLLED
-        or rows[-1].payload != data
+        or canonical_json(rows[-1].payload) != canonical_json(data)
         or data.get("target_index") != len(rows) // 2
     ):
         raise GameLifecycleError("Movement area damage lost the pending target.")

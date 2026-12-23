@@ -101,6 +101,29 @@ def expanded_catalog() -> RosterCatalog:
             from .chaos_daemons_syllesske_v1008 import bind_prince
 
             sheet = bind_prince(sheet)
+        if sheet.datasheet_id == "000002583":
+            from warhammer40k_core.core.datasheet import CatalogAbilitySupport
+
+            (sacrifice,) = (
+                a for a in sheet.abilities if a.ability_id == "000002583:exploding-horrors"
+            )
+            if (
+                sacrifice.support is not CatalogAbilitySupport.UNSUPPORTED
+                or sha256(sacrifice.effect_description.encode()).hexdigest()
+                != "4f0ad1119f772845fb10beba3df93a9b39e7abfbf8087a20fa93d89acffe3e2c"
+            ):
+                raise SourcePackageArtifactError(
+                    "Reviewed selected-to-fight model sacrifice changed."
+                )
+            sheet = replace(
+                sheet,
+                abilities=tuple(
+                    replace(a, support=CatalogAbilitySupport.DESCRIPTOR_ONLY)
+                    if a == sacrifice
+                    else a
+                    for a in sheet.abilities
+                ),
+            )
         if sheet.datasheet_id == "000001118":
             from warhammer40k_core.core.datasheet import CatalogAbilitySupport
 

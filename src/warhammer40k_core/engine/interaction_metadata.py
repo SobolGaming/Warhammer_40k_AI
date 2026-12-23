@@ -344,6 +344,11 @@ _PARAMETERIZED_INTERACTION_SPECS = MappingProxyType(
             ("unit", "model"),
             request_layout=ParameterizedRequestLayout.FLAT,
         ),
+        "submit_fight_model_sacrifice": ParameterizedInteractionSpec(
+            InteractionKind.ENTITY_SELECTION,
+            ("target_unit", "model"),
+            request_layout=ParameterizedRequestLayout.FLAT,
+        ),
         "submit_melee_declaration": ParameterizedInteractionSpec(
             InteractionKind.WEAPON_ALLOCATION_MATRIX,
             ("attacking_model", "target_unit"),
@@ -408,6 +413,7 @@ _PROPOSAL_SCHEMA_DEFINITION_BY_KIND = MappingProxyType(
         "disembark_placement": "generic_placement",
         "fall_back": "movement",
         "healing_revival_placement": "generic_placement",
+        "fight_model_sacrifice": "fight_model_sacrifice",
         "melee_declaration": "melee_declaration",
         "model_materialization_placement": "generic_placement",
         "normal_move": "movement",
@@ -794,6 +800,11 @@ def _constraints(
         exact_model_count=exact_model_count,
         has_alternative=request.decision_type == "submit_cult_ambush_marker_placement",
     )
+    if request.decision_type == "submit_fight_model_sacrifice":
+        eligible = _identifier_list(context.get("eligible_model_instance_ids"))
+        if not eligible:
+            raise GameLifecycleError("Fight sacrifice interaction requires eligible models.")
+        minimum_selections, maximum_selections = 0, len(eligible)
     if request.decision_type == "submit_dice_reroll_components":
         cap = context.get("max_selected_indices")
         if type(cap) is not int or cap < 1:

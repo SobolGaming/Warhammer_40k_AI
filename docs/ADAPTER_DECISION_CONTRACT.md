@@ -906,6 +906,29 @@ attacks. Target selection is mandatory and costs no CP. The target takes a
 Leadership test and suffers D3 mortal wounds on failure. Save and replay
 retain the original request and its selected target.
 
+Contract 49.6.0 adds the parameterized `submit_fight_model_sacrifice`
+decision on selection to fight, before attacks. Its flat request and
+submission variant use `fight_model_sacrifice`. The acting player receives
+the game, round, active player, source rule, phase, unit, activation request
+and result IDs, `success_threshold`, `eligible_target_unit_instance_ids` and
+`eligible_model_instance_ids`. The selection bounds count models, from
+zero to the number offered. A target is required exactly when selecting models.
+
+Submit exactly `proposal_kind`, `proposal_request_id` (the current request
+ID in the submitting viewer's projection), `target_unit_instance_id` and
+`model_instance_ids`. Decline with a null target and an empty list.
+Otherwise choose one offered enemy and an ordered nonempty list of distinct
+offered models. The engine revalidates ownership, activation, physical
+engagement of the units and living model eligibility before accepting any
+part of the commitment. Invalid proposals leave the offer intact.
+
+For Exploding Horrors the acting Blue Horrors unit can commit its living
+Brimstone Horrors. For each selected model in order the engine rolls one
+D6. On 4+ it destroys that model and the chosen enemy suffers one mortal
+wound from the ability. The defender resolves any required allocation or
+prevention before the next model. Restoration and replay retain the entire
+commitment, roll identities and progress through each interruption.
+
 Every external request or response declares its payload-family version. The
 reference server currently requires:
 

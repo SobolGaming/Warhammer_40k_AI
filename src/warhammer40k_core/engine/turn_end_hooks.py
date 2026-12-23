@@ -140,6 +140,24 @@ class TurnEndHookRegistry:
         return self.bindings
 
     def validate_history(self, *, state: GameState, decisions: DecisionController) -> None:
+        from warhammer40k_core.engine.movement_end_area_damage import (
+            AREA_DAMAGE_EVENTS,
+            AREA_DAMAGE_HOOK_PREFIX,
+        )
+
+        area_sources = {
+            binding.source_id
+            for binding in self.bindings
+            if binding.history_validator is not None
+            and binding.hook_id == AREA_DAMAGE_HOOK_PREFIX + binding.source_id
+        }
+        for event in decisions.event_log.records:
+            if event.event_type in AREA_DAMAGE_EVENTS:
+                source = (
+                    event.payload.get("source_rule_id") if isinstance(event.payload, dict) else None
+                )
+                if not isinstance(source, str) or source not in area_sources:
+                    raise GameLifecycleError("Unregistered movement area damage source.")
         for binding in self.bindings:
             if binding.history_validator is not None:
                 binding.history_validator(state, decisions)

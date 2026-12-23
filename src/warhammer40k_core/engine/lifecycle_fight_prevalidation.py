@@ -46,6 +46,27 @@ def pre_validate_fight_decision(
     result: DecisionResult,
 ) -> LifecycleStatus | None:
     state = lifecycle._require_state()
+    if request.decision_type == _fu.SUBMIT_FIGHT_MODEL_SACRIFICE_DECISION_TYPE:
+        from warhammer40k_core.engine.fight_model_sacrifice import validate_submission
+
+        result.validate_for_request(request)
+        if lifecycle._result_resolves_active_reaction_frame(result):
+            lifecycle.reaction_queue.validate_result(result)
+        try:
+            validate_submission(
+                state,
+                lifecycle.decision_controller,
+                lifecycle._fight_phase_handler.fight_unit_selected_grant_hooks,
+                request,
+                result,
+            )
+        except GameLifecycleError as error:
+            return LifecycleStatus.invalid(
+                stage=state.stage,
+                message=str(error),
+                payload={"invalid_reason": "invalid_fight_model_sacrifice"},
+            )
+        return None
     if request.decision_type == SUBMIT_MELEE_DECLARATION_DECISION_TYPE:
         result.validate_for_request(request)
         if lifecycle._result_resolves_active_reaction_frame(result):

@@ -242,6 +242,7 @@ def test_parameterized_request_layouts_cover_dispatch_and_published_examples() -
     }
     flat = {
         "submit_dice_reroll_components",
+        "submit_fight_model_sacrifice",
         "submit_healing_revival_placement",
         "submit_return_on_death_placement",
         "submit_catalog_model_materialization_placement",

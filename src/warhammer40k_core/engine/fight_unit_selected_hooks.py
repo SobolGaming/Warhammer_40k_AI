@@ -4,6 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, NotRequired, Self, TypedDict, cast
 
+from warhammer40k_core.core.datasheet import DatasheetAbilityDescriptor
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.decision_request import DecisionOption
 from warhammer40k_core.engine.effects import PersistingEffect, PersistingEffectPayload
@@ -11,6 +12,7 @@ from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.lifecycle_hooks import LifecycleHookEvent, validate_hook_bindings
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.unit_grant_preparation import UnitGrantPreparation
+from warhammer40k_core.rules.ability_damage_source import AbilityDamageSource
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
@@ -43,6 +45,8 @@ class FightUnitSelectedPersistingEffectPayload(TypedDict):
     replay_payload: JsonValue
 
 
+SUBMIT_FIGHT_MODEL_SACRIFICE_DECISION_TYPE = "submit_fight_model_sacrifice"
+FIGHT_MODEL_SACRIFICE_PROPOSAL_KIND = "fight_model_sacrifice"
 SELECT_FIGHT_UNIT_GRANT_DECISION_TYPE = "select_fight_unit_grant"
 DECLINE_FIGHT_UNIT_GRANT_OPTION_ID = "decline_fight_unit_grant"
 
@@ -399,16 +403,47 @@ class FightUnitSelectedHookBinding:
 
 
 @dataclass(frozen=True, slots=True)
+class FightModelSacrifice:
+    """A selected unit may commit models of one materialized role against one engaged enemy."""
+
+    datasheet_id: str
+    sheet_source_id: str
+    descriptor: DatasheetAbilityDescriptor
+    source: AbilityDamageSource
+    profile_id: str
+    materialization_id: str
+    threshold: int
+
+    def __post_init__(self) -> None:
+        for key, value in (
+            ("datasheet_id", self.datasheet_id),
+            ("sheet_source_id", self.sheet_source_id),
+            ("profile_id", self.profile_id),
+            ("materialization_id", self.materialization_id),
+        ):
+            _validate_identifier(key, value)
+        if self.source.source_rule_id != self.descriptor.source_id:
+            raise GameLifecycleError("Fight model sacrifice source drift.")
+        if type(self.threshold) is not int or not 1 <= self.threshold <= 6:
+            raise GameLifecycleError("Fight model sacrifice requires a D6 threshold.")
+
+
+@dataclass(frozen=True, slots=True)
 class FightUnitSelectedGrantBinding:
     hook_id: str
     source_id: str
-    handler: FightUnitSelectedGrantHandler
+    handler: FightUnitSelectedGrantHandler | FightModelSacrifice
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
-        if not callable(self.handler):
-            raise GameLifecycleError("FightUnitSelectedGrantBinding handler must be callable.")
+        if (
+            isinstance(self.handler, FightModelSacrifice)
+            and self.handler.source.source_rule_id != self.source_id
+        ):
+            raise GameLifecycleError("Fight model sacrifice binding drift.")
+        if not isinstance(self.handler, FightModelSacrifice) and not callable(self.handler):
+            raise GameLifecycleError("Invalid fight-unit-selected grant handler.")
 
 
 @dataclass(frozen=True, slots=True)
@@ -483,6 +518,9 @@ class FightUnitSelectedGrantRegistry:
     def all_bindings(self) -> tuple[FightUnitSelectedGrantBinding, ...]:
         return self.bindings
 
+    def sacrifices(self) -> tuple[FightModelSacrifice, ...]:
+        return tuple(b.handler for b in self.bindings if isinstance(b.handler, FightModelSacrifice))
+
     def grants_for(
         self,
         context: FightUnitSelectedContext,
@@ -491,6 +529,9 @@ class FightUnitSelectedGrantRegistry:
             raise GameLifecycleError("Fight-unit-selected grant hooks require a context.")
         grants: list[FightUnitSelectedGrant] = []
         for binding in self.bindings:
+            if isinstance(binding.handler, FightModelSacrifice):
+                # Parameterized subsets use the same selection boundary, outside finite grants.
+                continue
             grant = binding.handler(context)
             if grant is None:
                 continue

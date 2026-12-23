@@ -46329,6 +46329,20 @@
       "mandatory": true,
       "sensitive": false
     },
+    "fight-model-sacrifice-proposal-examples": {
+      "paths": [
+        "contracts/examples/decisions/parameterized/fight_model_sacrifice.json",
+        "contracts/examples/decisions/proposals/fight_model_sacrifice.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
     "grouped-dice-external-proposals": {
       "paths": [
         "contracts/examples/decisions/parameterized/dice_reroll_components.json",
@@ -54631,6 +54645,152 @@
       ],
       "sensitive": true,
       "mandatory": true
+    },
+    "fight-sacrifice-datasheets": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/datasheets.py"
+      ],
+      "owners": [
+        "december_contribution"
+      ],
+      "families": [
+        "fight",
+        "fight_selection_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "fight-sacrifice-descriptor-consumption": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/descriptor_consumption.py"
+      ],
+      "owners": [
+        "@module",
+        "descriptor_consumption_records"
+      ],
+      "families": [
+        "fight",
+        "fight_selection_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "fight-sacrifice-model-sacrifice": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/model_sacrifice.py"
+      ],
+      "owners": [
+        "@module",
+        "binding",
+        "continuation"
+      ],
+      "families": [
+        "fight",
+        "fight_selection_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "fight-sacrifice-fight-model-sacrifice": {
+      "paths": [
+        "src/warhammer40k_core/engine/fight_model_sacrifice.py"
+      ],
+      "owners": [
+        "@module",
+        "_choice",
+        "_complete",
+        "_completion",
+        "_damage",
+        "_destroy",
+        "_evidence",
+        "_historical_offer",
+        "_history_activation",
+        "_ids",
+        "_obj",
+        "_offer",
+        "_outcome",
+        "_records",
+        "_request",
+        "_resume",
+        "_route",
+        "_rows",
+        "_rule",
+        "_spec",
+        "_text",
+        "_validate_offer",
+        "_without_death",
+        "advance_sacrifice",
+        "damage_continuation",
+        "validate_history",
+        "validate_submission"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "fight_selection_reconstruction",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "fight-sacrifice-fight-unit-selected-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/fight_unit_selected_hooks.py"
+      ],
+      "owners": [
+        "FightModelSacrifice",
+        "FightModelSacrifice.__post_init__",
+        "FightUnitSelectedGrantBinding",
+        "FightUnitSelectedGrantBinding.__post_init__",
+        "FightUnitSelectedGrantRegistry.grants_for",
+        "FightUnitSelectedGrantRegistry.sacrifices"
+      ],
+      "families": [
+        "fight",
+        "fight_selection_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "fight-sacrifice-lifecycle-fight-prevalidation": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_fight_prevalidation.py"
+      ],
+      "owners": [
+        "pre_validate_fight_decision"
+      ],
+      "families": [
+        "fight",
+        "fight_selection_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "fight-sacrifice-fight-melee": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/fight_melee.py"
+      ],
+      "owners": [
+        "_advance_active_fight_activation"
+      ],
+      "families": [
+        "fight",
+        "fight_selection_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "fight-sacrifice-test-blue-split-fight-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_blue_split_fight_v1008.py"
+      ],
+      "owners": [
+        "_assert_sacrifice_integrity",
+        "_assert_sacrifice_viewers"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

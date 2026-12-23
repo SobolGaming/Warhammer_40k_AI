@@ -1,0 +1,14 @@
+{
+  "actor_id": "player-a",
+  "payload": {
+    "model_instance_ids": [
+      "army-alpha:unit-1:model-1",
+      "army-alpha:unit-1:model-2"
+    ],
+    "proposal_kind": "fight_model_sacrifice",
+    "proposal_request_id": "interaction-conformance:fight_model_sacrifice",
+    "target_unit_instance_id": "army-beta:unit-1"
+  },
+  "result_id": "phase18d-fight_model_sacrifice-result-000001",
+  "schema_version": "parameterized-submission-v2-weapon-instances"
+}
