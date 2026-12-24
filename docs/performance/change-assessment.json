@@ -372,51 +372,61 @@
       }
     },
     "docs/performance/current/december-target-profile-5275762c-external_contract_source_reuse.json": {
-      "after_sha256": "921717ee821c6e1ea2993cf3f898be5f2d7c2c783d77fbcaeba3a005747a636b",
+      "after_sha256": "6903e1660144d4e35427b15be212e44a9b3c55c2e4f018b30bf8f522da3427c0",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "921717ee821c6e1ea2993cf3f898be5f2d7c2c783d77fbcaeba3a005747a636b",
+          "after": "6903e1660144d4e35427b15be212e44a9b3c55c2e4f018b30bf8f522da3427c0",
           "before": null
         }
       }
     },
     "docs/performance/current/december-target-profile-5275762c-reconstruction.json": {
-      "after_sha256": "98d53a1a4e837dd75ebb78aa13ba7726044de156142947b033b540581a3113cf",
+      "after_sha256": "d88cbe8bbb4510029a862e3e63af14c89b779c54fa63e6ed5c550f0134ae4983",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "98d53a1a4e837dd75ebb78aa13ba7726044de156142947b033b540581a3113cf",
+          "after": "d88cbe8bbb4510029a862e3e63af14c89b779c54fa63e6ed5c550f0134ae4983",
           "before": null
         }
       }
     },
     "docs/performance/current/december-target-profile-5275762c-setup.json": {
-      "after_sha256": "f51381d73f896e492faf29d7a5eab59cee9bbd51ac3fed67bde75376014194c8",
+      "after_sha256": "4bc01da9a8993e90ce818c24c56ea9cc8d412d1fca031061b59aac98ca99b701",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f51381d73f896e492faf29d7a5eab59cee9bbd51ac3fed67bde75376014194c8",
+          "after": "4bc01da9a8993e90ce818c24c56ea9cc8d412d1fca031061b59aac98ca99b701",
           "before": null
         }
       }
     },
     "docs/performance/current/december-target-profile-5275762c-visibility.json": {
-      "after_sha256": "d8598b55bee4411bfc078ef9a1f664af575e39fa19ab507518b7ebce6fe76630",
+      "after_sha256": "00a6043169ef5e5d17122f5737c3906f319f0809cbaf39b17e07ed91bd48f836",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "d8598b55bee4411bfc078ef9a1f664af575e39fa19ab507518b7ebce6fe76630",
+          "after": "00a6043169ef5e5d17122f5737c3906f319f0809cbaf39b17e07ed91bd48f836",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/december-target-profile-5275762c-external-contract.sha256": {
+      "after_sha256": "8a2d5ff2d35280f73a77024ff38c8ec9b0f1d778e1d8e24b411b971a10d054a9",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "8a2d5ff2d35280f73a77024ff38c8ec9b0f1d778e1d8e24b411b971a10d054a9",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "ce27e309f4e3bd92cbda579ee66f2b317086427576913563210ce869694c70b2",
+      "after_sha256": "0ecd195415508d2ea1b56d1feab6c54c36440b0ec09bb9375d6d7f00080bbc54",
       "before_sha256": "f07d96471665d90b061c0536c445de42da3c9761d593174982441b94a228bcf7",
       "owners": {
         "@document": {
-          "after": "ce27e309f4e3bd92cbda579ee66f2b317086427576913563210ce869694c70b2",
+          "after": "0ecd195415508d2ea1b56d1feab6c54c36440b0ec09bb9375d6d7f00080bbc54",
           "before": "f07d96471665d90b061c0536c445de42da3c9761d593174982441b94a228bcf7"
         }
       }
@@ -564,12 +574,16 @@
       }
     },
     "tests/code_quality/test_generated_faction_docs.py": {
-      "after_sha256": "39667e393172c65a1c9bf361beb972148be1a3d15490853c98955d606c636c59",
+      "after_sha256": "d9fcb1bd50f46158da790fff8867722de720010bc915e8838c9843e0195fb7a1",
       "before_sha256": "fd065edd1e8d96eb092fec31e57141470bf0863c4669c77e810720fced9b2c16",
       "owners": {
-        "test_december_defensive_rows_match_parent_and_view": {
-          "after": "73fd37b456ad2c873b83f7ac0b86015aba9bba325e54f4050e0751f939101889",
+        "_check_december_defensive_rows": {
+          "after": "81a06cf608387961e578e8ffd982075cb66aa8140ed1bcd644d62c5967237ec3",
           "before": null
+        },
+        "test_generated_faction_documents_are_current": {
+          "after": "76db86357590416d5e2c637346834af20fa1de88de49767009899c64d687cd17",
+          "before": "511a7e1c49353be7ad775628eb5e3c89ef9d38a7c32144fe5e7dcd863f90a0ea"
         }
       }
     },
@@ -729,6 +743,16 @@
         }
       }
     },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "e529854a5a5a61780704ae034807ca2b2c577c8a8d91771d51101fc1d098f70c",
+      "before_sha256": "fd064f2f7f64488e3bdb2835b81e8bd1284353409d523431b259e9dbd7d22685",
+      "owners": {
+        "registered_provenance_text": {
+          "after": "2e2a2622cd3d7d9dc3d1bb36e0e4920c753589b156baff671475150f9e681cfe",
+          "before": "26e28c17f2cde726909c4ed2c65edf976169398aa72969204ea916c8fe58ce2c"
+        }
+      }
+    },
     "tools/target_profile_report.py": {
       "after_sha256": "12fc46aa93b50d314eab18073a28a341b8098fc2576cb31de6c45a986f1ddef0",
       "before_sha256": null,
@@ -768,7 +792,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "94fcabbd47edc3ad16e4e0794a430ee136e71d858095494a123d5468a95f8c67",
+  "operation_map_sha256": "93d7d4aa958f12e7c4abc9031d7d009331697843415196386480e55b9d367327",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
@@ -1107,6 +1131,14 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "docs/performance/december-target-profile-5275762c-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the shared decision contract, operation ownership or current matched evidence for these defensive responses.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
       "operations": [
@@ -1269,7 +1301,19 @@
       "category": "rule_semantics",
       "operations": [
         "qualification40-exact-ded6452f144f095b",
-        "december-target-profile-report"
+        "december-target-profile-matrix"
+      ],
+      "rationale": "Report and verify December responses by exact source, detachment and inherited view, keeping routing distinct from stock combat coverage.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "The December v1008 card captures and Core 15.01 require the selected target and the triggering enemy attack sequence.",
+      "unchanged_work": "The reporting path enumerates bindings offline. It adds no work to game sessions or replay."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-provenance-projection"
       ],
       "rationale": "Report and verify December responses by exact source, detachment and inherited view, keeping routing distinct from stock combat coverage.",
       "selected_families": [
