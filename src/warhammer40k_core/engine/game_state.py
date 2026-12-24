@@ -2203,6 +2203,14 @@ class GameState:
         self._record_starting_attached_unit_records_for_army(army_definition)
         self._record_static_core_ability_sources_for_army(army_definition)
 
+    def record_catalog_materialization(self, models: tuple[ModelInstance, ...]) -> None:
+        self.catalog_materialized_model_ids |= frozenset(m.model_instance_id for m in models)
+
+    def record_catalog_predecessor(self, unit: UnitInstance) -> None:
+        from warhammer40k_core.engine.model_ownership_history import predecessor_template
+
+        self.catalog_unit_predecessors += (predecessor_template(unit),)
+
     @property
     def catalog_predecessors(self) -> tuple[tuple[str, ModelInstance], ...]:
         """Only original models pruned from the live roster."""

@@ -404,7 +404,7 @@ def apply_recorded_catalog_model_materialization_placement(
         model_geometries=model_geometries,
     )
     state.replace_army_definitions(list(validated.hypothetical_armies))
-    state.catalog_materialized_model_ids |= frozenset(m.model_instance_id for m in validated.models)
+    state.record_catalog_materialization(validated.models)
     state.replace_battlefield_state(validated.hypothetical_battlefield)
     event = decisions.event_log.append(
         CATALOG_MODELS_MATERIALIZED_EVENT,
@@ -1046,9 +1046,7 @@ def _replace_unit_datasheet(
     if handoff is None:
         return False
     updated_unit, pruned_model_ids = handoff
-    from warhammer40k_core.engine.model_ownership_history import predecessor_template
-
-    state.catalog_unit_predecessors += (predecessor_template(unit),)
+    state.record_catalog_predecessor(unit)
     state.replace_army_definitions(
         list(
             armies_with_materialized_unit(
