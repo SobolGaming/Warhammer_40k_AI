@@ -255,7 +255,9 @@ def _select_review_retreat(
     return _choose(session, action, ORDINARY, f"{prefix}-fall-back", "submit_movement_proposal")
 
 
-def _review_scene(d: Section02Definitions, *, two_retreats: bool) -> Scene:
+def _review_scene(
+    d: Section02Definitions, *, two_retreats: bool, outside_shadow: bool = False
+) -> Scene:
     outside = (selection(d, SPAWN, "outside"),) if two_retreats else ()
     bodyguards = (selection(d, "000004080", "infractors"),) if two_retreats else ()
     outside_letters = (selection(d, BLOODLETTERS, "outside-letters"),) if two_retreats else ()
@@ -267,14 +269,15 @@ def _review_scene(d: Section02Definitions, *, two_retreats: bool) -> Scene:
         detachment_id_by_faction=DETACHMENTS,
         seed="core-09-07-01-desperate_escape",
     )
-    locate(battle, SUBJECT, grid(battle.units[SUBJECT], 10, 10))
-    locate(battle, FORCER, grid(battle.units[FORCER], 10, 12.3))
-    locate(battle, SPARE, (Pose.at(31, 35),))
+    x = 29 if outside_shadow else 10
+    locate(battle, SUBJECT, grid(battle.units[SUBJECT], x, 10))
+    locate(battle, FORCER, grid(battle.units[FORCER], x, 12.3))
+    locate(battle, SPARE, (Pose.at(38, 30) if outside_shadow else Pose.at(31, 35),))
     if two_retreats:
         locate(battle, "own:infractors", grid(battle.units["own:infractors"], 33, 35))
         locate(battle, "own:outside", grid(battle.units["own:outside"], 29, 10))
         locate(battle, "foe:outside-letters", grid(battle.units["foe:outside-letters"], 29, 12.3))
-    else:
+    elif not outside_shadow:
         battle.state.battle_round = 2
     anchor(battle)
     return battle
@@ -365,9 +368,6 @@ def test_forced_escape_restore_rejects_invented_pretest_shock(
 ) -> None:
     from warhammer40k_core.engine import battle_shock_modifier_continuation as continuation
 
-    battle = _review_scene(retreat_definitions, two_retreats=False)
-    session = battle.session
-    proposal = _select_review_retreat(session, SUBJECT)
     resolve = continuation.resolve_battle_shock_after_modifier_choices
 
     def forge(**kwargs: Any) -> BattleShockResolutionResult:
@@ -375,29 +375,50 @@ def test_forced_escape_restore_rejects_invented_pretest_shock(
         kwargs["phase_start_battle_shocked_unit_ids"] = (FORCER,)
         return resolve(**kwargs)
 
-    with monkeypatch.context() as patch:
-        # Generate the linked records and roll through the real resolver with
-        # an invented pre-test inventory. The actual Battle-shock history is intact.
-        patch.setattr(continuation, "resolve_battle_shock_after_modifier_choices", forge)
-        status = propose(
-            session,
-            proposal,
-            battle.units[SUBJECT],
-            (Pose.at(10, 6), Pose.at(12, 6)),
-            result_id="audit-witness",
+    for outside_shadow in (True, False):
+        battle = _review_scene(
+            retreat_definitions, two_retreats=False, outside_shadow=outside_shadow
         )
-    request(status, "select_movement_unit")
-    (event,) = events(session, "forced_desperate_escape_battle_shock_resolved")
-    result = BattleShockResult.from_payload(
-        cast(BattleShockResultPayload, event["battle_shock_result"])
-    )
-    assert result.modified_roll.modifiers == ()
-    assert result.total == 6
-    assert events(session, TERROR_APPLIED) == []
-    with pytest.raises(
-        GameLifecycleError, match="Forced Desperate Escape pre-test Battle-shock state drifted"
-    ):
-        GameLifecycle.from_payload(json.loads(json.dumps(session.lifecycle.to_payload())))
+        session = battle.session
+        proposal = _select_review_retreat(session, SUBJECT)
+        starts = _positions(session)
+        with monkeypatch.context() as patch:
+            # Generate the linked records and roll through the real resolver with
+            # an invented pre-test inventory. The actual Battle-shock history is intact.
+            patch.setattr(continuation, "resolve_battle_shock_after_modifier_choices", forge)
+            status = propose(
+                session,
+                proposal,
+                battle.units[SUBJECT],
+                tuple(Pose.at(start.position.x, start.position.y - 4) for start in starts),
+                result_id="audit-witness",
+            )
+        (event,) = events(session, "forced_desperate_escape_battle_shock_resolved")
+        result = BattleShockResult.from_payload(
+            cast(BattleShockResultPayload, event["battle_shock_result"])
+        )
+        assert result.roll_state.current_total == 6
+        assert not result.passed
+        if outside_shadow:
+            request(status, "select_movement_unit")
+            assert result.modified_roll.modifiers == ()
+            assert result.total == 6
+        else:
+            # Invented pre-test shock cannot change control fixed at phase opening.
+            allocation = request(status, "select_mortal_wound_model")
+            assert allocation.actor_id == "owner"
+            assert events(session, "movement_activation_completed") == []
+            assert _positions(session) == starts
+            progress = mortal_wound_resolution_progress(allocation)
+            assert ":daemonic-terror:" in progress.application_id
+            assert progress.mortal_wounds == 2
+            assert [modifier.operand for modifier in result.modified_roll.modifiers] == [-1]
+            assert result.total == 5
+        assert events(session, TERROR_APPLIED) == []
+        with pytest.raises(
+            GameLifecycleError, match="Forced Desperate Escape pre-test Battle-shock state drifted"
+        ):
+            GameLifecycle.from_payload(json.loads(json.dumps(session.lifecycle.to_payload())))
 
 
 @pytest.fixture(scope="module")
