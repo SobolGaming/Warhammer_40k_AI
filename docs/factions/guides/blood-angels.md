@@ -12,7 +12,7 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 | Detachment | Stratagem | Up to | Local evidence | Canonical ID |
 | --- | --- | --- | --- | --- |
-| encarmine-speartip | INEXORABLE VALOUR | D3+3″ | Component | `v1008:blood-angels:encarmine-speartip:186308c921651bfe1c0decbb0be98de081102b39db77fc78f4e71ea58375e58b` |
+| encarmine-speartip | INEXORABLE VALOUR | D3+3″ | Stock | `v1008:blood-angels:encarmine-speartip:186308c921651bfe1c0decbb0be98de081102b39db77fc78f4e71ea58375e58b` |
 | gladius-task-force | RESPONSIVE TACTICS | D6″ | Inherited routing | `v1008:space-marines:gladius-task-force:43708460e5306b7f5247cef04aeb365c995604265c885070a471e8b9212db41b` |
 
 ### December v1008 responses

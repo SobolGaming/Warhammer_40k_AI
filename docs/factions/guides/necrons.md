@@ -12,7 +12,7 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 | Detachment | Stratagem | Up to | Local evidence | Canonical ID |
 | --- | --- | --- | --- | --- |
-| skyshroud-spearhead | SWIFT AS DEATH | D3+3″ | Component | `v1008:necrons:skyshroud-spearhead:87e7d7145dd40560e65a862abeaf46c030e4d6abc694c3db2527f32d5a3c905c` |
+| skyshroud-spearhead | SWIFT AS DEATH | D3+3″ | Stock | `v1008:necrons:skyshroud-spearhead:87e7d7145dd40560e65a862abeaf46c030e4d6abc694c3db2527f32d5a3c905c` |
 
 ### December v1008 responses
 

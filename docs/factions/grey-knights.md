@@ -24,7 +24,7 @@ Counts cover reviewed entries only. Unnamed rules count once per detachment. Ear
 
 December v1008 paid Normal moves have partial verification. See [movement matrix](../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves).
 
-- RESPONSIVE DISPLACEMENT · Component · `faction-app:grey-knights:detachment:immaterial-interdiction:v1008:stratagem:62514f8bfec7f2bab7f87637d03ca21346faa8c56f2e2dd0c6ac152b9cecc594`
+- RESPONSIVE DISPLACEMENT · Stock · `faction-app:grey-knights:detachment:immaterial-interdiction:v1008:stratagem:62514f8bfec7f2bab7f87637d03ca21346faa8c56f2e2dd0c6ac152b9cecc594`
 
 ## Detachments
 

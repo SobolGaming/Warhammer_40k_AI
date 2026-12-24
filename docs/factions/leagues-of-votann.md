@@ -24,7 +24,7 @@ Counts cover reviewed entries only. Unnamed rules count once per detachment. Ear
 
 December v1008 paid Normal moves have partial verification. See [movement matrix](../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves).
 
-- ECONOMY OF MOTION · Component · `faction-app:leagues-of-votann:detachment:farseekers:v1008:stratagem:746cacd3d8fe218f99a870f03a7363dc9a6cae9d0034faf76819a8fb810e7574`
+- ECONOMY OF MOTION · Stock · `faction-app:leagues-of-votann:detachment:farseekers:v1008:stratagem:746cacd3d8fe218f99a870f03a7363dc9a6cae9d0034faf76819a8fb810e7574`
 
 ## Detachments
 

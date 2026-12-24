@@ -55211,6 +55211,7 @@
         "test_second_move_of_same_phase_cannot_reopen_paid_response",
         "test_source_owners",
         "test_stock_boundaries",
+        "test_stock_model_heights_and_base_provenance",
         "test_stock_response",
         "test_wrong_keyword"
       ],

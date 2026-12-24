@@ -30,8 +30,8 @@ Anathema Psykana displays these same three cards. Only routing was checked.
 
 December v1008 paid Normal moves have partial verification. See [movement matrix](../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves).
 
-- SWIFT AS THE EAGLE · Component · `faction-app:adeptus-custodes:detachment:guardians-of-the-throne:v1008:stratagem:acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20`
-- SWIFT AS THE EAGLE · Component · `faction-app:adeptus-custodes:detachment:honoured-companions:v1008:stratagem:acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20`
+- SWIFT AS THE EAGLE · Stock · `faction-app:adeptus-custodes:detachment:guardians-of-the-throne:v1008:stratagem:acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20`
+- SWIFT AS THE EAGLE · Stock · `faction-app:adeptus-custodes:detachment:honoured-companions:v1008:stratagem:acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20`
 
 ## Detachments
 

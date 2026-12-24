@@ -27,7 +27,7 @@ The December v1008 Stratagems below supplement the pack inventory. Supported res
 
 December v1008 paid Normal moves have partial verification. See [movement matrix](../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves).
 
-- INHUMAN REACTIONS · Component · `faction-app:genestealer-cults:detachment:purestrain-broodswarm:v1008:stratagem:8f0f4d9eb7320781b47a18839d85626a04aa3509b2dc38d0cc9cc02b46d1b1a8`
+- INHUMAN REACTIONS · Stock · `faction-app:genestealer-cults:detachment:purestrain-broodswarm:v1008:stratagem:8f0f4d9eb7320781b47a18839d85626a04aa3509b2dc38d0cc9cc02b46d1b1a8`
 
 ## Detachments
 

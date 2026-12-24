@@ -12,8 +12,8 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 | Detachment | Stratagem | Up to | Local evidence | Canonical ID |
 | --- | --- | --- | --- | --- |
-| guardians-of-the-throne | SWIFT AS THE EAGLE | D3+3″ | Component | `v1008:adeptus-custodes:guardians-of-the-throne:acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20` |
-| honoured-companions | SWIFT AS THE EAGLE | D3+3″ | Component | `v1008:adeptus-custodes:honoured-companions:acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20` |
+| guardians-of-the-throne | SWIFT AS THE EAGLE | D3+3″ | Stock | `v1008:adeptus-custodes:guardians-of-the-throne:acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20` |
+| honoured-companions | SWIFT AS THE EAGLE | D3+3″ | Stock | `v1008:adeptus-custodes:honoured-companions:acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20` |
 
 Anathema Psykana inherits both cards. Each detachment retains its own source ID.
 

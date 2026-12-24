@@ -27,7 +27,7 @@ The December v1008 Stratagems below supplement the pack inventory. Supported res
 
 December v1008 paid Normal moves have partial verification. See [movement matrix](../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves).
 
-- SWIFT AS DEATH · Component · `faction-app:necrons:detachment:skyshroud-spearhead:v1008:stratagem:87e7d7145dd40560e65a862abeaf46c030e4d6abc694c3db2527f32d5a3c905c`
+- SWIFT AS DEATH · Stock · `faction-app:necrons:detachment:skyshroud-spearhead:v1008:stratagem:87e7d7145dd40560e65a862abeaf46c030e4d6abc694c3db2527f32d5a3c905c`
 
 ## Detachments
 

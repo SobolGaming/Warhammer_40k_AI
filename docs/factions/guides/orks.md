@@ -12,7 +12,7 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 | Detachment | Stratagem | Up to | Local evidence | Canonical ID |
 | --- | --- | --- | --- | --- |
-| taktikal-brigade | WHILE THEIR BACKS ARE TURNED | 6″ | Component | `v1008:orks:taktikal-brigade:98286db87a122739af06be30188a935ca25a36dbab62ebb2b88f956cd34e4631` |
+| taktikal-brigade | WHILE THEIR BACKS ARE TURNED | 6″ | Stock | `v1008:orks:taktikal-brigade:98286db87a122739af06be30188a935ca25a36dbab62ebb2b88f956cd34e4631` |
 
 The current listing contains **53 in-scope datasheet references** and **15 detachment references**. 0 listed units have matching historical component-report rows. Shared source URLs are counted once in the audit, even when several faction views list them.
 

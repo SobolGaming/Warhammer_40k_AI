@@ -100,9 +100,7 @@ def test_no_spend(case: str) -> None:
     assert not events(game, MOVE)
 
 
-@pytest.mark.parametrize(
-    "detachment", ["designation-force", "gladius-task-force", "devotees-of-destruction"]
-)
+@pytest.mark.parametrize("detachment", [p.detachment for p in NEAR])
 def test_stock_response(detachment: str) -> None:
     from tests.support.reactive_movement import game_for
 
@@ -187,3 +185,50 @@ def test_second_move_of_same_phase_cannot_reopen_paid_response() -> None:
     request = move_enemy(game, 2.5, unit_id="army-beta:second")
     assert not any(p.card.stratagem_id in o.option_id for o in request.options)
     assert len(events(game, MOVE)) == len(events(game, "command_points_spent")) == 1
+
+
+def test_stock_model_heights_and_base_provenance() -> None:
+    from tests.support.reactive_stock import stock_control
+    from warhammer40k_core.core.model_geometry_catalog import GeometryMeasurementKind
+
+    catalog, geometries, _ = stock_control()
+    by_id = {g.model_profile_id: g for g in geometries}
+    # The owner supplies a separate Nob estimate. The Justicar and Havoc Champion
+    # inherit their respective unit estimates in the December height inventory.
+    heights = {
+        "Nob": 56,
+        "Stormboy": 52,
+        "Warboss in Mega Armour": 65,
+        "Interceptor": 44,
+        "Interceptor Justicar": 44,
+        "Brotherhood Champion": 44,
+        "Havoc Champion": 44,
+        "Havoc": 44,
+        "Chaos Lord": 52,
+        "Custodian Wardens": 52,
+        "Hernkyn Pioneer": 46,
+        "Kâhl": 46,
+        "Purestrain Genestealer": 38,
+        "Sanguinary Guard": 58,
+        "Lokhust Heavy Destroyer": 68,
+    }
+    checked: set[str] = set()
+    for sheet in catalog.datasheets:
+        for model in sheet.model_profiles:
+            if model.name not in heights:
+                continue
+            geo = by_id[model.model_profile_id]
+            assert geo.height.height_inches == heights[model.name] / 25.4
+            parts = {e.measurement_kind: e for e in geo.evidence}
+            height = parts[GeometryMeasurementKind.HEIGHT]
+            assert height.document_reference is not None
+            assert "december_v1008/heights.json" in height.document_reference
+            base = parts[GeometryMeasurementKind.FOOTPRINT]
+            assert base.document_reference is not None
+            assert "Event Companion" in base.document_reference
+            if model.name == "Hernkyn Pioneer":
+                assert dict(base.source_dimensions) == {"length": 90, "width": 52.5}
+            else:
+                assert dict(base.source_dimensions) == {"diameter": model.base_size.diameter_mm}
+            checked.add(model.name)
+    assert checked == set(heights)

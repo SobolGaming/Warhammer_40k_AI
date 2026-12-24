@@ -5,7 +5,7 @@ import pytest
 from tests.fire_overwatch_helpers import decline_overwatch
 from tests.support.faction_batch01 import events
 from tests.support.reactive_enemy import move_enemy
-from tests.support.reactive_movement import accept_move
+from tests.support.reactive_movement import accept_move, game_for
 from tests.support.section04_fixtures import choose
 from tests.support.section12_fixtures import begin
 from tests.support.selected_target_defence import A, B, Defence, defence_session
@@ -121,8 +121,9 @@ def _no_offer(game: LocalGameSession) -> None:
 
 
 @pytest.mark.parametrize("p", HISTORY, ids=[p.detachment for p in HISTORY])
-def test_engagement_history(p: ReactiveMove) -> None:
-    game = _component(p)
+@pytest.mark.parametrize("stock", [False, True], ids=["component", "stock"])
+def test_engagement_history(p: ReactiveMove, stock: bool) -> None:
+    game = game_for(p.detachment, 0.25) if stock else _component(p)
     selection = begin(game)
     game = LocalGameSession.from_persistence_payload(game.to_persistence_payload())
     assert begin(game) == selection
@@ -154,27 +155,40 @@ def test_engagement_history(p: ReactiveMove) -> None:
 
 
 @pytest.mark.parametrize("p", HISTORY, ids=[p.detachment for p in HISTORY])
-def test_still_engaged_with_second_enemy(p: ReactiveMove) -> None:
-    game = _component(p, second="target")
+@pytest.mark.parametrize("stock", [False, True], ids=["component", "stock"])
+def test_still_engaged_with_second_enemy(p: ReactiveMove, stock: bool) -> None:
+    game = (
+        game_for(p.detachment, 0.25, second_enemy=True) if stock else _component(p, second="target")
+    )
     request = move_enemy(game, 2, action=RETREAT)
     assert request.decision_type == "select_movement_unit"
-    choose(game, request, SECOND)
+    choose(game, request, "army-beta:enemy2" if stock else SECOND)
     choose(game, begin(game), "remain_stationary")
     _no_offer(game)
 
 
 @pytest.mark.parametrize("p", FALL_BACK, ids=[p.detachment for p in FALL_BACK])
-def test_different_enemy_retreat_does_not_repeat_declined_offer(p: ReactiveMove) -> None:
-    game = _component(p, second="idle")
+@pytest.mark.parametrize("stock", [False, True], ids=["component", "stock"])
+def test_different_enemy_retreat_does_not_repeat_declined_offer(
+    p: ReactiveMove, stock: bool
+) -> None:
+    game = (
+        game_for(p.detachment, 0.25, second_enemy=True, enemy2_at_warlord=True)
+        if stock
+        else _component(p, second="idle")
+    )
     first = move_enemy(game, 2, action=RETREAT)
     assert first.decision_type == "use_stratagem"
     choose(game, first, "decline_stratagem_window")
-    move_enemy(game, 2, action=RETREAT, unit_id=SECOND)
+    move_enemy(
+        game, -2 if stock else 2, action=RETREAT, unit_id="army-beta:enemy2" if stock else SECOND
+    )
     _no_offer(game)
 
 
-def test_no_phase_end_reaction_without_initial_engagement() -> None:
-    game = _component(PHASE_END, engaged=False)
+@pytest.mark.parametrize("stock", [False, True], ids=["component", "stock"])
+def test_no_phase_end_reaction_without_initial_engagement(stock: bool) -> None:
+    game = game_for(PHASE_END.detachment, 2) if stock else _component(PHASE_END, engaged=False)
     move_enemy(game, 1)
     _no_offer(game)
 

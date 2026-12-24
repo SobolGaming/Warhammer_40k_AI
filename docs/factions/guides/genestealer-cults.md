@@ -12,7 +12,7 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 | Detachment | Stratagem | Up to | Local evidence | Canonical ID |
 | --- | --- | --- | --- | --- |
-| purestrain-broodswarm | INHUMAN REACTIONS | D3+3″ | Component | `v1008:genestealer-cults:purestrain-broodswarm:8f0f4d9eb7320781b47a18839d85626a04aa3509b2dc38d0cc9cc02b46d1b1a8` |
+| purestrain-broodswarm | INHUMAN REACTIONS | D3+3″ | Stock | `v1008:genestealer-cults:purestrain-broodswarm:8f0f4d9eb7320781b47a18839d85626a04aa3509b2dc38d0cc9cc02b46d1b1a8` |
 
 ### December v1008 responses
 

@@ -41,10 +41,7 @@ def responses() -> list[Response]:
             cp=p.cost,
             load_status="supported",
             semantic_status="implemented",
-            evidence="Stock"
-            if p.detachment
-            in {"designation-force", "gladius-task-force", "devotees-of-destruction"}
-            else "Component",
+            evidence="Stock" if p.trigger in {"nearby", "phase_end", "fall_back"} else "Component",
         )
         for p in sorted(profiles(), key=lambda p: p.parent)
     ]
@@ -94,8 +91,9 @@ def matrix(rows: list[Response]) -> list[str]:
         "These 12 optional owner cards cover 25 displayed views. Each costs 1 CP and requires "
         "an unengaged target in the opponent's indicated phase. Stock means a priced December "
         "roster with provisional geometry. Component tests use the same engine decisions with "
-        "controlled geometry. Inherited views have routing checks only. These local checks "
-        "do not establish independent review, merge status or complete army support.",
+        "controlled geometry. Sammael still needs the FRAME body shape, position over the "
+        "base and underside clearance. Inherited views have routing checks only. These local "
+        "checks do not establish independent review, merge status or complete army support.",
         "",
         "[Card provenance](../src/warhammer40k_core/rules/source_packages/"
         "warhammer_40000_11th/december_2026/reactive-move.json) · "

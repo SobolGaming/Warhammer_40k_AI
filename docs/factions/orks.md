@@ -25,7 +25,7 @@ Rukkatrukk Squigbuggy (`000001542`) executes Buzzer Squigs on a qualifying Squig
 
 December v1008 paid Normal moves have partial verification. See [movement matrix](../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves).
 
-- WHILE THEIR BACKS ARE TURNED · Component · `faction-app:orks:detachment:taktikal-brigade:v1008:stratagem:98286db87a122739af06be30188a935ca25a36dbab62ebb2b88f956cd34e4631`
+- WHILE THEIR BACKS ARE TURNED · Stock · `faction-app:orks:detachment:taktikal-brigade:v1008:stratagem:98286db87a122739af06be30188a935ca25a36dbab62ebb2b88f956cd34e4631`
 
 ## Detachments
 

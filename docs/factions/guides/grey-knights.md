@@ -12,7 +12,7 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 | Detachment | Stratagem | Up to | Local evidence | Canonical ID |
 | --- | --- | --- | --- | --- |
-| immaterial-interdiction | RESPONSIVE DISPLACEMENT | D3+3″ | Component | `v1008:grey-knights:immaterial-interdiction:62514f8bfec7f2bab7f87637d03ca21346faa8c56f2e2dd0c6ac152b9cecc594` |
+| immaterial-interdiction | RESPONSIVE DISPLACEMENT | D3+3″ | Stock | `v1008:grey-knights:immaterial-interdiction:62514f8bfec7f2bab7f87637d03ca21346faa8c56f2e2dd0c6ac152b9cecc594` |
 
 The current listing contains **25 in-scope datasheet references** and **9 detachment references**. 0 listed units have matching historical component-report rows. Shared source URLs are counted once in the audit, even when several faction views list them.
 
