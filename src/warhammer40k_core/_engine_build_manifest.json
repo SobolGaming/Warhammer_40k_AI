@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2c19cf9d0b68b78c0b54e97372ab747a2bf33d9f1d62e9f8a13a3ec4cd047295",
-  "fingerprint": "2c19cf9d0b68b78c0b54e97372ab747a2bf33d9f1d62e9f8a13a3ec4cd047295",
-  "resource_count": 3569,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:923d6f21d5e7d41204cc45d5699f917a652bdcfac15086acc94c93d73e7a6c47",
+  "fingerprint": "923d6f21d5e7d41204cc45d5699f917a652bdcfac15086acc94c93d73e7a6c47",
+  "resource_count": 3571,
   "resources": [
     {
       "byte_length": 113,
@@ -16505,6 +16505,11 @@
       "sha256": "18a2dfe2fbb94138cf470f9c585927cc5831b28da9d5eaf4f3031ab479057848"
     },
     {
+      "byte_length": 2601,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/necron-constructs.json",
+      "sha256": "e24575419e5257063a30a2d7902b32ee4f67ee71e16d12315d8c8af9b47b7643"
+    },
+    {
       "byte_length": 320773,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/observations.json",
       "sha256": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679"
@@ -17528,6 +17533,11 @@
       "byte_length": 7883,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py",
       "sha256": "eb0be2322c103b5fc0dc195fc6d85471213af54ee7ac9e2e5de040e234af3136"
+    },
+    {
+      "byte_length": 4538,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/necron_constructs_v1008.py",
+      "sha256": "5a068c618ad31a20365deb0e798130f294826dbd9f5b18bc0cfeb910f66e7a24"
     },
     {
       "byte_length": 5416,
