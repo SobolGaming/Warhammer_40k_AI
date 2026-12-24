@@ -1,0 +1,78 @@
+{
+  "base": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "45241124011f1fca8cdf10fd77c21981f1a7ee4d8dbda87974ec79c1d1828471",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "logical_cpus": 64,
+      "memory_bytes": 67359338496,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:3395941decde6251e447014cfe138f52d2c0724650ce43bd381c0a30e15369d0",
+    "samples": {
+      "conditional-accept": [
+        6.786639525002101,
+        0.14409117399918614,
+        0.1422433199986699
+      ],
+      "conditional-decline-restore": [
+        0.37201354800345143,
+        0.25535295000008773,
+        0.25458634599635843
+      ],
+      "named-charge-persistence": [
+        1.0923772530004499,
+        1.084175869000319,
+        1.2071287809958449
+      ]
+    },
+    "workload_sha256": "d6c84f7b247b0a9efd64e6e18ca9c4922b4877ce66666a4ee3c78f7e89d0e257"
+  },
+  "base_revision": "4f9b62e164554793d2cb3c0f6cc662457a73c7c1",
+  "budget_profile": "current-change-relative-v1",
+  "family": "native_charge_rerolls",
+  "head": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "45241124011f1fca8cdf10fd77c21981f1a7ee4d8dbda87974ec79c1d1828471",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "logical_cpus": 64,
+      "memory_bytes": 67359338496,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e528900bb4ac22a4813e72213825830fa36642e9cd17c6c3bb09799a099524db",
+    "samples": {
+      "conditional-accept": [
+        6.788715009999578,
+        0.14408956300030695,
+        0.14180827000382124
+      ],
+      "conditional-decline-restore": [
+        0.3702649900005781,
+        0.2550405049987603,
+        0.25672770899836905
+      ],
+      "named-charge-persistence": [
+        1.0991534240019973,
+        1.0806173829987529,
+        1.1913516760032508
+      ]
+    },
+    "workload_sha256": "d6c84f7b247b0a9efd64e6e18ca9c4922b4877ce66666a4ee3c78f7e89d0e257"
+  },
+  "head_input_digest": "b20710efaa012b318e74192841a3a19f453b146d5c5f99eca7f7eec93cd58a00",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e528900bb4ac22a4813e72213825830fa36642e9cd17c6c3bb09799a099524db",
+  "historical_failures": [],
+  "policy": "rules-engine-performance-v3",
+  "workload_id": "native-charge-reroll-choice-restore-replay-v1"
+}
