@@ -583,3 +583,89 @@ def test_packaged_components_match_the_pinned_projection(review: Review) -> None
     assert all(record in review.geometry for record in staged.geometry)
     with pytest.raises(SourcePackageArtifactError, match="detachment"):
         prices.roster_catalog("berzerkers", detachment_id="forged-daemonkin")
+
+
+def test_allied_collar_source_and_physical_bearers_with_disciple(review: Review) -> None:
+    """Check the printed grant separately from the catalog's current execution status."""
+    from warhammer40k_core.core.datasheet import CatalogAbilitySourceKind, CatalogAbilitySupport
+    from warhammer40k_core.engine.catalog_rule_consumption import (
+        CATALOG_IR_FEEL_NO_PAIN_SOURCE_CONSUMER_ID,
+        catalog_rule_ir_consumers_for_rule,
+    )
+    from warhammer40k_core.engine.catalog_source_model_presence import (
+        current_wargear_bearer_model_ids,
+    )
+    from warhammer40k_core.rules.objective_terminology import ObjectiveRuleScope
+    from warhammer40k_core.rules.rule_compiler import compile_rule_source_text
+    from warhammer40k_core.rules.rule_ir import RuleEffectKind, RuleTargetKind, parameter_payload
+    from warhammer40k_core.rules.source_data import RuleSourceText
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        datasheet_keyword_lexicon_2026_06_14 as lexicon,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_daemonkin_v1008 as pact,
+    )
+
+    page = "faction-app:blood-legions:datasheet:flesh-hounds"
+    gear = H + ":collar-of-khorne"
+    (card,) = (r for r in pact.source_audit().observations if r.source_id == page)
+    assert card.app_version == "1008"
+    sheet = review.catalog.datasheet_by_id(H)
+    assert set(sheet.source_ids) == {
+        page,
+        "v1008:sha256:" + card.capture_sha256,
+        MFM + ":faction:world-eaters:unit:blood-legions-flesh-hounds",
+    }
+    (collar,) = (a for a in sheet.abilities if a.ability_id == gear)
+    assert collar.source_id == page
+    assert collar.source_kind is CatalogAbilitySourceKind.WARGEAR
+    assert collar.source_wargear_id == gear
+    assert collar.support is CatalogAbilitySupport.GENERIC_RULE_IR
+    assert collar.effect_description in card.operative_text.splitlines()
+    rule = compile_rule_source_text(
+        RuleSourceText.from_raw(
+            objective_scope=ObjectiveRuleScope.NON_CORE_RULES,
+            source_id=collar.source_id,
+            raw_text=collar.effect_description,
+        ),
+        source_keyword_sequence_parts=lexicon.canonical_datasheet_keyword_sequence_parts(),
+    ).rule_ir
+    assert rule.is_supported
+    assert rule.source_id == page
+    assert collar.rule_ir_payload == rule.to_payload()
+    (clause,) = rule.clauses
+    assert clause.target is not None
+    assert clause.target.kind is RuleTargetKind.THIS_MODEL
+    (effect,) = clause.effects
+    assert effect.kind is RuleEffectKind.GRANT_ABILITY
+    assert parameter_payload(effect.parameters) == {
+        "ability": "Feel No Pain",
+        "attack_condition": "psychic_attack",
+        "threshold": 3,
+    }
+    assert catalog_rule_ir_consumers_for_rule(rule) == (CATALOG_IR_FEEL_NO_PAIN_SOURCE_CONSUMER_ID,)
+
+    request = _request(review, H, paid=True, attach=True)
+    (price,) = (row for row in request.unit_points if row.unit_selection_id == "u2")
+    assert price.points == 75
+    army = review.muster(request)
+    assert army.roster_legality_report.is_legal
+    assert len(army.attached_units) == 1
+    for current in (army, ArmyDefinition.from_payload(army.to_payload())):
+        hounds = current.source_unit_by_id("we:u2")
+        lord = current.source_unit_by_id("we:u1")
+        assert lord.faction_keywords == hounds.faction_keywords == (BL,)
+        assert collar in hounds.datasheet_abilities
+        ids = hounds.own_model_ids()
+        assert len(ids) == 5
+        (gore,) = (m for m in hounds.own_models if m.model_profile_id == H + ":gore-hound")
+        for present in (ids, tuple(mid for mid in ids if mid != gore.model_instance_id)):
+            assert current_wargear_bearer_model_ids(
+                unit=hounds, current_model_instance_ids=present, wargear_id=gear
+            ) == tuple(sorted(present))
+        assert (
+            current_wargear_bearer_model_ids(
+                unit=lord, current_model_instance_ids=lord.own_model_ids(), wargear_id=gear
+            )
+            == ()
+        )

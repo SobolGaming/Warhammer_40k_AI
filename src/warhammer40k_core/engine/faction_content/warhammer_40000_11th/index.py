@@ -74,11 +74,24 @@ def candidate_runtime_content(
         source_package_id
         == mfm_2026_12.faction_package().source_catalog.package_id.stable_identity()
     ):
-        from .chaos_daemons import discordant_disruption, epidemius, harmonic_alignment
+        from .chaos_daemons import (
+            beast_handler,
+            discordant_disruption,
+            epidemius,
+            harmonic_alignment,
+            sorcerous_syphon,
+            tormentbringer,
+        )
 
         contributions = _december_daemons(contributions)
+        if beast_handler.DATASHEET in selected_datasheet_ids:
+            contributions = (*contributions, beast_handler.runtime_contribution())
+        if sorcerous_syphon.DATASHEET in selected_datasheet_ids:
+            contributions = (*contributions, sorcerous_syphon.runtime_contribution())
         if epidemius.DATASHEET in selected_datasheet_ids:
             contributions = (*contributions, epidemius.runtime_contribution())
+        if tormentbringer.DATASHEET in selected_datasheet_ids:
+            contributions = (*contributions, tormentbringer.runtime_contribution())
         if discordant_disruption.DATASHEET in selected_datasheet_ids:
             contributions = (*contributions, discordant_disruption.runtime_contribution())
         if harmonic_alignment.DATASHEET in selected_datasheet_ids:

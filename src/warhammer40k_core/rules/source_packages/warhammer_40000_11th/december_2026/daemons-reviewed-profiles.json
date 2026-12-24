@@ -7023,6 +7023,435 @@
             "source_wargear_id": null,
             "support": "descriptor_only",
             "timing_tags": []
+          },
+          {
+            "ability_id": "000002584:split",
+            "effect_description": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit.",
+            "name": "Split",
+            "parameter_tokens": [],
+            "rule_ir_diagnostics": [],
+            "rule_ir_payload": {
+              "clauses": [
+                {
+                  "clause_id": "000002584-split-blue-into-brimstone",
+                  "conditions": [
+                    {
+                      "kind": "target_constraint",
+                      "parameters": [
+                        {
+                          "key": "source_rules_unit_not_destroyed",
+                          "value": true
+                        }
+                      ],
+                      "source_span": {
+                        "end": 337,
+                        "start": 0,
+                        "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                      }
+                    },
+                    {
+                      "kind": "dice_roll_gate",
+                      "parameters": [
+                        {
+                          "key": "roll_expression",
+                          "value": "D6"
+                        },
+                        {
+                          "key": "success_threshold",
+                          "value": 4
+                        }
+                      ],
+                      "source_span": {
+                        "end": 337,
+                        "start": 0,
+                        "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                      }
+                    }
+                  ],
+                  "diagnostics": [],
+                  "duration": {
+                    "kind": "immediate",
+                    "parameters": [],
+                    "source_span": {
+                      "end": 337,
+                      "start": 0,
+                      "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                    }
+                  },
+                  "effects": [
+                    {
+                      "kind": "materialize_models",
+                      "parameters": [
+                        {
+                          "key": "destroyed_model_profile_ids",
+                          "value": [
+                            "000002584:blue-horror-brimstone-horror"
+                          ]
+                        },
+                        {
+                          "key": "placement_trigger_kind",
+                          "value": "model_placed_on_battlefield"
+                        },
+                        {
+                          "key": "required_materialization_descriptor_id",
+                          "value": "horror-materialization:blue-horror"
+                        },
+                        {
+                          "key": "result_base_size_datasheet_id",
+                          "value": "000002583"
+                        },
+                        {
+                          "key": "result_count",
+                          "value": 1
+                        },
+                        {
+                          "key": "result_materialization_descriptor_id",
+                          "value": "horror-materialization:brimstone-horror"
+                        },
+                        {
+                          "key": "result_model_name",
+                          "value": "Brimstone Horror"
+                        },
+                        {
+                          "key": "result_model_profile_id",
+                          "value": "000002584:blue-horror-brimstone-horror"
+                        },
+                        {
+                          "key": "result_wargear_ids",
+                          "value": [
+                            "000002583:coruscating-yellow-flames",
+                            "000002583:yellow-claws"
+                          ]
+                        }
+                      ],
+                      "source_span": {
+                        "end": 337,
+                        "start": 0,
+                        "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                      }
+                    }
+                  ],
+                  "source_span": {
+                    "end": 337,
+                    "start": 0,
+                    "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                  },
+                  "target": {
+                    "kind": "this_unit",
+                    "parameters": [],
+                    "source_span": {
+                      "end": 337,
+                      "start": 0,
+                      "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                    }
+                  },
+                  "template_id": null,
+                  "trigger": {
+                    "kind": "model_destroyed",
+                    "parameters": [
+                      {
+                        "key": "destruction_source_kinds",
+                        "value": [
+                          "attack",
+                          "hazardous"
+                        ]
+                      },
+                      {
+                        "key": "timing_window",
+                        "value": "after_attacking_unit_finished_attacks"
+                      }
+                    ],
+                    "source_span": {
+                      "end": 337,
+                      "start": 0,
+                      "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                    }
+                  },
+                  "unsupported_reason": null
+                },
+                {
+                  "clause_id": "000002584-split-pink-into-blue",
+                  "conditions": [
+                    {
+                      "kind": "target_constraint",
+                      "parameters": [
+                        {
+                          "key": "source_rules_unit_not_destroyed",
+                          "value": true
+                        }
+                      ],
+                      "source_span": {
+                        "end": 337,
+                        "start": 0,
+                        "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                      }
+                    },
+                    {
+                      "kind": "dice_roll_gate",
+                      "parameters": [
+                        {
+                          "key": "roll_expression",
+                          "value": "D6"
+                        },
+                        {
+                          "key": "success_threshold",
+                          "value": 4
+                        }
+                      ],
+                      "source_span": {
+                        "end": 337,
+                        "start": 0,
+                        "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                      }
+                    }
+                  ],
+                  "diagnostics": [],
+                  "duration": {
+                    "kind": "immediate",
+                    "parameters": [],
+                    "source_span": {
+                      "end": 337,
+                      "start": 0,
+                      "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                    }
+                  },
+                  "effects": [
+                    {
+                      "kind": "materialize_models",
+                      "parameters": [
+                        {
+                          "key": "destroyed_model_profile_ids",
+                          "value": [
+                            "000002584:pink-horror"
+                          ]
+                        },
+                        {
+                          "key": "placement_trigger_kind",
+                          "value": "model_placed_on_battlefield"
+                        },
+                        {
+                          "key": "result_base_size_datasheet_id",
+                          "value": "000002583"
+                        },
+                        {
+                          "key": "result_count",
+                          "value": 2
+                        },
+                        {
+                          "key": "result_materialization_descriptor_id",
+                          "value": "horror-materialization:blue-horror"
+                        },
+                        {
+                          "key": "result_model_name",
+                          "value": "Blue Horror"
+                        },
+                        {
+                          "key": "result_model_profile_id",
+                          "value": "000002584:blue-horror-brimstone-horror"
+                        },
+                        {
+                          "key": "result_wargear_ids",
+                          "value": [
+                            "000002583:coruscating-blue-flames",
+                            "000002583:blue-claws"
+                          ]
+                        }
+                      ],
+                      "source_span": {
+                        "end": 337,
+                        "start": 0,
+                        "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                      }
+                    }
+                  ],
+                  "source_span": {
+                    "end": 337,
+                    "start": 0,
+                    "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                  },
+                  "target": {
+                    "kind": "this_unit",
+                    "parameters": [],
+                    "source_span": {
+                      "end": 337,
+                      "start": 0,
+                      "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                    }
+                  },
+                  "template_id": null,
+                  "trigger": {
+                    "kind": "model_destroyed",
+                    "parameters": [
+                      {
+                        "key": "destruction_source_kinds",
+                        "value": [
+                          "attack",
+                          "hazardous"
+                        ]
+                      },
+                      {
+                        "key": "timing_window",
+                        "value": "after_attacking_unit_finished_attacks"
+                      }
+                    ],
+                    "source_span": {
+                      "end": 337,
+                      "start": 0,
+                      "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit."
+                    }
+                  },
+                  "unsupported_reason": null
+                }
+              ],
+              "diagnostics": [],
+              "ir_hash": "9861ba80637471cc9688e7928af6fef7c0edbe88414c1a217d21b1c9ddf0733d",
+              "normalized_text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR, add two BLUE HORROR models to this unit, and if it was a BLUE HORROR, add one BRIMSTONE HORROR model to this unit.",
+              "parser_version": "manual-source-backed-rule-ir:v1",
+              "rule_id": "phase17k:chaos-daemons:datasheet:000002584:5",
+              "schema_version": "phase17c-rule-ir-v1",
+              "source_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:split"
+            },
+            "source_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:split",
+            "source_kind": "datasheet",
+            "source_wargear_id": null,
+            "support": "generic_rule_ir",
+            "timing_tags": []
+          },
+          {
+            "ability_id": "000002584:horrors-datasheet-handoff",
+            "effect_description": "If, at any point, this unit contains no PINK HORROR models, use the BLUE HORRORS datasheet for this unit.\n\nDesigner’s Note: While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit.",
+            "name": "Horrors Are Pink. Horrors Are Blue. Where Once There Was One, Now There Are Two.",
+            "parameter_tokens": [],
+            "rule_ir_diagnostics": [],
+            "rule_ir_payload": {
+              "clauses": [
+                {
+                  "clause_id": "000002584-handoff-to-000002583",
+                  "conditions": [
+                    {
+                      "kind": "target_constraint",
+                      "parameters": [
+                        {
+                          "key": "required_absent_model_profile_ids",
+                          "value": [
+                            "000002584:pink-horror"
+                          ]
+                        }
+                      ],
+                      "source_span": {
+                        "end": 294,
+                        "start": 0,
+                        "text": "If, at any point, this unit contains no PINK HORROR models, use the BLUE HORRORS datasheet for this unit.\n\nDesigner’s Note: While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit."
+                      }
+                    }
+                  ],
+                  "diagnostics": [],
+                  "duration": {
+                    "kind": "permanent",
+                    "parameters": [],
+                    "source_span": {
+                      "end": 294,
+                      "start": 0,
+                      "text": "If, at any point, this unit contains no PINK HORROR models, use the BLUE HORRORS datasheet for this unit.\n\nDesigner’s Note: While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit."
+                    }
+                  },
+                  "effects": [
+                    {
+                      "kind": "replace_unit_datasheet",
+                      "parameters": [
+                        {
+                          "key": "pruned_model_profile_ids",
+                          "value": [
+                            "000002584:pink-horror"
+                          ]
+                        },
+                        {
+                          "key": "replacement_datasheet_id",
+                          "value": "000002583"
+                        },
+                        {
+                          "key": "replacement_model_profile_id",
+                          "value": "000002583:blue-horrors"
+                        },
+                        {
+                          "key": "replacement_model_variant_1_materialization_descriptor_id",
+                          "value": "horror-materialization:blue-horror"
+                        },
+                        {
+                          "key": "replacement_model_variant_1_wargear_ids",
+                          "value": [
+                            "000002583:coruscating-blue-flames",
+                            "000002583:blue-claws"
+                          ]
+                        },
+                        {
+                          "key": "replacement_model_variant_2_materialization_descriptor_id",
+                          "value": "horror-materialization:brimstone-horror"
+                        },
+                        {
+                          "key": "replacement_model_variant_2_wargear_ids",
+                          "value": [
+                            "000002583:coruscating-yellow-flames",
+                            "000002583:yellow-claws"
+                          ]
+                        },
+                        {
+                          "key": "replacement_model_variant_count",
+                          "value": 2
+                        }
+                      ],
+                      "source_span": {
+                        "end": 294,
+                        "start": 0,
+                        "text": "If, at any point, this unit contains no PINK HORROR models, use the BLUE HORRORS datasheet for this unit.\n\nDesigner’s Note: While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit."
+                      }
+                    }
+                  ],
+                  "source_span": {
+                    "end": 294,
+                    "start": 0,
+                    "text": "If, at any point, this unit contains no PINK HORROR models, use the BLUE HORRORS datasheet for this unit.\n\nDesigner’s Note: While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit."
+                  },
+                  "target": {
+                    "kind": "this_unit",
+                    "parameters": [],
+                    "source_span": {
+                      "end": 294,
+                      "start": 0,
+                      "text": "If, at any point, this unit contains no PINK HORROR models, use the BLUE HORRORS datasheet for this unit.\n\nDesigner’s Note: While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit."
+                    }
+                  },
+                  "template_id": null,
+                  "trigger": {
+                    "kind": "model_destroyed",
+                    "parameters": [
+                      {
+                        "key": "timing_window",
+                        "value": "after_model_state_changed"
+                      }
+                    ],
+                    "source_span": {
+                      "end": 294,
+                      "start": 0,
+                      "text": "If, at any point, this unit contains no PINK HORROR models, use the BLUE HORRORS datasheet for this unit.\n\nDesigner’s Note: While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit."
+                    }
+                  },
+                  "unsupported_reason": null
+                }
+              ],
+              "diagnostics": [],
+              "ir_hash": "6dde1bac57cbdbbd7c422d18ffdffefee8cc40d315ae2ac1a38003f0b4279bb8",
+              "normalized_text": "If, at any point, this unit contains no PINK HORROR models, use the BLUE HORRORS datasheet for this unit.\n\nDesigner’s Note: While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit.",
+              "parser_version": "manual-source-backed-rule-ir:v1",
+              "rule_id": "phase17k:chaos-daemons:datasheet:000002584:6",
+              "schema_version": "phase17c-rule-ir-v1",
+              "source_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:horrors-datasheet-handoff"
+            },
+            "source_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:horrors-datasheet-handoff",
+            "source_kind": "datasheet",
+            "source_wargear_id": null,
+            "support": "generic_rule_ir",
+            "timing_tags": []
           }
         ],
         "attachment_eligibilities": [],
@@ -7136,6 +7565,95 @@
             "name": "Pink Horror",
             "requires_geometry_record": true,
             "source_ids": [
+              "40k-app:v1008:chaos-daemons:pink-horrors"
+            ]
+          },
+          {
+            "base_size": {
+              "diameter_mm": 25.0,
+              "kind": "circular",
+              "length_mm": null,
+              "width_mm": null
+            },
+            "characteristics": [
+              {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "ballistic_skill",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "source_dash"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "invulnerable_save",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 8,
+                "characteristic": "leadership",
+                "final": 8,
+                "raw": 8,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 6,
+                "characteristic": "movement",
+                "final": 6,
+                "raw": 6,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 1,
+                "characteristic": "objective_control",
+                "final": 1,
+                "raw": 1,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 7,
+                "characteristic": "save",
+                "final": 7,
+                "raw": 7,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "toughness",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "weapon_skill",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "source_dash"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 1,
+                "characteristic": "wounds",
+                "final": 1,
+                "raw": 1,
+                "value_kind": "numeric"
+              }
+            ],
+            "model_profile_id": "000002584:blue-horror-brimstone-horror",
+            "name": "Blue Horror / Brimstone Horror",
+            "requires_geometry_record": true,
+            "source_ids": [
+              "40k-app:v1008:chaos-daemons:blue-horrors",
               "40k-app:v1008:chaos-daemons:pink-horrors"
             ]
           }
@@ -7262,6 +7780,91 @@
           "40k-app:v1008:chaos-daemons:pink-horrors",
           "gw-11e-warhammer-event-companion-2026-12:base-size:page-65-chaos-daemons-pink-horrors",
           "owner-estimate:2026-12-13:pink-horrors:height"
+        ],
+        "support_base": null,
+        "z_offset": null
+      },
+      "materialization_geometry": {
+        "evidence": [
+          {
+            "canonical_dimensions": {
+              "diameter": 0.984251968503937
+            },
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "document_reference": "Event Companion, December 2026, page 65",
+            "evidence_id": "000002584:blue-horror-brimstone-horror:footprint",
+            "evidence_kind": "official_base_size",
+            "measurement_kind": "footprint",
+            "origin": "footprint_center_table_surface",
+            "reviewer_status": "accepted",
+            "source_dimensions": {
+              "diameter": 25.0
+            },
+            "source_id": "gw-11e-warhammer-event-companion-2026-12:base-size:page-65-chaos-daemons-blue-horrors",
+            "source_units": "millimeters",
+            "url": "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf"
+          },
+          {
+            "canonical_dimensions": {
+              "height": 1.1811023622047245
+            },
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "document_reference": "tests/factions/chaos_daemons/integration/fixtures/changecaster.json",
+            "evidence_id": "000002584:blue-horror-brimstone-horror:height",
+            "evidence_kind": "unverified_estimate",
+            "measurement_kind": "height",
+            "origin": "footprint_center_table_surface",
+            "reviewer_status": "provisional_estimate",
+            "source_dimensions": {
+              "height": 30.0
+            },
+            "source_id": "fixture:blue-horrors:height-estimate",
+            "source_units": "millimeters",
+            "url": null
+          }
+        ],
+        "footprint": {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "000002584:blue-horror-brimstone-horror:footprint",
+          "footprint_id": "000002584:blue-horror-brimstone-horror:footprint",
+          "footprint_kind": "circular",
+          "origin": "footprint_center_table_surface",
+          "parts": [
+            {
+              "canonical_units": "inches",
+              "coordinate_frame": "model_centered_z_up",
+              "evidence_id": "000002584:blue-horror-brimstone-horror:footprint",
+              "footprint_kind": "circular",
+              "offset_x_inches": 0.0,
+              "offset_y_inches": 0.0,
+              "origin": "footprint_center_table_surface",
+              "part_id": "base",
+              "radius_x_inches": 0.4921259842519685,
+              "radius_y_inches": 0.4921259842519685,
+              "source_units": "millimeters"
+            }
+          ],
+          "source_units": "millimeters"
+        },
+        "height": {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "000002584:blue-horror-brimstone-horror:height",
+          "height_inches": 1.1811023622047245,
+          "origin": "footprint_center_table_surface",
+          "source_units": "millimeters"
+        },
+        "model_geometry_id": "000002584:blue-horror-brimstone-horror",
+        "model_profile_id": "000002584:blue-horror-brimstone-horror",
+        "rules_footprint_policy": "use_footprint",
+        "source_ids": [
+          "40k-app:v1008:chaos-daemons:blue-horrors",
+          "40k-app:v1008:chaos-daemons:pink-horrors",
+          "fixture:blue-horrors:height-estimate",
+          "gw-11e-warhammer-event-companion-2026-12:base-size:page-65-chaos-daemons-blue-horrors"
         ],
         "support_base": null,
         "z_offset": null

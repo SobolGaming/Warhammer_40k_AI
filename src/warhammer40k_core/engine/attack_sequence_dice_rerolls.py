@@ -5,6 +5,7 @@ from __future__ import annotations
 from warhammer40k_core.core.keyword_membership import keyword_inventory_contains
 
 from warhammer40k_core.core.attributes import Characteristic
+from warhammer40k_core.engine.catalog_leading_wounds import leading_wound_sources
 from warhammer40k_core.engine.intrinsic_attack_rerolls import intrinsic_wound_reroll_contexts
 from warhammer40k_core.engine.attack_modifier_evaluation import (
     WoundModifierEvaluation,
@@ -451,6 +452,15 @@ def _roll_hit_and_wound(
                     pool=pool,
                     source_phase=attack_sequence.source_phase,
                     target_keywords=target_keywords,
+                ),
+                successful_only=tuple(
+                    value
+                    for _, value in leading_wound_sources(
+                        state=state,
+                        attacker_model_id=pool.attacker_model_instance_id,
+                        profile=pool.weapon_profile,
+                        ability_indexes=runtime_modifier_registry.modifier_permission_indexes,
+                    )
                 ),
                 wound_modifier=wound_evaluation.modifier,
             )

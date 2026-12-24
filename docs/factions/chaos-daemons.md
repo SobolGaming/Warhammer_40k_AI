@@ -42,10 +42,8 @@ The [Infernal Enrapturess](https://www.40k.app/1008/factions/chaos-daemons/units
 
 [Infected Outbreak](https://www.40k.app/1008/factions/chaos-daemons/units/plaguebearers) follows v1008 over pack page 78. Plaguebearers secure a controlled marker in range at the end of their Command phase. They retain it on a tie and lose it only when the opponent has greater control at the end of a phase.
 
-- The Changeling — Formless Horror
 - Fluxmaster — Altered Reality
 - Horticulous Slimux — Seed the Garden of Nurgle
-- Blue Horrors — Exploding Horrors
 
 ### Shadow Legion allies
 

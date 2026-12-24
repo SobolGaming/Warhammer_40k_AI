@@ -14,6 +14,7 @@ from warhammer40k_core.rules.rule_ir import (
     RuleTriggerKind,
     parameter_payload,
 )
+from warhammer40k_core.rules.rule_template_ids import REROLL_PERMISSION_TEMPLATE_ID
 
 ALLOCATED_ATTACK_DAMAGE_MODIFIER_TEMPLATE_ID = (
     "phase17c:allocated-attack-damage-characteristic-modifier"
@@ -199,7 +200,41 @@ CatalogDatasheetRuntimeDescriptor = (
 
 
 def clause_uses_exact_datasheet_runtime_template(clause: RuleClause) -> bool:
-    return clause.template_id in EXACT_DATASHEET_RUNTIME_TEMPLATE_IDS
+    return (
+        clause.template_id in EXACT_DATASHEET_RUNTIME_TEMPLATE_IDS
+        or _uses_model_melee_keyword_rerolls(clause)
+    )
+
+
+def _uses_model_melee_keyword_rerolls(clause: RuleClause) -> bool:
+    # Keep the phase17c quarry and movement templates outside this exact shape.
+    if clause.template_id != REROLL_PERMISSION_TEMPLATE_ID:
+        return False
+    trigger = parameter_payload(clause.trigger.parameters) if clause.trigger else {}
+    return trigger == _MODEL_MELEE_TRIGGER or (
+        clause.target is not None
+        and clause.target.kind is RuleTargetKind.THIS_MODEL
+        and any(
+            c.kind is RuleConditionKind.TARGET_CONSTRAINT
+            and parameter_payload(c.parameters) == _MODEL_MELEE_CONSTRAINT
+            for c in clause.conditions
+        )
+        and any(c.kind is RuleConditionKind.KEYWORD_GATE for c in clause.conditions)
+        and len(clause.effects) == 2
+    )
+
+
+_MODEL_MELEE_TRIGGER = {
+    "actor": "this_model",
+    "attack_kind": "melee",
+    "roll_types": ("hit", "wound"),
+    "timing_window": "attack_sequence.roll",
+}
+_MODEL_MELEE_CONSTRAINT = {
+    "relationship": "this_model_makes_attack",
+    "attack_kind": "melee",
+    "gate_subject": "attack_target",
+}
 
 
 def exact_datasheet_runtime_descriptor_for_clause(
@@ -227,7 +262,7 @@ def exact_datasheet_runtime_descriptor_for_clause(
         CONDITIONAL_MELEE_INVULNERABLE_SAVE_TEMPLATE_ID,
     }:
         return conditional_invulnerable_save_descriptor_for_clause(clause)
-    if clause.template_id in {
+    if _uses_model_melee_keyword_rerolls(clause) or clause.template_id in {
         CONDITIONAL_RANGED_ATTACK_FULL_REROLLS_TEMPLATE_ID,
         CONDITIONAL_TARGET_KEYWORD_ATTACK_REROLLS_TEMPLATE_ID,
     }:
@@ -649,6 +684,8 @@ def charged_melee_weapon_characteristic_aura_descriptor_for_clause(
 def conditional_attack_reroll_descriptor_for_clause(
     clause: RuleClause,
 ) -> CatalogConditionalAttackRerollDescriptor | None:
+    if clause.template_id == REROLL_PERMISSION_TEMPLATE_ID:
+        return _model_melee_keyword_rerolls(clause)
     if clause.template_id == CONDITIONAL_TARGET_KEYWORD_ATTACK_REROLLS_TEMPLATE_ID:
         return _conditional_target_keyword_attack_reroll_descriptor_for_clause(clause)
     if (
@@ -701,6 +738,45 @@ def conditional_attack_reroll_descriptor_for_clause(
         required_target_keywords=("MONSTER", "VEHICLE"),
         roll_types=tuple(effect_roll_types),
         source_scope="this_unit",
+    )
+
+
+def _model_melee_keyword_rerolls(
+    clause: RuleClause,
+) -> CatalogConditionalAttackRerollDescriptor | None:
+    if (
+        not clause.is_supported
+        or clause.trigger is None
+        or clause.trigger.kind is not RuleTriggerKind.DICE_ROLL
+        or parameter_payload(clause.trigger.parameters) != _MODEL_MELEE_TRIGGER
+        or clause.target is None
+        or clause.target.kind is not RuleTargetKind.THIS_MODEL
+        or clause.target.parameters
+        or clause.duration is not None
+        or len(clause.conditions) != 2
+        or len(clause.effects) != 2
+    ):
+        return None
+    keyword, constraint = clause.conditions
+    if (
+        keyword.kind is not RuleConditionKind.KEYWORD_GATE
+        or parameter_payload(keyword.parameters)
+        != {"gate_subject": "attack_target", "required_keyword_any": ("CHARACTER",)}
+        or constraint.kind is not RuleConditionKind.TARGET_CONSTRAINT
+        or parameter_payload(constraint.parameters) != _MODEL_MELEE_CONSTRAINT
+        or any(
+            effect.kind is not RuleEffectKind.REROLL_PERMISSION
+            or parameter_payload(effect.parameters) != {"roll_type": roll}
+            for effect, roll in zip(clause.effects, ("hit", "wound"), strict=True)
+        )
+    ):
+        return None
+    return CatalogConditionalAttackRerollDescriptor(
+        attack_kind="melee",
+        phase=None,
+        required_target_keywords=("CHARACTER",),
+        roll_types=("hit_roll", "wound_roll"),
+        source_scope="this_model",
     )
 
 

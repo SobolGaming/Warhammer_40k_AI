@@ -140,10 +140,14 @@ def validate_firing_deck_restrictions(
         if effect.effect_id in expected:
             raise GameLifecycleError("Firing Deck history repeats a declaration.")
         expected[effect.effect_id] = effect
+    from warhammer40k_core.engine.attack_target_battle_shock import uncommitted_intents
+
+    suspended = uncommitted_intents(event_records)
     if completed_declarations != {
         row.result.result_id
         for row in decision_records
         if row.request.decision_type == "submit_shooting_declaration"
+        and row.request.request_id not in suspended
     }:
         raise GameLifecycleError("Firing Deck declaration completion history is incomplete.")
     from warhammer40k_core.engine.shooting_without_attacks import validate_no_attack_completions

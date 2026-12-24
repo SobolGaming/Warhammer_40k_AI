@@ -12,6 +12,7 @@ from warhammer40k_core.engine.mission_terrain import (
     mission_logical_terrain_areas,
     model_intersects_logical_terrain_area,
 )
+from warhammer40k_core.engine.model_ownership_history import component_model_history
 from warhammer40k_core.engine.objective_geometry import (
     ObjectiveGeometry,
     measure_model_to_objective,
@@ -93,6 +94,7 @@ def build_primary_rules_unit_membership_from_model_placements(
             )
         component_units.append(authoritative[1])
     return _build_membership(
+        state=state,
         rules_unit_instance_id=validated_rules_unit_id,
         owner_player_id=validated_owner_id,
         component_units=tuple(component_units),
@@ -104,6 +106,7 @@ def build_primary_rules_unit_membership_from_model_placements(
 
 def _build_membership(
     *,
+    state: GameState,
     rules_unit_instance_id: str,
     owner_player_id: str,
     component_units: tuple[UnitInstance, ...],
@@ -114,7 +117,7 @@ def _build_membership(
     component_memberships: list[PrimaryComponentTurnStartMembership] = []
     for unit in component_units:
         geometry_models_by_id: dict[str, GeometryModel] = {}
-        for model in unit.own_models:
+        for model in component_model_history(state, unit):
             placement = placements_by_id.get(model.model_instance_id)
             if placement is None:
                 continue

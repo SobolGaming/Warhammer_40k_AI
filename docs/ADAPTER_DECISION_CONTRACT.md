@@ -906,6 +906,29 @@ attacks. Target selection is mandatory and costs no CP. The target takes a
 Leadership test and suffers D3 mortal wounds on failure. Save and replay
 retain the original request and its selected target.
 
+Contract 49.6.0 adds the parameterized `submit_fight_model_sacrifice`
+decision on selection to fight, before attacks. Its flat request and
+submission variant use `fight_model_sacrifice`. The acting player receives
+the game, round, active player, source rule, phase, unit, activation request
+and result IDs, `success_threshold`, `eligible_target_unit_instance_ids` and
+`eligible_model_instance_ids`. The selection bounds count models, from
+zero to the number offered. A target is required exactly when selecting models.
+
+Submit exactly `proposal_kind`, `proposal_request_id` (the current request
+ID in the submitting viewer's projection), `target_unit_instance_id` and
+`model_instance_ids`. Decline with a null target and an empty list.
+Otherwise choose one offered enemy and an ordered nonempty list of distinct
+offered models. The engine revalidates ownership, activation, physical
+engagement of the units and living model eligibility before accepting any
+part of the commitment. Invalid proposals leave the offer intact.
+
+For Exploding Horrors the acting Blue Horrors unit can commit its living
+Brimstone Horrors. For each selected model in order the engine rolls one
+D6. On 4+ it destroys that model and the chosen enemy suffers one mortal
+wound from the ability. The defender resolves any required allocation or
+prevention before the next model. Restoration and replay retain the entire
+commitment, roll identities and progress through each interruption.
+
 Every external request or response declares its payload-family version. The
 reference server currently requires:
 
@@ -1197,6 +1220,18 @@ and then the issued placement proposal through the ordinary decision
 interfaces. The engine authenticates the window against the accepted ingress
 and rechecks the placement with the existing physical and reserve rules.
 
+An accepted reinforcement arrival records the applicable placement conditions in
+`ingress_placement_restrictions`. When a region includes terrain, its
+`logical_terrain_area_ids` are sorted, unique mission area identifiers. This field
+is omitted for a region without terrain. The identifiers refer to the areas
+granted at arrival. The engine resolves every physical member from the mission
+and checks every model base against the union with eligible zones, including
+for passengers inheriting the restriction on Rapid Disembark. Clients do not
+supply terrain geometry or select these identifiers.
+An `arrival_terrain_area_established` event records the owner and source effect.
+The engine retains a pre-ingress checkpoint for subsequent reserve placement
+requests by that owner and reconstructs the accepted conditions on restore.
+
 Normal Move, Advance, Fall Back, and Remain Stationary retain that canonical
 identity through validation, state, completion events, replay, and adapter
 projection. For an attached rules unit, one movement proposal witness covers
@@ -1261,6 +1296,25 @@ chain closes. Restore and replay authenticate the provider claim and every paren
 before resumption. Once the outcome closes, the engine validates the retained rules-unit identity:
 a surviving placed Attached Unit may receive the ordinary Embark choice, while a destroyed or
 otherwise absent unit completes its activation without a stale Embark request.
+
+When a protected model requires a test before attack targeting, a validated Shooting or
+melee declaration, including a reactive shot or an attack target replacement, records the
+attacker’s targeting intent. This record alone does not spend weapons, resolve attack counts,
+commit pools or apply Firing Deck restrictions. The ordinary Battle-shock batch targets the
+attacking rules unit once for the selected bearer. Any required dice and outcome decisions
+use the existing requests. An already Battle-shocked unit must still test. A passing result
+does not remove an existing Battle-shocked state.
+
+The public `attack_target_test_resolved` event records the batch, test event, source, original
+request and result IDs, attacker, protected unit and physical model, pass flag and any resulting
+phase restriction. The batch completes before `attack_target_test_continued` links that outcome
+to the original intent. A pass applies that declaration once. A failure forbids that attacker
+from targeting the protected model through the end of the current phase, including the parent
+phase of a reaction. The existing declaration request uses a fresh ID and current legal targets
+when reselection is possible. A selection without legal attacks completes without a volley.
+Replacement requests preserve existing attack budgets and prior weapon use. Neither a failed
+nor an interrupted intent is an accepted declaration. No additional client submission type or
+viewer permission is introduced.
 
 Catalog selected-target Battle-shock tests use the Order 36 batch contract. Post-shoot,
 Shooting-start, and Fight-start selections finish their own remaining clauses before newly
@@ -2240,6 +2294,7 @@ Phase 12C source-backed Core Stratagems are adapter-visible through these handle
 - Grouped paid rerolls use the parameterized decision `submit_dice_reroll_components`. The proposal kind `dice_reroll_components` carries a sorted, duplicate-free `selected_indices` array chosen from the pending request's eligible dice. An empty array declines. The engine validates current roll authority, actor, eligibility and balance before applying the reroll. One accepted proposal rerolls the selected dice and transfers the cost once. Adapters use the recorded replacement roll and resulting resource transactions.
 
 - Source-backed attack reroll permissions use the existing finite `select_dice_reroll` request at the Hit, Wound, or random Damage roll boundary before Command Re-roll is considered. Aeldari Fire Dragons' Assured Destruction is one generic catalog consumer: in the owning Shooting phase, attacks made by current Fire Dragon models against a rules unit with `MONSTER` or `VEHICLE` expose whole-roll Hit, Wound, and Damage rerolls. The request carries the original roll state, active attack/pool identity, attacker model, target rules unit, catalog record/clause/source IDs, required target keywords, and source payload. `GameLifecycle.submit_decision(...)` revalidates phase, active attack identity, source model membership/aliveness, target identity/keywords, permission identity, roll state, and source payload before queue pop or reroll mutation. Decline is scoped to that roll. Adapters must not infer keywords, reroll a value locally, replace the recorded roll state, or bypass the attack-sequence resume path.
+- December World Eaters Master of Executions uses this same request for optional whole Hit and Wound rerolls. Only the bearer making melee attacks against a CHARACTER rules unit qualifies. Its attached bodyguards receive no such permission. Each decline leaves later rolls independent. The separate command-point consequence tests the destroyed model's keyword.
 - `select_dice_result_override`: finite `decline`/`use` options for a
   source-backed Hit or Wound result replacement. The request includes the roll
   ID/type and full roll state, attack sequence/context/pool indices, attacker
@@ -3669,6 +3724,20 @@ Phase 17G adds opt-in Shooting-start decisions for faction runtime content. Thes
 
 Phase 17G exposes the finite decision type `select_faction_rule_shooting_phase_start_option`. The pending request payload contains game ID, battle round, phase `shooting`, active player ID, player ID, faction ID, source rule ID, hook ID, effect kind or selection kind, and source-specific eligible option IDs. Current For the Greater Good mark options use the form `tau-empire:for-the-greater-good:observer:<observer_rules_unit_instance_id>:spotted:<spotted_unit_instance_id>`, plus `tau-empire:for-the-greater-good:done`. Current Cabal of Sorcerers options use the form `thousand-sons:cabal-of-sorcerers:model:<manifesting_model_instance_id>:ritual:<ritual_id>:target:<target_rules_unit_instance_id>:channel:<true|false>`, plus `thousand-sons:cabal-of-sorcerers:done`. Cabal option payloads include manifesting rules-unit, component-unit, and model IDs, target rules-unit and component IDs, ritual ID/name, warp charge, high-result threshold, target kind, and the `channel_the_warp` flag. Catalog named-weapon ability choice requests use `submission_kind: "select_catalog_named_weapon_ability_choice"` and include `catalog_record_id`, `ability_id`, `ability_name`, `source_rule_id`, `unit_instance_id`, `clause_id`, `selection_group_id`, `target_scope`, `weapon_names`, `target_model_instance_ids`, `available_named_weapon_ability_option_ids`, and `available_named_weapon_ability_choices`. Catalog option payloads repeat the request context and include `selected_named_weapon_ability_choice` with `option_id`, `selection_option_id`, `selection_option_index`, `selected_weapon_ability`, `keyword`, `ability_descriptor`, and `weapon_ability_value` when the ability is parameterized. Adapters must select one emitted option ID and must not invent weapon names, target model IDs, ability descriptors, or option IDs.
 
+December Chaos Daemons use this request for Mischief and Confusion and Horrible Fascination during the opponent’s Shooting phase. These requests identify the rule by hook, source and player IDs without a separate faction ID. The available choices are in `request.options`. The source owner chooses from issued `disrupt:<source_model_instance_id>:<target_unit_instance_id>` pairs. The option binds the physical source model, component and rules unit to an enemy rules unit visible within 12". Mischief and Confusion is mandatory when a pair exists. Horrible Fascination offers one army-wide choice across eligible PSYKER bearers and includes `decline`. The engine rolls once for the selected pair and records `shooting_disruption_resolved`. A 1 has no effect for Mischief and Confusion and inflicts D3 mortal wounds on the chosen Horrible Fascination bearer only, using normal Feel No Pain resolution. A 2–5 applies −1 to that enemy unit’s Hit rolls and a 6 prevents it from shooting. Both effects expire at the end of that Shooting phase.
+
+At the end of the owning Movement phase, Xirat’p’s Sorcerous Barrages uses
+one mandatory sequencing participant per eligible bearer. The player makes
+no target selection. At activation the engine takes the enemy rules units
+within 6" of that model in canonical unit ID order. It records one
+`movement_area_damage_rolled` and one `movement_area_damage_resolved` per
+target, including the occurrence, source, bearer, target snapshot and
+index, roll IDs, D6 value, mortal count and Psychic ability classification.
+The resolved event also carries the application or null on a 1. Existing
+mortal-wound allocation and prevention requests go to the defender.
+Resolving an interruption continues with the remaining targets. This
+ability creates no weapon declaration, attack pool or Hit or Wound roll.
+
 Accepted T'au mark options create an engine-owned `PersistingEffect` until the end of the Shooting phase with the Observer rules unit, its component unit IDs, whether it has the `MARKERLIGHT` keyword, and the Spotted enemy rules unit. The weapon profile modifier later treats eligible non-Observer For the Greater Good units as Guided only while targeting a Spotted unit, improves Ballistic Skill by 1 for that attack, and adds `[IGNORES COVER]` when the marking Observer had `MARKERLIGHT`. Adapters must not infer Observer eligibility, visibility, Markerlight status, Spotted uniqueness, Guided status, Ballistic Skill changes, or weapon keywords locally.
 
 Accepted catalog named-weapon choices create an engine-owned `PersistingEffect` until the end of the Shooting phase with `effect_kind: "catalog_named_weapon_ability_choice"`, the source catalog record/rule/clause IDs, the selected weapon ability keyword, optional parameter value, selected ability descriptor, named weapon list, target model IDs, and an internal `weapon_profile_ids_by_model` binding resolved from equipped catalog identities. Source selectors naming a Wargear family resolve all its profiles; an exact profile selector resolves only that profile. Unequipped matches do not qualify a bearer, and ambiguous equipped-family or exact-profile bindings fail closed. The weapon profile modifier consumes that effect only for the selected target model IDs, only in the Shooting phase, and only when the attacking profile ID appears in that model's binding. The finite request and option payloads above are unchanged; adapters neither supply nor infer the internal binding. `[SUSTAINED HITS D3]` is recorded as a structured `Sustained Hits` descriptor with value `"D3"`; the attack sequence rolls the D3 through the deterministic dice manager only when a critical hit actually triggers generated hits. Adapters must not locally add weapon keywords, roll the generated-hit D3, or infer named weapon eligibility from display text.
@@ -3963,6 +4032,20 @@ Required Phase 17G Stratagem-cost modifier tests:
 
 Catalog command-point gains do not introduce a separate adapter choice. Supported generic RuleIR currently covers a source model destroying an enemy keyword-gated unit and explicit owner-phase-start/end gains with no roll, a fixed D6-family threshold, or a Leadership test while the source model is alive and on the battlefield. The engine owns all rolls, CP cap enforcement, ledger mutation, and replay events. Every authoritative `model_destroyed` event carries `destroying_player_id`, nullable `source_rules_unit_instance_id`, nullable `attacking_unit_instance_id` and `attacking_model_instance_id`, plus the typed `destruction_provenance` described above. It also carries event-time `source_rules_unit_objective_proximity_witness` and `destroyed_rules_unit_objective_proximity_witness` values with canonical rules-unit identity, physical component IDs, and exact objective-marker/model witnesses. Attack provenance requires both attacking identities and uses the attacking rules-unit identity as the source identity. Non-attack provenance forbids attack identities; `source_rules_unit_instance_id` is populated only when the engine has an authoritative ability, Hazardous, or Deadly Demise source rules unit, and remains null otherwise. Destruction consumers must parse provenance before reading attack-only fields and must ignore unattributed non-attack destructions instead of inferring an attacker from the current phase or event family. Source and destroyed objective-proximity witnesses are public event-time battlefield facts after Declare Battle Formations is revealed, so player and administrator event streams receive identical typed evidence. This does not expose still-unrevealed Declare Battle Formations choices. Adapters must not award CP, roll a test, infer the attacker, alter the recorded proximity, or bypass the per-battle-round gain cap locally.
 
+A bearer can also gain a command point when its unit destroys a model with
+the required keyword. Resolve each attributed casualty once per active bearer.
+For attack casualties, wait until the attacking unit finishes its attacks.
+Other casualties use the ordinary model destruction window. These mandatory
+gains use the existing timing batch and command point cap. Optional Stratagems
+retain their own eligibility and decisions.
+
+For a model casualty, `catalog_ir_command_point_gain_resolved` identifies the
+`model_destroyed_event_id`, `destroyed_model_instance_id`, event-time
+`source_rules_unit_instance_id`, nullable `source_model_instance_id` and
+`bearer_model_instance_id`. The physical casualty can leave survivors, so this
+variant omits `destroyed_unit_instance_id`. Unit destruction payloads remain
+unchanged.
+
 ## Phase 17G Battle-Round Faction-Rule Decisions
 
 Phase 17G also adds opt-in battle-round start decisions for faction runtime content. These decisions are emitted only when the mustered army's faction runtime contribution registers a battle-round start hook for the player and the game is at the start of a battle round before the first player's Command phase proceeds. Current implemented hooks include World Eaters Blessings of Khorne, updated from the 11th Edition faction-pack `RULES UPDATES` section, Black Templars Templar Vows, which replace the Space Marines army rule for Black Templars armies, Chaos Knights Harbingers of Dread, and Adepta Sororitas Triumph of Saint Katherine Relics of the Matriarchs.
@@ -4165,6 +4248,15 @@ attack-sequence and roll-event IDs, catalog
 record/clause/source-rule identity, the physical owning unit and army IDs, the
 materialization descriptor ID, and the complete engine-instantiated model
 payloads and model IDs.
+
+Private game checkpoints record sorted `catalog_materialized_model_ids` after
+placement. A datasheet replacement also records `catalog_unit_predecessors`
+with the previous unit's profiles, geometry and starting wounds. These templates
+have zero remaining wounds and never join the live army. The engine authenticates
+them against the original muster and the ordered materialization and replacement
+events. Historical scoring uses the models and wounds at its recorded boundary.
+Both fields are omitted when empty and excluded from public state. They add no
+player choice or new event payload.
 
 Adapters answer with `PlacementProposalPayload`. The payload must preserve the
 pending request ID, proposal kind, source physical unit ID, and `split_unit`

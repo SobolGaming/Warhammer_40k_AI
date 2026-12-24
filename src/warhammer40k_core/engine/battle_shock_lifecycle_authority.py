@@ -196,6 +196,14 @@ def validate_loaded(
         runtime_content_bundle=runtime_content_bundle,
     )
     validate_active_batch(state=state, decisions=decisions, bundle=runtime_content_bundle)
+    from warhammer40k_core.engine.attack_target_battle_shock import validate_target_history
+
+    validate_target_history(
+        state,
+        decisions.records,
+        decisions.event_log.records,
+        runtime_content_bundle.battle_shock_hook_registry.bindings,
+    )
     from warhammer40k_core.engine.command_insane_bravery_authority import (
         validate_loaded_command_auto_pass_authority,
     )

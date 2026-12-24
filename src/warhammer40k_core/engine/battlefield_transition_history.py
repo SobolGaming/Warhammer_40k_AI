@@ -60,6 +60,52 @@ def authoritative_battlefield_transition_batch_or_none(
         raise GameLifecycleError("Battlefield transition batch is invalid.") from exc
 
 
+def validated_materialization_mirror_index(history: tuple[EventRecord, ...], index: int) -> int:
+    """Authenticate the adjacent placement receipt for one physical creation."""
+    if type(index) is not int or not 0 <= index < len(history):
+        raise GameLifecycleError("Catalog materialization source index is invalid.")
+    source = history[index]
+    mirror_index = index + 1
+    if mirror_index >= len(history):
+        raise GameLifecycleError("Catalog materialization placement mirror is missing.")
+    mirror = history[mirror_index]
+    payload, receipt = source.payload, mirror.payload
+    transition = authoritative_battlefield_transition_batch_or_none(event=source)
+    if (
+        source.event_type != "catalog_models_materialized"
+        or mirror.event_type != "battlefield_models_placed"
+        or not isinstance(payload, dict)
+        or not isinstance(receipt, dict)
+        or type(payload.get("battle_round")) is not int
+        or type(receipt.get("battle_round")) is not int
+        or receipt.get("source_event_id") != source.event_id
+        or receipt.get("placement_kind") != "split_unit"
+        or receipt.get("placement_trigger_kind") != "model_placed_on_battlefield"
+        or any(
+            key not in payload or key not in receipt or receipt[key] != payload[key]
+            for key in (
+                "game_id",
+                "battle_round",
+                "source_phase",
+                "action_phase",
+                "parent_battle_phase",
+                "source_rule_id",
+                "source_unit_instance_id",
+                "model_instance_ids",
+                "transition_batch",
+            )
+        )
+        or transition is None
+        or transition.removals
+        or transition.displacements
+        or not transition.placements
+        or [row.model_instance_id for row in transition.placements] != payload["model_instance_ids"]
+        or authoritative_battlefield_transition_batch_or_none(event=mirror) != transition
+    ):
+        raise GameLifecycleError("Catalog materialization placement mirror drift.")
+    return mirror_index
+
+
 def prior_fall_back_applied_transition_or_none(
     *,
     event_records: tuple[EventRecord, ...],
@@ -136,4 +182,5 @@ __all__ = (
     "authoritative_battlefield_transition_batch_or_none",
     "prior_fall_back_applied_transition_for_payload_or_none",
     "prior_fall_back_applied_transition_or_none",
+    "validated_materialization_mirror_index",
 )

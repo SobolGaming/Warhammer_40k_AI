@@ -64,6 +64,13 @@ def _advance_active_fight_activation(
     activation = fight_state.active_activation
     if activation is None:
         raise GameLifecycleError("Active fight activation advance requires selection.")
+    from warhammer40k_core.engine.fight_model_sacrifice import advance_sacrifice
+
+    sacrifice = advance_sacrifice(
+        state, decisions, handler.fight_unit_selected_grant_hooks, activation
+    )
+    if sacrifice is not None:
+        return sacrifice
     melee_rules_unit = active_fight_activation_rules_unit(
         state=state,
         activation=activation,

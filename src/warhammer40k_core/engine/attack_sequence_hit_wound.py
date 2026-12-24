@@ -2,6 +2,7 @@
 # pyright: reportUnusedImport=false
 from __future__ import annotations
 
+from warhammer40k_core.engine.catalog_leading_wounds import effective_threshold
 from warhammer40k_core.engine.stealth import ignores_cover_applies
 
 from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
@@ -344,6 +345,7 @@ def _roll_wound(
     attacker_player_id: str,
     attack_context_id: str,
     critical_threshold: CriticalRollThreshold,
+    successful_only: tuple[int, ...] = (),
     wound_modifier: int = 0,
 ) -> WoundRoll:
     strength = pool.weapon_profile.strength_for_interaction()
@@ -359,6 +361,9 @@ def _roll_wound(
     unmodified = roll_state.current_total
     capped_modifier = _cap_roll_modifier(wound_modifier)
     final_roll = bound_modified_roll(unmodified + capped_modifier)
+    critical_threshold = effective_threshold(
+        critical_threshold, successful_only, target=target_number, capped_modifier=capped_modifier
+    )
     critical = critical_threshold.matches(unmodified)
     return WoundRoll(
         strength=strength,

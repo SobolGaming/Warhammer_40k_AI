@@ -145,11 +145,18 @@ def _latest_target_selection(
     Use the authoritative decision history so restoration and repeated advances
     identify the same window without another mutable per-sequence counter.
     """
+    from warhammer40k_core.engine.attack_target_battle_shock import uncommitted_intents
+
+    pending_or_denied: set[str] | None = None
     for record in reversed(decisions.records):
         if record.request.decision_type != SELECT_TARGET_REPLACEMENT_DECISION_TYPE:
             continue
         context = TargetReplacementContext.from_payload(record.request.payload)
         if context.action_id != attack_sequence.sequence_id:
+            continue
+        if pending_or_denied is None:
+            pending_or_denied = uncommitted_intents(decisions.event_log.records)
+        if record.request.request_id in pending_or_denied:
             continue
         targets = replacement_selection(
             request=record.request, result=record.result, current=context

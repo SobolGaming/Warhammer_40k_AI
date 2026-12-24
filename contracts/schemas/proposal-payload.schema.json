@@ -50,9 +50,72 @@
     },
     {
       "$ref": "#/$defs/battle_round_quantity"
+    },
+    {
+      "$ref": "#/$defs/fight_model_sacrifice"
     }
   ],
   "$defs": {
+    "fight_model_sacrifice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proposal_kind": {
+          "type": "string",
+          "const": "fight_model_sacrifice"
+        },
+        "proposal_request_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "target_unit_instance_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model_instance_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+      "required": [
+        "proposal_kind",
+        "proposal_request_id",
+        "target_unit_instance_id",
+        "model_instance_ids"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "target_unit_instance_id": {
+              "type": "null"
+            },
+            "model_instance_ids": {
+              "type": "array",
+              "maxItems": 0
+            }
+          }
+        },
+        {
+          "properties": {
+            "target_unit_instance_id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "model_instance_ids": {
+              "type": "array",
+              "minItems": 1
+            }
+          }
+        }
+      ]
+    },
     "battle_round_quantity": {
       "additionalProperties": false,
       "properties": {

@@ -98,6 +98,7 @@ class TurnEndHookBinding:
         None
     )
     trigger_kind: TimingTriggerKind = TimingTriggerKind.END_TURN
+    history_validator: Callable[[GameState, DecisionController], None] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -114,6 +115,8 @@ class TurnEndHookBinding:
             raise GameLifecycleError("TurnEndHookBinding candidate_handler must be callable.")
         if self.request_handler is not None and not callable(self.request_handler):
             raise GameLifecycleError("TurnEndHookBinding request_handler must be callable.")
+        if self.history_validator is not None and not callable(self.history_validator):
+            raise GameLifecycleError("Turn-end history validator must be callable.")
         if self.result_handler is not None and not callable(self.result_handler):
             raise GameLifecycleError("TurnEndHookBinding result_handler must be callable.")
 
@@ -135,6 +138,29 @@ class TurnEndHookRegistry:
 
     def all_bindings(self) -> tuple[TurnEndHookBinding, ...]:
         return self.bindings
+
+    def validate_history(self, *, state: GameState, decisions: DecisionController) -> None:
+        from warhammer40k_core.engine.movement_end_area_damage import (
+            AREA_DAMAGE_EVENTS,
+            AREA_DAMAGE_HOOK_PREFIX,
+        )
+
+        area_sources = {
+            binding.source_id
+            for binding in self.bindings
+            if binding.history_validator is not None
+            and binding.hook_id == AREA_DAMAGE_HOOK_PREFIX + binding.source_id
+        }
+        for event in decisions.event_log.records:
+            if event.event_type in AREA_DAMAGE_EVENTS:
+                source = (
+                    event.payload.get("source_rule_id") if isinstance(event.payload, dict) else None
+                )
+                if not isinstance(source, str) or source not in area_sources:
+                    raise GameLifecycleError("Unregistered movement area damage source.")
+        for binding in self.bindings:
+            if binding.history_validator is not None:
+                binding.history_validator(state, decisions)
 
     def next_request_for(
         self, context: TurnEndRequestContext

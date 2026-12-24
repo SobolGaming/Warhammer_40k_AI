@@ -61,16 +61,20 @@ SOURCE = "faction-app:blood-legions:datasheet:skarbrand"
 GEAR = SHEET + ":slaughter-and-carnage"
 ATTACKER = "owner:skarbrand"
 TARGET = "opponent:warlord"
+LORD = "000004105"
+LORD_SOURCE = "faction-app:blood-legions:datasheet:bloodthirster"
 
 
 def _request(
-    catalog: ArmyCatalog, player: str, *, ally: bool, bloodletters: bool = False
+    catalog: ArmyCatalog, player: str, *, ally: bool, bloodletters: bool = False, lords: int = 0
 ) -> ArmyMusterRequest:
     units = {"warlord": "000002621"}
     if ally:
         units["skarbrand"] = SHEET
     if bloodletters:
         units["bloodletters"] = "000004106"
+    for index in range(lords):
+        units[f"lord-{index}"] = LORD
     choices = tuple(
         UnitMusterSelection(
             key,
@@ -109,12 +113,19 @@ def _request(
 
 
 def _checkpoint(
-    phase: BattlePhase, coords: dict[str, tuple[float, float]], *, bloodletters: bool = False
+    phase: BattlePhase,
+    coords: dict[str, tuple[float, float]],
+    *,
+    bloodletters: bool = False,
+    opposing_letters_only: bool = False,
+    lords: int = 0,
 ) -> tuple[GameLifecycle, GameConfig]:
     catalog, geometry = prices.roster_catalog("berzerkers", detachment_id="khorne-daemonkin")
     requests = (
-        _request(catalog, "owner", ally=True, bloodletters=bloodletters),
-        _request(catalog, "opponent", ally=False, bloodletters=bloodletters),
+        _request(catalog, "owner", ally=True, bloodletters=bloodletters, lords=lords),
+        _request(
+            catalog, "opponent", ally=False, bloodletters=bloodletters or opposing_letters_only
+        ),
     )
     layout = "reconnaissance-vs-reconnaissance-layout-3"
     mission = MissionSetup.from_mission_pack(
@@ -202,14 +213,17 @@ def _fixture_poses(point: tuple[float, float], count: int) -> tuple[Pose, ...]:
     return tuple(Pose.at(x + 1.5 * (i // 5), y + 1.5 * (i % 5)) for i in range(count))
 
 
-def _fight() -> LocalGameSession:
+def _fight(*, lord_gap: float | None = None) -> LocalGameSession:
     # The two 100 mm bases are within engagement range. The friendly Warlord stays clear.
     coords: dict[str, tuple[float, float]] = {
         TARGET: (20.4, 22),
         "owner:warlord": (37, 43),
         ATTACKER: (16, 22),
     }
-    lc, _ = _checkpoint(BattlePhase.FIGHT, coords)
+    if lord_gap is not None:
+        # Facing 0, 120 mm long axis of the oval and 100 mm round.
+        coords["owner:lord-0"] = (16 - 110 / 25.4 - lord_gap, 22)
+    lc, _ = _checkpoint(BattlePhase.FIGHT, coords, lords=int(lord_gap is not None))
     state = lc.state
     assert state is not None
     assert current_physically_engaged_enemy_rules_unit_ids(
@@ -284,7 +298,9 @@ def test_skarbrand_damaged_sweep_budget_and_replay(pre_activation: LocalGameSess
     _assert_mode(pre_activation.fork(), "sweep", 16, "2+\n8\n-2\n2")
 
 
-def _assert_mode(game: LocalGameSession, mode: str, base: int, stats: str) -> None:
+def _assert_mode(
+    game: LocalGameSession, mode: str, base: int, stats: str, *, hit_bonus: int | None = None
+) -> None:
     profile = GEAR + ":" + mode
     (card,) = (o for o in pact.source_audit().observations if o.source_id == SOURCE)
     assert card.app_version == "1008"
@@ -373,6 +389,9 @@ def _assert_mode(game: LocalGameSession, mode: str, base: int, stats: str) -> No
         assert payload["weapon_profile_id"] == profile
         assert payload["skipped"] is False
         assert isinstance(payload["unmodified_roll"], int)
+        if hit_bonus is not None:
+            assert payload["modifier"] == payload["capped_modifier"] == hit_bonus
+            assert payload["final_roll"] == max(1, payload["unmodified_roll"] + hit_bonus)
     assert_exact_replay(game)
 
 
@@ -532,3 +551,90 @@ def test_rage_embodied_aura_real_bearer_and_recipient_filters(extra: float) -> N
             mortal_wounds=20,
         )
         assert aura_delta("owner:bloodletters", "000004106:hellblade") == 0
+
+
+@pytest.mark.parametrize(("gap", "bonus"), [(6.0, 1), (6.01, 0)])
+def test_daemon_lord_hit_aura_during_fight(gap: float, bonus: int) -> None:
+    (card,) = (o for o in pact.source_audit().observations if o.source_id == LORD_SOURCE)
+    assert card.capture_sha256 == "d3b2e7263ce6c637062c7976906b0fb6f52a513bb18fa8058855fa035e50e37a"
+    assert (
+        'While a friendly BLOOD LEGIONS unit is within 6" of this model, each time '
+        "a model in that unit makes a melee attack, add 1 to the Hit roll." in card.operative_text
+    )
+    game = _fight(lord_gap=gap)
+    state = game.lifecycle.state
+    assert state is not None
+    assert all(army.roster_legality_report.is_legal for army in state.army_definitions)
+    _assert_mode(game, "strike", 8, "2+\n16\n-4\n6", hit_bonus=bonus)
+
+
+def test_daemon_lord_same_aura_once_and_recipients() -> None:
+    from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
+
+    from warhammer40k_core.engine.runtime_modifiers import HitRollModifierContext
+
+    lc, config = _checkpoint(
+        BattlePhase.FIGHT,
+        {
+            ATTACKER: (16, 16),
+            "owner:lord-0": (11, 16),
+            "owner:lord-1": (21, 16),
+            "owner:warlord": (11, 11),
+            TARGET: (37, 43),
+            "opponent:bloodletters": (20, 20),
+        },
+        opposing_letters_only=True,
+        lords=2,
+    )
+    state = lc.state
+    assert state is not None
+    catalog = config.army_catalog
+    registry = build_runtime_content_bundle_for_armies(
+        config=config, armies=tuple(state.army_definitions)
+    ).runtime_modifier_registry
+
+    def modifiers(
+        unit_id: str, profile_id: str, phase: BattlePhase = BattlePhase.FIGHT
+    ) -> tuple[int, ...]:
+        owner = unit_id.split(":")[0]
+        army = state.army_definition_for_player(owner)
+        assert army is not None
+        model = army.source_unit_by_id(unit_id).own_models[0]
+        (profile,) = (
+            w
+            for g in catalog.wargear
+            if g.wargear_id in model.wargear_ids
+            for w in g.weapon_profiles
+            if w.profile_id == profile_id
+        )
+        context = HitRollModifierContext(
+            state,
+            unit_id,
+            model.model_instance_id,
+            TARGET if owner == "owner" else "owner:warlord",
+            profile,
+            phase,
+        )
+        return tuple(
+            m.operand for m in registry.hit_roll_modifiers(context) if m.source_id == LORD_SOURCE
+        )
+
+    assert modifiers(ATTACKER, GEAR + ":strike") == (1,)
+    assert modifiers("owner:lord-0", LORD + ":great-axe-of-khorne:strike") == (1,)
+    assert modifiers("owner:warlord", "000002621:samniarius-and-spinegrinder:strike") == ()
+    assert modifiers("opponent:bloodletters", "000004106:hellblade:standard") == ()
+    assert modifiers("owner:lord-0", LORD + ":hellfire-breath:standard", BattlePhase.SHOOTING) == ()
+
+    for index, expected in enumerate(((1,), ())):
+        army = state.army_definition_for_player("owner")
+        assert army is not None
+        unit_id = f"owner:lord-{index}"
+        destroy_models_with_recorded_mortal_wounds(
+            state=state,
+            decisions=lc.decision_controller,
+            unit_instance_id=unit_id,
+            model_instance_ids=army.source_unit_by_id(unit_id).own_model_ids(),
+            application_id=f"lord-loss-{index}",
+            destroying_player_id="opponent",
+        )
+        assert modifiers(ATTACKER, GEAR + ":strike") == expected

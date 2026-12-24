@@ -505,6 +505,7 @@ def _resolve_disembark_placement_submission(
         enemy_zones = state.mission_setup.enemy_deployment_zones_for_player(active_player_id)
     resolution = resolve_rules_unit_disembark(
         ingress_restrictions=ingress_restrictions,
+        mission_setup=state.mission_setup,
         deployment_zones=state.mission_setup.deployment_zones
         if state.mission_setup is not None
         else None,

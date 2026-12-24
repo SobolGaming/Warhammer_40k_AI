@@ -56,6 +56,7 @@ from warhammer40k_core.rules.rule_ir import (
     RuleConditionKind,
     RuleDuration,
     RuleDurationKind,
+    RuleEffectKind,
     RuleIR,
     RuleParameter,
     RuleTargetKind,
@@ -79,7 +80,15 @@ PAGES = "2b963dfd4d7e554fd911c3c5f38cb8c2b7e5b5d068b5059eb3a56faf21b12f22"
 HEIGHTS = "2a69c56e1084b104d39f73e3a5a62e5e4949a239cb50ab25f71e376a617e5648"
 PDF = "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c"
 OWNER = "faction-app:blood-legions"
+_COLLAR = ("000004108", "Collar of Khorne")
+_HUNTERS = ("000004108", "Hunters from the Warp")
+_LORD = ("000004105", "Daemon Lord of Khorne")
 _COMPILED_CARDS = {
+    _LORD: ("bloodthirster", "d3b2e7263ce6c637062c7976906b0fb6f52a513bb18fa8058855fa035e50e37a"),
+    _COLLAR: (
+        "flesh-hounds",
+        "633fe03446772c0ebf159da87d2965f22289f22351845e956c37dacc212e2f7f",
+    ),
     ("000004104", "Rage Embodied"): (
         "skarbrand",
         "b6e3b12da4e491ec3326ab6e35abbb6802bd56dd9da1732caa4a854d074532cd",
@@ -97,6 +106,16 @@ _COMPILED_CARDS = {
         "108ca66c84bb4b3785f7c48f51abaac288aac5694e9bea5a3f42d6dfda8aa01c",
     ),
 }
+_STANDARDS = {
+    (uid, name): _COMPILED_CARDS[uid, unit_ability]
+    for uid, unit_ability in (
+        ("000004106", "Bane of Cowards"),
+        ("000004107", "Brass Stampede"),
+    )
+    for name in ("Daemonic Icon", "Instrument of Chaos")
+}
+_COMPILED_CARDS.update(_STANDARDS)
+_COMPILED_CARDS[_HUNTERS] = _COMPILED_CARDS[_COLLAR]
 
 
 # December Companion v1.4 p. 93. Never inherit the historical 52 mm minor axis.
@@ -369,6 +388,51 @@ def _options(
     return tuple(options)
 
 
+def _daemon_lord_aura(rule: RuleIR) -> RuleIR:
+    # Pin the full source and compiler output. The parser retains “melee” only
+    # in the trigger span. Project it into the existing melee attack aura.
+    if rule.ir_hash() != "b885181f51abb7e3795a3600c71410e3fcbca71479e543e79d97499d68f9e9a3":
+        raise ValueError("Review Blood Legions Daemon Lord of Khorne before projection.")
+    (clause,) = rule.clauses
+    (effect,) = clause.effects
+    if clause.target is None:
+        raise ValueError("Missing Blood Legions aura target.")
+    return replace(
+        rule,
+        clauses=(
+            replace(
+                clause,
+                trigger=None,
+                conditions=(
+                    RuleCondition(
+                        RuleConditionKind.TARGET_CONSTRAINT,
+                        clause.source_span,
+                        (
+                            RuleParameter("excluded_target_keywords", ()),
+                            RuleParameter("target_below_half_strength", False),
+                        ),
+                    ),
+                ),
+                target=replace(
+                    clause.target,
+                    kind=RuleTargetKind.AURA_UNITS,
+                    parameters=(
+                        RuleParameter("allegiance", "friendly"),
+                        RuleParameter("range_inches", 6),
+                        RuleParameter("required_faction_keyword", "BLOOD LEGIONS"),
+                    ),
+                ),
+                effects=(
+                    replace(
+                        effect,
+                        parameters=(*effect.parameters, RuleParameter("attack_kind", "melee")),
+                    ),
+                ),
+            ),
+        ),
+    )
+
+
 def _rage_embodied_aura(rule: RuleIR) -> RuleIR:
     # The historical compiler retains all the text but labels this as a contextual
     # characteristic modifier, not a continuous model-anchored Aura.
@@ -482,21 +546,34 @@ def _abilities(
             parts = block.strip().split("\n\n")
             for name, body in zip(parts[::2], parts[1::2], strict=True):
                 payload: CatalogJsonObject | None = None
+                source_id = card.source_id
                 pin = _COMPILED_CARDS.get((stock.uid, name))
                 if pin is not None:
                     slug, capture = pin
+                    collar = (stock.uid, name) == _COLLAR
+                    standard = (stock.uid, name) in _STANDARDS
+                    expected = (
+                        CatalogAbilitySourceKind.WARGEAR
+                        if collar or standard
+                        else CatalogAbilitySourceKind.DATASHEET
+                    )
                     if (
-                        kind is not CatalogAbilitySourceKind.DATASHEET
+                        kind is not expected
                         or card.source_id != f"{OWNER}:datasheet:{slug}"
                         or card.capture_sha256 != capture
                     ):
                         raise ValueError(f"Review the Blood Legions {name} source.")
-                    # Preserve the card verbatim in the descriptor. Only the compiler
-                    # input normalizes the non-breaking hyphen in Battle-shocked.
+                    # Preserve the printed hyphen and possessive apostrophe in the
+                    # descriptor. Normalize only the text supplied to the compiler.
                     bane = (stock.uid, name) == ("000004106", "Bane of Cowards")
-                    normalized = normalize_rule_text(body) if bane else body
+                    hunters = (stock.uid, name) == _HUNTERS
+                    # Reserve entry requires one authoritative ability per source.
+                    # Keep the shared page pin and qualify this grant by its stable ID.
+                    if hunters:
+                        source_id = f"{card.source_id}:{stock.key(name)}"
+                    normalized = normalize_rule_text(body) if bane or standard or hunters else body
                     rule = compile_normalized_rule_text(
-                        source_id=card.source_id,
+                        source_id=source_id,
                         normalized_text=normalized,
                         parsed_tokens=parse_normalized_tokens(normalized),
                         source_keyword_sequence_parts=("BLOOD LEGIONS",),
@@ -507,6 +584,15 @@ def _abilities(
                         or not all(clause.is_supported for clause in rule.clauses)
                     ):
                         raise ValueError(f"Review the compiled {name} clause.")
+                    # Pin the optional opponent turn-end transfer and negated engagement gate.
+                    if hunters and rule.ir_hash() != (
+                        "d20413b27eaba4dd814fb6bd244d18a51e9301bc12c520978a3002b9bb08ca7b"
+                    ):
+                        raise ValueError("Review the pinned Hunters from the Warp clause.")
+                    if collar:
+                        _validate_collar(rule)
+                    if (stock.uid, name) == _LORD:
+                        rule = _daemon_lord_aura(rule)
                     if name == "Rage Embodied":
                         rule = _rage_embodied_aura(rule)
                     payload = cast(CatalogJsonObject, rule.to_payload())
@@ -514,7 +600,7 @@ def _abilities(
                     DatasheetAbilityDescriptor(
                         stock.key(name),
                         name,
-                        card.source_id,
+                        source_id,
                         CatalogAbilitySupport.GENERIC_RULE_IR
                         if payload is not None
                         else CatalogAbilitySupport.UNSUPPORTED,
@@ -527,6 +613,22 @@ def _abilities(
                     )
                 )
     return tuple(grants)
+
+
+def _validate_collar(rule: RuleIR) -> None:
+    (clause,) = rule.clauses
+    (effect,) = clause.effects
+    if (
+        clause.trigger is not None
+        or clause.conditions
+        or clause.duration is not None
+        or clause.target is None
+        or clause.target.kind is not RuleTargetKind.THIS_MODEL
+        or effect.kind is not RuleEffectKind.GRANT_ABILITY
+        or parameter_payload(effect.parameters)
+        != {"ability": "Feel No Pain", "attack_condition": "psychic_attack", "threshold": 3}
+    ):
+        raise ValueError("Review the Blood Legions bearer-only Psychic defence.")
 
 
 def _damaged(stock: Stock, source: str) -> tuple[DamagedEffectDefinition, ...]:

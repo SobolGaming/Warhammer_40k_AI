@@ -308,6 +308,7 @@ def validate_restored_replacements(
     decisions: DecisionController,
     handler: ShootingPhaseHandler,
 ) -> None:
+    from warhammer40k_core.engine.attack_target_battle_shock import uncommitted_intents
     from warhammer40k_core.engine.shooting_target_replacement import (
         active_shooting_sequence,
         declaration_record_for_sequence,
@@ -319,6 +320,13 @@ def validate_restored_replacements(
         for record in decisions.records
         if record.request.decision_type == SELECT_TARGET_REPLACEMENT_DECISION_TYPE
     ]
+    if replacement_records:
+        pending_or_denied = uncommitted_intents(decisions.event_log.records)
+        replacement_records = [
+            record
+            for record in replacement_records
+            if record.request.request_id not in pending_or_denied
+        ]
     resolved_ids: list[JsonValue] = []
     for event in decisions.event_log.records:
         if event.event_type == "target_replacement_resolved":

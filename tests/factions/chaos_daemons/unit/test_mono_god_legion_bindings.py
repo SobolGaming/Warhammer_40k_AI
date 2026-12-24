@@ -3687,8 +3687,8 @@ def test_impossible_eclipse_live_phase_opportunity_restore_and_replay(
             amount=funded,
             source_id="eclipse:fixture-flux",
         )
-    original = set(shadow_regions_for_player(state=battle.state, player_id="owner"))
     anchor(battle, physical=True)
+    original = set(shadow_regions_for_player(state=battle.state, player_id="owner"))
     for _ in range(8):
         offered = request(battle.session.advance_until_decision_or_terminal())
         choices = {

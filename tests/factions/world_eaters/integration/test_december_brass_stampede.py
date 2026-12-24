@@ -2,10 +2,13 @@
 
 from dataclasses import replace
 
+import pytest
 from tests.charge_distance_helpers import select_targets
 from tests.factions.world_eaters.cult_of_blood_battle_smoke import assert_exact_replay
+from tests.factions.world_eaters.gameplay_helpers import submit_gameplay_request
 from tests.factions.world_eaters.world_eaters_helpers import _fixed_secondary_choice
 from tests.order130_helpers import session_from_casualty_checkpoint
+from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
 from tests.setup_completion_helpers import (
     record_current_battlefield_placements_for_fixture,
     record_primary_turn_start_evidence_for_fixture,
@@ -30,7 +33,11 @@ from warhammer40k_core.engine.list_validation import (
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.missions import current_tournament_mission_pack
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage, LifecycleStatusKind
-from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
+from warhammer40k_core.engine.wargear_selections import (
+    ModelProfileSelection,
+    WargearBearerAssignment,
+    WargearSelection,
+)
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12 as prices
 
@@ -40,8 +47,15 @@ ATTACKER = "owner:crushers"
 TARGET = "opponent:crushers"
 
 
-def _request(catalog: ArmyCatalog, player: str) -> ArmyMusterRequest:
-    units = {"warlord": "000002621", "crushers": SHEET}
+LETTERS = "000004106"
+ICON = "daemonic-icon"
+HORN = "instrument-of-chaos"
+
+
+def _request(
+    catalog: ArmyCatalog, player: str, *, equipped: str | None = None
+) -> ArmyMusterRequest:
+    units = {"warlord": "000002621", "crushers": SHEET if equipped is None else equipped}
     choices = tuple(
         UnitMusterSelection(
             key,
@@ -53,6 +67,19 @@ def _request(catalog: ArmyCatalog, player: str) -> ArmyMusterRequest:
         )
         for key, uid in units.items()
     )
+    if equipped is not None:
+        options = tuple(o for o in catalog.datasheet_by_id(equipped).wargear_options if o.effects)
+        items = (f"{equipped}:{ICON}", f"{equipped}:{HORN}")
+        gear = tuple(
+            WargearSelection(
+                option.option_id,
+                option.model_profile_id,
+                (item,),
+                bearer_assignments=(WargearBearerAssignment(item, ordinal, 1),),
+            )
+            for ordinal, (option, item) in enumerate(zip(options, items, strict=True), 1)
+        )
+        choices = (choices[0], replace(choices[1], wargear_selections=gear))
     request = ArmyMusterRequest(
         army_id=player,
         player_id=player,
@@ -79,9 +106,11 @@ def _request(catalog: ArmyCatalog, player: str) -> ArmyMusterRequest:
     )
 
 
-def _charge() -> LocalGameSession:
+def _battle(
+    *, equipped: str | None = None, lost: str | None = None, phase: BattlePhase = BattlePhase.CHARGE
+) -> LocalGameSession:
     catalog, geometry = prices.roster_catalog("berzerkers", detachment_id="khorne-daemonkin")
-    requests = (_request(catalog, "owner"), _request(catalog, "opponent"))
+    requests = (_request(catalog, "owner", equipped=equipped), _request(catalog, "opponent"))
     layout = "reconnaissance-vs-reconnaissance-layout-3"
     mission = MissionSetup.from_mission_pack(
         mission_pack=current_tournament_mission_pack(),
@@ -135,7 +164,9 @@ def _charge() -> LocalGameSession:
                         army.army_id,
                         army.player_id,
                         u,
-                        tuple(
+                        tuple(Pose.at(10 + i % 2 * 1.5, 10 + i // 2 * 1.5) for i in range(10))
+                        if u.unit_instance_id == ATTACKER and equipped == LETTERS
+                        else tuple(
                             Pose.at(10 if u.unit_instance_id == ATTACKER else 16, 10 + 2.5 * k)
                             for k in range(3)
                         )
@@ -157,16 +188,35 @@ def _charge() -> LocalGameSession:
     )
     state.stage = GameLifecycleStage.BATTLE
     state.setup_step_index = None
-    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.CHARGE)
+    state.battle_phase_index = state.battle_phase_sequence.index(phase)
     state.battle_round = 1
     state.active_player_id = "owner"
     record_current_battlefield_placements_for_fixture(state, decisions=lc.decision_controller)
     record_primary_turn_start_evidence_for_fixture(state, decisions=lc.decision_controller)
+    if equipped is not None:
+        assert lost in (ICON, HORN)
+        owner_army = state.army_definition_for_player("owner")
+        assert owner_army is not None
+        unit = owner_army.source_unit_by_id(ATTACKER)
+        bearers: dict[str, str] = {}
+        for item in (ICON, HORN):
+            (bearer,) = (m for m in unit.own_models if f"{equipped}:{item}" in m.wargear_ids)
+            bearers[item] = bearer.model_instance_id
+        assert bearers[ICON] != bearers[HORN]
+        ordinary = tuple(i for i in unit.own_model_ids() if i not in bearers.values())
+        destroy_models_with_recorded_mortal_wounds(
+            state=state,
+            decisions=lc.decision_controller,
+            unit_instance_id=ATTACKER,
+            model_instance_ids=(*ordinary[-(len(unit.own_models) // 2) :], bearers[lost]),
+            application_id="allied-gear",
+            destroying_player_id="opponent",
+        )
     return session_from_casualty_checkpoint(GameLifecycle.from_payload(lc.to_payload()))
 
 
 def test_brass_stampede_after_completed_charge() -> None:
-    game = _charge()
+    game = _battle()
     s = game.lifecycle.state
     assert s is not None
     army = s.army_definition_for_player("owner")
@@ -280,4 +330,49 @@ def test_brass_stampede_after_completed_charge() -> None:
     assert hp() == 6
     assert len(events(game, "model_destroyed")) == 1
     assert len(events(game, "catalog_unit_move_completed_mortal_wounds_target_selected")) == 1
+    assert_exact_replay(game)
+
+
+@pytest.mark.parametrize("sheet", [SHEET, LETTERS])
+@pytest.mark.parametrize("lost", [HORN, ICON])
+@pytest.mark.parametrize("phase", [BattlePhase.COMMAND, BattlePhase.CHARGE])
+def test_allied_standard_follows_its_physical_bearer(
+    sheet: str, lost: str, phase: BattlePhase
+) -> None:
+    game = _battle(equipped=sheet, lost=lost, phase=phase)
+    state = game.lifecycle.state
+    assert state is not None
+    assert all(army.roster_legality_report.is_legal for army in state.army_definitions)
+    pending = begin(game)
+    assert pending.actor_id == "owner"
+    if phase == BattlePhase.COMMAND:
+        assert pending.decision_type == "resolve_sequencing_order"
+        for _ in range(10):
+            if events(game, "battle_shock_test_resolved"):
+                break
+            assert pending.decision_type in {
+                "resolve_sequencing_order",
+                "select_faction_rule_battle_round_option",
+                "submit_stratagem_target_proposal",
+            }, pending.decision_type
+            if "world_eaters:blessings:none" in {option.option_id for option in pending.options}:
+                pending = choose(
+                    game,
+                    "world_eaters:blessings:none",
+                    result_id=f"{pending.request_id}:no-blessing",
+                )
+            else:
+                submit_gameplay_request(game, pending)
+                pending = begin(game)
+        (event,) = events(game, "battle_shock_test_resolved")
+        result = event["battle_shock_result"]
+        assert isinstance(result, dict)
+        assert result["leadership_target"] == (6 if lost == HORN else 7)
+    else:
+        assert pending.decision_type == "select_charging_unit"
+        choose(game, ATTACKER, result_id="declare")
+        charge = roll(game)
+        unmodified = charge.request.resolve_roll(charge.roll_state).unmodified.value
+        assert len(charge.request.roll_modifiers) == int(lost == ICON)
+        assert charge.value == unmodified + int(lost == ICON)
     assert_exact_replay(game)

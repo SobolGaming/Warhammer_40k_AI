@@ -457,6 +457,7 @@ _FIGHT_DECISION_TYPES = frozenset(
         _fu.SELECT_FIGHT_UNIT_GRANT_DECISION_TYPE,
         _fa.FIGHT_ACTIVATION_ABILITY_DECISION_TYPE,
         SUBMIT_MELEE_DECLARATION_DECISION_TYPE,
+        _fu.SUBMIT_FIGHT_MODEL_SACRIFICE_DECISION_TYPE,
         MOVEMENT_PROPOSAL_DECISION_TYPE,
         *_asdf.ATTACK_SEQUENCE_DECISION_TYPES,
         DICE_REROLL_DECISION_TYPE,
@@ -519,6 +520,7 @@ _PARAMETERIZED_DISPATCH_DECISION_TYPES = frozenset(
         SUBMIT_CULT_AMBUSH_MARKER_PLACEMENT_DECISION_TYPE,
         SUBMIT_DEPLOYMENT_PLACEMENT_DECISION_TYPE,
         SUBMIT_MELEE_DECLARATION_DECISION_TYPE,
+        _fu.SUBMIT_FIGHT_MODEL_SACRIFICE_DECISION_TYPE,
         MOVEMENT_PROPOSAL_DECISION_TYPE,
         PLACEMENT_PROPOSAL_DECISION_TYPE,
         SUBMIT_REDEPLOY_PLACEMENT_DECISION_TYPE,
@@ -904,9 +906,9 @@ class GameLifecycle:
                 ).applier(record, result)
         else:
             record = self._record_submitted_decision(pending_request, result)
-            status = self._decision_dispatch_registry.handler_for(
-                record.request.decision_type
-            ).applier(record, result)
+            from warhammer40k_core.engine.attack_target_commitment import apply_recorded_choice
+
+            status = apply_recorded_choice(self, record)
         from warhammer40k_core.engine.rule_trigger_runtime import (
             record_loaded_model_destruction_occurrences,
         )
@@ -1151,7 +1153,19 @@ class GameLifecycle:
         )
         refreshed_bundle = lifecycle._runtime_content_bundle
         if refreshed_bundle is not None:
+            from warhammer40k_core.engine.fight_model_sacrifice import (
+                validate_history as validate_sacrifice_history,
+            )
+
+            validate_sacrifice_history(
+                lifecycle._require_state(),
+                lifecycle.decision_controller,
+                refreshed_bundle.fight_unit_selected_grant_hook_registry,
+            )
             refreshed_bundle.battle_round_start_hook_registry.validate_history(
+                state=lifecycle._require_state(), decisions=lifecycle.decision_controller
+            )
+            refreshed_bundle.turn_end_hook_registry.validate_history(
                 state=lifecycle._require_state(), decisions=lifecycle.decision_controller
             )
         from warhammer40k_core.engine.stratagems_generic_persisted import (
@@ -3239,6 +3253,7 @@ class GameLifecycle:
             ),
             armies=tuple(state.army_definitions),
             army_catalog=self._config.army_catalog,
+            model_geometries=self._config.model_geometries or (),
         ).reconcile_non_attack_model_destruction_events(
             state=state,
             decisions=self.decision_controller,

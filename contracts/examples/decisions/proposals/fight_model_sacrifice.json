@@ -1,0 +1,9 @@
+{
+  "model_instance_ids": [
+    "army-alpha:unit-1:model-1",
+    "army-alpha:unit-1:model-2"
+  ],
+  "proposal_kind": "fight_model_sacrifice",
+  "proposal_request_id": "interaction-conformance:fight_model_sacrifice",
+  "target_unit_instance_id": "army-beta:unit-1"
+}

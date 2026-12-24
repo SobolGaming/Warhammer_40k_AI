@@ -448,6 +448,20 @@ def historical_battle_shock_authority_context(
     )
     if state.mission_setup is None or state.battlefield_state is None:
         raise GameLifecycleError("Historical Battle-shock authority requires battle setup.")
+    armies = tuple(state.army_definitions)
+    pruned: frozenset[str] = frozenset()
+    if state.catalog_materialized_model_ids or state.catalog_unit_predecessors:
+        from warhammer40k_core.engine.model_ownership_history import catalog_ids_before
+        from warhammer40k_core.engine.objective_control_replacement_history import (
+            catalog_armies_for_inventory,
+        )
+
+        current = frozenset(
+            mid for army in armies for unit in army.units for mid in unit.own_model_ids()
+        )
+        expected = catalog_ids_before(current, event_records, boundary_event_index)
+        armies = catalog_armies_for_inventory(state, expected)
+        pruned = expected - current
     return HistoricalBattleShockAuthorityContext(
         game_id=state.game_id,
         player_ids=tuple(state.player_ids),
@@ -455,7 +469,7 @@ def historical_battle_shock_authority_context(
         battle_phase_sequence=tuple(state.battle_phase_sequence),
         armies=_armies_with_historical_wounds(
             armies=armies_with_historical_random_profiles(
-                armies=tuple(state.army_definitions),
+                armies=armies,
                 prior_events=event_records[:boundary_event_index],
                 characteristics=(Characteristic.LEADERSHIP, Characteristic.OBJECTIVE_CONTROL),
             ),
@@ -466,12 +480,15 @@ def historical_battle_shock_authority_context(
         ruleset_descriptor=state.runtime_ruleset_descriptor(),
         later_destroyed_model_ids=(
             frozenset(row.model_instance_id for row in physical if row.wounds_remaining > 0)
-            & frozenset(
-                model.model_instance_id
-                for army in state.army_definitions
-                for unit in army.units
-                for model in unit.own_models
-                if not model.is_alive
+            & (
+                pruned
+                | frozenset(
+                    model.model_instance_id
+                    for army in state.army_definitions
+                    for unit in army.units
+                    for model in unit.own_models
+                    if not model.is_alive
+                )
             )
         ),
         battlefield_width_inches=state.battlefield_state.battlefield_width_inches,

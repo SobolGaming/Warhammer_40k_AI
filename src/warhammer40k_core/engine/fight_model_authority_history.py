@@ -17,6 +17,7 @@ from warhammer40k_core.engine.battlefield_state import (
 from warhammer40k_core.engine.battlefield_transition_history import (
     authoritative_battlefield_transition_batch_or_none,
     prior_fall_back_applied_transition_or_none,
+    validated_materialization_mirror_index,
 )
 from warhammer40k_core.engine.catalog_model_materialization_runtime import (
     CATALOG_MODELS_MATERIALIZED_EVENT,
@@ -83,7 +84,6 @@ if TYPE_CHECKING:
 
 _MODEL_DESTROYED_EVENT = "model_destroyed"
 _HEALING_STEP_EVENT = "healing_step_resolved"
-_CATALOG_PLACEMENT_MIRROR_EVENT = "battlefield_models_placed"
 
 
 @dataclass(frozen=True, slots=True)
@@ -1131,20 +1131,8 @@ def _catalog_history(
                 != model_ids
             ):
                 raise GameLifecycleError("Catalog materialization transition drift.")
-            mirror_index = event_index + 1
-            if mirror_index >= len(event_records):
-                raise GameLifecycleError("Catalog materialization placement mirror is missing.")
-            mirror = event_records[mirror_index]
-            mirror_payload = _event_payload(mirror, field_name="Catalog placement mirror")
-            mirror_transition = authoritative_battlefield_transition_batch_or_none(event=mirror)
-            if (
-                mirror.event_type != _CATALOG_PLACEMENT_MIRROR_EVENT
-                or mirror_payload.get("source_event_id") != event.event_id
-                or mirror_payload.get("source_unit_instance_id") != source_unit_id
-                or _payload_identifier_list(mirror_payload, key="model_instance_ids") != model_ids
-                or mirror_transition != transition
-                or mirror_index in mirror_indexes
-            ):
+            mirror_index = validated_materialization_mirror_index(event_records, event_index)
+            if mirror_index in mirror_indexes:
                 raise GameLifecycleError("Catalog materialization placement mirror drift.")
             mirror_indexes.add(mirror_index)
             materializations.append(

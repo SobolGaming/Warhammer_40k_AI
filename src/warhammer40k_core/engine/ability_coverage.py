@@ -55,6 +55,9 @@ from warhammer40k_core.rules.rule_ir import (
     parameter_payload,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    chaos_daemons_admission_v1008 as december,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_gnarlmaw_2026_11 as gnarlmaw,
 )
 
@@ -552,11 +555,15 @@ def ability_coverage_row_for_descriptor(
         raise GameLifecycleError("Ability coverage requires a DatasheetAbilityDescriptor.")
     rule_ir = _rule_ir_for_ability(ability)
     consumer_ids = _runtime_consumer_ids(ability=ability, rule_ir=rule_ir)
-    provisional_cover = (
-        catalog_id == gnarlmaw.CATALOG_ID
-        and datasheet_id == gnarlmaw.DATASHEET_ID
-        and gnarlmaw.is_reviewed_diseased_cover(ability)
-        and CATALOG_IR_FORTIFICATION_COVER_CONSUMER_ID in consumer_ids
+    from warhammer40k_core.engine.native_gathering_cover_rules import (
+        approved_allocation_cover_bindings,
+    )
+
+    provisional_cover = CATALOG_IR_FORTIFICATION_COVER_CONSUMER_ID in consumer_ids and any(
+        binding.catalog_id == catalog_id
+        and binding.datasheet_id == datasheet_id
+        and binding.matches_ability(ability)
+        for binding in approved_allocation_cover_bindings()
     )
     allocation_only = (
         CATALOG_IR_FORTIFICATION_COVER_CONSUMER_ID in consumer_ids and not provisional_cover
@@ -628,6 +635,10 @@ def ability_clause_coverage_rows_for_rule_ir(
         source_id == gnarlmaw.DISEASED_COVER_SOURCE_ID
         and rule_ir.source_id == gnarlmaw.DISEASED_COVER_IR_SOURCE_ID
         and rule_ir.ir_hash() == gnarlmaw.DISEASED_COVER_IR_HASH
+    ) or (
+        source_id == december.DISEASED_COVER_SOURCE_ID
+        and rule_ir.source_id == source_id
+        and rule_ir.ir_hash() == december.DISEASED_COVER_IR_HASH
     )
     rows = tuple(
         _clause_coverage_row(

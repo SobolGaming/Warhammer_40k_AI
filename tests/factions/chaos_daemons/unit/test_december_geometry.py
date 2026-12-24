@@ -61,3 +61,37 @@ def test_december_daemons_geometry(name: str) -> None:
         )
     assert isinstance(exc.value.__cause__, UnitFactoryError)
     assert "requires an explicit model geometry record" in str(exc.value.__cause__)
+
+
+def test_tormentbringer_stock_estimate_stays_provisional() -> None:
+    from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
+
+    path = Path("data/source_audits/tormentbringer_2026_12/geometry.json")
+    data = json.loads(path.read_bytes())
+    assert data["datasheet_id"] == "000004100"
+    assert data["model_profile_name"] == "Tormentbringer"
+    record = ModelGeometryCatalogRecord.from_payload(data["geometry"])
+    assert record.model_geometry_id == record.model_profile_id == "000004100:tormentbringer"
+    base, height = record.evidence
+    assert base.evidence_kind is GeometryEvidenceKind.OFFICIAL_BASE_SIZE
+    assert base.reviewer_status is GeometryReviewStatus.ACCEPTED
+    assert dict(base.source_dimensions) == {"length": 120, "width": 92}
+    assert base.source_id == (
+        "gw-11e-warhammer-event-companion-2026-12:base-size:page-66-chaos-daemons-tormentbringer"
+    )
+    assert height.source_id == "estimate:2026-12:tormentbringer:exalted-seeker-chariot:stock"
+    assert data["reviewer_status"] == height.reviewer_status.value
+    assert data["evidence_kind"] == height.evidence_kind.value
+    assert height.evidence_kind is GeometryEvidenceKind.UNVERIFIED_ESTIMATE
+    assert height.reviewer_status is GeometryReviewStatus.PROVISIONAL_ESTIMATE
+    assert height.document_reference == str(path)
+    assert dict(height.source_dimensions) == {"height": 90}
+    assert round((584 - 393) * 120 / 255) == data["height_mm"] == 90
+    assert isclose(record.height.height_inches, 90 / 25.4)
+    assert ModelGeometryCatalogRecord.from_payload(record.to_payload()) == record
+    oval = ModelGeometry.from_catalog_record(record).base_shape()
+    for axis, span in ((0, 120), (1, 92)):
+        for gap, expected in ((-0.1, True), (0.1, False)):
+            offset = [0.0, 0.0]
+            offset[axis] = (span + gap) / 25.4
+            assert bases_overlap(oval, Pose.at(0, 0), oval, Pose.at(*offset)) is expected

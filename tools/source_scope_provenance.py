@@ -252,6 +252,9 @@ def registered_provenance_text(
         "docs/performance/current/visibility-tactical-events/external_contract_source_reuse.json": (
             "docs/performance/visibility-tactical-events-external-contract.sha256"
         ),
+        "docs/performance/current/daemon-closure-c6d23c9f/external_contract_source_reuse.json": (
+            "docs/performance/daemon-closure-c6d23c9f-external-contract.sha256"
+        ),
     }
     if relative in daemons_reports:
         pin = root / daemons_reports[relative]

@@ -627,6 +627,13 @@ class FightPhaseHandler:
                 decisions=decisions,
                 policy=fight_policy_for_handler(self),
             )
+        from warhammer40k_core.engine.fight_unit_selected_hooks import (
+            SUBMIT_FIGHT_MODEL_SACRIFICE_DECISION_TYPE,
+        )
+
+        if result.decision_type == SUBMIT_FIGHT_MODEL_SACRIFICE_DECISION_TYPE:
+            # The recorded commitment drives the resumable activation before any attacks.
+            return None
         if result.decision_type == SUBMIT_MELEE_DECLARATION_DECISION_TYPE:
             return _apply_melee_declaration_decision(
                 handler=self,

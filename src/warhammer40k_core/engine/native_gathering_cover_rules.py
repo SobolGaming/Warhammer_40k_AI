@@ -17,6 +17,9 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.shooting_targets import BENEFIT_OF_COVER_RULE_ID
 from warhammer40k_core.engine.stealth import rules_unit_stealth_sources
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    chaos_daemons_admission_v1008 as december,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_gnarlmaw_2026_11 as gnarlmaw,
 )
 
@@ -43,6 +46,15 @@ def approved_allocation_cover_bindings() -> tuple[AllocationCoverSourceBinding, 
             gnarlmaw.DATASHEET_ID,
             gnarlmaw.DISEASED_COVER_CONVENTION_ID,
             gnarlmaw.is_reviewed_diseased_cover,
+        ),
+        *(
+            AllocationCoverSourceBinding(
+                catalog_id,
+                gnarlmaw.DATASHEET_ID,
+                gnarlmaw.DISEASED_COVER_CONVENTION_ID,
+                december.is_reviewed_diseased_cover,
+            )
+            for catalog_id in december.GNARLMAW_CATALOG_IDS
         ),
     )
 

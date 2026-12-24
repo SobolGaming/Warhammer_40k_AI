@@ -27,7 +27,7 @@ SHEET = "faction-app:world-eaters:datasheet:master-of-executions"
 UNIT = "000002626"
 ROW = SHEET + ":app-data-1008"
 _AUDIT = "52f7d4e37a56e4de21deaa05731cbc2bb517afcdab431e894fb86e712999fb3a"
-_COMPONENT = "1525642b917872c65eea1cd8c508828c44566f6fb26c131c15bad3de15490c53"
+_COMPONENT = "4bb9f88d15d2c7183bf1adf6af8e023aae1c2f1cce76b22b5fc257c80eaf766d"
 _PACKAGE = __name__.rpartition(".")[0]
 type Catalog = tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]
 

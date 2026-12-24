@@ -18,9 +18,10 @@ from tests.factions.chaos_daemons.december_formation import (
     formation_session,
 )
 from tests.factions.chaos_daemons.december_game import december_config
+from tests.factions.chaos_daemons.movement import move_formation
 from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
 from tests.support.section04_fixtures import body, pending, weapon_rows
-from tests.support.section11_fixtures import choose
+from tests.support.section11_fixtures import begin, choose
 from tests.support.section12_fixtures import decline_moves, melee_payload
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.attributes import Characteristic
@@ -37,7 +38,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import UnitMusterSelection
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.player_army_list import (
     PlayerArmyListUnit,
     army_muster_request_from_player_army_list,
@@ -519,3 +520,139 @@ def test_epic_challenge_summons_only_for_the_equipped_bell(profile: str) -> None
     replay = ReplayRunner.from_payload(s.replay_artifact(artifact_id="paid-precision")).run()
     assert replay.reproduced_exactly
     assert replay.reproduced_decision_count == s.decision_record_count() - FORMATION_DECISIONS > 0
+
+
+def test_two_greater_daemons_only_warlord_gains_cp() -> None:
+    life, units = formation_scene(
+        config=_config(count=2),
+        origins={"guo": Pose.at(19, 3), "guo-2": Pose.at(9, 3), "belakor": Pose.at(36, 3)},
+        battle_phase=BattlePhase.FIGHT,
+        turn_player_id="player-b",
+    )
+    source = PAGE + ":strategic-commander"
+    opponent = "faction-app:chaos-daemons:datasheet:belakor:strategic-commander"
+    for key in ("guo", "guo-2"):
+        unit = units[key]
+        (model,) = unit.own_models
+        assert ("WARLORD" in model.keyword_assignment.keywords) == (key == "guo")
+        (descriptor,) = (a for a in unit.datasheet_abilities if a.source_id == source)
+        assert descriptor.ability_id == SHEET + ":strategic-commander"
+        assert descriptor.effect_description == (
+            "At the start of the battle round, if a model with this ability "
+            "is your WARLORD, gain 1CP."
+        )
+    session = formation_session(life)
+    request = begin(session)
+    assert request.decision_type == "resolve_sequencing_order"
+    assert request.actor_id == "player-b"
+    (order,) = (
+        o.option_id for o in request.options if o.option_id.startswith("next:" + opponent + ":")
+    )
+    request = choose(session, order, result_id="commander")
+    assert request.decision_type == "select_faction_rule_battle_round_option"
+    assert request.actor_id == "player-b"
+    (aura,) = (
+        o.option_id for o in request.options if o.label == "Wreathed in Shadows (Aura, Psychic)"
+    )
+    choose(session, aura, result_id="aura")
+    restored = _cold(session)
+    state = restored.lifecycle.state
+    assert state is not None
+    assert state.battle_round == 2
+    records = restored.lifecycle.decision_controller.event_log.records
+    for player, expected in (("player-a", source), ("player-b", opponent)):
+        ledger = state.command_point_ledger_for_player(player)
+        (tx,) = (t for t in ledger.transactions if not t.cap_exempt)
+        assert tx.source_id == expected
+        assert tx.amount == 1
+        assert tx.source_kind is CommandPointSourceKind.OTHER
+        assert ledger.non_command_points_gained_in_round(2) == 1
+        (gain,) = (
+            r
+            for r in records
+            if r.event_type in {"command_points_gained", "command_points_gain_capped"}
+            and isinstance(r.payload, dict)
+            and r.payload.get("source_id") == expected
+        )
+        assert gain.event_type == "command_points_gained"
+        assert isinstance(gain.payload, dict)
+        assert gain.payload["player_id"] == player
+        assert gain.payload["battle_round"] == 2
+        assert gain.payload["applied_amount"] == 1
+    replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="commander")).run()
+    assert replay.reproduced_exactly
+    assert (
+        replay.reproduced_decision_count
+        == restored.decision_record_count() - FORMATION_DECISIONS
+        == 2
+    )
+
+
+def test_overlapping_toughness_auras_follow_each_bearer() -> None:
+    cfg = _config(count=2, escorts=True)
+    origins = {
+        k: Pose.at(x, 3)
+        for k, x in {"guo": 9.27, "guo-2": 28.73, "near": 19, "far": 39, "caster": 14}.items()
+    }
+    origins["belakor"] = Pose.at(36, 57)
+    life, units = formation_scene(
+        config=cfg, origins=origins, battle_phase=BattlePhase.MOVEMENT, turn_player_id="player-a"
+    )
+    for key in ("guo", "guo-2"):
+        (aura,) = (
+            a
+            for a in units[key].datasheet_abilities
+            if a.source_id == PAGE + ":daemon-lord-of-nurgle-aura"
+        )
+        assert aura.effect_description == (
+            'While a friendly NURGLE LEGIONES DAEMONICA unit is within 6" of this model, '
+            "add 1 to the Toughness characteristic of models in that unit."
+        )
+    recipient = units["near"]
+    (beast,) = recipient.own_models
+    base = beast.characteristic(Characteristic.TOUGHNESS).final
+
+    def check(session: LocalGameSession, active: set[str]) -> None:
+        state = session.lifecycle.state
+        assert state is not None
+        (target,) = placed_alive_geometry_models_for_rules_unit(
+            state=state, unit_instance_id=recipient.unit_instance_id
+        )
+        for key in ("guo", "guo-2"):
+            (source,) = placed_alive_geometry_models_for_rules_unit(
+                state=state, unit_instance_id=units[key].unit_instance_id
+            )
+            assert (source.range_to(target) <= 6) == (key in active)
+        registry = runtime_content_bundle(session.lifecycle).runtime_modifier_registry
+        adjusted = registry.modified_unit_characteristic(
+            UnitCharacteristicModifierContext(
+                state,
+                recipient.unit_instance_id,
+                Characteristic.TOUGHNESS,
+                base,
+                base,
+                beast.model_instance_id,
+            )
+        )
+        assert adjusted == base + int(bool(active))
+
+    session = formation_session(life)
+    check(session, {"guo", "guo-2"})
+    for key, dx, active in (("guo", -0.2, {"guo-2"}), ("guo-2", 0.2, set[str]())):
+        assert begin(session).decision_type == "select_movement_unit"
+        select = choose(session, units[key].unit_instance_id, result_id=f"move-{key}")
+        assert select.decision_type == "select_movement_action"
+        proposal = choose(session, "normal_move", result_id=f"normal-{key}")
+        assert proposal.decision_type == "submit_movement_proposal"
+        status = move_formation(session, proposal, dx)
+        assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.message
+        check(session, active)
+        session = _cold(session)
+        check(session, active)
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="two-auras")).run()
+    assert replay.reproduced_exactly
+    assert (
+        replay.reproduced_decision_count
+        == session.decision_record_count() - FORMATION_DECISIONS
+        == 6
+    )

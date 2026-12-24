@@ -1431,6 +1431,7 @@ def _enumerated_target_bindings(
         )
     elif target_spec.target_policy_id in {
         CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
+        HEROIC_INTERVENTION_TARGET_POLICY_ID,
         FIRE_OVERWATCH_TARGET_POLICY_ID,
         SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID,
     }:

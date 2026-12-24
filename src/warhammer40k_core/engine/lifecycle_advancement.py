@@ -28,7 +28,17 @@ def advance_once(host: GameLifecycle) -> LifecycleStatus:
         and command_step is not None
         and not command_step.command_phase_start_boundary_resolved
     )
-    if not continuing_command_start:
+    from warhammer40k_core.engine.fight_model_sacrifice import sacrifice_in_progress
+
+    continuing_sacrifice = (
+        state.current_battle_phase is BattlePhase.FIGHT
+        and sacrifice_in_progress(
+            state,
+            host.decision_controller,
+            host._fight_phase_handler.fight_unit_selected_grant_hooks,
+        )
+    )
+    if not continuing_command_start and not continuing_sacrifice:
         selection_status = request_core_ability_selection_if_needed(
             state=state,
             decisions=host.decision_controller,
@@ -65,6 +75,11 @@ def advance_once(host: GameLifecycle) -> LifecycleStatus:
     )
     if batch_status is not None:
         return batch_status
+    from warhammer40k_core.engine.attack_target_commitment import continue_attack
+
+    resumed_attack = continue_attack(host)
+    if resumed_attack is not None:
+        return resumed_attack
     interrupted = advance_interrupted_charge(
         state=state,
         decisions=host.decision_controller,

@@ -13,7 +13,7 @@ from functools import cache
 from hashlib import sha256
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
-from warhammer40k_core.core.datasheet import DatasheetDefinition
+from warhammer40k_core.core.datasheet import DatasheetAbilityDescriptor, DatasheetDefinition
 from warhammer40k_core.core.faction import ArmyRuleDefinition, FactionDefinition
 from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
 from warhammer40k_core.core.wargear import Wargear
@@ -28,12 +28,18 @@ from . import chaos_daemons_sources_v1008 as sources
 from . import chaos_daemons_thralls_2026_12 as thralls
 from . import shadow_legion_allies_v1008
 
-_PROFILES = "28f560d7107eaf494d3bf10ff314b95e262130e1df17ad7d565276b3576cc59c"
+_PROFILES = "86b65b6941c12757d439590cf394fb1538b5dd8b7ceb07972d391ae2690bd29d"
 
 type RosterCatalog = tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]
 
 _GNARLMAW_PAGE = "faction-app:chaos-daemons:datasheet:feculent-gnarlmaw"
 _GNARLMAW_DATASHEET = "000001470"
+GNARLMAW_CATALOG_IDS = (
+    "core-v2:chaos-daemons-monster-mash:2026-11-v995",
+    "core-v2:chaos-daemons-cavalcade:2026-11-v995",
+)
+DISEASED_COVER_SOURCE_ID = "40k-app:v1008:chaos-daemons:feculent-gnarlmaw:000001470:diseased-cover"
+DISEASED_COVER_IR_HASH = "6538bc40ea26688aa278ec2fb0177928993bb2f982dd78437e04ac212493f1f8"
 
 
 def component_package_id(page: str, datasheet_id: str) -> str:
@@ -97,9 +103,65 @@ def expanded_catalog() -> RosterCatalog:
                 or ability.effect_description not in text
             ):
                 raise SourcePackageArtifactError("Daemon ability does not match the reviewed page.")
+        if sheet.datasheet_id == "000001649":
+            from .chaos_daemons_syllesske_v1008 import bind_prince
+
+            sheet = bind_prince(sheet)
+        if sheet.datasheet_id == "000002583":
+            from warhammer40k_core.core.datasheet import CatalogAbilitySupport
+
+            (sacrifice,) = (
+                a for a in sheet.abilities if a.ability_id == "000002583:exploding-horrors"
+            )
+            if (
+                sacrifice.support is not CatalogAbilitySupport.UNSUPPORTED
+                or sha256(sacrifice.effect_description.encode()).hexdigest()
+                != "4f0ad1119f772845fb10beba3df93a9b39e7abfbf8087a20fa93d89acffe3e2c"
+            ):
+                raise SourcePackageArtifactError(
+                    "Reviewed selected-to-fight model sacrifice changed."
+                )
+            sheet = replace(
+                sheet,
+                abilities=tuple(
+                    replace(a, support=CatalogAbilitySupport.DESCRIPTOR_ONLY)
+                    if a == sacrifice
+                    else a
+                    for a in sheet.abilities
+                ),
+            )
+        if sheet.datasheet_id == "000001118":
+            from warhammer40k_core.core.datasheet import CatalogAbilitySupport
+
+            protected = tuple(
+                a for a in sheet.abilities if a.ability_id == "000001118:formless-horror"
+            )
+            if (
+                len(protected) != 1
+                or protected[0].support is not CatalogAbilitySupport.UNSUPPORTED
+                or sha256(protected[0].effect_description.encode()).hexdigest()
+                != "032d8530e092c135042a0f0aa00089a24f4adb9870c72fb5565f10dfaa5209fe"
+            ):
+                raise SourcePackageArtifactError("Reviewed target restriction changed.")
+            sheet = replace(
+                sheet,
+                abilities=tuple(
+                    replace(a, support=CatalogAbilitySupport.DESCRIPTOR_ONLY)
+                    if a == protected[0]
+                    else a
+                    for a in sheet.abilities
+                ),
+            )
         sheets.append(sheet)
         gear.extend(Wargear.from_payload(w) for w in row["wargear"])
         footprints.append(ModelGeometryCatalogRecord.from_payload(row["geometry"]))
+        if sheet.datasheet_id == "000002584":
+            # Split-only models use the Blue Horrors 25 mm footprint, not the
+            # Pink card's 32 mm listing (owner ruling, 16 December 2026).
+            materialized = ModelGeometryCatalogRecord.from_payload(row["materialization_geometry"])
+            if materialized.model_profile_id != "000002584:blue-horror-brimstone-horror":
+                raise SourcePackageArtifactError("Pink Split geometry profile changed.")
+            footprints.append(materialized)
 
     # The Prince belongs to the MFM audit, outside the bounded card supplement.
     foot = data["foot_prince"]
@@ -173,3 +235,11 @@ def with_reviewed_daemons(original: RosterCatalog) -> RosterCatalog:
     ):
         raise SourcePackageArtifactError("Reviewed December Daemon owner inventory drifted.")
     return replace(catalog, catalog_id=base.catalog_id), records
+
+
+def is_reviewed_diseased_cover(ability: DatasheetAbilityDescriptor) -> bool:
+    """Restrict the existing pre-hit convention to the exact reviewed December ability."""
+    if ability.source_id != DISEASED_COVER_SOURCE_ID:
+        return False
+    catalog, _ = expanded_catalog()
+    return ability in catalog.datasheet_by_id(_GNARLMAW_DATASHEET).abilities

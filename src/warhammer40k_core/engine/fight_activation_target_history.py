@@ -130,6 +130,11 @@ def current_fight_attack_targets_after_activation_restrictions(
         return target_ids
     if state.current_battle_phase is not BattlePhase.FIGHT:
         return target_ids
+    from warhammer40k_core.engine.attack_target_battle_shock import protected_targets
+
+    protected = protected_targets(state, unit_instance_id)
+    if protected:
+        target_ids = tuple(target for target in target_ids if target not in protected)
     if not any(
         isinstance(payload := effect.effect_payload, dict)
         and payload.get("effect_kind") == FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND

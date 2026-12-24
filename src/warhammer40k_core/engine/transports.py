@@ -38,6 +38,7 @@ from warhammer40k_core.engine.hazard import (
     hazard_roll_spec,
 )
 from warhammer40k_core.engine.ingress_placement_restrictions import IngressPlacementRestrictions
+from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
 from warhammer40k_core.engine.transport_disembark_state import (
@@ -1731,6 +1732,7 @@ def resolve_disembark(
     ingress_restrictions: IngressPlacementRestrictions | None = None,
     enemy_deployment_zones: tuple[DeploymentZone, ...] | None = None,
     deployment_zones: tuple[DeploymentZone, ...] | None = None,
+    mission_setup: MissionSetup | None = None,
     ingress_rules_unit_placement: RulesUnitPlacement | None = None,
 ) -> DisembarkResolution:
     from warhammer40k_core.engine.standard_disembark_resolution import resolve_disembark as resolve
@@ -1749,6 +1751,7 @@ def resolve_disembark(
         ingress_restrictions=ingress_restrictions,
         enemy_deployment_zones=enemy_deployment_zones,
         deployment_zones=deployment_zones,
+        mission_setup=mission_setup,
         ingress_rules_unit_placement=ingress_rules_unit_placement,
     )
 

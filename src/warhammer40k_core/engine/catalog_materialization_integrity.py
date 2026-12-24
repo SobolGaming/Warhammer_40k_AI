@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from dataclasses import dataclass, replace
 from typing import cast
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
@@ -10,6 +11,7 @@ from warhammer40k_core.core.dice import (
     DiceRollState,
     DiceRollStatePayload,
 )
+from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
 from warhammer40k_core.engine.ability_catalog import (
     build_player_ability_index,
     catalog_ability_records_from_catalog,
@@ -19,14 +21,19 @@ from warhammer40k_core.engine.battlefield_state import (
     BattlefieldPlacementKind,
     BattlefieldTransitionBatch,
     ModelPlacementRecord,
+    ModelRemovalRecord,
+    ModelRemovalRecordPayload,
     UnitPlacement,
 )
 from warhammer40k_core.engine.catalog_model_materialization_runtime import (
     CATALOG_MODEL_MATERIALIZATION_ROLL_EVENT,
     CATALOG_MODELS_MATERIALIZED_EVENT,
+    CATALOG_UNIT_DATASHEET_REPLACED_EVENT,
     SUBMIT_CATALOG_MODEL_MATERIALIZATION_PLACEMENT_DECISION_TYPE,
     CatalogMaterializationSource,
     CatalogModelMaterializationRuntime,
+    armies_with_materialized_unit,
+    remap_materialized_unit,
 )
 from warhammer40k_core.engine.catalog_model_materialization_support import (
     CATALOG_IR_MODEL_MATERIALIZATION_CONSUMER_ID,
@@ -49,22 +56,56 @@ from warhammer40k_core.engine.movement_proposals import (
     ProposalKind,
 )
 from warhammer40k_core.engine.phase import GameLifecycleError
-from warhammer40k_core.engine.unit_factory import ModelInstance, UnitFactory, UnitInstance
+from warhammer40k_core.engine.unit_factory import (
+    ModelInstance,
+    ModelInstancePayload,
+    UnitFactory,
+    UnitInstance,
+)
 
 MaterializedModelPayloadsByUnitId = dict[str, dict[str, dict[str, JsonValue]]]
+
+
+@dataclass(frozen=True, slots=True)
+class CatalogMaterializationHistory:
+    placements: MaterializedModelPayloadsByUnitId
+    handoffs: tuple[UnitInstance, ...]
+    predecessors: tuple[UnitInstance, ...]
 
 
 def authenticated_catalog_materialized_model_payloads_by_unit_id(
     *,
     game_id: str,
     catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...] = (),
     expected_armies: tuple[ArmyDefinition, ...],
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
 ) -> MaterializedModelPayloadsByUnitId:
     """Return only catalog-created models backed by the complete runtime evidence graph."""
 
-    runtime = _materialization_runtime(catalog=catalog, expected_armies=expected_armies)
+    return authenticated_catalog_history(
+        game_id=game_id,
+        catalog=catalog,
+        model_geometries=model_geometries,
+        expected_armies=expected_armies,
+        event_records=event_records,
+        decision_records=decision_records,
+    ).placements
+
+
+def authenticated_catalog_history(
+    *,
+    game_id: str,
+    catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...] = (),
+    expected_armies: tuple[ArmyDefinition, ...],
+    event_records: tuple[EventRecord, ...],
+    decision_records: tuple[DecisionRecord, ...],
+) -> CatalogMaterializationHistory:
+    runtime = _materialization_runtime(
+        catalog=catalog, expected_armies=expected_armies, model_geometries=model_geometries
+    )
     event_index_by_id = {event.event_id: index for index, event in enumerate(event_records)}
     if len(event_index_by_id) != len(event_records):
         raise GameLifecycleError("Catalog materialization event identities are duplicated.")
@@ -81,10 +122,37 @@ def authenticated_catalog_materialized_model_payloads_by_unit_id(
     payloads_by_unit_id: MaterializedModelPayloadsByUnitId = {}
     consumed_roll_ids: set[str] = set()
     consumed_record_ids: set[str] = set()
-    for materialized_event in materialized_events:
+    handoffs: dict[str, UnitInstance] = {}
+    predecessors: list[UnitInstance] = []
+    for materialized_event in event_records:
+        if materialized_event.event_type == CATALOG_UNIT_DATASHEET_REPLACED_EVENT:
+            handoff = _validate_replacement(
+                runtime=runtime,
+                game_id=game_id,
+                event=materialized_event,
+                earlier=event_records[: event_index_by_id[materialized_event.event_id]],
+            )
+            unit_id = handoff.unit_instance_id
+            if unit_id in handoffs:
+                raise GameLifecycleError("Duplicate catalog replacement.")
+            from warhammer40k_core.engine.model_ownership_history import predecessor_template
+
+            previous, _ = _unit_and_army(armies=expected_armies, unit_instance_id=unit_id)
+            predecessors.append(predecessor_template(previous))
+            handoffs[unit_id] = handoff
+            expected_armies = armies_with_materialized_unit(
+                armies=expected_armies, updated_unit=handoff
+            )
+            runtime = _materialization_runtime(
+                catalog=catalog, model_geometries=model_geometries, expected_armies=expected_armies
+            )
+            continue
+        if materialized_event.event_type != CATALOG_MODELS_MATERIALIZED_EVENT:
+            continue
         unit_id, model_payloads, roll_id, record_id = _validated_materialization_event(
             game_id=game_id,
             catalog=catalog,
+            model_geometries=model_geometries,
             runtime=runtime,
             expected_armies=expected_armies,
             event_records=event_records,
@@ -100,12 +168,194 @@ def authenticated_catalog_materialized_model_payloads_by_unit_id(
         if set(stored).intersection(model_payloads):
             raise GameLifecycleError("Catalog materialization model identity is duplicated.")
         stored.update(model_payloads)
-    return payloads_by_unit_id
+        unit, _ = _unit_and_army(armies=expected_armies, unit_instance_id=unit_id)
+        added = tuple(
+            ModelInstance.from_payload(cast(ModelInstancePayload, value))
+            for value in model_payloads.values()
+        )
+        extended = replace(
+            unit,
+            own_models=tuple(sorted((*unit.own_models, *added), key=lambda m: m.model_instance_id)),
+        )
+        expected_armies = armies_with_materialized_unit(
+            armies=expected_armies, updated_unit=extended
+        )
+        runtime = replace(runtime, armies=expected_armies)
+    return CatalogMaterializationHistory(
+        payloads_by_unit_id, tuple(handoffs.values()), tuple(predecessors)
+    )
+
+
+def _validate_replacement(
+    *,
+    runtime: CatalogModelMaterializationRuntime,
+    game_id: str,
+    event: EventRecord,
+    earlier: tuple[EventRecord, ...],
+) -> UnitInstance:
+    payload = _event_payload(event, "Catalog datasheet replacement")
+    sources = tuple(
+        source
+        for source in runtime.sources()
+        if source.replacement is not None
+        and source.source_unit_instance_id == payload.get("unit_instance_id")
+        and source.record.record_id == payload.get("catalog_record_id")
+        and source.clause.clause_id == payload.get("clause_id")
+        and source.source_rule_id == payload.get("source_rule_id")
+        and source.replacement.replacement_datasheet_id == payload.get("replacement_datasheet_id")
+    )
+    if len(sources) != 1:
+        raise GameLifecycleError("Expected one active replacement source.")
+    source = sources[0]
+    descriptor = source.replacement
+    if descriptor is None:
+        raise GameLifecycleError("Missing catalog replacement descriptor.")
+    unit_id = source.source_unit_instance_id
+    unit, army = _unit_and_army(armies=runtime.armies, unit_instance_id=unit_id)
+    pruned = [
+        m.model_instance_id
+        for m in unit.own_models
+        if m.model_profile_id in descriptor.pruned_model_profile_ids
+    ]
+    retained = sorted(set(unit.own_model_ids()) - set(pruned))
+    if (
+        payload.get("game_id") != game_id
+        or army.player_id != source.player_id
+        or payload.get("previous_datasheet_id") != unit.datasheet_id
+        or payload.get("starting_strength_preserved") is not True
+        or payload.get("pruned_model_instance_ids") != pruned
+        or not retained
+        or payload.get("retained_model_instance_ids") != retained
+        or payload.get("parent_battle_phase") != payload.get("source_phase")
+        or type(payload.get("battle_round")) is not int
+    ):
+        raise GameLifecycleError("Catalog replacement inventory drift.")
+    causes = [e for e in earlier if e.event_id == payload.get("source_event_id")]
+    if len(causes) != 1:
+        raise GameLifecycleError("Missing catalog replacement cause.")
+    cause = causes[0]
+    context = _event_payload(cause, "Catalog replacement trigger")
+    through_cause = earlier[: earlier.index(cause) + 1]
+    deaths = [
+        _event_payload(e, "Catalog replacement casualty")
+        for e in through_cause
+        if e.event_type == "model_destroyed"
+    ]
+    removed = {_required_string(d, "model_instance_id") for d in deaths}
+    if not set(pruned) <= removed:
+        raise GameLifecycleError("Catalog replacement lacks pruned casualties.")
+    latest = next((d for d in reversed(deaths) if d.get("model_instance_id") in pruned), None)
+    if (
+        latest is None
+        or latest.get("battle_round") != payload.get("battle_round")
+        or latest.get("phase") != payload.get("parent_battle_phase")
+    ):
+        raise GameLifecycleError("Catalog replacement casualty timing drift.")
+    if cause.event_type == "attack_sequence_completed":
+        from warhammer40k_core.engine.attack_completion_authority import completed_attack_sequence
+
+        sequence = _required_string(context, "sequence_id")
+        attacks = completed_attack_sequence(event_records=earlier, sequence_id=sequence)
+        if payload.get("action_phase") != attacks.source_phase.value:
+            raise GameLifecycleError("Catalog replacement action phase drift.")
+        if any(
+            roll.payload.get("parent_battle_phase") != payload.get("source_phase")
+            for roll in earlier
+            if roll.event_type == CATALOG_MODEL_MATERIALIZATION_ROLL_EVENT
+            and isinstance(roll.payload, dict)
+            and roll.payload.get("attack_sequence_id") == sequence
+        ):
+            raise GameLifecycleError("Catalog replacement parent phase drift.")
+        if (
+            payload.get("attack_sequence_id") != sequence
+            or payload.get("source_step") != "after_attacking_unit_finished_attacks"
+            or not any(
+                d.get("sequence_id") == sequence
+                and d.get("model_instance_id") in pruned
+                and d.get("battle_round") == payload.get("battle_round")
+                for d in deaths
+            )
+        ):
+            raise GameLifecycleError("Catalog replacement attack trigger drift.")
+    elif cause.event_type == MORTAL_WOUND_MODEL_DESTRUCTIONS_FINALIZED_EVENT:
+        raw = context.get("destruction_evidence")
+        if not isinstance(raw, dict):
+            raise GameLifecycleError("Catalog replacement mortal evidence malformed.")
+        evidence = MortalWoundDestructionEvidence.from_payload(
+            cast(MortalWoundDestructionEvidencePayload, raw)
+        )
+        if (
+            payload.get("attack_sequence_id") is not None
+            or unit_id not in _required_string_list(context, "physical_unit_instance_ids")
+            or latest.get("model_instance_id")
+            not in _required_string_list(context, "destroyed_model_instance_ids")
+            or evidence.destruction_source_kind
+            in {DestructionSourceKind.ATTACK, DestructionSourceKind.HAZARDOUS}
+            or payload.get("action_phase") != evidence.action_phase.value
+            or payload.get("parent_battle_phase") != evidence.parent_battle_phase.value
+            or payload.get("source_step") != evidence.source_step
+        ):
+            raise GameLifecycleError("Catalog replacement mortal wound trigger drift.")
+    else:
+        from warhammer40k_core.engine.rule_model_destruction import (
+            RULE_MODEL_DESTRUCTION_FINALIZED_EVENT,
+        )
+
+        removal_payload = context.get("removal_record")
+        if cause.event_type != "model_destroyed" or not isinstance(removal_payload, dict):
+            raise GameLifecycleError("Catalog replacement destruction trigger drift.")
+        removal = ModelRemovalRecord.from_payload(cast(ModelRemovalRecordPayload, removal_payload))
+        provenance = ModelDestructionAttribution.from_model_destroyed_payload(
+            context
+        ).destruction_provenance
+        if (
+            payload.get("attack_sequence_id") is not None
+            or context.get("sequence_id") is not None
+            or context.get("model_instance_id") not in pruned
+            or provenance.destruction_source_kind is DestructionSourceKind.ATTACK
+            or removal.source_phase is None
+            or removal.source_step is None
+            or payload.get("action_phase") != removal.source_phase
+            or payload.get("parent_battle_phase") != removal.source_phase
+            or payload.get("source_step") != removal.source_step
+            or sum(
+                e.event_type == RULE_MODEL_DESTRUCTION_FINALIZED_EVENT
+                and isinstance(e.payload, dict)
+                and e.payload.get("model_destroyed_event_id") == cause.event_id
+                for e in earlier[len(through_cause) :]
+            )
+            != 1
+        ):
+            raise GameLifecycleError("Catalog replacement destruction trigger drift.")
+    if any(
+        m.model_profile_id in descriptor.required_absent_model_profile_ids
+        and m.model_instance_id not in removed
+        for m in unit.own_models
+    ):
+        raise GameLifecycleError("Catalog replacement retains a required-absent model.")
+    verified = replace(
+        unit,
+        own_models=tuple(
+            replace(m, wounds_remaining=0) if m.model_instance_id in removed else m
+            for m in unit.own_models
+        ),
+    )
+    result = remap_materialized_unit(
+        unit=verified,
+        army_catalog=runtime.army_catalog,
+        model_geometries=runtime.model_geometries,
+        source=source,
+        descriptor=descriptor,
+    )
+    if result is None or list(result[1]) != pruned:
+        raise GameLifecycleError("Catalog replacement has no surviving component.")
+    return result[0]
 
 
 def _materialization_runtime(
     *,
     catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...],
     expected_armies: tuple[ArmyDefinition, ...],
 ) -> CatalogModelMaterializationRuntime:
     records = catalog_ability_records_from_catalog(catalog)
@@ -117,6 +367,7 @@ def _materialization_runtime(
         ability_indexes_by_player_id=indexes,
         armies=expected_armies,
         army_catalog=catalog,
+        model_geometries=model_geometries,
     )
 
 
@@ -124,6 +375,7 @@ def _validated_materialization_event(
     *,
     game_id: str,
     catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...],
     runtime: CatalogModelMaterializationRuntime,
     expected_armies: tuple[ArmyDefinition, ...],
     event_records: tuple[EventRecord, ...],
@@ -164,6 +416,7 @@ def _validated_materialization_event(
     )
     expected_models = _expected_models(
         catalog=catalog,
+        model_geometries=model_geometries,
         source=source,
         descriptor=descriptor,
         source_unit=source_unit,
@@ -492,13 +745,14 @@ def _validate_event_chain(
 def _expected_models(
     *,
     catalog: ArmyCatalog,
+    model_geometries: tuple[ModelGeometryCatalogRecord, ...],
     source: CatalogMaterializationSource,
     descriptor: MaterializeModelsDescriptor,
     source_unit: UnitInstance,
     roll_event_id: str,
 ) -> tuple[ModelInstance, ...]:
     return tuple(
-        UnitFactory(catalog).instantiate_materialized_model(
+        UnitFactory(catalog, model_geometries).instantiate_materialized_model(
             datasheet_id=source_unit.datasheet_id,
             model_profile_id=descriptor.result_model_profile_id,
             model_instance_id=f"{source.source_unit_instance_id}:materialized:{roll_event_id}:{index:02d}",
@@ -682,6 +936,8 @@ def _required_string_list(payload: Mapping[str, object], key: str) -> tuple[str,
 
 
 __all__ = (
+    "CatalogMaterializationHistory",
     "MaterializedModelPayloadsByUnitId",
+    "authenticated_catalog_history",
     "authenticated_catalog_materialized_model_payloads_by_unit_id",
 )

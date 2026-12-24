@@ -1,0 +1,535 @@
+{
+  "source_id": "faction-app:chaos-daemons:datasheet:tormentbringer",
+  "scope": "Solo fixture only. Hellflayers cannot be selected in this roster. No attachment or Hysterical Frenzy support claimed.",
+  "datasheet": {
+    "datasheet_id": "000004100",
+    "name": "Tormentbringer",
+    "content_scope": "matched_play",
+    "keywords": {
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "DAEMON",
+        "MOUNTED",
+        "PSYKER",
+        "SLAANESH",
+        "TORMENTBRINGER ON EXALTED SEEKER CHARIOT"
+      ],
+      "faction_keywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    "model_profiles": [
+      {
+        "model_profile_id": "000004100:tormentbringer",
+        "name": "Tormentbringer",
+        "characteristics": [
+          {
+            "characteristic": "ballistic_skill",
+            "value_kind": "source_dash",
+            "raw": 0,
+            "base": 0,
+            "final": 0,
+            "applied_modifier_ids": []
+          },
+          {
+            "characteristic": "invulnerable_save",
+            "value_kind": "numeric",
+            "raw": 4,
+            "base": 4,
+            "final": 4,
+            "applied_modifier_ids": []
+          },
+          {
+            "characteristic": "leadership",
+            "value_kind": "numeric",
+            "raw": 7,
+            "base": 7,
+            "final": 7,
+            "applied_modifier_ids": []
+          },
+          {
+            "characteristic": "movement",
+            "value_kind": "numeric",
+            "raw": 14,
+            "base": 14,
+            "final": 14,
+            "applied_modifier_ids": []
+          },
+          {
+            "characteristic": "objective_control",
+            "value_kind": "numeric",
+            "raw": 3,
+            "base": 3,
+            "final": 3,
+            "applied_modifier_ids": []
+          },
+          {
+            "characteristic": "save",
+            "value_kind": "numeric",
+            "raw": 5,
+            "base": 5,
+            "final": 5,
+            "applied_modifier_ids": []
+          },
+          {
+            "characteristic": "toughness",
+            "value_kind": "numeric",
+            "raw": 6,
+            "base": 6,
+            "final": 6,
+            "applied_modifier_ids": []
+          },
+          {
+            "characteristic": "weapon_skill",
+            "value_kind": "source_dash",
+            "raw": 0,
+            "base": 0,
+            "final": 0,
+            "applied_modifier_ids": []
+          },
+          {
+            "characteristic": "wounds",
+            "value_kind": "numeric",
+            "raw": 12,
+            "base": 12,
+            "final": 12,
+            "applied_modifier_ids": []
+          }
+        ],
+        "base_size": {
+          "kind": "oval",
+          "diameter_mm": null,
+          "length_mm": 120.0,
+          "width_mm": 92.0
+        },
+        "source_ids": [
+          "40k-app:v1008:chaos-daemons:tormentbringer"
+        ],
+        "requires_geometry_record": true
+      }
+    ],
+    "composition": [
+      {
+        "model_profile_id": "000004100:tormentbringer",
+        "min_models": 1,
+        "max_models": 1
+      }
+    ],
+    "wargear_options": [
+      {
+        "option_id": "000004100:lashes-of-torment:slot",
+        "model_profile_id": "000004100:tormentbringer",
+        "default_wargear_ids": [
+          "000004100:lashes-of-torment"
+        ],
+        "allowed_wargear_ids": [
+          "000004100:lashes-of-torment"
+        ],
+        "min_selections": 1,
+        "max_selections": 1,
+        "source_ids": [
+          "40k-app:v1008:chaos-daemons:tormentbringer"
+        ],
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "option_id": "000004100:seeker-tongues:slot",
+        "model_profile_id": "000004100:tormentbringer",
+        "default_wargear_ids": [
+          "000004100:seeker-tongues"
+        ],
+        "allowed_wargear_ids": [
+          "000004100:seeker-tongues"
+        ],
+        "min_selections": 1,
+        "max_selections": 1,
+        "source_ids": [
+          "40k-app:v1008:chaos-daemons:tormentbringer"
+        ],
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "option_id": "000004100:slashing-claws:slot",
+        "model_profile_id": "000004100:tormentbringer",
+        "default_wargear_ids": [
+          "000004100:slashing-claws"
+        ],
+        "allowed_wargear_ids": [
+          "000004100:slashing-claws"
+        ],
+        "min_selections": 1,
+        "max_selections": 1,
+        "source_ids": [
+          "40k-app:v1008:chaos-daemons:tormentbringer"
+        ],
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "mustering_options": [],
+    "abilities": [
+      {
+        "ability_id": "000004100:hysterical-frenzy",
+        "name": "Hysterical Frenzy",
+        "source_id": "40k-app:v1008:chaos-daemons:tormentbringer:000004100:hysterical-frenzy",
+        "support": "descriptor_only",
+        "source_kind": "datasheet",
+        "effect_description": "Each time a model in this model’s unit is destroyed, if that model has not fought this phase, do not remove it from play. The destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.",
+        "source_wargear_id": null,
+        "rule_ir_payload": null,
+        "rule_ir_diagnostics": [],
+        "timing_tags": [],
+        "parameter_tokens": []
+      },
+      {
+        "ability_id": "000004100:tormentbringer",
+        "name": "Tormentbringer",
+        "source_id": "40k-app:v1008:chaos-daemons:tormentbringer:000004100:tormentbringer",
+        "support": "descriptor_only",
+        "source_kind": "datasheet",
+        "effect_description": "While a friendly SLAANESH LEGIONES DAEMONICA unit is within 6\" of this model, melee weapons in that unit have the [SUSTAINED HITS 1] ability.",
+        "source_wargear_id": null,
+        "rule_ir_payload": null,
+        "rule_ir_diagnostics": [],
+        "timing_tags": [],
+        "parameter_tokens": []
+      },
+      {
+        "ability_id": "000008343",
+        "name": "Deep Strike",
+        "source_id": "40k-app:v1008:chaos-daemons:tormentbringer:deep-strike",
+        "support": "descriptor_only",
+        "source_kind": "core",
+        "effect_description": "Each time this unit makes an ingress move (20.04), if every model in this unit has this ability, it can be set up anywhere on the battlefield that is more than 8\" horizontally from all enemy units, even if that is within your opponent’s deployment zone.",
+        "source_wargear_id": null,
+        "rule_ir_payload": null,
+        "rule_ir_diagnostics": [],
+        "timing_tags": [
+          "deployment",
+          "reserves"
+        ],
+        "parameter_tokens": []
+      },
+      {
+        "ability_id": "000008346",
+        "name": "Leader",
+        "source_id": "40k-app:v1008:chaos-daemons:tormentbringer:leader",
+        "support": "descriptor_only",
+        "source_kind": "core",
+        "effect_description": "Before the battle, in the Muster Armies step, for each leader and support unit in your army, you can select one friendly bodyguard unit that unit can lead. That unit will then lead that bodyguard unit for the battle and form an attached unit with it.\n\nUnless otherwise stated, each bodyguard unit can only have one leader unit and one support unit attached to it.\n\nSee Attached Units (19)",
+        "source_wargear_id": null,
+        "rule_ir_payload": null,
+        "rule_ir_diagnostics": [],
+        "timing_tags": [
+          "attachments",
+          "declare_battle_formations"
+        ],
+        "parameter_tokens": []
+      },
+      {
+        "ability_id": "000008433",
+        "name": "The Shadow of Chaos",
+        "source_id": "40k-app:v1008:chaos-daemons:tormentbringer:the-shadow-of-chaos",
+        "support": "descriptor_only",
+        "source_kind": "faction",
+        "effect_description": "If your Army Faction is LEGIONES DAEMONICA, certain areas of the battlefield are considered to be within your army’s Shadow of Chaos, as follows:\n\nYour deployment zone is always within your army’s Shadow of Chaos.\nAt the start of any phase, if you control at least half of the objective markers within No Man’s Land, until the end of that phase, No Man’s Land is within your army’s Shadow of Chaos.\nAt the start of any phase, if you control at least half of the objective markers within your opponent’s deployment zone, until the end of that phase, your opponent’s deployment zone is within your army’s Shadow of Chaos.\nDAEMONIC MANIFESTATION\n\nWhile a friendly LEGIONES DAEMONICA unit is within your army’s Shadow of Chaos, each time that unit makes a battle-shock roll, that unit has +1 to that battle-shock roll and, if that roll is successful, one model in that unit heals D3 wounds (if that unit is a BATTLELINE unit and that roll is successful, up to D3 destroyed models (excluding CHARACTER models) can be returned to that unit instead).\n\nDAEMONIC TERROR\n\nWhile an enemy unit is within your army’s Shadow of Chaos and/or it is within 6\" of one or more BLOODTHIRSTER, GREAT UNCLEAN ONE, KAIROS FATEWEAVER, KEEPER OF SECRETS, LORD OF CHANGE, ROTIGUS, SHALAXI HELBANE or SKARBRAND units from your army, each time that unit takes a Battle-shock test, subtract 1 from that test and, if that test is failed, that enemy unit suffers D3 mortal wounds.",
+        "source_wargear_id": null,
+        "rule_ir_payload": null,
+        "rule_ir_diagnostics": [],
+        "timing_tags": [],
+        "parameter_tokens": []
+      }
+    ],
+    "damaged_effects": [],
+    "attachment_eligibilities": [],
+    "source_ids": [
+      "40k-app:v1008:chaos-daemons:tormentbringer"
+    ],
+    "max_unit_models": 1
+  },
+  "wargear": [
+    {
+      "wargear_id": "000004100:lashes-of-torment",
+      "name": "Lashes of torment",
+      "weapon_profiles": [
+        {
+          "profile_id": "000004100:lashes-of-torment:1",
+          "name": "Lashes of torment (ranged)",
+          "range_profile": {
+            "kind": "distance",
+            "distance_inches": 12
+          },
+          "attack_profile": {
+            "fixed_attacks": 6,
+            "dice_expression": null
+          },
+          "skill": {
+            "characteristic": "ballistic_skill",
+            "value_kind": "numeric",
+            "raw": 2,
+            "base": 2,
+            "final": 2,
+            "applied_modifier_ids": []
+          },
+          "strength": {
+            "characteristic": "strength",
+            "value_kind": "numeric",
+            "raw": 4,
+            "base": 4,
+            "final": 4,
+            "applied_modifier_ids": []
+          },
+          "armor_penetration": {
+            "characteristic": "armor_penetration",
+            "value_kind": "numeric",
+            "raw": -1,
+            "base": -1,
+            "final": -1,
+            "applied_modifier_ids": []
+          },
+          "damage_profile": {
+            "fixed_damage": 2,
+            "dice_expression": null
+          },
+          "keywords": [
+            "Assault",
+            "Pistol"
+          ],
+          "abilities": [
+            {
+              "ability_id": "anti-keyword:infantry:3",
+              "name": "Anti-Infantry 3+",
+              "ability_kind": "anti_keyword",
+              "parameters": [
+                {
+                  "name": "keyword",
+                  "value": "INFANTRY"
+                },
+                {
+                  "name": "threshold",
+                  "value": 3
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence",
+              "condition": null
+            }
+          ],
+          "source_ids": [
+            "40k-app:v1008:chaos-daemons:tormentbringer"
+          ]
+        },
+        {
+          "profile_id": "000004100:lashes-of-torment:2",
+          "name": "Lashes of torment (melee)",
+          "range_profile": {
+            "kind": "melee",
+            "distance_inches": null
+          },
+          "attack_profile": {
+            "fixed_attacks": 6,
+            "dice_expression": null
+          },
+          "skill": {
+            "characteristic": "weapon_skill",
+            "value_kind": "numeric",
+            "raw": 2,
+            "base": 2,
+            "final": 2,
+            "applied_modifier_ids": []
+          },
+          "strength": {
+            "characteristic": "strength",
+            "value_kind": "numeric",
+            "raw": 4,
+            "base": 4,
+            "final": 4,
+            "applied_modifier_ids": []
+          },
+          "armor_penetration": {
+            "characteristic": "armor_penetration",
+            "value_kind": "numeric",
+            "raw": -1,
+            "base": -1,
+            "final": -1,
+            "applied_modifier_ids": []
+          },
+          "damage_profile": {
+            "fixed_damage": 2,
+            "dice_expression": null
+          },
+          "keywords": [
+            "Extra Attacks"
+          ],
+          "abilities": [
+            {
+              "ability_id": "anti-keyword:infantry:3",
+              "name": "Anti-Infantry 3+",
+              "ability_kind": "anti_keyword",
+              "parameters": [
+                {
+                  "name": "keyword",
+                  "value": "INFANTRY"
+                },
+                {
+                  "name": "threshold",
+                  "value": 3
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence",
+              "condition": null
+            }
+          ],
+          "source_ids": [
+            "40k-app:v1008:chaos-daemons:tormentbringer"
+          ]
+        }
+      ],
+      "source_ids": [
+        "40k-app:v1008:chaos-daemons:tormentbringer"
+      ]
+    },
+    {
+      "wargear_id": "000004100:seeker-tongues",
+      "name": "Seeker tongues",
+      "weapon_profiles": [
+        {
+          "profile_id": "000004100:seeker-tongues:1",
+          "name": "Seeker tongues",
+          "range_profile": {
+            "kind": "melee",
+            "distance_inches": null
+          },
+          "attack_profile": {
+            "fixed_attacks": 4,
+            "dice_expression": null
+          },
+          "skill": {
+            "characteristic": "weapon_skill",
+            "value_kind": "numeric",
+            "raw": 4,
+            "base": 4,
+            "final": 4,
+            "applied_modifier_ids": []
+          },
+          "strength": {
+            "characteristic": "strength",
+            "value_kind": "numeric",
+            "raw": 4,
+            "base": 4,
+            "final": 4,
+            "applied_modifier_ids": []
+          },
+          "armor_penetration": {
+            "characteristic": "armor_penetration",
+            "value_kind": "source_dash",
+            "raw": 0,
+            "base": 0,
+            "final": 0,
+            "applied_modifier_ids": []
+          },
+          "damage_profile": {
+            "fixed_damage": 1,
+            "dice_expression": null
+          },
+          "keywords": [
+            "Extra Attacks",
+            "Lethal Hits"
+          ],
+          "abilities": [
+            {
+              "ability_id": "lethal-hits",
+              "name": "Lethal Hits",
+              "ability_kind": "lethal_hits",
+              "parameters": [],
+              "target_keywords": [],
+              "timing": "attack_sequence",
+              "condition": null
+            }
+          ],
+          "source_ids": [
+            "40k-app:v1008:chaos-daemons:tormentbringer"
+          ]
+        }
+      ],
+      "source_ids": [
+        "40k-app:v1008:chaos-daemons:tormentbringer"
+      ]
+    },
+    {
+      "wargear_id": "000004100:slashing-claws",
+      "name": "Slashing claws",
+      "weapon_profiles": [
+        {
+          "profile_id": "000004100:slashing-claws:1",
+          "name": "Slashing claws",
+          "range_profile": {
+            "kind": "melee",
+            "distance_inches": null
+          },
+          "attack_profile": {
+            "fixed_attacks": 8,
+            "dice_expression": null
+          },
+          "skill": {
+            "characteristic": "weapon_skill",
+            "value_kind": "numeric",
+            "raw": 3,
+            "base": 3,
+            "final": 3,
+            "applied_modifier_ids": []
+          },
+          "strength": {
+            "characteristic": "strength",
+            "value_kind": "numeric",
+            "raw": 4,
+            "base": 4,
+            "final": 4,
+            "applied_modifier_ids": []
+          },
+          "armor_penetration": {
+            "characteristic": "armor_penetration",
+            "value_kind": "numeric",
+            "raw": -1,
+            "base": -1,
+            "final": -1,
+            "applied_modifier_ids": []
+          },
+          "damage_profile": {
+            "fixed_damage": 1,
+            "dice_expression": null
+          },
+          "keywords": [
+            "Devastating Wounds"
+          ],
+          "abilities": [
+            {
+              "ability_id": "devastating-wounds:mortal_wounds",
+              "name": "Devastating Wounds",
+              "ability_kind": "devastating_wounds",
+              "parameters": [
+                {
+                  "name": "effect",
+                  "value": "mortal_wounds"
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence",
+              "condition": null
+            }
+          ],
+          "source_ids": [
+            "40k-app:v1008:chaos-daemons:tormentbringer"
+          ]
+        }
+      ],
+      "source_ids": [
+        "40k-app:v1008:chaos-daemons:tormentbringer"
+      ]
+    }
+  ]
+}

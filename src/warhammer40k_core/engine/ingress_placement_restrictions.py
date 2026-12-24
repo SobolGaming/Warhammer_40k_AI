@@ -11,6 +11,7 @@ from warhammer40k_core.core.deployment_zones import DeploymentZone
 from warhammer40k_core.engine.arrival_placement_conditions import ArrivalPlacementCondition
 from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind, BattlefieldScenario
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
+from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     core_reserve_transport_2026_09 as source,
@@ -54,6 +55,14 @@ class IngressPlacementRestrictions(msgspec.Struct, frozen=True, forbid_unknown_f
                 raise GameLifecycleError("Ingress restriction distance must be positive.")
         if type(self.excludes_enemy_deployment_zone) is not bool:
             raise GameLifecycleError("Ingress deployment-zone restriction must be boolean.")
+        from warhammer40k_core.engine.reserves import DEFAULT_RESERVE_ENEMY_DISTANCE_INCHES
+
+        if (
+            self.placement_kind is BattlefieldPlacementKind.DEEP_STRIKE
+            and self.enemy_distance_inches < DEFAULT_RESERVE_ENEMY_DISTANCE_INCHES
+            and not self.distance_grant_source_ids
+        ):
+            raise GameLifecycleError("Reduced Deep Strike requires a distance grant.")
         if not self.placement_conditions:
             raise GameLifecycleError("Ingress requires explicit placement conditions.")
         for row in self.source_distances:
@@ -175,6 +184,7 @@ def validate_inherited_placement(
     player_id: str,
     enemy_deployment_zones: tuple[DeploymentZone, ...],
     deployment_zones: tuple[DeploymentZone, ...],
+    mission_setup: MissionSetup | None = None,
 ) -> tuple[str, ...]:
     """Validate every model, using the same reserve edge/zone/distance predicates."""
     from warhammer40k_core.engine.reserves import (
@@ -196,7 +206,12 @@ def validate_inherited_placement(
     }
     invalid: set[str] = set()
     if not any(
-        condition.allows(models=models, scenario=scenario, deployment_zones=deployment_zones)
+        condition.allows(
+            models=models,
+            scenario=scenario,
+            deployment_zones=deployment_zones,
+            mission_setup=mission_setup,
+        )
         for condition in restrictions.placement_conditions
     ):
         invalid.update(model.model_id for model in models)
@@ -242,6 +257,7 @@ def inherited_disembark_violations(
     scenario: BattlefieldScenario,
     enemy_deployment_zones: tuple[DeploymentZone, ...] | None,
     deployment_zones: tuple[DeploymentZone, ...] | None,
+    mission_setup: MissionSetup | None = None,
     ingress_rules_unit_placement: RulesUnitPlacement | None,
 ) -> tuple[TransportOperationViolation, ...]:
     from warhammer40k_core.engine.transports import (
@@ -279,6 +295,7 @@ def inherited_disembark_violations(
         player_id=selection.player_id,
         enemy_deployment_zones=enemy_deployment_zones,
         deployment_zones=deployment_zones,
+        mission_setup=mission_setup,
     )
     return tuple(
         TransportOperationViolation(

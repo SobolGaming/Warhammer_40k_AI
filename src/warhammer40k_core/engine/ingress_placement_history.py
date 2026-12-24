@@ -9,13 +9,18 @@ from warhammer40k_core.engine.event_log import JsonValue, canonical_json, valida
 from warhammer40k_core.engine.phase import GameLifecycleError
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.decision_controller import DecisionController
     from warhammer40k_core.engine.decision_request import DecisionRequest
+    from warhammer40k_core.engine.event_log import EventRecord
     from warhammer40k_core.engine.lifecycle import GameLifecycle, GameLifecyclePayload
 
 ORIGIN_KEY = "ingress_placement_history_origin"
 
 
-def _is_ingress_request(request: DecisionRequest) -> bool:
+ARRIVAL_TERRAIN_GRANT_EVENT = "arrival_terrain_area_established"
+
+
+def _is_ingress_request(request: DecisionRequest, decisions: DecisionController) -> bool:
     from warhammer40k_core.engine.movement_proposals import (
         PLACEMENT_PROPOSAL_DECISION_TYPE,
         MovementProposalRequest,
@@ -37,7 +42,38 @@ def _is_ingress_request(request: DecisionRequest) -> bool:
     if not isinstance(raw, dict):
         raise GameLifecycleError("Ingress source requires a ReserveState object.")
     reserve = ReserveState.from_payload(cast(ReserveStatePayload, raw))
-    return bool(reserve.embarked_unit_instance_ids)
+    if reserve.embarked_unit_instance_ids:
+        return True
+    # Freeze authority before the first applicable attempt. The resulting
+    # arrival may omit the very grant we need to authenticate on restore.
+    return follows_terrain_grant(request, reserve.player_id, decisions.event_log.records)
+
+
+def follows_terrain_grant(
+    request: DecisionRequest, player_id: str, events: tuple[EventRecord, ...]
+) -> bool:
+    """Bind a reserve placement to the owner's first prior area grant."""
+    first = next(
+        (
+            i
+            for i, row in enumerate(events)
+            if row.event_type == ARRIVAL_TERRAIN_GRANT_EVENT
+            and isinstance(row.payload, dict)
+            and row.payload.get("owner_player_id") == player_id
+        ),
+        None,
+    )
+    if first is None:
+        return False
+    payload = request.to_payload()
+    issued = [
+        i
+        for i, row in enumerate(events)
+        if row.event_type == "decision_requested" and row.payload == payload
+    ]
+    if len(issued) != 1:
+        raise GameLifecycleError("Ingress requires a unique terrain request boundary.")
+    return first < issued[0]
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,15 +101,15 @@ class IngressPlacementHistoryOrigin:
         if not isinstance(raw_decisions, dict):
             raise GameLifecycleError("Ingress historical origin lacks decision authority.")
         decisions = DecisionController.from_payload(cast(DecisionControllerPayload, raw_decisions))
-        if any(_is_ingress_request(record.request) for record in decisions.records):
+        if any(_is_ingress_request(record.request, decisions) for record in decisions.records):
             raise GameLifecycleError(
-                "Ingress historical origin must precede the first loaded-Transport ingress attempt."
+                "Ingress historical origin must precede the first protected ingress attempt."
             )
         if not decisions.queue.pending_requests or not _is_ingress_request(
-            decisions.queue.pending_requests[0]
+            decisions.queue.pending_requests[0], decisions
         ):
             raise GameLifecycleError(
-                "Ingress historical origin requires a pending loaded-Transport ingress request."
+                "Ingress historical origin requires a pending protected ingress request."
             )
         return cls(canonical_json(payload))
 
@@ -84,7 +120,11 @@ def capture_ingress_history_origin(
     request: DecisionRequest | None,
     existing: IngressPlacementHistoryOrigin | None,
 ) -> IngressPlacementHistoryOrigin | None:
-    if existing is not None or request is None or not _is_ingress_request(request):
+    if (
+        existing is not None
+        or request is None
+        or not _is_ingress_request(request, lifecycle.decision_controller)
+    ):
         return existing
     return IngressPlacementHistoryOrigin.from_payload(validate_json_value(lifecycle.to_payload()))
 
@@ -97,7 +137,7 @@ def validate_ingress_history_origin(
     from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
 
     decisions = lifecycle.decision_controller
-    if not any(_is_ingress_request(record.request) for record in decisions.records):
+    if not any(_is_ingress_request(record.request, decisions) for record in decisions.records):
         if origin is not None:
             raise GameLifecycleError("Ingress history has an orphan origin.")
         return

@@ -54,7 +54,7 @@ __all__ = (
     "_validate_unit",
 )
 
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import TYPE_CHECKING, cast
@@ -3897,10 +3897,27 @@ def record_catalog_feel_no_pain_sources_for_unit(
     current_model_instance_ids: tuple[str, ...],
 ) -> tuple[tuple[str, FeelNoPainSource], ...]:
     _validate_game_state(state)
+    recorded_sources: list[tuple[str, FeelNoPainSource]] = []
+    for bearer_id, source in catalog_feel_no_pain_bindings(
+        ability_index=ability_index,
+        unit=unit,
+        current_model_instance_ids=current_model_instance_ids,
+    ):
+        _record_model_feel_no_pain_source(state=state, model_instance_id=bearer_id, source=source)
+        recorded_sources.append((bearer_id, source))
+    return tuple(sorted(recorded_sources, key=lambda binding: (binding[0], binding[1].source_id)))
+
+
+def catalog_feel_no_pain_bindings(
+    *,
+    ability_index: AbilityCatalogIndex,
+    unit: UnitInstance,
+    current_model_instance_ids: tuple[str, ...],
+) -> Iterator[tuple[str, FeelNoPainSource]]:
+    """Resolve passive wargear grants in consumption order without materializing them."""
     _validate_ability_index(ability_index)
     _validate_unit(unit)
     current_ids = _validate_current_model_instance_ids(current_model_instance_ids)
-    recorded_sources: list[tuple[str, FeelNoPainSource]] = []
     for record in _unit_scoped_generic_records(
         ability_index=ability_index,
         unit=unit,
@@ -3930,13 +3947,7 @@ def record_catalog_feel_no_pain_sources_for_unit(
                     effect=effect,
                 )
                 for bearer_id in bearer_ids:
-                    _record_model_feel_no_pain_source(
-                        state=state,
-                        model_instance_id=bearer_id,
-                        source=source,
-                    )
-                    recorded_sources.append((bearer_id, source))
-    return tuple(sorted(recorded_sources, key=lambda binding: (binding[0], binding[1].source_id)))
+                    yield bearer_id, source
 
 
 def catalog_rule_ir_consumers_for_rule(rule_ir: RuleIR) -> tuple[str, ...]:
@@ -4549,7 +4560,7 @@ def _clause_has_engagement_range_return_restriction(clause: RuleClause) -> bool:
             and parameters.get("negated") is True
             and parameters.get("object_allegiance") == "enemy"
             and parameters.get("object_kind") == "unit"
-            and parameters.get("object_quantity") == "one_or_more"
+            and parameters.get("object_quantity") in ("one_or_more", "any")
         ):
             return True
     return False

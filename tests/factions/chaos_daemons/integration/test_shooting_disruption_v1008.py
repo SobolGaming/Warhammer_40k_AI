@@ -1,0 +1,286 @@
+"""Stock December opponent Shooting-start choices with a real enemy shooter."""
+
+from dataclasses import replace
+
+import pytest
+
+from tests.factions.chaos_daemons.december_formation import formation_model_scene, formation_session
+from tests.factions.chaos_daemons.december_game import events, exact_restore
+from tests.factions.chaos_daemons.december_psychic import epitome_daemonettes_config
+from tests.support.section02_consumers import payload_object, payload_text
+from tests.support.section04_fixtures import weapon_rows
+from tests.support.section10_fixtures import submit
+from tests.support.section11_fixtures import begin, choose
+from warhammer40k_core.engine.army_points import calculate_mfm_army_points
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
+    swallow_energy,
+)
+from warhammer40k_core.engine.list_validation import UnitMusterSelection
+from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+from warhammer40k_core.engine.replay import ReplayRunner
+from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
+from warhammer40k_core.geometry.pose import Pose
+
+MISCHIEF = "40k-app:v1008:chaos-daemons:the-changeling:000001118:mischief-and-confusion"
+FASCINATION = "40k-app:v1008:chaos-daemons:contorted-epitome:000001647:horrible-fascination"
+
+
+@pytest.mark.parametrize(
+    ("changeling", "seed", "face"),
+    [
+        (True, "01", 5),
+        (False, "05", 2),
+        (True, "03", 1),
+        (True, "10", 6),
+        (False, "03", 1),
+        (False, "14", 6),
+    ],
+)
+def test_opponent_shooting_disruption(changeling: bool, seed: str, face: int) -> None:
+    config = epitome_daemonettes_config(attached=True)
+    poses = {
+        "epitome": (Pose.at(27.8, 55),),
+        "daemonettes": tuple(Pose.at(30 + i * 1.30, y) for y in (55, 56.3) for i in range(5)),
+        "belakor": (Pose.at(40.5, 55),),
+    }
+    if changeling:
+        ours, theirs = config.army_muster_requests
+        assert ours.warlord_selection is not None
+        assert config.army_catalog is not None
+        profile = "000001118:the-changeling"
+        unit = UnitMusterSelection(
+            unit_selection_id="changeling",
+            datasheet_id="000001118",
+            model_profile_selections=(ModelProfileSelection(profile, 1),),
+        )
+        stripped = replace(
+            ours,
+            unit_selections=(unit, ours.unit_selections[1]),
+            warlord_selection=replace(
+                ours.warlord_selection, unit_selection_id="changeling", model_profile_id=profile
+            ),
+            attachment_declarations=(),
+            points_source_package_id=None,
+            unit_points=(),
+        )
+        points = calculate_mfm_army_points(catalog=config.army_catalog, request=stripped)
+        config = replace(
+            config,
+            army_muster_requests=(
+                replace(
+                    stripped,
+                    unit_points=points.roster_unit_point_values(),
+                    points_source_package_id=ours.points_source_package_id,
+                ),
+                theirs,
+            ),
+        )
+        poses["changeling"] = poses.pop("epitome")
+    life, units = formation_model_scene(
+        config=replace(config, private_rng_seed=seed * 32),
+        poses=poses,
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id="player-b",
+    )
+    session = formation_session(life)
+    request = begin(session)
+    assert request.decision_type == "select_faction_rule_shooting_phase_start_option"
+    assert request.actor_id == "player-a"
+    source = MISCHIEF if changeling else FASCINATION
+    assert payload_object(request.payload)["source_rule_id"] == source
+    assert [o.option_id for o in request.options if o.option_id == "decline"] == (
+        [] if changeling else ["decline"]
+    )
+    (pair,) = (o for o in request.options if o.option_id != "decline")
+    model = units["changeling" if changeling else "epitome"].own_model_ids()[0]
+    target = units["belakor"].unit_instance_id
+    assert payload_object(pair.payload)["source_model_instance_id"] == model
+    assert payload_object(pair.payload)["target_unit_instance_id"] == target
+    exact_restore(life)
+    pending = choose(session, pair.option_id, result_id="disrupt")
+    if pending.decision_type == "select_feel_no_pain":
+        assert face == 1
+        assert not changeling
+        pending = choose(session, swallow_energy.SOURCE, result_id="ignore-backlash")
+    (record,) = events(life, "shooting_disruption_resolved")
+    resolved = payload_object(record.payload)
+    assert resolved["source_rule_id"] == source
+    assert resolved["source_model_instance_id"] == model
+    assert resolved["target_unit_instance_id"] == target
+    assert resolved["d6"] == face
+    (roll,) = [
+        r
+        for event in events(life, "dice_rolled")
+        if (r := payload_object(event.payload))["roll_id"] == resolved["roll_id"]
+    ]
+    assert roll["source"] == "rng"
+    assert roll["values"] == [face]
+    assert payload_object(roll["spec"])["actor_id"] == model
+    assert pending.actor_id == "player-b"
+    if face == 6:
+        assert pending.decision_type == "select_charging_unit"
+        assert not any(
+            r.request.decision_type == "select_shooting_unit"
+            for r in life.decision_controller.records
+        )
+    else:
+        assert pending.decision_type == "select_shooting_unit"
+        assert target in {o.option_id for o in pending.options}
+    assert life.state is not None
+    effects = [
+        e for e in life.state.persisting_effects_for_unit(target) if e.source_rule_id == source
+    ]
+    if face == 1:
+        assert not effects
+        if changeling:
+            assert "mortal_wounds" not in resolved
+        else:
+            application = payload_object(resolved["mortal_wound_application"])
+            assert application["spill_over"] is False
+            assert application["mortal_wounds"] == resolved["mortal_wounds"]
+            assert (
+                application["target_unit_instance_id"]
+                == "attached-unit:" + units["daemonettes"].unit_instance_id
+            )
+            assert resolved["mortal_wounds"] == 3
+            assert application["ignored_mortal_wounds"] == 2
+            rows = application["applications"]
+            assert isinstance(rows, list)
+            (damage,) = rows
+            assert payload_object(damage)["model_instance_id"] == model
+            assert payload_object(damage)["wounds_lost"] == 1
+            resolutions = application["feel_no_pain_resolutions"]
+            assert isinstance(resolutions, list)
+            assert len(resolutions) == 3
+            assert all(
+                payload_object(payload_object(r)["source"])["source_id"] == swallow_energy.SOURCE
+                for r in resolutions
+            )
+    else:
+        saved = payload_object(resolved["persisting_effect"])
+        assert saved["source_rule_id"] == source
+        assert saved["target_unit_instance_ids"] == [target]
+        assert saved["owner_player_id"] == "player-a"
+        assert payload_object(saved["effect_payload"])["effect_kind"] == (
+            "shooting_prohibition" if face == 6 else "attacking_unit_hit_penalty"
+        )
+        if face != 6:
+            (effect,) = effects
+            assert effect.to_payload() == saved
+    if face in (2, 5):
+        grant = choose(session, target, result_id="attacker")
+        assert grant.decision_type == "select_shooting_unit_grant"
+        choose(session, "decline_shooting_unit_grant", result_id="no-grant")
+        declaration = choose(session, "normal", result_id="ordinary")
+        row = next(
+            w
+            for w in weapon_rows(declaration)
+            if w["weapon_profile_id"] == "000001148:betraying-shades:witchfire"
+        )
+        victim = units["daemonettes"].unit_instance_id
+        if not changeling:
+            victim = "attached-unit:" + victim
+        assert (
+            submit(session, [row], [victim], "normal").status_kind
+            is not LifecycleStatusKind.INVALID
+        )
+        for i in range(60):
+            pending = begin(session)
+            if pending.decision_type == "select_charging_unit":
+                break
+            if pending.decision_type == "select_psychic_attack_modifier_ignores":
+                assert pending.actor_id == "player-b"
+                assert payload_object(pending.payload)["hit_roll_modifier"] == -1
+                option = "keep-all-modifiers"
+            elif pending.decision_type == "select_feel_no_pain":
+                option = swallow_energy.SOURCE
+            else:
+                assert pending.decision_type in (
+                    "select_damage_allocation_model",
+                    "select_mortal_wound_model",
+                )
+                option = next(
+                    o.option_id
+                    for o in pending.options
+                    if o.option_id in units["daemonettes"].own_model_ids()
+                )
+            choose(session, option, result_id=f"volley-{i}")
+        else:
+            pytest.fail("Volley did not return to unit selection.")
+        hits = [
+            payload_object(step["payload"])
+            for event in events(life, "attack_sequence_step")
+            if (step := payload_object(event.payload))["step"] == "hit"
+        ]
+        assert hits
+        assert all(
+            h["weapon_profile_id"] == row["weapon_profile_id"] and h["modifier"] == -1 for h in hits
+        )
+    elif face == 1:
+        choose(session, "complete_shooting_phase", result_id="finish")
+    assert len(events(life, "shooting_phase_completed")) == 1
+    assert life.state is not None
+    assert life.state.current_battle_phase is BattlePhase.CHARGE
+    assert all(e.source_rule_id != source for e in life.state.persisting_effects)
+    exact_restore(life)
+    assert (
+        ReplayRunner.from_payload(session.replay_artifact(artifact_id="shooting-disruption"))
+        .run()
+        .reproduced_exactly
+    )
+
+
+@pytest.mark.parametrize("near", [True, False])
+def test_only_eligible_psykers_share_one_optional_fascination(near: bool) -> None:
+    config = epitome_daemonettes_config(attached=True)
+    ours, theirs = config.army_muster_requests
+    assert config.army_catalog is not None
+    second = replace(ours.unit_selections[0], unit_selection_id="second")
+    expanded = replace(
+        ours,
+        unit_selections=(*ours.unit_selections, second),
+        points_source_package_id=None,
+        unit_points=(),
+    )
+    points = calculate_mfm_army_points(catalog=config.army_catalog, request=expanded)
+    paid = replace(
+        expanded,
+        unit_points=points.roster_unit_point_values(),
+        points_source_package_id=ours.points_source_package_id,
+    )
+    shift = 0 if near else -4
+    life, units = formation_model_scene(
+        config=replace(config, army_muster_requests=(paid, theirs)),
+        poses={
+            "epitome": (Pose.at(27.8 + shift, 55),),
+            "second": (Pose.at(31, 51),),
+            "daemonettes": tuple(
+                Pose.at(30 + shift + i * 1.30, y) for y in (55, 56.3) for i in range(5)
+            ),
+            "belakor": (Pose.at(40.5, 55),),
+        },
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id="player-b",
+    )
+    session = formation_session(life)
+    request = begin(session)
+    assert request.actor_id == "player-a"
+    assert request.decision_type == "select_faction_rule_shooting_phase_start_option"
+    assert payload_object(request.payload)["source_rule_id"] == FASCINATION
+    casters = [units["second"].own_model_ids()[0]]
+    if near:
+        casters.append(units["epitome"].own_model_ids()[0])
+    choices = [payload_object(o.payload) for o in request.options if o.option_id != "decline"]
+    assert len(choices) == len(casters)
+    assert {payload_text(c["source_model_instance_id"]) for c in choices} == set(casters)
+    assert all(c["target_unit_instance_id"] == units["belakor"].unit_instance_id for c in choices)
+    assert exact_restore(life).pending_decision_request() == request
+    pending = choose(session, "decline", result_id="decline-fascination")
+    assert pending.actor_id == "player-b"
+    assert pending.decision_type == "select_shooting_unit"
+    assert not events(life, "shooting_disruption_resolved")
+    assert (
+        ReplayRunner.from_payload(session.replay_artifact(artifact_id="decline-fascination"))
+        .run()
+        .reproduced_exactly
+    )

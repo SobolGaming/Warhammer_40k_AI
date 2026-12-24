@@ -22,6 +22,7 @@ from warhammer40k_core.engine.rules_units import (
     placed_alive_rules_unit_views,
     rules_unit_view_by_id,
 )
+from warhammer40k_core.engine.stratagems_unit_targeting import canonical_friendly_target_error
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_model import *
 from warhammer40k_core.engine.stratagems_requests import *
@@ -111,6 +112,11 @@ def _heroic_intervention_target_binding_error(
     target_binding: StratagemTargetBinding,
 ) -> str | None:
     target_unit_id = _require_target_unit_id(target_binding)
+    canonical_error = canonical_friendly_target_error(
+        state, target_unit_id, require_battlefield=True
+    )
+    if canonical_error is not None:
+        return canonical_error
     if rules_unit_started_mission_action_this_turn(
         state=state,
         player_id=player_id,
@@ -142,9 +148,7 @@ def _heroic_intervention_target_binding_error(
 
     return charge_unit_ineligibility_reason(
         state=state,
-        unit_instance_id=rules_unit_view_by_id(
-            state=state, unit_instance_id=target_unit_id
-        ).unit_instance_id,
+        unit_instance_id=target_unit_id,
         ruleset_descriptor=state.runtime_ruleset_descriptor(),
         charge_state=ChargePhaseState(battle_round=state.battle_round, active_player_id=player_id),
         ignore_already_selected=True,

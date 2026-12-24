@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Protocol
+from typing import Protocol, cast
 
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.battle_shock_historical_authority import (
@@ -18,8 +18,10 @@ from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlRecord,
     ObjectiveControlStatus,
+    ObjectiveControlTiming,
+    objective_control_record_id,
 )
-from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.rules_unit_geometry import present_geometry_models_for_rules_unit
 from warhammer40k_core.engine.rules_units import RulesUnitView
 from warhammer40k_core.engine.sticky_objective_control import (
@@ -45,6 +47,154 @@ class CorruptedRealspaceObjectivesInRange(Protocol):
         states: tuple[StickyObjectiveControlState, ...],
         player_id: str,
     ) -> tuple[tuple[str], ...]: ...
+
+
+def _checkpoint_opening(
+    subject: GameState | HistoricalBattleShockAuthorityContext,
+    *,
+    game_id: str,
+    turn: str,
+    battle_round: int,
+    phase: BattlePhase,
+) -> ObjectiveControlRecord:
+    """An initial scene can begin in the queried phase without a prior phase."""
+    if isinstance(subject, GameState):
+        openings = tuple(
+            row
+            for row in subject.primary_objective_turn_start_states
+            if (row.game_id, row.battle_round, row.active_player_id)
+            == (game_id, battle_round, turn)
+        )
+    else:
+        from warhammer40k_core.engine.primary_historical_events import (
+            PRIMARY_TURN_START_EVIDENCE_RECORDED_EVENT,
+        )
+        from warhammer40k_core.engine.scoring import (
+            PrimaryObjectiveTurnStartState,
+            PrimaryObjectiveTurnStartStatePayload,
+        )
+
+        openings = tuple(
+            PrimaryObjectiveTurnStartState.from_payload(
+                cast(
+                    PrimaryObjectiveTurnStartStatePayload,
+                    payload.get("primary_objective_turn_start_state"),
+                )
+            )
+            for event in subject.event_records[: subject.boundary_event_index]
+            if event.event_type == PRIMARY_TURN_START_EVIDENCE_RECORDED_EVENT
+            and isinstance(payload := event.payload, dict)
+            and (
+                payload.get("game_id"),
+                payload.get("battle_round"),
+                payload.get("active_player_id"),
+            )
+            == (game_id, battle_round, turn)
+        )
+    if len(openings) != 1:
+        raise GameLifecycleError("Shadow opening requires one authenticated checkpoint.")
+    record = openings[0].source_objective_control_record
+    if (
+        record.game_id != game_id
+        or record.active_player_id != turn
+        or record.battle_round != battle_round
+        or record.phase != phase.value
+        or record.record_id
+        != objective_control_record_id(
+            battle_round=battle_round,
+            active_player_id=turn,
+            phase=phase.value,
+            timing=ObjectiveControlTiming.TURN_START,
+        )
+    ):
+        raise GameLifecycleError("Shadow opening lacks its preceding control boundary.")
+    return record
+
+
+_OPENING_PHASES = frozenset((BattlePhase.MOVEMENT, BattlePhase.SHOOTING, BattlePhase.CHARGE))
+
+
+def live_regional_control(state: GameState) -> ObjectiveControlRecord | None:
+    """Keep Fight's existing optional battle-shock snapshot independent."""
+    if state.current_battle_phase in _OPENING_PHASES:
+        return _regional_opening_control(state)
+    if state.current_battle_phase is not BattlePhase.FIGHT:
+        return None
+    from warhammer40k_core.engine.fight_opening_objective_control import fight_opening_control
+
+    active = state.effective_active_player_id()
+    if active is None:
+        return None
+    return fight_opening_control(
+        tuple(state.objective_control_records),
+        battle_round=state.battle_round,
+        active_player_id=active,
+    )
+
+
+def _regional_opening_control(
+    subject: GameState | HistoricalBattleShockAuthorityContext,
+) -> ObjectiveControlRecord:
+    """Use control already determined under 14.02, even during end effects."""
+    if isinstance(subject, GameState):
+        game_id, battle_round, phase = (
+            subject.game_id,
+            subject.battle_round,
+            subject.current_battle_phase,
+        )
+    else:
+        game_id, battle_round, phase = (
+            subject.request.game_id,
+            subject.request.battle_round,
+            subject.phase,
+        )
+    turn = subject.active_player_id
+    order = subject.turn_order
+    phases = subject.battle_phase_sequence
+    if turn is None or turn not in order or phase is None or phase not in phases:
+        raise GameLifecycleError("Shadow opening requires an active player and phase.")
+    position = phases.index(phase)
+    if not position:
+        raise GameLifecycleError("Shadow opening requires a preceding phase.")
+    timing = ObjectiveControlTiming.PHASE_END
+    previous = phases[position - 1].value
+    expected_id = objective_control_record_id(
+        battle_round=battle_round, active_player_id=turn, phase=previous, timing=timing
+    )
+    matches = tuple(
+        r
+        for r in subject.objective_control_records
+        if r.record_id == expected_id
+        or (r.active_player_id, r.battle_round, r.phase, r.timing)
+        == (turn, battle_round, previous, timing)
+    )
+    if not matches:
+        return _checkpoint_opening(
+            subject, game_id=game_id, turn=turn, battle_round=battle_round, phase=phase
+        )
+    if len(matches) != 1:
+        raise GameLifecycleError("Shadow opening requires exactly one prior control boundary.")
+    record = matches[0]
+    if (
+        record.record_id != expected_id
+        or record.game_id != game_id
+        or record.battle_round != battle_round
+        or record.active_player_id != turn
+        or record.phase != previous
+        or record.timing is not timing
+    ):
+        raise GameLifecycleError("Shadow opening control identity drifted.")
+    if isinstance(subject, HistoricalBattleShockAuthorityContext):
+        from warhammer40k_core.engine.objective_control_record_authority import (
+            objective_control_boundary_event_index_or_none,
+        )
+
+        event_index = objective_control_boundary_event_index_or_none(
+            event_records=subject.event_records, record=record
+        )
+        if event_index is None or event_index >= subject.boundary_event_index:
+            raise GameLifecycleError("Shadow opening lacks a preceding control event.")
+    return record
 
 
 def historical_objective_shadow_control(
@@ -95,6 +245,8 @@ def historical_objective_shadow_control(
         active_player_id=context.active_player_id,
         request_id=context.request.request_id,
     )
+    if context.phase in _OPENING_PHASES:
+        opening_control = _regional_opening_control(context)
     if opening_control is not None:
         return any(
             controls_at_least_half(

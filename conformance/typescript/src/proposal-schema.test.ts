@@ -92,3 +92,29 @@ test("HTTP client accepts both current 422 outcome and error union branches", as
     /unknown schema version/);
   fetch.mock.restore();
 });
+
+test("Fight sacrifice accepts a decline or a targeted commitment of distinct models", () => {
+  const registry = new ContractRegistry(contractRoot);
+  const schema = "proposal-payload.schema.json";
+  const commitment = {
+    proposal_kind: "fight_model_sacrifice",
+    proposal_request_id: "viewer-request-1",
+    target_unit_instance_id: "enemy",
+    model_instance_ids: ["model-2", "model-1"],
+  };
+  registry.validate(schema, commitment);
+  registry.validate(schema, {
+    ...commitment, target_unit_instance_id: null, model_instance_ids: [],
+  });
+  for (const invalid of [
+    { target_unit_instance_id: null },
+    { model_instance_ids: [] },
+    { model_instance_ids: ["model-1", "model-1"] },
+    { model_instance_ids: [""] },
+    { proposal_request_id: "" },
+    { target_unit_instance_id: "" },
+    { roll: 6 },
+  ]) {
+    assert.throws(() => registry.validate(schema, { ...commitment, ...invalid }));
+  }
+});
