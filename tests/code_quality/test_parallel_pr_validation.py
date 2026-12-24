@@ -203,6 +203,9 @@ def _check_completed_transfers() -> None:
         # 8,517 cases. Only selectors completed in all five prior timing samples.
         "7c2884fc16988b98603489337e2bb6b7a7d6f76cc7bf22b479347e9cc5e4c89c",
         "40c5ad6ddecbfec362c51eab686f6cd462b8029aed665ed7054fdb0e5d319b65",
+        # 8,776 cases. Completed selectors only, both timing-cache paths.
+        "a65d4dd4155a82d4058b720ada365b35df86dd0b121615d7a0dc16594926434d",
+        "30c7726a860724f13d3e7b69d684c7ebdcea6deecd5776c2beaa35877ac7d486",
     ):
         plan_moves: list[tuple[int, int, str]] = registered[layout]
         original = [[str(i)] for i in range(12)]
