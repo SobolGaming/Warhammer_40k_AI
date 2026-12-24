@@ -188,32 +188,96 @@ def _tested_merge(
             token,
         )
     )
-    if runs.get("total_count") != 1:
-        raise ValueError("GitHub squash lineage requires one successful PR CI run.")
-    run = _only_row(runs.get("workflow_runs"), "successful PR CI run")
-    if (
-        run.get("path") != _CI_WORKFLOW
-        or run.get("event") != "pull_request"
-        or run.get("head_sha") != head
-        or run.get("status") != "completed"
-        or run.get("conclusion") != "success"
-        or not _repo_matches(run.get("repository"), slug, repository_id)
-        or not _repo_matches(run.get("head_repository"), head_slug, head_repo_id)
-    ):
-        raise ValueError("GitHub CI run does not authenticate the exact PR head.")
-    run_id = _positive_int(run.get("id"))
-    attempt = _positive_int(run.get("run_attempt"))
-    artifacts = object_value(
-        _github_object(f"{api}/actions/runs/{run_id}/artifacts?per_page=100", token)
-    )
-    rows = artifacts.get("artifacts")
-    if not isinstance(rows, list) or artifacts.get("total_count") != len(rows):
-        raise ValueError("GitHub squash lineage has an incomplete artifact inventory.")
+    rows = _inventory(runs, "workflow_runs", "run")
+    if len(rows) not in (1, 2):
+        raise ValueError("GitHub squash lineage requires one full run and at most one draft.")
+    seen: set[int] = set()
+    checkouts: set[str] = set()
+    full_count = 0
+    for run in rows:
+        if (
+            run.get("path") != _CI_WORKFLOW
+            or run.get("event") != "pull_request"
+            or run.get("head_sha") != head
+            or run.get("status") != "completed"
+            or run.get("conclusion") != "success"
+            or not _repo_matches(run.get("repository"), slug, repository_id)
+            or not _repo_matches(run.get("head_repository"), head_slug, head_repo_id)
+        ):
+            raise ValueError("GitHub CI run does not authenticate the exact PR head.")
+        run_id = _positive_int(run.get("id"))
+        if run_id in seen:
+            raise ValueError("GitHub squash lineage contains a duplicate PR run.")
+        seen.add(run_id)
+        attempt = _positive_int(run.get("run_attempt"))
+        path = f"{api}/actions/runs/{run_id}"
+        full_count += _full_run(path, token, run_id, attempt, head)
+        checkouts.add(
+            _quality_checkout(path, token, run_id, attempt, repository_id, head_repo_id, head)
+        )
+    if full_count != 1:
+        raise ValueError("GitHub squash lineage requires one full successful PR CI run.")
+    if len(checkouts) != 1:
+        raise ValueError("GitHub PR runs have different quality checkouts.")
+    return head, checkouts.pop()
+
+
+def _inventory(payload: dict[str, object], key: str, label: str) -> list[dict[str, object]]:
+    entries = payload.get(key)
+    count = payload.get("total_count")
+    if not isinstance(entries, list) or type(count) is not int or count != len(entries):
+        raise ValueError(f"GitHub squash lineage has an incomplete {label} inventory.")
+    return [object_value(item) for item in cast(list[object], entries)]
+
+
+def _full_run(path: str, token: str, run_id: int, attempt: int, head: str) -> bool:
+    """Only an explicitly skipped draft matrix may accompany the full run."""
+    jobs = object_value(_github_object(f"{path}/jobs?per_page=100", token))
+    results: dict[str, str] = {}
+    ids: set[int] = set()
+    for job in _inventory(jobs, "jobs", "job"):
+        name, conclusion = job.get("name"), job.get("conclusion")
+        if (
+            _positive_int(job.get("run_id")) != run_id
+            or _positive_int(job.get("run_attempt")) != attempt
+            or job.get("head_sha") != head
+            or job.get("status") != "completed"
+            or not isinstance(name, str)
+            or not name
+            or not isinstance(conclusion, str)
+        ):
+            raise ValueError("GitHub cannot authenticate the CI job against its PR run.")
+        job_id = _positive_int(job.get("id"))
+        if job_id in ids or name in results:
+            raise ValueError("GitHub squash lineage contains a duplicate job.")
+        ids.add(job_id)
+        results[name] = conclusion
+    evidence = {
+        k: v for k, v in results.items() if k == "coverage-gate" or k.startswith("behavior-shard-")
+    }
+    expected = {f"behavior-shard-{n}": "success" for n in range(1, 13)}
+    if evidence == {**expected, "coverage-gate": "success"}:
+        return True
+    if evidence == {"behavior-shard-${{ matrix.shard_id }}": "skipped", "coverage-gate": "skipped"}:
+        return False
+    raise ValueError("GitHub PR run lacks unambiguous behavioral evidence.")
+
+
+def _quality_checkout(
+    path: str,
+    token: str,
+    run_id: int,
+    attempt: int,
+    repository_id: int,
+    head_repo_id: int,
+    head: str,
+) -> str:
+    artifacts = object_value(_github_object(f"{path}/artifacts?per_page=100", token))
+    rows = _inventory(artifacts, "artifacts", "artifact")
     # The existing quality-policy upload names the actual runner checkout SHA.
     names = re.compile(rf"quality-{repository_id}-{run_id}-{attempt}-([0-9a-f]{{40}})-2")
     witnesses = []
-    for value in cast(list[object], rows):
-        artifact = object_value(value)
+    for artifact in rows:
         name = artifact.get("name")
         match = names.fullmatch(name) if isinstance(name, str) else None
         if match is not None:
@@ -228,7 +292,7 @@ def _tested_merge(
             witnesses.append(match[1])
     if len(witnesses) != 1:
         raise ValueError("GitHub squash lineage requires one exact quality checkout.")
-    return head, witnesses[0]
+    return witnesses[0]
 
 
 def _fetch_commits(root: Path, *revisions: str) -> None:

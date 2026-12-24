@@ -1947,6 +1947,24 @@ def test_policy_reuses_legacy_budget_only_after_registered_proof(
         ("wrong_repository", "exact main push and checkout"),
         ("wrong_base", "exact main push and checkout"),
         ("wrong_landed", "exact main push and checkout"),
+        ("full_and_draft", ""),
+        ("draft_and_full", ""),
+        ("draft_only", "one full"),
+        ("two_full", "one full"),
+        ("two_drafts", "one full"),
+        ("incomplete_runs", "run inventory"),
+        ("duplicate_run", "duplicate PR"),
+        ("wrong_draft_head", "authenticate the exact PR head"),
+        ("wrong_draft_checkout", "different quality checkouts"),
+        ("missing_shard", "behavioral evidence"),
+        ("failed_shard", "behavioral evidence"),
+        ("missing_gate", "behavioral evidence"),
+        ("failed_gate", "behavioral evidence"),
+        ("duplicate_job", "duplicate job"),
+        ("wrong_attempt", "authenticate the CI job"),
+        ("wrong_job_head", "authenticate the CI job"),
+        ("unknown_draft", "behavioral evidence"),
+        ("partial_jobs", "job inventory"),
         ("direct_push", "one merged PR"),
         ("ambiguous_pr", "one merged PR"),
         ("wrong_pr_base", "landed commit and push base"),
@@ -2071,17 +2089,85 @@ def test_policy_requires_authenticated_exact_squash_handoff(
     }
     artifact_rows = [artifact] * {"no_artifact": 0, "ambiguous_artifact": 2}.get(variant, 1)
     prefix = f"/repos/{repo['full_name']}"
+    draft_run = dict(
+        run, id=85, head_sha=unrelated if variant == "wrong_draft_head" else actual_pr_head
+    )
+    paired = variant in {
+        "full_and_draft",
+        "draft_and_full",
+        "two_full",
+        "two_drafts",
+        "duplicate_run",
+        "wrong_draft_head",
+        "wrong_draft_checkout",
+        "unknown_draft",
+    }
+    runs = [run, draft_run] if paired else [run]
+    if variant == "draft_and_full":
+        runs.reverse()
+    if variant == "duplicate_run":
+        runs[1] = run
+    draft_tree = unrelated if variant == "wrong_draft_checkout" else witness
     routes: dict[str, object] = {
         f"{prefix}/commits/{landed}/pulls?per_page=2": (
             [pr] * {"direct_push": 0, "ambiguous_pr": 2}.get(variant, 1)
         ),
         f"{prefix}/actions/workflows/ci.yml/runs?event=pull_request&head_sha={actual_pr_head}"
-        "&status=success&per_page=2": {"total_count": 1, "workflow_runs": [run]},
+        "&status=success&per_page=2": {
+            "total_count": 2 if variant == "incomplete_runs" else len(runs),
+            "workflow_runs": runs,
+        },
         f"{prefix}/actions/runs/84/artifacts?per_page=100": {
             "total_count": len(artifact_rows),
             "artifacts": artifact_rows,
         },
+        f"{prefix}/actions/runs/85/artifacts?per_page=100": {
+            "total_count": 1,
+            "artifacts": [
+                {
+                    "name": f"quality-71-85-2-{draft_tree}-2",
+                    "expired": False,
+                    "workflow_run": {
+                        "id": 85,
+                        "repository_id": 71,
+                        "head_repository_id": 71,
+                        "head_sha": actual_pr_head,
+                    },
+                }
+            ],
+        },
     }
+    for run_id in (84, 85):
+        draft = variant in {"draft_only", "two_drafts"} or (run_id == 85 and variant != "two_full")
+        names = (
+            ["behavior-shard-${{ matrix.shard_id }}"]
+            if draft
+            else [f"behavior-shard-{index}" for index in range(1, 13)]
+        )
+        if variant == "missing_shard" or (draft and variant == "unknown_draft"):
+            names.pop()
+        if variant != "missing_gate":
+            names.append("coverage-gate")
+        if variant == "duplicate_job":
+            names.append("coverage-gate")
+        jobs = [
+            {
+                "id": run_id * 100 + i,
+                "name": name,
+                "run_id": run_id,
+                "head_sha": unrelated if variant == "wrong_job_head" else actual_pr_head,
+                "run_attempt": 1 if variant == "wrong_attempt" else 2,
+                "status": "completed",
+                "conclusion": "skipped" if draft else "success",
+            }
+            for i, name in enumerate(names)
+        ]
+        if variant in {"failed_shard", "failed_gate"}:
+            jobs[0 if variant == "failed_shard" else -1]["conclusion"] = "failure"
+        routes[f"{prefix}/actions/runs/{run_id}/jobs?per_page=100"] = {
+            "total_count": len(jobs) + int(variant == "partial_jobs"),
+            "jobs": jobs,
+        }
 
     def response(path: str, token: str) -> object:
         assert token == "fixture-token"
