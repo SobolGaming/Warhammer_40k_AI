@@ -55060,20 +55060,29 @@
     },
     "december-target-profile-report": {
       "paths": [
-        "tools/target_profile_report.py",
-        "tools/generate_ability_support_matrix.py"
+        "tools/target_profile_report.py"
       ],
       "owners": [
         "@module",
         "Response",
-        "RuntimeContentSemanticCoveragePayload",
-        "_compact_faction_guide",
         "matrix",
         "responses",
-        "runtime_content_semantic_coverage_payload",
         "source_notes",
-        "support_matrix_markdown",
         "view_rows"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-target-profile-matrix": {
+      "paths": [
+        "tools/generate_ability_support_matrix.py"
+      ],
+      "owners": [
+        "RuntimeContentSemanticCoveragePayload",
+        "_compact_faction_guide",
+        "runtime_content_semantic_coverage_payload",
+        "support_matrix_markdown"
       ],
       "families": [],
       "sensitive": false,

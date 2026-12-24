@@ -62,6 +62,7 @@ def test_generated_faction_documents_are_current(
     filename: str, generated_faction_documents: dict[str, str]
 ) -> None:
     generated = generated_faction_documents
+    _check_december_defensive_rows(filename, generated)
     committed_filenames = {path.name for path in FACTION_DOCS_DIR.glob("*.md")}
 
     assert tuple(generated) == FACTION_DOCUMENT_FILENAMES
@@ -813,7 +814,8 @@ def generated_faction_documents(
     )
 
 
-def test_december_defensive_rows_match_parent_and_view(
+def _check_december_defensive_rows(
+    filename: str,
     generated_faction_documents: dict[str, str],
 ) -> None:
     from tools.target_profile_report import responses
@@ -828,6 +830,8 @@ def test_december_defensive_rows_match_parent_and_view(
     assert len({r["source_id"] for r in rows}) == 15
     assert sum(len(r["inherited_views"]) for r in rows) == 47
     for row in rows:
+        if filename != f"{row['owner']}.md":
+            continue
         p = cards[row["source_id"]]
         assert row["stratagem_id"] == p.card.stratagem_id
         assert row["detachment_id"] == p.detachment
@@ -839,9 +843,9 @@ def test_december_defensive_rows_match_parent_and_view(
                 continue
             guide = (FACTION_DOCS_DIR / "guides" / f"{view}.md").read_text(encoding="utf-8")
             assert f"| {row['detachment']} | {p.name} | {p.cost} |" in guide
-            filename = f"{view}.md"
-            if filename in generated_faction_documents:
-                doc = generated_faction_documents[filename]
+            view_file = f"{view}.md"
+            if view_file in generated_faction_documents:
+                doc = generated_faction_documents[view_file]
                 assert doc.count(p.card.source_id) == 1
                 section = doc.split("## Stratagems\n", 1)[1].split("\n## ", 1)[0]
                 by_det = {name: columns for name, *columns in _table_rows(section)[1:]}
