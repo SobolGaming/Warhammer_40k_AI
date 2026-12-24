@@ -143,19 +143,19 @@ def profiles() -> tuple[TargetProfile, ...]:
 
 
 @cache
-def stock_control() -> tuple[ArmyCatalog, ModelGeometryCatalogRecord, MfmSourcePackage]:
+def stock_control() -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...], MfmSourcePackage]:
     """Scoped December pricing and stock control, separate from tournament roster admission."""
     raw = package_artifact_bytes(
         __name__.rpartition(".")[0], "december_2026/target-profile-stock.json"
     )
     if (
         sha256(raw).hexdigest()
-        != "5d87d688a7f3f631aaade17713e67e892a60525f3690728db1ce4e701a019e72"
+        != "615901b210d143ea071d22843501c35d50c65bf04debfaf6d4b0e3cd097115b7"
     ):
         raise SourcePackageArtifactError("December stock control drifted.")
     data = json.loads(raw)
     return (
         ArmyCatalog.from_payload(data["stock_catalog"]),
-        ModelGeometryCatalogRecord.from_payload(data["geometry"]),
+        tuple(ModelGeometryCatalogRecord.from_payload(g) for g in data["geometries"]),
         MfmSourcePackage.from_payload(data["mfm"]),
     )

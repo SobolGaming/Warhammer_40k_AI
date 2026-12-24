@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0b0a7a0458355169ee29fbd59d421e57b20e3f4aa6eb3b18823e6b44b1d3fc3d",
-  "fingerprint": "0b0a7a0458355169ee29fbd59d421e57b20e3f4aa6eb3b18823e6b44b1d3fc3d",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e8ef001b121b3cf038f7f70712bc43709fff157fb6ccdd6e714bb6a654f4ea53",
+  "fingerprint": "e8ef001b121b3cf038f7f70712bc43709fff157fb6ccdd6e714bb6a654f4ea53",
   "resource_count": 3575,
   "resources": [
     {
@@ -16510,9 +16510,9 @@
       "sha256": "18a2dfe2fbb94138cf470f9c585927cc5831b28da9d5eaf4f3031ab479057848"
     },
     {
-      "byte_length": 2601,
+      "byte_length": 3069,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/necron-constructs.json",
-      "sha256": "e24575419e5257063a30a2d7902b32ee4f67ee71e16d12315d8c8af9b47b7643"
+      "sha256": "21a908bce9ee5cee3bcc8691fa1c79c1146e9020791466529ee5280cc2ce8bde"
     },
     {
       "byte_length": 320773,
@@ -16540,9 +16540,9 @@
       "sha256": "9eb976b914b4544cf312bfe1ebfe856bb9efcdc6bb7c3f923493a9c3936d8055"
     },
     {
-      "byte_length": 51856,
+      "byte_length": 209072,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/target-profile-stock.json",
-      "sha256": "5d87d688a7f3f631aaade17713e67e892a60525f3690728db1ce4e701a019e72"
+      "sha256": "615901b210d143ea071d22843501c35d50c65bf04debfaf6d4b0e3cd097115b7"
     },
     {
       "byte_length": 30919,
@@ -17550,9 +17550,9 @@
       "sha256": "eb0be2322c103b5fc0dc195fc6d85471213af54ee7ac9e2e5de040e234af3136"
     },
     {
-      "byte_length": 4538,
+      "byte_length": 4509,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/necron_constructs_v1008.py",
-      "sha256": "5a068c618ad31a20365deb0e798130f294826dbd9f5b18bc0cfeb910f66e7a24"
+      "sha256": "f72a6e575f7ddc9e89a28ec475561deb27d774cad5d5f473606d5d827b7cad0e"
     },
     {
       "byte_length": 5416,
@@ -17595,9 +17595,9 @@
       "sha256": "c6279d03d1170600f1740960f657952b7daf05d80dc3b038bec632023d741589"
     },
     {
-      "byte_length": 5682,
+      "byte_length": 5714,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/target_profile_v1008.py",
-      "sha256": "f09b4e722d962c9056b586eb2cff85c329588718ca177845c89b4b73794f0618"
+      "sha256": "64efc6506c09988026336cc8c6c866f43712a41a92430833c1d435d018ed622f"
     },
     {
       "byte_length": 3234,

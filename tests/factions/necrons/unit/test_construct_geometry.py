@@ -24,8 +24,8 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th.necron_constru
     ("slug", "base", "top", "bottom", "probe"),
     [
         ("monolith", (160, 160), 225, 25, (70, 70)),
-        ("obelisk", (120, 92), 240, 45, (85, 85)),
-        ("tesseract-vault", (120, 92), 275, 45, (115, 0)),
+        ("obelisk", (120, 92), 215, 45, (85, 85)),
+        ("tesseract-vault", (120, 92), 255, 45, (115, 0)),
     ],
 )
 def test_raised_frame(

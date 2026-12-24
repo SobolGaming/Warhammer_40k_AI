@@ -14,7 +14,7 @@ from warhammer40k_core.rules.source_packages.artifact_loader import (
 from . import event_companion_2026_12 as companion
 
 _FILE = "december_2026/necron-constructs.json"
-_DIGEST = "e24575419e5257063a30a2d7902b32ee4f67ee71e16d12315d8c8af9b47b7643"
+_DIGEST = "21a908bce9ee5cee3bcc8691fa1c79c1146e9020791466529ee5280cc2ce8bde"
 
 
 class _Dimensions(msgspec.Struct):
@@ -22,7 +22,7 @@ class _Dimensions(msgspec.Struct):
     base_mm: tuple[int, ...]
     rectangles_mm: tuple[tuple[int, int], ...]
     clearance_mm: tuple[int, int]
-    mounted_mm: tuple[int, int]
+    nominal_mm: int
 
 
 class _Audit(msgspec.Struct):
@@ -100,9 +100,7 @@ def construct_geometry(slug: str) -> geo.ModelGeometryCatalogRecord:
 
     bottom = spec.clearance_mm[0]
     offset = measure("offset", geo.GeometryMeasurementKind.Z_OFFSET, z_offset=bottom)
-    height = measure(
-        "height", geo.GeometryMeasurementKind.HEIGHT, height=spec.mounted_mm[1] - bottom
-    )
+    height = measure("height", geo.GeometryMeasurementKind.HEIGHT, height=spec.nominal_mm - bottom)
     return geo.ModelGeometryCatalogRecord(
         model_geometry_id=f"{profile}:geometry:{_DIGEST}",
         model_profile_id=profile,

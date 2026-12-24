@@ -8,7 +8,7 @@ from tests.phase15c_fight_order_helpers import fight_lifecycle
 from tests.support.cavalcade_detachment_fixtures import grant_cp, runtime_content_bundle
 from tests.support.faction_batch01 import events
 from tests.support.private_randomness import fixture_private_rng_seed
-from tests.support.section04_fixtures import choose, shooting_request, weapon_rows
+from tests.support.section04_fixtures import choose, finish_attacks, shooting_request, weapon_rows
 from tests.support.section10_fixtures import submit
 from tests.support.section12_fixtures import begin
 from tests.support.selected_target_defence import (
@@ -287,13 +287,40 @@ def test_fight(p: TargetProfile) -> None:
     assert events(game, "generic_rule_attack_sequence_effects_expired")
 
 
+_STOCK: dict[str, tuple[tuple[str, int], ...]] = {
+    "adeptus-custodes": (("shield-captain-in-allarus-terminator-armour", 175),),
+    "adeptus-mechanicus": (("tech-priest-enginseer", 65),),
+    "astra-militarum": (("ogryn-squad", 60), ("commissar", 30)),
+    "chaos-knights": (("war-dog-stalker", 135), ("knight-rampager", 350)),
+    "drukhari": (("haemonculus", 50),),
+    "genestealer-cults": (("neophyte-hybrids", 70), ("primus", 75)),
+    "necrons": (("obelisk", 280), ("overlord", 90)),
+    "tyranids": (("hive-tyrant", 195),),
+    "space-marines": (("bladeguard-ancient", 70),),
+    "space-wolves": (("bladeguard-ancient", 70),),
+}
+
+
 def _stock_army(det: str, disp: str, player: str, army_id: str, unit: str) -> ArmyMusterRequest:
     catalog, _, pkg = stock_control()
     owner = next(p.owner for p in profiles() if p.detachment == det)
-    profile = "bladeguard-ancient:stock"
-    selection = UnitMusterSelection(
-        unit, "bladeguard-ancient", (ModelProfileSelection(profile, 1),)
+    stock = (
+        (("captain-in-terminator-armour", 90),)
+        if det == "terminator-storm-force"
+        else _STOCK[owner]
     )
+    units: list[PlayerArmyListUnit] = []
+    for i, (sheet, cost) in enumerate(stock):
+        composition = catalog.datasheet_by_id(sheet).composition
+        selection = UnitMusterSelection(
+            "warlord" if i else unit,
+            sheet,
+            tuple(
+                ModelProfileSelection(row.model_profile_id, row.min_models) for row in composition
+            ),
+        )
+        units.append(PlayerArmyListUnit(selection, cost))
+    leader = units[-1].selection
     al = PlayerArmyList(
         det,
         det,
@@ -301,40 +328,100 @@ def _stock_army(det: str, disp: str, player: str, army_id: str, unit: str) -> Ar
         DetachmentSelection(owner, (det,)),
         disp,
         BattleSize.INCURSION,
-        70,
-        (PlayerArmyListUnit(selection, 70),),
+        sum(cost for _, cost in stock),
+        tuple(units),
         PlayerArmyListProvenance("stock-control", "40k.app", "1008", pkg.source_package_id),
-        warlord_selection=WarlordSelection(profile, 1, unit, "core:muster-warlord-selection"),
+        warlord_selection=WarlordSelection(
+            leader.model_profile_selections[0].model_profile_id,
+            1,
+            leader.unit_selection_id,
+            "core:muster-warlord-selection",
+        ),
     )
     return army_muster_request_from_player_army_list(
         catalog=catalog, army_list=al, points_source_package=pkg, army_id=army_id, player_id=player
     )
 
 
-@pytest.mark.parametrize(
-    "det", ["assault-brethren", "devastator-brethren", "tactical-brethren", "champions-of-fenris"]
-)
-def test_stock_ancient(det: str) -> None:
+def _stock_poses(p: TargetProfile, shooting: bool) -> dict[str, tuple[Pose, ...]]:
+    positions: dict[str, tuple[Pose, ...]] = {
+        "target": (Pose.at(4, 3),),
+        "enemy": (Pose.at(9 if shooting else 6, 3),),
+    }
+    if p.owner == "tyranids":
+        positions["enemy"] = (Pose.at(6.4, 3),)
+    if p.detachment == "the-phaerons-armoury":
+        positions = {"target": (Pose.at(40, 4),), "enemy": (Pose.at(40, 10.5),)}
+    if p.detachment == "lords-of-the-forge":
+        positions = {"target": (Pose.at(37.5, 10),), "enemy": (Pose.at(42, 10),)}
+    if p.detachment == "hunting-warpack":
+        positions = {"target": (Pose.at(5, 49.12),), "enemy": (Pose.at(5, 54),)}
+    if p.detachment == "abhuman-auxiliaries":
+        positions = {
+            "target": tuple(Pose.at(5.5, y) for y in (28.45, 30.25, 32.05)),
+            "enemy": (Pose.at(1.5, 30.25),),
+        }
+    if p.terrain:
+        positions = {
+            "target": tuple(Pose.at(5, 15.7 + i * 1.1) for i in range(6))
+            + tuple(Pose.at(x, y) for x in (6.1, 7.2) for y in (18.1, 19.3)),
+            "enemy": (Pose.at(1.5, 18),),
+        }
+    if len(_STOCK[p.owner]) == 2:
+        positions["warlord"] = (Pose.at(4, 4) if p.owner == "necrons" else Pose.at(39, 4),)
+    return positions
+
+
+@pytest.mark.parametrize("p", profiles(), ids=[p.detachment for p in profiles()])
+def test_stock_response(p: TargetProfile) -> None:
+    det = p.detachment
     catalog, geo, _ = stock_control()
     d = next(d for d in catalog.detachments if d.detachment_id == det)
     disp = d.force_disposition_ids[0]
-    p = next(p for p in profiles() if p.detachment == det)
+    opposing = {
+        "priority-assets": "tactical-brethren",
+        "purge-the-foe": "devastator-brethren",
+        "take-and-hold": "assault-brethren",
+        "disruption": "tactical-brethren",
+        "reconnaissance": "tactical-brethren",
+    }[disp]
+    enemy_disp = next(
+        v for v in catalog.detachments if v.detachment_id == opposing
+    ).force_disposition_ids[0]
     armies = (
         _stock_army(det, disp, A, "army-alpha", "target"),
-        _stock_army(det, disp, B, "army-beta", "enemy"),
+        _stock_army(opposing, enemy_disp, B, "army-beta", "enemy"),
     )
-    assert all(x.roster_legality_required and x.unit_points[0].points == 70 for x in armies)
+    assert all(x.roster_legality_required for x in armies)
     mission = MissionSetup.from_mission_pack(
         mission_pack=current_tournament_mission_pack(),
-        mission_pool_entry_id=f"mission-{disp}-vs-{disp}-layout-3",
+        mission_pool_entry_id=f"mission-{disp}-vs-{enemy_disp}-layout-3",
         attacker_player_id=A,
         defender_player_id=B,
         attacker_force_disposition_id=disp,
-        defender_force_disposition_id=disp,
+        defender_force_disposition_id=enemy_disp,
     )
-    shooting = det in ("assault-brethren", "tactical-brethren")
+    shooting = not p.damage and det != "devastator-brethren"
     phase = BattlePhase.SHOOTING if shooting else BattlePhase.FIGHT
-    seed = "assault-brethren" if shooting else det
+    # Fixed fixture seeds reach a saving throw and, for Damage responses, an unsaved wound.
+    seed = {
+        "assault-brethren": "assault-brethren",
+        "tactical-brethren": "assault-brethren",
+        "devastator-brethren": det,
+        "champions-of-fenris": det,
+        "lions-of-the-emperor": det,
+        "hunting-warpack": "stock0",
+        "guardians-of-the-throne": "stock0",
+        "emperors-chosen": "stock0",
+        "abhuman-auxiliaries": "stock0",
+        "lords-of-the-forge": "stock1",
+        "terminator-storm-force": "stock1",
+        "crusher-stampede": "stock1",
+        "tools-of-torment": "stock2",
+        "the-phaerons-armoury": "stock10",
+        "xenocult-masses": "stock7",
+    }[det]
+    positions = _stock_poses(p, shooting)
     config = GameConfig(
         private_rng_seed=fixture_private_rng_seed(seed),
         game_id=seed,
@@ -343,7 +430,7 @@ def test_stock_ancient(det: str) -> None:
         ),
         army_catalog=catalog,
         army_muster_requests=armies,
-        model_geometries=(geo,),
+        model_geometries=geo,
         player_ids=(A, B),
         turn_order=(A, B),
         fixed_secondary_mission_ids=("assassination", "bring_it_down", "cleanse"),
@@ -351,9 +438,10 @@ def test_stock_ancient(det: str) -> None:
     )
     life, _ = fight_lifecycle(
         game_id=config.game_id,
-        alpha_unit_ids=("target",),
+        alpha_unit_ids=tuple(k for k in positions if k != "enemy"),
         enemy_unit_ids=("enemy",),
-        origins={"target": Pose.at(4, 3), "enemy": Pose.at(9 if shooting else 6, 3)},
+        origins={k: v[0] for k, v in positions.items()},
+        poses_by_unit_key=positions,
         config=config,
         battle_phase=phase,
         turn_player_id=B,
@@ -362,12 +450,15 @@ def test_stock_ancient(det: str) -> None:
     assert life.state is not None
     grant_cp(life.state, player_id=A, amount=p.cost)
     game = LocalGameSession(life)
+    if begin(game).decision_type == "start_mission_action":
+        choose(game, begin(game), "continue_to_shooting")
     declare_target_attack(_spec(p), game, phase)
     request = begin(game)
     saved = game.to_persistence_payload()
     game = LocalGameSession.from_persistence_payload(saved)
     assert begin(game) == request
     choose(game, request, f"use-stratagem:{p.card.stratagem_id}:target:army-alpha:target")
+    finish_attacks(game)
     assert len(events(game, "generic_rule_attack_sequence_effects_expired")) == 1
     assert events(game, "command_points_spent")[0]["applied_amount"] == p.cost
     assert ReplayRunner.from_payload(game.replay_artifact(artifact_id=det)).run().reproduced_exactly
@@ -424,7 +515,7 @@ def test_view_bindings_and_prices() -> None:
                 source_ids=(f"faction-app:{view}",),
             )
             det = replace(
-                base.detachments[0],
+                next(d for d in base.detachments if d.detachment_id == p.detachment),
                 faction_id=view,
                 name=price.name,
                 canonical_detachment_id=p.detachment,
@@ -437,9 +528,7 @@ def test_view_bindings_and_prices() -> None:
             )
             catalog = replace(
                 base,
-                factions=(owner,)
-                if view == "space-marines"
-                else (owner, next(f for f in base.factions if f.faction_id == "space-marines")),
+                factions=(owner, *(f for f in base.factions if f.faction_id != view)),
                 detachments=(det,),
                 stratagems=(p.card,),
             )

@@ -261,6 +261,10 @@ def declare_target_attack(spec: Defence, game: LocalGameSession, phase: BattlePh
             request = begin(game)
         assert request.decision_type == "select_shooting_unit", request.decision_type
         declaration = shooting_request(game, "army-beta:enemy")
+        assert declaration.decision_type == "submit_shooting_declaration", (
+            declaration.decision_type,
+            [o.option_id for o in declaration.options],
+        )
         status = submit(game, [weapon_rows(declaration)[0]], ["army-alpha:target"], "normal")
     assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.message
 
