@@ -65,7 +65,9 @@ def candidate_runtime_content(
         FLUXMASTER_DATASHEET_ID,
         select_fluxmaster_defences,
     )
+    from .target_profile_v1008 import contributions_for_catalog
 
+    contributions = (*contributions, *contributions_for_catalog(catalog, selected_detachment_ids))
     source_package_id = catalog.source_package_id
     if FLUXMASTER_DATASHEET_ID in selected_datasheet_ids:
         contributions = select_fluxmaster_defences(catalog=catalog, contributions=contributions)

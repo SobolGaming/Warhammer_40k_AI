@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:923d6f21d5e7d41204cc45d5699f917a652bdcfac15086acc94c93d73e7a6c47",
-  "fingerprint": "923d6f21d5e7d41204cc45d5699f917a652bdcfac15086acc94c93d73e7a6c47",
-  "resource_count": 3571,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0b0a7a0458355169ee29fbd59d421e57b20e3f4aa6eb3b18823e6b44b1d3fc3d",
+  "fingerprint": "0b0a7a0458355169ee29fbd59d421e57b20e3f4aa6eb3b18823e6b44b1d3fc3d",
+  "resource_count": 3575,
   "resources": [
     {
       "byte_length": 113,
@@ -8165,9 +8165,9 @@
       "sha256": "e10f7e36663e27e11fb2f3fefeaa93324185cb26047adddcc0a428de4c07f63b"
     },
     {
-      "byte_length": 6601,
+      "byte_length": 6764,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py",
-      "sha256": "b9639eecea846cbcf5eb6cd86bc49d4984b21799d34a84aba6af918459027e58"
+      "sha256": "2538bada40e510dc284b09d9367d45755d649479f9731564b67e815b33422843"
     },
     {
       "byte_length": 172,
@@ -9858,6 +9858,11 @@
       "byte_length": 672,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/space_wolves/manifest.py",
       "sha256": "578be642a7ee797c3cd5141f4fdbf166b041a568f7f6d232c2a561801cdb4f7f"
+    },
+    {
+      "byte_length": 4437,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/target_profile_v1008.py",
+      "sha256": "1c18f9584ca29678bd3a1b62f58cc10b86dbdc988d1c4a098e44900babed80dc"
     },
     {
       "byte_length": 172,
@@ -14070,9 +14075,9 @@
       "sha256": "2fc56cfa207e8000bf44d6d28d673794aee67058591edc8b242f04f730bf6ffc"
     },
     {
-      "byte_length": 33478,
+      "byte_length": 34638,
       "path": "warhammer40k_core/engine/stratagems_generic_metadata.py",
-      "sha256": "68d7f01015d975509479a95aee88a421cbfd12a999310341735e7c3e34b5de6c"
+      "sha256": "99734aa41f24858111996262bcccf643870a9476cb74c1e5b0cee66d83e0315a"
     },
     {
       "byte_length": 22277,
@@ -16535,6 +16540,16 @@
       "sha256": "9eb976b914b4544cf312bfe1ebfe856bb9efcdc6bb7c3f923493a9c3936d8055"
     },
     {
+      "byte_length": 51856,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/target-profile-stock.json",
+      "sha256": "5d87d688a7f3f631aaade17713e67e892a60525f3690728db1ce4e701a019e72"
+    },
+    {
+      "byte_length": 30919,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/target-profile.json",
+      "sha256": "2c99ab3aeee6aa9dbf4534741c4e10c8a8dfee4e43ee7d36e679e38bea6e7bde"
+    },
+    {
       "byte_length": 231093,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/vehicle-zerkers.json",
       "sha256": "5924c5e0cfe963db607b9897939cf2811b91e15d96ddbecc4f2d1c96cf252605"
@@ -17578,6 +17593,11 @@
       "byte_length": 1421,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/tacoma_open_2026.py",
       "sha256": "c6279d03d1170600f1740960f657952b7daf05d80dc3b038bec632023d741589"
+    },
+    {
+      "byte_length": 5682,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/target_profile_v1008.py",
+      "sha256": "f09b4e722d962c9056b586eb2cff85c329588718ca177845c89b4b73794f0618"
     },
     {
       "byte_length": 3234,
