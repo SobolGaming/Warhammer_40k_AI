@@ -34,18 +34,18 @@ from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner, replay
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 
 PINS = {
-    "fight-pending": "ca4ca3ae2a54d0f03b388306df19832249a86c16445de4de0b6dadc9f534e57b",
-    "shoot-pending": "59dabb268280b3b671eb6690fe6e687e289581a02f2c9a5101fc61cc76b7885f",
+    "fight-pending": "48a118660b2cb0421a9af99d32b6087fd9b7162947a283d74f459a6e4b25d1b6",
+    "shoot-pending": "524dc555b5073cfb1dca5666d57680e9fb9a49aae40ce92e96f9e46a3f4d2620",
     "before-88": "39ab4390597f35866776026d240180f46ded1d5f1066e1f09562761ba02dd162",
     "complete": "c2605b3cd65f4256f2f12f9f674b5665ef974eaea0a4c2ad24553ddee08ce5a4",
-    "fight-window": "c654e382dcb3764ef03df074feba3e8a3ceeb4b7c39604e94432b6af7e35b1fa",
-    "fight-rolled": "d7a51d91afa6e0b698e03a23c63fd5c0cb5103434295ea46ec3bf044da5f81e4",
-    "opening": "b2c083242df5f8385bb83c7d14ed986b3e072f60f9df9051020f584504696e17",
-    "up-before": "d5d0071db8e9351a2ee42ecdf5ed226706f15400916411ad90c2d861ab9dae00",
-    "up-pending": "b23a00af236f2b3c9ff780bb8fa697573d015bbd59338623d6da9642a59515fa",
-    "down-3": "5e190e469916b39c4cb22fd4fc9e677b70b470038e478342d6b6b976eaf81f39",
-    "up-after": "6e1a6e81a902e0c1a89fcdee41e0ecbf0e61cfbac08f5ca7cfd8d571e14a6c02",
-    "decline": "bf65ad43d669e52644f75a50bcbc5410d649d44af3d6531eb61198b9d28b3abb",
+    "fight-window": "e3c22601df04d104224528fdb842e59bdf7c61f2ce4dd0242fa7b3994526c8cc",
+    "fight-rolled": "cb817eaacab9d80ed33ae0323a58a87098b296e916addb90aed28a7966f54a7f",
+    "opening": "0e823de808dd7bc2e550ba321d7c7c4d854672a858c591a6e91ca9f2cf1bbd4e",
+    "up-before": "ded1e1a0826f6b4da0b3566a2be1bdd9e8da9c0799c2fbaa85f6d29cf4eeb801",
+    "up-pending": "3fd854bda16407f0aef09d13dffaa87340841ee0f1894937f2ca083a838b7da7",
+    "down-3": "76b8f0e25ee71d4b6c1332f8abd2c48da27d23ca29f8c3955670eea39fb6c716",
+    "up-after": "a36b0e8cb95a4f084d0f0a568c9401e6b090c2ead86ea79f3504c77fbaf2f71c",
+    "decline": "7d153dff39ed1d1329e981bc7c2caef09f79c1fac9eeb467ee1b062163e6e935",
 }
 ROOT = Path(__file__).with_name("faith_cases")
 

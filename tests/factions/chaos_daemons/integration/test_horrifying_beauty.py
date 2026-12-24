@@ -34,7 +34,15 @@ from warhammer40k_core.core.model_geometry_catalog import (
 )
 from warhammer40k_core.engine.battle_shock import BattleShockResult, BattleShockResultPayload
 from warhammer40k_core.engine.battle_shock_resolution import BATTLE_SHOCK_MODIFIER_APPLICATION_EVENT
-from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import army_rule
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
+    army_rule,
+    shadow_objective_authority,
+)
+from warhammer40k_core.engine.objective_control import (
+    ObjectiveControlContext,
+    ObjectiveControlTiming,
+    resolve_objective_control,
+)
 from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.physical_engagement import (
     current_physically_engaged_enemy_rules_unit_ids,
@@ -286,10 +294,14 @@ def test_horrifying_beauty_uses_one_fight_start_shadow_snapshot(
         assert not army_rule.unit_within_shadow_of_chaos(
             state=battle.state, player_id="owner", unit_instance_id=target
         )
-    # The first Bloodletters contest a second objective for the Daemons. Losing
-    # their OC would bring No Man's Land into the Shadow if read during Fight.
-    assert army_rule.ShadowRegion.NO_MANS_LAND in army_rule.shadow_regions_for_player(
-        state=battle.state, player_id="owner", battle_shocked_unit_ids=(targets[0],)
+    # A hypothetical change in control cannot rewrite the Charge opening.
+    opening = army_rule.shadow_regions_for_player(state=battle.state, player_id="owner")
+    assert army_rule.ShadowRegion.NO_MANS_LAND not in opening
+    assert (
+        army_rule.shadow_regions_for_player(
+            state=battle.state, player_id="owner", battle_shocked_unit_ids=(targets[0],)
+        )
+        == opening
     )
 
     restored = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
@@ -316,6 +328,24 @@ def test_horrifying_beauty_uses_one_fight_start_shadow_snapshot(
         assert [result.total for result in results] == [6, 7]
         assert [result.passed for result in results] == [False, True]
         assert state.battle_shocked_unit_ids == [targets[0]]
+        # The actual first failure removes enough OC to give the Daemons half
+        # the markers now, but both tests use the same Fight opening.
+        live = resolve_objective_control(
+            ObjectiveControlContext.from_game_state(
+                state,
+                timing=ObjectiveControlTiming.PHASE_END,
+                phase=BattlePhase.FIGHT,
+                ruleset_descriptor=state.runtime_ruleset_descriptor(),
+            )
+        )
+        assert shadow_objective_authority.controls_at_least_half(
+            objective_record=live,
+            objective_ids=shadow_objective_authority.no_mans_land_objective_ids(state),
+            player_id="owner",
+        )
+        assert army_rule.ShadowRegion.NO_MANS_LAND not in army_rule.shadow_regions_for_player(
+            state=state, player_id="owner"
+        )
         modifiers = events(current, BATTLE_SHOCK_MODIFIER_APPLICATION_EVENT)
         assert [row["phase_start_battle_shocked_unit_ids"] for row in modifiers] == [[], []]
         assert [row["battle_shock_modifier_applications"] for row in modifiers] == [[], []]
