@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict, cast
 
 if TYPE_CHECKING or __package__:
+    from tools import target_profile_report
     from tools.ability_support_sources import (
         ability_support_index_inputs,
         load_ability_support_sources,
@@ -58,6 +59,7 @@ if TYPE_CHECKING or __package__:
         maulerfiend_cross_faction_support_markdown,
     )
 else:
+    import target_profile_report
     from ability_support_sources import (
         ability_support_index_inputs,
         load_ability_support_sources,
@@ -610,6 +612,7 @@ class RuntimeContentFactionSemanticCoveragePayload(TypedDict):
 
 
 class RuntimeContentSemanticCoveragePayload(TypedDict):
+    december_target_responses: list[target_profile_report.Response]
     schema_version: str
     source_package_id: str
     source_package_hash: str
@@ -1454,6 +1457,7 @@ def runtime_content_semantic_coverage_payload() -> RuntimeContentSemanticCoverag
             tuple(row.semantic_status for row in detachment_rows_by_id.values())
         ),
         "factions": faction_payloads,
+        "december_target_responses": target_profile_report.responses(),
     }
 
 
@@ -3123,6 +3127,9 @@ def support_matrix_markdown(
             ),
         )
     )
+    lines.extend(
+        target_profile_report.matrix(runtime_semantic_payload["december_target_responses"])
+    )
     lines.extend(_runtime_hook_inventory_markdown(category_rows, ability_rows=ability_rows))
     lines.append("")
     return "\n".join(lines)
@@ -4007,7 +4014,14 @@ def _compact_faction_guide(
             rules.extend((d.detachment, name, statuses[d.overall]) for name in names)
 
     enhancements = _guide_options(enhancement_rows)
-    stratagems = _guide_options(stratagem_rows)
+    stratagems = _guide_options(
+        tuple(
+            row
+            for row in stratagem_rows
+            if row.descriptor_id != "phase17e:stratagem:tyranids:crusher-stampede:000008422007"
+        )
+    )
+    stratagems.extend(target_profile_report.view_rows(faction_id))
     notes: list[str] = []
     if faction_id == EMPERORS_CHILDREN_FACTION_ID:
         source = ec_report.december_source_summary(
@@ -4077,6 +4091,7 @@ def _compact_faction_guide(
         "Counts cover reviewed entries only. Unnamed rules count once per detachment. "
         "Earlier tests have not all been repeated against current releases.",
     ]
+    notes.extend(target_profile_report.source_notes(faction_id))
     if notes:
         lines.extend(("", *notes))
     for title, heading, entries in sections:

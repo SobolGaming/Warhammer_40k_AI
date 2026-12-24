@@ -811,3 +811,42 @@ def generated_faction_documents(
         build_payload=build,
         restore_value=lambda raw: dict(cast(list[list[str]], raw)),
     )
+
+
+def test_december_defensive_rows_match_parent_and_view(
+    generated_faction_documents: dict[str, str],
+) -> None:
+    from tools.target_profile_report import responses
+
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th.target_profile_v1008 import (
+        profiles,
+    )
+
+    cards = {p.card.source_id: p for p in profiles()}
+    rows = responses()
+    assert len(rows) == len(cards) == 15
+    assert len({r["source_id"] for r in rows}) == 15
+    assert sum(len(r["inherited_views"]) for r in rows) == 47
+    for row in rows:
+        p = cards[row["source_id"]]
+        assert row["stratagem_id"] == p.card.stratagem_id
+        assert row["detachment_id"] == p.detachment
+        assert row["owner"] == p.owner
+        assert set(row["inherited_views"]) == set(p.views) - {p.owner}
+        for view in p.views:
+            if view == "anathema-psykana":
+                assert "Anathema Psykana" in generated_faction_documents["adeptus-custodes.md"]
+                continue
+            guide = (FACTION_DOCS_DIR / "guides" / f"{view}.md").read_text(encoding="utf-8")
+            assert f"| {row['detachment']} | {p.name} | {p.cost} |" in guide
+            filename = f"{view}.md"
+            if filename in generated_faction_documents:
+                doc = generated_faction_documents[filename]
+                assert doc.count(p.card.source_id) == 1
+                section = doc.split("## Stratagems\n", 1)[1].split("\n## ", 1)[0]
+                by_det = {name: columns for name, *columns in _table_rows(section)[1:]}
+                columns = by_det[row["detachment"]]
+                assert p.name in _item_names([columns[0 if view == p.owner else 1]])
+                assert p.name not in _item_names([columns[2]])
+                if p.detachment == "crusher-stampede":
+                    assert "MASSIVE IMPACT" not in _item_names(columns)
