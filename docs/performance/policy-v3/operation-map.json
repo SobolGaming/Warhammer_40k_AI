@@ -54552,9 +54552,10 @@
     },
     "december-garden-test-disembark": {
       "paths": [
-        "tests/rules/section18/test_disembark.py"
+        "tests/rules/section18/test_rapid_disembark_terrain.py"
       ],
       "owners": [
+        "@module",
         "test_rapid_disembark_rechecks_original_terrain_region_for_passengers"
       ],
       "families": [],
