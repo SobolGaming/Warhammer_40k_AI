@@ -97,19 +97,17 @@ class Disruption:
         )
 
     def hit(self, context: HitRollModifierContext) -> int:
-        return (
-            -1
-            if context.state.persisting_effects
-            and any(
-                e.source_rule_id == self.source
-                and isinstance(e.effect_payload, dict)
-                and e.effect_payload.get("effect_kind") == _PENALTY
-                for e in context.state.persisting_effects_for_unit(
-                    context.attacking_unit_instance_id
-                )
-            )
-            else 0
-        )
+        penalties = {
+            effect.effect_id
+            for effect in context.state.persisting_effects
+            if effect.source_rule_id == self.source
+            and isinstance(effect.effect_payload, dict)
+            and effect.effect_payload.get("effect_kind") == _PENALTY
+        }
+        if not penalties:
+            return 0
+        applicable = context.state.persisting_effects_for_unit(context.attacking_unit_instance_id)
+        return -1 if any(effect.effect_id in penalties for effect in applicable) else 0
 
     def template(self, state: GameState, request_id: str) -> DecisionRequest | None:
         active = state.active_player_id

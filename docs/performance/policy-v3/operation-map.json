@@ -54938,7 +54938,7 @@
     },
     "december-pink-handoff-materialization-regression": {
       "paths": [
-        "tests/factions/chaos_daemons/integration/test_horror_split_materialization.py"
+        "tests/factions/chaos_daemons/integration/test_pink_stock_v1008.py"
       ],
       "owners": [
         "test_handoff_requires_exact_prior_model_and_casualty_evidence"

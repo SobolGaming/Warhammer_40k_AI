@@ -7,6 +7,12 @@ from math import isclose
 import pytest
 
 from tests.factions.chaos_daemons.december_game import december_config, exact_restore
+from tests.shared.category_migration.horror_split_materialization import (
+    _authenticated_materialization_evidence,
+    _unit_by_id,
+    authenticated_catalog_materialized_model_payloads_by_unit_id,
+    resolve_horror_completion,
+)
 from tests.support.section11_fixtures import begin, choose
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.datasheet import DatasheetDefinition
@@ -14,6 +20,7 @@ from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRe
 from warhammer40k_core.engine.catalog_model_materialization_runtime import (
     CATALOG_UNIT_DATASHEET_REPLACED_EVENT,
 )
+from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import UnitMusterSelection
@@ -915,3 +922,61 @@ def _pink_volleys(*, prior_scoring: bool) -> None:
         )
         == original_membership
     )
+
+
+def test_handoff_requires_exact_prior_model_and_casualty_evidence() -> None:
+    scenario, _, decisions = _authenticated_materialization_evidence(destruction_kind="attack")
+    assert resolve_horror_completion(scenario.runtime, scenario.context) is None
+    events = scenario.decisions.event_log.records
+    (handoff,) = (e for e in events if e.event_type == CATALOG_UNIT_DATASHEET_REPLACED_EVENT)
+    assert isinstance(handoff.payload, dict)
+
+    def verify(records: tuple[EventRecord, ...]) -> None:
+        authenticated_catalog_materialized_model_payloads_by_unit_id(
+            game_id=scenario.state.game_id,
+            catalog=scenario.package.army_catalog,
+            expected_armies=(scenario.source_army, scenario.enemy_army),
+            event_records=records,
+            decision_records=decisions,
+        )
+
+    from warhammer40k_core.engine.catalog_materialization_integrity import (
+        authenticated_catalog_history,
+    )
+
+    history = authenticated_catalog_history(
+        game_id=scenario.state.game_id,
+        catalog=scenario.package.army_catalog,
+        expected_armies=(scenario.source_army, scenario.enemy_army),
+        event_records=events,
+        decision_records=decisions,
+    )
+    (reconstructed,) = history.handoffs
+    assert reconstructed == _unit_by_id(scenario.state, scenario.bodyguard.unit_instance_id)
+    assert reconstructed.datasheet_id == "000002583"
+    assert len(reconstructed.own_models) == 2
+    verify(events)
+    changes: dict[str, JsonValue] = {
+        "action_phase": "fight",
+        "pruned_model_instance_ids": [],
+        "retained_model_instance_ids": [],
+        "starting_strength_preserved": 1,
+        "previous_datasheet_id": "foreign",
+        "source_event_id": events[0].event_id,
+        "attack_sequence_id": "foreign",
+        "source_step": "foreign",
+        "parent_battle_phase": "fight",
+        "battle_round": True,
+    }
+    for field, value in changes.items():
+        changed = replace(handoff, payload={**handoff.payload, field: value})
+        with pytest.raises(GameLifecycleError, match="replacement"):
+            verify(tuple(changed if e == handoff else e for e in events))
+    changed = replace(
+        handoff,
+        payload={**handoff.payload, "parent_battle_phase": "fight", "source_phase": "fight"},
+    )
+    with pytest.raises(GameLifecycleError, match="replacement casualty timing"):
+        verify(tuple(changed if e == handoff else e for e in events))
+    with pytest.raises(GameLifecycleError, match="replacement"):
+        verify((*events, replace(handoff, event_id="event-reused")))

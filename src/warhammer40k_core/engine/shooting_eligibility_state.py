@@ -20,9 +20,15 @@ def shooting_state_restriction_reason(
     from warhammer40k_core.engine.firing_deck_restrictions import firing_deck_prevents_shooting
     from warhammer40k_core.engine.large_model_restrictions import large_model_activity_reason
 
-    if state.persisting_effects and any(
-        isinstance(effect.effect_payload, dict)
+    # Only resolve lineage and aura precedence if a prohibition exists.
+    prohibitions = {
+        effect.effect_id
+        for effect in state.persisting_effects
+        if isinstance(effect.effect_payload, dict)
         and effect.effect_payload.get("effect_kind") == SHOOTING_PROHIBITION_EFFECT_KIND
+    }
+    if prohibitions and any(
+        effect.effect_id in prohibitions
         for effect in state.persisting_effects_for_unit(rules_unit.unit_instance_id)
     ):
         return "shooting_prohibited"
