@@ -8651,3 +8651,20 @@ representation in config, state and replay identity. Native persistence uses
 `local-game-session-persistence-v3-numerical-identity` and replay uses
 `replay-artifact-v38-numerical-identity`. Pose and path proposals reject unknown
 numerical labels at every pose and model-path boundary before engine mutation.
+
+### Paid reactive Normal moves
+
+The December v1008 responses use the existing finite Stratagem window and
+triggered unit selection followed by a witnessed movement proposal. Declining
+the Stratagem spends no CP and rolls no distance. Acceptance pays once, then
+the engine records the rolled or fixed distance and offers the eligible target.
+All clients submit the same option IDs and path proposal, including after restore.
+
+The engine binds nearby units to the completed enemy move, previous engagement
+to that particular Fall Back, and Shooting targets to the completed attack
+sequence. At the end of the opponent's Movement phase, a rule requiring
+opening engagement adds `movement_phase_start_event_id`,
+`engaged_at_movement_start_unit_ids` and the phase-end `trigger_event_id` to
+the existing trigger context. The engine reconstructs the opening from recorded
+placements and checks current eligibility again. Clients cannot supply the
+historical set or substitute a different triggering event.

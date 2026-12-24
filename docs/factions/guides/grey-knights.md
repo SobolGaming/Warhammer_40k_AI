@@ -6,6 +6,14 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 reactive Normal moves
+
+[Movement evidence](../../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves) covers these 1 CP responses. Inherited views share the owner’s canonical card.
+
+| Detachment | Stratagem | Up to | Local evidence | Canonical ID |
+| --- | --- | --- | --- | --- |
+| immaterial-interdiction | RESPONSIVE DISPLACEMENT | D3+3″ | Component | `v1008:grey-knights:immaterial-interdiction:62514f8bfec7f2bab7f87637d03ca21346faa8c56f2e2dd0c6ac152b9cecc594` |
+
 The current listing contains **25 in-scope datasheet references** and **9 detachment references**. 0 listed units have matching historical component-report rows. Shared source URLs are counted once in the audit, even when several faction views list them.
 
 **Current full-game support is not certified.** Fieldability requires a legal selected roster, current points and equipment, accepted model geometry, and successful engine validation. Playability additionally requires every selected rule to execute; replay verification is a separate gate. A source page or a loaded module does not establish these properties.

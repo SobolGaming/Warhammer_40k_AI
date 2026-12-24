@@ -6,6 +6,14 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 reactive Normal moves
+
+[Movement evidence](../../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves) covers these 1 CP responses. Inherited views share the owner’s canonical card.
+
+| Detachment | Stratagem | Up to | Local evidence | Canonical ID |
+| --- | --- | --- | --- | --- |
+| skyshroud-spearhead | SWIFT AS DEATH | D3+3″ | Component | `v1008:necrons:skyshroud-spearhead:87e7d7145dd40560e65a862abeaf46c030e4d6abc694c3db2527f32d5a3c905c` |
+
 ### December v1008 responses
 
 The [December response matrix](../../ABILITY_SUPPORT_MATRIX_V2.md#december-target-responses) supplements the historical inventory below. Owner tests use strict stock lists and provisional geometry. Inherited cards share the parent identity and have routing checks only.

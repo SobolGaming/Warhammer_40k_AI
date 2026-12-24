@@ -1,0 +1,527 @@
+{
+  "version": "v1008",
+  "cards": [
+    {
+      "owner": "chaos-space-marines",
+      "detachment": "devotees-of-destruction",
+      "parent": "faction-app:chaos-space-marines:detachment:devotees-of-destruction",
+      "page_sha256": "7c0fdf511b5a1e05b63031e67fb45ba749c17e3fba67a0076be29861eacf4121",
+      "span": [
+        1028,
+        1262
+      ],
+      "sha256": "7bc9865f707816c69ae9228349ad4afd6dd566ce2975e9db16284b5275495f10",
+      "name": "SNARE OF FIRE",
+      "heading": "MOVEMENT PHASE",
+      "target": "That HAVOCS unit.",
+      "when": "Your opponent’s Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged HAVOCS unit.",
+      "effect": "Your unit can make a normal move of up to D3+3\".",
+      "cost": 1,
+      "required": [
+        "HAVOCS"
+      ],
+      "any_of": [],
+      "faction": [],
+      "trigger": "nearby",
+      "distance": "d3_plus_3",
+      "captures": [
+        [
+          "chaos-space-marines",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          32,
+          82,
+          102
+        ]
+      ]
+    },
+    {
+      "owner": "dark-angels",
+      "detachment": "darkflight-pursuit",
+      "parent": "faction-app:dark-angels:detachment:darkflight-pursuit",
+      "page_sha256": "f62ee49056a0f02568bd5f5a2729f5ed10e381c471bc9f2967b391fc70463764",
+      "span": [
+        1153,
+        1400
+      ],
+      "sha256": "13e5261b2a71a8f176438e8587a33009355233e3d1fb5f94c15b94e2cf325073",
+      "name": "WE ARE VENGEANCE",
+      "heading": "SHOOTING PHASE",
+      "target": "That RAVENWING FLY unit.",
+      "when": "Your opponent's Shooting phase, when an enemy unit that targeted a friendly unengaged RAVENWING FLY unit has shot.",
+      "effect": "Your unit can make a normal move of up to D3+3\".",
+      "cost": 1,
+      "required": [
+        "RAVENWING",
+        "FLY"
+      ],
+      "any_of": [],
+      "faction": [],
+      "trigger": "shot",
+      "distance": "d3_plus_3",
+      "captures": [
+        [
+          "dark-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          44,
+          105,
+          125
+        ]
+      ]
+    },
+    {
+      "owner": "blood-angels",
+      "detachment": "encarmine-speartip",
+      "parent": "faction-app:blood-angels:detachment:encarmine-speartip",
+      "page_sha256": "624f22ec01e5d244aff03a13cdac0ad3b2e381b99891e5e31e1c596c8965b66d",
+      "span": [
+        1137,
+        1446
+      ],
+      "sha256": "186308c921651bfe1c0decbb0be98de081102b39db77fc78f4e71ea58375e58b",
+      "name": "INEXORABLE VALOUR",
+      "heading": "MOVEMENT PHASE",
+      "target": "That SANGUINARY GUARD unit.",
+      "when": "Your opponent's Movement phase, when an enemy unit that was engaged with a friendly SANGUINARY GUARD unit ends a fall-back move, if that SANGUINARY GUARD unit is unengaged.",
+      "effect": "Your unit can make a normal move of up to D3+3\".",
+      "cost": 1,
+      "required": [
+        "SANGUINARY GUARD"
+      ],
+      "any_of": [],
+      "faction": [],
+      "trigger": "fall_back",
+      "distance": "d3_plus_3",
+      "captures": [
+        [
+          "blood-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          1,
+          88,
+          115
+        ]
+      ]
+    },
+    {
+      "owner": "genestealer-cults",
+      "detachment": "purestrain-broodswarm",
+      "parent": "faction-app:genestealer-cults:detachment:purestrain-broodswarm",
+      "page_sha256": "3e4d5ba40398e140afc3b5c7538002c21935e80a40b3f5beda945c41ddde8eee",
+      "span": [
+        672,
+        944
+      ],
+      "sha256": "8f0f4d9eb7320781b47a18839d85626a04aa3509b2dc38d0cc9cc02b46d1b1a8",
+      "name": "INHUMAN REACTIONS",
+      "heading": "MOVEMENT PHASE",
+      "target": "That PURESTRAIN GENESTEALERS unit.",
+      "when": "Your opponent’s Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged PURESTRAIN GENESTEALERS unit.",
+      "effect": "Your unit can make a normal move of up to D3+3\".",
+      "cost": 1,
+      "required": [
+        "PURESTRAIN GENESTEALERS"
+      ],
+      "any_of": [],
+      "faction": [],
+      "trigger": "nearby",
+      "distance": "d3_plus_3",
+      "captures": [
+        [
+          "genestealer-cults",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          15,
+          67,
+          87
+        ]
+      ]
+    },
+    {
+      "owner": "adeptus-custodes",
+      "detachment": "guardians-of-the-throne",
+      "parent": "faction-app:adeptus-custodes:detachment:guardians-of-the-throne",
+      "page_sha256": "bee56cfd4bd427ea8644aaa61d309b13dc0fd221631dc99d03f41f59ba40850d",
+      "span": [
+        2045,
+        2304
+      ],
+      "sha256": "acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20",
+      "name": "SWIFT AS THE EAGLE",
+      "heading": "MOVEMENT PHASE",
+      "target": "That TRUSTED SENTINEL unit.",
+      "when": "Your opponent’s Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged TRUSTED SENTINEL unit.",
+      "effect": "Your unit can make a normal move of up to D3+3\".",
+      "cost": 1,
+      "required": [
+        "TRUSTED SENTINEL"
+      ],
+      "any_of": [],
+      "faction": [],
+      "trigger": "nearby",
+      "distance": "d3_plus_3",
+      "captures": [
+        [
+          "adeptus-custodes",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          14,
+          161,
+          181
+        ],
+        [
+          "anathema-psykana",
+          "warhammer-v1008-card-batch11-20261222.json",
+          "b4b751b665ab683cd8972f5df0bbb4480b5c454a9c9552d3168fbe7e3fd21927",
+          6,
+          176,
+          196
+        ]
+      ]
+    },
+    {
+      "owner": "astra-militarum",
+      "detachment": "designation-force",
+      "parent": "faction-app:astra-militarum:detachment:designation-force",
+      "page_sha256": "72dc320710645a7ac166d9a70b323c2a640a6c316b305e303ab14f85254b0dfe",
+      "span": [
+        1523,
+        1796
+      ],
+      "sha256": "6bfd916ef729b7ddac10a2bec1987a1dce429e98bad8a4bf392cdebef6bbf5a1",
+      "name": "TRIGGERED ALERTS",
+      "heading": "MOVEMENT PHASE",
+      "target": "That ASTRA MILITARUM INFANTRY unit.",
+      "when": "Your opponent’s Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged ASTRA MILITARUM INFANTRY unit.",
+      "effect": "Your unit can make a normal move of up to D3+3\".",
+      "cost": 1,
+      "required": [
+        "INFANTRY"
+      ],
+      "any_of": [],
+      "faction": [
+        "ASTRA MILITARUM"
+      ],
+      "trigger": "nearby",
+      "distance": "d3_plus_3",
+      "captures": [
+        [
+          "astra-militarum",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          35,
+          103,
+          123
+        ]
+      ]
+    },
+    {
+      "owner": "space-marines",
+      "detachment": "gladius-task-force",
+      "parent": "faction-app:space-marines:detachment:gladius-task-force",
+      "page_sha256": "1e19aa2ff70369c215a7925038a01a71662ff886909e7f0efb9d20e38acabe9e",
+      "span": [
+        1938,
+        2229
+      ],
+      "sha256": "43708460e5306b7f5247cef04aeb365c995604265c885070a471e8b9212db41b",
+      "name": "RESPONSIVE TACTICS",
+      "heading": "MOVEMENT PHASE",
+      "target": "That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.",
+      "when": "Your opponent’s Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged ADEPTUS ASTARTES INFANTRY/MOUNTED unit.",
+      "effect": "Your unit can make a normal move of up to D6\".",
+      "cost": 1,
+      "required": [],
+      "any_of": [
+        "INFANTRY",
+        "MOUNTED"
+      ],
+      "faction": [
+        "ADEPTUS ASTARTES"
+      ],
+      "trigger": "nearby",
+      "distance": "d6",
+      "captures": [
+        [
+          "black-templars",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          49,
+          147,
+          167
+        ],
+        [
+          "blood-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          7,
+          147,
+          167
+        ],
+        [
+          "dark-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          51,
+          147,
+          167
+        ],
+        [
+          "deathwatch",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          76,
+          147,
+          167
+        ],
+        [
+          "imperial-fists",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          37,
+          162,
+          182
+        ],
+        [
+          "iron-hands",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          54,
+          147,
+          167
+        ],
+        [
+          "raven-guard",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          41,
+          147,
+          167
+        ],
+        [
+          "salamanders",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          58,
+          147,
+          167
+        ],
+        [
+          "space-marines",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          4,
+          147,
+          167
+        ],
+        [
+          "space-wolves",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          23,
+          164,
+          184
+        ],
+        [
+          "ultramarines",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          65,
+          147,
+          167
+        ],
+        [
+          "white-scars",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          82,
+          147,
+          167
+        ]
+      ]
+    },
+    {
+      "owner": "necrons",
+      "detachment": "skyshroud-spearhead",
+      "parent": "faction-app:necrons:detachment:skyshroud-spearhead",
+      "page_sha256": "4bc94665fedccc6574720bd513792feb4d836acf8b3ee50b36e22cf253606e80",
+      "span": [
+        1145,
+        1398
+      ],
+      "sha256": "87e7d7145dd40560e65a862abeaf46c030e4d6abc694c3db2527f32d5a3c905c",
+      "name": "SWIFT AS DEATH",
+      "heading": "MOVEMENT PHASE",
+      "target": "That NECRONS MOUNTED unit.",
+      "when": "Your opponent’s Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged NECRONS MOUNTED unit.",
+      "effect": "Your unit can make a normal move of up to D3+3\".",
+      "cost": 1,
+      "required": [
+        "MOUNTED"
+      ],
+      "any_of": [],
+      "faction": [
+        "NECRONS"
+      ],
+      "trigger": "nearby",
+      "distance": "d3_plus_3",
+      "captures": [
+        [
+          "necrons",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          9,
+          98,
+          118
+        ]
+      ]
+    },
+    {
+      "owner": "leagues-of-votann",
+      "detachment": "farseekers",
+      "parent": "faction-app:leagues-of-votann:detachment:farseekers",
+      "page_sha256": "69a7ff55693fbb9745a137dbe8953b607a7a2078e6d589789e50bd94892762cd",
+      "span": [
+        782,
+        1024
+      ],
+      "sha256": "746cacd3d8fe218f99a870f03a7363dc9a6cae9d0034faf76819a8fb810e7574",
+      "name": "ECONOMY OF MOTION",
+      "heading": "MOVEMENT PHASE",
+      "target": "That PIONEERS unit.",
+      "when": "Your opponent’s Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged PIONEERS unit.",
+      "effect": "Your unit can make a normal move of up to D3+3\".",
+      "cost": 1,
+      "required": [
+        "PIONEERS"
+      ],
+      "any_of": [],
+      "faction": [],
+      "trigger": "nearby",
+      "distance": "d3_plus_3",
+      "captures": [
+        [
+          "leagues-of-votann",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          69,
+          77,
+          97
+        ]
+      ]
+    },
+    {
+      "owner": "orks",
+      "detachment": "taktikal-brigade",
+      "parent": "faction-app:orks:detachment:taktikal-brigade",
+      "page_sha256": "34028a2cb122568ae1d37f5c7d244a77d65b24d8a17151179f6914f7e75ca2bc",
+      "span": [
+        654,
+        908
+      ],
+      "sha256": "98286db87a122739af06be30188a935ca25a36dbab62ebb2b88f956cd34e4631",
+      "name": "WHILE THEIR BACKS ARE TURNED",
+      "heading": "MOVEMENT PHASE",
+      "target": "One friendly unengaged BOYZ/KOMMANDOS/STORMBOYZ unit that was engaged at the start of the phase.",
+      "when": "End of your opponent’s Movement phase.",
+      "effect": "Your unit can make a normal move of up to 6\".",
+      "cost": 1,
+      "required": [],
+      "any_of": [
+        "BOYZ",
+        "KOMMANDOS",
+        "STORMBOYZ"
+      ],
+      "faction": [],
+      "trigger": "phase_end",
+      "distance": "fixed6",
+      "captures": [
+        [
+          "orks",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          23,
+          62,
+          84
+        ]
+      ]
+    },
+    {
+      "owner": "adeptus-custodes",
+      "detachment": "honoured-companions",
+      "parent": "faction-app:adeptus-custodes:detachment:honoured-companions",
+      "page_sha256": "0e99afb57e0868f7fb2c58c2aec770b2395b66afa28061f22dfbc8da7c4231d4",
+      "span": [
+        1521,
+        1780
+      ],
+      "sha256": "acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20",
+      "name": "SWIFT AS THE EAGLE",
+      "heading": "MOVEMENT PHASE",
+      "target": "That TRUSTED SENTINEL unit.",
+      "when": "Your opponent’s Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged TRUSTED SENTINEL unit.",
+      "effect": "Your unit can make a normal move of up to D3+3\".",
+      "cost": 1,
+      "required": [
+        "TRUSTED SENTINEL"
+      ],
+      "any_of": [],
+      "faction": [],
+      "trigger": "nearby",
+      "distance": "d3_plus_3",
+      "captures": [
+        [
+          "adeptus-custodes",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          15,
+          112,
+          132
+        ],
+        [
+          "anathema-psykana",
+          "warhammer-v1008-card-batch11-20261222.json",
+          "b4b751b665ab683cd8972f5df0bbb4480b5c454a9c9552d3168fbe7e3fd21927",
+          7,
+          112,
+          132
+        ]
+      ]
+    },
+    {
+      "owner": "grey-knights",
+      "detachment": "immaterial-interdiction",
+      "parent": "faction-app:grey-knights:detachment:immaterial-interdiction",
+      "page_sha256": "2e871be4bc3d32f85e8c75bdcfdfb558d36b680904e297de6b48efe4e28ee1ef",
+      "span": [
+        845,
+        1167
+      ],
+      "sha256": "62514f8bfec7f2bab7f87637d03ca21346faa8c56f2e2dd0c6ac152b9cecc594",
+      "name": "RESPONSIVE DISPLACEMENT",
+      "heading": "MOVEMENT PHASE",
+      "target": "That INTERCEPTOR SQUAD unit.",
+      "when": "Your opponent’s Movement phase, when an enemy unit that was engaged with a friendly INTERCEPTOR SQUAD unit ends a fall‑back move, if that INTERCEPTOR SQUAD unit is unengaged.",
+      "effect": "Your unit can make a normal move of up to D3+3\".",
+      "cost": 1,
+      "required": [
+        "INTERCEPTOR SQUAD"
+      ],
+      "any_of": [],
+      "faction": [],
+      "trigger": "fall_back",
+      "distance": "d3_plus_3",
+      "captures": [
+        [
+          "grey-knights",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          24,
+          76,
+          103
+        ]
+      ]
+    }
+  ]
+}

@@ -63,6 +63,7 @@ def test_generated_faction_documents_are_current(
 ) -> None:
     generated = generated_faction_documents
     _check_december_defensive_rows(filename, generated)
+    _check_reactive_moves(filename, generated)
     committed_filenames = {path.name for path in FACTION_DOCS_DIR.glob("*.md")}
 
     assert tuple(generated) == FACTION_DOCUMENT_FILENAMES
@@ -854,3 +855,32 @@ def _check_december_defensive_rows(
                 assert p.name not in _item_names([columns[2]])
                 if p.detachment == "crusher-stampede":
                     assert "MASSIVE IMPACT" not in _item_names(columns)
+
+
+def _check_reactive_moves(filename: str, generated: dict[str, str]) -> None:
+    from tools.reactive_move_report import responses
+
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th.reactive_move_v1008 import (
+        profiles,
+    )
+
+    by_id = {p.card.source_id: p for p in profiles()}
+    rows = responses()
+    assert len(rows) == len(by_id) == 12
+    assert sum(1 + len(r["inherited_views"]) for r in rows) == 25
+    for row in rows:
+        if filename != f"{row['owner']}.md":
+            continue
+        p = by_id[row["source_id"]]
+        assert p.card.stratagem_id == row["stratagem_id"]
+        assert set(p.views) == {row["owner"], *row["inherited_views"]}
+        for view in p.views:
+            if view == "anathema-psykana":
+                assert "Anathema Psykana inherits both" in (
+                    FACTION_DOCS_DIR / "guides" / filename
+                ).read_text(encoding="utf-8")
+                continue
+            guide = (FACTION_DOCS_DIR / "guides" / f"{view}.md").read_text(encoding="utf-8")
+            assert guide.count(p.card.stratagem_id) == 1
+            if f"{view}.md" in generated:
+                assert generated[f"{view}.md"].count(p.card.source_id) == 1
