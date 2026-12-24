@@ -22,6 +22,7 @@ from warhammer40k_core.adapters.access_control import (
     ViewerContext,
 )
 from warhammer40k_core.adapters.event_stream import EventStreamCursor
+from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.adapters.session_protocol import AuthoritativeSession
 from warhammer40k_core.adapters.session_revision import (
     SessionNonCommandOrigin,
@@ -44,7 +45,9 @@ from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.geometry.pose import Pose
 
 
-def _config(operative: str, datasheet_id: str, *, with_lord: bool = False) -> GameConfig:
+def _config(
+    operative: str, datasheet_id: str, *, with_lord: bool = False, alternate: bool = False
+) -> GameConfig:
     base = december_config()
     ours, theirs = base.army_muster_requests
     assert ours.warlord_selection is not None
@@ -71,6 +74,18 @@ def _config(operative: str, datasheet_id: str, *, with_lord: bool = False) -> Ga
             model_profile_id="000001462:changecaster",
         ),
     )
+    if alternate:
+        ours = replace(
+            ours,
+            unit_selections=(
+                *ours.unit_selections,
+                UnitMusterSelection(
+                    unit_selection_id="blue",
+                    datasheet_id="000002583",
+                    model_profile_selections=(ModelProfileSelection("000002583:blue-horrors", 10),),
+                ),
+            ),
+        )
     theirs = replace(
         theirs,
         points_source_package_id=None,
@@ -667,18 +682,44 @@ def test_formless_horror_reactive_shooting(seed: str, passes: bool) -> None:
     )
 
 
-@pytest.mark.parametrize("split", [False, True], ids=["replacement", "split-intent"])
-def test_formless_horror_replacement(split: bool) -> None:
+@pytest.mark.parametrize("case", ["replacement", "split-intent", "sullen-replacement"])
+def test_formless_horror_replacement(case: str) -> None:
     key = "the-changeling"
-    config = replace(_config(key, "000001118", with_lord=True), private_rng_seed="01" * 32)
+    alternate = case == "sullen-replacement"
+    base = _config(key, "000001118", with_lord=True, alternate=alternate)
+    config = replace(base, private_rng_seed="01" * 32)
+    poses: dict[str, tuple[Pose, ...]] = {
+        key: (Pose.at(30, 55),),
+        "changecaster": (Pose.at(29, 58),),
+        "belakor": (Pose.at(18.1, 55),),
+        "lord-of-change-1": (Pose.at(40.5, 55),),
+    }
+    if alternate:
+        # On an open board both remaining enemies are in sight of the same unused weapon.
+        poses["blue"] = tuple(Pose.at(35 + 1.2 * (i % 5), 48 + 1.2 * (i // 5)) for i in range(10))
+        assert config.mission_setup is not None
+        config = replace(
+            config,
+            mission_setup=replace(
+                config.mission_setup,
+                battlefield_layout_id=None,
+                terrain_layout_id="alternate-open",
+                objective_markers=tuple(
+                    replace(marker, x_inches=38.4, y_inches=50.8)
+                    if marker
+                    is max(config.mission_setup.objective_markers, key=lambda m: m.y_inches)
+                    else marker
+                    for marker in config.mission_setup.objective_markers
+                ),
+                deployment_map_id="alternate-open",
+                terrain_features=(),
+                terrain_areas=(),
+                objective_terrain_areas=(),
+            ),
+        )
     life, units = formation_model_scene(
         config=config,
-        poses={
-            key: (Pose.at(30, 55),),
-            "changecaster": (Pose.at(29, 58),),
-            "belakor": (Pose.at(18.1, 55),),
-            "lord-of-change-1": (Pose.at(40.5, 55),),
-        },
+        poses=poses,
         battle_phase=BattlePhase.SHOOTING,
         turn_player_id="player-b",
     )
@@ -719,7 +760,7 @@ def test_formless_horror_replacement(split: bool) -> None:
         in {"000001120:bolt-of-change:focused-witchfire", "000001120:rod-of-sorcery:standard"}
     ]
     assert len({payload_text(w["weapon_profile_id"]) for w in weapons}) == 2
-    if split:
+    if case == "split-intent":
         # One declaration, two targets. Neither weapon is committed before the test.
         from warhammer40k_core.engine.decision_request import (
             DecisionRequest,
@@ -913,6 +954,13 @@ def test_formless_horror_replacement(split: bool) -> None:
     assert not events(life, "battle_shock_batch_started")
     next_choice = choose(session, "target:" + target, result_id="replace")
     (outcome,) = events(life, "attack_target_test_resolved")
+    if alternate:
+        assert payload_object(outcome.payload)["passed"] is False
+        assert next_choice.decision_type == "select_target_replacement"
+        blue = units["blue"].unit_instance_id
+        choose(session, "target:" + blue, result_id="alternate")
+        _split_after_battle_shock(session, blue, attacker)
+        return
     assert payload_object(outcome.payload)["passed"] is True
     assert next_choice.decision_type == "select_psychic_attack_modifier_ignores"
     (committed,) = events(life, "target_replacement_resolved")
@@ -934,3 +982,72 @@ def test_formless_horror_replacement(split: bool) -> None:
         .run()
         .reproduced_exactly
     )
+
+
+def _split_after_battle_shock(session: LocalGameSession, uid: str, attacker: str) -> None:
+    """A newly born Brimstone had no wounds at the earlier targeting test."""
+    from tests.support.sorcerer_native import native_choice
+    from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind, UnitPlacement
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.movement_proposals import PlacementProposalPayload, ProposalKind
+    from warhammer40k_core.engine.rules_units import rules_unit_is_battle_shocked
+
+    saved = session.to_persistence_payload()
+    branch = LocalGameSession.from_persistence_payload(saved)
+    assert branch.to_persistence_payload() == saved
+    life = branch.lifecycle
+    assert life.state is not None
+    field = life.state.battlefield_state
+    assert field is not None
+    for step in range(8):
+        q = begin(branch)
+        assert rules_unit_is_battle_shocked(state=life.state, unit_instance_id=attacker)
+        if q.decision_type == "submit_catalog_model_materialization_placement":
+            assert q.actor_id == "player-a"
+            data = payload_object(q.payload)
+            assert data["source_unit_instance_id"] == uid
+            assert (
+                data["materialization_descriptor_id"] == "horror-materialization:brimstone-horror"
+            )
+            (roll,) = (
+                payload_object(e.payload)
+                for e in events(life, "catalog_model_materialization_roll_resolved")
+                if e.event_id == data["roll_event_id"]
+            )
+            slot = field.model_placement_by_id(payload_text(roll["destroyed_model_instance_id"]))
+            ids = data["model_instance_ids"]
+            assert isinstance(ids, list)
+            (mid,) = ids
+            proposal = PlacementProposalPayload(
+                proposal_request_id=q.request_id,
+                proposal_kind=ProposalKind.MODEL_MATERIALIZATION,
+                unit_instance_id=uid,
+                placement_kind=BattlefieldPlacementKind.SPLIT_UNIT,
+                attempted_placement=UnitPlacement(
+                    army_id=slot.army_id,
+                    player_id=slot.player_id,
+                    unit_instance_id=uid,
+                    model_placements=(replace(slot, model_instance_id=payload_text(mid)),),
+                ),
+            )
+            result = branch.submit_parameterized_payload(
+                request_id=q.request_id,
+                result_id=f"restore-position-{step}",
+                payload=validate_json_value(proposal.to_payload()),
+            )
+            assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, result
+            assert mid in life.state.catalog_materialized_model_ids
+            assert len(events(life, "battle_shock_test_resolved")) == 1
+            exact_restore(life)
+            replay = ReplayRunner.from_payload(
+                branch.replay_artifact(artifact_id="shock-split")
+            ).run()
+            assert replay.reproduced_exactly
+            assert (
+                replay.reproduced_decision_count
+                == branch.decision_record_count() - FORMATION_DECISIONS
+            )
+            return
+        assert q.decision_type == "select_damage_allocation_model"
+        native_choice(branch)
+    pytest.fail("Expected a Brimstone placement after the failed targeting test")

@@ -124,9 +124,6 @@ def _catalog_roster(
 ) -> GameState:
     from warhammer40k_core.engine.model_ownership_history import catalog_ids_before
 
-    prior = {unit.unit_instance_id: unit for unit in state.catalog_unit_predecessors}
-    if len(prior) != len(state.catalog_unit_predecessors):
-        raise GameLifecycleError("Objective-control catalog predecessors are duplicated.")
     expected = frozenset(row.model_instance_id for row in checkpoint.model_states)
     if event_records is not None:
         if boundary_index is None:
@@ -139,6 +136,19 @@ def _catalog_roster(
         )
         if catalog_ids_before(current, event_records, boundary_index) != expected:
             raise GameLifecycleError("Objective-control catalog event cutoff drifted.")
+
+    result = copy(state)
+    result.army_definitions = list(catalog_armies_for_inventory(state, expected))
+    return result
+
+
+def catalog_armies_for_inventory(
+    state: GameState, expected: frozenset[str]
+) -> tuple[ArmyDefinition, ...]:
+    """Restore physical component profiles for an authenticated historical inventory."""
+    prior = {unit.unit_instance_id: unit for unit in state.catalog_unit_predecessors}
+    if len(prior) != len(state.catalog_unit_predecessors):
+        raise GameLifecycleError("Objective-control catalog predecessors are duplicated.")
 
     def at_boundary(unit: UnitInstance) -> UnitInstance:
         previous = prior.get(unit.unit_instance_id)
@@ -157,22 +167,16 @@ def _catalog_roster(
             raise GameLifecycleError("Objective-control catalog component inventory is empty.")
         return unit if models == unit.own_models else replace(unit, own_models=models)
 
-    result = copy(state)
-    result.army_definitions = [
+    armies = tuple(
         replace(army, units=tuple(at_boundary(unit) for unit in army.units))
         for army in state.army_definitions
-    ]
+    )
     if (
-        frozenset(
-            mid
-            for army in result.army_definitions
-            for unit in army.units
-            for mid in unit.own_model_ids()
-        )
+        frozenset(mid for army in armies for unit in army.units for mid in unit.own_model_ids())
         != expected
     ):
         raise GameLifecycleError("Objective-control catalog boundary inventory drifted.")
-    return result
+    return armies
 
 
 def catalog_starting_armies(state: GameState) -> tuple[ArmyDefinition, ...]:

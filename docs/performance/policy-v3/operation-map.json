@@ -53736,6 +53736,7 @@
         "@module",
         "_check_range",
         "_config",
+        "_split_after_battle_shock",
         "test_blue_scribes_lone_operative_shooting_range",
         "test_changeling_lone_operative_shooting_range",
         "test_infernal_flames_profiles_share_one_physical_weapon",
@@ -54970,6 +54971,7 @@
       "owners": [
         "_catalog_roster",
         "_paid_roster",
+        "catalog_armies_for_inventory",
         "catalog_starting_armies"
       ],
       "families": [

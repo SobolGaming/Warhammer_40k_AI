@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e528900bb4ac22a4813e72213825830fa36642e9cd17c6c3bb09799a099524db",
-  "fingerprint": "e528900bb4ac22a4813e72213825830fa36642e9cd17c6c3bb09799a099524db",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2c19cf9d0b68b78c0b54e97372ab747a2bf33d9f1d62e9f8a13a3ec4cd047295",
+  "fingerprint": "2c19cf9d0b68b78c0b54e97372ab747a2bf33d9f1d62e9f8a13a3ec4cd047295",
   "resource_count": 3569,
   "resources": [
     {
@@ -1420,9 +1420,9 @@
       "sha256": "dcc13a88581c80f1c24165ae380461185840173d26700faad3ebc3f2fa1967a6"
     },
     {
-      "byte_length": 23744,
+      "byte_length": 24504,
       "path": "warhammer40k_core/engine/battle_shock_historical_authority.py",
-      "sha256": "2ac34c1e1f030cd267c6cc4606669ec5b7fb10829d5758b897e435087be5dd44"
+      "sha256": "c3608b299b50f32ecf3209c552d6e6939d8ec00066589f1d83db07b09dd1c392"
     },
     {
       "byte_length": 43407,
@@ -12245,9 +12245,9 @@
       "sha256": "782d25d69deb64af2422c3a3ceaea6c264ef4adea0458baaf76b97a40340a962"
     },
     {
-      "byte_length": 11986,
+      "byte_length": 12205,
       "path": "warhammer40k_core/engine/objective_control_replacement_history.py",
-      "sha256": "f9868284772566e58118ff875e6f86de5c0539b5f526b9f3d0a1e9edf929c20b"
+      "sha256": "1ed2a9ae13b6b966de6ac329d83b2e6cd267bfdbc4af5633340e2f9f3683c17a"
     },
     {
       "byte_length": 4522,
