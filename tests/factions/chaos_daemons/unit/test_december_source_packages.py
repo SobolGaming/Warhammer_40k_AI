@@ -158,9 +158,10 @@ def test_december_runtime_sources_preserve_legacy_inventory() -> None:
     )
 
     previous = chaos_daemons_datasheets.runtime_contribution()
+    december = chaos_daemons_datasheets.december_contribution()
     contribution = combine_runtime_content_contributions(
         contribution_id=previous.contribution_id,
-        contributions=(previous, chaos_daemons_datasheets.december_contribution()),
+        contributions=(previous, december),
     )
     source_ids = frozenset(
         (
@@ -190,6 +191,33 @@ def test_december_runtime_sources_preserve_legacy_inventory() -> None:
         for binding in contribution.unit_destroyed_hook_bindings
         if binding.source_id == bell
     ) == ("000001130:reverberating-summons",)
+    prefix = "40k-app:v1008:chaos-daemons:"
+    seed = prefix + "horticulous-slimux:000001466:seed-the-garden-of-nurgle"
+    formless = prefix + "the-changeling:000001118:formless-horror"
+    mischief = prefix + "the-changeling:000001118:mischief-and-confusion"
+    fascination = prefix + "contorted-epitome:000001647:horrible-fascination"
+    exploding = prefix + "blue-horrors:000002583:exploding-horrors"
+    assert tuple(b.source_id for b in december.turn_end_hook_bindings) == (seed,)
+    assert tuple(b.source_id for b in december.battle_shock_hook_bindings) == (formless,)
+    assert tuple(b.source_id for b in december.shooting_target_restriction_hook_bindings) == (
+        formless,
+    )
+    assert {b.source_id for b in december.shooting_phase_start_hook_bindings} == {
+        mischief,
+        fascination,
+    }
+    assert {b.source_id for b in december.hit_roll_modifier_bindings} == {
+        sorcerer,
+        mischief,
+        fascination,
+    }
+    assert tuple(b.source_id for b in december.fight_unit_selected_grant_hook_bindings) == (
+        exploding,
+    )
+    assert {b.source_id for b in december.mortal_wound_feel_no_pain_hook_bindings} == {
+        fascination,
+        exploding,
+    }
     assert source_ids == frozenset(
         {
             chaos_daemons_datasheets.BLOODTHIRSTER_DAEMON_LORD_ABILITY_ID,
@@ -203,5 +231,10 @@ def test_december_runtime_sources_preserve_legacy_inventory() -> None:
             chaos_daemons_datasheets.POXBRINGER_FECULENT_DESPAIR_ABILITY_ID,
             sorcerer,
             bell,
+            seed,
+            formless,
+            mischief,
+            fascination,
+            exploding,
         }
     )
