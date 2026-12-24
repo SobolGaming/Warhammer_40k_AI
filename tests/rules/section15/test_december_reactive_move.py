@@ -8,6 +8,7 @@ from tests.support.reactive_enemy import move_enemy
 from tests.support.reactive_movement import MOVE, TARGET, accept_move
 from tests.support.section04_fixtures import choose
 from tests.support.section09_fixtures import events
+from tests.support.section12_fixtures import begin
 from tests.support.selected_target_defence import Defence, defence_session
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.engine.phase import BattlePhase
@@ -106,6 +107,25 @@ def test_stock_response(detachment: str) -> None:
 
     p = next(p for p in NEAR if p.detachment == detachment)
     game = game_for(detachment, 8.5)
+    if detachment == "farseekers":
+        state = game.lifecycle.state
+        assert state is not None
+        (warlord,) = (
+            unit
+            for army in state.army_definitions
+            for unit in army.units
+            if unit.unit_instance_id == "army-alpha:warlord"
+        )
+        (kahl,) = warlord.own_models
+        assert set(kahl.wargear_ids) == {
+            "kahl:stock:autoch-pattern-combi-bolter",
+            "kahl:stock:forgewrought-plasma-axe",
+            "kahl:stock:rampart-crest",
+        }
+    selection = begin(game)
+    assert selection.decision_type == "select_movement_unit"
+    game = LocalGameSession.from_persistence_payload(game.to_persistence_payload())
+    assert begin(game) == selection
     move_enemy(game, -0.5)
     accept_move(game, p)
 
