@@ -452,7 +452,31 @@ def _pink_volleys(*, prior_scoring: bool) -> None:
         model_placements=original,
     )
     early_index = len(life.decision_controller.event_log.records)
+    inquiry = None
     if not prior_scoring:
+        # Read-only service query for the uninvolved caster. No trigger, roll or result.
+        from warhammer40k_core.engine.battle_shock import BattleShockTestReason
+        from warhammer40k_core.engine.battle_shock_test_service import (
+            BattleShockTestRuntime,
+            materialize_battle_shock_test_request,
+        )
+
+        before_query = life.to_payload()
+        assert not life.state.battle_shocked_unit_ids
+        inquiry = materialize_battle_shock_test_request(
+            runtime=BattleShockTestRuntime.from_runtime_content_bundle(
+                runtime_content_bundle(life)
+            ),
+            state=life.state,
+            decisions=life.decision_controller,
+            request_id="pink-profile-query",
+            target_unit_instance_id=units["caster"].unit_instance_id,
+            reason=BattleShockTestReason.FORCED_BY_ARMY_RULE,
+            active_player_id="player-b",
+            phase=BattlePhase.SHOOTING,
+            phase_start_battle_shocked_unit_ids=(),
+        )
+        assert life.to_payload() == before_query
         destroy_models_with_recorded_mortal_wounds(
             state=life.state,
             decisions=life.decision_controller,
@@ -832,6 +856,10 @@ def _pink_volleys(*, prior_scoring: bool) -> None:
             )
             assert actual_ld == base_ld + (0 if shooter == "harp" else 1)
     assert_replay(session)
+    assert inquiry is not None
+    from warhammer40k_core.engine.battle_shock_historical_authority import (
+        historical_battle_shock_authority_context,
+    )
     from warhammer40k_core.engine.primary_mission_boundary_physical_authority import (
         physical_model_authority_before_event,
     )
@@ -873,6 +901,39 @@ def _pink_volleys(*, prior_scoring: bool) -> None:
         assert authority_ids.intersection(target.own_model_ids()) == (
             set(target.own_model_ids()) if at <= replaced_at else set()
         )
+        context = historical_battle_shock_authority_context(
+            state=restored.state,
+            event_records=records,
+            decision_records=restored.decision_controller.records,
+            boundary_event_index=at,
+            request=inquiry,
+            active_player_id="player-b",
+            phase=BattlePhase.SHOOTING,
+            phase_start_battle_shocked_unit_ids=(),
+            historical_effect_sources=runtime_content_bundle(restored),
+        )
+        roster_unit, army = context.unit_and_army(uid)
+        assert army.player_id == "player-a"
+        assert context.physical_models == rows
+        assert context.starting_strength(uid).starting_model_count == 10
+        pink = set(target.own_model_ids())
+        retained = set(created)
+        wounds = {r.model_instance_id: r.wounds_remaining for r in rows}
+        assert set(roster_unit.own_model_ids()) == (pink | retained).intersection(wounds)
+        assert context.later_destroyed_model_ids.intersection(pink) == {
+            mid for mid in pink.intersection(wounds) if wounds[mid] > 0
+        }
+        for member in roster_unit.own_models:
+            mid = member.model_instance_id
+            assert member.wounds_remaining == wounds[mid]
+            assert member.datasheet_id == (SHEET if at <= replaced_at else "000002583")
+            if mid in retained:
+                assert member.model_profile_id == (
+                    "000002584:blue-horror-brimstone-horror"
+                    if at <= replaced_at
+                    else "000002583:blue-horrors"
+                )
+        assert not context.later_destroyed_model_ids.intersection(retained)
     # Agreement between two copies cannot establish event-time membership.
     for inject_future in (True, False):
         checkpoint = deepcopy(restored.to_payload())
