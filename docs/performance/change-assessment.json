@@ -4,6 +4,26 @@
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2c19cf9d0b68b78c0b54e97372ab747a2bf33d9f1d62e9f8a13a3ec4cd047295",
   "operation_map_sha256": "6904fb608c58f9ef0fff0dcf806e22b3ea148ae44eaef0eff39484df35d272b9",
   "changes": {
+    "ci/quality_shards/all.txt": {
+      "before_sha256": "ed377713d6486cfcf4bace0b16af786ab76f3a2cd4ac0558b943ef720310a4c2",
+      "after_sha256": "34f3fb09bc12abe75040c814333f6c15b85d2ba1f750bf10270c0d0a4ad46796",
+      "owners": {
+        "@document": {
+          "before": "ed377713d6486cfcf4bace0b16af786ab76f3a2cd4ac0558b943ef720310a4c2",
+          "after": "34f3fb09bc12abe75040c814333f6c15b85d2ba1f750bf10270c0d0a4ad46796"
+        }
+      }
+    },
+    "ci/quality_shards/shard-2.txt": {
+      "before_sha256": "4cd24eccf759b359dd231fa35b9e6d8931781787f9fde0cb21dce1fe15a8e1bc",
+      "after_sha256": "eacc228bfa99ca68345736ade8806b8eae7367d21292c87c94ec674ffca0d1b7",
+      "owners": {
+        "@document": {
+          "before": "4cd24eccf759b359dd231fa35b9e6d8931781787f9fde0cb21dce1fe15a8e1bc",
+          "after": "eacc228bfa99ca68345736ade8806b8eae7367d21292c87c94ec674ffca0d1b7"
+        }
+      }
+    },
     "tests/code_quality/test_performance_policy.py": {
       "before_sha256": "dddba65bf4685795c973c5b5be8cd7902b93640e412cba128eeb4b1284d10110",
       "after_sha256": "cab928453a9e6346cb8e81a9d94af7cbc50e2d18b97c51542d5e4058527a9a0c",
@@ -38,6 +58,22 @@
     }
   },
   "rows": {
+    "ci/quality_shards/all.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Exercise complete, skipped, malformed and conflicting GitHub evidence for the squash handoff. Owners include @document.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "ci/quality_shards/shard-2.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Exercise complete, skipped, malformed and conflicting GitHub evidence for the squash handoff. Owners include @document.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "tests/code_quality/test_performance_policy.py": {
       "category": "measured_workload",
       "operations": [
