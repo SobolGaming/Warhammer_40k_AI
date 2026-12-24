@@ -106,6 +106,20 @@ def validate_mustered_army_consistency(
         event_records=event_records,
     )
     formation_armies = split_armies
+    if state_armies:
+        from warhammer40k_core.engine.unit_strength_inventory import (
+            starting_strength_records_for_army,
+        )
+
+        # Paid replacements have separate authority. Original formations must
+        # still match the muster even if the saved boundary witnesses agree.
+        registered = {r.unit_instance_id: r for r in state.starting_strength_records}
+        if any(
+            registered.get(record.unit_instance_id) != record
+            for army in formation_armies
+            for record in starting_strength_records_for_army(army)
+        ):
+            raise GameLifecycleError("Starting Strength muster identity drift.")
     if state.stratagem_use_records:
         from warhammer40k_core.engine.replacement_integrity import authenticated_replacement_armies
 

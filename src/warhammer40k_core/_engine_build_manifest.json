@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ddb83389ce73e7ca2291c1392e043b3dd6f3c0486146fbad88404094b91458dd",
-  "fingerprint": "ddb83389ce73e7ca2291c1392e043b3dd6f3c0486146fbad88404094b91458dd",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:003031d9a156676121046f5985fa587b09b1f427c492f00f9303171a5573288f",
+  "fingerprint": "003031d9a156676121046f5985fa587b09b1f427c492f00f9303171a5573288f",
   "resource_count": 3569,
   "resources": [
     {
@@ -1065,9 +1065,9 @@
       "sha256": "5412cbd757ce434631edee478c52b859782aa1e0773284dc874eaef821a64efa"
     },
     {
-      "byte_length": 19770,
+      "byte_length": 20440,
       "path": "warhammer40k_core/engine/army_muster_consistency.py",
-      "sha256": "0a6e71140d71df63a61bc1f5d87d2c6b98c54abb4cace161faba6455c6fa34aa"
+      "sha256": "9041a3662ab449dc560ae7d5c5b3bb46bc5b33efb6c09f908332a6f469586346"
     },
     {
       "byte_length": 124065,

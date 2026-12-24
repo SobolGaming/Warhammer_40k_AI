@@ -715,6 +715,46 @@ def _pink_volleys(*, prior_scoring: bool) -> None:
                 )
                 == original
             )
+            # Forge a matching source in every prior OC witness as well as the registry.
+            from warhammer40k_core.core.descriptor_hash import canonical_payload_sha256
+            from warhammer40k_core.engine.event_log import canonical_json
+            from warhammer40k_core.engine.objective_control_record_authority import (
+                ObjectiveControlRecordAuthority,
+            )
+
+            tampered = prior_restore.to_payload()
+            (entry,) = [
+                r
+                for r in tampered["state"]["starting_strength_records"]
+                if r["unit_instance_id"] == uid
+            ]
+            original_json = canonical_json(entry)
+            entry["source_id"] = "audit:wrong-source"
+            by_id = {r.record_id: r for r in restored_state.objective_control_records}
+            for witness_index, witness in enumerate(
+                restored_state.objective_control_record_authorities
+            ):
+                oc_snapshot = witness.boundary_checkpoint
+                strength_rows = oc_snapshot.starting_strength_record_jsons
+                assert strength_rows.count(original_json) == 1
+                content = oc_snapshot.to_payload()
+                del content["checkpoint_id"], content["checkpoint_hash"]
+                content["starting_strength_record_jsons"] = [
+                    canonical_json(entry) if line == original_json else line
+                    for line in strength_rows
+                ]
+                digest = canonical_payload_sha256(content)
+                content["checkpoint_id"] = f"primary-mission-boundary:{digest}"
+                content["checkpoint_hash"] = digest
+                tampered["state"]["objective_control_record_authorities"][witness_index] = (
+                    ObjectiveControlRecordAuthority.create(
+                        record=by_id[witness.objective_control_record_id],
+                        boundary_checkpoint=oc_snapshot.from_payload(content),
+                        retained_sticky_objective_control_states=witness.retained_sticky_objective_control_states,
+                    ).to_payload()
+                )
+            with pytest.raises(GameLifecycleError, match="Starting Strength muster identity drift"):
+                GameLifecycle.from_payload(tampered)
             assert_replay(session)
             return
         if shooter == "harp":
