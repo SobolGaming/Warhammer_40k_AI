@@ -3,7 +3,7 @@
 from dataclasses import dataclass, replace
 
 from tests.phase13b_shooting_declaration_helpers import _compact_intercessor_catalog
-from tests.phase15c_fight_order_helpers import fight_lifecycle
+from tests.phase15c_fight_order_helpers import fight_config, fight_lifecycle
 from tests.support.cavalcade_detachment_fixtures import grant_cp, runtime_content_bundle
 from tests.support.faction_batch01 import events
 from tests.support.section04_fixtures import choose, shooting_request, weapon_rows
@@ -21,6 +21,9 @@ from warhammer40k_core.engine.stratagems_generic_metadata import stratagem_turn_
 from warhammer40k_core.engine.stratagems_model import StratagemEligibilityContext
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.target_profile_v1008 import (
+    TargetProfile,
+)
 
 LEADER = "core-character-leader"
 A = "player-a"
@@ -62,8 +65,32 @@ def defence_session(
     alternate: DatasheetKeywordSet | None = None,
     allies: tuple[FactionDefinition, ...] = (),
     ally_abilities: tuple[DatasheetAbilityDescriptor, ...] = (),
+    profile: TargetProfile | None = None,
+    in_position: bool = True,
+    rifle: tuple[int, int] | None = None,
+    second_attacker: bool = False,
+    alternate_name: str = "Ordinary",
+    partial_terrain: bool = False,
+    initial_cp: int | None = None,
 ) -> LocalGameSession:
     base = _compact_intercessor_catalog(ArmyCatalog.phase9a_canonical_content_pack())
+    if rifle is not None:
+        from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
+        from warhammer40k_core.core.count_profiles import DamageProfile
+
+        ap, damage = rifle
+        weapon = next(w for w in base.wargear if w.wargear_id == "core-bolt-rifle")
+        updated = replace(
+            weapon.weapon_profiles[0],
+            armor_penetration=CharacteristicValue.from_raw(Characteristic.ARMOR_PENETRATION, ap),
+            damage_profile=DamageProfile.fixed(damage),
+        )
+        base = replace(
+            base,
+            wargear=tuple(
+                replace(w, weapon_profiles=(updated,)) if w is weapon else w for w in base.wargear
+            ),
+        )
     blade = base.datasheet_by_id(LEADER)
     eligible = replace(
         blade,
@@ -79,10 +106,15 @@ def defence_session(
         attachment_eligibilities=(),
         source_ids=("fixture:eligible",),
     )
+    if partial_terrain:
+        assert profile is not None
+        assert profile.terrain
+        assert in_position
+        eligible = replace(eligible, composition=(replace(eligible.composition[0], max_models=2),))
     other = replace(
         eligible,
         datasheet_id="component:ordinary",
-        name="Ordinary",
+        name=alternate_name,
         abilities=ally_abilities,
         keywords=alternate if alternate is not None else eligible.keywords,
         source_ids=("fixture:ordinary",),
@@ -104,7 +136,8 @@ def defence_session(
         if allies
         else (eligible.datasheet_id, other.datasheet_id),
         force_disposition_ids=("purge-the-foe",),
-        source_ids=("fixture:eligible",),
+        source_ids=("fixture:eligible",) if profile is None else (profile.parent,),
+        stratagem_ids=() if profile is None else (profile.card.stratagem_id,),
     )
     catalog = replace(
         base,
@@ -112,42 +145,105 @@ def defence_session(
         army_rules=(*base.army_rules, *spec.army_rules),
         factions=(*base.factions, faction, *allies),
         detachments=(*base.detachments, detachment),
+        stratagems=base.stratagems if profile is None else (*base.stratagems, profile.card),
     )
     fight = phase is BattlePhase.FIGHT
-    life, _ = fight_lifecycle(
+    enemies = ("enemy", "second") if second_attacker else ("enemy",)
+    config = fight_config(
         game_id=spec.scenario + "-" + phase.value,
-        battle_phase=phase,
-        turn_player_id=active,
         alpha_unit_ids=("target", "idle"),
-        enemy_unit_ids=("enemy",),
-        origins={
-            "enemy": Pose.at(10, 10),
-            "target": Pose.at(12 if fight else 19, 10),
-            "idle": Pose.at(19, 21),
-        },
-        fights_first_unit_keys=("enemy",) if fight else (),
+        enemy_unit_ids=enemies,
         datasheet_id=LEADER,
         model_profile_id=LEADER,
         model_count=1,
         alpha_unit_specs={
-            "target": ((eligible if alternate is None else other).datasheet_id, LEADER, 1),
+            "target": (
+                (eligible if alternate is None else other).datasheet_id,
+                LEADER,
+                2 if partial_terrain else 1,
+            ),
             "idle": (eligible.datasheet_id, LEADER, 1),
         },
-        enemy_unit_specs={
-            "enemy": (LEADER, LEADER, 1)
+        enemy_unit_specs=dict.fromkeys(
+            enemies,
+            (LEADER, LEADER, 1)
             if fight
-            else ("core-intercessor-like-infantry", "core-intercessor-like", 1)
-        },
+            else ("core-intercessor-like-infantry", "core-intercessor-like", 1),
+        ),
         catalog=catalog,
         alpha_faction_id=spec.faction_id,
         alpha_detachment_ids=(spec.detachment,),
     )
+    origins = {
+        "enemy": Pose.at(10, 10),
+        "target": Pose.at(12 if fight else 19, 10),
+        "idle": Pose.at(19, 21),
+    }
+    if profile is not None and in_position:
+        mission = config.mission_setup
+        assert mission is not None
+        x = 12 if fight else 19
+        if profile.objective:
+            mission = replace(
+                mission,
+                objective_markers=(replace(mission.objective_markers[0], x_inches=x, y_inches=12),),
+            )
+        if profile.terrain:
+            from warhammer40k_core.engine.mission_setup import MissionSetup
+            from warhammer40k_core.rules.mission_pack_import import (
+                warhammer_event_companion_2026_07_mission_pack,
+            )
+
+            mission = MissionSetup.from_mission_pack(
+                mission_pack=warhammer_event_companion_2026_07_mission_pack(),
+                mission_pool_entry_id=mission.mission_pool_entry_id,
+                attacker_player_id=A,
+                defender_player_id=B,
+                attacker_force_disposition_id="purge-the-foe",
+                defender_force_disposition_id="purge-the-foe",
+            )
+            from warhammer40k_core.engine.mission_state_validation import (
+                runtime_ruleset_descriptor_for_mission_setup,
+            )
+
+            config = replace(
+                config,
+                ruleset_descriptor=runtime_ruleset_descriptor_for_mission_setup(
+                    mission, rules_overlay_ids=()
+                ),
+                mission_setup=mission,
+            )
+            origins = {
+                "enemy": Pose.at(17, 37),
+                "target": Pose.at(12.6, 37),
+                "idle": Pose.at(16, 43),
+            }
+        config = replace(config, mission_setup=mission)
+    if second_attacker:
+        origins["second"] = Pose.at(10, 15)
+    life, _ = fight_lifecycle(
+        game_id=config.game_id,
+        battle_phase=phase,
+        turn_player_id=active,
+        alpha_unit_ids=("target", "idle"),
+        enemy_unit_ids=enemies,
+        origins=origins,
+        poses_by_unit_key={
+            key: (origin, Pose.at(12.6, 39.2)) if key == "target" else (origin,)
+            for key, origin in origins.items()
+        }
+        if partial_terrain
+        else None,
+        fights_first_unit_keys=("enemy",) if fight else (),
+        config=config,
+    )
     assert life.state is not None
-    grant_cp(life.state, player_id=A, amount=1)
+    amount = 1 if profile is None else profile.cost
+    grant_cp(life.state, player_id=A, amount=amount if initial_cp is None else initial_cp)
     return LocalGameSession(life)
 
 
-def _attack(spec: Defence, game: LocalGameSession, phase: BattlePhase) -> None:
+def declare_target_attack(spec: Defence, game: LocalGameSession, phase: BattlePhase) -> None:
     if phase is BattlePhase.FIGHT:
         request = decline_moves(game)
         assert request.decision_type == "select_fight_activation", request.decision_type
@@ -165,6 +261,10 @@ def _attack(spec: Defence, game: LocalGameSession, phase: BattlePhase) -> None:
             request = begin(game)
         assert request.decision_type == "select_shooting_unit", request.decision_type
         declaration = shooting_request(game, "army-beta:enemy")
+        assert declaration.decision_type == "submit_shooting_declaration", (
+            declaration.decision_type,
+            [o.option_id for o in declaration.options],
+        )
         status = submit(game, [weapon_rows(declaration)[0]], ["army-alpha:target"], "normal")
     assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.message
 
@@ -180,7 +280,7 @@ def assert_no_offer(
     game = defence_session(
         spec, phase, alternate=alternate, allies=allies, ally_abilities=ally_abilities
     )
-    _attack(spec, game, phase)
+    declare_target_attack(spec, game, phase)
     request = begin(game)
     for _ in range(4):
         assert not [o.option_id for o in request.options if spec.card in o.option_id]
@@ -205,7 +305,7 @@ def assert_defence(
 ) -> None:
     game = defence_session(spec, phase, active=active)
     option = f"use-stratagem:{spec.card}:target:army-alpha:target"
-    _attack(spec, game, phase)
+    declare_target_attack(spec, game, phase)
     request = begin(game)
     assert request.actor_id == A
     assert request.decision_type == "use_stratagem"

@@ -6,6 +6,20 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 responses
+
+The [December response matrix](../../ABILITY_SUPPORT_MATRIX_V2.md#december-target-responses) supplements the historical inventory below. Owner tests use strict stock lists and provisional geometry. Inherited cards share the parent identity and have routing checks only.
+
+| Detachment | Stratagem | CP | Evidence |
+| --- | --- | ---: | --- |
+| Assault Brethren | ARMOUR OF CONTEMPT | 1 | Inherited from space-marines |
+| Devastator Brethren | ARMOUR OF CONTEMPT | 1 | Inherited from space-marines |
+| Tactical Brethren | ARMOUR OF CONTEMPT | 1 | Inherited from space-marines |
+| Terminator Storm Force | TACTICAL DREADNOUGHT FORTITUDE | 2 | Inherited from space-marines |
+| Champions of Fenris | HEROIC RESOLVE | 2 | Stock combat and replay |
+
+### September snapshot
+
 The current listing contains **103 in-scope datasheet references** and **23 detachment references**. 0 listed units have matching historical component-report rows. Shared source URLs are counted once in the audit, even when several faction views list them.
 
 **Current full-game support is not certified.** Fieldability requires a legal selected roster, current points and equipment, accepted model geometry, and successful engine validation. Playability additionally requires every selected rule to execute; replay verification is a separate gate. A source page or a loaded module does not establish these properties.

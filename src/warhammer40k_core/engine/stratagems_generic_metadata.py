@@ -176,6 +176,26 @@ def command_engagement_target_ids(
     return tuple(_validate_identifier("engaged enemy unit", unit_id) for unit_id in ids)
 
 
+def _every_model_in_terrain(state: GameState, unit_id: str) -> bool:
+    from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
+    from warhammer40k_core.engine.physical_engagement import physical_geometry_models_for_rules_unit
+    from warhammer40k_core.engine.shooting_terrain_visibility import (
+        shooting_terrain_areas_for_state,
+        terrain_visibility_areas_from_placements,
+    )
+    from warhammer40k_core.geometry.terrain_area_visibility import model_intersects_terrain_area
+
+    areas = terrain_visibility_areas_from_placements(shooting_terrain_areas_for_state(state))
+    if not areas:
+        return False
+    models = physical_geometry_models_for_rules_unit(
+        scenario=battlefield_scenario_for_state(state=state), unit_instance_id=unit_id
+    )
+    return bool(models) and all(
+        any(model_intersects_terrain_area(model, area) for area in areas) for model in models
+    )
+
+
 def bound_target_unavailable_reason(
     state: GameState,
     context: StratagemEligibilityContext,
@@ -186,6 +206,10 @@ def bound_target_unavailable_reason(
     from warhammer40k_core.engine.paid_transport_disembark import paid_disembark_unavailable_reason
 
     source_id = target_binding.target_unit_instance_id
+    if _payload_bool_or_false(effect_payload, "target_requires_every_model_in_terrain") and (
+        source_id is None or not _every_model_in_terrain(state, source_id)
+    ):
+        return "target_not_in_terrain"
     if COMPANION_FACTION_PAIR_KEY in effect_payload:
         if source_id is None:
             return "companion_primary_unit_missing"

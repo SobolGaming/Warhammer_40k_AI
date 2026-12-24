@@ -1,4 +1,343 @@
 {
+  "december_target_responses": [
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "Emperor's Chosen",
+      "detachment_id": "emperors-chosen",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "anathema-psykana"
+      ],
+      "load_status": "supported",
+      "name": "IN AURAMITE CLAD",
+      "owner": "adeptus-custodes",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:adeptus-custodes:detachment:emperors-chosen:v1008:stratagem:b36e1207e5ce3b0d301a662ff6178460a47ef7105cf58dddb54ac08efe6ae811",
+      "stratagem_id": "v1008:adeptus-custodes:emperors-chosen:b36e1207e5ce3b0d301a662ff6178460a47ef7105cf58dddb54ac08efe6ae811",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[emperors-chosen]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "Guardians of the Throne",
+      "detachment_id": "guardians-of-the-throne",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "anathema-psykana"
+      ],
+      "load_status": "supported",
+      "name": "IN AURAMITE CLAD",
+      "owner": "adeptus-custodes",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:adeptus-custodes:detachment:guardians-of-the-throne:v1008:stratagem:b36e1207e5ce3b0d301a662ff6178460a47ef7105cf58dddb54ac08efe6ae811",
+      "stratagem_id": "v1008:adeptus-custodes:guardians-of-the-throne:b36e1207e5ce3b0d301a662ff6178460a47ef7105cf58dddb54ac08efe6ae811",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[guardians-of-the-throne]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "Damage",
+      "cp": 2,
+      "detachment": "Lions of the Emperor",
+      "detachment_id": "lions-of-the-emperor",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "anathema-psykana"
+      ],
+      "load_status": "supported",
+      "name": "VIGIL UNENDING",
+      "owner": "adeptus-custodes",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:adeptus-custodes:detachment:lions-of-the-emperor:v1008:stratagem:23486a98572701863cef07e37f45ca50465f33f91ce6ee5db455019e885855f3",
+      "stratagem_id": "v1008:adeptus-custodes:lions-of-the-emperor:23486a98572701863cef07e37f45ca50465f33f91ce6ee5db455019e885855f3",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[lions-of-the-emperor]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "Lords of the Forge",
+      "detachment_id": "lords-of-the-forge",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "SCRIPTURAL PROGNOSIS",
+      "owner": "adeptus-mechanicus",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:adeptus-mechanicus:detachment:lords-of-the-forge:v1008:stratagem:0c6d08da784c5698814b1443a7cf7cd1e82f95f260f54f5b5165aabe9913944b",
+      "stratagem_id": "v1008:adeptus-mechanicus:lords-of-the-forge:0c6d08da784c5698814b1443a7cf7cd1e82f95f260f54f5b5165aabe9913944b",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[lords-of-the-forge]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "Abhuman Auxiliaries",
+      "detachment_id": "abhuman-auxiliaries",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "THICK-SKULLED OBDURANCE",
+      "owner": "astra-militarum",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:astra-militarum:detachment:abhuman-auxiliaries:v1008:stratagem:760fcb81646040e59bb4f6a6221b237c5e5676175119920d490d71487dafef45",
+      "stratagem_id": "v1008:astra-militarum:abhuman-auxiliaries:760fcb81646040e59bb4f6a6221b237c5e5676175119920d490d71487dafef45",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[abhuman-auxiliaries]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "Hunting Warpack",
+      "detachment_id": "hunting-warpack",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "STALKING FOCUS",
+      "owner": "chaos-knights",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:chaos-knights:detachment:hunting-warpack:v1008:stratagem:fd8314a90b2d85130035802ea3c7b39b0875ee80c3df0e9b65137d43de3249bb",
+      "stratagem_id": "v1008:chaos-knights:hunting-warpack:fd8314a90b2d85130035802ea3c7b39b0875ee80c3df0e9b65137d43de3249bb",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[hunting-warpack]",
+      "timing": [
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "Tools of Torment",
+      "detachment_id": "tools-of-torment",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "SACRIFICIAL SLOUGHSKIN",
+      "owner": "drukhari",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:drukhari:detachment:tools-of-torment:v1008:stratagem:f282739a0c48e87f0888656ef31a0e212e5406a928137da6178e5ff0a4b7bfec",
+      "stratagem_id": "v1008:drukhari:tools-of-torment:f282739a0c48e87f0888656ef31a0e212e5406a928137da6178e5ff0a4b7bfec",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[tools-of-torment]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "Xenocult Masses",
+      "detachment_id": "xenocult-masses",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "SLUNK FROM THE UNDERBELLY",
+      "owner": "genestealer-cults",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:genestealer-cults:detachment:xenocult-masses:v1008:stratagem:f0abd139e174e447815d2b0afcd9d3529114365329b58a5f81fa6bbbd5c44cf1",
+      "stratagem_id": "v1008:genestealer-cults:xenocult-masses:f0abd139e174e447815d2b0afcd9d3529114365329b58a5f81fa6bbbd5c44cf1",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[xenocult-masses]",
+      "timing": [
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "The Phaeron's Armoury",
+      "detachment_id": "the-phaerons-armoury",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "SUBSURFACE QUANTUMWEAVE",
+      "owner": "necrons",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:necrons:detachment:the-phaerons-armoury:v1008:stratagem:79cadca0e3f19eefca65c13823929669b326f7474b6c84da26b075c8ff89ab9c",
+      "stratagem_id": "v1008:necrons:the-phaerons-armoury:79cadca0e3f19eefca65c13823929669b326f7474b6c84da26b075c8ff89ab9c",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[the-phaerons-armoury]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "Assault Brethren",
+      "detachment_id": "assault-brethren",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "black-templars",
+        "blood-angels",
+        "dark-angels",
+        "deathwatch",
+        "imperial-fists",
+        "iron-hands",
+        "raven-guard",
+        "salamanders",
+        "space-wolves",
+        "ultramarines",
+        "white-scars"
+      ],
+      "load_status": "supported",
+      "name": "ARMOUR OF CONTEMPT",
+      "owner": "space-marines",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:space-marines:detachment:assault-brethren:v1008:stratagem:26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e",
+      "stratagem_id": "v1008:space-marines:assault-brethren:26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[assault-brethren]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "Devastator Brethren",
+      "detachment_id": "devastator-brethren",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "black-templars",
+        "blood-angels",
+        "dark-angels",
+        "deathwatch",
+        "imperial-fists",
+        "iron-hands",
+        "raven-guard",
+        "salamanders",
+        "space-wolves",
+        "ultramarines",
+        "white-scars"
+      ],
+      "load_status": "supported",
+      "name": "ARMOUR OF CONTEMPT",
+      "owner": "space-marines",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:space-marines:detachment:devastator-brethren:v1008:stratagem:26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e",
+      "stratagem_id": "v1008:space-marines:devastator-brethren:26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[devastator-brethren]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "AP",
+      "cp": 1,
+      "detachment": "Tactical Brethren",
+      "detachment_id": "tactical-brethren",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "black-templars",
+        "blood-angels",
+        "dark-angels",
+        "deathwatch",
+        "imperial-fists",
+        "iron-hands",
+        "raven-guard",
+        "salamanders",
+        "space-wolves",
+        "ultramarines",
+        "white-scars"
+      ],
+      "load_status": "supported",
+      "name": "ARMOUR OF CONTEMPT",
+      "owner": "space-marines",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:space-marines:detachment:tactical-brethren:v1008:stratagem:26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e",
+      "stratagem_id": "v1008:space-marines:tactical-brethren:26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[tactical-brethren]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "Damage",
+      "cp": 2,
+      "detachment": "Terminator Storm Force",
+      "detachment_id": "terminator-storm-force",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "black-templars",
+        "blood-angels",
+        "dark-angels",
+        "deathwatch",
+        "imperial-fists",
+        "iron-hands",
+        "raven-guard",
+        "salamanders",
+        "space-wolves",
+        "ultramarines",
+        "white-scars"
+      ],
+      "load_status": "supported",
+      "name": "TACTICAL DREADNOUGHT FORTITUDE",
+      "owner": "space-marines",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:space-marines:detachment:terminator-storm-force:v1008:stratagem:5908e6ddebb76e9190d66ee741674b803332225b31221c3a1a576a867828dd4a",
+      "stratagem_id": "v1008:space-marines:terminator-storm-force:5908e6ddebb76e9190d66ee741674b803332225b31221c3a1a576a867828dd4a",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[terminator-storm-force]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "Damage",
+      "cp": 2,
+      "detachment": "Champions of Fenris",
+      "detachment_id": "champions-of-fenris",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "HEROIC RESOLVE",
+      "owner": "space-wolves",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:space-wolves:detachment:champions-of-fenris:v1008:stratagem:10dac16e7ec04cf2562e4f9452876493eeeac369340888d5913a7df4d92fe555",
+      "stratagem_id": "v1008:space-wolves:champions-of-fenris:10dac16e7ec04cf2562e4f9452876493eeeac369340888d5913a7df4d92fe555",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[champions-of-fenris]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    },
+    {
+      "characteristic": "Damage",
+      "cp": 2,
+      "detachment": "Crusher Stampede",
+      "detachment_id": "crusher-stampede",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "SUBDERMAL CYSTS",
+      "owner": "tyranids",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:tyranids:detachment:crusher-stampede:v1008:stratagem:6ab1e0fffa6a3cab41392e68e3741df2a5a0a8b598bba3d0da4bbd653073b815",
+      "stratagem_id": "v1008:tyranids:crusher-stampede:6ab1e0fffa6a3cab41392e68e3741df2a5a0a8b598bba3d0da4bbd653073b815",
+      "test": "tests/rules/section15/test_december_target_profile.py::test_stock_response[crusher-stampede]",
+      "timing": [
+        "fight",
+        "shooting"
+      ]
+    }
+  ],
   "detachment_status_counts": {
     "implemented": 23,
     "partial": 41,

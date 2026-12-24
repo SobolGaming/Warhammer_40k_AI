@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2c19cf9d0b68b78c0b54e97372ab747a2bf33d9f1d62e9f8a13a3ec4cd047295",
-  "fingerprint": "2c19cf9d0b68b78c0b54e97372ab747a2bf33d9f1d62e9f8a13a3ec4cd047295",
-  "resource_count": 3569,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e8ef001b121b3cf038f7f70712bc43709fff157fb6ccdd6e714bb6a654f4ea53",
+  "fingerprint": "e8ef001b121b3cf038f7f70712bc43709fff157fb6ccdd6e714bb6a654f4ea53",
+  "resource_count": 3575,
   "resources": [
     {
       "byte_length": 113,
@@ -8165,9 +8165,9 @@
       "sha256": "e10f7e36663e27e11fb2f3fefeaa93324185cb26047adddcc0a428de4c07f63b"
     },
     {
-      "byte_length": 6601,
+      "byte_length": 6764,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py",
-      "sha256": "b9639eecea846cbcf5eb6cd86bc49d4984b21799d34a84aba6af918459027e58"
+      "sha256": "2538bada40e510dc284b09d9367d45755d649479f9731564b67e815b33422843"
     },
     {
       "byte_length": 172,
@@ -9858,6 +9858,11 @@
       "byte_length": 672,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/space_wolves/manifest.py",
       "sha256": "578be642a7ee797c3cd5141f4fdbf166b041a568f7f6d232c2a561801cdb4f7f"
+    },
+    {
+      "byte_length": 4437,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/target_profile_v1008.py",
+      "sha256": "1c18f9584ca29678bd3a1b62f58cc10b86dbdc988d1c4a098e44900babed80dc"
     },
     {
       "byte_length": 172,
@@ -14070,9 +14075,9 @@
       "sha256": "2fc56cfa207e8000bf44d6d28d673794aee67058591edc8b242f04f730bf6ffc"
     },
     {
-      "byte_length": 33478,
+      "byte_length": 34638,
       "path": "warhammer40k_core/engine/stratagems_generic_metadata.py",
-      "sha256": "68d7f01015d975509479a95aee88a421cbfd12a999310341735e7c3e34b5de6c"
+      "sha256": "99734aa41f24858111996262bcccf643870a9476cb74c1e5b0cee66d83e0315a"
     },
     {
       "byte_length": 22277,
@@ -16505,6 +16510,11 @@
       "sha256": "18a2dfe2fbb94138cf470f9c585927cc5831b28da9d5eaf4f3031ab479057848"
     },
     {
+      "byte_length": 3069,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/necron-constructs.json",
+      "sha256": "21a908bce9ee5cee3bcc8691fa1c79c1146e9020791466529ee5280cc2ce8bde"
+    },
+    {
       "byte_length": 320773,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/observations.json",
       "sha256": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679"
@@ -16528,6 +16538,16 @@
       "byte_length": 20410,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/shadow-legion-thralls.json",
       "sha256": "9eb976b914b4544cf312bfe1ebfe856bb9efcdc6bb7c3f923493a9c3936d8055"
+    },
+    {
+      "byte_length": 209072,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/target-profile-stock.json",
+      "sha256": "615901b210d143ea071d22843501c35d50c65bf04debfaf6d4b0e3cd097115b7"
+    },
+    {
+      "byte_length": 30919,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/target-profile.json",
+      "sha256": "2c99ab3aeee6aa9dbf4534741c4e10c8a8dfee4e43ee7d36e679e38bea6e7bde"
     },
     {
       "byte_length": 231093,
@@ -17530,6 +17550,11 @@
       "sha256": "eb0be2322c103b5fc0dc195fc6d85471213af54ee7ac9e2e5de040e234af3136"
     },
     {
+      "byte_length": 4509,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/necron_constructs_v1008.py",
+      "sha256": "f72a6e575f7ddc9e89a28ec475561deb27d774cad5d5f473606d5d827b7cad0e"
+    },
+    {
       "byte_length": 5416,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/retained_attack_sources_2026_09/__init__.py",
       "sha256": "bebf781acc48fca155acbb0184779998f7439554ba9379178c96bd49c8ee7c45"
@@ -17568,6 +17593,11 @@
       "byte_length": 1421,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/tacoma_open_2026.py",
       "sha256": "c6279d03d1170600f1740960f657952b7daf05d80dc3b038bec632023d741589"
+    },
+    {
+      "byte_length": 5714,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/target_profile_v1008.py",
+      "sha256": "64efc6506c09988026336cc8c6c866f43712a41a92430833c1d435d018ed622f"
     },
     {
       "byte_length": 3234,

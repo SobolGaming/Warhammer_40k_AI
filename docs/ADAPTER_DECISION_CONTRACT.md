@@ -2096,6 +2096,15 @@ Required Phase 12A adapter-contract tests:
 
 ## Phase 12 Stratagem Decisions
 
+December selected-target AP and Damage responses reuse the finite
+`use_stratagem` window. The engine binds the selected friendly unit and
+the triggering enemy attack sequence. The adapter submits the offered
+option ID or `decline_stratagem_window`. It supplies no weapon modifier,
+terrain verdict, CP amount or expiry time. A chapter view of a parent
+card keeps the parent Stratagem and source IDs. The effect ends when
+that attacker finishes attacking, even if another attacker acts in the
+same phase.
+
 Stratagem use is a player-facing choice. Adapters must handle it through the same contract as every other choice:
 
 - finite eligible choices use `DecisionRequest` option enumeration and `FiniteOptionSubmission`;

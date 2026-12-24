@@ -1,0 +1,48 @@
+{
+  "version": "v1008",
+  "authority": "Project owner approved provisional stock simulation dimensions on 2026-12-24. Only the printed support bases are official. The hulls are estimates with no measured error bounds.",
+  "base_reference": "Event Companion v1.4 pages 80 and 81. Cross-checked against the December app.",
+  "capture": "warhammer-v1008-card-batch20-20261222.json",
+  "capture_sha256": "e421eb5a3c7f0782b09356eb2a934b5c87cf11b33a688c9f1e68a0bb1d691cb1",
+  "method": "Millimetres, centred on the base at table level. Use the owner nominal tabletop height and lower clearance. The original mounted ranges are retained for comparison. Extrude rectangles from clearance to the mounted top. The engine represents the support as a solid column with the base footprint and the body height. This can overstate collisions and visibility near the stand.",
+  "limits": "Stock constructs only. Openings, taper and individual guns are unresolved. Replace estimates with reviewed measurements and regenerate affected identities before using a revised shape.",
+  "height_source": "Owner simulation estimates supplied 2026-12-24, Sentinel_5c502c6fd19c81919299250553de9b82, Pasted text(20261224-144307).txt. Not measured heights.",
+  "constructs": {
+    "monolith": {
+      "card_index": 61,
+      "page": 80,
+      "base_mm": [160],
+      "rectangles_mm": [[150,150]],
+      "clearance_mm": [25,30],
+      "mounted_mm": [225,225],
+      "nominal_mm": 225,
+      "reported_body_mm": [200,200],
+      "approximation": "Full square lower envelope through the crystal. Corners project 26.07 mm beyond the round base. The gate recess and open crown are filled.",
+      "reference": "https://www.reddit.com/r/Necrontyr/comments/1f3ds84/monolith_dimensions/"
+    },
+    "obelisk": {
+      "card_index": 62,
+      "page": 80,
+      "base_mm": [120,92],
+      "rectangles_mm": [[185,185]],
+      "clearance_mm": [45,55],
+      "mounted_mm": [215,240],
+      "nominal_mm": 215,
+      "reported_body_mm": [210,210],
+      "approximation": "Closed build. The 185 mm fin envelope surrounds the 160 mm walls. The reported 210 mm body plus at least 45 mm clearance exceeds 240 mm. The previous 195 mm body used the 240 mm upper bound. The nominal 215 mm top leaves 170 mm of body.",
+      "reference": "https://www.reddit.com/r/Necrontyr/comments/17m4j1e/what_are_the_dimensions_of_the_obelisk/"
+    },
+    "tesseract-vault": {
+      "card_index": 64,
+      "page": 81,
+      "base_mm": [120,92],
+      "rectangles_mm": [[250,92],[92,250]],
+      "clearance_mm": [45,55],
+      "mounted_mm": [255,275],
+      "nominal_mm": 255,
+      "reported_body_mm": [230,235],
+      "approximation": "Expanded build. The 255 mm nominal top replaces the 275 mm upper bound, leaving 210 mm of body despite the higher hull-only estimate. Two crossed prisms leave four corners open. The 92 mm arm width is a modelling choice taken from the short base axis. Actual arm widths and internal voids are unknown.",
+      "reference": "https://www.warhammer.com/en-US/shop/NecronsTesseract-Vault"
+    }
+  }
+}

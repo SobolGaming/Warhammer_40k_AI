@@ -1,0 +1,969 @@
+{
+  "version": "v1008",
+  "timing": "15.01 WHEN governs use, including Scriptural Prognosis. Preserve printed headings separately.",
+  "official": {
+    "core-rules": {
+      "url": "https://40k-rules.warhammer-community.com/en/core-rules",
+      "utf16_units": 194197,
+      "sha256": "820286a4e7346806991d5787d1be345fae19057f93e2dc4bbf00379afca1eacc"
+    },
+    "tyranids/updates": {
+      "url": "https://40k-rules.warhammer-community.com/en/tyranids/updates",
+      "utf16_units": 19174,
+      "sha256": "15de3683fb64ae5cfb1eaedfa469e79dbdc4be74192826e0345682e22335cca9"
+    },
+    "drukhari/updates": {
+      "url": "https://40k-rules.warhammer-community.com/en/drukhari/updates",
+      "utf16_units": 11580,
+      "sha256": "621b2e950a15c559cd4bfbf36adf714daf7c24ce71bff3e1c38e53e23dfb9bad"
+    }
+  },
+  "replacements": {
+    "tyranids/detachments/crusher-stampede": "Official tyranids replacement for Massive Impact, 2 CP. Use the replacement WHEN window. Preserve the conflicting app heading as provenance. Do not register the replaced card again.",
+    "drukhari/detachments/tools-of-torment": "Official drukhari replacement for Salting the Wound, 1 CP. Use the replacement WHEN window. Preserve the conflicting app heading as provenance. Do not register the replaced card again."
+  },
+  "cards": [
+    {
+      "owner": "tyranids",
+      "detachment": "crusher-stampede",
+      "parent": "faction-app:tyranids:detachment:crusher-stampede",
+      "page_sha256": "6bbef2ad322b7d3d2ba246911c99452cee2e32aef8caa3feb5ed1361efe2dd6a",
+      "span": [
+        3288,
+        3575
+      ],
+      "sha256": "6ab1e0fffa6a3cab41392e68e3741df2a5a0a8b598bba3d0da4bbd653073b815",
+      "name": "SUBDERMAL CYSTS",
+      "heading": "CHARGE PHASE - EPIC DEED",
+      "target": "That TYRANIDS MONSTER unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly TYRANIDS MONSTER unit.",
+      "effect": "Attacks that target your unit have ‑1 D until that enemy unit has attacked.",
+      "cost": 2,
+      "faction_keyword": "TYRANIDS",
+      "required": [
+        "MONSTER"
+      ],
+      "any_of": [],
+      "excluded": [],
+      "damage": true,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": true,
+      "captures": [
+        [
+          "tyranids",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          52,
+          157,
+          177
+        ]
+      ]
+    },
+    {
+      "owner": "space-marines",
+      "detachment": "assault-brethren",
+      "parent": "faction-app:space-marines:detachment:assault-brethren",
+      "page_sha256": "1c9cd01ee7ceaf292d455da5f77d1ddb8054099250806a69a99a8fb233f79f00",
+      "span": [
+        812,
+        1099
+      ],
+      "sha256": "26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e",
+      "name": "ARMOUR OF CONTEMPT",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That ADEPTUS ASTARTES unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit.",
+      "effect": "Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "ADEPTUS ASTARTES",
+      "required": [],
+      "any_of": [],
+      "excluded": [],
+      "damage": false,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "space-marines",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          0,
+          85,
+          104
+        ],
+        [
+          "ultramarines",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          61,
+          85,
+          104
+        ],
+        [
+          "blood-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          3,
+          85,
+          104
+        ],
+        [
+          "space-wolves",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          19,
+          85,
+          104
+        ],
+        [
+          "white-scars",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          78,
+          85,
+          104
+        ],
+        [
+          "salamanders",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          54,
+          85,
+          104
+        ],
+        [
+          "deathwatch",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          72,
+          85,
+          104
+        ],
+        [
+          "dark-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          47,
+          85,
+          104
+        ],
+        [
+          "imperial-fists",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          33,
+          85,
+          104
+        ],
+        [
+          "raven-guard",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          37,
+          85,
+          104
+        ],
+        [
+          "iron-hands",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          50,
+          85,
+          104
+        ],
+        [
+          "black-templars",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          45,
+          85,
+          104
+        ]
+      ]
+    },
+    {
+      "owner": "adeptus-custodes",
+      "detachment": "lions-of-the-emperor",
+      "parent": "faction-app:adeptus-custodes:detachment:lions-of-the-emperor",
+      "page_sha256": "9e97029ee2d90b4623e31eb1fd16deb25eddaa7605a38625c5f897abe3369f44",
+      "span": [
+        807,
+        1111
+      ],
+      "sha256": "23486a98572701863cef07e37f45ca50465f33f91ce6ee5db455019e885855f3",
+      "name": "VIGIL UNENDING",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That ADEPTUS CUSTODES TERMINATOR unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS CUSTODES TERMINATOR unit.",
+      "effect": "Attacks that target your unit have -1 D until that enemy unit has attacked.",
+      "cost": 2,
+      "faction_keyword": "ADEPTUS CUSTODES",
+      "required": [
+        "TERMINATOR"
+      ],
+      "any_of": [],
+      "excluded": [],
+      "damage": true,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "adeptus-custodes",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          16,
+          57,
+          76
+        ],
+        [
+          "anathema-psykana",
+          "warhammer-v1008-card-batch11-20261222.json",
+          "b4b751b665ab683cd8972f5df0bbb4480b5c454a9c9552d3168fbe7e3fd21927",
+          8,
+          74,
+          93
+        ]
+      ]
+    },
+    {
+      "owner": "chaos-knights",
+      "detachment": "hunting-warpack",
+      "parent": "faction-app:chaos-knights:detachment:hunting-warpack",
+      "page_sha256": "350c73d197351f04c05ed13535a561c253dbb6ad9901ead092ebd958c90b97af",
+      "span": [
+        1003,
+        1279
+      ],
+      "sha256": "fd8314a90b2d85130035802ea3c7b39b0875ee80c3df0e9b65137d43de3249bb",
+      "name": "STALKING FOCUS",
+      "heading": "SHOOTING PHASE",
+      "target": "That WAR DOG unit.",
+      "when": "Your opponent’s Shooting phase, when an enemy unit targets a friendly WAR DOG unit within range of an objective.",
+      "effect": "Ranged attacks that target your unit have ‑1 AP until that enemy unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "CHAOS KNIGHTS",
+      "required": [
+        "WAR DOG"
+      ],
+      "any_of": [],
+      "excluded": [],
+      "damage": false,
+      "ranged": true,
+      "objective": true,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "chaos-knights",
+          "warhammer-v1008-card-batch02-20261222.json",
+          "9ca27f9d96693e241d7ac4bac29a8b9c790e9f09ca6179d54672559a43e39760",
+          32,
+          96,
+          117
+        ]
+      ]
+    },
+    {
+      "owner": "adeptus-custodes",
+      "detachment": "guardians-of-the-throne",
+      "parent": "faction-app:adeptus-custodes:detachment:guardians-of-the-throne",
+      "page_sha256": "bee56cfd4bd427ea8644aaa61d309b13dc0fd221631dc99d03f41f59ba40850d",
+      "span": [
+        2305,
+        2626
+      ],
+      "sha256": "b36e1207e5ce3b0d301a662ff6178460a47ef7105cf58dddb54ac08efe6ae811",
+      "name": "IN AURAMITE CLAD",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That ADEPTUS CUSTODES unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS CUSTODES unit (excluding CUSTODIAN WARDENS units).",
+      "effect": "Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "ADEPTUS CUSTODES",
+      "required": [],
+      "any_of": [],
+      "excluded": [
+        "CUSTODIAN WARDENS"
+      ],
+      "damage": false,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "anathema-psykana",
+          "warhammer-v1008-card-batch11-20261222.json",
+          "b4b751b665ab683cd8972f5df0bbb4480b5c454a9c9552d3168fbe7e3fd21927",
+          6,
+          196,
+          217
+        ],
+        [
+          "adeptus-custodes",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          14,
+          181,
+          202
+        ]
+      ]
+    },
+    {
+      "owner": "adeptus-mechanicus",
+      "detachment": "lords-of-the-forge",
+      "parent": "faction-app:adeptus-mechanicus:detachment:lords-of-the-forge",
+      "page_sha256": "fefb64a79b1c0352bf18df361eff6e048fd330d3fbb59c5e35f50a49880209b7",
+      "span": [
+        1106,
+        1412
+      ],
+      "sha256": "0c6d08da784c5698814b1443a7cf7cd1e82f95f260f54f5b5165aabe9913944b",
+      "name": "SCRIPTURAL PROGNOSIS",
+      "heading": "ANY PHASE",
+      "target": "That TECH-PRIEST unit.",
+      "when": "In your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly TECH-PRIEST unit that is within range of an objective.",
+      "effect": "Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "ADEPTUS MECHANICUS",
+      "required": [
+        "TECH-PRIEST"
+      ],
+      "any_of": [],
+      "excluded": [],
+      "damage": false,
+      "ranged": false,
+      "objective": true,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "adeptus-mechanicus",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          27,
+          86,
+          107
+        ]
+      ]
+    },
+    {
+      "owner": "astra-militarum",
+      "detachment": "abhuman-auxiliaries",
+      "parent": "faction-app:astra-militarum:detachment:abhuman-auxiliaries",
+      "page_sha256": "437b8acfaa0f5dd5c8ebbcee180121772997f3ee07903480008a3d5c5808626f",
+      "span": [
+        980,
+        1329
+      ],
+      "sha256": "760fcb81646040e59bb4f6a6221b237c5e5676175119920d490d71487dafef45",
+      "name": "THICK-SKULLED OBDURANCE",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That BULLGRYN SQUAD/OGRYN SQUAD unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly BULLGRYN SQUAD/OGRYN SQUAD unit that is within range of an objective.",
+      "effect": "Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "ASTRA MILITARUM",
+      "required": [],
+      "any_of": [
+        "BULLGRYN SQUAD",
+        "OGRYN SQUAD"
+      ],
+      "excluded": [],
+      "damage": false,
+      "ranged": false,
+      "objective": true,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "astra-militarum",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          31,
+          76,
+          97
+        ]
+      ]
+    },
+    {
+      "owner": "space-marines",
+      "detachment": "devastator-brethren",
+      "parent": "faction-app:space-marines:detachment:devastator-brethren",
+      "page_sha256": "ec5bbf4c76f47a9a00b9ed2c960e83c0e20e61c29edacc655dc02a767ea46ed8",
+      "span": [
+        610,
+        897
+      ],
+      "sha256": "26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e",
+      "name": "ARMOUR OF CONTEMPT",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That ADEPTUS ASTARTES unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit.",
+      "effect": "Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "ADEPTUS ASTARTES",
+      "required": [],
+      "any_of": [],
+      "excluded": [],
+      "damage": false,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "raven-guard",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          39,
+          61,
+          80
+        ],
+        [
+          "salamanders",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          56,
+          61,
+          80
+        ],
+        [
+          "white-scars",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          80,
+          61,
+          80
+        ],
+        [
+          "space-wolves",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          21,
+          77,
+          96
+        ],
+        [
+          "space-marines",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          2,
+          61,
+          80
+        ],
+        [
+          "blood-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          5,
+          61,
+          80
+        ],
+        [
+          "imperial-fists",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          35,
+          61,
+          80
+        ],
+        [
+          "deathwatch",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          74,
+          61,
+          80
+        ],
+        [
+          "iron-hands",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          52,
+          61,
+          80
+        ],
+        [
+          "black-templars",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          47,
+          61,
+          80
+        ],
+        [
+          "dark-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          49,
+          61,
+          80
+        ],
+        [
+          "ultramarines",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          63,
+          61,
+          80
+        ]
+      ]
+    },
+    {
+      "owner": "necrons",
+      "detachment": "the-phaerons-armoury",
+      "parent": "faction-app:necrons:detachment:the-phaerons-armoury",
+      "page_sha256": "4c6a1af20025fb0084414e870e6b8066037c42c11a012be06e91c49616298ed6",
+      "span": [
+        1004,
+        1304
+      ],
+      "sha256": "79cadca0e3f19eefca65c13823929669b326f7474b6c84da26b075c8ff89ab9c",
+      "name": "SUBSURFACE QUANTUMWEAVE",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That NECRONS TITANIC FLY unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly NECRONS TITANIC FLY unit.",
+      "effect": "Attacks that target your unit have ‑1 AP until that enemy unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "NECRONS",
+      "required": [
+        "TITANIC",
+        "FLY"
+      ],
+      "any_of": [],
+      "excluded": [],
+      "damage": false,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "necrons",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          11,
+          88,
+          107
+        ]
+      ]
+    },
+    {
+      "owner": "space-marines",
+      "detachment": "tactical-brethren",
+      "parent": "faction-app:space-marines:detachment:tactical-brethren",
+      "page_sha256": "93b96bf1071e50b47f804eab6f9baa620dd9ed588b8501c3cf4a8bc2d02db284",
+      "span": [
+        659,
+        946
+      ],
+      "sha256": "26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e",
+      "name": "ARMOUR OF CONTEMPT",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That ADEPTUS ASTARTES unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit.",
+      "effect": "Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "ADEPTUS ASTARTES",
+      "required": [],
+      "any_of": [],
+      "excluded": [],
+      "damage": false,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "iron-hands",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          62,
+          56,
+          75
+        ],
+        [
+          "deathwatch",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          84,
+          56,
+          75
+        ],
+        [
+          "white-scars",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          90,
+          56,
+          75
+        ],
+        [
+          "imperial-fists",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          45,
+          56,
+          75
+        ],
+        [
+          "ultramarines",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          73,
+          56,
+          75
+        ],
+        [
+          "space-marines",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          12,
+          56,
+          75
+        ],
+        [
+          "space-wolves",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          31,
+          56,
+          75
+        ],
+        [
+          "blood-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          15,
+          56,
+          75
+        ],
+        [
+          "raven-guard",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          49,
+          56,
+          75
+        ],
+        [
+          "dark-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          59,
+          56,
+          75
+        ],
+        [
+          "salamanders",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          66,
+          56,
+          75
+        ],
+        [
+          "black-templars",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          57,
+          56,
+          75
+        ]
+      ]
+    },
+    {
+      "owner": "space-wolves",
+      "detachment": "champions-of-fenris",
+      "parent": "faction-app:space-wolves:detachment:champions-of-fenris",
+      "page_sha256": "a3c255fd6aa55f1f956534ecc405696a516ab74adfb85f1e7473f84b6a2d8b40",
+      "span": [
+        748,
+        1052
+      ],
+      "sha256": "10dac16e7ec04cf2562e4f9452876493eeeac369340888d5913a7df4d92fe555",
+      "name": "HEROIC RESOLVE",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That ADEPTUS ASTARTES CHARACTER unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES CHARACTER unit.",
+      "effect": "Attacks that target your unit have ‑1 D until that enemy unit has attacked.",
+      "cost": 2,
+      "faction_keyword": "ADEPTUS ASTARTES",
+      "required": [
+        "CHARACTER"
+      ],
+      "any_of": [],
+      "excluded": [],
+      "damage": true,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "space-wolves",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          16,
+          65,
+          84
+        ]
+      ]
+    },
+    {
+      "owner": "space-marines",
+      "detachment": "terminator-storm-force",
+      "parent": "faction-app:space-marines:detachment:terminator-storm-force",
+      "page_sha256": "324cab63484d421b6ebc02752f7998f8818cd9b4413e484726e32d611013df8a",
+      "span": [
+        507,
+        827
+      ],
+      "sha256": "5908e6ddebb76e9190d66ee741674b803332225b31221c3a1a576a867828dd4a",
+      "name": "TACTICAL DREADNOUGHT FORTITUDE",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That ADEPTUS ASTARTES TERMINATOR unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES TERMINATOR unit.",
+      "effect": "Attacks that target your unit have -1 D until that enemy unit has attacked.",
+      "cost": 2,
+      "faction_keyword": "ADEPTUS ASTARTES",
+      "required": [
+        "TERMINATOR"
+      ],
+      "any_of": [],
+      "excluded": [],
+      "damage": true,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "space-wolves",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          34,
+          52,
+          71
+        ],
+        [
+          "iron-hands",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          65,
+          52,
+          71
+        ],
+        [
+          "ultramarines",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          76,
+          52,
+          71
+        ],
+        [
+          "imperial-fists",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          48,
+          52,
+          71
+        ],
+        [
+          "raven-guard",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          52,
+          52,
+          71
+        ],
+        [
+          "blood-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          18,
+          52,
+          71
+        ],
+        [
+          "dark-angels",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          62,
+          52,
+          71
+        ],
+        [
+          "white-scars",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          93,
+          52,
+          71
+        ],
+        [
+          "deathwatch",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          87,
+          52,
+          71
+        ],
+        [
+          "space-marines",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          15,
+          52,
+          71
+        ],
+        [
+          "black-templars",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          60,
+          52,
+          71
+        ],
+        [
+          "salamanders",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          69,
+          52,
+          71
+        ]
+      ]
+    },
+    {
+      "owner": "genestealer-cults",
+      "detachment": "xenocult-masses",
+      "parent": "faction-app:genestealer-cults:detachment:xenocult-masses",
+      "page_sha256": "d38bb9bbe55b8d282ce39acf3089a5c92301e64871d9a479cbe769127e56106d",
+      "span": [
+        583,
+        890
+      ],
+      "sha256": "f0abd139e174e447815d2b0afcd9d3529114365329b58a5f81fa6bbbd5c44cf1",
+      "name": "SLUNK FROM THE UNDERBELLY",
+      "heading": "SHOOTING PHASE",
+      "target": "That NEOPHYTE HYBRIDS unit.",
+      "when": "Your opponent’s Shooting phase, when an enemy unit targets a friendly NEOPHYTE HYBRIDS unit with every model within a terrain area.",
+      "effect": "Ranged attacks that target your unit have -1 AP until that unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "GENESTEALER CULTS",
+      "required": [
+        "NEOPHYTE HYBRIDS"
+      ],
+      "any_of": [],
+      "excluded": [],
+      "damage": false,
+      "ranged": true,
+      "objective": false,
+      "terrain": true,
+      "epic_deed": false,
+      "captures": [
+        [
+          "genestealer-cults",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          17,
+          64,
+          85
+        ]
+      ]
+    },
+    {
+      "owner": "adeptus-custodes",
+      "detachment": "emperors-chosen",
+      "parent": "faction-app:adeptus-custodes:detachment:emperors-chosen",
+      "page_sha256": "05b58f3b2e614d4140d8af4359698817b0a6a4b85f2af2cabe44439ba0fca1e4",
+      "span": [
+        844,
+        1165
+      ],
+      "sha256": "b36e1207e5ce3b0d301a662ff6178460a47ef7105cf58dddb54ac08efe6ae811",
+      "name": "IN AURAMITE CLAD",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That ADEPTUS CUSTODES unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS CUSTODES unit (excluding CUSTODIAN WARDENS units).",
+      "effect": "Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "ADEPTUS CUSTODES",
+      "required": [],
+      "any_of": [],
+      "excluded": [
+        "CUSTODIAN WARDENS"
+      ],
+      "damage": false,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "adeptus-custodes",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          12,
+          69,
+          90
+        ],
+        [
+          "anathema-psykana",
+          "warhammer-v1008-card-batch11-20261222.json",
+          "b4b751b665ab683cd8972f5df0bbb4480b5c454a9c9552d3168fbe7e3fd21927",
+          4,
+          69,
+          90
+        ]
+      ]
+    },
+    {
+      "owner": "drukhari",
+      "detachment": "tools-of-torment",
+      "parent": "faction-app:drukhari:detachment:tools-of-torment",
+      "page_sha256": "5c8e9886c375f86209bae53e593db32248d136e340634ec759669575df719c47",
+      "span": [
+        840,
+        1126
+      ],
+      "sha256": "f282739a0c48e87f0888656ef31a0e212e5406a928137da6178e5ff0a4b7bfec",
+      "name": "SACRIFICIAL SLOUGHSKIN",
+      "heading": "FIGHT PHASE",
+      "target": "That HAEMONCULUS COVENS unit.",
+      "when": "Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly HAEMONCULUS COVENS unit.",
+      "effect": "Attacks that target your unit have ‑1 AP until that enemy unit has attacked.",
+      "cost": 1,
+      "faction_keyword": "DRUKHARI",
+      "required": [
+        "HAEMONCULUS COVENS"
+      ],
+      "any_of": [],
+      "excluded": [],
+      "damage": false,
+      "ranged": false,
+      "objective": false,
+      "terrain": false,
+      "epic_deed": false,
+      "captures": [
+        [
+          "drukhari",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          8,
+          84,
+          103
+        ]
+      ]
+    }
+  ]
+}

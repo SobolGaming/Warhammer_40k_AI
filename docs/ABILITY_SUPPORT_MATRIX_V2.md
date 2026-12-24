@@ -259,6 +259,30 @@ Unknown Abilities are descriptors that are present in the canonical catalog but 
 
 Broad CORE V1-to-CORE V2 category forecasting is intentionally deferred until current-edition faction-pack modifications are complete. Until then, this report only marks support from the current canonical rows, typed IR, descriptor consumers, explicitly declared runtime-content rows, and tests proving the behavior.
 
+## December target responses
+
+The v1008 opt-in covers **15 owner cards** in 62 displayed contexts. Each owner has a strict December roster test covering payment, attack modifiers, expiry, restore and replay. Inherited views share that identity and have partial coverage limited to routing. Full armies remain unverified. These counts are separate from the pack totals.
+
+[Native controls](../tests/rules/section15/test_december_target_profile.py) · [Card provenance](../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/target-profile.json)
+
+| Owner | Detachment | Stratagem | CP | Modifier | Inherited views | Source ID |
+| --- | --- | --- | ---: | --- | --- | --- |
+| adeptus-custodes | Emperor's Chosen | IN AURAMITE CLAD | 1 | AP | anathema-psykana | `faction-app:adeptus-custodes:detachment:emperors-chosen:v1008:stratagem:b36e1207e5ce3b0d301a662ff6178460a47ef7105cf58dddb54ac08efe6ae811` |
+| adeptus-custodes | Guardians of the Throne | IN AURAMITE CLAD | 1 | AP | anathema-psykana | `faction-app:adeptus-custodes:detachment:guardians-of-the-throne:v1008:stratagem:b36e1207e5ce3b0d301a662ff6178460a47ef7105cf58dddb54ac08efe6ae811` |
+| adeptus-custodes | Lions of the Emperor | VIGIL UNENDING | 2 | Damage | anathema-psykana | `faction-app:adeptus-custodes:detachment:lions-of-the-emperor:v1008:stratagem:23486a98572701863cef07e37f45ca50465f33f91ce6ee5db455019e885855f3` |
+| adeptus-mechanicus | Lords of the Forge | SCRIPTURAL PROGNOSIS | 1 | AP | — | `faction-app:adeptus-mechanicus:detachment:lords-of-the-forge:v1008:stratagem:0c6d08da784c5698814b1443a7cf7cd1e82f95f260f54f5b5165aabe9913944b` |
+| astra-militarum | Abhuman Auxiliaries | THICK-SKULLED OBDURANCE | 1 | AP | — | `faction-app:astra-militarum:detachment:abhuman-auxiliaries:v1008:stratagem:760fcb81646040e59bb4f6a6221b237c5e5676175119920d490d71487dafef45` |
+| chaos-knights | Hunting Warpack | STALKING FOCUS | 1 | AP | — | `faction-app:chaos-knights:detachment:hunting-warpack:v1008:stratagem:fd8314a90b2d85130035802ea3c7b39b0875ee80c3df0e9b65137d43de3249bb` |
+| drukhari | Tools of Torment | SACRIFICIAL SLOUGHSKIN | 1 | AP | — | `faction-app:drukhari:detachment:tools-of-torment:v1008:stratagem:f282739a0c48e87f0888656ef31a0e212e5406a928137da6178e5ff0a4b7bfec` |
+| genestealer-cults | Xenocult Masses | SLUNK FROM THE UNDERBELLY | 1 | AP | — | `faction-app:genestealer-cults:detachment:xenocult-masses:v1008:stratagem:f0abd139e174e447815d2b0afcd9d3529114365329b58a5f81fa6bbbd5c44cf1` |
+| necrons | The Phaeron's Armoury | SUBSURFACE QUANTUMWEAVE | 1 | AP | — | `faction-app:necrons:detachment:the-phaerons-armoury:v1008:stratagem:79cadca0e3f19eefca65c13823929669b326f7474b6c84da26b075c8ff89ab9c` |
+| space-marines | Assault Brethren | ARMOUR OF CONTEMPT | 1 | AP | black-templars, blood-angels, dark-angels, deathwatch, imperial-fists, iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars | `faction-app:space-marines:detachment:assault-brethren:v1008:stratagem:26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e` |
+| space-marines | Devastator Brethren | ARMOUR OF CONTEMPT | 1 | AP | black-templars, blood-angels, dark-angels, deathwatch, imperial-fists, iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars | `faction-app:space-marines:detachment:devastator-brethren:v1008:stratagem:26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e` |
+| space-marines | Tactical Brethren | ARMOUR OF CONTEMPT | 1 | AP | black-templars, blood-angels, dark-angels, deathwatch, imperial-fists, iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars | `faction-app:space-marines:detachment:tactical-brethren:v1008:stratagem:26ba7766d9ed51e440f345c33f43aac46752ac0c6217d100d55782e6faf73d5e` |
+| space-marines | Terminator Storm Force | TACTICAL DREADNOUGHT FORTITUDE | 2 | Damage | black-templars, blood-angels, dark-angels, deathwatch, imperial-fists, iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars | `faction-app:space-marines:detachment:terminator-storm-force:v1008:stratagem:5908e6ddebb76e9190d66ee741674b803332225b31221c3a1a576a867828dd4a` |
+| space-wolves | Champions of Fenris | HEROIC RESOLVE | 2 | Damage | — | `faction-app:space-wolves:detachment:champions-of-fenris:v1008:stratagem:10dac16e7ec04cf2562e4f9452876493eeeac369340888d5913a7df4d92fe555` |
+| tyranids | Crusher Stampede | SUBDERMAL CYSTS | 2 | Damage | — | `faction-app:tyranids:detachment:crusher-stampede:v1008:stratagem:6ab1e0fffa6a3cab41392e68e3741df2a5a0a8b598bba3d0da4bbd653073b815` |
+
 ## Runtime Hook Inventory
 
 This bottom inventory lists the hook, modifier, effect, handler, and runtime consumer IDs currently surfaced by generated ability rows, Core Stratagem records, or registered runtime-content contributions. Pregame mustering/list construction enforcement is reported in the Mustering / List Construction Support section instead of this phase/query inventory.
