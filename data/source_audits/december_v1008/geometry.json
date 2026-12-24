@@ -2646,6 +2646,7 @@
     }
   },
   "interpretation": {
+    "base_authority": "For the six reviewed Speeders, official_base records the Event Companion label and page. Owner base descriptions and any overhang relative to them remain unverified. Kit identification and round-base interpretation come from the owner review.",
     "dimensions": "Length, width, height in mm. Two-element scalar ranges give low and high. Notes retain local extensions and assembly assumptions. Unknown offsets, openings and component heights remain unresolved.",
     "distance": "Ordinary based non-FRAME distances use bases. FRAME distances use the nearest physical piece. An outer envelope cannot resolve a distance. HULL without confirmed FRAME needs review.",
     "identity": "Unit keys group candidate kit associations. Each route and app profile remains distinct. Shared estimates require configuration checks.",
@@ -2667,6 +2668,12 @@
     "chaos-rhino": {
       "path": "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json",
       "sha256": "529e41d5146425fc5988e6bb0c6b74f4136f28fc4c0d14a8ecbf95909affed6c"
+    },
+    "event-companion": {
+      "package_id": "gw-11e-warhammer-event-companion-v1-4-2026-12",
+      "section": "Base Size Guide",
+      "sha256": "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c",
+      "version": "1.4"
     },
     "flying": {
       "method": "Because these non-FRAME units measure distances base-to-base (60 mm Large Flying Base or 32 mm Small Flying Base), approx_length_mm, approx_width_mm, and approx_height_mm define the overhanging physical body/miniature envelope above the base for true line-of-sight (LoS) and terrain clearance.",
@@ -3633,11 +3640,20 @@
       }
     },
     "land-speeder": {
-      "estimate": "land-speeder",
+      "current_kit": "Armageddon Land Speeder",
+      "current_kit_geometry": "missing",
+      "historical_estimate": "land-speeder",
+      "historical_kit": "Classic Land Speeder",
       "kind": "frame_or_hull",
       "profiles": {
         "9a1ec7e5562c5d1639b8cfecb9c1f551658e3e3127085e9dc5c8897e205223ee": {
           "model": "Land Speeder",
+          "official_base": {
+            "label": "105x70mm Oval Base",
+            "page": 85,
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
           "printed_base_label": "105x70mm Oval Base",
           "printed_frame": true,
           "route": "space-marines/units/land-speeder"
@@ -3650,6 +3666,12 @@
       "profiles": {
         "b0c1e696ffb3ec65e076f421e773ccf35d91cef2f6d3a5a6747d72f3609f2bb6": {
           "model": "Land Speeder Vengeance",
+          "official_base": {
+            "label": "Large Flying Base",
+            "page": 70,
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
           "printed_base_label": "Large Flying Base",
           "printed_frame": true,
           "route": "dark-angels/units/land-speeder-vengeance"
@@ -3970,6 +3992,12 @@
       "profiles": {
         "ad69982b424a4b46c761b9d36eb4f615f15bd559eea57a22425e01db9879016e": {
           "model": "Ravenwing Darkshroud",
+          "official_base": {
+            "label": "Large Flying Base",
+            "page": 70,
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
           "printed_base_label": "Large Flying Base",
           "printed_frame": true,
           "route": "dark-angels/units/ravenwing-darkshroud"
@@ -4335,6 +4363,13 @@
       "profiles": {
         "c8a79bfce8b8df09f2971f645e6ff0123cbe1f29f18cb9d2db3756a05942d326": {
           "model": "Storm Speeder Hailstrike",
+          "official_base": {
+            "label": "90mm",
+            "page": 85,
+            "shape": "round",
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
           "printed_base_label": "90mm",
           "printed_frame": true,
           "route": "space-marines/units/storm-speeder-hailstrike"
@@ -4347,6 +4382,13 @@
       "profiles": {
         "b042b7509853e113b573abdb662e5be550863632ca97575744dbb376f1758e7d": {
           "model": "Storm Speeder Hammerstrike",
+          "official_base": {
+            "label": "90mm",
+            "page": 85,
+            "shape": "round",
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
           "printed_base_label": "90mm",
           "printed_frame": true,
           "route": "space-marines/units/storm-speeder-hammerstrike"
@@ -4359,6 +4401,13 @@
       "profiles": {
         "9dcbeeb4ca5c48c8b86ab2c2d4d6882833d132a3c0c0c5602528aba14a6858a6": {
           "model": "Storm Speeder Thunderstrike",
+          "official_base": {
+            "label": "90mm",
+            "page": 85,
+            "shape": "round",
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
           "printed_base_label": "90mm",
           "printed_frame": true,
           "route": "space-marines/units/storm-speeder-thunderstrike"

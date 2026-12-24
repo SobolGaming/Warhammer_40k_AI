@@ -17730,8 +17730,9 @@
       ]
     },
     "9a1ec7e5562c5d1639b8cfecb9c1f551658e3e3127085e9dc5c8897e205223ee": {
-      "basis": "model",
-      "observations": [
+      "basis": "current_kit_height_unverified",
+      "observations": [],
+      "unverified_observations": [
         "space-marines/units/land-speeder#land-speeder"
       ]
     },
