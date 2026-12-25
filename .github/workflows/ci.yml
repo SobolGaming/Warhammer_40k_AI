@@ -274,6 +274,9 @@ jobs:
     name: code-quality
     if: always() && github.event_name != 'schedule'
     needs: [quality-policy, quality-shards]
+    permissions:
+      contents: read
+      actions: read
     runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
       - name: Checkout repository
@@ -286,18 +289,12 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - name: Download this complete quality attempt
-        if: always()
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
-        with:
-          pattern: quality-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}-*
-          path: reports/quality-timing/downloads
-
-      - name: Reconcile all four exact-head producers
+      - name: Reconcile quality for ${{ github.sha }} at attempt ${{ github.run_attempt }}
         timeout-minutes: 10
         id: reconcile
         if: always()
         env:
+          GH_TOKEN: ${{ github.token }}
           QUALITY_RESULTS: '{"quality-policy":"${{ needs.quality-policy.result }}","quality-shards":"${{ needs.quality-shards.result }}"}'
         run: >-
           python -B -m scripts.quality_evidence reports/quality-timing/downloads

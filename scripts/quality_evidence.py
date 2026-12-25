@@ -945,16 +945,25 @@ def reconcile(
         "Required quality producers failed, skipped, cancelled, or are missing",
     )
     source, inventories = source_identity(root), inventory(root)
-    names = {artifact_name(expected, str(i)) for i in range(1, 5)}
+    if expected["mode"] == "hosted":
+        from scripts.quality_artifacts import download
+
+        attempts = download(artifacts, expected)
+    else:
+        attempts = {str(i): expected["run_attempt"] for i in range(1, 5)}
+    producers = {
+        shard: expected | {"run_attempt": attempts[shard]} for shard in map(str, range(1, 5))
+    }
+    names = {artifact_name(producer, shard) for shard, producer in producers.items()}
     require({p.name for p in artifacts.iterdir()} == names, "Missing/duplicate/stale artifacts")
     dependencies = []
-    for shard in map(str, range(1, 5)):
-        directory = artifacts / artifact_name(expected, shard)
+    for shard, producer in producers.items():
+        directory = artifacts / artifact_name(producer, shard)
         verify_seal(directory)
-        admitted = validate_lane(directory, expected, source, inventories, shard, root)
+        admitted = validate_lane(directory, producer, source, inventories, shard, root)
         dependencies.append(admitted["dependencies"])
         if shard == "2":
-            validate_performance(directory, admitted, expected, root)
+            validate_performance(directory, admitted, producer, root)
     semantic = [
         {
             "python": value["python"],
