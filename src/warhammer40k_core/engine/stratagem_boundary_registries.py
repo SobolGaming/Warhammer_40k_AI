@@ -12,6 +12,14 @@ from warhammer40k_core.engine.command_phase_start_hooks import (
     CommandPhaseStartHookRegistry,
 )
 from warhammer40k_core.engine.command_phase_start_sequencing import command_start_timing_context
+from warhammer40k_core.engine.faction_content.events import (
+    RuntimeContentEventContext,
+    RuntimeContentEventHandlerBinding,
+    RuntimeContentEventHandlerRegistry,
+    RuntimeContentEventIndex,
+    RuntimeContentEventResult,
+    RuntimeContentEventSubscription,
+)
 from warhammer40k_core.engine.faction_content.stratagem_record_merge import (
     combine_stratagem_indexes_with_runtime_overrides,
 )
@@ -24,7 +32,7 @@ from warhammer40k_core.engine.geometric_phase_end_stratagems import (
     phase_end_edge_band_stratagem_candidates,
 )
 from warhammer40k_core.engine.movement_phase_end_sequencing import with_movement_end_rules
-from warhammer40k_core.engine.phase import BattlePhase
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.phase_start_sequencing import phase_start_context
 from warhammer40k_core.engine.shooting_phase_start_hooks import (
     ShootingPhaseStartHookBinding,
@@ -41,11 +49,16 @@ from warhammer40k_core.engine.stratagem_timing_candidates import (
     stratagem_timing_candidates,
 )
 from warhammer40k_core.engine.stratagems import (
+    GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
     StratagemCatalogIndex,
     StratagemCatalogRecord,
     StratagemEligibilityContext,
 )
-from warhammer40k_core.engine.stratagems_generic_metadata import DECLARE_FIGHT_END_STRATAGEM_WINDOW
+from warhammer40k_core.engine.stratagems_generic_metadata import (
+    CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
+    DECLARE_FIGHT_END_STRATAGEM_WINDOW,
+    EFFECT_SELECTION_KIND_KEY,
+)
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionHookRegistry
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
@@ -319,4 +332,102 @@ def shooting_start_candidates(
             cost_modifiers=costs,
             requested_event_type="phase_start_stratagem_requested",
         )
+    )
+
+
+def with_phase_start_stratagems(
+    events: RuntimeContentEventIndex,
+    handlers: RuntimeContentEventHandlerRegistry,
+    command: CommandPhaseStartHookRegistry,
+    fight: FightPhaseStartHookRegistry,
+    *,
+    stratagems: Mapping[str, StratagemCatalogIndex],
+    costs: StratagemCostModifierRegistry,
+) -> tuple[RuntimeContentEventIndex, CommandPhaseStartHookRegistry, FightPhaseStartHookRegistry]:
+    return (
+        _with_movement_start_objective_stratagems(
+            events, handlers, stratagems=stratagems, costs=costs
+        ),
+        with_command_start_objective_stratagems(command, stratagems=stratagems, costs=costs),
+        with_fight_start_stratagems(fight, stratagems=stratagems, costs=costs),
+    )
+
+
+def _with_movement_start_objective_stratagems(
+    index: RuntimeContentEventIndex,
+    handlers: RuntimeContentEventHandlerRegistry,
+    *,
+    stratagems: Mapping[str, StratagemCatalogIndex],
+    costs: StratagemCostModifierRegistry,
+) -> RuntimeContentEventIndex:
+    """Movement opens through the runtime event index, before the first unit selection."""
+    subscriptions: list[RuntimeContentEventSubscription] = []
+    bindings: list[RuntimeContentEventHandlerBinding] = []
+    for player, catalog in stratagems.items():
+        for record in catalog.records_for(TimingTriggerKind.START_PHASE):
+            definition = record.definition
+            if (
+                record.disabled
+                or definition.timing.phase is not BattlePhase.MOVEMENT
+                or not definition.target_spec.enumerable
+                or definition.handler_id != GENERIC_RULE_IR_STRATAGEM_HANDLER_ID
+                or not isinstance(payload := definition.effect_payload, dict)
+                or payload.get(EFFECT_SELECTION_KIND_KEY)
+                != CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND
+            ):
+                continue
+            identifier = f"movement-start:{player}:{record.record_id}"
+            subscriptions.append(
+                RuntimeContentEventSubscription(
+                    subscription_id=identifier,
+                    source_rule_id=definition.source_id,
+                    trigger_kind=TimingTriggerKind.START_PHASE,
+                    handler_id=identifier,
+                    filters={"player_id": player, "phase": BattlePhase.MOVEMENT.value},
+                )
+            )
+            bindings.append(
+                RuntimeContentEventHandlerBinding(
+                    handler_id=identifier,
+                    handler=_require_timing_decision,
+                    candidate_handler=partial(
+                        _movement_start_candidates,
+                        index=StratagemCatalogIndex.from_records((record,)),
+                        costs=costs,
+                    ),
+                )
+            )
+    if not subscriptions:
+        return index
+    return RuntimeContentEventIndex.from_subscriptions(
+        (*index.all_subscriptions(), *subscriptions),
+        handler_registry=RuntimeContentEventHandlerRegistry.from_bindings(
+            (*handlers.all_bindings(), *bindings)
+        ),
+    )
+
+
+def _require_timing_decision(context: RuntimeContentEventContext) -> RuntimeContentEventResult:
+    raise GameLifecycleError("A phase-start Stratagem requires its sequenced decision.")
+
+
+def _movement_start_candidates(
+    context: RuntimeContentEventContext,
+    *,
+    index: StratagemCatalogIndex,
+    costs: StratagemCostModifierRegistry,
+) -> tuple[TimingRuleCandidate, ...]:
+    window = phase_start_context(context.state).timing_window
+    return stratagem_timing_candidates(
+        state=context.state,
+        decisions=context.decisions,
+        index=index,
+        context=StratagemEligibilityContext.from_state(
+            state=context.state,
+            player_id=context.event.player_id,
+            trigger_kind=TimingTriggerKind.START_PHASE,
+            timing_window_id=window.window_id,
+        ),
+        cost_modifiers=costs,
+        requested_event_type="phase_start_stratagem_requested",
     )

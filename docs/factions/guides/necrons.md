@@ -6,6 +6,14 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 Secured objectives
+
+Each [Secured Stratagem](../../ABILITY_SUPPORT_MATRIX_V2.md#december-secured-objectives) costs 1 CP. Choose one objective the target unit controls. You keep it after leaving until an opponent outcontrols you at the end of a phase.
+
+| Detachment | Stratagem | When | Target | Evidence |
+| --- | --- | --- | --- | --- |
+| Hand of the Dynasty | WILL OF THE CONQUEROR | End of your Movement phase. | One friendly IMMORTALS/NECRON WARRIORS unit. | Stock session |
+
 ### December v1008 reactive Normal moves
 
 [Movement evidence](../../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves) covers these 1 CP responses. Inherited views share the owner’s canonical card.

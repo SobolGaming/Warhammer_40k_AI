@@ -24,6 +24,7 @@ from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.reactive_move_v1008 import (
     ReactiveMove,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.sticky_v1008 import StickyProfile
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.target_profile_v1008 import (
     TargetProfile,
 )
@@ -68,7 +69,7 @@ def defence_session(
     alternate: DatasheetKeywordSet | None = None,
     allies: tuple[FactionDefinition, ...] = (),
     ally_abilities: tuple[DatasheetAbilityDescriptor, ...] = (),
-    profile: TargetProfile | ReactiveMove | None = None,
+    profile: TargetProfile | ReactiveMove | StickyProfile | None = None,
     in_position: bool = True,
     rifle: tuple[int, int] | None = None,
     second_attacker: bool = False,

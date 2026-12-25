@@ -215,6 +215,9 @@ def _check_completed_transfers() -> None:
         # 8,953 cases. Completed selectors from runs 51803832053 and 51811389941.
         "dc44268040a30b94c456bc6ea451ebdbf43bf00173ac163ee5a5be41c300af14",
         "34fd38934ae51554cf2ad743ecc147087e136bb9a3cec2273b849692aef00ada",
+        # 8,996 cases. Completed selectors only. Exclude unmeasured sticky cases.
+        "4e57a400c4237e165f98f0d26f73cb5d9b9f56f2a658b0ce16b6784891f37334",
+        "6de21b22eb6e989119854b4f18baea68c82dc5fa376d21a14c445e62b0734ebb",
     ):
         plan_moves: list[tuple[int, int, str]] = registered[layout]
         original = [[str(i)] for i in range(12)]

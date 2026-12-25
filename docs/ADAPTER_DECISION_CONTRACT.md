@@ -2127,6 +2127,19 @@ empty list means no any-of gate. `excluded_keywords` and
 Adapters may display these gates, but must not use them to invent targets or
 override engine-emitted option enumeration.
 
+December v1008 Secured cards use the existing finite `use_stratagem` options.
+Each option binds one friendly rules unit and one controlled objective through
+`effect_selection.objective_marker_id`. The engine checks the recorded controller,
+current range and Battle-shock. At least one model still present in the unit
+must have positive OC at the control checkpoint, including resolved modifiers.
+When `target_requires_passenger_keywords` is present, its `faction` and `keyword`
+must match the same currently embarked rules unit. No passenger ID is required.
+Movement start precedes unit selection. Movement end follows the control
+determination. Declining at start leaves the end window available, while paying
+at either window consumes the same per-phase Stratagem use. Only the engine
+records Secured, retains it through a tie and expires it on greater opposing
+control at a phase end.
+
 WS14 source-backed faction detachment Stratagem activation records reuse this
 same finite `use_stratagem` surface. The generated runtime records carry
 structured timing, CP cost, target policy, target keyword gates, and a

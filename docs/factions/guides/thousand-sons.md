@@ -6,6 +6,16 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 Secured objectives
+
+Each [Secured Stratagem](../../ABILITY_SUPPORT_MATRIX_V2.md#december-secured-objectives) costs 1 CP. Choose one objective the target unit controls. You keep it after leaving until an opponent outcontrols you at the end of a phase.
+
+| Detachment | Stratagem | When | Target | Evidence |
+| --- | --- | --- | --- | --- |
+| Sekhetar Cohort | ARCANE VENTING | End of your Movement phase. | One friendly SEKHETAR ROBOTS unit. | Stock session |
+
+### September snapshot
+
 The current listing contains **28 in-scope datasheet references** and **8 detachment references**. 2 listed units have matching historical component-report rows. Shared source URLs are counted once in the audit, even when several faction views list them.
 
 **Current full-game support is not certified.** Fieldability requires a legal selected roster, current points and equipment, accepted model geometry, and successful engine validation. Playability additionally requires every selected rule to execute; replay verification is a separate gate. A source page or a loaded module does not establish these properties.

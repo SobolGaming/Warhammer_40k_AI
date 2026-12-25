@@ -324,6 +324,22 @@ Advanced Stabilisers allows an unengaged advanced unit to select Assault shootin
 | space-wolves | Saga of the Beastslayer | UNBRIDLED FEROICITY | 1 | Fight phase, when a friendly BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN unit is selected to fight. | Your unit’s melee attacks have [LANCE]. | — |
 | space-wolves | Saga of the Great Wolf | FANGS OF THE PACK | 1 | Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY/MOUNTED unit is selected to fight. | Your unit’s melee attacks have [PRECISION]. | — |
 
+## December Secured objectives
+
+The v1008 opt-in covers **7 owner cards** in 31 displayed contexts. Each secures one objective the target unit controls. It stays secured when the unit leaves, until the opponent has greater control at a phase end. The Orks card permits either Movement boundary, with one use per phase.
+
+[Stock session tests](../tests/rules/section15/test_december_sticky.py) cover payment, decline, restore and replay for the owners. Inherited views have routing checks only. These results are separate from historical pack totals and do not certify complete armies. [Card provenance](../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/sticky.json)
+
+| Owner | Detachment | Stratagem | CP | When | Target | Inherited views |
+| --- | --- | --- | ---: | --- | --- | --- |
+| adeptus-custodes | Emperor's Chosen | IMPENETRABLE BASTION | 1 | End of your Movement phase. | One friendly ADEPTUS CUSTODES unit (excluding MONSTER/VEHICLE units). | anathema-psykana |
+| necrons | Hand of the Dynasty | WILL OF THE CONQUEROR | 1 | End of your Movement phase. | One friendly IMMORTALS/NECRON WARRIORS unit. | — |
+| orks | Taktikal Brigade | DUBIOUS RESTRAINT | 1 | Start/end of your Movement phase. | One friendly BOYZ/KOMMANDOS/STORMBOYZ unit. | — |
+| space-marines | Gauntlet Task Force | STORM AND SECURE | 1 | End of your Movement phase. | One friendly ADEPTUS ASTARTES TRANSPORT unit that has an ADEPTUS ASTARTES BATTLELINE unit embarked within it. | black-templars, blood-angels, dark-angels, deathwatch, imperial-fists, iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars |
+| space-marines | Gravis Siege Force | STAND UNYIELDING | 1 | End of your Movement phase. | One friendly GRAVIS unit. | black-templars, blood-angels, dark-angels, deathwatch, imperial-fists, iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars |
+| tau-empire | Advanced Acquisition Cadre | MARKER BEACON | 1 | End of your Movement phase. | One friendly PATHFINDER TEAM/STEALTH BATTLESUITS unit. | — |
+| thousand-sons | Sekhetar Cohort | ARCANE VENTING | 1 | End of your Movement phase. | One friendly SEKHETAR ROBOTS unit. | scintillating-legions |
+
 ## Runtime Hook Inventory
 
 This bottom inventory lists the hook, modifier, effect, handler, and runtime consumer IDs currently surfaced by generated ability rows, Core Stratagem records, or registered runtime-content contributions. Pregame mustering/list construction enforcement is reported in the Mustering / List Construction Support section instead of this phase/query inventory.
