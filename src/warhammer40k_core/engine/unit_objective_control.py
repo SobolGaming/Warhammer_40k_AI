@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -61,29 +62,67 @@ def latest_completed_objective_control(state: GameState) -> ObjectiveControlReco
 def unit_within_controlled_objective_range(
     *, state: GameState, unit_instance_id: str, controlling_player_id: str
 ) -> bool:
+    return any(
+        controlled_objective_ids_in_range(
+            state=state,
+            unit_instance_id=unit_instance_id,
+            controlling_player_id=controlling_player_id,
+            require_unit_control=False,
+        )
+    )
+
+
+def controlled_objective_ids_in_range(
+    *,
+    state: GameState,
+    unit_instance_id: str,
+    controlling_player_id: str,
+    require_unit_control: bool,
+) -> Iterator[str]:
     """Combine recorded ownership with the unit's current per-model geometry."""
     if state.mission_setup is None or state.battlefield_state is None:
-        return False
+        return
     record = latest_completed_objective_control(state)
     if record is None:
-        return False
+        return
     objective_ids = {
         row.objective_id
         for row in record.results
         if row.controlled_by_player_id == controlling_player_id
     }
     if not objective_ids:
-        return False
+        return
     unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
-    scenario = battlefield_scenario_for_state(state=state)
-    return any(
-        measurement.within_control_range
-        for objective in mission_objective_geometries(state)
-        if objective.objective_id in objective_ids
-        for measurement in measure_rules_unit_to_objective(
-            scenario=scenario, rules_unit=unit, objective=objective
+    if require_unit_control:
+        # The same immutable checkpoint resolved all models, including OC modifiers.
+        if unit.owner_player_id != controlling_player_id or rules_unit_is_battle_shocked(
+            state=state, unit_instance_id=unit.unit_instance_id
+        ):
+            return
+        control = boundary_unit_objective_control(
+            state=state,
+            record_id=record.record_id,
+            player_id=controlling_player_id,
+            unit_identity_ids=unit.component_unit_instance_ids,
+            eligible_model_ids=frozenset(
+                model.model_instance_id
+                for model in unit.own_models
+                if (model.is_alive or model.model_instance_id in unit.retained_model_ids)
+                and state.battlefield_state.model_placement_or_none(model.model_instance_id)
+                is not None
+            ),
         )
-    )
+        if not control.has_positive_objective_control:
+            return
+    scenario = battlefield_scenario_for_state(state=state)
+    for objective in mission_objective_geometries(state):
+        if objective.objective_id in objective_ids and any(
+            measurement.within_control_range
+            for measurement in measure_rules_unit_to_objective(
+                scenario=scenario, rules_unit=unit, objective=objective
+            )
+        ):
+            yield objective.objective_id
 
 
 def current_unit_objective_control(
@@ -123,8 +162,9 @@ def boundary_unit_objective_control(
     record_id: str,
     player_id: str,
     unit_identity_ids: tuple[str, ...],
+    eligible_model_ids: frozenset[str] | None = None,
 ) -> UnitObjectiveControl:
-    """Use the existing immutable all-model OC checkpoint, never later live models."""
+    """Read resolved OC from the immutable checkpoint, optionally for a subset of models."""
     authorities = tuple(
         authority
         for authority in state.objective_control_record_authorities
@@ -138,6 +178,7 @@ def boundary_unit_objective_control(
         row
         for row in checkpoint.model_states
         if row.owner_player_id == player_id
+        and (eligible_model_ids is None or row.model_instance_id in eligible_model_ids)
         and (
             row.rules_unit_instance_id in identities or row.component_unit_instance_id in identities
         )

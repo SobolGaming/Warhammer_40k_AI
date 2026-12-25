@@ -6,6 +6,14 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 Secured objectives
+
+Each [Secured Stratagem](../../ABILITY_SUPPORT_MATRIX_V2.md#december-secured-objectives) costs 1 CP. Choose one objective the target unit controls. You keep it after leaving until an opponent outcontrols you at the end of a phase.
+
+| Detachment | Stratagem | When | Target | Evidence |
+| --- | --- | --- | --- | --- |
+| Taktikal Brigade | DUBIOUS RESTRAINT | Start/end of your Movement phase. | One friendly BOYZ/KOMMANDOS/STORMBOYZ unit. | Stock session |
+
 ### December v1008 weapon grants
 
 The [weapon grant matrix](../../ABILITY_SUPPORT_MATRIX_V2.md#december-weapon-grants) covers selected-unit windows. Owner tests use priced stock rosters and provisional geometry. Inherited entries have routing checks only.
@@ -21,6 +29,8 @@ The [weapon grant matrix](../../ABILITY_SUPPORT_MATRIX_V2.md#december-weapon-gra
 | Detachment | Stratagem | Up to | Local evidence | Canonical ID |
 | --- | --- | --- | --- | --- |
 | taktikal-brigade | WHILE THEIR BACKS ARE TURNED | 6″ | Stock | `v1008:orks:taktikal-brigade:98286db87a122739af06be30188a935ca25a36dbab62ebb2b88f956cd34e4631` |
+
+### September snapshot
 
 The current listing contains **53 in-scope datasheet references** and **15 detachment references**. 0 listed units have matching historical component-report rows. Shared source URLs are counted once in the audit, even when several faction views list them.
 

@@ -6,6 +6,16 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 Secured objectives
+
+Each [Secured Stratagem](../../ABILITY_SUPPORT_MATRIX_V2.md#december-secured-objectives) costs 1 CP. Choose one objective the target unit controls. You keep it after leaving until an opponent outcontrols you at the end of a phase.
+
+| Detachment | Stratagem | When | Target | Evidence |
+| --- | --- | --- | --- | --- |
+| Emperor's Chosen | IMPENETRABLE BASTION | End of your Movement phase. | One friendly ADEPTUS CUSTODES unit (excluding MONSTER/VEHICLE units). | Stock session |
+
+Anathema Psykana also displays Impenetrable Bastion. Only the routing is verified there.
+
 ### December v1008 weapon grants
 
 The [weapon grant matrix](../../ABILITY_SUPPORT_MATRIX_V2.md#december-weapon-grants) covers selected-unit windows. Owner tests use priced stock rosters and provisional geometry. Inherited entries have routing checks only.

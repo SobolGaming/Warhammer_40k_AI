@@ -98,6 +98,7 @@ def fight_lifecycle(
     enemy_attachment_declarations: tuple[AttachmentDeclaration, ...] = (),
     record_deployment: bool = False,
     prepare_formations: bool = False,
+    prepare_muster: bool = False,
     turn_player_id: str = "player-a",
 ) -> tuple[GameLifecycle, dict[str, UnitInstance]]:
     resolved_config = (
@@ -137,7 +138,20 @@ def fight_lifecycle(
         for unit in army.units
     }
     battlefield = scenario.battlefield_state
+    embarked: set[str] = (
+        {
+            unit_id
+            for army in armies
+            for manifest in army.dedicated_transport_manifests
+            for unit_id in manifest.embarked_unit_instance_ids(army_id=army.army_id)
+        }
+        if prepare_formations or prepare_muster
+        else set()
+    )
     for key, unit in units.items():
+        if unit.unit_instance_id in embarked:
+            battlefield = battlefield.without_unit_placement(unit.unit_instance_id)
+            continue
         army_id = unit.unit_instance_id.split(":", maxsplit=1)[0]
         player_id = "player-a" if army_id == "army-alpha" else "player-b"
         battlefield = battlefield.with_unit_placement(
@@ -161,6 +175,16 @@ def fight_lifecycle(
         assert state is not None
         state.replace_battlefield_state(battlefield)
         decisions = prefix.decision_controller
+    elif prepare_muster:
+        from warhammer40k_core.engine.phase import SetupStep
+        from warhammer40k_core.engine.setup_flow import SetupFlow
+
+        state = GameState.from_config(resolved_config)
+        decisions = DecisionController()
+        state.setup_step_index = state.setup_sequence.index(SetupStep.MUSTER_ARMIES)
+        SetupFlow().advance(state=state, decisions=decisions, config=resolved_config)
+        assert tuple(state.army_definitions) == armies
+        state.record_battlefield_state(battlefield)
     else:
         state = GameState.from_config(resolved_config)
         for army in armies:

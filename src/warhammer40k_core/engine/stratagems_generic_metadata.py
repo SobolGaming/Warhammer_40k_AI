@@ -18,6 +18,7 @@ from warhammer40k_core.engine.stratagem_effect_modes import (
 )
 from warhammer40k_core.engine.stratagem_effect_modes import EFFECT_MODE_SELECTION_KIND
 from warhammer40k_core.engine.stratagems_model import (
+    CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
     CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID,
     StratagemDefinition,
     StratagemEligibilityContext,
@@ -31,6 +32,7 @@ if TYPE_CHECKING:
 
 SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND = "selected_friendly_companion_unit"
 CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND = "controlled_objective_marker"
+TARGET_PASSENGER_KEYWORDS = "target_requires_passenger_keywords"
 OBJECTIVE_MARKER_CONTEXT_KEY = "objective_marker_id"
 COMPANION_OPTIONAL_KEY = "companion_optional"
 COMPANION_EMBARK_WHOLLY_WITHIN_KEY = "companion_embark_wholly_within_inches"
@@ -467,22 +469,10 @@ def controlled_objective_effect_selections_for_binding(
     context: StratagemEligibilityContext,
     target_binding: StratagemTargetBinding,
 ) -> tuple[JsonValue, ...]:
-    from warhammer40k_core.engine.stratagems_targeting import (
-        _controlled_objective_marker_ids_for_target,
-    )
-
     return tuple(
         objective_marker_effect_selection(objective_id)
-        for objective_id in _controlled_objective_marker_ids_for_target(
-            state=state,
-            player_id=context.player_id,
-            context=context,
-            target_binding=target_binding,
-            ruleset_descriptor=None,
-            require_unit_control=(
-                definition.target_spec.target_policy_id
-                != CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID
-            ),
+        for objective_id in controlled_objective_effect_selection_ids_for_binding(
+            state=state, definition=definition, context=context, target_binding=target_binding
         )
     )
 
@@ -640,6 +630,28 @@ def controlled_objective_effect_selection_ids_for_binding(
         and isinstance(ids := evidence.get("objective_ids"), list)
     ):
         return tuple(_validate_identifier(OBJECTIVE_MARKER_CONTEXT_KEY, row) for row in ids)
+    if (
+        context.trigger_kind in (TimingTriggerKind.START_PHASE, TimingTriggerKind.END_PHASE)
+        and definition.target_spec.target_policy_id
+        == CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID
+    ):
+        from warhammer40k_core.engine.unit_objective_control import (
+            controlled_objective_ids_in_range,
+        )
+
+        unit_id = target_binding.target_unit_instance_id
+        if unit_id is None:
+            raise GameLifecycleError("Unit control requires a target unit.")
+        return tuple(
+            sorted(
+                controlled_objective_ids_in_range(
+                    state=state,
+                    unit_instance_id=unit_id,
+                    controlling_player_id=context.player_id,
+                    require_unit_control=True,
+                )
+            )
+        )
     return _controlled_objective_marker_ids_for_target(
         state=state,
         player_id=context.player_id,
@@ -835,6 +847,26 @@ def movement_target_error(
     target_unit_id: str,
     effect_payload: dict[str, JsonValue],
 ) -> str | None:
+    if TARGET_PASSENGER_KEYWORDS in effect_payload:
+        required = effect_payload[TARGET_PASSENGER_KEYWORDS]
+        if not isinstance(required, dict) or set(required) != {"faction", "keyword"}:
+            raise GameLifecycleError("Passenger requires a faction keyword and a unit keyword.")
+        faction = _validate_identifier("Passenger faction", required["faction"])
+        keyword = _validate_identifier("Passenger keyword", required["keyword"])
+        cargo = state.transport_cargo_state_for_transport(target_unit_id)
+        if cargo is None:
+            return "target_missing_required_passenger"
+        passengers = (
+            rules_unit_view_by_id(state=state, unit_instance_id=component)
+            for component in cargo.embarked_unit_instance_ids
+        )
+        if not any(
+            passenger.owner_player_id == context.player_id
+            and faction in passenger.faction_keywords
+            and unit_has_keyword(passenger, keyword)
+            for passenger in passengers
+        ):
+            return "target_missing_required_passenger"
     if optional_generic_metadata_bool(
         effect_payload, key="target_requires_normal_move_eligibility"
     ):

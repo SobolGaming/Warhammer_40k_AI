@@ -55491,6 +55491,177 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "december-secured-bindings": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/sticky_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_record",
+        "contributions_for_catalog"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-secured-movement-start": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_boundary_registries.py"
+      ],
+      "owners": [
+        "_movement_start_candidates",
+        "_require_timing_decision",
+        "_with_movement_start_objective_stratagems",
+        "with_phase_start_stratagems"
+      ],
+      "families": [
+        "movement",
+        "player_boundary",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-secured-control": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_objective_control.py"
+      ],
+      "owners": [
+        "@module",
+        "boundary_unit_objective_control",
+        "controlled_objective_ids_in_range",
+        "unit_within_controlled_objective_range"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-secured-sticky": {
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/sticky.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-secured-sticky-v1008": {
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/sticky_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "StickyProfile",
+        "StickyProfile.card",
+        "StickyProfile.rule",
+        "StickyProfile.views",
+        "_Inventory",
+        "profiles"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-secured-test-sticky-sources": {
+      "paths": [
+        "tests/code_quality/test_sticky_sources.py"
+      ],
+      "owners": [
+        "@module",
+        "test_reviewed_predicates_reconstruct_each_printed_target",
+        "test_secured_evidence_for_owner_and_inherited_views",
+        "test_secured_rules_keep_distinct_owners",
+        "test_secured_sources_and_display_routes"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-secured-sticky-stock-v1008": {
+      "paths": [
+        "tests/data/sticky-stock-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-secured-test-december-sticky": {
+      "paths": [
+        "tests/rules/section15/test_december_sticky.py"
+      ],
+      "owners": [
+        "@module",
+        "component",
+        "decline_proposal",
+        "finish_without_offer",
+        "game_for",
+        "next_movement",
+        "prepare_control",
+        "replay",
+        "respond",
+        "restore",
+        "stationary",
+        "test_alternative_keyword_in_range",
+        "test_casualty_after_control_determination_loses_unit_eligibility",
+        "test_embarked_unit_must_be_battleline",
+        "test_ineligible_unit_controlling_marker",
+        "test_marker_control_by_ally_does_not_override_resolved_zero_oc",
+        "test_native",
+        "test_no_cp_no_offer",
+        "test_opponent_movement",
+        "test_routes",
+        "test_secured_loss_tie_and_reacquisition_requires_new_payment",
+        "test_stale_wrong_player_and_unissued_selections_preserve_pending_request",
+        "test_start_spend_precludes_second_use_at_end"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-secured-sticky-stock": {
+      "paths": [
+        "tests/support/sticky_stock.py"
+      ],
+      "owners": [
+        "@module",
+        "_army",
+        "_rhino_manifest",
+        "config",
+        "poses",
+        "stock_control"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-secured-sticky-report": {
+      "paths": [
+        "tools/sticky_report.py"
+      ],
+      "owners": [
+        "@module",
+        "Response",
+        "matrix",
+        "responses",
+        "selected",
+        "source_notes",
+        "view_rows"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:471af75ff5541e6df4b71e299c7ef8f92b75e48f00266844f8ae7991c99128d7",
-  "fingerprint": "471af75ff5541e6df4b71e299c7ef8f92b75e48f00266844f8ae7991c99128d7",
-  "resource_count": 3582,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2cb16b461a86537a5e90265792de79d948b1c5ccf5eab6a85339c15fe382a4f7",
+  "fingerprint": "2cb16b461a86537a5e90265792de79d948b1c5ccf5eab6a85339c15fe382a4f7",
+  "resource_count": 3585,
   "resources": [
     {
       "byte_length": 113,
@@ -2865,9 +2865,9 @@
       "sha256": "cb5fff7f49bacb4af2cd6d6e9ed45fdb3d2bf6e9314cd3c1de7143105013c44d"
     },
     {
-      "byte_length": 91290,
+      "byte_length": 91206,
       "path": "warhammer40k_core/engine/faction_content/bundle.py",
-      "sha256": "3d1abcd29e2a693faf470b048575c576a7b5d4cecf9bf7425258db53422d9145"
+      "sha256": "dbe8db1d164ac10d85817e85a401a26928d59970b1886c3df1d074ce0e1aab95"
     },
     {
       "byte_length": 2024,
@@ -8165,9 +8165,9 @@
       "sha256": "e10f7e36663e27e11fb2f3fefeaa93324185cb26047adddcc0a428de4c07f63b"
     },
     {
-      "byte_length": 7026,
+      "byte_length": 7123,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py",
-      "sha256": "b18f7065c2a25d85dfdcba14c0f81e1f9ddee264223a72a9556a4e9b076007b5"
+      "sha256": "c206b1eb77174172d6b0d3482bec1646a522b1183cde28eaafe80d29aeb07308"
     },
     {
       "byte_length": 172,
@@ -9863,6 +9863,11 @@
       "byte_length": 672,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/space_wolves/manifest.py",
       "sha256": "578be642a7ee797c3cd5141f4fdbf166b041a568f7f6d232c2a561801cdb4f7f"
+    },
+    {
+      "byte_length": 4160,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/sticky_v1008.py",
+      "sha256": "f83ef0e11f334b794f07e48f1b8c2f140254c4bff56e5133932be6d3e42ddc97"
     },
     {
       "byte_length": 4437,
@@ -14015,9 +14020,9 @@
       "sha256": "89b4ae445ca3ef9c4e609f4e63b7886c2f61ec6dd9525290850609b3fb16cf49"
     },
     {
-      "byte_length": 11811,
+      "byte_length": 16268,
       "path": "warhammer40k_core/engine/stratagem_boundary_registries.py",
-      "sha256": "b04f137cb2134c14e3fa91b9344eb5afdfe86fb61db98f897508b06b6cb3affc"
+      "sha256": "50e2c852f272204a5f336557cd77a53ffffcd5672dc6d163737005627c6d5316"
     },
     {
       "byte_length": 5215,
@@ -14090,9 +14095,9 @@
       "sha256": "2fc56cfa207e8000bf44d6d28d673794aee67058591edc8b242f04f730bf6ffc"
     },
     {
-      "byte_length": 35634,
+      "byte_length": 37303,
       "path": "warhammer40k_core/engine/stratagems_generic_metadata.py",
-      "sha256": "f8279b069f250678e8f5dfd779bbb633c8ed18856f2c50b30b1f09f8ec5cdd62"
+      "sha256": "250a1d2a3bd06c8c94c811d83d9c0918e64389540c7e807917ccfb61a10eda7f"
     },
     {
       "byte_length": 22277,
@@ -14530,9 +14535,9 @@
       "sha256": "f1cc6f08ed3085bb839f95885f80d119bcc70d82d28f8dec188d8ed87de75b59"
     },
     {
-      "byte_length": 5976,
+      "byte_length": 7580,
       "path": "warhammer40k_core/engine/unit_objective_control.py",
-      "sha256": "0c3a763f38116b50d9776ec1c76327df6a241076286399667282609b6a05f998"
+      "sha256": "bb82c738eec49e98f5f1d22095e0f6fc637aeb607a2772aa4b670961940af409"
     },
     {
       "byte_length": 2848,
@@ -16560,6 +16565,11 @@
       "sha256": "9eb976b914b4544cf312bfe1ebfe856bb9efcdc6bb7c3f923493a9c3936d8055"
     },
     {
+      "byte_length": 16442,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/sticky.json",
+      "sha256": "ece8cb0ca415383cafcf0c9903e7c04076e4c2f409fc8c28004f3fcc0b678da5"
+    },
+    {
       "byte_length": 209072,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/target-profile-stock.json",
       "sha256": "615901b210d143ea071d22843501c35d50c65bf04debfaf6d4b0e3cd097115b7"
@@ -17618,6 +17628,11 @@
       "byte_length": 2587,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/starfang_keyword_2026_11.py",
       "sha256": "32b611a89bad76ccf9b05422fd2db1d6af658593905a7e3ef26188b0b8bb371b"
+    },
+    {
+      "byte_length": 4322,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/sticky_v1008.py",
+      "sha256": "280e065c46738544847e30f9be22af013f9a5791c835d7931e52bd54c39c9a13"
     },
     {
       "byte_length": 1421,

@@ -1,0 +1,496 @@
+{
+  "version": "v1008",
+  "cards": [
+    {
+      "key": "076eb0722659f2a63aa8a00f516018fcee82a3c25ffdbe175a8547063bf0000c",
+      "owner": "adeptus-custodes",
+      "detachment": "emperors-chosen",
+      "parent": "faction-app:adeptus-custodes:detachment:emperors-chosen",
+      "page_sha256": "05b58f3b2e614d4140d8af4359698817b0a6a4b85f2af2cabe44439ba0fca1e4",
+      "span": [
+        1166,
+        1400
+      ],
+      "sha256": "702e6134d9fd4ee03fcf88a327f3b157ff6eebcaa18b973edaea21aec7ca1066",
+      "name": "IMPENETRABLE BASTION",
+      "heading": "MOVEMENT PHASE",
+      "target": "One friendly ADEPTUS CUSTODES unit (excluding MONSTER/VEHICLE units).",
+      "when": "End of your Movement phase.",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "cost": 1,
+      "required": [],
+      "any_of": [],
+      "faction": [
+        "ADEPTUS CUSTODES"
+      ],
+      "excluded": [
+        "MONSTER",
+        "VEHICLE"
+      ],
+      "start": false,
+      "cargo": false,
+      "captures": [
+        [
+          "adeptus-custodes",
+          "076eb0722659f2a63aa8a00f516018fcee82a3c25ffdbe175a8547063bf0000c",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          12,
+          90,
+          113
+        ],
+        [
+          "anathema-psykana",
+          "ee97e82cc8263398d801eb0d2b0556560ccc3011dfaffd048671c38ec735fa79",
+          "warhammer-v1008-card-batch11-20261222.json",
+          "b4b751b665ab683cd8972f5df0bbb4480b5c454a9c9552d3168fbe7e3fd21927",
+          4,
+          90,
+          113
+        ]
+      ],
+      "label": "Emperor's Chosen"
+    },
+    {
+      "key": "6d7ce6dde04fdde1333ef398c18146395f1eed6e950793708d5f5fd9db7bfc77",
+      "owner": "space-marines",
+      "detachment": "gauntlet-task-force",
+      "parent": "faction-app:space-marines:detachment:gauntlet-task-force",
+      "page_sha256": "ee0e7408c050abc7160cbfaf00537579987ae6e4d0fee170568295e199e0b1ab",
+      "span": [
+        1007,
+        1277
+      ],
+      "sha256": "721cd45afb3eb836b32cef147c34c332673c3d310e346eb69a61d749da1efdf0",
+      "name": "STORM AND SECURE",
+      "heading": "MOVEMENT PHASE",
+      "target": "One friendly ADEPTUS ASTARTES TRANSPORT unit that has an ADEPTUS ASTARTES BATTLELINE unit embarked within it.",
+      "when": "End of your Movement phase.",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "cost": 1,
+      "required": [
+        "TRANSPORT"
+      ],
+      "any_of": [],
+      "faction": [
+        "ADEPTUS ASTARTES"
+      ],
+      "excluded": [],
+      "start": false,
+      "cargo": true,
+      "captures": [
+        [
+          "black-templars",
+          "b65ec039ed278ff892d83792eac77f791fa2fadc303c3a5a6f35d4fed2d3b532",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          48,
+          67,
+          90
+        ],
+        [
+          "blood-angels",
+          "96fc60a6bbe2db4ff777d951aafe490bb9eab22087ed25cae0f82e413961b3fc",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          6,
+          84,
+          107
+        ],
+        [
+          "dark-angels",
+          "65847f45ca8cc433700ada77b596311531abc7826ebb0c99a1f7ac3cfc895e13",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          50,
+          67,
+          90
+        ],
+        [
+          "deathwatch",
+          "83b5394c53749dbdf5d1b466711c51825e88e1babf938c27a3e062c8a4907547",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          75,
+          67,
+          90
+        ],
+        [
+          "imperial-fists",
+          "cf866255bfd280a6d0544889fa2a7f1ba83b4c259d52e9803c7c918749b097da",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          36,
+          67,
+          90
+        ],
+        [
+          "iron-hands",
+          "63066bdfd060d3cf06a6928224e01dcb89fca7aef04ab16ab041ef89fd661eb8",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          53,
+          67,
+          90
+        ],
+        [
+          "raven-guard",
+          "7793aa9eedf353a65d8c0cc9368dca73e95fed782a71f850b5d6c5674fa9a7f7",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          40,
+          67,
+          90
+        ],
+        [
+          "salamanders",
+          "ae73ad1b0399d3dd64de1ec369c98adfe030f6fc57fa3264df9b348e622fcb67",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          57,
+          67,
+          90
+        ],
+        [
+          "space-marines",
+          "6d7ce6dde04fdde1333ef398c18146395f1eed6e950793708d5f5fd9db7bfc77",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          3,
+          67,
+          90
+        ],
+        [
+          "space-wolves",
+          "be053bc776ed741073e162bce84e2565c0c9328ef552c59bb95ddd2cd56a8b39",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          22,
+          67,
+          90
+        ],
+        [
+          "ultramarines",
+          "41562d23dfe7c450aaed94d1de9fa8dd40a1e6f670b3fc428537a3aad31a1bed",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          64,
+          67,
+          90
+        ],
+        [
+          "white-scars",
+          "65755c194171882212474b4c16c1dc7674960f4057b49573b7b4b320788f30b3",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          81,
+          67,
+          90
+        ]
+      ],
+      "label": "Gauntlet Task Force"
+    },
+    {
+      "key": "8ff6b73400aed8b7b8eeda069fa12ed25a7bbeeb28d9f78248475f85e76753aa",
+      "owner": "tau-empire",
+      "detachment": "advanced-acquisition-cadre",
+      "parent": "faction-app:tau-empire:detachment:advanced-acquisition-cadre",
+      "page_sha256": "adf51a7fd72f555b9848a05fc485e14d5a924e0e10fec22a7129ba2436c6700f",
+      "span": [
+        706,
+        918
+      ],
+      "sha256": "77f85845742774b4ded7b749124c22bbc8f322723eb437f840c2aef74fba1b6c",
+      "name": "MARKER BEACON",
+      "heading": "MOVEMENT PHASE",
+      "target": "One friendly PATHFINDER TEAM/STEALTH BATTLESUITS unit.",
+      "when": "End of your Movement phase.",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "cost": 1,
+      "required": [],
+      "any_of": [
+        "PATHFINDER TEAM",
+        "STEALTH BATTLESUITS"
+      ],
+      "faction": [],
+      "excluded": [],
+      "start": false,
+      "cargo": false,
+      "captures": [
+        [
+          "tau-empire",
+          "8ff6b73400aed8b7b8eeda069fa12ed25a7bbeeb28d9f78248475f85e76753aa",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          35,
+          58,
+          79
+        ]
+      ],
+      "label": "Advanced Acquisition Cadre"
+    },
+    {
+      "key": "9f06cd60cf1094811fa97e04f8941daad002dfef64212a9955592c591f6b4ae9",
+      "owner": "orks",
+      "detachment": "taktikal-brigade",
+      "parent": "faction-app:orks:detachment:taktikal-brigade",
+      "page_sha256": "34028a2cb122568ae1d37f5c7d244a77d65b24d8a17151179f6914f7e75ca2bc",
+      "span": [
+        1205,
+        1416
+      ],
+      "sha256": "1a6e4f1fbc60384b90953a2d0cbcb67b3f33ed299d0c39095b4fdf59b68a89f0",
+      "name": "DUBIOUS RESTRAINT",
+      "heading": "MOVEMENT PHASE",
+      "target": "One friendly BOYZ/KOMMANDOS/STORMBOYZ unit.",
+      "when": "Start/end of your Movement phase.",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "cost": 1,
+      "required": [],
+      "any_of": [
+        "BOYZ",
+        "KOMMANDOS",
+        "STORMBOYZ"
+      ],
+      "faction": [],
+      "excluded": [],
+      "start": true,
+      "cargo": false,
+      "captures": [
+        [
+          "orks",
+          "9f06cd60cf1094811fa97e04f8941daad002dfef64212a9955592c591f6b4ae9",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          23,
+          105,
+          128
+        ]
+      ],
+      "label": "Taktikal Brigade"
+    },
+    {
+      "key": "c69c152dc42e5bac8a0b54ea1f11667f35401d6dbba8ef2bbd775a2bc9118d5e",
+      "owner": "necrons",
+      "detachment": "hand-of-the-dynasty",
+      "parent": "faction-app:necrons:detachment:hand-of-the-dynasty",
+      "page_sha256": "3ca4760f3bfb078c41aa4d690047937a2331ad5e421ff40a9b51320401542ded",
+      "span": [
+        1165,
+        1375
+      ],
+      "sha256": "4ad632095a676b066ed1cc27a85437bc28a26dde1a898fd03c84a7167fbbd8d0",
+      "name": "WILL OF THE CONQUEROR",
+      "heading": "MOVEMENT PHASE",
+      "target": "One friendly IMMORTALS/NECRON WARRIORS unit.",
+      "when": "End of your Movement phase.",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "cost": 1,
+      "required": [],
+      "any_of": [
+        "IMMORTALS",
+        "NECRON WARRIORS"
+      ],
+      "faction": [],
+      "excluded": [],
+      "start": false,
+      "cargo": false,
+      "captures": [
+        [
+          "necrons",
+          "c69c152dc42e5bac8a0b54ea1f11667f35401d6dbba8ef2bbd775a2bc9118d5e",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          5,
+          99,
+          120
+        ]
+      ],
+      "label": "Hand of the Dynasty"
+    },
+    {
+      "key": "e315dd22ac4dd3d516d424cd2a5dbe597400b96c20ef2b02321cc6a2616ae1f9",
+      "owner": "space-marines",
+      "detachment": "gravis-siege-force",
+      "parent": "faction-app:space-marines:detachment:gravis-siege-force",
+      "page_sha256": "5b9a920ebdcd0fc622ed3406f851b1f4d1c5a2db6f55d40d2af614040643e949",
+      "span": [
+        1002,
+        1188
+      ],
+      "sha256": "8294af688e605b782189a6a93c79b5005ff8614612de37cbcd50b658656347f6",
+      "name": "STAND UNYIELDING",
+      "heading": "MOVEMENT PHASE",
+      "target": "One friendly GRAVIS unit.",
+      "when": "End of your Movement phase.",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "cost": 1,
+      "required": [
+        "GRAVIS"
+      ],
+      "any_of": [],
+      "faction": [],
+      "excluded": [],
+      "start": false,
+      "cargo": false,
+      "captures": [
+        [
+          "black-templars",
+          "b8a9abcaa2c1ea00068f19e873e1ed3caf8aec6858c89888fad68e82a1b2b769",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          51,
+          100,
+          121
+        ],
+        [
+          "blood-angels",
+          "a7127feb678fe66f47f6c409189526aac71a6283ebcf2bb99736fb00e1bc63f5",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          9,
+          100,
+          121
+        ],
+        [
+          "dark-angels",
+          "8ec1ecd453b57c7c425e58bfb5e2cf4125e8d8a7a6ac2544901105762cd6b362",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          53,
+          100,
+          121
+        ],
+        [
+          "deathwatch",
+          "d664e4b1e60ce9e4addac671a9bb3748bae2b8baf6ee80d08d75cbd60a5d893e",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          78,
+          100,
+          121
+        ],
+        [
+          "imperial-fists",
+          "a381abd49c45aae31863045aec40d3c7f35898b958b63661beab5bce14141e8a",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          39,
+          100,
+          121
+        ],
+        [
+          "iron-hands",
+          "c9caf0cbabd46cf4c9dd84d45ca7b3a16339ee500843b1f3f10529a670d8e8ca",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          56,
+          100,
+          121
+        ],
+        [
+          "raven-guard",
+          "e343b47939c09ae5d4ffe52fa46f1c15745c1bd0a95a387ccc00bae6507dd065",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          43,
+          100,
+          121
+        ],
+        [
+          "salamanders",
+          "78debc61e77c71ae28d0750f0f6d1a6096574ed34bc0356a5fe37ccf1ac63414",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          60,
+          100,
+          121
+        ],
+        [
+          "space-marines",
+          "e315dd22ac4dd3d516d424cd2a5dbe597400b96c20ef2b02321cc6a2616ae1f9",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          6,
+          100,
+          121
+        ],
+        [
+          "space-wolves",
+          "83c1134226c4a5cbf9b9d7c5d41792106b290966328f3b9c60486650cf122617",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          25,
+          100,
+          121
+        ],
+        [
+          "ultramarines",
+          "977d3d38e0a7dd4e531ecee3bf5813d804f81fb110fddec4ed8c49b84b6e0f34",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          67,
+          100,
+          121
+        ],
+        [
+          "white-scars",
+          "f9d09ec95d851e3e976dced917d33efab9f958bb960ff4221bda522d3ed64b20",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          84,
+          100,
+          121
+        ]
+      ],
+      "label": "Gravis Siege Force"
+    },
+    {
+      "key": "eb0bbcd69c7a1d8dcffb46f34a98955c3c4e5771c14dce4732306986e9a85f77",
+      "owner": "thousand-sons",
+      "detachment": "sekhetar-cohort",
+      "parent": "faction-app:thousand-sons:detachment:sekhetar-cohort",
+      "page_sha256": "636af8414fd75ffdf4567cea4bb8e11a8ac1463eb8b12b09254ea962371d08b0",
+      "span": [
+        1722,
+        1915
+      ],
+      "sha256": "e669be4a499d3d76ec1600374dae3be35c4214f18b3498a879bbc45b7c97b713",
+      "name": "ARCANE VENTING",
+      "heading": "MOVEMENT PHASE",
+      "target": "One friendly SEKHETAR ROBOTS unit.",
+      "when": "End of your Movement phase.",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "cost": 1,
+      "required": [
+        "SEKHETAR ROBOTS"
+      ],
+      "any_of": [],
+      "faction": [],
+      "excluded": [],
+      "start": false,
+      "cargo": false,
+      "captures": [
+        [
+          "scintillating-legions",
+          "14c98ba89754e7c151f92f0e6921b0183c48c1ca1c0d59f94fe55f3477e402ac",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          75,
+          118,
+          139
+        ],
+        [
+          "thousand-sons",
+          "eb0bbcd69c7a1d8dcffb46f34a98955c3c4e5771c14dce4732306986e9a85f77",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          46,
+          118,
+          139
+        ]
+      ],
+      "label": "Sekhetar Cohort"
+    }
+  ]
+}

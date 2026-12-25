@@ -185,6 +185,176 @@
       "trigger": "Enemy ends move within 8\u2033"
     }
   ],
+  "december_secured_objectives": [
+    {
+      "cp": 1,
+      "detachment": "Emperor's Chosen",
+      "detachment_id": "emperors-chosen",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "anathema-psykana"
+      ],
+      "load_status": "supported",
+      "name": "IMPENETRABLE BASTION",
+      "owner": "adeptus-custodes",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:adeptus-custodes:detachment:emperors-chosen:v1008:stratagem:702e6134d9fd4ee03fcf88a327f3b157ff6eebcaa18b973edaea21aec7ca1066",
+      "stratagem_id": "v1008:adeptus-custodes:emperors-chosen:702e6134d9fd4ee03fcf88a327f3b157ff6eebcaa18b973edaea21aec7ca1066",
+      "target": "One friendly ADEPTUS CUSTODES unit (excluding MONSTER/VEHICLE units).",
+      "tests": [
+        "tests/rules/section15/test_december_sticky.py::test_native",
+        "tests/rules/section15/test_december_sticky.py::test_routes"
+      ],
+      "when": "End of your Movement phase."
+    },
+    {
+      "cp": 1,
+      "detachment": "Hand of the Dynasty",
+      "detachment_id": "hand-of-the-dynasty",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "WILL OF THE CONQUEROR",
+      "owner": "necrons",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:necrons:detachment:hand-of-the-dynasty:v1008:stratagem:4ad632095a676b066ed1cc27a85437bc28a26dde1a898fd03c84a7167fbbd8d0",
+      "stratagem_id": "v1008:necrons:hand-of-the-dynasty:4ad632095a676b066ed1cc27a85437bc28a26dde1a898fd03c84a7167fbbd8d0",
+      "target": "One friendly IMMORTALS/NECRON WARRIORS unit.",
+      "tests": [
+        "tests/rules/section15/test_december_sticky.py::test_native",
+        "tests/rules/section15/test_december_sticky.py::test_routes"
+      ],
+      "when": "End of your Movement phase."
+    },
+    {
+      "cp": 1,
+      "detachment": "Taktikal Brigade",
+      "detachment_id": "taktikal-brigade",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "DUBIOUS RESTRAINT",
+      "owner": "orks",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:orks:detachment:taktikal-brigade:v1008:stratagem:1a6e4f1fbc60384b90953a2d0cbcb67b3f33ed299d0c39095b4fdf59b68a89f0",
+      "stratagem_id": "v1008:orks:taktikal-brigade:1a6e4f1fbc60384b90953a2d0cbcb67b3f33ed299d0c39095b4fdf59b68a89f0",
+      "target": "One friendly BOYZ/KOMMANDOS/STORMBOYZ unit.",
+      "tests": [
+        "tests/rules/section15/test_december_sticky.py::test_native",
+        "tests/rules/section15/test_december_sticky.py::test_routes"
+      ],
+      "when": "Start/end of your Movement phase."
+    },
+    {
+      "cp": 1,
+      "detachment": "Gauntlet Task Force",
+      "detachment_id": "gauntlet-task-force",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "black-templars",
+        "blood-angels",
+        "dark-angels",
+        "deathwatch",
+        "imperial-fists",
+        "iron-hands",
+        "raven-guard",
+        "salamanders",
+        "space-wolves",
+        "ultramarines",
+        "white-scars"
+      ],
+      "load_status": "supported",
+      "name": "STORM AND SECURE",
+      "owner": "space-marines",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:space-marines:detachment:gauntlet-task-force:v1008:stratagem:721cd45afb3eb836b32cef147c34c332673c3d310e346eb69a61d749da1efdf0",
+      "stratagem_id": "v1008:space-marines:gauntlet-task-force:721cd45afb3eb836b32cef147c34c332673c3d310e346eb69a61d749da1efdf0",
+      "target": "One friendly ADEPTUS ASTARTES TRANSPORT unit that has an ADEPTUS ASTARTES BATTLELINE unit embarked within it.",
+      "tests": [
+        "tests/rules/section15/test_december_sticky.py::test_native",
+        "tests/rules/section15/test_december_sticky.py::test_routes"
+      ],
+      "when": "End of your Movement phase."
+    },
+    {
+      "cp": 1,
+      "detachment": "Gravis Siege Force",
+      "detachment_id": "gravis-siege-force",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "black-templars",
+        "blood-angels",
+        "dark-angels",
+        "deathwatch",
+        "imperial-fists",
+        "iron-hands",
+        "raven-guard",
+        "salamanders",
+        "space-wolves",
+        "ultramarines",
+        "white-scars"
+      ],
+      "load_status": "supported",
+      "name": "STAND UNYIELDING",
+      "owner": "space-marines",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:space-marines:detachment:gravis-siege-force:v1008:stratagem:8294af688e605b782189a6a93c79b5005ff8614612de37cbcd50b658656347f6",
+      "stratagem_id": "v1008:space-marines:gravis-siege-force:8294af688e605b782189a6a93c79b5005ff8614612de37cbcd50b658656347f6",
+      "target": "One friendly GRAVIS unit.",
+      "tests": [
+        "tests/rules/section15/test_december_sticky.py::test_native",
+        "tests/rules/section15/test_december_sticky.py::test_routes"
+      ],
+      "when": "End of your Movement phase."
+    },
+    {
+      "cp": 1,
+      "detachment": "Advanced Acquisition Cadre",
+      "detachment_id": "advanced-acquisition-cadre",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [],
+      "load_status": "supported",
+      "name": "MARKER BEACON",
+      "owner": "tau-empire",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:tau-empire:detachment:advanced-acquisition-cadre:v1008:stratagem:77f85845742774b4ded7b749124c22bbc8f322723eb437f840c2aef74fba1b6c",
+      "stratagem_id": "v1008:tau-empire:advanced-acquisition-cadre:77f85845742774b4ded7b749124c22bbc8f322723eb437f840c2aef74fba1b6c",
+      "target": "One friendly PATHFINDER TEAM/STEALTH BATTLESUITS unit.",
+      "tests": [
+        "tests/rules/section15/test_december_sticky.py::test_native",
+        "tests/rules/section15/test_december_sticky.py::test_routes"
+      ],
+      "when": "End of your Movement phase."
+    },
+    {
+      "cp": 1,
+      "detachment": "Sekhetar Cohort",
+      "detachment_id": "sekhetar-cohort",
+      "effect": "Select one objective your unit is controlling. That objective is secured.",
+      "inherited_evidence": "binding_only",
+      "inherited_views": [
+        "scintillating-legions"
+      ],
+      "load_status": "supported",
+      "name": "ARCANE VENTING",
+      "owner": "thousand-sons",
+      "semantic_status": "implemented",
+      "source_id": "faction-app:thousand-sons:detachment:sekhetar-cohort:v1008:stratagem:e669be4a499d3d76ec1600374dae3be35c4214f18b3498a879bbc45b7c97b713",
+      "stratagem_id": "v1008:thousand-sons:sekhetar-cohort:e669be4a499d3d76ec1600374dae3be35c4214f18b3498a879bbc45b7c97b713",
+      "target": "One friendly SEKHETAR ROBOTS unit.",
+      "tests": [
+        "tests/rules/section15/test_december_sticky.py::test_native",
+        "tests/rules/section15/test_december_sticky.py::test_routes"
+      ],
+      "when": "End of your Movement phase."
+    }
+  ],
   "december_target_responses": [
     {
       "characteristic": "AP",

@@ -78,6 +78,16 @@ def record_current_battlefield_placements_for_fixture(
         for unit in army.units
         for model in unit.own_models
     }
+    if state.transport_cargo_states:
+        from warhammer40k_core.engine.starting_transport_physical_authority import (
+            starting_transport_physical_authority,
+        )
+
+        mustered_model_ids.difference_update(
+            starting_transport_physical_authority(
+                state=state, event_records=decisions.event_log.records
+            )
+        )
     placed_model_ids = set(battlefield.placed_model_ids())
     if reserve_model_ids:
         if set(reserve_model_ids) != set(state.unarrived_reserve_model_ids()):
