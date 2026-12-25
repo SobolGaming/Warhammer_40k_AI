@@ -1,0 +1,4709 @@
+{
+  "authority": "Owner estimates and retained approximations in mm. No runtime admission, official measurement or exact fit certification.",
+  "counts": {
+    "app_profiles": 175,
+    "earlier_approximations": 4,
+    "new_frame_or_hull_names": 115,
+    "non_frame_flying_names": 18
+  },
+  "estimates": {
+    "aegis-defence-line": {
+      "approx_height_mm": 48,
+      "approx_length_mm": 620,
+      "approx_width_mm": 55,
+      "assembled_layout": "linked_end_to_end",
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Modular linear barricade wall with central firing platform",
+      "limits": "620 mm is an approximate linked span only. No fixed offsets or joint overlaps supplied.",
+      "model": "Aegis Defence Line",
+      "notes": "Comprises 6 barricade sections (~95 x 22 mm each, ~32 mm tall) plus 1 central firing platform (~90 x 55 mm, ~48 mm tall) totaling ~620 mm (~24.4 in) when linked end-to-end.",
+      "owner_keywords": [
+        "FORTIFICATION",
+        "FRAME"
+      ],
+      "separate_pieces": [
+        {
+          "count": 6,
+          "dimensions_mm": [
+            95,
+            22,
+            32
+          ],
+          "part": "barricade"
+        },
+        {
+          "count": 1,
+          "dimensions_mm": [
+            90,
+            55,
+            48
+          ],
+          "part": "firing_platform"
+        }
+      ],
+      "source": "astra-militarum",
+      "source_index": 30,
+      "unit": "Aegis Defence Line"
+    },
+    "annihilation-barge": {
+      "approx_height_mm": 82,
+      "approx_length_mm": 150,
+      "approx_width_mm": 105,
+      "base": "60 mm flying base",
+      "faction": "Necrons",
+      "footprint_shape": "Crescent-prowed floating gunship skimmer",
+      "model": "Annihilation Barge",
+      "notes": "Shares Catacomb Command Barge hull (~150 x 105 mm) with twin Tesla destructor turret replacing the Overlord.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 20,
+      "unit": "Annihilation Barge"
+    },
+    "baal-predator": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 115,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Space Marines (Blood Angels)",
+      "footprint_shape": "Tracked rectangular box hull with central turret",
+      "model": "Baal Predator",
+      "notes": "Rhino chassis with Predator turret (~78 mm height); width increases from ~85 mm to ~105-115 mm when optional side sponsons are attached.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 2,
+      "unit": "Baal Predator",
+      "with_sponsons_width_mm": [
+        105,
+        115
+      ]
+    },
+    "baneblade": {
+      "approx_height_mm": 115,
+      "approx_length_mm": 225,
+      "approx_width_mm": 140,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Super-heavy tracked rectangular hull with main turret and sponsons",
+      "including_barrel_length_mm": 265,
+      "model": "Baneblade",
+      "notes": "Baseless super-heavy chassis (~8.9 x 5.5 in without sponsons; ~165-175 mm wide with sponsons, ~265 mm long including main barrel).",
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "TOWERING",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 10,
+      "unit": "Baneblade",
+      "with_sponsons_width_mm": [
+        165,
+        175
+      ]
+    },
+    "banehammer": {
+      "approx_height_mm": 100,
+      "approx_length_mm": 225,
+      "approx_width_mm": 140,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Super-heavy tracked rectangular casemate hull",
+      "model": "Banehammer",
+      "notes": "Casemate Baneblade hull (~225 x 140 mm, ~165-175 mm wide with sponsons); sits ~15 mm lower (~100 mm) than turreted Baneblade.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "TOWERING",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 11,
+      "unit": "Banehammer",
+      "with_sponsons_width_mm": [
+        165,
+        175
+      ]
+    },
+    "banesword": {
+      "approx_height_mm": 100,
+      "approx_length_mm": 225,
+      "approx_width_mm": 140,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Super-heavy tracked rectangular casemate hull with heavy cannon",
+      "including_barrel_length_mm": 265,
+      "model": "Banesword",
+      "notes": "Casemate Baneblade hull (~225 x 140 mm, ~100 mm height; ~265 mm total length including forward Quake cannon barrel).",
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "TOWERING",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 12,
+      "unit": "Banesword"
+    },
+    "basilisk": {
+      "approx_height_mm": 85,
+      "approx_length_mm": 145,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked Chimera chassis with open rear Earthshaker platform",
+      "including_barrel_length_mm": 175,
+      "model": "Basilisk",
+      "notes": "Chimera hull (~85 mm wide) extended to ~145 mm length by rear firing platform (~175 mm with elevated Earthshaker barrel).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 23,
+      "unit": "Basilisk"
+    },
+    "battlewagon": {
+      "approx_height_mm": 108,
+      "approx_length_mm": 170,
+      "approx_width_mm": 95,
+      "base": "Use model",
+      "faction": "Orks",
+      "footprint_shape": "Heavy half-track/wheeled rectangular armoured transport",
+      "model": "Battlewagon",
+      "notes": "Baseless heavy tank (~6.7 x 3.7 in, up to ~200 mm long with Deff Rolla); ~108 mm to top of main turret/ard case.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 27,
+      "unit": "Battlewagon",
+      "with_deff_rolla_max_length_mm": 200
+    },
+    "biged-bossbunka": {
+      "approx_height_mm": 150,
+      "approx_length_mm": 125,
+      "approx_width_mm": 120,
+      "base": "Use model",
+      "faction": "Orks",
+      "footprint_shape": "Irregular circular Gargant-head bunker",
+      "model": "Big'Ed Bossbunka",
+      "notes": "Baseless ~125 x 120 mm terrain footprint; 150 mm to top of head cowl (200 mm if optional top bosspole is glued on).",
+      "owner_keywords": [
+        "FORTIFICATION",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 28,
+      "unit": "Big'Ed Bossbunka",
+      "with_bosspole_height_mm": 200
+    },
+    "caladius-annihilator-grav-tank": {
+      "approx_height_mm": 75,
+      "approx_length_mm": 175,
+      "approx_width_mm": 115,
+      "base": "170 x 109 mm oval",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Adeptus Custodes",
+      "footprint_shape": "Sleek twin-prowed grav-tank with twin arachnus blaze turret",
+      "model": "Caladius Annihilator Grav-Tank",
+      "notes": "Identical hull (~175 x 115 mm, ~75 mm height on 170 x 109 mm oval flying base) to standard Caladius Grav-Tank.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 25,
+      "unit": "Caladius Annihilator Grav-Tank"
+    },
+    "caladius-grav-tank": {
+      "approx_height_mm": 75,
+      "approx_length_mm": 175,
+      "approx_width_mm": 115,
+      "base": "170 x 109 mm oval",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Adeptus Custodes",
+      "footprint_shape": "Sleek twin-prowed grav-tank with rear turret",
+      "including_barrel_length_mm": 200,
+      "model": "Caladius Grav-Tank",
+      "notes": "Hull (~6.9 x 4.5 in) closely matches its 170 x 109 mm oval flying base (~200 mm length including twin iliastus cannon).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 24,
+      "unit": "Caladius Grav-Tank"
+    },
+    "castigator": {
+      "approx_height_mm": 85,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Adepta Sororitas",
+      "footprint_shape": "Tracked rectangular box hull with main battle turret",
+      "including_barrel_length_mm": 150,
+      "model": "Castigator",
+      "notes": "Rhino chassis with heavy turret (~85 mm height, ~150 mm length with battle cannon); widens to ~105 mm with side sponsons.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 22,
+      "unit": "Castigator",
+      "with_sponsons_width_mm": 105
+    },
+    "catacomb-command-barge": {
+      "approx_height_mm": 82,
+      "approx_length_mm": 150,
+      "approx_width_mm": 105,
+      "base": "60 mm flying base",
+      "faction": "Necrons",
+      "footprint_shape": "Crescent-prowed floating chariot skimmer",
+      "model": "Catacomb Command Barge",
+      "notes": "Overhangs its 60 mm flying base significantly; ~82 mm tall to the top of the standing Overlord and console arch.",
+      "owner_keywords": [
+        "VEHICLE",
+        "CHARACTER",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 19,
+      "unit": "Catacomb Command Barge"
+    },
+    "centaur-rsv": {
+      "approx_height_mm": 58,
+      "approx_length_mm": 88,
+      "approx_width_mm": 54,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Compact open-topped half-track reconnaissance carrier",
+      "model": "Centaur RSV",
+      "notes": "2026 plastic Armageddon kit (~3.5 x 2.1 in footprint); ~58 mm tall to top of roll-cage/crew heads.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 19,
+      "unit": "Centaur RSV"
+    },
+    "chaos-land-raider": {
+      "approx_height_mm": 85,
+      "approx_length_mm": 170,
+      "approx_width_mm": 100,
+      "assembled_span_mm": 152,
+      "chassis_family_candidate": "land-raider",
+      "footprint_shape": "Central hull and two separate housing and projection pairs",
+      "limits": "Low. Approximate plan projection only. No separate part heights or submillimetre fit certification.",
+      "notes": "Stock Chaos Mk III, front bays, parallel and forward pointing, shut ramp. Local +X forward, +Y left, Z up from the tabletop, origin at hull centre. Symmetric mirrored sides. Accessories and bevels omitted.",
+      "plan_components_mm": [
+        {
+          "part": "hull",
+          "x": [
+            -85,
+            85
+          ],
+          "y": [
+            -50,
+            50
+          ]
+        },
+        {
+          "part": "left_housing",
+          "x": [
+            -4,
+            36
+          ],
+          "y": [
+            50,
+            76
+          ]
+        },
+        {
+          "part": "right_housing",
+          "x": [
+            -4,
+            36
+          ],
+          "y": [
+            -76,
+            -50
+          ]
+        },
+        {
+          "part": "left_projection",
+          "x": [
+            36,
+            65
+          ],
+          "y": [
+            58,
+            70
+          ]
+        },
+        {
+          "part": "right_projection",
+          "x": [
+            36,
+            65
+          ],
+          "y": [
+            -70,
+            -58
+          ]
+        }
+      ],
+      "source": "world-eaters-vehicles",
+      "stress_case": "Expand outer housing edges by 2 mm per side. Projections unchanged.",
+      "stress_span_mm": 156
+    },
+    "chaos-predator-annihilator": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 115,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Chaos Space Marines",
+      "footprint_shape": "Tracked rectangular box hull with central turret",
+      "model": "Chaos Predator Annihilator",
+      "notes": "Rhino-chassis hull (~115 x 75 mm without sponsons); width increases to ~105-115 mm when optional side sponsons are attached.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "chaos",
+      "source_index": 1,
+      "unit": "Chaos Predator Annihilator",
+      "with_sponsons_width_mm": [
+        105,
+        115
+      ]
+    },
+    "chaos-predator-destructor": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 115,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Chaos Space Marines",
+      "footprint_shape": "Tracked rectangular box hull with central turret",
+      "model": "Chaos Predator Destructor",
+      "notes": "Shares identical Rhino-chassis hull and turret dimensions with the Predator Annihilator; width increases to ~105-115 mm with sponsons.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "chaos",
+      "source_index": 2,
+      "unit": "Chaos Predator Destructor",
+      "with_sponsons_width_mm": [
+        105,
+        115
+      ]
+    },
+    "chaos-rhino": {
+      "approx_height_mm": 75,
+      "approx_length_mm": 115,
+      "approx_width_mm": 75,
+      "chassis_family_candidate": "rhino",
+      "chassis_roof_mm": 50,
+      "common_core_candidate_mm": [
+        115,
+        75
+      ],
+      "footprint_shape": "rectangular",
+      "local_exhaust_span_mm": 85,
+      "notes": "Raised Havoc launcher, two combi-bolters and armoured tracks. No other variant is inferred.",
+      "source": "chaos-rhino"
+    },
+    "chaos-vindicator": {
+      "approx_height_mm": 75,
+      "approx_length_mm": 135,
+      "approx_width_mm": 95,
+      "base": "Use model",
+      "faction": "Chaos Space Marines",
+      "footprint_shape": "Tracked casemate hull with wide front siege shield",
+      "model": "Chaos Vindicator",
+      "notes": "Rhino-chassis hull extended by the front siege dozer blade (~95 mm wide across the blade, ~135 mm total length including blade).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "chaos",
+      "source_index": 3,
+      "unit": "Chaos Vindicator"
+    },
+    "chimera": {
+      "approx_height_mm": 68,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked rectangular armoured troop carrier with front turret",
+      "model": "Chimera",
+      "notes": "Standard Chimera chassis (~4.7 x 3.3 in); shared with Imperial Agents Inquisitorial Chimera.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 20,
+      "unit": "Chimera"
+    },
+    "commissar-graves": {
+      "approx_height_mm": 64,
+      "approx_length_mm": 88,
+      "approx_width_mm": 54,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Compact half-track armoured carrier with standing commander",
+      "model": "Commissar Graves (on Vigilance)",
+      "notes": "Modified Centaur RSV hull (~88 x 54 mm) raised to ~64 mm by the rotary gatling turret and standing Commissar Graves figure.",
+      "owner_keywords": [
+        "VEHICLE",
+        "CHARACTER",
+        "EPIC HERO",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 18,
+      "unit": "Commissar Graves"
+    },
+    "convergence-of-dominion": {
+      "approx_height_mm": 115,
+      "approx_length_mm": 65,
+      "approx_width_mm": 60,
+      "base": "Use model",
+      "faction": "Necrons",
+      "footprint_shape": "Triangular stepped obelisk pylon",
+      "model": "Starstele",
+      "notes": "Unit comprises 3 separate baseless Starstele pylons, each ~65 x 60 mm at the base and ~115 mm tall.",
+      "owner_keywords": [
+        "FORTIFICATION",
+        "FRAME"
+      ],
+      "separate_model_count": 3,
+      "source": "xenos",
+      "source_index": 23,
+      "unit": "Convergence of Dominion"
+    },
+    "coronus-grav-carrier": {
+      "approx_height_mm": 72,
+      "approx_length_mm": 210,
+      "approx_width_mm": 120,
+      "base": "170 x 109 mm oval",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Adeptus Custodes",
+      "footprint_shape": "Elongated twin-prowed heavy grav-transport",
+      "model": "Coronus Grav-Carrier",
+      "notes": "Stretched Caladius-pattern transport hull (~8.3 x 4.7 in); overhangs the front and rear of its 170 x 109 mm oval flying base.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 26,
+      "unit": "Coronus Grav-Carrier"
+    },
+    "cronos": {
+      "approx_height_mm": 98,
+      "approx_length_mm": 105,
+      "approx_width_mm": 75,
+      "base": "Large Flying Base (60 mm)",
+      "faction": "Drukhari",
+      "footprint_shape": "Hunched armoured carapace with trailing tentacles and dorsal syphons",
+      "model": "Cronos",
+      "notes": "Pain Engine body (~105 x 75 mm) overhangs its 60 mm flying base on all sides (~98 mm tall to top of dorsal spirit-syphons).",
+      "source": "flying",
+      "source_index": 9,
+      "unit": "Cronos"
+    },
+    "d-cannon-platform": {
+      "approx_height_mm": 52,
+      "approx_length_mm": 75,
+      "approx_width_mm": 58,
+      "base": "Use model",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Aeldari",
+      "footprint_shape": "Tripod/hover-skid crescent artillery carriage",
+      "model": "D-cannon Platform",
+      "notes": "Baseless support weapon carriage (~3.0 x 2.3 in); deploys alongside 2 separate Guardian Crew models on 28.5 mm round bases (~38 mm tall).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "separate_pieces": [
+        {
+          "base_diameter_mm": 28.5,
+          "count": 2,
+          "height_mm": 38,
+          "part": "Guardian Crew"
+        }
+      ],
+      "source": "xenos",
+      "source_index": 4,
+      "unit": "D-cannon Platform"
+    },
+    "deathstrike": {
+      "approx_height_mm": 105,
+      "approx_length_mm": 150,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked Chimera chassis with elevated intercontinental missile gantry",
+      "model": "Deathstrike",
+      "notes": "Chimera hull (~125 x 85 mm) extended to ~150 mm length and ~105 mm height by the angled Deathstrike missile warhead.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 24,
+      "unit": "Deathstrike"
+    },
+    "devilfish": {
+      "approx_height_mm": 74,
+      "approx_length_mm": 145,
+      "approx_width_mm": 115,
+      "base": "60 mm flying base",
+      "faction": "T'au Empire",
+      "footprint_shape": "Manta-ray grav-tank with twin forward engine pods",
+      "model": "TY7 Devilfish",
+      "notes": "Granted FRAME in Dec 2026 Faction Pack v1.3; ~145 x 115 mm hull overhangs its 60 mm flying base.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 31,
+      "unit": "Devilfish"
+    },
+    "doomhammer": {
+      "approx_height_mm": 100,
+      "approx_length_mm": 225,
+      "approx_width_mm": 140,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Super-heavy tracked rectangular casemate hull",
+      "model": "Doomhammer",
+      "notes": "Casemate Baneblade hull (~225 x 140 mm, ~100 mm height; ~165-175 mm wide with sponsons).",
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "TOWERING",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 13,
+      "unit": "Doomhammer",
+      "with_sponsons_width_mm": [
+        165,
+        175
+      ]
+    },
+    "doomsday-ark": {
+      "approx_height_mm": 95,
+      "approx_length_mm": 235,
+      "approx_width_mm": 95,
+      "base": "60 mm flying base",
+      "faction": "Necrons",
+      "footprint_shape": "Long, narrow inverted rib-cage barge with underslung cannon",
+      "model": "Doomsday Ark",
+      "notes": "Inverted Ghost Ark ribs with forward-protruding Doomsday Cannon barrel (~235 mm total length, ~95 mm height).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 22,
+      "unit": "Doomsday Ark"
+    },
+    "drop-pod": {
+      "approx_height_mm": 125,
+      "approx_length_mm": 115,
+      "approx_width_mm": 115,
+      "base": "Use model",
+      "base_review": "App lists Custom. Owner supplies closed and deployed dimensions.",
+      "faction": "Space Marines",
+      "footprint_shape": "Five-sided vertical orbital pod (closed) or five-petal star (open)",
+      "model": "Drop Pod",
+      "notes": "Baseless ~115 mm diameter closed cylinder (~125 mm tall); if doors are deployed open, footprint expands to ~215 x 215 mm.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "poses": [
+        {
+          "diameter_mm": 115,
+          "height_mm": 125,
+          "pose": "closed"
+        },
+        {
+          "pose": "open",
+          "span_mm": [
+            215,
+            215
+          ]
+        }
+      ],
+      "source": "imperium",
+      "source_index": 16,
+      "unit": "Drop Pod"
+    },
+    "exorcist": {
+      "approx_height_mm": 120,
+      "approx_length_mm": 115,
+      "approx_width_mm": 75,
+      "base": "Use model",
+      "faction": "Adepta Sororitas",
+      "footprint_shape": "Tracked rectangular box hull with pipe-organ missile launcher",
+      "model": "Exorcist",
+      "notes": "Rhino chassis (~115 x 75 mm) topped by the tall gothic pipe-organ missile rack (~120 mm total height).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 23,
+      "unit": "Exorcist"
+    },
+    "falcon": {
+      "approx_height_mm": 68,
+      "approx_length_mm": 175,
+      "approx_width_mm": 135,
+      "base": "60 mm flying base",
+      "faction": "Aeldari",
+      "footprint_shape": "Forward-swept twin-boom crescent grav-tank",
+      "model": "Falcon",
+      "notes": "Standard Eldar grav-tank chassis (~6.9 x 5.3 in); heavily overhangs its 60 mm flying base.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 1,
+      "unit": "Falcon"
+    },
+    "farseer-skyrunner": {
+      "approx_height_mm": 65,
+      "approx_length_mm": 78,
+      "approx_width_mm": 32,
+      "base": "Small Flying Base (32 mm)",
+      "faction": "Aeldari",
+      "footprint_shape": "Narrow pointed jetbike with upright robed rider",
+      "model": "Farseer Skyrunner",
+      "nose_and_tail_overhang_each_mm": 23,
+      "notes": "Jetbike hull (~78 mm long x ~32 mm wide) overhangs the 32 mm base by ~23 mm at both nose and tail (~65 mm tall on stem).",
+      "source": "flying",
+      "source_index": 5,
+      "unit": "Farseer Skyrunner"
+    },
+    "feculent-gnarlmaw": {
+      "approx_height_mm": 101.6,
+      "approx_length_mm": 120.0,
+      "approx_width_mm": 90.0,
+      "footprint_shape": "oval",
+      "notes": "Assembled standard sculpt placed directly on the table, without a support base or added scenery",
+      "source": "gnarlmaw"
+    },
+    "fire-prism": {
+      "approx_height_mm": 75,
+      "approx_length_mm": 185,
+      "approx_width_mm": 135,
+      "base": "60 mm flying base",
+      "faction": "Aeldari",
+      "footprint_shape": "Forward-swept twin-boom crescent grav-tank with crystal prism turret",
+      "model": "Fire Prism",
+      "notes": "Falcon chassis with larger dorsal turret and forward-projecting Prism Cannon barrel (~185 mm total length).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 2,
+      "unit": "Fire Prism"
+    },
+    "fluxmaster": {
+      "approx_height_mm": 65,
+      "approx_length_mm": 64,
+      "approx_width_mm": 60,
+      "base": "Large Flying Base (60 mm)",
+      "faction": "Chaos Daemons",
+      "footprint_shape": "Circular Disc of Tzeentch with standing Herald",
+      "model": "Fluxmaster",
+      "notes": "Disc (~55 mm diameter) with overhanging blade-horns (~64 x 60 mm) and standing Herald (~65 mm total height on stem).",
+      "source": "flying",
+      "source_index": 1,
+      "unit": "Fluxmaster"
+    },
+    "gargoyles": {
+      "approx_height_mm": 62,
+      "approx_length_mm": 48,
+      "approx_width_mm": 65,
+      "base": "Small Flying Base (32 mm)",
+      "faction": "Tyranids",
+      "footprint_shape": "Wide-winged airborne gaunt",
+      "lateral_overhang_each_mm": 16,
+      "model": "Gargoyle",
+      "notes": "Outstretched wings (~65 mm wingspan) overhang the 32 mm flying base laterally by ~16 mm on each side (~62 mm tall on stem).",
+      "source": "flying",
+      "source_index": 16,
+      "unit": "Gargoyles"
+    },
+    "ghost-ark": {
+      "approx_height_mm": 90,
+      "approx_length_mm": 215,
+      "approx_width_mm": 95,
+      "base": "60 mm flying base",
+      "faction": "Necrons",
+      "footprint_shape": "Long, narrow rib-cage crescent barge",
+      "model": "Ghost Ark",
+      "notes": "Elongated ~8.5 in hull with upturned crescent prow (~90 mm tall on flying stem); heavily overhangs its 60 mm base.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 21,
+      "unit": "Ghost Ark"
+    },
+    "gladiator-lancer": {
+      "approx_height_mm": 82,
+      "approx_length_mm": 155,
+      "approx_width_mm": 100,
+      "base": "100 mm round",
+      "faction": "Space Marines",
+      "footprint_shape": "Enclosed rectangular hover-tank with dorsal turret",
+      "including_barrel_length_mm": 195,
+      "model": "Gladiator Lancer",
+      "notes": "Impulsor chassis (~155 x 100 mm across side sponsons) with enclosed rear roof and Lancer turret (~195 mm length with barrel); shared with Black Templars.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 7,
+      "unit": "Gladiator Lancer"
+    },
+    "gladiator-reaper": {
+      "approx_height_mm": 82,
+      "approx_length_mm": 155,
+      "approx_width_mm": 100,
+      "base": "100 mm round",
+      "faction": "Space Marines",
+      "footprint_shape": "Enclosed rectangular hover-tank with dorsal gatling turret",
+      "model": "Gladiator Reaper",
+      "notes": "Identical hull footprint (~155 x 100 mm, ~82 mm height on 100 mm hover base) to Gladiator Lancer; shared with Black Templars.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 8,
+      "unit": "Gladiator Reaper"
+    },
+    "gladiator-valiant": {
+      "approx_height_mm": 82,
+      "approx_length_mm": 155,
+      "approx_width_mm": 100,
+      "base": "100 mm round",
+      "faction": "Space Marines",
+      "footprint_shape": "Enclosed rectangular hover-tank with dorsal las-talon turret",
+      "model": "Gladiator Valiant",
+      "notes": "Identical hull footprint (~155 x 100 mm, ~82 mm height on 100 mm hover base) to Gladiator Lancer; shared with Black Templars.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 9,
+      "unit": "Gladiator Valiant"
+    },
+    "goliath-rockgrinder": {
+      "approx_height_mm": 68,
+      "approx_length_mm": 155,
+      "approx_width_mm": 90,
+      "base": "Use model",
+      "faction": "Genestealer Cults",
+      "footprint_shape": "Four-wheeled armoured truck with wide front drilldozer blade",
+      "model": "Goliath Rockgrinder",
+      "notes": "Goliath Truck hull extended by the ~90 mm wide front drilldozer blade (~155 mm total length) and overhead turret.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 13,
+      "unit": "Goliath Rockgrinder"
+    },
+    "goliath-truck": {
+      "approx_height_mm": 66,
+      "approx_length_mm": 135,
+      "approx_width_mm": 80,
+      "base": "Use model",
+      "faction": "Genestealer Cults",
+      "footprint_shape": "Four-wheeled armoured industrial truck with open rear bed",
+      "model": "Goliath Truck",
+      "notes": "Baseless wheeled vehicle (~5.3 x 3.1 in); highest point is the cab roof and rear autocannon gunner.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 12,
+      "unit": "Goliath Truck"
+    },
+    "gunwagon": {
+      "approx_height_mm": 108,
+      "approx_length_mm": 170,
+      "approx_width_mm": 95,
+      "base": "Use model",
+      "faction": "Orks",
+      "footprint_shape": "Heavy half-track/wheeled rectangular gun-tank",
+      "model": "Gunwagon",
+      "notes": "Built on the Battlewagon chassis (~170 x 95 mm, ~108 mm height) with heavy kannon/killkannon turret.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 29,
+      "unit": "Gunwagon"
+    },
+    "hammerhead-gunship": {
+      "approx_height_mm": 82,
+      "approx_length_mm": 150,
+      "approx_width_mm": 115,
+      "base": "60 mm flying base",
+      "faction": "T'au Empire",
+      "footprint_shape": "Manta-ray grav-tank with dorsal railgun/ion turret",
+      "including_barrel_length_mm": 185,
+      "model": "TX7 Hammerhead Gunship",
+      "notes": "Granted FRAME in v1.3; Devilfish hull with dorsal turret (~82 mm tall, ~185 mm length with railgun barrel).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 32,
+      "unit": "Hammerhead Gunship"
+    },
+    "hekaton-land-fortress": {
+      "approx_height_mm": 98,
+      "approx_length_mm": 165,
+      "approx_width_mm": 100,
+      "base": "Use model",
+      "faction": "Leagues of Votann",
+      "footprint_shape": "Heavy six-wheeled armoured land-train hull with rear turret",
+      "model": "Hekaton Land Fortress",
+      "notes": "Baseless wheeled heavy tank (~6.5 x 3.9 in across wheel arches/sponsons); ~98 mm to top of rear main turret.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 15,
+      "unit": "Hekaton Land Fortress"
+    },
+    "hellhammer": {
+      "approx_height_mm": 115,
+      "approx_length_mm": 225,
+      "approx_width_mm": 140,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Super-heavy tracked rectangular hull with main turret",
+      "model": "Hellhammer",
+      "notes": "Turreted Baneblade hull (~225 x 140 mm, ~115 mm height; ~165-175 mm wide with sponsons).",
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "TOWERING",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 14,
+      "unit": "Hellhammer",
+      "with_sponsons_width_mm": [
+        165,
+        175
+      ]
+    },
+    "hellhound": {
+      "approx_height_mm": 68,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked rectangular Chimera hull with chemical tank and turret",
+      "model": "Hellhound",
+      "notes": "Identical footprint (~120 x 85 mm, ~68 mm height) to standard Chimera.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 25,
+      "unit": "Hellhound"
+    },
+    "hellions": {
+      "approx_height_mm": 66,
+      "approx_length_mm": 52,
+      "approx_width_mm": 40,
+      "base": "Small Flying Base (32 mm)",
+      "faction": "Drukhari",
+      "footprint_shape": "Crescent skyboard with standing rider and hellglaive",
+      "model": "Hellion",
+      "notes": "Shared with Ynnari; skyboard (~52 x 40 mm) overhangs the 32 mm flying base, with standing rider and glaive reaching ~66 mm.",
+      "source": "flying",
+      "source_index": 11,
+      "unit": "Hellions"
+    },
+    "hippogriff-afv": {
+      "approx_height_mm": 68,
+      "approx_length_mm": 122,
+      "approx_width_mm": 82,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Six-wheeled armoured fighting vehicle with dorsal turret",
+      "model": "Hippogriff AFV",
+      "notes": "2026 plastic Armageddon wheeled AFV (~4.8 x 3.2 in footprint); sits comparable in height (~68 mm) to a Chimera turret.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 26,
+      "unit": "Hippogriff AFV"
+    },
+    "hydra": {
+      "approx_height_mm": 82,
+      "approx_length_mm": 125,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "elevated_max_height_mm": 105,
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked Chimera hull with open rear quad-autocannon turret",
+      "model": "Hydra",
+      "notes": "Chimera hull (~125 x 85 mm) with elevated Hydra quad-autocannon mount (~82 mm tall, up to ~105 mm if barrels angled up).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 27,
+      "unit": "Hydra"
+    },
+    "immolator": {
+      "approx_height_mm": 82,
+      "approx_length_mm": 115,
+      "approx_width_mm": 75,
+      "base": "Use model",
+      "faction": "Adepta Sororitas",
+      "footprint_shape": "Tracked rectangular box hull with stained-glass gun turret",
+      "model": "Immolator",
+      "notes": "Rhino chassis (~115 x 75 mm) with tall stained-glass turret canopy (~82 mm height); shared with Imperial Agents Immolator.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 21,
+      "unit": "Immolator"
+    },
+    "impulsor": {
+      "approx_height_mm": 72,
+      "approx_length_mm": 150,
+      "approx_width_mm": 95,
+      "base": "100 mm round",
+      "faction": "Space Marines",
+      "footprint_shape": "Open-backed rectangular hover-chassis",
+      "model": "Impulsor",
+      "notes": "Gladiator/Impulsor hover hull mounted on a 100 mm round hover base (~5.9 x 3.7 in hull overhang); shared with Black Templars Impulsor.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 6,
+      "unit": "Impulsor"
+    },
+    "invader-atvs": {
+      "approx_height_mm": 56,
+      "approx_length_mm": 90,
+      "approx_width_mm": 75,
+      "base": "Use model",
+      "faction": "Space Marines",
+      "footprint_shape": "Wide four-wheeled buggy with rear gunner turret",
+      "model": "Invader ATV",
+      "notes": "Baseless wheeled vehicle (~3.5 x 3.0 in); ~56 mm tall to top of the rear gunner/weapon mount.",
+      "owner_keywords": [
+        "MOUNTED",
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 15,
+      "unit": "Invader ATVs"
+    },
+    "khorne-lord-of-skulls": {
+      "approx_height_mm": 180,
+      "approx_length_mm": 190.5,
+      "approx_width_mm": 127.0,
+      "footprint_shape": "Centred rectangular approximation overfills the sculpt",
+      "height_source": "world-eaters-vehicles",
+      "notes": "Unbased Lord of Skulls with Skullhurler, Gorestorm cannon and great cleaver.",
+      "prior_height_inches": 6.0,
+      "source": "skulls"
+    },
+    "land-raider": {
+      "approx_height_mm": 85,
+      "approx_length_mm": 170,
+      "approx_width_mm": 110,
+      "base": "Use model",
+      "chassis_family_candidate": "land-raider",
+      "faction": "Space Marines",
+      "footprint_shape": "Heavy tracked trapezoidal hull with side sponsons",
+      "model": "Land Raider",
+      "notes": "Standard Land Raider chassis (~6.7 x 4.3 in across side sponsons); shared with Grey Knights Land Raider.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 3,
+      "unit": "Land Raider",
+      "width_includes_sponsons": true
+    },
+    "land-raider-crusader": {
+      "approx_height_mm": 85,
+      "approx_length_mm": 170,
+      "approx_width_mm": 110,
+      "base": "Use model",
+      "chassis_family_candidate": "land-raider",
+      "faction": "Space Marines",
+      "footprint_shape": "Heavy tracked trapezoidal hull with hurricane bolter sponsons",
+      "model": "Land Raider Crusader",
+      "notes": "Identical hull footprint (~170 x 110 mm, ~85 mm height) to standard Land Raider; shared with Grey Knights Land Raider Crusader.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 4,
+      "unit": "Land Raider Crusader",
+      "width_includes_sponsons": true
+    },
+    "land-raider-redeemer": {
+      "approx_height_mm": 85,
+      "approx_length_mm": 170,
+      "approx_width_mm": 110,
+      "base": "Use model",
+      "chassis_family_candidate": "land-raider",
+      "faction": "Space Marines",
+      "footprint_shape": "Heavy tracked trapezoidal hull with flamestorm sponsons",
+      "model": "Land Raider Redeemer",
+      "notes": "Identical hull footprint (~170 x 110 mm, ~85 mm height) to standard Land Raider; shared with Grey Knights Land Raider Redeemer.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 5,
+      "unit": "Land Raider Redeemer",
+      "width_includes_sponsons": true
+    },
+    "land-speeder": {
+      "approx_height_mm": 64,
+      "approx_length_mm": 105,
+      "approx_width_mm": 85,
+      "base": "60 mm flying base",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Space Marines",
+      "footprint_shape": "Compact open-cockpit wedge skimmer",
+      "model": "Land Speeder",
+      "notes": "Classic Land Speeder hull (~4.1 x 3.3 in) overhanging a 60 mm clear flying base (~64 mm tall on stem).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 17,
+      "unit": "Land Speeder"
+    },
+    "land-speeder-vengeance": {
+      "approx_height_mm": 84,
+      "approx_length_mm": 155,
+      "approx_width_mm": 115,
+      "base": "120 x 92 mm oval",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Space Marines (Dark Angels)",
+      "footprint_shape": "Elongated heavy skimmer with rear plasma battery",
+      "model": "Land Speeder Vengeance",
+      "notes": "Overhangs its 120 x 92 mm oval flying base (~6.1 x 4.5 in); ~84 mm tall to top of rear plasma storm battery.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 19,
+      "unit": "Land Speeder Vengeance"
+    },
+    "leman-russ-battle-tank": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked rhomboid battle tank with dorsal turret",
+      "including_barrel_length_mm": 160,
+      "model": "Leman Russ Battle Tank",
+      "notes": "Standard Leman Russ hull (~120 x 85 mm without sponsons; ~105 mm wide with sponsons, ~160 mm long with battle cannon barrel).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 1,
+      "unit": "Leman Russ Battle Tank",
+      "with_sponsons_width_mm": 105
+    },
+    "leman-russ-commander": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked rhomboid battle tank with dorsal turret",
+      "including_barrel_length_mm": [
+        150,
+        175
+      ],
+      "model": "Leman Russ Commander",
+      "notes": "Standard Leman Russ hull (~4.7 x 3.3 in without sponsons; ~105 mm wide with sponsons, ~150-175 mm long including main gun barrel).",
+      "owner_keywords": [
+        "VEHICLE",
+        "CHARACTER",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 0,
+      "unit": "Leman Russ Commander",
+      "with_sponsons_width_mm": 105
+    },
+    "leman-russ-demolisher": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "barrel_overhang_mm": 15,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked rhomboid battle tank with stub-barrel turret",
+      "model": "Leman Russ Demolisher",
+      "notes": "Shares Leman Russ hull (~120 x 85 mm, ~78 mm height; ~105 mm wide with sponsons); short Demolisher cannon protrudes ~15 mm past hull.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 2,
+      "unit": "Leman Russ Demolisher",
+      "with_sponsons_width_mm": 105
+    },
+    "leman-russ-eradicator": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked rhomboid battle tank with nova cannon turret",
+      "model": "Leman Russ Eradicator",
+      "notes": "Identical Leman Russ hull dimensions (~120 x 85 mm, ~78 mm height; ~105 mm wide with sponsons).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 3,
+      "unit": "Leman Russ Eradicator",
+      "with_sponsons_width_mm": 105
+    },
+    "leman-russ-executioner": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked rhomboid battle tank with plasma destroyer turret",
+      "model": "Leman Russ Executioner",
+      "notes": "Identical Leman Russ hull dimensions (~120 x 85 mm, ~78 mm height; ~105 mm wide with sponsons).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 4,
+      "unit": "Leman Russ Executioner",
+      "with_sponsons_width_mm": 105
+    },
+    "leman-russ-exterminator": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked rhomboid battle tank with twin autocannon turret",
+      "model": "Leman Russ Exterminator",
+      "notes": "Identical Leman Russ hull dimensions (~120 x 85 mm, ~78 mm height; ~105 mm wide with sponsons).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 5,
+      "unit": "Leman Russ Exterminator",
+      "with_sponsons_width_mm": 105
+    },
+    "leman-russ-punisher": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked rhomboid battle tank with rotary gatling turret",
+      "model": "Leman Russ Punisher",
+      "notes": "Identical Leman Russ hull dimensions (~120 x 85 mm, ~78 mm height; ~105 mm wide with sponsons).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 6,
+      "unit": "Leman Russ Punisher",
+      "with_sponsons_width_mm": 105
+    },
+    "leman-russ-vanquisher": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 120,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked rhomboid battle tank with long-barrelled anti-tank turret",
+      "including_barrel_length_mm": 185,
+      "model": "Leman Russ Vanquisher",
+      "notes": "Leman Russ hull (~120 x 85 mm, ~78 mm height); long Vanquisher barrel extends total length to ~185 mm.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 7,
+      "unit": "Leman Russ Vanquisher"
+    },
+    "lokhust-destroyers": {
+      "approx_height_mm": 66,
+      "approx_length_mm": 82,
+      "approx_width_mm": 54,
+      "base": "Large Flying Base (60 mm)",
+      "faction": "Necrons",
+      "footprint_shape": "Wedge-shaped repulsor sled with forward gauss cannon arm",
+      "model": "Lokhust Destroyer",
+      "notes": "Destroyer hover-sled (~82 x 54 mm including forward gauss cannon barrel) on a 60 mm flying base (~66 mm tall on stem).",
+      "source": "flying",
+      "source_index": 14,
+      "unit": "Lokhust Destroyers"
+    },
+    "lokhust-lord": {
+      "approx_height_mm": 74,
+      "approx_length_mm": 78,
+      "approx_width_mm": 54,
+      "base": "Large Flying Base (60 mm)",
+      "faction": "Necrons",
+      "footprint_shape": "Wedge-shaped repulsor sled with upright Necron torso",
+      "model": "Lokhust Lord",
+      "notes": "Destroyer hover-sled (~78 x 54 mm) overhangs the front/rear of its 60 mm flying base; raised staff/scythe reaches ~74 mm.",
+      "source": "flying",
+      "source_index": 13,
+      "unit": "Lokhust Lord"
+    },
+    "manticore": {
+      "approx_height_mm": 90,
+      "approx_length_mm": 135,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked Chimera hull with dorsal four-rocket rack",
+      "model": "Manticore",
+      "notes": "Chimera hull (~85 mm wide) extended to ~135 mm length and ~90 mm height by the four Storm Eagle rockets.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 28,
+      "unit": "Manticore"
+    },
+    "mek-gunz": {
+      "approx_height_mm": 54,
+      "approx_length_mm": 85,
+      "approx_width_mm": 65,
+      "base": "Use model",
+      "faction": "Orks",
+      "footprint_shape": "Two-wheeled towed artillery carriage",
+      "model": "Mek Gun",
+      "notes": "Baseless field gun (~3.3 x 2.6 in); deploys with 5 separate Grot Crew models on 25 mm round bases (~24 mm tall).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "separate_pieces": [
+        {
+          "base_diameter_mm": 25,
+          "count": 5,
+          "height_mm": 24,
+          "part": "Grot Crew"
+        }
+      ],
+      "source": "xenos",
+      "source_index": 30,
+      "unit": "Mek Gunz"
+    },
+    "miasmic-malignifier": {
+      "approx_height_mm": 155,
+      "approx_length_mm": 120,
+      "approx_width_mm": 115,
+      "base": "Use model",
+      "faction": "Death Guard",
+      "footprint_shape": "Irregular circular/bell-shaped industrial chimney stack",
+      "model": "Miasmic Malignifier",
+      "notes": "Main furnace piece (~4.7 in diameter base tapering upward to twin smokestacks); deploys alongside the separate Pox Furnace.",
+      "owner_keywords": [
+        "FORTIFICATION",
+        "FRAME"
+      ],
+      "separate_pieces": [
+        {
+          "approx_height_mm": 100,
+          "approx_length_mm": 85,
+          "approx_width_mm": 80,
+          "base": "Use model",
+          "faction": "Death Guard",
+          "footprint_shape": "Irregular circular bell-shaped vent furnace",
+          "model": "Pox Furnace",
+          "notes": "Secondary terrain piece included in the Miasmic Malignifier kit; sits ~3.3 in wide at the base and ~100 mm tall.",
+          "owner_keywords": [
+            "FORTIFICATION",
+            "FRAME"
+          ],
+          "source": "chaos",
+          "source_index": 6,
+          "unit": "Miasmic Malignifier"
+        }
+      ],
+      "source": "chaos",
+      "source_index": 5,
+      "unit": "Miasmic Malignifier"
+    },
+    "monolith": {
+      "approx_height_mm": 225,
+      "approx_length_mm": 150,
+      "approx_width_mm": 150,
+      "base": "160 mm round",
+      "faction": "Necrons",
+      "footprint_shape": "Four-sided truncated pyramid with corner flux arcs",
+      "landed_approximation": {
+        "clearance_mm": [
+          25,
+          30
+        ],
+        "mounted_mm": [
+          225,
+          225
+        ],
+        "nominal_mm": 225,
+        "rectangles_mm": [
+          [
+            150,
+            150
+          ]
+        ],
+        "source": "necrons-891"
+      },
+      "model": "Monolith",
+      "notes": "150 x 150 mm square hull fits largely inside its 160 mm round base; ~225 mm tall on short hover stand.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 16,
+      "unit": "Monolith"
+    },
+    "night-spinner": {
+      "approx_height_mm": 72,
+      "approx_length_mm": 180,
+      "approx_width_mm": 135,
+      "base": "60 mm flying base",
+      "faction": "Aeldari",
+      "footprint_shape": "Forward-swept twin-boom crescent grav-tank with twin doomweaver turret",
+      "model": "Night Spinner",
+      "notes": "Falcon chassis with twin-barrelled Doomweaver turret (~180 mm length, ~72 mm height on flying stem).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 3,
+      "unit": "Night Spinner"
+    },
+    "noctilith-crown": {
+      "approx_height_mm": 165,
+      "approx_length_mm": 165,
+      "approx_width_mm": 165,
+      "base": "Use model",
+      "faction": "Chaos Space Marines",
+      "footprint_shape": "Circular stepped ring dais with tall crescent arch",
+      "model": "Noctilith Crown",
+      "notes": "Baseless circular base ring (~165 mm / 6.5 in outer diameter) supporting a vertical Blackstone ring arch of roughly equal height (~165 mm).",
+      "owner_keywords": [
+        "FORTIFICATION",
+        "FRAME"
+      ],
+      "source": "chaos",
+      "source_index": 7,
+      "unit": "Noctilith Crown"
+    },
+    "obelisk": {
+      "approx_height_mm": 225,
+      "approx_length_mm": 175,
+      "approx_width_mm": 175,
+      "base": "120 x 92 mm oval",
+      "faction": "Necrons",
+      "footprint_shape": "Closed four-sided floating pyramid/obelisk",
+      "landed_approximation": {
+        "clearance_mm": [
+          45,
+          55
+        ],
+        "mounted_mm": [
+          215,
+          240
+        ],
+        "nominal_mm": 215,
+        "rectangles_mm": [
+          [
+            185,
+            185
+          ]
+        ],
+        "source": "necrons-891"
+      },
+      "model": "Obelisk",
+      "mounted_range_mm": [
+        215,
+        240
+      ],
+      "notes": "160-185 mm square footprint heavily overhangs its 120 x 92 mm oval flying base; ~215-240 mm tall on stem.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 17,
+      "square_span_mm": [
+        160,
+        185
+      ],
+      "unit": "Obelisk"
+    },
+    "pallas-grav-attack": {
+      "approx_height_mm": 64,
+      "approx_length_mm": 115,
+      "approx_width_mm": 75,
+      "base": "105 x 70 mm oval",
+      "faction": "Adeptus Custodes",
+      "footprint_shape": "Compact twin-prowed light grav-skimmer",
+      "model": "Pallas Grav-Attack",
+      "notes": "Light Custodes skimmer (~4.5 x 3.0 in) closely matching its 105 x 70 mm oval flying base (~64 mm tall on stem).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 27,
+      "unit": "Pallas Grav-Attack"
+    },
+    "piranhas": {
+      "approx_height_mm": 60,
+      "approx_length_mm": 105,
+      "approx_width_mm": 110,
+      "base": "60 mm flying base",
+      "faction": "T'au Empire",
+      "footprint_shape": "Wide crescent-winged light skimmer",
+      "model": "TX4 Piranha",
+      "notes": "Granted FRAME in v1.3; ~105 mm long by ~110 mm wide across swept wingtips/drones on 60 mm flying base.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 34,
+      "unit": "Piranhas"
+    },
+    "plague-drones": {
+      "approx_height_mm": 95,
+      "approx_length_mm": 85,
+      "approx_width_mm": 80,
+      "base": "Large Flying Base (60 mm)",
+      "faction": "Chaos Daemons",
+      "footprint_shape": "Wide winged Rot Fly with Plaguebearer rider",
+      "model": "Plague Drone",
+      "notes": "Splayed insect wings (~80 mm wide) and elongated body (~85 mm long) overhang the 60 mm flying base on all sides (~95 mm tall).",
+      "source": "flying",
+      "source_index": 2,
+      "unit": "Plague Drones"
+    },
+    "plagueburst-crawler": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 140,
+      "approx_width_mm": 110,
+      "base": "Use model",
+      "faction": "Death Guard",
+      "footprint_shape": "Wide tracked wedge hull with front dozer blade and rear mortar",
+      "model": "Plagueburst Crawler",
+      "notes": "Significantly wider and longer than a Rhino chassis (~5.5 in long x 4.3 in wide across tracks/blade, up to ~120 mm wide with sponson barrels).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "chaos",
+      "source_index": 4,
+      "unit": "Plagueburst Crawler",
+      "with_sponsons_max_width_mm": 120
+    },
+    "raider": {
+      "approx_height_mm": 115,
+      "approx_length_mm": 180,
+      "approx_width_mm": 85,
+      "base": "60 mm flying base",
+      "deck_height_mm": 68,
+      "faction": "Drukhari",
+      "footprint_shape": "Narrow, pointed skiff hull with tall central sail",
+      "model": "Raider",
+      "notes": "Shared with Ynnari Raider; ~68 mm tall to deck/gunner rails, reaching ~115 mm at top of central aether-sail.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 9,
+      "unit": "Raider"
+    },
+    "ravager": {
+      "approx_height_mm": 115,
+      "approx_length_mm": 180,
+      "approx_width_mm": 105,
+      "base": "60 mm flying base",
+      "faction": "Drukhari",
+      "footprint_shape": "Narrow, pointed skiff hull with side weapon sponsons and central sail",
+      "model": "Ravager",
+      "notes": "Raider hull widened to ~105 mm by twin side dark-lance/disintegrator turrets; ~115 mm tall to aether-sail tip.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 10,
+      "unit": "Ravager"
+    },
+    "ravenwing-darkshroud": {
+      "approx_height_mm": 88,
+      "approx_length_mm": 155,
+      "approx_width_mm": 115,
+      "base": "120 x 92 mm oval",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Space Marines (Dark Angels)",
+      "footprint_shape": "Elongated heavy skimmer with rear stone shrine/icon",
+      "model": "Ravenwing Darkshroud",
+      "notes": "Shares Land Speeder Vengeance hull (~155 x 115 mm) with slightly taller rear gothic shrine (~88 mm total height).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 20,
+      "unit": "Ravenwing Darkshroud"
+    },
+    "razorback": {
+      "approx_height_mm": 72,
+      "approx_length_mm": 115,
+      "approx_width_mm": 75,
+      "base": "Use model",
+      "faction": "Space Marines",
+      "footprint_shape": "Tracked rectangular box hull with remote roof turret",
+      "model": "Razorback",
+      "notes": "Rhino chassis (~115 x 75 mm) with dorsal twin heavy weapon turret raising overall height to ~72 mm; shared with Grey Knights Razorback.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 1,
+      "unit": "Razorback"
+    },
+    "reavers": {
+      "approx_height_mm": 60,
+      "approx_length_mm": 82,
+      "approx_width_mm": 38,
+      "base": "Small Flying Base (32 mm)",
+      "faction": "Drukhari",
+      "footprint_shape": "Fork-prowed needle jetbike with hunched rider",
+      "model": "Reaver",
+      "nose_and_tail_overhang_each_mm": 25,
+      "notes": "Shared with Ynnari Reavers; ~82 x 38 mm hull overhangs the 32 mm base by ~25 mm front and rear (~60 mm tall on stem).",
+      "source": "flying",
+      "source_index": 12,
+      "unit": "Reavers"
+    },
+    "repulsor": {
+      "approx_height_mm": 88,
+      "approx_length_mm": 175,
+      "approx_width_mm": 110,
+      "base": "100 mm round",
+      "faction": "Space Marines",
+      "footprint_shape": "Heavy elongated rectangular hover-tank with turret",
+      "model": "Repulsor",
+      "notes": "Larger than Impulsor/Gladiator (~6.9 x 4.3 in hull overhanging 100 mm round base); shared with Black Templars Repulsor.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 10,
+      "unit": "Repulsor"
+    },
+    "repulsor-executioner": {
+      "approx_height_mm": 95,
+      "approx_length_mm": 180,
+      "approx_width_mm": 110,
+      "base": "100 mm round",
+      "faction": "Space Marines",
+      "footprint_shape": "Heavy elongated rectangular hover-tank with oversized turret",
+      "including_barrel_length_mm": 215,
+      "model": "Repulsor Executioner",
+      "notes": "Repulsor hull with taller heavy turret (~95 mm height, ~215 mm length including plasma/laser barrel); shared with Black Templars.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 11,
+      "unit": "Repulsor Executioner"
+    },
+    "rhino": {
+      "approx_height_mm": 65,
+      "approx_length_mm": 115,
+      "approx_width_mm": 75,
+      "base": "Use model",
+      "chassis_family_candidate": "rhino",
+      "common_core_candidate_mm": [
+        115,
+        75
+      ],
+      "faction": "Space Marines",
+      "footprint_shape": "Tracked rectangular armoured box hull",
+      "model": "Rhino",
+      "notes": "Standard Rhino chassis (~4.5 x 3.0 in); shared with Grey Knights Rhino, Sororitas Rhino, Imperial Rhino, and Anathema Psykana Rhino.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 0,
+      "unit": "Rhino"
+    },
+    "rogal-dorn-battle-tank": {
+      "approx_height_mm": 88,
+      "approx_length_mm": 155,
+      "approx_width_mm": 115,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Wide tracked heavy battle tank with dorsal turret",
+      "model": "Rogal Dorn Battle Tank",
+      "notes": "Identical hull dimensions (~155 x 115 mm, ~88 mm height) to Rogal Dorn Commander.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 9,
+      "unit": "Rogal Dorn Battle Tank"
+    },
+    "rogal-dorn-commander": {
+      "approx_height_mm": 88,
+      "approx_length_mm": 155,
+      "approx_width_mm": 115,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Wide tracked heavy battle tank with dorsal turret",
+      "including_barrel_length_mm": 185,
+      "model": "Rogal Dorn Commander",
+      "notes": "Baseless heavy tank (~6.1 x 4.5 in across tracks/sponsons; ~185 mm long including main gun barrel).",
+      "owner_keywords": [
+        "VEHICLE",
+        "CHARACTER",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 8,
+      "unit": "Rogal Dorn Commander"
+    },
+    "sagitaur": {
+      "approx_height_mm": 64,
+      "approx_length_mm": 115,
+      "approx_width_mm": 80,
+      "base": "Use model",
+      "faction": "Leagues of Votann",
+      "footprint_shape": "Compact four-wheeled all-terrain buggy with dorsal turret",
+      "model": "Sagitaur",
+      "notes": "Baseless wheeled transport (~4.5 x 3.1 in); ~64 mm to top of the dorsal missile/autocannon/beam turret.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 14,
+      "unit": "Sagitaur"
+    },
+    "sammael": {
+      "approx_height_mm": 76,
+      "approx_length_mm": 110,
+      "approx_width_mm": 65,
+      "base": "60 mm flying base",
+      "faction": "Space Marines (Dark Angels)",
+      "footprint_shape": "Elongated baroque jetbike",
+      "model": "Sammael",
+      "notes": "Corvex jetbike (~4.3 x 2.6 in) mounted on a 60 mm flying base (~76 mm tall to top of rider/banner).",
+      "owner_keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "EPIC HERO",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 18,
+      "unit": "Sammael"
+    },
+    "screamers": {
+      "approx_height_mm": 48,
+      "approx_length_mm": 68,
+      "approx_width_mm": 48,
+      "base": "Small Flying Base (32 mm)",
+      "faction": "Chaos Daemons",
+      "footprint_shape": "Crescent-winged manta-ray daemon",
+      "model": "Screamer",
+      "mounted_range_mm": [
+        42,
+        52
+      ],
+      "notes": "Swept side fins (~48 mm wide) and tail (~68 mm long) extend past the 32 mm flying base; height varies ~42-52 mm by stem length.",
+      "source": "flying",
+      "source_index": 3,
+      "unit": "Screamers"
+    },
+    "shadow-weaver-platform": {
+      "approx_height_mm": 50,
+      "approx_length_mm": 72,
+      "approx_width_mm": 58,
+      "base": "Use model",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Aeldari",
+      "footprint_shape": "Tripod/hover-skid crescent artillery carriage",
+      "model": "Shadow Weaver Platform",
+      "notes": "Baseless support weapon carriage sharing the D-cannon chassis; deploys with 2 separate Guardian Crew on 28.5 mm bases (~38 mm tall).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "separate_pieces": [
+        {
+          "base_diameter_mm": 28.5,
+          "count": 2,
+          "height_mm": 38,
+          "part": "Guardian Crew"
+        }
+      ],
+      "source": "xenos",
+      "source_index": 5,
+      "unit": "Shadow Weaver Platform"
+    },
+    "shadowsword": {
+      "approx_height_mm": 100,
+      "approx_length_mm": 225,
+      "approx_width_mm": 140,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Super-heavy tracked rectangular casemate hull with long volcano cannon",
+      "including_barrel_length_mm": 275,
+      "model": "Shadowsword",
+      "notes": "Casemate Baneblade hull (~225 x 140 mm, ~100 mm height; ~275 mm total length including long Volcano cannon barrel).",
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "TOWERING",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 15,
+      "unit": "Shadowsword"
+    },
+    "shining-spears": {
+      "approx_height_mm": 68,
+      "approx_length_mm": 95,
+      "approx_width_mm": 35,
+      "base": "Large Flying Base (60 mm)",
+      "faction": "Aeldari",
+      "footprint_shape": "Elongated jetbike with forward-projecting laser lance",
+      "model": "Shining Spear",
+      "notes": "Jetbike chassis (~75 mm) extended to ~95 mm length by the forward laser lance; overhangs front/back of the 60 mm base.",
+      "source": "flying",
+      "source_index": 4,
+      "unit": "Shining Spears"
+    },
+    "shroud-runners": {
+      "approx_height_mm": [
+        65,
+        70
+      ],
+      "approx_length_mm": [
+        85,
+        90
+      ],
+      "approx_width_mm": [
+        35,
+        40
+      ],
+      "base": "Large Flying Base (60 mm)",
+      "base_lip_mm": [
+        63.6,
+        65
+      ],
+      "faction": "Aeldari",
+      "footprint_shape": "Slender tandem dart with swept twin tailfins",
+      "hull_and_riders_height_mm": [
+        35,
+        40
+      ],
+      "model": "Shroud Runner",
+      "nose_and_tail_overhang_each_mm": [
+        12,
+        15
+      ],
+      "notes": "No lateral overhang. Lower forward pilot, raised rear gunner. Mounted height varies with stand and tilt.",
+      "source": "shroud-runners",
+      "stem_mm": [
+        30,
+        35
+      ],
+      "unit": "Shroud Runners"
+    },
+    "skorpius-disintegrator": {
+      "approx_height_mm": 72,
+      "approx_length_mm": 140,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Adeptus Mechanicus",
+      "footprint_shape": "Enclosed rectangular hover-tank with rear turret",
+      "model": "Skorpius Disintegrator",
+      "notes": "Shares Skorpius Dunerider hover skirt (~140 x 85 mm) with enclosed deck and rear main turret (~72 mm height).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 29,
+      "unit": "Skorpius Disintegrator"
+    },
+    "skorpius-dunerider": {
+      "approx_height_mm": 64,
+      "approx_length_mm": 140,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Adeptus Mechanicus",
+      "footprint_shape": "Open-topped rectangular landing-craft hovercraft",
+      "model": "Skorpius Dunerider",
+      "notes": "Baseless hovercraft (~5.5 x 3.3 in); ~64 mm tall to top of rear gun shield/crew.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 28,
+      "unit": "Skorpius Dunerider"
+    },
+    "skull-altar": {
+      "approx_height_mm": 115,
+      "approx_length_mm": 127,
+      "approx_width_mm": 115,
+      "base": "Use model",
+      "faction": "Chaos Daemons",
+      "footprint_shape": "Irregular stepped octagonal dais with front staircase",
+      "model": "Skull Altar",
+      "notes": "Baseless terrain piece (~5.0 x 4.5 in footprint); highest points are the twin flanking skull braziers/pillars at the rear.",
+      "owner_keywords": [
+        "FORTIFICATION",
+        "FRAME"
+      ],
+      "source": "chaos",
+      "source_index": 0,
+      "unit": "Skull Altar"
+    },
+    "sky-ray-gunship": {
+      "approx_height_mm": 90,
+      "approx_length_mm": 145,
+      "approx_width_mm": 115,
+      "base": "60 mm flying base",
+      "faction": "T'au Empire",
+      "footprint_shape": "Manta-ray grav-tank with elevated seeker-missile rack",
+      "model": "TX78 Sky Ray Gunship",
+      "notes": "Granted FRAME in v1.3; Devilfish hull with tall dorsal missile rack (~90 mm total height).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 33,
+      "unit": "Sky Ray Gunship"
+    },
+    "skyweavers": {
+      "approx_height_mm": 72,
+      "approx_length_mm": 92,
+      "approx_width_mm": 42,
+      "base": "Large Flying Base (60 mm)",
+      "faction": "Harlequins",
+      "footprint_shape": "Elongated two-seater jetbike with twin tailfins",
+      "model": "Skyweaver",
+      "nose_and_tail_overhang_each_mm": 16,
+      "notes": "Tandem Harlequin jetbike (~92 x 42 mm) overhangs front/back of its 60 mm base by ~16 mm; rear pillion rider reaches ~72 mm.",
+      "source": "flying",
+      "source_index": 8,
+      "unit": "Skyweavers"
+    },
+    "sporocyst": {
+      "approx_height_mm": 140,
+      "approx_length_mm": 120,
+      "approx_width_mm": 120,
+      "base": "100 mm round",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Tyranids",
+      "footprint_shape": "Five-sided organic artillery bunker",
+      "keyword_review": {
+        "app": "Hull base, no printed FRAME"
+      },
+      "model": "Sporocyst",
+      "notes": "Built from the Tyrannocyte kit seated directly on a 100 mm round base without tentacle stilts (~140 mm tall).",
+      "owner_keywords": [
+        "MONSTER",
+        "HULL"
+      ],
+      "source": "xenos",
+      "source_index": 39,
+      "unit": "Sporocyst"
+    },
+    "starweaver": {
+      "approx_height_mm": 70,
+      "approx_length_mm": 121,
+      "approx_width_mm": 109,
+      "base": "60 mm flying base",
+      "faction": "Aeldari",
+      "footprint_shape": "Forward-swept delta/crescent skimmer with open rear deck",
+      "hull_height_mm": 42,
+      "model": "Starweaver",
+      "mounted_range_mm": [
+        70,
+        75
+      ],
+      "notes": "Hull alone is ~42 mm tall; reaches ~70-75 mm on flying stem (up to ~85 mm with rear crew riders).",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 7,
+      "unit": "Starweaver",
+      "with_rear_riders_max_height_mm": 85
+    },
+    "stompa": {
+      "approx_height_mm": 255,
+      "approx_length_mm": 180,
+      "approx_width_mm": 210,
+      "base": "Use model",
+      "faction": "Orks",
+      "footprint_shape": "Conical/bell-skirted gargantuan bipedal walker",
+      "model": "Stompa",
+      "notes": "Baseless ~180 mm diameter lower skirt widening to ~210 mm across gun/chainsword arms; ~255 mm to smokestack tips.",
+      "owner_keywords": [
+        "VEHICLE",
+        "WALKER",
+        "TITANIC",
+        "TOWERING",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "skirt_diameter_mm": 180,
+      "source": "xenos",
+      "source_index": 25,
+      "unit": "Stompa"
+    },
+    "storm-speeder-hailstrike": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 135,
+      "approx_width_mm": 105,
+      "base": "90 x 52.5 mm oval",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Space Marines",
+      "footprint_shape": "Wedge-nosed skimmer gunship with stub wings",
+      "model": "Storm Speeder Hailstrike",
+      "notes": "Heavily overhangs its 90 x 52.5 mm oval flying base (~5.3 x 4.1 in); ~78 mm tall mounted on stem.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 12,
+      "unit": "Storm Speeder Hailstrike"
+    },
+    "storm-speeder-hammerstrike": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 135,
+      "approx_width_mm": 105,
+      "base": "90 x 52.5 mm oval",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Space Marines",
+      "footprint_shape": "Wedge-nosed skimmer gunship with stub wings",
+      "model": "Storm Speeder Hammerstrike",
+      "notes": "Shares identical Storm Speeder hull (~135 x 105 mm, ~78 mm height on 90 x 52.5 mm oval flying base) with Hailstrike.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 13,
+      "unit": "Storm Speeder Hammerstrike"
+    },
+    "storm-speeder-thunderstrike": {
+      "approx_height_mm": 82,
+      "approx_length_mm": 135,
+      "approx_width_mm": 105,
+      "base": "90 x 52.5 mm oval",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Space Marines",
+      "footprint_shape": "Wedge-nosed skimmer gunship with dorsal missile pod",
+      "model": "Storm Speeder Thunderstrike",
+      "notes": "Storm Speeder hull with slightly taller dorsal stormfury missile pod (~82 mm total height on flying base).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "imperium",
+      "source_index": 14,
+      "unit": "Storm Speeder Thunderstrike"
+    },
+    "stormlord": {
+      "approx_height_mm": 100,
+      "approx_length_mm": 225,
+      "approx_width_mm": 140,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Super-heavy tracked rectangular casemate hull with open rear deck",
+      "model": "Stormlord",
+      "notes": "Casemate Baneblade hull (~225 x 140 mm, ~100 mm height; ~165-175 mm wide with sponsons).",
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "TOWERING",
+        "TRANSPORT",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 16,
+      "unit": "Stormlord",
+      "with_sponsons_width_mm": [
+        165,
+        175
+      ]
+    },
+    "stormsword": {
+      "approx_height_mm": 100,
+      "approx_length_mm": 225,
+      "approx_width_mm": 140,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Super-heavy tracked rectangular casemate hull",
+      "keyword_review": {
+        "app": "Hull base, no printed FRAME",
+        "publisher_pdf": "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_astra_militarum-o8vxvu0qv9-wfeykk95wd.pdf",
+        "publisher_update": "add_FRAME_to_keyword_section",
+        "source": "frame-review"
+      },
+      "model": "Stormsword",
+      "notes": "Casemate Baneblade hull (~225 x 140 mm, ~100 mm height); carries HULL keyword on app card pending official FRAME reconciliation.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "TOWERING",
+        "HULL"
+      ],
+      "source": "astra-militarum",
+      "source_index": 17,
+      "unit": "Stormsword"
+    },
+    "talos": {
+      "approx_height_mm": 98,
+      "approx_length_mm": 110,
+      "approx_width_mm": 80,
+      "base": "Large Flying Base (60 mm)",
+      "faction": "Drukhari",
+      "footprint_shape": "Hunched armoured carapace with extended surgical arms and tail gun",
+      "model": "Talos",
+      "notes": "Shares Cronos hull (~110 x 80 mm with extended claws/ichor injectors) on a 60 mm flying base (~98 mm tall).",
+      "source": "flying",
+      "source_index": 10,
+      "unit": "Talos"
+    },
+    "taurox": {
+      "approx_height_mm": 74,
+      "approx_length_mm": 115,
+      "approx_width_mm": 68,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Narrow four-track armoured truck hull",
+      "model": "Taurox",
+      "notes": "Narrower and taller than a Chimera (~4.5 x 2.7 in footprint, ~74 mm tall to roof weapon mount).",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 21,
+      "unit": "Taurox"
+    },
+    "taurox-prime": {
+      "approx_height_mm": 74,
+      "approx_length_mm": 115,
+      "approx_width_mm": 68,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Narrow four-track armoured truck hull with dorsal turret",
+      "model": "Taurox Prime",
+      "notes": "Shares Taurox hull dimensions (~115 x 68 mm, ~74 mm height to top of turret/missile rack).",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 22,
+      "unit": "Taurox Prime"
+    },
+    "tesseract-vault": {
+      "approx_height_mm": 265,
+      "approx_length_mm": 250,
+      "approx_width_mm": 250,
+      "base": "120 x 92 mm oval",
+      "faction": "Necrons",
+      "footprint_shape": "Open cruciform cross-shaped floating frame",
+      "landed_approximation": {
+        "clearance_mm": [
+          45,
+          55
+        ],
+        "mounted_mm": [
+          255,
+          275
+        ],
+        "nominal_mm": 255,
+        "rectangles_mm": [
+          [
+            250,
+            92
+          ],
+          [
+            92,
+            250
+          ]
+        ],
+        "source": "necrons-891"
+      },
+      "model": "Tesseract Vault",
+      "notes": "Splayed wall petals span ~250 x 250 mm, overhanging the 120 x 92 mm oval base by 65-79 mm on all sides.",
+      "overhang_mm": [
+        65,
+        79
+      ],
+      "owner_keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 18,
+      "unit": "Tesseract Vault"
+    },
+    "the-blue-scribes": {
+      "approx_height_mm": 72,
+      "approx_length_mm": 65,
+      "approx_width_mm": 62,
+      "base": "Large Flying Base (60 mm)",
+      "faction": "Chaos Daemons",
+      "footprint_shape": "Circular Disc of Tzeentch with twin Horrors and floating parchment",
+      "model": "The Blue Scribes",
+      "notes": "Disc (~55 mm diameter) with overhanging tendrils/scrolls (~65 x 62 mm) mounted on a clear flying stem (~72 mm total height).",
+      "source": "flying",
+      "source_index": 0,
+      "unit": "The Blue Scribes"
+    },
+    "tidewall-droneport": {
+      "approx_height_mm": 62,
+      "approx_length_mm": 145,
+      "approx_width_mm": 145,
+      "base": "Use model",
+      "faction": "T'au Empire",
+      "footprint_shape": "Circular floating bunker disc",
+      "model": "Tidewall Droneport",
+      "notes": "Granted FRAME in v1.3; baseless circular disc (~145 mm / 5.7 in diameter, ~62 mm tall).",
+      "owner_keywords": [
+        "FORTIFICATION",
+        "VEHICLE",
+        "TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 35,
+      "unit": "Tidewall Droneport"
+    },
+    "tidewall-gunrig": {
+      "approx_height_mm": 78,
+      "approx_length_mm": 145,
+      "approx_width_mm": 145,
+      "base": "Use model",
+      "faction": "T'au Empire",
+      "footprint_shape": "Circular floating bunker disc with central railgun turret",
+      "model": "Tidewall Gunrig",
+      "notes": "Granted FRAME in v1.3; ~145 mm circular base disc with elevated twin-railgun turret (~78 mm tall).",
+      "owner_keywords": [
+        "FORTIFICATION",
+        "VEHICLE",
+        "TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 36,
+      "unit": "Tidewall Gunrig"
+    },
+    "tidewall-shieldline": {
+      "approx_height_mm": 44,
+      "approx_length_mm": 300,
+      "approx_width_mm": 65,
+      "base": "Use model",
+      "faction": "T'au Empire",
+      "footprint_shape": "Curved linear floating energy-barrier wall",
+      "model": "Tidewall Shieldline",
+      "notes": "Granted FRAME in v1.3; ~300 mm (~11.8 in) wide curved wall section; optional Defence Platform adds a ~145 mm circular disc (~46 mm tall).",
+      "owner_keywords": [
+        "FORTIFICATION",
+        "VEHICLE",
+        "TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "separate_pieces": [
+        {
+          "diameter_mm": 145,
+          "height_mm": 46,
+          "optional": true,
+          "part": "Tidewall Defence Platform"
+        }
+      ],
+      "source": "xenos",
+      "source_index": 37,
+      "unit": "Tidewall Shieldline"
+    },
+    "tomb-blades": {
+      "approx_height_mm": 64,
+      "approx_length_mm": 58,
+      "approx_width_mm": 52,
+      "base": "Small Flying Base (32 mm)",
+      "faction": "Necrons",
+      "footprint_shape": "Curved crescent-wing jetbike pod",
+      "model": "Tomb Blade",
+      "notes": "Compact crescent hull (~58 x 52 mm) overhangs its 32 mm flying base on all sides (~64 mm tall to top of dorsal vanes).",
+      "source": "flying",
+      "source_index": 15,
+      "unit": "Tomb Blades"
+    },
+    "toxicrene": {
+      "approx_height_mm": 115,
+      "approx_length_mm": 155,
+      "approx_width_mm": 175,
+      "base": "120 x 92 mm oval",
+      "faction": "Tyranids",
+      "footprint_shape": "Broad quadrupedal bio-monster with wide sweeping lash whips",
+      "model": "Toxicrene",
+      "notes": "Maleceptor body (~135 mm long) widened dramatically to ~175 mm (~6.9 in) by its twelve sweeping hypertoxic tentacles.",
+      "owner_keywords": [
+        "MONSTER",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 40,
+      "unit": "Toxicrene"
+    },
+    "triarch-stalker": {
+      "approx_height_mm": 88,
+      "approx_length_mm": 145,
+      "approx_width_mm": 140,
+      "base": "Use model",
+      "faction": "Necrons",
+      "footprint_shape": "Wide six-legged arachnid walker",
+      "model": "Triarch Stalker",
+      "notes": "Baseless walker whose splayed legs form a ~145 x 140 mm (~5.7 x 5.5 in) spider-like footprint.",
+      "owner_keywords": [
+        "VEHICLE",
+        "WALKER",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 24,
+      "unit": "Triarch Stalker"
+    },
+    "trukk": {
+      "approx_height_mm": 80,
+      "approx_length_mm": 135,
+      "approx_width_mm": 75,
+      "base": "Use model",
+      "faction": "Orks",
+      "footprint_shape": "Six-wheeled/half-track open-bed ramshackle truck",
+      "model": "Trukk",
+      "notes": "Baseless vehicle (~5.3 x 3.0 in); ~80 mm tall to top of cab/boarding plank/gunner.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 26,
+      "unit": "Trukk"
+    },
+    "tyrannocyte": {
+      "approx_height_mm": 165,
+      "approx_length_mm": 120,
+      "approx_width_mm": 120,
+      "base": "100 mm round",
+      "faction": "Tyranids",
+      "footprint_shape": "Five-sided organic drop-pod balanced on tentacle struts",
+      "model": "Tyrannocyte",
+      "notes": "Spore-pod body (~120 mm diameter) balances on tentacle tips on a 100 mm round base (~165 mm tall).",
+      "owner_keywords": [
+        "MONSTER",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 38,
+      "unit": "Tyrannocyte"
+    },
+    "tyrannofex": {
+      "approx_height_mm": 125,
+      "approx_length_mm": 170,
+      "approx_width_mm": 95,
+      "base": "120 x 92 mm oval",
+      "faction": "Tyranids",
+      "footprint_shape": "Hexapodal heavy bio-tank with long forward cannon",
+      "model": "Tyrannofex",
+      "notes": "Overhangs its 120 x 92 mm oval base at front and rear (~170 mm length with Rupture Cannon, ~125 mm to dorsal chimney tips).",
+      "owner_keywords": [
+        "MONSTER",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 41,
+      "unit": "Tyrannofex"
+    },
+    "venom": {
+      "approx_height_mm": 68,
+      "approx_length_mm": 115,
+      "approx_width_mm": 85,
+      "base": "60 mm flying base",
+      "faction": "Drukhari",
+      "footprint_shape": "Compact crescent-winged light skimmer",
+      "hull_and_gunner_height_mm": 55,
+      "model": "Venom",
+      "notes": "Shared with Ynnari Venom; ~55 mm hull/gunner height, reaching ~68 mm mounted on flying stem.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 11,
+      "unit": "Venom"
+    },
+    "vibro-cannon-platform": {
+      "approx_height_mm": 50,
+      "approx_length_mm": 78,
+      "approx_width_mm": 58,
+      "base": "Use model",
+      "base_review": "Owner description differs from app base label",
+      "faction": "Aeldari",
+      "footprint_shape": "Tripod/hover-skid crescent artillery carriage with long barrel",
+      "model": "Vibro Cannon Platform",
+      "notes": "Baseless support weapon carriage with extended Vibro Cannon barrel (~78 mm long); deploys with 2 Guardian Crew on 28.5 mm bases (~38 mm tall).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "separate_pieces": [
+        {
+          "base_diameter_mm": 28.5,
+          "count": 2,
+          "height_mm": 38,
+          "part": "Guardian Crew"
+        }
+      ],
+      "source": "xenos",
+      "source_index": 6,
+      "unit": "Vibro Cannon Platform"
+    },
+    "voidweaver": {
+      "approx_height_mm": 75,
+      "approx_length_mm": 125,
+      "approx_width_mm": 109,
+      "base": "60 mm flying base",
+      "faction": "Aeldari",
+      "footprint_shape": "Forward-swept delta/crescent skimmer with dorsal prismatic cannon",
+      "model": "Voidweaver",
+      "notes": "Shares Starweaver hull (~125 x 109 mm) with rear gunner canopy and top-mounted prismatic/haywire cannon.",
+      "owner_keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 8,
+      "unit": "Voidweaver"
+    },
+    "warlock-skyrunners": {
+      "approx_height_mm": 65,
+      "approx_length_mm": 78,
+      "approx_width_mm": 32,
+      "base": "Small Flying Base (32 mm)",
+      "faction": "Aeldari",
+      "footprint_shape": "Narrow pointed jetbike with upright robed rider",
+      "model": "Warlock Skyrunner",
+      "notes": "Shares identical jetbike hull (~78 x 32 mm) and ~65 mm stem height with Farseer Skyrunner; overhangs 32 mm base front and rear.",
+      "source": "flying",
+      "source_index": 6,
+      "unit": "Warlock Skyrunners"
+    },
+    "wave-serpent": {
+      "approx_height_mm": 70,
+      "approx_length_mm": 190,
+      "approx_width_mm": 135,
+      "base": "60 mm flying base",
+      "faction": "Aeldari",
+      "footprint_shape": "Forward-swept twin-boom crescent grav-tank",
+      "model": "Wave Serpent",
+      "notes": "Extended front nose vanes make it slightly longer than a Falcon (~190 mm vs ~175 mm); heavily overhangs its 60 mm flying base.",
+      "owner_keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FLY",
+        "FRAME"
+      ],
+      "source": "xenos",
+      "source_index": 0,
+      "unit": "Wave Serpent"
+    },
+    "windriders": {
+      "approx_height_mm": 62,
+      "approx_length_mm": 78,
+      "approx_width_mm": 32,
+      "base": "Small Flying Base (32 mm)",
+      "faction": "Aeldari",
+      "footprint_shape": "Narrow pointed jetbike with forward-leaning rider",
+      "model": "Windrider",
+      "notes": "Identical ~78 x 32 mm jetbike hull overhanging the 32 mm base; slightly lower rider posture (~62 mm) than Farseer/Warlock.",
+      "source": "flying",
+      "source_index": 7,
+      "unit": "Windriders"
+    },
+    "wyvern": {
+      "approx_height_mm": 76,
+      "approx_length_mm": 125,
+      "approx_width_mm": 85,
+      "base": "Use model",
+      "faction": "Astra Militarum",
+      "footprint_shape": "Tracked Chimera hull with open rear quad-mortar turret",
+      "model": "Wyvern",
+      "notes": "Shares Hydra hull (~125 x 85 mm) with lower-profile quad stormshard mortar turret (~76 mm height).",
+      "owner_keywords": [
+        "VEHICLE",
+        "FRAME"
+      ],
+      "source": "astra-militarum",
+      "source_index": 29,
+      "unit": "Wyvern"
+    }
+  },
+  "interpretation": {
+    "base_authority": "For the six reviewed Speeders, official_base records the Event Companion label and page. Owner base descriptions and any overhang relative to them remain unverified. Kit identification and round-base interpretation come from the owner review.",
+    "dimensions": "Length, width, height in mm. Two-element scalar ranges give low and high. Notes retain local extensions and assembly assumptions. Unknown offsets, openings and component heights remain unresolved.",
+    "distance": "Ordinary based non-FRAME distances use bases. FRAME distances use the nearest physical piece. An outer envelope cannot resolve a distance. HULL without confirmed FRAME needs review.",
+    "identity": "Unit keys group candidate kit associations. Each route and app profile remains distinct. Shared estimates require configuration checks.",
+    "labels": "Printed FRAME and base labels come from the obligation index. Owner keywords and base descriptions are observations only. A conflict requires independent review.",
+    "necrons": "Landed approximations describe #891 only. New nominal dimensions do not revise runtime clearance or imply unchanged offsets.",
+    "sources": "SHA-256 over original bytes or canonical JSON for inline records (UTF-8, sorted keys, compact separators). Source indices start at zero.",
+    "visibility_and_clearance": "Use physical shape independently of distance policy, accounting for overhang, pose and separate pieces."
+  },
+  "schema": "v1008-nominal-geometry-v1",
+  "sources": {
+    "astra-militarum": {
+      "method": "Measurements (approx_length_mm, approx_width_mm, approx_height_mm) represent standard assembly from the bottom of the base (or lowest track/wheel/hull contact point for baseless vehicles) to the highest standard structural point, excluding optional vehicle pintle/hunter-killer mounts or lateral sponson width extensions (noted in notes).",
+      "rows": 31,
+      "sha256": "9bf55ea5defaa3df2e7d907d4d3e8ea9f2f1f55e633ceb15981dbfac03f0dc09"
+    },
+    "chaos": {
+      "canonical_sha256": "b848b32b31aac62cd6079419a4443fd2cbe2aacb63d66baf7823c100b4aece81"
+    },
+    "chaos-rhino": {
+      "path": "data/source_audits/emperors_children_2026_12/chaos-rhino-geometry.json",
+      "sha256": "529e41d5146425fc5988e6bb0c6b74f4136f28fc4c0d14a8ecbf95909affed6c"
+    },
+    "event-companion": {
+      "package_id": "gw-11e-warhammer-event-companion-v1-4-2026-12",
+      "section": "Base Size Guide",
+      "sha256": "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c",
+      "version": "1.4"
+    },
+    "flying": {
+      "method": "Because these non-FRAME units measure distances base-to-base (60 mm Large Flying Base or 32 mm Small Flying Base), approx_length_mm, approx_width_mm, and approx_height_mm define the overhanging physical body/miniature envelope above the base for true line-of-sight (LoS) and terrain clearance.",
+      "rows": 17,
+      "sha256": "c0e2417b09088ee6dc4a9fb97312247cc055dcee4fd65a633083ccd122edf709"
+    },
+    "frame-review": {
+      "sha256": "c92e3226b594158f335b3826b78bf9fa32d46e16e006d8ff43bb2b5ac132fb43"
+    },
+    "gnarlmaw": {
+      "path": "data/source_audits/feculent_gnarlmaw_2026_11/geometry.json",
+      "sha256": "f9c2a6e58dcfb601fa488b586fd7bb88e53174d378ac073184e6c4cd53ae30b8"
+    },
+    "imperium": {
+      "method": "Measurements (approx_length_mm, approx_width_mm, approx_height_mm) represent standard assembly from the bottom of the base (or lowest track/hull contact point for baseless vehicles) to the highest standard structural point, excluding optional vehicle pintle/hunter-killer mounts, lateral sponson width extensions (noted in notes), or flying-stem tilt variations.",
+      "rows": 30,
+      "sha256": "8df1fcc5580a15da7be4d6c7ed974fc0bee4a3592b1697335eaf77ee5adbfec9"
+    },
+    "necrons-891": {
+      "path": "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/necron-constructs.json",
+      "sha256": "21a908bce9ee5cee3bcc8691fa1c79c1146e9020791466529ee5280cc2ce8bde"
+    },
+    "obligations": {
+      "sha256": "4b754fafc3ee4d2d372ce9d6a185d24b7cc3f62633c4c81121ae369d962b0192"
+    },
+    "scope": {
+      "sha256": "01bf88289a5f514964a46fa7f1cf59d0d80688c6c310df4618cdf16532c0e14f"
+    },
+    "scope-controls": {
+      "sha256": "53aeb9bd9073b67e0a8e523d52ee51a211e73dbf603f81d40177f62e0fe51b88"
+    },
+    "shroud-runners": {
+      "canonical_sha256": "acf0116b5796990739a990db34891486d275650b7e3845a660fc0d5b11af58ae"
+    },
+    "skulls": {
+      "path": "data/source_audits/berzerkers_v995/lord-of-skulls-geometry.json",
+      "sha256": "ae73eb57ad1840ae72f33d4f2ba85f85a43ad241eecd494c515428bfa4017616"
+    },
+    "world-eaters-vehicles": {
+      "path": "data/source_audits/world_eaters_2026_12/vehicle-geometry.json",
+      "sha256": "f4b39ae5dd5c0e399231a632446cdd37e32c2fe026ed7c6988f4222f47992703"
+    },
+    "xenos": {
+      "method": "Measurements (approx_length_mm, approx_width_mm, approx_height_mm) represent standard assembly from the bottom of the base (or lowest contact point for baseless models) to the highest standard structural point, excluding optional vehicle pintle weapons or flying-stem tilt variations.",
+      "rows": 42,
+      "sha256": "1441821ffba4626412f9123a8204bef281598102807e23104e02a9f08e23523c"
+    }
+  },
+  "units": {
+    "aegis-defence-line": {
+      "estimate": "aegis-defence-line",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "7716559717f2d914f473add7e4c07132a29845b8f915f7ba3143fd11b680dd97": {
+          "model": "Aegis Defence Line",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/aegis-defence-line"
+        }
+      }
+    },
+    "anathema-psykana-rhino": {
+      "estimate": "rhino",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "333c847e58bf1793a63d63f3627da2eef781eaedb7894800e9bec44cf6d3d27c": {
+          "kit_review": "shared_candidate",
+          "model": "Anathema Psykana Rhino",
+          "printed_base_label": null,
+          "printed_frame": true,
+          "route": "anathema-psykana/units/anathema-psykana-rhino"
+        }
+      }
+    },
+    "annihilation-barge": {
+      "estimate": "annihilation-barge",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "aa07ec12175c4f277ca10689536a364176d7272a462f93e4e3e8d79b85da6304": {
+          "model": "Annihilation Barge",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "necrons/units/annihilation-barge"
+        }
+      }
+    },
+    "baal-predator": {
+      "estimate": "baal-predator",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "21dbedbcf3c52f44d6476f01c6ec24de17e9a04f93fc4a1319b33d871e9f15df": {
+          "model": "Baal Predator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "blood-angels/units/baal-predator"
+        }
+      }
+    },
+    "baneblade": {
+      "estimate": "baneblade",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "f58f26a0bcd55046932ba4141adfe9e6ba2d32137b4f0706bcac5cd25b2ca698": {
+          "model": "Baneblade",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/baneblade"
+        }
+      }
+    },
+    "banehammer": {
+      "estimate": "banehammer",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "3a968c11dfaafbd66ee104f4bad186e5b10e9b5ee4ad3736351c7386dae82e96": {
+          "model": "Banehammer",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/banehammer"
+        }
+      }
+    },
+    "banesword": {
+      "estimate": "banesword",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "46ceaf4d46e22c411ec610f901e2dd661ea6c1e8dc8b23bdbff18ee541f244c8": {
+          "model": "Banesword",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/banesword"
+        }
+      }
+    },
+    "basilisk": {
+      "estimate": "basilisk",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "8efe08f40ca57814c5773cf34e114074c193c69554d3bb80563e8bdbecc62e06": {
+          "model": "Basilisk",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/basilisk"
+        }
+      }
+    },
+    "battlewagon": {
+      "estimate": "battlewagon",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "84cb18585edc9d4037d9a691e0facf3a4475e73769da82eb9ca28ecbfaeaf11f": {
+          "model": "Battlewagon",
+          "printed_base_label": null,
+          "printed_frame": true,
+          "route": "orks/units/battlewagon"
+        }
+      }
+    },
+    "biged-bossbunka": {
+      "estimate": "biged-bossbunka",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "c3bbd95c2f49f030fcbb5942bbd1d21a7b3185dca40f129c7e86e9b40271da8e": {
+          "model": "Big 'Ed Bossbunka",
+          "printed_base_label": null,
+          "printed_frame": true,
+          "route": "orks/units/biged-bossbunka"
+        }
+      }
+    },
+    "caladius-annihilator-grav-tank": {
+      "estimate": "caladius-annihilator-grav-tank",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "9e474e9868d6ea6c01cc9c4c9a8a9d24a5a90c3351287fb983ea6dbeae70db57": {
+          "model": "Caladius Annihilator Grav Tank",
+          "printed_base_label": "150x95mm Oval Base",
+          "printed_frame": true,
+          "route": "adeptus-custodes/units/caladius-annihilator-grav-tank"
+        }
+      }
+    },
+    "caladius-grav-tank": {
+      "estimate": "caladius-grav-tank",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "9b0b1ae95314e0903fa0bf300e99f633c45d95660ddb663dec43a7019045788f": {
+          "model": "Caladius Grav-Tank",
+          "printed_base_label": "150x95mm Oval Base",
+          "printed_frame": true,
+          "route": "adeptus-custodes/units/caladius-grav-tank"
+        }
+      }
+    },
+    "castigator": {
+      "estimate": "castigator",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "469009f84d41b9cb8715d9921bb9cabe1613b012ee4573234262c095b91415f5": {
+          "model": "Castigator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "adepta-sororitas/units/castigator"
+        }
+      }
+    },
+    "catacomb-command-barge": {
+      "estimate": "catacomb-command-barge",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "5eb5536f1167489e715c6b2c8a4858d7493f4727855bc420673c2a04653c6645": {
+          "model": "Catacomb Command Barge",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "necrons/units/catacomb-command-barge"
+        }
+      }
+    },
+    "centaur-rsv": {
+      "estimate": "centaur-rsv",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "dd6bda25ae4f1e1d3e2dd81f82235d82f0010e49febd8503565e3760477326b4": {
+          "model": "Centaur RSV",
+          "printed_base_label": null,
+          "printed_frame": true,
+          "route": "astra-militarum/units/centaur-rsv"
+        }
+      }
+    },
+    "chaos-land-raider": {
+      "estimate": "chaos-land-raider",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "09c8db1a861980ebdb6df0b0a2d0b1a2d967d2349c80fbfb99681d7f711e3f00": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Land Raider",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "world-eaters/units/chaos-land-raider"
+        },
+        "0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Land Raider",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "emperors-children/units/chaos-land-raider"
+        },
+        "39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Land Raider",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "thousand-sons/units/chaos-land-raider"
+        },
+        "9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Land Raider",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "death-guard/units/chaos-land-raider"
+        },
+        "b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Land Raider",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "chaos-space-marines/units/chaos-land-raider"
+        }
+      }
+    },
+    "chaos-predator-annihilator": {
+      "estimate": "chaos-predator-annihilator",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "182b3c45f7e0ddd7fad3ef6f9f11736238d72b7bed36741411f6362ce1d59c21": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Predator Annihilator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "chaos-space-marines/units/chaos-predator-annihilator"
+        },
+        "715d8027f85ed003f32ab46ae7f389fe60eef636c68eab4eb4682ff2072befb9": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Predator Annihilator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "thousand-sons/units/chaos-predator-annihilator"
+        },
+        "8d1db536052c4c7b7b5e2da637b1f2d65dffe5d774b8376b844ebc25148cac36": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Predator Annihilator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "death-guard/units/chaos-predator-annihilator"
+        },
+        "a2156406f209c2178eb43c8d9f898aa07799c5e65f13aabd5c94aa485abd00e9": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Predator Annihilator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "world-eaters/units/chaos-predator-annihilator"
+        }
+      }
+    },
+    "chaos-predator-destructor": {
+      "estimate": "chaos-predator-destructor",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "01297ee85ce2a23c3b86b0ed3560305d010305e2cf27a67d39f51a2c12246e66": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Predator Destructor",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "chaos-space-marines/units/chaos-predator-destructor"
+        },
+        "211acc4c81d898b340f13825f79390840c7385907a422b9af075248608eb55e3": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Predator Destructor",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "thousand-sons/units/chaos-predator-destructor"
+        },
+        "3ed53e47913c9b1559db1bb9556e7a25aa9e281955ba713cd496b6f72b580c18": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Predator Destructor",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "death-guard/units/chaos-predator-destructor"
+        },
+        "ca15b6921d7682083aedbcf1920be212e3fbaf3ad0f2975f97c0ce47a138e31b": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Predator Destructor",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "world-eaters/units/chaos-predator-destructor"
+        }
+      }
+    },
+    "chaos-rhino": {
+      "estimate": "chaos-rhino",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "15960ed9bc1e4436cd755b27f72acc4faed2b61210dd44fe174ce181e4c87429": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Rhino",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "chaos-space-marines/units/chaos-rhino"
+        },
+        "5d8ce73938d6b577919c1be59fe1d43f955e0857580d6989e13d00579d82be58": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Rhino",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "death-guard/units/chaos-rhino"
+        },
+        "886df8ff08ae783358e8426c1319193c850aa3b5a52fee0faec2e185c7b72ef3": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Rhino",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "emperors-children/units/chaos-rhino"
+        },
+        "8a16c5a5e8a740541b5c60be044569da2d2270d251ba493b61b0d9e480d644d9": {
+          "kit_review": "shared_candidate",
+          "model": "World Eaters Rhino",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "world-eaters/units/chaos-rhino"
+        },
+        "cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Rhino",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "thousand-sons/units/chaos-rhino"
+        }
+      }
+    },
+    "chaos-vindicator": {
+      "estimate": "chaos-vindicator",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "7766c0a36ce45078a6346ae2818c4ff1f0e46dd910262d2f262393fa68af02fa": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Vindicator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "chaos-space-marines/units/chaos-vindicator"
+        },
+        "abe8c1bfb8208ba0faf872876a05208065193a53861e80bb5de8b53a1044cc1f": {
+          "kit_review": "shared_candidate",
+          "model": "Chaos Vindicator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "thousand-sons/units/chaos-vindicator"
+        }
+      }
+    },
+    "chimera": {
+      "estimate": "chimera",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "6fdf5ce7256b6817623cd9b5a7b8479529f5f1ac728002357996be5fb6140e60": {
+          "model": "Chimera",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/chimera"
+        }
+      }
+    },
+    "commissar-graves": {
+      "estimate": "commissar-graves",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "491bbbbc148d9ef866d43223ba7ee965ab74b147b025b0052a2e0ef7cce572cf": {
+          "model": "Commissar Graves",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/commissar-graves"
+        }
+      }
+    },
+    "convergence-of-dominion": {
+      "estimate": "convergence-of-dominion",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "3c02a6a9acd8b430f81f11af49f016dceea8db503b8c73ead44522fdf0b1a9be": {
+          "model": "Convergence of Dominion Starsteles",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "necrons/units/convergence-of-dominion"
+        }
+      }
+    },
+    "coronus-grav-carrier": {
+      "estimate": "coronus-grav-carrier",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "615340cd6bcd408b5faadefdb20b99896a2b527bdd6266413bf823c597becddf": {
+          "model": "Coronus Grav-Carrier",
+          "printed_base_label": "150x95mm Oval Base",
+          "printed_frame": true,
+          "route": "adeptus-custodes/units/coronus-grav-carrier"
+        }
+      }
+    },
+    "cronos": {
+      "estimate": "cronos",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "e882f69ffa04204d468d895ecd50577827de0d36084e866edda25a4c45e607c7": {
+          "model": "Cronos",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "drukhari/units/cronos"
+        }
+      }
+    },
+    "d-cannon-platform": {
+      "estimate": "d-cannon-platform",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "d5cc35208b1d2c640579c79ddf3546aa0e249b650f0b12a45f089a5125c1fb94": {
+          "model": "D-cannon Platform",
+          "printed_base_label": "40mm",
+          "printed_frame": true,
+          "route": "aeldari/units/d-cannon-platform"
+        }
+      }
+    },
+    "deathstrike": {
+      "estimate": "deathstrike",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "7f8cd09c0c0bfeb372bdc4cff0c8a253df5b991e962013b8be0649b44f04ac13": {
+          "model": "Deathstrike",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/deathstrike"
+        }
+      }
+    },
+    "devilfish": {
+      "estimate": "devilfish",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "34caef1c473bcdd4ed0e2845e718819e8825b3ee5028a681dafccab34895492e": {
+          "model": "Devilfish",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "tau-empire/units/devilfish"
+        }
+      }
+    },
+    "doomhammer": {
+      "estimate": "doomhammer",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "e10e1680372413956bace2e3831d5fbca1064c8468f91604012fbb46860a2300": {
+          "model": "Doomhammer",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/doomhammer"
+        }
+      }
+    },
+    "doomsday-ark": {
+      "estimate": "doomsday-ark",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "bf3ecf262262a1c9dc8c69f61f595f49cd61b01b2f27ea4c33267fe3b09c9fc4": {
+          "model": "Doomsday Ark",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "necrons/units/doomsday-ark"
+        }
+      }
+    },
+    "drop-pod": {
+      "estimate": "drop-pod",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "573e44e601cbe481ac6075bbfdff4ce7f33010056ae4b28f06626b05e92ac3b0": {
+          "model": "Drop Pod",
+          "printed_base_label": "Custom",
+          "printed_frame": true,
+          "route": "space-marines/units/drop-pod"
+        }
+      }
+    },
+    "exorcist": {
+      "estimate": "exorcist",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "57161a14fc6aa89c435ffa0f81645cc706571527f6401d1f48ab343c8d1576e6": {
+          "model": "Exorcist",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "adepta-sororitas/units/exorcist"
+        }
+      }
+    },
+    "falcon": {
+      "estimate": "falcon",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "f3f6111c0af49423b5c11e64bced1c621e6f5a9599707b43195036c63d9abc3e": {
+          "model": "Falcon",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "aeldari/units/falcon"
+        }
+      }
+    },
+    "farseer-skyrunner": {
+      "estimate": "farseer-skyrunner",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "dace5029440823d9e15128d3dc74ef2eb7cf62350f389003e4c79de2c5b1f6c5": {
+          "model": "Farseer Skyrunner",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "aeldari/units/farseer-skyrunner"
+        }
+      }
+    },
+    "feculent-gnarlmaw": {
+      "estimate": "feculent-gnarlmaw",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "bea808c82effd3326de1249fff09e604a48e31195d2e7caeeb7eb78dc891da46": {
+          "model": "Feculent Gnarlmaw",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "chaos-daemons/units/feculent-gnarlmaw"
+        }
+      }
+    },
+    "fire-prism": {
+      "estimate": "fire-prism",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "7b235339bd3bcceb75a964270161db780ad4f85a8dc5c8f4e459b289f59bd658": {
+          "model": "Fire Prism",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "aeldari/units/fire-prism"
+        }
+      }
+    },
+    "fluxmaster": {
+      "estimate": "fluxmaster",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "9bdda9ca85ff01e8815011cc6e9eea357341492fd995e817129823c923e7adca": {
+          "model": "Fluxmaster",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "chaos-daemons/units/fluxmaster"
+        }
+      }
+    },
+    "gargoyles": {
+      "estimate": "gargoyles",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "71127774745458c1bb5fb4a1f6a137ef4521c456d53398b96749e21995b95f0c": {
+          "model": "Gargoyle",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "tyranids/units/gargoyles"
+        }
+      }
+    },
+    "ghost-ark": {
+      "estimate": "ghost-ark",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "940282f1645dc8cecc6aeb58f6595fb64d40ca204295e47811fef019ef849a40": {
+          "model": "Ghost Ark",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "necrons/units/ghost-ark"
+        }
+      }
+    },
+    "gladiator-lancer": {
+      "estimate": "gladiator-lancer",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "8600a259e911e3218efe32e3035d7e6c60415d0bb5457aeed74723981234ad15": {
+          "kit_review": "shared_candidate",
+          "model": "Gladiator Lancer",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "space-marines/units/gladiator-lancer"
+        },
+        "f627d7f814b64a81ea26530514460de3b41dcc17c104d0e589d9a5ade35cb3d2": {
+          "kit_review": "shared_candidate",
+          "model": "Gladiator Lancer",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "black-templars/units/gladiator-lancer"
+        }
+      }
+    },
+    "gladiator-reaper": {
+      "estimate": "gladiator-reaper",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "4020e7c44d5b638936f54878835e3fb22841b1fbe8a87b48900e1097946cdbea": {
+          "kit_review": "shared_candidate",
+          "model": "Gladiator Reaper",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "space-marines/units/gladiator-reaper"
+        },
+        "a74ba27f3122e944c4690a183e27ad70eabfe4ac6bc997996f4c9d72b97cb9af": {
+          "kit_review": "shared_candidate",
+          "model": "Gladiator Reaper",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "black-templars/units/gladiator-reaper"
+        }
+      }
+    },
+    "gladiator-valiant": {
+      "estimate": "gladiator-valiant",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "1e862fa084d2950b199848442d7b603aa0181ce1809338546900f0986216224b": {
+          "kit_review": "shared_candidate",
+          "model": "Gladiator Valiant",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "space-marines/units/gladiator-valiant"
+        },
+        "792fb2336fe86f8e9e03bb740d45c416213988cd253eb686c0ee515aa1978a44": {
+          "kit_review": "shared_candidate",
+          "model": "Gladiator Valiant",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "black-templars/units/gladiator-valiant"
+        }
+      }
+    },
+    "goliath-rockgrinder": {
+      "estimate": "goliath-rockgrinder",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "427308b7d3789ab3b2d350aa1e94f26c4a58a1437923415966b7bd7d7698e9d8": {
+          "model": "Goliath Rockgrinder",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "genestealer-cults/units/goliath-rockgrinder"
+        }
+      }
+    },
+    "goliath-truck": {
+      "estimate": "goliath-truck",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "c7a4d6f54d7b2b8ca7431e5d60b1eba5c680c866158399b6268bdce3e7e504c5": {
+          "model": "Goliath Truck",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "genestealer-cults/units/goliath-truck"
+        }
+      }
+    },
+    "gunwagon": {
+      "estimate": "gunwagon",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "7aec5f2e44dcce34dd7cc7b597b577f1975ed3e67b922112e41dc1adddc46464": {
+          "model": "Gunwagon",
+          "printed_base_label": "None",
+          "printed_frame": true,
+          "route": "orks/units/gunwagon"
+        }
+      }
+    },
+    "hammerhead-gunship": {
+      "estimate": "hammerhead-gunship",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "56129a2554bfabeeea45abc673aae15ea417476f6982df027b91abf5f2276815": {
+          "model": "Hammerhead Gunship",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "tau-empire/units/hammerhead-gunship"
+        }
+      }
+    },
+    "hekaton-land-fortress": {
+      "estimate": "hekaton-land-fortress",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "fa13eb8a632aaea3f87a13262b43a619375e809f0cd96c99499f0fccf7ee0b03": {
+          "model": "Hekaton Land Fortress",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "leagues-of-votann/units/hekaton-land-fortress"
+        }
+      }
+    },
+    "hellhammer": {
+      "estimate": "hellhammer",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "4775dc45ef6d9f0e4d4f584380f252ac0b7a892b298e15bc336e54c100090d15": {
+          "model": "Hellhammer",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/hellhammer"
+        }
+      }
+    },
+    "hellhound": {
+      "estimate": "hellhound",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "6ac7e5343c35a278fab1645b54a817a4482f1c39e4002f24ca7691d0805fb09c": {
+          "model": "Hellhound",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/hellhound"
+        }
+      }
+    },
+    "hellions": {
+      "estimate": "hellions",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "82f6743d6cc42fa144108d0346da753b8c4c3eaef6f8ee8b88e5fa87c5060013": {
+          "model": "Hellion",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "drukhari/units/hellions"
+        },
+        "f70de73ba756014f4b41b9ad3832e145084cd8fcee3b676649fe4387e748596f": {
+          "association": "same_unit_candidate",
+          "model": "Helliarch",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "drukhari/units/hellions"
+        }
+      }
+    },
+    "hippogriff-afv": {
+      "estimate": "hippogriff-afv",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "6c0afb2d8f40cee02c2b0964e7cb81a0e3f8ff05d0a5693da0afe86ee95031fb": {
+          "model": "Hippogriff AFV",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/hippogriff-afv"
+        }
+      }
+    },
+    "hydra": {
+      "estimate": "hydra",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "7006f49f670ea1e718597c47a695d3bc4d151b2c3c641a6f3c0c3d2cbed7b715": {
+          "model": "Hydra",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/hydra"
+        }
+      }
+    },
+    "immolator": {
+      "estimate": "immolator",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "56c7cce376962c8904beb1297e3d7d06da69dc11592c22ee36c5bcbd7a3c2976": {
+          "model": "Immolator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "adepta-sororitas/units/immolator"
+        }
+      }
+    },
+    "imperial-rhino": {
+      "estimate": "rhino",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "d3f0d6d7ad7a2f6eb1f3ba5468d50bbbed6e441ac50bcfa4bbc7090d374df4ab": {
+          "kit_review": "shared_candidate",
+          "model": "Imperial Rhino",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "imperial-agents/units/imperial-rhino"
+        }
+      }
+    },
+    "impulsor": {
+      "estimate": "impulsor",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "65575e4655ebaf47fab5b953041f94685a1b735a564267a137e09ba012bce833": {
+          "kit_review": "shared_candidate",
+          "model": "Impulsor",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "black-templars/units/impulsor"
+        },
+        "c3b6fb08358d80fe6c4f9c0884f9e8f085d6803f9d1b6668621975f3cb2abc53": {
+          "kit_review": "shared_candidate",
+          "model": "Impulsor",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "space-marines/units/impulsor"
+        }
+      }
+    },
+    "inquisitorial-chimera": {
+      "estimate": "chimera",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "d50776fb230c9ef56c516fef4be4f120fef84d75139b91f01d15822bc8b34d19": {
+          "kit_review": "shared_candidate",
+          "model": "Inquisitorial Chimera",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "imperial-agents/units/inquisitorial-chimera"
+        }
+      }
+    },
+    "invader-atvs": {
+      "estimate": "invader-atvs",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "dbc4b159b20370cf498ada87b45f9194dc9f6be5966db176148d77b6a9a2e4b1": {
+          "model": "Invader ATV",
+          "printed_base_label": "None",
+          "printed_frame": true,
+          "route": "space-marines/units/invader-atvs"
+        }
+      }
+    },
+    "khorne-lord-of-skulls": {
+      "estimate": "khorne-lord-of-skulls",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169": {
+          "kit_review": "shared_candidate",
+          "model": "Khorne Lord of Skulls",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "chaos-space-marines/units/khorne-lord-of-skulls"
+        },
+        "756cae5a37a94295ccf1ddb0409981ac67453c264df296a5883c47c270c93d37": {
+          "kit_review": "shared_candidate",
+          "model": "Khorne Lord of Skulls",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "world-eaters/units/khorne-lord-of-skulls"
+        }
+      }
+    },
+    "land-raider": {
+      "estimate": "land-raider",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188": {
+          "kit_review": "shared_candidate",
+          "model": "Land Raider",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "grey-knights/units/land-raider"
+        },
+        "82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d": {
+          "kit_review": "shared_candidate",
+          "model": "Land Raider",
+          "printed_base_label": "None",
+          "printed_frame": true,
+          "route": "space-marines/units/land-raider"
+        }
+      }
+    },
+    "land-raider-crusader": {
+      "estimate": "land-raider-crusader",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4": {
+          "kit_review": "shared_candidate",
+          "model": "Land Raider Crusader",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "grey-knights/units/land-raider-crusader"
+        },
+        "8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66": {
+          "kit_review": "shared_candidate",
+          "model": "Land Raider Crusader",
+          "printed_base_label": "None",
+          "printed_frame": true,
+          "route": "space-marines/units/land-raider-crusader"
+        }
+      }
+    },
+    "land-raider-redeemer": {
+      "estimate": "land-raider-redeemer",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc": {
+          "kit_review": "shared_candidate",
+          "model": "Land Raider Redeemer",
+          "printed_base_label": "None",
+          "printed_frame": true,
+          "route": "space-marines/units/land-raider-redeemer"
+        },
+        "8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921": {
+          "kit_review": "shared_candidate",
+          "model": "Land Raider Redeemer",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "grey-knights/units/land-raider-redeemer"
+        }
+      }
+    },
+    "land-speeder": {
+      "current_kit": "Armageddon Land Speeder",
+      "current_kit_geometry": "missing",
+      "historical_estimate": "land-speeder",
+      "historical_kit": "Classic Land Speeder",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "9a1ec7e5562c5d1639b8cfecb9c1f551658e3e3127085e9dc5c8897e205223ee": {
+          "model": "Land Speeder",
+          "official_base": {
+            "label": "105x70mm Oval Base",
+            "page": 85,
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
+          "printed_base_label": "105x70mm Oval Base",
+          "printed_frame": true,
+          "route": "space-marines/units/land-speeder"
+        }
+      }
+    },
+    "land-speeder-vengeance": {
+      "estimate": "land-speeder-vengeance",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "b0c1e696ffb3ec65e076f421e773ccf35d91cef2f6d3a5a6747d72f3609f2bb6": {
+          "model": "Land Speeder Vengeance",
+          "official_base": {
+            "label": "Large Flying Base",
+            "page": 70,
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "dark-angels/units/land-speeder-vengeance"
+        }
+      }
+    },
+    "leman-russ-battle-tank": {
+      "estimate": "leman-russ-battle-tank",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244": {
+          "model": "Leman Russ Battle Tank",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/leman-russ-battle-tank"
+        }
+      }
+    },
+    "leman-russ-commander": {
+      "estimate": "leman-russ-commander",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "5eda1e81ae306a2bd034ba6fea47ef3a092519f48ce90914364c8696924c8b52": {
+          "model": "Leman Russ Commander",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/leman-russ-commander"
+        }
+      }
+    },
+    "leman-russ-demolisher": {
+      "estimate": "leman-russ-demolisher",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "20b412af3bbee7952702a9acf4d664f8422f38991bb0eab9f826194393d95a6a": {
+          "model": "Leman Russ Demolisher",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/leman-russ-demolisher"
+        }
+      }
+    },
+    "leman-russ-eradicator": {
+      "estimate": "leman-russ-eradicator",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "e0987458cdc20ffaa23b988776605f574625df645b0c741b9db6a7aaf680aad7": {
+          "model": "Leman Russ Eradicator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/leman-russ-eradicator"
+        }
+      }
+    },
+    "leman-russ-executioner": {
+      "estimate": "leman-russ-executioner",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "db4b302680d3f7420ab4eaf87fe94d4ec59ba54ff5595093162bc979ad54841a": {
+          "model": "Leman Russ Executioner",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/leman-russ-executioner"
+        }
+      }
+    },
+    "leman-russ-exterminator": {
+      "estimate": "leman-russ-exterminator",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "1344672d89c3cc74c84af2d63edfd1e294eaa23cc29e6cd08a81acde002a279e": {
+          "model": "Leman Russ Exterminator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/leman-russ-exterminator"
+        }
+      }
+    },
+    "leman-russ-punisher": {
+      "estimate": "leman-russ-punisher",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "59070528d45c57d2077d4efc2db3da83e9a750075e1317dafa5c251879c74e2c": {
+          "model": "Leman Russ Punisher",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/leman-russ-punisher"
+        }
+      }
+    },
+    "leman-russ-vanquisher": {
+      "estimate": "leman-russ-vanquisher",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "57b4073798906a8693259a824addd7698959f12f7426600a7f0f3060230db7f8": {
+          "model": "Leman Russ Vanquisher",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/leman-russ-vanquisher"
+        }
+      }
+    },
+    "lokhust-destroyers": {
+      "estimate": "lokhust-destroyers",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "63ff63e9e7192525c0b6c54a67e054a74a46978147c5ece464610400f0297a5a": {
+          "model": "Lokhust Destroyer",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "necrons/units/lokhust-destroyers"
+        }
+      }
+    },
+    "lokhust-lord": {
+      "estimate": "lokhust-lord",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "995d8020a0253f347b4e5a321b7856d51dc1b523c9273dc85c6ab886032aa23b": {
+          "model": "Lokhust Lord",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "necrons/units/lokhust-lord"
+        }
+      }
+    },
+    "manticore": {
+      "estimate": "manticore",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "4d5e0aa4df77ff5d7401f78cb7b340852b129df8dcb32ad40546c6eb9aa00ec7": {
+          "model": "Manticore",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/manticore"
+        }
+      }
+    },
+    "mek-gunz": {
+      "estimate": "mek-gunz",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "3eb3627458f2a9faeec786be97e62f721eda07ecd771820a06e632a358b6b4f7": {
+          "model": "Mek Gunz",
+          "printed_base_label": "None",
+          "printed_frame": true,
+          "route": "orks/units/mek-gunz"
+        }
+      }
+    },
+    "miasmic-malignifier": {
+      "estimate": "miasmic-malignifier",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "2bf15279611536e4f69ce176bd788d1aab43d538a8fee247e990167e7600a494": {
+          "model": "Miasmic Malignifier",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "death-guard/units/miasmic-malignifier"
+        }
+      }
+    },
+    "monolith": {
+      "estimate": "monolith",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "d91f5508be6d3504c0cca60578e47b26f7cee511da2c88cf859e904bf9882d81": {
+          "model": "Monolith",
+          "printed_base_label": "160mm",
+          "printed_frame": true,
+          "route": "necrons/units/monolith"
+        }
+      }
+    },
+    "night-spinner": {
+      "estimate": "night-spinner",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "3ed7ae440e26f682cf9da10df84067e446695d2d3c654d1b70e956d40a35f851": {
+          "model": "Night Spinner",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "aeldari/units/night-spinner"
+        }
+      }
+    },
+    "noctilith-crown": {
+      "estimate": "noctilith-crown",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "2a59fa51aec5cdc375b1cf04c3593288e24f8ea819b775b946ee0299b7d5d7a1": {
+          "model": "Noctilith Crown",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "chaos-space-marines/units/noctilith-crown"
+        }
+      }
+    },
+    "obelisk": {
+      "estimate": "obelisk",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "9e8fc765327c4a662cb2f43b9a94da50c820942016db335bad298bac9de6f7d8": {
+          "model": "Obelisk",
+          "printed_base_label": "120 x 92mm Oval Base",
+          "printed_frame": true,
+          "route": "necrons/units/obelisk"
+        }
+      }
+    },
+    "pallas-grav-attack": {
+      "estimate": "pallas-grav-attack",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "c97ba76125b7535ce383073aea1de3e73fd0b77804c6a28fed9c937a7244b221": {
+          "model": "Pallas Grav-attack",
+          "printed_base_label": "105x70mm Oval Base",
+          "printed_frame": true,
+          "route": "adeptus-custodes/units/pallas-grav-attack"
+        }
+      }
+    },
+    "piranhas": {
+      "estimate": "piranhas",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "19e310653b34c8394d32107de0e3d05a32e8a096a34f7d36b3fb9ca50186dc81": {
+          "model": "Piranha",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "tau-empire/units/piranhas"
+        }
+      }
+    },
+    "plague-drones": {
+      "estimate": "plague-drones",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "39aca3e9c450c335f0ee837abd07036420aab4cb3683c7ff0ea37268baa56f73": {
+          "kit_review": "shared_candidate",
+          "model": "Plague Drone",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "chaos-daemons/units/plague-drones"
+        },
+        "4b4e96f3dbc13dbfc30583e5cb0a7e47c16e7579cf725a674f8456981202b61d": {
+          "association": "same_unit_candidate",
+          "kit_review": "shared_candidate",
+          "model": "Plaguebringer",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "plague-legions/units/plague-drones"
+        },
+        "7cfbf51b2990598d9f6c254b1cb4f47caef94d143b83567cf4ee62b898f9800f": {
+          "kit_review": "shared_candidate",
+          "model": "Plague Drone",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "plague-legions/units/plague-drones"
+        },
+        "7fb71681fce302788dafb3eef30bc95d27236392f8920f4ab0f4f97d114de8ec": {
+          "association": "same_unit_candidate",
+          "kit_review": "shared_candidate",
+          "model": "Plaguebringer",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "chaos-daemons/units/plague-drones"
+        }
+      }
+    },
+    "plagueburst-crawler": {
+      "estimate": "plagueburst-crawler",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "5479fe16286719767a99521df5372525394d8393d81140550b9952f135705ccb": {
+          "model": "Plagueburst Crawler",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "death-guard/units/plagueburst-crawler"
+        }
+      }
+    },
+    "raider": {
+      "estimate": "raider",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "21c4fa937d48af48ce0cf6566a2a4a9d73d84cfbb8a74ebefd9cdb8e09354743": {
+          "kit_review": "shared_candidate",
+          "model": "Raider",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "ynnari/units/ynnari-raider"
+        },
+        "2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650": {
+          "kit_review": "shared_candidate",
+          "model": "Raider",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "drukhari/units/raider"
+        }
+      }
+    },
+    "ravager": {
+      "estimate": "ravager",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc": {
+          "model": "Ravager",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "drukhari/units/ravager"
+        }
+      }
+    },
+    "ravenwing-darkshroud": {
+      "estimate": "ravenwing-darkshroud",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "ad69982b424a4b46c761b9d36eb4f615f15bd559eea57a22425e01db9879016e": {
+          "model": "Ravenwing Darkshroud",
+          "official_base": {
+            "label": "Large Flying Base",
+            "page": 70,
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "dark-angels/units/ravenwing-darkshroud"
+        }
+      }
+    },
+    "razorback": {
+      "estimate": "razorback",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "51f6435d113367fecaaa1c6b3ecf6b1cd2993133f76e374aa18c07bb76de4a5f": {
+          "model": "Razorback",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "grey-knights/units/razorback"
+        }
+      }
+    },
+    "reavers": {
+      "estimate": "reavers",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "2342b81e465088a50e88d029bd2dd18efa8d843006e1ca24c00bd20d1ffc7cf9": {
+          "association": "same_unit_candidate",
+          "kit_review": "shared_candidate",
+          "model": "Arena Champion",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "ynnari/units/ynnari-reavers"
+        },
+        "8ad3b274f0f0e5ed73f3c2e1a429dae9200f5870a12876ed1bfa2eb64a07b09c": {
+          "association": "same_unit_candidate",
+          "kit_review": "shared_candidate",
+          "model": "Arena Champion",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "drukhari/units/reavers"
+        },
+        "a9692b4c362f3e1cacbc1bf60726ffe0f66722380a35f09a62a49d3bb8385f72": {
+          "kit_review": "shared_candidate",
+          "model": "Reaver",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "ynnari/units/ynnari-reavers"
+        },
+        "cfeb52fcdaa8a5a3999a8a849ad08e414d8aaa9877dd70f7df0d184d384d7e8d": {
+          "kit_review": "shared_candidate",
+          "model": "Reaver",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "drukhari/units/reavers"
+        }
+      }
+    },
+    "repulsor": {
+      "estimate": "repulsor",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "7d2a509f995e1259a6cae8b33bad6858e1539763e7722618dfc03f02d80e6823": {
+          "kit_review": "shared_candidate",
+          "model": "Repulsor",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "black-templars/units/repulsor"
+        },
+        "eb884a9f652458aa51ed96e9a144ce3bc46adb26c6200ac4b56830f94bb59a0c": {
+          "kit_review": "shared_candidate",
+          "model": "Repulsor",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "space-marines/units/repulsor"
+        }
+      }
+    },
+    "repulsor-executioner": {
+      "estimate": "repulsor-executioner",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "a259ffbd772dbcfaedd0d922426e24e368a7219e116cac21acb51f43fa51c0d2": {
+          "kit_review": "shared_candidate",
+          "model": "Repulsor Executioner",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "space-marines/units/repulsor-executioner"
+        },
+        "d4e9f615480da503a1a895ab09294d1342469867cc2245fa13b30ee6033e3b8e": {
+          "kit_review": "shared_candidate",
+          "model": "Repulsor Executioner",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "black-templars/units/repulsor-executioner"
+        }
+      }
+    },
+    "rhino": {
+      "estimate": "rhino",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "7c55b8fbcb9532c285ea7b56646ecea3483db3ae962d5a257dffd69bf85e4026": {
+          "kit_review": "shared_candidate",
+          "model": "Rhino",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "grey-knights/units/rhino"
+        },
+        "fd2de69d3f8e7fe4b7cfdf9de538b48dab032db014808be83d4c8e5a68eb7aa6": {
+          "kit_review": "shared_candidate",
+          "model": "Rhino",
+          "printed_base_label": "None",
+          "printed_frame": true,
+          "route": "space-marines/units/rhino"
+        }
+      }
+    },
+    "rogal-dorn-battle-tank": {
+      "estimate": "rogal-dorn-battle-tank",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "39f59b84288c49654d5a0b02bbc7671db2a5dde88458580414aea0c445609a82": {
+          "model": "Rogal Dorn Battle Tank",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/rogal-dorn-battle-tank"
+        }
+      }
+    },
+    "rogal-dorn-commander": {
+      "estimate": "rogal-dorn-commander",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "ab952bf579b31152978d76a10a3404140dde0e201f98033b06bbf4b9f547c8b1": {
+          "model": "Rogal Dorn Commander",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/rogal-dorn-commander"
+        }
+      }
+    },
+    "sagitaur": {
+      "estimate": "sagitaur",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "b8faa70f133f85b10e0130eccb5f64bd9c0ab6633a70e629b90d0e6966a178ef": {
+          "model": "Sagitaur",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "leagues-of-votann/units/sagitaur"
+        }
+      }
+    },
+    "sammael": {
+      "estimate": "sammael",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "4d7c142111a06d76c957192c99515f8da0c9c5710217e8e48c96b919ed3bedc1": {
+          "model": "Sammael",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "dark-angels/units/sammael"
+        }
+      }
+    },
+    "screamers": {
+      "estimate": "screamers",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "001456da3c0e8e95c641ee168fd63c7d43a8c5b7b12755325df5e2a69b39e8ba": {
+          "kit_review": "shared_candidate",
+          "model": "Screamer",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "chaos-daemons/units/screamers"
+        },
+        "7f6e277dfa28ff62706b921303ebf231942045401d69f21d3b29922a0ece1080": {
+          "kit_review": "shared_candidate",
+          "model": "Screamer",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "scintillating-legions/units/screamers"
+        }
+      }
+    },
+    "shadow-weaver-platform": {
+      "estimate": "shadow-weaver-platform",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "cdc42efe86e8a2c9086ceca353229dd2dae0e1a8cea5c7b1a2f7cc5c6b24bc3e": {
+          "model": "Shadow Weaver Platform",
+          "printed_base_label": "40mm",
+          "printed_frame": true,
+          "route": "aeldari/units/shadow-weaver-platform"
+        }
+      }
+    },
+    "shadowsword": {
+      "estimate": "shadowsword",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "611224b35cc64c4d9f385efa457e2523854beb78fd2653dba8ae2a8c2dce4988": {
+          "model": "Shadowsword",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/shadowsword"
+        }
+      }
+    },
+    "shining-spears": {
+      "estimate": "shining-spears",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "c0efd7df05cde5916efd02e5166eb2b61095ce3f8005916faf0ef0dba780d8d0": {
+          "association": "same_unit_candidate",
+          "model": "Shining Spear Exarch",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "aeldari/units/shining-spears"
+        },
+        "e8432d1e5f68de95bf62ff6eb684c10d744dd82cc515c5eb50b228d1104c6bbd": {
+          "model": "Shining Spear",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "aeldari/units/shining-spears"
+        }
+      }
+    },
+    "shroud-runners": {
+      "estimate": "shroud-runners",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "883614f66b00ed44df72583d8bbda511f2f800b7d0312969cd1727a2db94e27e": {
+          "model": "Shroud Runner",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "aeldari/units/shroud-runners"
+        }
+      }
+    },
+    "sisters-of-battle-immolator": {
+      "estimate": "immolator",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "abf23acb92a1d811e0924409894d627a831e73561735f188f373dee5701e7d77": {
+          "kit_review": "shared_candidate",
+          "model": "Sisters of Battle Immolator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "imperial-agents/units/sisters-of-battle-immolator"
+        }
+      }
+    },
+    "skorpius-disintegrator": {
+      "estimate": "skorpius-disintegrator",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "79aa41c54df4bcc2e7a5afc887c845f1f068e7f544389e2552047db8c90ef86d": {
+          "model": "Skorpius Disintegrator",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "adeptus-mechanicus/units/skorpius-disintegrator"
+        }
+      }
+    },
+    "skorpius-dunerider": {
+      "estimate": "skorpius-dunerider",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "b6c25b67a81012cac69a076fc165fe1a2105e71492382053d8462574a2130000": {
+          "model": "Skorpius Dunerider",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "adeptus-mechanicus/units/skorpius-dunerider"
+        }
+      }
+    },
+    "skull-altar": {
+      "estimate": "skull-altar",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "097e613064978ed155433bfd848ec288e1f4de2a3d8f0a09730ff3e8749fc6b7": {
+          "model": "Skull Altar",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "chaos-daemons/units/skull-altar"
+        }
+      }
+    },
+    "sky-ray-gunship": {
+      "estimate": "sky-ray-gunship",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "a798150e5f3408e65e2cb56f77d23bf5ee1e3f16c10c47dff0c188e6c2452378": {
+          "model": "Sky Ray Gunship",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "tau-empire/units/sky-ray-gunship"
+        }
+      }
+    },
+    "skyweavers": {
+      "estimate": "skyweavers",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "1e25e8d09ea5f07325c1a8d458bb8b7d1cad8bb27b7c09eb1091ff15e12ff184": {
+          "model": "Skyweaver",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "harlequins/units/skyweavers"
+        }
+      }
+    },
+    "sororitas-rhino": {
+      "estimate": "rhino",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "d26ccfcad3ab0eee8553cff3294f7c5a76e604620f62490514facdce676b78f4": {
+          "kit_review": "shared_candidate",
+          "model": "Sororitas Rhino",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "adepta-sororitas/units/sororitas-rhino"
+        }
+      }
+    },
+    "sporocyst": {
+      "estimate": "sporocyst",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "780d4988aa1f25adf8050ee38452b271c98c575e048bfc654872fe84016b23a3": {
+          "model": "Sporocyst",
+          "printed_base_label": "Hull",
+          "printed_frame": false,
+          "route": "tyranids/units/sporocyst"
+        }
+      }
+    },
+    "starweaver": {
+      "estimate": "starweaver",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "f7ecc64f3815e122b3fd69f9a017305db166ee32df0dea15191a5ccaf785e1a7": {
+          "model": "Starweaver",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "harlequins/units/starweaver"
+        }
+      }
+    },
+    "stompa": {
+      "estimate": "stompa",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "e7145b78021bf35a3daaaf191079e8b8ec22a95eb58f73e444bfa6eb1815b983": {
+          "model": "Stompa",
+          "printed_base_label": "None",
+          "printed_frame": true,
+          "route": "orks/units/stompa"
+        }
+      }
+    },
+    "storm-speeder-hailstrike": {
+      "estimate": "storm-speeder-hailstrike",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "c8a79bfce8b8df09f2971f645e6ff0123cbe1f29f18cb9d2db3756a05942d326": {
+          "model": "Storm Speeder Hailstrike",
+          "official_base": {
+            "label": "90mm",
+            "page": 85,
+            "shape": "round",
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
+          "printed_base_label": "90mm",
+          "printed_frame": true,
+          "route": "space-marines/units/storm-speeder-hailstrike"
+        }
+      }
+    },
+    "storm-speeder-hammerstrike": {
+      "estimate": "storm-speeder-hammerstrike",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "b042b7509853e113b573abdb662e5be550863632ca97575744dbb376f1758e7d": {
+          "model": "Storm Speeder Hammerstrike",
+          "official_base": {
+            "label": "90mm",
+            "page": 85,
+            "shape": "round",
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
+          "printed_base_label": "90mm",
+          "printed_frame": true,
+          "route": "space-marines/units/storm-speeder-hammerstrike"
+        }
+      }
+    },
+    "storm-speeder-thunderstrike": {
+      "estimate": "storm-speeder-thunderstrike",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "9dcbeeb4ca5c48c8b86ab2c2d4d6882833d132a3c0c0c5602528aba14a6858a6": {
+          "model": "Storm Speeder Thunderstrike",
+          "official_base": {
+            "label": "90mm",
+            "page": 85,
+            "shape": "round",
+            "source": "event-companion"
+          },
+          "owner_base_conflict": true,
+          "printed_base_label": "90mm",
+          "printed_frame": true,
+          "route": "space-marines/units/storm-speeder-thunderstrike"
+        }
+      }
+    },
+    "stormlord": {
+      "estimate": "stormlord",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "2a3e771590f90d0cff9c93d493c661170c0b98cc57583732b934408dc65967d6": {
+          "model": "Stormlord",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/stormlord"
+        }
+      }
+    },
+    "stormsword": {
+      "estimate": "stormsword",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304": {
+          "model": "Stormsword",
+          "printed_base_label": "Hull",
+          "printed_frame": false,
+          "route": "astra-militarum/units/stormsword"
+        }
+      }
+    },
+    "talos": {
+      "estimate": "talos",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "b0166300de29dce98471098488cd55e7f7eab1b2b84a16bee94ec4625017afa0": {
+          "model": "Talos",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "drukhari/units/talos"
+        }
+      }
+    },
+    "taurox": {
+      "estimate": "taurox",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "146893099fa519ff3926ed5b5051533f67df828f38d8f1c49c0f8426df65c912": {
+          "model": "Taurox",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/taurox"
+        }
+      }
+    },
+    "taurox-prime": {
+      "estimate": "taurox-prime",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "6957fb7183c5560038f1defc153ff9903a571dc90209426c0fd6ab8677e2bae2": {
+          "model": "Taurox Prime",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/taurox-prime"
+        }
+      }
+    },
+    "tesseract-vault": {
+      "estimate": "tesseract-vault",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "c4bd86a5052ee26d91aae41478e31a27e1957b226baefa2d83712e79d6b5cbe6": {
+          "model": "Tesseract Vault",
+          "printed_base_label": "120 x 92mm Oval Base",
+          "printed_frame": true,
+          "route": "necrons/units/tesseract-vault"
+        }
+      }
+    },
+    "the-blue-scribes": {
+      "estimate": "the-blue-scribes",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "25dc2631f36c009c275f55b88f920dcb3a2553720853c3349e5ad81851a1428c": {
+          "model": "The Blue Scribes",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": false,
+          "route": "chaos-daemons/units/the-blue-scribes"
+        }
+      }
+    },
+    "tidewall-droneport": {
+      "estimate": "tidewall-droneport",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "73ce040eb2b6929ac17d15cd57a6c217d7ee7488ebd5e361b95de20b362a0c58": {
+          "model": "Tidewall Droneport",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "tau-empire/units/tidewall-droneport"
+        }
+      }
+    },
+    "tidewall-gunrig": {
+      "estimate": "tidewall-gunrig",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "c7324dd4dfe81561fff80fbd169575e71cadbb50553e9781181f928a48c167db": {
+          "model": "Tidewall Gunrig",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "tau-empire/units/tidewall-gunrig"
+        }
+      }
+    },
+    "tidewall-shieldline": {
+      "estimate": "tidewall-shieldline",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "3b8c19b7e665aae106072355634a8efc170527e50019c53a6ed2cc8ce409692c": {
+          "model": "Tidewall Shieldline",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "tau-empire/units/tidewall-shieldline"
+        },
+        "6cc72fc8b02d9ab0702ece51a761353d48661a28d3a300456f15f6ce9651f2d8": {
+          "model": "Tidewall Defence Platform",
+          "part": "Tidewall Defence Platform",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "tau-empire/units/tidewall-shieldline"
+        }
+      }
+    },
+    "tomb-blades": {
+      "estimate": "tomb-blades",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "6f8e39605a441a857a019ead09782854899e46f271be5bb80a970140e327b2c5": {
+          "model": "Tomb Blade",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "necrons/units/tomb-blades"
+        }
+      }
+    },
+    "toxicrene": {
+      "estimate": "toxicrene",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "5fb4ee6b89b571ddc3a3e6cce2fe7779bdd5e1cb980c76c105433c9fd9142ad8": {
+          "model": "Toxicrene",
+          "printed_base_label": "120 x 92mm Oval Base",
+          "printed_frame": true,
+          "route": "tyranids/units/toxicrene"
+        }
+      }
+    },
+    "triarch-stalker": {
+      "estimate": "triarch-stalker",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "2d9ad1cdaeefbd28c980edc3490ffc4b31822459f67593b2c31847eb752924bd": {
+          "model": "Triarch Stalker",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "necrons/units/triarch-stalker"
+        }
+      }
+    },
+    "trukk": {
+      "estimate": "trukk",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "695addef06a921d5c3b932d44eba431fe7d86c0cb72cf3833ee94e36efd90765": {
+          "model": "Trukk",
+          "printed_base_label": null,
+          "printed_frame": true,
+          "route": "orks/units/trukk"
+        }
+      }
+    },
+    "tyrannocyte": {
+      "estimate": "tyrannocyte",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "e324348c89e5cb776871eff47c482f12f0ac2aac8e36c66affa99bf890923296": {
+          "model": "Tyrannocyte",
+          "printed_base_label": "100mm",
+          "printed_frame": true,
+          "route": "tyranids/units/tyrannocyte"
+        }
+      }
+    },
+    "tyrannofex": {
+      "estimate": "tyrannofex",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "74cbf005c40a2727f5c5d8d74d68f97e0693fb973bd4dd7bd351d36811ce3b6d": {
+          "model": "Tyrannofex",
+          "printed_base_label": "120 x 92mm Oval Base",
+          "printed_frame": true,
+          "route": "tyranids/units/tyrannofex"
+        }
+      }
+    },
+    "venom": {
+      "estimate": "venom",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "5810e702181a9bf8c086566137fa514f67c44e7a3415e8c0e454292dd4fd75a3": {
+          "kit_review": "shared_candidate",
+          "model": "Venom",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "ynnari/units/ynnari-venom"
+        },
+        "86cf215bebd2f34485ab36cb7dbf611a0b24e84eb7a7a6d2961afd7cfd2d8075": {
+          "kit_review": "shared_candidate",
+          "model": "Venom",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "drukhari/units/venom"
+        }
+      }
+    },
+    "vibro-cannon-platform": {
+      "estimate": "vibro-cannon-platform",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "45fa072490c3844fbf409d70db7ff6eaa72087a4fa2a7bc9fd3fd6777eb871e9": {
+          "model": "Vibro Cannon Platform",
+          "printed_base_label": "40mm",
+          "printed_frame": true,
+          "route": "aeldari/units/vibro-cannon-platform"
+        }
+      }
+    },
+    "voidweaver": {
+      "estimate": "voidweaver",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "a44fa81f5fa1ee3ee159c1752dd8fd70b78c0c80a958da91235cd316003ca824": {
+          "model": "Voidweaver",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "harlequins/units/voidweaver"
+        }
+      }
+    },
+    "warlock-skyrunners": {
+      "estimate": "warlock-skyrunners",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "e965ddf45f9b1b37c9d039e669b65fe686a6da0b6adef37772cb642dbba63e2f": {
+          "model": "Warlock Skyrunner",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "aeldari/units/warlock-skyrunners"
+        }
+      }
+    },
+    "wave-serpent": {
+      "estimate": "wave-serpent",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "64166141255c2a23ac6c367de6b4576f2e79eb4ec2a6b0bc8163958894ce25cc": {
+          "model": "Wave Serpent",
+          "printed_base_label": "Large Flying Base",
+          "printed_frame": true,
+          "route": "aeldari/units/wave-serpent"
+        }
+      }
+    },
+    "windriders": {
+      "estimate": "windriders",
+      "kind": "flying_non_frame",
+      "profiles": {
+        "84e664c2cd2a197b3c2057b2e16ca801737db47a4169c4f0a1a26d93fe0b842e": {
+          "model": "Windrider",
+          "printed_base_label": "Small Flying Base",
+          "printed_frame": false,
+          "route": "aeldari/units/windriders"
+        }
+      }
+    },
+    "wyvern": {
+      "estimate": "wyvern",
+      "kind": "frame_or_hull",
+      "profiles": {
+        "9f1b84dc0bf252bdf3e36c1322d71f97ca41486c269b2e439c2c63e76e7dc3ea": {
+          "model": "Wyvern",
+          "printed_base_label": "Hull",
+          "printed_frame": true,
+          "route": "astra-militarum/units/wyvern"
+        }
+      }
+    }
+  }
+}
