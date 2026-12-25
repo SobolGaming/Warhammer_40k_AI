@@ -1,0 +1,665 @@
+{
+  "version": "v1008",
+  "inventory_sha256": "53aeb9bd9073b67e0a8e523d52ee51a211e73dbf603f81d40177f62e0fe51b88",
+  "cards": [
+    {
+      "key": "3d44f4f49dfb72ee1b964f5a6a1445e768d88cfb22e446b6a7bd5e09118fe851",
+      "label": "Gravis Linebreaker Force",
+      "owner": "space-marines",
+      "detachment": "gravis-linebreaker-force",
+      "parent": "faction-app:space-marines:detachment:gravis-linebreaker-force",
+      "page_sha256": "4f243df8b2a91b50d14b8efe8de5f827dc5bee83f8bc9af3530bbb0fa96c510e",
+      "span": [
+        1245,
+        1464
+      ],
+      "sha256": "78dad085c493e3a2dd7ed3747438a432241bb656d7ca2f6258583a317fe64da0",
+      "name": "ANNIHILATING FORCE",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That GRAVIS unit.",
+      "when": "Your Shooting phase or the Fight phase, when a friendly GRAVIS unit is selected to attack.",
+      "effect": "Your unit’s attacks have [LETHAL HITS].",
+      "cost": 1,
+      "required": [
+        "GRAVIS"
+      ],
+      "any_of": [],
+      "faction": [],
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "keyword": "Lethal Hits",
+      "charged": false,
+      "captures": [
+        [
+          "black-templars",
+          "069437f84b7785ccce85d1ebfb30aeb875fcd05e20bf85abfd4aed0ab92e6d4c",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          50,
+          112,
+          133
+        ],
+        [
+          "blood-angels",
+          "9b58afa04f3004bd0a8eaa557d3af64d7c4667cb066be8add02a61d68fe87ab4",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          8,
+          112,
+          133
+        ],
+        [
+          "dark-angels",
+          "300e4072a19bf9c9c2f19e2321a8827764d8cbfd62d164d4ef0816b249c684f2",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          52,
+          112,
+          133
+        ],
+        [
+          "deathwatch",
+          "8f8cabc80d837d82ecaf42e44cb4459031465eaec4eaddae5934dea9a02b6e92",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          77,
+          112,
+          133
+        ],
+        [
+          "imperial-fists",
+          "f151c9212a738ad344085f957c5fdc3ea969db5f210ba1e1c7379f57cc58a0bc",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          38,
+          112,
+          133
+        ],
+        [
+          "iron-hands",
+          "de836a50103e3eb95dd45bfc2026d7dfcb27b0db2b06ccf26bc1ab96004b3343",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          55,
+          112,
+          133
+        ],
+        [
+          "raven-guard",
+          "365e6ce407cfa77e0c0d5d0a551f2ce86a7573176548818a3511ef4f3e3f0fc8",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          42,
+          112,
+          133
+        ],
+        [
+          "salamanders",
+          "8eed2441b6123f47682229cdcfdf32075eb8575d33268799433e6e85a8c2db64",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          59,
+          112,
+          133
+        ],
+        [
+          "space-marines",
+          "3d44f4f49dfb72ee1b964f5a6a1445e768d88cfb22e446b6a7bd5e09118fe851",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          5,
+          112,
+          133
+        ],
+        [
+          "space-wolves",
+          "9eb890bc48c2236086c661a11c43be407f7845e75036fcd1ca6f3635c5c452c6",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          24,
+          112,
+          133
+        ],
+        [
+          "ultramarines",
+          "46f8010ebee906973d01f81c2c527886e61011b305ebb1408edbec1b1fbb21f0",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          66,
+          112,
+          133
+        ],
+        [
+          "white-scars",
+          "563a4c3fbdfe1ac77abdf4115c866a2c0c9b1aa39541e4b8eaa5dacfaee93f6f",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          83,
+          112,
+          133
+        ]
+      ]
+    },
+    {
+      "key": "4c7d08e994bbb3e4f6ff5dfa977abb83a6489f28b7d1eb53c3d2bd794a573515",
+      "label": "Shoota Boyz",
+      "owner": "orks",
+      "detachment": "shoota-boyz",
+      "parent": "faction-app:orks:detachment:shoota-boyz",
+      "page_sha256": "d2c33a1f69d435cd3792041e12efd06bf37d7710334af56d480883b594ec0f82",
+      "span": [
+        1272,
+        1489
+      ],
+      "sha256": "c6cc08ce15e0ef539bc78645ef7b3eeef65de318125eb923dbc55efa057d8ade",
+      "name": "NEVER ENOUGH DAKKA",
+      "heading": "SHOOTING PHASE",
+      "target": "That ORKS INFANTRY unit.",
+      "when": "Your Shooting phase, when a friendly ORKS INFANTRY unit is selected to shoot.",
+      "effect": "Your unit’s ranged attacks have [SUSTAINED HITS 1].",
+      "cost": 1,
+      "required": [
+        "INFANTRY"
+      ],
+      "any_of": [],
+      "faction": [
+        "ORKS"
+      ],
+      "phases": [
+        "shooting"
+      ],
+      "keyword": "Sustained Hits",
+      "charged": false,
+      "captures": [
+        [
+          "orks",
+          "4c7d08e994bbb3e4f6ff5dfa977abb83a6489f28b7d1eb53c3d2bd794a573515",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          22,
+          110,
+          131
+        ]
+      ]
+    },
+    {
+      "key": "5e81e740a983f4e6bceebcd5b62b5fa8e24bc63e47bc05c6ecc012f301e0d1e3",
+      "label": "Medusa's Wrath",
+      "owner": "iron-hands",
+      "detachment": "medusas-wrath",
+      "parent": "faction-app:iron-hands:detachment:medusas-wrath:v1008:19066d664a081475a16e36ffd8b96c4d80568c561afa7b295291b987346c4f3b",
+      "page_sha256": "19066d664a081475a16e36ffd8b96c4d80568c561afa7b295291b987346c4f3b",
+      "span": [
+        1716,
+        1961
+      ],
+      "sha256": "93ead2565b66a29bdf87e1973d402859611b592e4fd9fee94e42a3a7cac809a1",
+      "name": "METHODICAL BRUTALITY",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That ADEPTUS ASTARTES unit.",
+      "when": "Your Shooting phase or the Fight phase when a friendly ADEPTUS ASTARTES unit is selected to attack.",
+      "effect": "Your unit’s attacks have [SUSTAINED HITS 1].",
+      "cost": 1,
+      "required": [],
+      "any_of": [],
+      "faction": [
+        "ADEPTUS ASTARTES"
+      ],
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "keyword": "Sustained Hits",
+      "charged": false,
+      "captures": [
+        [
+          "iron-hands",
+          "5e81e740a983f4e6bceebcd5b62b5fa8e24bc63e47bc05c6ecc012f301e0d1e3",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          49,
+          114,
+          133
+        ]
+      ]
+    },
+    {
+      "key": "68d7e3e8f57d2a84db74534c0e091d9daf40674845394926ca9553ede795d549",
+      "label": "Grav‑Assault Force",
+      "owner": "adeptus-custodes",
+      "detachment": "grav-assault-force",
+      "parent": "faction-app:adeptus-custodes:detachment:grav-assault-force",
+      "page_sha256": "0d16f42dee948bc8f6b66ead3ab55f23c13eeed11a6bfa7857685703eda11452",
+      "span": [
+        1134,
+        1346
+      ],
+      "sha256": "5dbf1b5863fa195cd9d3c42daa6b98435538dd087ed4e3c2f43a974583add2bf",
+      "name": "ADVANCED STABILISERS",
+      "heading": "SHOOTING PHASE",
+      "target": "That GRAV‑ASSAULT unit.",
+      "when": "Your Shooting phase, when a friendly GRAV‑ASSAULT unit is selected to shoot.",
+      "effect": "Your unit’s ranged attacks have [ASSAULT].",
+      "cost": 1,
+      "required": [
+        "GRAV-ASSAULT"
+      ],
+      "any_of": [],
+      "faction": [],
+      "phases": [
+        "shooting"
+      ],
+      "keyword": "Assault",
+      "charged": false,
+      "captures": [
+        [
+          "adeptus-custodes",
+          "68d7e3e8f57d2a84db74534c0e091d9daf40674845394926ca9553ede795d549",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          13,
+          97,
+          118
+        ],
+        [
+          "anathema-psykana",
+          "349beb5b2163fac53a528dc9b41d867f14bd346a2959efa11119a71d0868f596",
+          "warhammer-v1008-card-batch11-20261222.json",
+          "b4b751b665ab683cd8972f5df0bbb4480b5c454a9c9552d3168fbe7e3fd21927",
+          5,
+          97,
+          118
+        ]
+      ]
+    },
+    {
+      "key": "7137e784d4099ff94ba0536899b0f34283dded9fab9180b5e368c4db971cdea9",
+      "label": "Argent Assault",
+      "owner": "grey-knights",
+      "detachment": "argent-assault",
+      "parent": "faction-app:grey-knights:detachment:argent-assault",
+      "page_sha256": "1417b5702ba3aa5097d8e7fe908faa373fdbd2d149f4600a09a341ea56462917",
+      "span": [
+        796,
+        990
+      ],
+      "sha256": "104a5fe015fb0835c26081bea5b27c79eb11f6833c143e48fb26ceea6c5c53ec",
+      "name": "A THREAT ENDED",
+      "heading": "FIGHT PHASE",
+      "target": "That PALADIN SQUAD unit.",
+      "when": "Fight phase, when a friendly PALADIN SQUAD unit is selected to fight.",
+      "effect": "Your unit’s melee attacks have [PRECISION].",
+      "cost": 1,
+      "required": [
+        "PALADIN SQUAD"
+      ],
+      "any_of": [],
+      "faction": [],
+      "phases": [
+        "fight"
+      ],
+      "keyword": "Precision",
+      "charged": false,
+      "captures": [
+        [
+          "grey-knights",
+          "7137e784d4099ff94ba0536899b0f34283dded9fab9180b5e368c4db971cdea9",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          18,
+          81,
+          102
+        ]
+      ]
+    },
+    {
+      "key": "798be620d7de0a995e1a97c239af0bfcabf04d27f2353c8dbe2bc31369b3727f",
+      "label": "Saga of the Beastslayer",
+      "owner": "space-wolves",
+      "detachment": "saga-of-the-beastslayer",
+      "parent": "faction-app:space-wolves:detachment:saga-of-the-beastslayer",
+      "page_sha256": "2c3be433a45a87187fd31f86000d01b13fd06586e20375b364b4a2cbe983a335",
+      "span": [
+        1365,
+        1610
+      ],
+      "sha256": "034d62c3eddc7ccb63a4d26af1500e609269c2ff12b69c1bace604fcc0c0dc3a",
+      "name": "UNBRIDLED FEROICITY",
+      "heading": "FIGHT PHASE",
+      "target": "That BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN unit.",
+      "when": "Fight phase, when a friendly BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN unit is selected to fight.",
+      "effect": "Your unit’s melee attacks have [LANCE].",
+      "cost": 1,
+      "required": [],
+      "any_of": [
+        "BLOOD CLAWS",
+        "THUNDERWOLF CAVALRY",
+        "WULFEN"
+      ],
+      "faction": [],
+      "phases": [
+        "fight"
+      ],
+      "keyword": "Lance",
+      "charged": false,
+      "captures": [
+        [
+          "space-wolves",
+          "798be620d7de0a995e1a97c239af0bfcabf04d27f2353c8dbe2bc31369b3727f",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          17,
+          100,
+          121
+        ]
+      ]
+    },
+    {
+      "key": "b5681565bd6a30381509c16fe5a6deb328741ed29159fe444672b6e34d378a02",
+      "label": "Farseekers",
+      "owner": "leagues-of-votann",
+      "detachment": "farseekers",
+      "parent": "faction-app:leagues-of-votann:detachment:farseekers",
+      "page_sha256": "69a7ff55693fbb9745a137dbe8953b607a7a2078e6d589789e50bd94892762cd",
+      "span": [
+        585,
+        781
+      ],
+      "sha256": "c2f25cc12c8131912991a045497013f41b67d4e7da9dd8e111263ad786693379",
+      "name": "NO SHOT WASTED",
+      "heading": "SHOOTING PHASE",
+      "target": "That HERNKYN unit.",
+      "when": "Your Shooting phase, when a friendly HERNKYN unit is selected to shoot.",
+      "effect": "Your unit’s ranged attacks have [LETHAL HITS].",
+      "cost": 1,
+      "required": [
+        "HERNKYN"
+      ],
+      "any_of": [],
+      "faction": [],
+      "phases": [
+        "shooting"
+      ],
+      "keyword": "Lethal Hits",
+      "charged": false,
+      "captures": [
+        [
+          "leagues-of-votann",
+          "b5681565bd6a30381509c16fe5a6deb328741ed29159fe444672b6e34d378a02",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          69,
+          56,
+          77
+        ]
+      ]
+    },
+    {
+      "key": "e73be73f64f53e1fbddb60be3ce7d35292fbc07d906d689265ae30f676c760f3",
+      "label": "Saga of the Great Wolf",
+      "owner": "space-wolves",
+      "detachment": "saga-of-the-great-wolf",
+      "parent": "faction-app:space-wolves:detachment:saga-of-the-great-wolf",
+      "page_sha256": "0ea372a3dcadb959fc80a9753808a42dff9d4d255cddcd6f1df0d1fb27578438",
+      "span": [
+        2098,
+        2335
+      ],
+      "sha256": "fa1c052f17cf960c56c8fd80922ea6ca2131b6724212e0ccd7c71a2e51b166d0",
+      "name": "FANGS OF THE PACK",
+      "heading": "FIGHT PHASE",
+      "target": "That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.",
+      "when": "Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY/MOUNTED unit is selected to fight.",
+      "effect": "Your unit’s melee attacks have [PRECISION].",
+      "cost": 1,
+      "required": [],
+      "any_of": [
+        "INFANTRY",
+        "MOUNTED"
+      ],
+      "faction": [
+        "ADEPTUS ASTARTES"
+      ],
+      "phases": [
+        "fight"
+      ],
+      "keyword": "Precision",
+      "charged": false,
+      "captures": [
+        [
+          "space-wolves",
+          "e73be73f64f53e1fbddb60be3ce7d35292fbc07d906d689265ae30f676c760f3",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          18,
+          118,
+          139
+        ]
+      ]
+    },
+    {
+      "key": "f0190ef38fca391246a22d2f0ceabe131260f7f771e5fa173e1f1e5140b82915",
+      "label": "Immaterial Interdiction",
+      "owner": "grey-knights",
+      "detachment": "immaterial-interdiction",
+      "parent": "faction-app:grey-knights:detachment:immaterial-interdiction",
+      "page_sha256": "2e871be4bc3d32f85e8c75bdcfdfb558d36b680904e297de6b48efe4e28ee1ef",
+      "span": [
+        1168,
+        1408
+      ],
+      "sha256": "733961cb4124061eae0c3ffc791a6230387606f1154f4e289a7b53b3bc1ec8c6",
+      "name": "BLADES FROM THE BEYOND",
+      "heading": "FIGHT PHASE",
+      "target": "That INTERCEPTOR SQUAD unit.",
+      "when": "Fight phase, when a friendly INTERCEPTOR SQUAD unit that made a charge move this turn is selected to fight.",
+      "effect": "Your unit’s melee attacks have [LANCE].",
+      "cost": 1,
+      "required": [
+        "INTERCEPTOR SQUAD"
+      ],
+      "any_of": [],
+      "faction": [],
+      "phases": [
+        "fight"
+      ],
+      "keyword": "Lance",
+      "charged": true,
+      "captures": [
+        [
+          "grey-knights",
+          "f0190ef38fca391246a22d2f0ceabe131260f7f771e5fa173e1f1e5140b82915",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          24,
+          103,
+          126
+        ]
+      ]
+    },
+    {
+      "key": "fb948fd9a2e50ba0f2788fd571bc5636adc4668dcc3ba29caee1bd3b4e5488f5",
+      "label": "Gravis Siege Force",
+      "owner": "space-marines",
+      "detachment": "gravis-siege-force",
+      "parent": "faction-app:space-marines:detachment:gravis-siege-force",
+      "page_sha256": "5b9a920ebdcd0fc622ed3406f851b1f4d1c5a2db6f55d40d2af614040643e949",
+      "span": [
+        521,
+        740
+      ],
+      "sha256": "78dad085c493e3a2dd7ed3747438a432241bb656d7ca2f6258583a317fe64da0",
+      "name": "ANNIHILATING FORCE",
+      "heading": "SHOOTING & FIGHT PHASE",
+      "target": "That GRAVIS unit.",
+      "when": "Your Shooting phase or the Fight phase, when a friendly GRAVIS unit is selected to attack.",
+      "effect": "Your unit’s attacks have [LETHAL HITS].",
+      "cost": 1,
+      "required": [
+        "GRAVIS"
+      ],
+      "any_of": [],
+      "faction": [],
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "keyword": "Lethal Hits",
+      "charged": false,
+      "captures": [
+        [
+          "black-templars",
+          "22a13e6f52d14de249e532eafff3cae7a341c3b64050c17e7934ed3d02fb7a59",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          51,
+          58,
+          79
+        ],
+        [
+          "blood-angels",
+          "1c2afb42666e840df1e1e9e86e0f01a8a839d5f332b48b15ed3b7a1218791e56",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          9,
+          58,
+          79
+        ],
+        [
+          "dark-angels",
+          "5dc5ea80f672a24d16b20870be4b728bc407e74f9b3c220c81023f7b74e3a62b",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          53,
+          58,
+          79
+        ],
+        [
+          "deathwatch",
+          "3166f51021a80cfa81746af3ff044f61907c87d733d7cb409af881d4c0250bd2",
+          "warhammer-v1008-card-batch07-20261222.json",
+          "bf35f10264d3e289d9e8d566ef5405a4a6d5fca9f2bfcf217fa2b48470a4c909",
+          78,
+          58,
+          79
+        ],
+        [
+          "imperial-fists",
+          "ea360bfb49d5eb028f3f95325c39850f31c45d32e6c22499cfd9ab86af3ec54f",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          39,
+          58,
+          79
+        ],
+        [
+          "iron-hands",
+          "62b41b8f98eeeb7d59da9cba02d9f04441efd40d1bcc6032f01540e1520e2098",
+          "warhammer-v1008-card-batch08-20261222.json",
+          "b08288bce49059d3e128e708c53f77dc095ef4a4fba6f548db3c8424a6c66661",
+          56,
+          58,
+          79
+        ],
+        [
+          "raven-guard",
+          "f1648f7c861cc25577dc66db11b11fd6c190f56137873f450995f11ac4663dbd",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          43,
+          58,
+          79
+        ],
+        [
+          "salamanders",
+          "9c1d5342e22abd741b614b3653f55e74a6b89e4df3e78ce90856570d09a009b7",
+          "warhammer-v1008-card-batch09-20261222.json",
+          "ea08ed27c90b610b5107d153184e7b4591f7f359a1bd40a8d500125181496fab",
+          60,
+          58,
+          79
+        ],
+        [
+          "space-marines",
+          "fb948fd9a2e50ba0f2788fd571bc5636adc4668dcc3ba29caee1bd3b4e5488f5",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          6,
+          58,
+          79
+        ],
+        [
+          "space-wolves",
+          "7261451f641a0273fcb02ebb797dd803a3877615f52e2ddafd8f44ec2a211293",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          25,
+          58,
+          79
+        ],
+        [
+          "ultramarines",
+          "8b08a3c2e84ab88355b555d64ddf3ba0afe6c4fa6584677cd003a097eb0fb0fc",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          67,
+          58,
+          79
+        ],
+        [
+          "white-scars",
+          "47c2597e74c65b76744dcf119d52f4486be831fa27609a10cf3fa77f300e4922",
+          "warhammer-v1008-card-batch10-20261222.json",
+          "1ea5db9b4dc0496155ae3be89529df43054b0919b572161f3982c110d8f0f45c",
+          84,
+          58,
+          79
+        ]
+      ]
+    },
+    {
+      "key": "fec967ded196525273584ef28e6cad950877fd1519e604efcccd60c1609bcba0",
+      "label": "Vow-sworn Crusaders",
+      "owner": "black-templars",
+      "detachment": "vow-sworn-crusaders",
+      "parent": "faction-app:black-templars:detachment:vow-sworn-crusaders",
+      "page_sha256": "d7cc8a22cd4001294d3cba7e48287b9a7818f1ed76417bfe3cba41aa5b05dd80",
+      "span": [
+        2089,
+        2322
+      ],
+      "sha256": "bbd74f2daa81eddb23f2056fa635912923f675e32b1e493088d0efb4b6f7da83",
+      "name": "FOR THE EMPEROR'S HONOUR!",
+      "heading": "FIGHT PHASE",
+      "target": "That ADEPTUS ASTARTES INFANTRY unit.",
+      "when": "The Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to fight.",
+      "effect": "Your unit’s melee attacks have [PRECISION].",
+      "cost": 1,
+      "required": [
+        "INFANTRY"
+      ],
+      "any_of": [],
+      "faction": [
+        "ADEPTUS ASTARTES"
+      ],
+      "phases": [
+        "fight"
+      ],
+      "keyword": "Precision",
+      "charged": false,
+      "captures": [
+        [
+          "black-templars",
+          "fec967ded196525273584ef28e6cad950877fd1519e604efcccd60c1609bcba0",
+          "warhammer-v1008-card-batch06-20261222.json",
+          "cd8f51d33302a7c8c458adb8da217405128a4e18c97bc8eedaecd39f8e5f306f",
+          44,
+          149,
+          170
+        ]
+      ]
+    }
+  ]
+}

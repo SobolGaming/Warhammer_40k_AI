@@ -6,6 +6,18 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 weapon grants
+
+The [weapon grant matrix](../../ABILITY_SUPPORT_MATRIX_V2.md#december-weapon-grants) covers selected-unit windows. Owner tests use priced stock rosters and provisional geometry. Inherited entries have routing checks only.
+
+| Detachment | Stratagem | CP | Window | Evidence |
+| --- | --- | ---: | --- | --- |
+| Medusa's Wrath | METHODICAL BRUTALITY | 1 | Your Shooting phase or Fight phase | Stock session |
+| Gravis Linebreaker Force | ANNIHILATING FORCE | 1 | Your Shooting phase or Fight phase | Inherited from space-marines |
+| Gravis Siege Force | ANNIHILATING FORCE | 1 | Your Shooting phase or Fight phase | Inherited from space-marines |
+
+Medusa's Wrath has a chapter-specific source. Its prices come from the Space Marines section of the December Field Manual.
+
 ### December v1008 reactive Normal moves
 
 [Movement evidence](../../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves) covers these 1 CP responses. Inherited views share the owner’s canonical card.

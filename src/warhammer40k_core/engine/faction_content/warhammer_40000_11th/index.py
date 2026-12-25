@@ -61,7 +61,7 @@ def candidate_runtime_content(
         mfm_2026_12,
     )
 
-    from . import reactive_move_v1008
+    from . import reactive_move_v1008, weapon_grants_v1008
     from .chaos_daemons.july_2026_updates import (
         FLUXMASTER_DATASHEET_ID,
         select_fluxmaster_defences,
@@ -72,6 +72,7 @@ def candidate_runtime_content(
         *contributions,
         *contributions_for_catalog(catalog, selected_detachment_ids),
         *reactive_move_v1008.contributions_for_catalog(catalog, selected_detachment_ids),
+        *weapon_grants_v1008.contributions_for_catalog(catalog, selected_detachment_ids),
     )
     source_package_id = catalog.source_package_id
     if FLUXMASTER_DATASHEET_ID in selected_datasheet_ids:

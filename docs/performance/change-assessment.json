@@ -1,994 +1,832 @@
 {
-  "base": "389ec226437cd2a883de90db7dde6043e705e17b",
+  "base": "0ae87e34b954e9e58fff08f8316f9423c2ce96f5",
   "changes": {
-    "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
-      "after_sha256": "bbd88be4ad24275188e750c8c15a74ce612908bdad7e8632604c4a7a34e99f60",
-      "before_sha256": "4f22c9711c58c8645d6853b1e4e664889624b9bc0089ca4f4f6f0c62d50a10e0",
+    "ci/behavioral-hosted-timing-hints.json": {
+      "after_sha256": "c0f47e98dc1967dc662e89942587782c32141a95b6c2a8ad18801ebdf6aa68ba",
+      "before_sha256": "b09dd0686d8048d957a7d6c86d9561b3230c32b9133ac2fd13b4ae24ea368e66",
       "owners": {
         "@document": {
-          "after": "bbd88be4ad24275188e750c8c15a74ce612908bdad7e8632604c4a7a34e99f60",
-          "before": "4f22c9711c58c8645d6853b1e4e664889624b9bc0089ca4f4f6f0c62d50a10e0"
+          "after": "c0f47e98dc1967dc662e89942587782c32141a95b6c2a8ad18801ebdf6aa68ba",
+          "before": "b09dd0686d8048d957a7d6c86d9561b3230c32b9133ac2fd13b4ae24ea368e66"
+        }
+      }
+    },
+    "ci/behavioral-selector-transfers-v1.json": {
+      "after_sha256": "79949887dc7088b366b1bd29e646f864a6b18683afccbfc132e14664ff50e101",
+      "before_sha256": "29c6a692db146c32c088641ee8f8ed610a5b6bf35b26bbabfc0d1c8cdb557db1",
+      "owners": {
+        "@document": {
+          "after": "79949887dc7088b366b1bd29e646f864a6b18683afccbfc132e14664ff50e101",
+          "before": "29c6a692db146c32c088641ee8f8ed610a5b6bf35b26bbabfc0d1c8cdb557db1"
+        }
+      }
+    },
+    "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
+      "after_sha256": "cef7b55db1ec92846343abbc2a4facd2ed60e653b8d061f261e60791684f3ee6",
+      "before_sha256": "bbd88be4ad24275188e750c8c15a74ce612908bdad7e8632604c4a7a34e99f60",
+      "owners": {
+        "@document": {
+          "after": "cef7b55db1ec92846343abbc2a4facd2ed60e653b8d061f261e60791684f3ee6",
+          "before": "bbd88be4ad24275188e750c8c15a74ce612908bdad7e8632604c4a7a34e99f60"
         }
       }
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "after_sha256": "d42ddb7c53daeed722d472d23ac395857c27abc851dd596265c55fd2502fff8c",
-      "before_sha256": "144c5c5c49bdd03147fb17229083615fb4749f554cf35420c44f9e9269f8fb67",
+      "after_sha256": "a80fe5445726d629cc65f72d5999450bc3d2a96e5ee7423966ea0d30671b88b9",
+      "before_sha256": "d42ddb7c53daeed722d472d23ac395857c27abc851dd596265c55fd2502fff8c",
       "owners": {
         "@document": {
-          "after": "d42ddb7c53daeed722d472d23ac395857c27abc851dd596265c55fd2502fff8c",
-          "before": "144c5c5c49bdd03147fb17229083615fb4749f554cf35420c44f9e9269f8fb67"
+          "after": "a80fe5445726d629cc65f72d5999450bc3d2a96e5ee7423966ea0d30671b88b9",
+          "before": "d42ddb7c53daeed722d472d23ac395857c27abc851dd596265c55fd2502fff8c"
         }
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "4176082f53468e6ca80833549d07432d2f2e28bf0a86b1de4b579212e14feba6",
-      "before_sha256": "3afa197b2f1c3fc05163271edb6990f8ca901c23dd6472739e2786e278d3d12b",
+      "after_sha256": "1f5558a75d97184b15c05a75c76e895ad3dd5736ecd4eb7d914448962f55aca1",
+      "before_sha256": "4176082f53468e6ca80833549d07432d2f2e28bf0a86b1de4b579212e14feba6",
       "owners": {
         "@document": {
-          "after": "4176082f53468e6ca80833549d07432d2f2e28bf0a86b1de4b579212e14feba6",
-          "before": "3afa197b2f1c3fc05163271edb6990f8ca901c23dd6472739e2786e278d3d12b"
+          "after": "1f5558a75d97184b15c05a75c76e895ad3dd5736ecd4eb7d914448962f55aca1",
+          "before": "4176082f53468e6ca80833549d07432d2f2e28bf0a86b1de4b579212e14feba6"
         }
       }
     },
     "docs/factions/adeptus-custodes.md": {
-      "after_sha256": "c9ac54db54ae984c6fe126909092f9b0c682c67a29a3da4e135329c10b614930",
-      "before_sha256": "859baf2308a8615a00ccc75b6d197e9ce28f571c60fa457fe9a2e63897f8552d",
+      "after_sha256": "393860e70a3ba4accb3b7595b0c94dccbfd89d106f97e0d6bc8e1a05a4a0b1ed",
+      "before_sha256": "c9ac54db54ae984c6fe126909092f9b0c682c67a29a3da4e135329c10b614930",
       "owners": {
         "@document": {
-          "after": "c9ac54db54ae984c6fe126909092f9b0c682c67a29a3da4e135329c10b614930",
-          "before": "859baf2308a8615a00ccc75b6d197e9ce28f571c60fa457fe9a2e63897f8552d"
-        }
-      }
-    },
-    "docs/factions/astra-militarum.md": {
-      "after_sha256": "35f23031df7659c6ddf2fc04a6e6c4d335a7e946ee1e6d0b1c60f91e142a9342",
-      "before_sha256": "09cce6a20985a62ca7bca61d7741119a7a8c7980162832b03d838f9fed2866c5",
-      "owners": {
-        "@document": {
-          "after": "35f23031df7659c6ddf2fc04a6e6c4d335a7e946ee1e6d0b1c60f91e142a9342",
-          "before": "09cce6a20985a62ca7bca61d7741119a7a8c7980162832b03d838f9fed2866c5"
+          "after": "393860e70a3ba4accb3b7595b0c94dccbfd89d106f97e0d6bc8e1a05a4a0b1ed",
+          "before": "c9ac54db54ae984c6fe126909092f9b0c682c67a29a3da4e135329c10b614930"
         }
       }
     },
     "docs/factions/black-templars.md": {
-      "after_sha256": "227ac03868e8c6b0948834da9dba8d2ab194f9e44d941c781373d48827f5ee81",
-      "before_sha256": "8094714b27dd13ee42236d9580802126a03cbd03a275700bda3f050fb4bbe523",
+      "after_sha256": "0bf5c58b74068a654215f942f125a2795778910ace16f9bb65a68913143b7585",
+      "before_sha256": "227ac03868e8c6b0948834da9dba8d2ab194f9e44d941c781373d48827f5ee81",
       "owners": {
         "@document": {
-          "after": "227ac03868e8c6b0948834da9dba8d2ab194f9e44d941c781373d48827f5ee81",
-          "before": "8094714b27dd13ee42236d9580802126a03cbd03a275700bda3f050fb4bbe523"
+          "after": "0bf5c58b74068a654215f942f125a2795778910ace16f9bb65a68913143b7585",
+          "before": "227ac03868e8c6b0948834da9dba8d2ab194f9e44d941c781373d48827f5ee81"
         }
       }
     },
     "docs/factions/blood-angels.md": {
-      "after_sha256": "2b5b030b473a7834289e406450247764f2de9698610f9bd9ba8a8ac229fbb57b",
-      "before_sha256": "897a97e587666b6ef239280d1b8c5d89526bd8529b52816b672634269ee70abf",
+      "after_sha256": "3df1fc11805271efb958f75d0e6fe1977820fbc8cb40229b4dd3d32173d716aa",
+      "before_sha256": "2b5b030b473a7834289e406450247764f2de9698610f9bd9ba8a8ac229fbb57b",
       "owners": {
         "@document": {
-          "after": "2b5b030b473a7834289e406450247764f2de9698610f9bd9ba8a8ac229fbb57b",
-          "before": "897a97e587666b6ef239280d1b8c5d89526bd8529b52816b672634269ee70abf"
-        }
-      }
-    },
-    "docs/factions/chaos-space-marines.md": {
-      "after_sha256": "abfd811f5f94f7a197283b9da2c206cfee6e90404fe1b2d70b34bfee9f2b24bf",
-      "before_sha256": "0bb010f23ed9a4b2b1676334c5dc3ef3ca8ac1f55a7359ca8c0e7a2f92078f8f",
-      "owners": {
-        "@document": {
-          "after": "abfd811f5f94f7a197283b9da2c206cfee6e90404fe1b2d70b34bfee9f2b24bf",
-          "before": "0bb010f23ed9a4b2b1676334c5dc3ef3ca8ac1f55a7359ca8c0e7a2f92078f8f"
+          "after": "3df1fc11805271efb958f75d0e6fe1977820fbc8cb40229b4dd3d32173d716aa",
+          "before": "2b5b030b473a7834289e406450247764f2de9698610f9bd9ba8a8ac229fbb57b"
         }
       }
     },
     "docs/factions/dark-angels.md": {
-      "after_sha256": "4683ad6a5fd4849c78c623c4872109ebde85450199b6259b5a5d2a5b22f9586a",
-      "before_sha256": "a596e939c8e514305d8803b8ef5fe21b5610ad24e34bbd3b9eb70e1441d326d5",
+      "after_sha256": "9aafa534a2d1e51591d3bdf5b90d1bcd83d6a733c5cf9023f371573e4d549035",
+      "before_sha256": "4683ad6a5fd4849c78c623c4872109ebde85450199b6259b5a5d2a5b22f9586a",
       "owners": {
         "@document": {
-          "after": "4683ad6a5fd4849c78c623c4872109ebde85450199b6259b5a5d2a5b22f9586a",
-          "before": "a596e939c8e514305d8803b8ef5fe21b5610ad24e34bbd3b9eb70e1441d326d5"
+          "after": "9aafa534a2d1e51591d3bdf5b90d1bcd83d6a733c5cf9023f371573e4d549035",
+          "before": "4683ad6a5fd4849c78c623c4872109ebde85450199b6259b5a5d2a5b22f9586a"
         }
       }
     },
     "docs/factions/deathwatch.md": {
-      "after_sha256": "54f65cd5736f730cd29e3f0368f9e2ba6b879d7c29c1ca2c5b309350a7da2137",
-      "before_sha256": "a88d0a03dce6effa830692d588a45b57b729542d336a66e2533f4a574aa98874",
+      "after_sha256": "05b51bf85ae48634e3d3715aee9436a0ca5167d12532644f934840ecd537fdf5",
+      "before_sha256": "54f65cd5736f730cd29e3f0368f9e2ba6b879d7c29c1ca2c5b309350a7da2137",
       "owners": {
         "@document": {
-          "after": "54f65cd5736f730cd29e3f0368f9e2ba6b879d7c29c1ca2c5b309350a7da2137",
-          "before": "a88d0a03dce6effa830692d588a45b57b729542d336a66e2533f4a574aa98874"
-        }
-      }
-    },
-    "docs/factions/genestealer-cults.md": {
-      "after_sha256": "f47dcf7d0acf8fe9a55b3040fe47670aabdc2e2035a0e02d7e44403b3348399d",
-      "before_sha256": "54c6450d7e391cccb3c827d76c3926a1d53060ff3791dce2700b9f617b8fd8ad",
-      "owners": {
-        "@document": {
-          "after": "f47dcf7d0acf8fe9a55b3040fe47670aabdc2e2035a0e02d7e44403b3348399d",
-          "before": "54c6450d7e391cccb3c827d76c3926a1d53060ff3791dce2700b9f617b8fd8ad"
+          "after": "05b51bf85ae48634e3d3715aee9436a0ca5167d12532644f934840ecd537fdf5",
+          "before": "54f65cd5736f730cd29e3f0368f9e2ba6b879d7c29c1ca2c5b309350a7da2137"
         }
       }
     },
     "docs/factions/grey-knights.md": {
-      "after_sha256": "6d5aa5b9a4b1e7137aee160bea1e825481528bbef168decac0a47bcc68a7b756",
-      "before_sha256": "2b602153fbb8e9271724a6ea932330b4b3270d187601328837ad42cd7057d93d",
+      "after_sha256": "da9fdf24fba1c2c246341ede74f52b12be8c921df9e09837e5db16fd27fea5c4",
+      "before_sha256": "6d5aa5b9a4b1e7137aee160bea1e825481528bbef168decac0a47bcc68a7b756",
       "owners": {
         "@document": {
-          "after": "6d5aa5b9a4b1e7137aee160bea1e825481528bbef168decac0a47bcc68a7b756",
-          "before": "2b602153fbb8e9271724a6ea932330b4b3270d187601328837ad42cd7057d93d"
+          "after": "da9fdf24fba1c2c246341ede74f52b12be8c921df9e09837e5db16fd27fea5c4",
+          "before": "6d5aa5b9a4b1e7137aee160bea1e825481528bbef168decac0a47bcc68a7b756"
         }
       }
     },
     "docs/factions/guides/adeptus-custodes.md": {
-      "after_sha256": "7c856798097421decad8cac60d84516e3712968be232fc49183269ab3e836726",
-      "before_sha256": "1ae6d46da3fe1983aac3c016d841f4f9cabd2168936f9047c7ef806b71231c0f",
+      "after_sha256": "464fcdc9046de059f8b19ad74a54459f1f4c0814ed58a732e5d1852131040b30",
+      "before_sha256": "7c856798097421decad8cac60d84516e3712968be232fc49183269ab3e836726",
       "owners": {
         "@document": {
-          "after": "7c856798097421decad8cac60d84516e3712968be232fc49183269ab3e836726",
-          "before": "1ae6d46da3fe1983aac3c016d841f4f9cabd2168936f9047c7ef806b71231c0f"
-        }
-      }
-    },
-    "docs/factions/guides/astra-militarum.md": {
-      "after_sha256": "e9f584922579a11bbc8c92412aabdcf1b00d48206b4f6cf5d91e16668712ba9d",
-      "before_sha256": "2774180864d8a90b7529c9af45206d67b223b3c3dbe343888ae5dc35035c9ebe",
-      "owners": {
-        "@document": {
-          "after": "e9f584922579a11bbc8c92412aabdcf1b00d48206b4f6cf5d91e16668712ba9d",
-          "before": "2774180864d8a90b7529c9af45206d67b223b3c3dbe343888ae5dc35035c9ebe"
+          "after": "464fcdc9046de059f8b19ad74a54459f1f4c0814ed58a732e5d1852131040b30",
+          "before": "7c856798097421decad8cac60d84516e3712968be232fc49183269ab3e836726"
         }
       }
     },
     "docs/factions/guides/black-templars.md": {
-      "after_sha256": "0fa3b8d0d39eaf6ec78e300ff7fa8364e8ee18a152c2a4314c1646421b504ab3",
-      "before_sha256": "7dab42d352373ee674a697974da5dc56f68e901b932dc636c98455f9fa652030",
+      "after_sha256": "1ca8dbff564e17d9f784fe728ddd570658f3a0343079881e00b0813c9de104c8",
+      "before_sha256": "0fa3b8d0d39eaf6ec78e300ff7fa8364e8ee18a152c2a4314c1646421b504ab3",
       "owners": {
         "@document": {
-          "after": "0fa3b8d0d39eaf6ec78e300ff7fa8364e8ee18a152c2a4314c1646421b504ab3",
-          "before": "7dab42d352373ee674a697974da5dc56f68e901b932dc636c98455f9fa652030"
+          "after": "1ca8dbff564e17d9f784fe728ddd570658f3a0343079881e00b0813c9de104c8",
+          "before": "0fa3b8d0d39eaf6ec78e300ff7fa8364e8ee18a152c2a4314c1646421b504ab3"
         }
       }
     },
     "docs/factions/guides/blood-angels.md": {
-      "after_sha256": "0d6ede264f9426f383039746166568c8d131525da96010dddb296dda4f7d3a10",
-      "before_sha256": "89bd63c2fd3f68fce47a17df0f8aaf9019b8bbfb4303386ac9a34c2a1af0ed93",
+      "after_sha256": "b7c80ea9bab7dfb71e73993f43306f519b01a326cb18206efe15e1621873eb62",
+      "before_sha256": "0d6ede264f9426f383039746166568c8d131525da96010dddb296dda4f7d3a10",
       "owners": {
         "@document": {
-          "after": "0d6ede264f9426f383039746166568c8d131525da96010dddb296dda4f7d3a10",
-          "before": "89bd63c2fd3f68fce47a17df0f8aaf9019b8bbfb4303386ac9a34c2a1af0ed93"
-        }
-      }
-    },
-    "docs/factions/guides/chaos-space-marines.md": {
-      "after_sha256": "948057e499e1203c1ad557d8a634ad66fd0135b874640588420b00528d1ead9b",
-      "before_sha256": "86be916ecb9fec6689c92c7ad1a65befa732578cd9bc7a311411b08791f7217f",
-      "owners": {
-        "@document": {
-          "after": "948057e499e1203c1ad557d8a634ad66fd0135b874640588420b00528d1ead9b",
-          "before": "86be916ecb9fec6689c92c7ad1a65befa732578cd9bc7a311411b08791f7217f"
+          "after": "b7c80ea9bab7dfb71e73993f43306f519b01a326cb18206efe15e1621873eb62",
+          "before": "0d6ede264f9426f383039746166568c8d131525da96010dddb296dda4f7d3a10"
         }
       }
     },
     "docs/factions/guides/dark-angels.md": {
-      "after_sha256": "6307f8f408101e629d043f50fd6196c23cf25edcef03b31e59fbe79553578b32",
-      "before_sha256": "92a1e0989c155fea23071efec5312eaf26fce6f9d8166a0fade64daad19a5858",
+      "after_sha256": "88f3ae54dca380155fa7212fb13b260ba7b97bcc643288c1adc6884782f8fe93",
+      "before_sha256": "6307f8f408101e629d043f50fd6196c23cf25edcef03b31e59fbe79553578b32",
       "owners": {
         "@document": {
-          "after": "6307f8f408101e629d043f50fd6196c23cf25edcef03b31e59fbe79553578b32",
-          "before": "92a1e0989c155fea23071efec5312eaf26fce6f9d8166a0fade64daad19a5858"
+          "after": "88f3ae54dca380155fa7212fb13b260ba7b97bcc643288c1adc6884782f8fe93",
+          "before": "6307f8f408101e629d043f50fd6196c23cf25edcef03b31e59fbe79553578b32"
         }
       }
     },
     "docs/factions/guides/deathwatch.md": {
-      "after_sha256": "618f537ffdc9b4a34b4cd8c2dcbd6d532c7253549dab766db941e713f877dc63",
-      "before_sha256": "c868258177d7139c33505e6c670d579904279dcf40af3e709c9875406acec332",
+      "after_sha256": "6b61916ffcb49a89f3869a7e57c190865be2eff91fa8f71bde79a49b5e18d5cf",
+      "before_sha256": "618f537ffdc9b4a34b4cd8c2dcbd6d532c7253549dab766db941e713f877dc63",
       "owners": {
         "@document": {
-          "after": "618f537ffdc9b4a34b4cd8c2dcbd6d532c7253549dab766db941e713f877dc63",
-          "before": "c868258177d7139c33505e6c670d579904279dcf40af3e709c9875406acec332"
-        }
-      }
-    },
-    "docs/factions/guides/genestealer-cults.md": {
-      "after_sha256": "52361eec001c22d167aed9a14d0e8417b986e50e278a011c4007c49b26da55fe",
-      "before_sha256": "e2cfd6a6a9524fe8f85aa2e15267860edd4ed2a918155b60cb7c6b6bd3d5eed4",
-      "owners": {
-        "@document": {
-          "after": "52361eec001c22d167aed9a14d0e8417b986e50e278a011c4007c49b26da55fe",
-          "before": "e2cfd6a6a9524fe8f85aa2e15267860edd4ed2a918155b60cb7c6b6bd3d5eed4"
+          "after": "6b61916ffcb49a89f3869a7e57c190865be2eff91fa8f71bde79a49b5e18d5cf",
+          "before": "618f537ffdc9b4a34b4cd8c2dcbd6d532c7253549dab766db941e713f877dc63"
         }
       }
     },
     "docs/factions/guides/grey-knights.md": {
-      "after_sha256": "cbb923d3c66f61e4f877df975d8c00e16b87e2560b2c0fc2aa3e284cc40fbfc9",
-      "before_sha256": "c225bf0f0a54e18bb6c6191a676bff9ba60cd01318e4e38ac4c9ad46e269cad7",
+      "after_sha256": "eef344252406b186ab4e253d67537df60a9a5ddd296fec63d038803b6f04d1ff",
+      "before_sha256": "cbb923d3c66f61e4f877df975d8c00e16b87e2560b2c0fc2aa3e284cc40fbfc9",
       "owners": {
         "@document": {
-          "after": "cbb923d3c66f61e4f877df975d8c00e16b87e2560b2c0fc2aa3e284cc40fbfc9",
-          "before": "c225bf0f0a54e18bb6c6191a676bff9ba60cd01318e4e38ac4c9ad46e269cad7"
+          "after": "eef344252406b186ab4e253d67537df60a9a5ddd296fec63d038803b6f04d1ff",
+          "before": "cbb923d3c66f61e4f877df975d8c00e16b87e2560b2c0fc2aa3e284cc40fbfc9"
         }
       }
     },
     "docs/factions/guides/imperial-fists.md": {
-      "after_sha256": "75f394eebd0148785168641a5a4de6f04b6afaf481f08df42d18e7563276aedb",
-      "before_sha256": "fb9d6bc49cff3f98599f71ace30404fa264bf596a0311e4f74ae3581c3f0509c",
+      "after_sha256": "e1d17c56dd68db2a66a3704d5f264106f45dfc0f77ce1b406c591a97e48b2997",
+      "before_sha256": "75f394eebd0148785168641a5a4de6f04b6afaf481f08df42d18e7563276aedb",
       "owners": {
         "@document": {
-          "after": "75f394eebd0148785168641a5a4de6f04b6afaf481f08df42d18e7563276aedb",
-          "before": "fb9d6bc49cff3f98599f71ace30404fa264bf596a0311e4f74ae3581c3f0509c"
+          "after": "e1d17c56dd68db2a66a3704d5f264106f45dfc0f77ce1b406c591a97e48b2997",
+          "before": "75f394eebd0148785168641a5a4de6f04b6afaf481f08df42d18e7563276aedb"
         }
       }
     },
     "docs/factions/guides/iron-hands.md": {
-      "after_sha256": "e58e8f274e05bbcc091d5dee4a95afe1df28ad294efac5dfb3564c09851ad3ca",
-      "before_sha256": "38ade7c003f47c1e776edaccfbcd51a8debd2f46683a94629582b85baafb6b63",
+      "after_sha256": "429f57081084f728c7b198459c1358a0fb31ff9dfb5c1f7291985eb0dbc549ea",
+      "before_sha256": "e58e8f274e05bbcc091d5dee4a95afe1df28ad294efac5dfb3564c09851ad3ca",
       "owners": {
         "@document": {
-          "after": "e58e8f274e05bbcc091d5dee4a95afe1df28ad294efac5dfb3564c09851ad3ca",
-          "before": "38ade7c003f47c1e776edaccfbcd51a8debd2f46683a94629582b85baafb6b63"
+          "after": "429f57081084f728c7b198459c1358a0fb31ff9dfb5c1f7291985eb0dbc549ea",
+          "before": "e58e8f274e05bbcc091d5dee4a95afe1df28ad294efac5dfb3564c09851ad3ca"
         }
       }
     },
     "docs/factions/guides/leagues-of-votann.md": {
-      "after_sha256": "81ece4bd3f1facdd75046841fb6c354f62dfc13356294cf15e6a4a9255d66074",
-      "before_sha256": "7b537444a1d7c94db53cec7a4f5ceb25f1e6bc197f60c1daf3d814a85cb9d557",
+      "after_sha256": "ab5f8f4f46f6db577f259afdf4d3472f2c9aaa91e5bf1f6cd1ce141460d400b1",
+      "before_sha256": "81ece4bd3f1facdd75046841fb6c354f62dfc13356294cf15e6a4a9255d66074",
       "owners": {
         "@document": {
-          "after": "81ece4bd3f1facdd75046841fb6c354f62dfc13356294cf15e6a4a9255d66074",
-          "before": "7b537444a1d7c94db53cec7a4f5ceb25f1e6bc197f60c1daf3d814a85cb9d557"
-        }
-      }
-    },
-    "docs/factions/guides/necrons.md": {
-      "after_sha256": "4f2d388d395fff4d71ad4c59c00d4996eb3e25aa3573b20dea19835a90526d09",
-      "before_sha256": "508b933662985f2dc07e391890e6419a95989ac561bcab6d7705974b532f5339",
-      "owners": {
-        "@document": {
-          "after": "4f2d388d395fff4d71ad4c59c00d4996eb3e25aa3573b20dea19835a90526d09",
-          "before": "508b933662985f2dc07e391890e6419a95989ac561bcab6d7705974b532f5339"
+          "after": "ab5f8f4f46f6db577f259afdf4d3472f2c9aaa91e5bf1f6cd1ce141460d400b1",
+          "before": "81ece4bd3f1facdd75046841fb6c354f62dfc13356294cf15e6a4a9255d66074"
         }
       }
     },
     "docs/factions/guides/orks.md": {
-      "after_sha256": "ffe9766b2e8a179b04469503b1ecfa28fca71aed4a525a07fcf94e1bd590c9f8",
-      "before_sha256": "02d59da46969b29525c54fe3e55294db28ada1dd76ab43002fca5a56e4408ae5",
+      "after_sha256": "f6c338f7ace80f3838949158156ce6737ed0ecd99f8a2d8f8abc785885f56a30",
+      "before_sha256": "ffe9766b2e8a179b04469503b1ecfa28fca71aed4a525a07fcf94e1bd590c9f8",
       "owners": {
         "@document": {
-          "after": "ffe9766b2e8a179b04469503b1ecfa28fca71aed4a525a07fcf94e1bd590c9f8",
-          "before": "02d59da46969b29525c54fe3e55294db28ada1dd76ab43002fca5a56e4408ae5"
+          "after": "f6c338f7ace80f3838949158156ce6737ed0ecd99f8a2d8f8abc785885f56a30",
+          "before": "ffe9766b2e8a179b04469503b1ecfa28fca71aed4a525a07fcf94e1bd590c9f8"
         }
       }
     },
     "docs/factions/guides/raven-guard.md": {
-      "after_sha256": "e9c6d11e91eb8815ca12e8242292f997ac642cc05cae16dfcc4dde88235fd37e",
-      "before_sha256": "7e8c8ae8343f0f14addaa73c1d1e70e1507cb8a837b835abe2060073320661a9",
+      "after_sha256": "783b09a0edf90d967f5250bab209f732bd19be701029733926ca6d5027080849",
+      "before_sha256": "e9c6d11e91eb8815ca12e8242292f997ac642cc05cae16dfcc4dde88235fd37e",
       "owners": {
         "@document": {
-          "after": "e9c6d11e91eb8815ca12e8242292f997ac642cc05cae16dfcc4dde88235fd37e",
-          "before": "7e8c8ae8343f0f14addaa73c1d1e70e1507cb8a837b835abe2060073320661a9"
+          "after": "783b09a0edf90d967f5250bab209f732bd19be701029733926ca6d5027080849",
+          "before": "e9c6d11e91eb8815ca12e8242292f997ac642cc05cae16dfcc4dde88235fd37e"
         }
       }
     },
     "docs/factions/guides/salamanders.md": {
-      "after_sha256": "c26631b79832d6d665c39c83b6c6c5349af995aaf6469d6cc2e3164742cc05b2",
-      "before_sha256": "5054767d64c795c5df63836693d8733ea42d94b6488961ad2923e3bfd35b4806",
+      "after_sha256": "cda73219e0ec6c103412b844dc7b99fbb802399505210e8c5bca75d5163ca8fd",
+      "before_sha256": "c26631b79832d6d665c39c83b6c6c5349af995aaf6469d6cc2e3164742cc05b2",
       "owners": {
         "@document": {
-          "after": "c26631b79832d6d665c39c83b6c6c5349af995aaf6469d6cc2e3164742cc05b2",
-          "before": "5054767d64c795c5df63836693d8733ea42d94b6488961ad2923e3bfd35b4806"
+          "after": "cda73219e0ec6c103412b844dc7b99fbb802399505210e8c5bca75d5163ca8fd",
+          "before": "c26631b79832d6d665c39c83b6c6c5349af995aaf6469d6cc2e3164742cc05b2"
         }
       }
     },
     "docs/factions/guides/space-marines.md": {
-      "after_sha256": "841aa49b7fce77a8dde593bfcfc83b13ce93b728251e2b084586a715193da392",
-      "before_sha256": "a71aae0b802b17ce6f15740e7accb9e7d7b1855d9aa501f512ad5a789a497b99",
+      "after_sha256": "f28e0399a5b835dec5e9e576fb0db3b43c4485cbef4b3130c45ab7b50544e33e",
+      "before_sha256": "841aa49b7fce77a8dde593bfcfc83b13ce93b728251e2b084586a715193da392",
       "owners": {
         "@document": {
-          "after": "841aa49b7fce77a8dde593bfcfc83b13ce93b728251e2b084586a715193da392",
-          "before": "a71aae0b802b17ce6f15740e7accb9e7d7b1855d9aa501f512ad5a789a497b99"
+          "after": "f28e0399a5b835dec5e9e576fb0db3b43c4485cbef4b3130c45ab7b50544e33e",
+          "before": "841aa49b7fce77a8dde593bfcfc83b13ce93b728251e2b084586a715193da392"
         }
       }
     },
     "docs/factions/guides/space-wolves.md": {
-      "after_sha256": "c88bb2ac3cb317e32c799d1f69a02add4c0e74fdc92d861c3f172976feb734b5",
-      "before_sha256": "c4ba9ce90d3b52f6118e3ac141b15a6b32cc3cc9f6250ba25e83d111df3cad44",
+      "after_sha256": "4a89dd61d8ad2b555a14a9eff2f95de76ec36b79fe5144d59ef192fb14062b02",
+      "before_sha256": "c88bb2ac3cb317e32c799d1f69a02add4c0e74fdc92d861c3f172976feb734b5",
       "owners": {
         "@document": {
-          "after": "c88bb2ac3cb317e32c799d1f69a02add4c0e74fdc92d861c3f172976feb734b5",
-          "before": "c4ba9ce90d3b52f6118e3ac141b15a6b32cc3cc9f6250ba25e83d111df3cad44"
+          "after": "4a89dd61d8ad2b555a14a9eff2f95de76ec36b79fe5144d59ef192fb14062b02",
+          "before": "c88bb2ac3cb317e32c799d1f69a02add4c0e74fdc92d861c3f172976feb734b5"
         }
       }
     },
     "docs/factions/guides/ultramarines.md": {
-      "after_sha256": "5dc1c87d790932d9fcc24181329c20a950191a05ab67fdb2e9b67fbeaa2c7a31",
-      "before_sha256": "1212b5ce86b4d359624eee22698ff34aac2e1657d25c4a952c3fe864e03e5d5d",
+      "after_sha256": "a4f0a5df08eca1d064e0cbd5341ef512bbdfefa5440940405b16a60c9ab85502",
+      "before_sha256": "5dc1c87d790932d9fcc24181329c20a950191a05ab67fdb2e9b67fbeaa2c7a31",
       "owners": {
         "@document": {
-          "after": "5dc1c87d790932d9fcc24181329c20a950191a05ab67fdb2e9b67fbeaa2c7a31",
-          "before": "1212b5ce86b4d359624eee22698ff34aac2e1657d25c4a952c3fe864e03e5d5d"
+          "after": "a4f0a5df08eca1d064e0cbd5341ef512bbdfefa5440940405b16a60c9ab85502",
+          "before": "5dc1c87d790932d9fcc24181329c20a950191a05ab67fdb2e9b67fbeaa2c7a31"
         }
       }
     },
     "docs/factions/guides/white-scars.md": {
-      "after_sha256": "da4d8aebc2c5086ed63e4adbf032138e658b929998753ef19212f1b116ac62f5",
-      "before_sha256": "4cb998843e50371a3b890ecb650dfe94fe883d412d34b9d8b6f44730ac503de8",
+      "after_sha256": "e1ee12061c21db7c5cfe41c1bf6040d764626a89adc2d949ce061740ed0abaaa",
+      "before_sha256": "da4d8aebc2c5086ed63e4adbf032138e658b929998753ef19212f1b116ac62f5",
       "owners": {
         "@document": {
-          "after": "da4d8aebc2c5086ed63e4adbf032138e658b929998753ef19212f1b116ac62f5",
-          "before": "4cb998843e50371a3b890ecb650dfe94fe883d412d34b9d8b6f44730ac503de8"
+          "after": "e1ee12061c21db7c5cfe41c1bf6040d764626a89adc2d949ce061740ed0abaaa",
+          "before": "da4d8aebc2c5086ed63e4adbf032138e658b929998753ef19212f1b116ac62f5"
         }
       }
     },
     "docs/factions/leagues-of-votann.md": {
-      "after_sha256": "31b9bd06c58968da020cc843e4197cd4d46e66b48deedb7aa794be56280d0e18",
-      "before_sha256": "f1d72c99a8f5c93da41435f40f08acba98e1004b978c8a6060eb6151b66dab47",
+      "after_sha256": "f519a713d4d015c14201b7f63a8f580267cb45502088c0314b077f42644b4be2",
+      "before_sha256": "31b9bd06c58968da020cc843e4197cd4d46e66b48deedb7aa794be56280d0e18",
       "owners": {
         "@document": {
-          "after": "31b9bd06c58968da020cc843e4197cd4d46e66b48deedb7aa794be56280d0e18",
-          "before": "f1d72c99a8f5c93da41435f40f08acba98e1004b978c8a6060eb6151b66dab47"
-        }
-      }
-    },
-    "docs/factions/necrons.md": {
-      "after_sha256": "479c716eb009cffba7af6ea9875697251cc0fc9e830b6ce2d0846d45ec4ab759",
-      "before_sha256": "34628d4d00c448196a61faf2be8ec8f86109556bd4a18f7f5e54a4589fcd2903",
-      "owners": {
-        "@document": {
-          "after": "479c716eb009cffba7af6ea9875697251cc0fc9e830b6ce2d0846d45ec4ab759",
-          "before": "34628d4d00c448196a61faf2be8ec8f86109556bd4a18f7f5e54a4589fcd2903"
+          "after": "f519a713d4d015c14201b7f63a8f580267cb45502088c0314b077f42644b4be2",
+          "before": "31b9bd06c58968da020cc843e4197cd4d46e66b48deedb7aa794be56280d0e18"
         }
       }
     },
     "docs/factions/orks.md": {
-      "after_sha256": "0007b016ca93c3da62515906447bcb26dfeca6180ca75b157647914df47794c5",
-      "before_sha256": "899acb82e1a445226fa2218f03c66be539524916ce1a3e1bd0d4c58bc4a5992b",
+      "after_sha256": "7cfc5b9a9e13616874ff234f43914f6027b127f2771e20e487879b808463e299",
+      "before_sha256": "0007b016ca93c3da62515906447bcb26dfeca6180ca75b157647914df47794c5",
       "owners": {
         "@document": {
-          "after": "0007b016ca93c3da62515906447bcb26dfeca6180ca75b157647914df47794c5",
-          "before": "899acb82e1a445226fa2218f03c66be539524916ce1a3e1bd0d4c58bc4a5992b"
+          "after": "7cfc5b9a9e13616874ff234f43914f6027b127f2771e20e487879b808463e299",
+          "before": "0007b016ca93c3da62515906447bcb26dfeca6180ca75b157647914df47794c5"
         }
       }
     },
     "docs/factions/space-marines.md": {
-      "after_sha256": "108166aca616a4b2ff43d6898ec185794f361e08c8f6305243349736e961b216",
-      "before_sha256": "d66d0ba284e2756dbfbe295f8eb0c62db07d6da5b693318287ffee615c0df0b0",
+      "after_sha256": "fd9463e97134ad5cf7408bb3b81ffb03422ea11f203d9634a0f4740ef7acdf3f",
+      "before_sha256": "108166aca616a4b2ff43d6898ec185794f361e08c8f6305243349736e961b216",
       "owners": {
         "@document": {
-          "after": "108166aca616a4b2ff43d6898ec185794f361e08c8f6305243349736e961b216",
-          "before": "d66d0ba284e2756dbfbe295f8eb0c62db07d6da5b693318287ffee615c0df0b0"
+          "after": "fd9463e97134ad5cf7408bb3b81ffb03422ea11f203d9634a0f4740ef7acdf3f",
+          "before": "108166aca616a4b2ff43d6898ec185794f361e08c8f6305243349736e961b216"
         }
       }
     },
     "docs/factions/space-wolves.md": {
-      "after_sha256": "1852fd9a1f24a8a87ed794b8c72fbf56bbc85c9805b1cc8a2b78b093f1edf9cc",
-      "before_sha256": "0d46a8eb4205eb7df75d893b3ec352be59cbf549ae341cb0739b1a63f0b0b17f",
+      "after_sha256": "f8c5443c001a745e9b8251cad804f952dd63aba0fad682fb7c1f43af4816e201",
+      "before_sha256": "1852fd9a1f24a8a87ed794b8c72fbf56bbc85c9805b1cc8a2b78b093f1edf9cc",
       "owners": {
         "@document": {
-          "after": "1852fd9a1f24a8a87ed794b8c72fbf56bbc85c9805b1cc8a2b78b093f1edf9cc",
-          "before": "0d46a8eb4205eb7df75d893b3ec352be59cbf549ae341cb0739b1a63f0b0b17f"
+          "after": "f8c5443c001a745e9b8251cad804f952dd63aba0fad682fb7c1f43af4816e201",
+          "before": "1852fd9a1f24a8a87ed794b8c72fbf56bbc85c9805b1cc8a2b78b093f1edf9cc"
         }
       }
     },
-    "docs/performance/current/december-reactive-389ec226-external_contract_source_reuse.json": {
-      "after_sha256": "1efdcb3c58c1780eaed175cd39c9498e382a71372bcdbfe6ac0d8d08aa2f9025",
+    "docs/performance/current/december-grants-0ae87e34-dice.json": {
+      "after_sha256": "e05929ee7eb4be4ec4d3432636576ad5500202a61dca3d73e3553bff4102e436",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "1efdcb3c58c1780eaed175cd39c9498e382a71372bcdbfe6ac0d8d08aa2f9025",
+          "after": "e05929ee7eb4be4ec4d3432636576ad5500202a61dca3d73e3553bff4102e436",
           "before": null
         }
       }
     },
-    "docs/performance/current/december-reactive-389ec226-movement.json": {
-      "after_sha256": "a2b2cea2894c10ce19431a50f149a6fd236a77c95cb539c38c39b9d8a12b1233",
+    "docs/performance/current/december-grants-0ae87e34-external_contract_source_reuse.json": {
+      "after_sha256": "6712976221af9874680714392d142d6f47ad30f568b82af922db9ed1d7d65e6f",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a2b2cea2894c10ce19431a50f149a6fd236a77c95cb539c38c39b9d8a12b1233",
+          "after": "6712976221af9874680714392d142d6f47ad30f568b82af922db9ed1d7d65e6f",
           "before": null
         }
       }
     },
-    "docs/performance/current/december-reactive-389ec226-player_boundary.json": {
-      "after_sha256": "26840a0b8897c803d4ae34e271e2ff521159263498e48a1934868569a2e8902e",
+    "docs/performance/current/december-grants-0ae87e34-fight.json": {
+      "after_sha256": "5d946ca8f9bb4b4a673bfeaf0685daed9699ab09a6d0c3bb31f1a6807e426eee",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "26840a0b8897c803d4ae34e271e2ff521159263498e48a1934868569a2e8902e",
+          "after": "5d946ca8f9bb4b4a673bfeaf0685daed9699ab09a6d0c3bb31f1a6807e426eee",
           "before": null
         }
       }
     },
-    "docs/performance/current/december-reactive-389ec226-reconstruction.json": {
-      "after_sha256": "a05c660571b99a0df72c75dfbf562728dddf376cfc890fc58cf623291cc581d2",
+    "docs/performance/current/december-grants-0ae87e34-reconstruction.json": {
+      "after_sha256": "7cad9808eb8758feac78ef83f73599a9ec2c6d2f6ff926a81089751005038652",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a05c660571b99a0df72c75dfbf562728dddf376cfc890fc58cf623291cc581d2",
+          "after": "7cad9808eb8758feac78ef83f73599a9ec2c6d2f6ff926a81089751005038652",
           "before": null
         }
       }
     },
-    "docs/performance/current/december-reactive-389ec226-setup.json": {
-      "after_sha256": "5d3830fbb184bff21946c1d788c08bb2eb02fff9fef9abb664ce9432e90e2999",
+    "docs/performance/current/december-grants-0ae87e34-setup.json": {
+      "after_sha256": "1257ac05fd496274db5618ecc4dc6b90872e30a0c86a9a1ce9cc2a68ecf77f7f",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "5d3830fbb184bff21946c1d788c08bb2eb02fff9fef9abb664ce9432e90e2999",
+          "after": "1257ac05fd496274db5618ecc4dc6b90872e30a0c86a9a1ce9cc2a68ecf77f7f",
           "before": null
         }
       }
     },
-    "docs/performance/current/december-reactive-389ec226-visibility.json": {
-      "after_sha256": "1bf2a3710ea5e18385e4a558ef7a923e79c73281a3eb7653891f087c4c9c8e65",
+    "docs/performance/current/december-grants-0ae87e34-visibility.json": {
+      "after_sha256": "e49368ef3a0f387cf2291a194b10dcd3a4ee62dd8e4805a5b4f9fa653d1c1903",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "1bf2a3710ea5e18385e4a558ef7a923e79c73281a3eb7653891f087c4c9c8e65",
+          "after": "e49368ef3a0f387cf2291a194b10dcd3a4ee62dd8e4805a5b4f9fa653d1c1903",
           "before": null
         }
       }
     },
-    "docs/performance/december-reactive-389ec226-external-contract.sha256": {
-      "after_sha256": "20ca04a1309976dfde0a904704f3f9754ea9421e1291f4d86e1c94303d4c97cf",
+    "docs/performance/december-grants-0ae87e34-external-contract.sha256": {
+      "after_sha256": "de7a13f7cdf883340381c6529a8a37f5b7ad12468723b67f43874b258e55c520",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "20ca04a1309976dfde0a904704f3f9754ea9421e1291f4d86e1c94303d4c97cf",
+          "after": "de7a13f7cdf883340381c6529a8a37f5b7ad12468723b67f43874b258e55c520",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "3cace56bd33e94d9dbacd4f32cbc5833c6caa2b0d0e3b8e70529b2fd91da14b5",
-      "before_sha256": "0ecd195415508d2ea1b56d1feab6c54c36440b0ec09bb9375d6d7f00080bbc54",
+      "after_sha256": "5a7406af45d861f52c3826fa21b6aac0eec28c5296e5e3f5e104ee1807b7b742",
+      "before_sha256": "3cace56bd33e94d9dbacd4f32cbc5833c6caa2b0d0e3b8e70529b2fd91da14b5",
       "owners": {
         "@document": {
-          "after": "3cace56bd33e94d9dbacd4f32cbc5833c6caa2b0d0e3b8e70529b2fd91da14b5",
-          "before": "0ecd195415508d2ea1b56d1feab6c54c36440b0ec09bb9375d6d7f00080bbc54"
+          "after": "5a7406af45d861f52c3826fa21b6aac0eec28c5296e5e3f5e104ee1807b7b742",
+          "before": "3cace56bd33e94d9dbacd4f32cbc5833c6caa2b0d0e3b8e70529b2fd91da14b5"
+        }
+      }
+    },
+    "scripts/live_behavioral_shards.py": {
+      "after_sha256": "b7798c86651497423882158c0e5955983ca010a2456db230a74653b915d58e3b",
+      "before_sha256": "65d5801057e8c027e2a0d1fbf51a60824dfd1bf72e8e350522e5012a9a3cd113",
+      "owners": {
+        "_final_assignments": {
+          "after": "9c11ef5503d16199bfdb79b6837c2acf378f3acdb168c2fa764737b4cec41798",
+          "before": "1faed98ea6b56d7bc27ea59c0fe2fcfcd283b203ba3da825c3b6c39e31bb68d8"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "46c2cbd0c361d6df4d1eb65737e8f11c594a68f79aae775cef54c304b8d8ddd9",
-      "before_sha256": "8b40c5b3d22b4cc94e2902025f25c766eb4c375a8bb68a731083f0adca65775d",
+      "after_sha256": "356234cf92d5d2fb9df573cef3fb28ab80e6eb39be94b84977104705a1d81af5",
+      "before_sha256": "46c2cbd0c361d6df4d1eb65737e8f11c594a68f79aae775cef54c304b8d8ddd9",
       "owners": {
         "@document": {
-          "after": "46c2cbd0c361d6df4d1eb65737e8f11c594a68f79aae775cef54c304b8d8ddd9",
-          "before": "8b40c5b3d22b4cc94e2902025f25c766eb4c375a8bb68a731083f0adca65775d"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/core_movement_end_sequencing.py": {
-      "after_sha256": "592746ce71e4b3545cc4d85f4fa4db19887b87d6999db565946c664765ad0e9b",
-      "before_sha256": "71efb64afc84a4114e4230536c8567ba434832770d38733e4860f85ba910d1eb",
-      "owners": {
-        "@module": {
-          "after": "702223548f4dc5cb20dc8c27b8208b50f19df0297b4e67e3ee1446a77a60ef90",
-          "before": "6682a5b86364b5b30743ad06cde6dd241f2ba73641dcb7b1929538de851d60bc"
-        },
-        "core_movement_end_candidates": {
-          "after": "a213cbd6510cb29454d0f1cf538af5dbdd3d7951e7417ba4ae61c27f24a6f10b",
-          "before": "3696e511cb99e33de022f9d7fbc258695bf9a04617010be5f7b50cf9775e546d"
+          "after": "356234cf92d5d2fb9df573cef3fb28ab80e6eb39be94b84977104705a1d81af5",
+          "before": "46c2cbd0c361d6df4d1eb65737e8f11c594a68f79aae775cef54c304b8d8ddd9"
         }
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py": {
-      "after_sha256": "b53636ed2ad75b3d7097720252d9cb4236fb90497a65321adaefb4a919230396",
-      "before_sha256": "2538bada40e510dc284b09d9367d45755d649479f9731564b67e815b33422843",
+      "after_sha256": "b18f7065c2a25d85dfdcba14c0f81e1f9ddee264223a72a9556a4e9b076007b5",
+      "before_sha256": "b53636ed2ad75b3d7097720252d9cb4236fb90497a65321adaefb4a919230396",
       "owners": {
         "candidate_runtime_content": {
-          "after": "d8a71a04b9a0065bd1ad50a10668bc1d5754b1208c2f25b5e3abfbca5fdac971",
-          "before": "0cf3f294e45b90b0905b672f81754768b8f843ac72bb1bc03556099b533c84da"
+          "after": "5c63ff5f626c37b3f6de8163b29c8bca8ef992efd9c06ea3a29c251ff1a11e61",
+          "before": "d8a71a04b9a0065bd1ad50a10668bc1d5754b1208c2f25b5e3abfbca5fdac971"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/reactive_move_v1008.py": {
-      "after_sha256": "f203bef1b2a6fe9c9572c7806048901a34475b7eb3c0d02bc9dbcb0becbfd351",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/weapon_grants_v1008.py": {
+      "after_sha256": "7a58fbd4a822fb17999c204e4b1c9e8245c520bc08ea12db292e7b5d77b5042c",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "4ed971dbe1cfd984efe2dc80ebb81915955bf454d3809c38b0b7a8a724d5618f",
+          "after": "c85118217c24c34a3ff63f43b28c5d589506a932409af32cdfde3663812a4e0d",
           "before": null
         },
         "_record": {
-          "after": "12c7c8ca4998ea540bb776531d93d25e94fcbade3b965580c53d6efeeae7aba3",
+          "after": "1a4571287f47e48c31e71ec198ce85d13c88f86553fa493afcc681d782a9da56",
           "before": null
         },
         "contributions_for_catalog": {
-          "after": "0e010f79f3b3733c60019860814d5049c0b15c34bfacc7744e4c9b95e7fbec0b",
+          "after": "3bf97dea79e13e49531b8e45d2cba623fa305e064eeb2c62be71ae6f543ab1d8",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/movement_phase_engagement_history.py": {
-      "after_sha256": "f0870b811af56e000905ce97a061ebb1d57fce68e2016a7f8a23c8ccac818d3c",
-      "before_sha256": "76d015bfb3b2e7ec700d407759e5dc87680aaad985556688076cc4cc54092176",
+    "src/warhammer40k_core/engine/generic_rule_attack_hooks.py": {
+      "after_sha256": "401478b3ccf75d07d540643c044805516f6d3a5caeb4322df018de99acc7ef26",
+      "before_sha256": "013aa2d6699d59fe772e9247cde26b8b338327217d927dce117ae45747bc05da",
       "owners": {
         "@module": {
-          "after": "f98338075ec73d434e02106b164dfb2985356783c704b523cf5ccf9e77bde332",
-          "before": "21df97fd66143a2b342cf3b368e9978ba7e16b51027d15c34224b1bd66bc986d"
+          "after": "4892cf9330fc75fd5faae157b67f4efd74dd737dccdf3d5e65c6d86c72bc4e73",
+          "before": "d3775dd2314fa275c5f02a2e2849c530c3f282190c0f516dd16ce5d6bf5ad2df"
         },
-        "_movement_opening": {
-          "after": "0f1fc461d8611d94f9932c0c854e63582916ba87df79e75983d8f6751524977d",
+        "_profile_with_weapon_ability_grant": {
+          "after": null,
+          "before": "a44a88ef893b37bb109c4ce35e323ed2158bd99d1d2543478a16d803a123c813"
+        },
+        "generic_rule_modified_weapon_profile": {
+          "after": "133f8fb2c3d265c00563bec1cb7f45681e3d58e0633184e57d1736a9d0cde950",
+          "before": "e8489dcd76cdd2b1782ad8c47a658818cbc0930db500760008f6f7d6b9349e10"
+        },
+        "profile_with_weapon_ability_grant": {
+          "after": "da3a9b945bb640e2cb24ccb6962b86b900c517c6559b9f8a8bd8aa62a686a1cd",
           "before": null
-        },
-        "movement_end_engagement_context": {
-          "after": "572534cec8b9cfc1d6ebec5c989cfa3bfd9216fdae3de89611344936edee3a41",
-          "before": null
-        },
-        "movement_phase_start_engagement": {
-          "after": "d7156d24477320d478f66352acb1bf886ef6bb5477feeb4609d83e9d74942f85",
-          "before": "a5feb00074b9d1154bed931c20e7e844c7560349b13ada606a73209710f750c2"
         }
       }
     },
-    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
-      "after_sha256": "82383fea9bb2315ddfda1a70d81b156ad77dcb35a6341f23e05397ec76be5058",
-      "before_sha256": "3daac80db78bda0784c1fca6297d2fde30244fe96b34f5e2577cd34a7c9af0d2",
+    "src/warhammer40k_core/engine/phases/shooting_eligibility.py": {
+      "after_sha256": "00ffb9991927244a716f6346731d5d933f5047424836c786728c473fa8f67e28",
+      "before_sha256": "53846aa05cf8f61c4b647d090e44d82a0f966b4ead586c5ecb9ab76d719b87c4",
+      "owners": {
+        "_engaged_for_shooting": {
+          "after": "d485795c78e468ebeb1de8461a9bf209da7042c8d18ca868892e5571f92c30c9",
+          "before": null
+        },
+        "_legal_shooting_types_for_rules_unit": {
+          "after": "72ab6f5fef5d493ea7c59e44ab9aa1c929c34e3235f2a0fc8eb9f3b8dcd84bb7",
+          "before": "609acd093a62242961f0a663ecddd350d52abfd013ef02b24c37e340c3a1046e"
+        },
+        "_legal_shooting_unit_ids": {
+          "after": "0e12884dec7c3ff6d0597b9a320faaf736d3b903611f0bf37a68011af76a0658",
+          "before": "e529d8d1e84f8ab6ddd7b4479e20f352963a609f7e52b47c55949868ad5cc803"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/shooting_firing_deck.py": {
+      "after_sha256": "eca601d325b4640d5151032c4118d967ad8177e93cf0ce07e030d57b8ed51913",
+      "before_sha256": "0f187db037316ce60bfb067587986f90f022c4b5d9f24689defe750aacd849ea",
+      "owners": {
+        "_available_own_weapons_for_model": {
+          "after": "88c5b1a55e28e819c16cd50fff7d9248cf3b3a7afae153ac28beb2a140d3beb1",
+          "before": "4765c60d01f565c7ddb63d64924f24053742aa512a9727111122bba137fcf97b"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/shooting_handler.py": {
+      "after_sha256": "8522324f2f80e94a9cc827bab5e1050d6e88dd6ebfe29fae39396687fff7944c",
+      "before_sha256": "434103c382f5e7def9038efa7eb20215e62ae3da72e22aa611f89fff69b6a515",
+      "owners": {
+        "ShootingPhaseHandler.apply_decision": {
+          "after": "9034fb1151a98150aac838c17a676a24f303484093f6b730dddf9698cd58e598",
+          "before": "68c9cd4e6f9ebdbda2b4f321444b0fbb77f30185fc2323626557f673cd7c7548"
+        },
+        "ShootingPhaseHandler.begin_phase": {
+          "after": "1a4af6817f21540e8b70f4dbd75ca72debe9591668210e4ad4c503a47f1186b0",
+          "before": "d9c06c7f001ff1bb8fdf3a74f837d91e43d61ee4c04d67f77cdfbe385fa6a497"
+        },
+        "ShootingPhaseHandler.invalid_shooting_unit_selection_status": {
+          "after": "b7d4e3675cf6d5dca6bf2c7f9d0d7d4386a3e797a1a079deac7351087b23fb08",
+          "before": "aecf8c0f0507f03b1d06cd565c8be09e2e03e06efc40e70cac31b3d53e685fff"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/shooting_reactions.py": {
+      "after_sha256": "1e51846d9f46a42202f94893facf2f83abe2953946eb96d3875ad526961dcdd0",
+      "before_sha256": "3d1b784eb2480a0b2a1421ef440f6ff710f59bfea88c448de3914250df00458e",
+      "owners": {
+        "_request_selected_to_shoot_stratagem_if_available": {
+          "after": "7f6413b35c6473b030b6ee72a517b5df7fbff5c7a9b19a9589ae168926b93ceb",
+          "before": "df1b24df1618ba0d468b0caa0fb7c42e03db567b40ce9913403f6047e7b0d3f6"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/shooting_unit_selection.py": {
+      "after_sha256": "ab07360e4135bf317679e82489f3e4b59dedcac84645649af15f694a30376322",
+      "before_sha256": "03fc7c055a50dd1fc253e9004e284f7fd96f6ff1e27879546eb5a4fbdea46d2f",
       "owners": {
         "@module": {
-          "after": "709ceb84b1d81397d5f08b4e5d39b32f08806a4ca8d896d80e2ca42b4c4a563b",
-          "before": "56edcf835c5a966b0574d5a5ef6ef728a95c6dc296b2a3596c115634242d8f40"
+          "after": "ccb9b87a6490cc769b7e61cd421d212241e7e8f79dbfed29bc0aba7131cfb002",
+          "before": "3431c1f1e80a1f1fc87cb42283fe05ab85a822ff96c2bf429bdc0380725525de"
         },
-        "_generic_rule_ir_stratagem_unavailable_reason": {
-          "after": "7f8395bd70fd8c62783f2ce24b07d9dfc1edcd69e7dd1bae2b13ccee3f67d600",
-          "before": "303caf1db2283a595449ee635cfb3a3ab6083bc3e77e486273666275dc301b82"
-        },
-        "_optional_generic_metadata_bool": {
-          "after": null,
-          "before": "7d39220be7a6ad1b85ba637627f7e5c963f424a0be173a7106debc9b07d09192"
+        "_apply_shooting_unit_selection_decision": {
+          "after": "38a4a529e0fdfe5fe96f8d3ac77519a67b907fb123994a42b5c1cc96fa746614",
+          "before": "b05f24d0ccfbd9a71ff5193ddb3b3a73face06901be0407a6fd632855f6f3c0d"
         }
       }
     },
-    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
-      "after_sha256": "f8279b069f250678e8f5dfd779bbb633c8ed18856f2c50b30b1f09f8ec5cdd62",
-      "before_sha256": "99734aa41f24858111996262bcccf643870a9476cb74c1e5b0cee66d83e0315a",
+    "src/warhammer40k_core/engine/selected_shooting_assault.py": {
+      "after_sha256": "ff99c0a9130e4630866438584f0d8ef424e6f76c9305be119410fa466387a291",
+      "before_sha256": null,
       "owners": {
-        "_payload_bool_or_false": {
-          "after": null,
-          "before": "17416620e4a07ae3810e0a3677a673f24ace2ad4ba07d9326673cf08960c3084"
-        },
-        "bound_target_unavailable_reason": {
-          "after": "d9d3d955d45a1d82369d35df91d18ea30ca710a22998105d2f960fb68e1a024a",
-          "before": "2614c76a0e4e616dfe6b477959c197d711d38032c4464262367e4db6aff552bd"
-        },
-        "companion_effect_selections_for_binding": {
-          "after": "047197848e37237a1dacadb44db29a6da7143c1fa04835379993e84a416b7654",
-          "before": "0d8f0889c378da0f467e11456fe39df4bb4c3dfbe51379ffe553e4fb57429006"
-        },
-        "companion_selection_error": {
-          "after": "ff2ee00b07b74cc533008e16c7a8e9e79b1e907686c2b289ecb2ea1161a9f773",
-          "before": "4edabaa924980d3ba797672d18cbf261057968e6f530e23420b6a6876f68ac16"
-        },
-        "companion_stratagem_target_id": {
-          "after": "e9273e6766decfcd8c0a8b947cadf0a1c47ecdc54b589bc42241c2f008750fa8",
-          "before": "e2feb1297467d35d24a9e75f075c2010a38ac92174cc0f0906e0fe4343f51873"
-        },
-        "movement_target_error": {
-          "after": "1e1b82183c1fa101507d811e5398f1a284fd615ed52ba1b80f3b59f5acf3d1b7",
+        "@module": {
+          "after": "6bc8bdcc91e4c1713c144c78f717c76cb54e7abb918a71dd5eb3fd795bdd8ab4",
           "before": null
         },
-        "optional_generic_metadata_bool": {
-          "after": "37ab52f052b546d3fc37589b3e96165c23f9048b4f831cbc3606b2cb2ee8e5cf",
+        "_grants_assault": {
+          "after": "edb80f1f53ba982af8d95a3ed22458ca570f68f31387475dd4a4e53e3e0b216e",
+          "before": null
+        },
+        "assault_available_on_selection": {
+          "after": "1718043fd6a511b7901445aaa2f9395e8b6201b68eb2abe9a425978019a0c804",
+          "before": null
+        },
+        "with_paid_assault": {
+          "after": "4afec2f0d667fd8aec2ea30a7721b5a1fe85bd3add1028d9cedab40c5248bc93",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/triggered_movement_selection.py": {
-      "after_sha256": "1cdfe8eecc1c93439e909cbabbcb0f555406f2ad1452c6ba85049e4a7d41c1ac",
-      "before_sha256": "0f944892eedae6a844c682692df41fe654452a8f5d4e2ad51eafe82db64c9cb8",
-      "owners": {
-        "_eligible_units_after_normal_move_restriction": {
-          "after": "9da9ae8770fa23b7061ce731b2f501ad1371a563ff7c6a0a12097d5f976b767d",
-          "before": "5f13cb30bd3e4c3cd03ee382b4d08d46a19f9c0b0fe923a2e6955ba7d7cc9ea7"
-        },
-        "triggered_normal_move_ineligibility": {
-          "after": "f933b3567c69994a4b376dca31aeefb789d58b6e33c77ca9625629abbe043be9",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/reactive-move.json": {
-      "after_sha256": "ad40c246de7fd3fc50702d92010abf69270367be92c22b73d7e835e16001e94d",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/weapon-grants.json": {
+      "after_sha256": "c211281ff013a9f7bb294149e7d5b59872aa55acc4b20041b5f14d3159c5a8e6",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "ad40c246de7fd3fc50702d92010abf69270367be92c22b73d7e835e16001e94d",
+          "after": "c211281ff013a9f7bb294149e7d5b59872aa55acc4b20041b5f14d3159c5a8e6",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/reactive_move_v1008.py": {
-      "after_sha256": "1f91a9157f4e4b2b394b72ea40f4e2146a624389899f89e2cc82b4e61669c88a",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/weapon_grants_v1008.py": {
+      "after_sha256": "38f76456d13ca9a937106d72011b4a0199904f46aeebe5094eabd49140a574e7",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "e5b3161b146f2860ecb26db4560b0d21e0c61333793cd550d43f3c8c4ba34ae7",
+          "after": "f55dd40384b7d04c370b76c855aa0b92b530d7c43a27c00d170ec8bf75bb5c96",
           "before": null
         },
-        "ReactiveMove": {
-          "after": "49ac5d4e72884f20bd132d687c6d9bf14cc5701fa9dbe9919cc2792c7816fcc8",
+        "WeaponGrant": {
+          "after": "7115fab1c93918521161f0b81990dcd221eb28f458eb621ca61247a9405d6ade",
           "before": null
         },
-        "ReactiveMove.card": {
-          "after": "c57abab69f5cdc861a71bca560b9753e1196ba7ef90c37f4ad09bf1b1b7f2609",
+        "WeaponGrant.card": {
+          "after": "b936ed8c88a56fa4f351674a1c8d6e4779c60f966ffa569973b47b818062d31f",
           "before": null
         },
-        "ReactiveMove.event_key": {
-          "after": "ed20ed38bfa16ba1f327555623614423f8353d2ab4cffc943e41dd02c69c1e8a",
+        "WeaponGrant.rule": {
+          "after": "17427d0faa8ce2269a8707879042ad9daa0918a2d282b9625ffc0466264c1860",
           "before": null
         },
-        "ReactiveMove.rule": {
-          "after": "4b20b74c4f27f302f728b2ba79a280ce6d45386678895b774211fb54423ba5a9",
-          "before": null
-        },
-        "ReactiveMove.views": {
+        "WeaponGrant.views": {
           "after": "3a43ce1c73f415796d43a85bb3642b1189bc26e86400a8bda181a430392a5483",
           "before": null
         },
         "_Inventory": {
-          "after": "57d0235d64c018b6b011516974c8f2c775e1396eaeb6c68fbb378f83b5490805",
+          "after": "1e6dd2793cd85d2a276e8ea10b74f9a80c3f9b9fe7cc4972b14a90ce6422857f",
           "before": null
         },
-        "profiles": {
-          "after": "75cb6a400f96f879ade28af61ae3c4e5ba683df80406def291c1bf76eb57e9db",
+        "grants": {
+          "after": "686130eaf7a7e5c9b0d7858bca035cbd7519165aa10248a127ffc05b2dc9c2c0",
           "before": null
         }
       }
     },
     "tests/code_quality/test_generated_faction_docs.py": {
-      "after_sha256": "ef27bbfb17c171f92212d2a95734e4047bb6648e45240f51465beeab5076560e",
-      "before_sha256": "d9fcb1bd50f46158da790fff8867722de720010bc915e8838c9843e0195fb7a1",
+      "after_sha256": "fbb6975f361fa65421d1268fd57c48bf391f84f50ca8750b2dab7c3df787afc7",
+      "before_sha256": "ef27bbfb17c171f92212d2a95734e4047bb6648e45240f51465beeab5076560e",
       "owners": {
-        "_check_reactive_moves": {
-          "after": "1c2953cde5253a70a6ab66eb2e833708317ea4c6728036c850cf4e7c5b2cdfbd",
+        "_check_weapon_grants": {
+          "after": "ec88b65ad2c736e2d54c3f06f5ae10af6e91ab016e8ecbc77a7422b83f769b4b",
           "before": null
         },
         "test_generated_faction_documents_are_current": {
-          "after": "bea4ee5eedd7cda6034b1175a19e49dde6e4728dbb4d2d20148cccfe836d66fb",
-          "before": "76db86357590416d5e2c637346834af20fa1de88de49767009899c64d687cd17"
+          "after": "6fe2b7e590298692be55d6d1ba91325ce88cd074ac78b0da7289ee8d047798eb",
+          "before": "bea4ee5eedd7cda6034b1175a19e49dde6e4728dbb4d2d20148cccfe836d66fb"
         }
       }
     },
-    "tests/data/reactive-move-stock-v1008.json": {
-      "after_sha256": "b56137ef6be2b0efa0e2543a20bccca21debafe48f85ca44e4a7c2d8e34b9b54",
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "after_sha256": "3958770fa37301dfd59cac8c1a08880b1080c8032b533ffb9e1f621c55aca453",
+      "before_sha256": "2e3318c728fe9b16a7c3df07b1c811c28bf95a5e94af29cc7098c6e627688b55",
+      "owners": {
+        "_check_completed_transfers": {
+          "after": "673768e8627a746c4fb552cff133e6a16afc0793d1ff73f201eb5a55302f0aee",
+          "before": "e15de79fe9e316c6eff6a5ddcabd86ddd3059cfe8c9d071f4e069acf066ce126"
+        }
+      }
+    },
+    "tests/data/weapon-grant-stock-v1008.json": {
+      "after_sha256": "3b2b03ded2d9d7b2a864ad4a07bac4fdd76a124b9034a65f3d63406568655636",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b56137ef6be2b0efa0e2543a20bccca21debafe48f85ca44e4a7c2d8e34b9b54",
+          "after": "3b2b03ded2d9d7b2a864ad4a07bac4fdd76a124b9034a65f3d63406568655636",
           "before": null
         }
       }
     },
-    "tests/rules/section15/test_december_reactive_history.py": {
-      "after_sha256": "6aa45d19e7fb1ce1384d38047605d89d3b43ed93874b473e9dcbaabbdb572af9",
+    "tests/rules/section15/test_december_weapon_grants.py": {
+      "after_sha256": "0dc7681162ee793f26815fd701d3a6b39659ad10c0b429fd38f685fb285a8220",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "994117f044fe82913e640ac4914cf56a0c27795179ef5314e303612a3eccb358",
+          "after": "f4921b6f727673233b7122fdad00451bfa0de396222d6d19c088865f8da700dd",
           "before": null
         },
-        "_after_overwatch": {
-          "after": "134f81901d8c0e4730e691deeac91fb124c04e13bf93eb67c89032348ba63c02",
+        "_advance": {
+          "after": "9bcb06bb734c85e41a4ff503d4755572fc0e6a32e226605785564008f8b6c594",
           "before": null
         },
-        "_component": {
-          "after": "1a0e003d1787cbda9d0e8123ef2dcae1e357cb04fb469991063d00f99bf5a505",
+        "_charge": {
+          "after": "e67f6c638c25768417ac44304f73bb9649a9e252304ba2a5a3230eabcdf7765c",
           "before": null
         },
-        "_no_offer": {
-          "after": "85c62dff52515b66cbb9a38a1eed1bc6fe195460ede46d0bb60d356c64e326d3",
+        "_profiles": {
+          "after": "2a1df0ccfac23922c1b6262e2e04fc27a770d21ed7e16fce1c7b8d7d60aff255",
           "before": null
         },
-        "test_different_enemy_retreat_does_not_repeat_declined_offer": {
-          "after": "8a2a4b6daa57a00c8bfa6b7dda57c6e996a6d1bed202161aac71dd4fcd0121e7",
+        "_select": {
+          "after": "764b552ff7aeb4161adfbccb33f3b855e7427cd8d857f4dae12eaa60bd565a8f",
           "before": null
         },
-        "test_earlier_retreat_only_qualifies_at_phase_end": {
-          "after": "477af3f8747567bbc2b3a367dad8830c0766aacd5254cc3b309e372ab1afd2b0",
+        "test_catalog_routing_and_timing": {
+          "after": "1545b51390abd9a45c55dcf2a25e3159062dccb23403683314f9028264855c9b",
           "before": null
         },
-        "test_engagement_history": {
-          "after": "6dfdbecf31b24787bb4e89641c48c4cdceb636bf2fb6d8e3da6ac856a2f24bf5",
+        "test_fight_grant_on_opposing_turn": {
+          "after": "57e96bb39ccea844fa222899cedea8abb5f3e00e19381deddca5879952288d57",
           "before": null
         },
-        "test_history_alone_does_not_authorise_stratagem": {
-          "after": "fc16a61e2e1d5685a2ce9c3dfbdf81d340909abae4d63c04c1b45ba85c9b566f",
+        "test_granted_and_printed_abilities_share_one_descriptor": {
+          "after": "4a74623e092eee11bd4ca9494ecf6317d3d1c671b8844ce87d0214b430b0dc68",
           "before": null
         },
-        "test_no_phase_end_reaction_without_initial_engagement": {
-          "after": "848e67359924fc0691020830317e8e12531920a99d3b65df4208a728058b68b0",
+        "test_ineligible_selection": {
+          "after": "994602cddd13ace2ab64c7e25859605b0902a8278b35e6ed1d86c0a5ca962197",
           "before": null
         },
-        "test_phase_end_alternative_keywords": {
-          "after": "f49e023bf8e370a6bab25ffe1c7bbf04a761916b0552b2336ee33bd4d908ce77",
+        "test_source_inventory": {
+          "after": "5c9a01bc161deabe1ce9d2a42955bb70f3e29e4002f4d71e95b250e4760c6090",
           "before": null
         },
-        "test_phase_opening_evidence_cannot_be_replaced": {
-          "after": "3a8f350af25598feed1901ba1085e5c2c2b3a46be0a3f6f2fbbeb6f38695f72a",
+        "test_stock_grant": {
+          "after": "5657d7417ceb42bcbb0e52a4795571b14cab8dc9c54441be0ce3d23c93cd0e3e",
           "before": null
         },
-        "test_still_engaged_with_second_enemy": {
-          "after": "7d349dac050b91a3c976567c7fbd0f38220bffa5e64442d3237f22ba786d1684",
+        "test_unaffordable_assault_does_not_unlock_selection": {
+          "after": "53a6f8c54309aa28f02fb4582552e9cdf3c4e8141463c1cd666d3e15ec33440d",
           "before": null
         }
       }
     },
-    "tests/rules/section15/test_december_reactive_move.py": {
-      "after_sha256": "21ffb4d989398f926dd26c91b59d9a1ac77d7929dca2f6e0d355c0d281cc9ea2",
+    "tests/support/weapon_grant_stock.py": {
+      "after_sha256": "eabb69d934c86d96ea4d13a6a933685b99816786d054ffbcab60a80adbd4bc3d",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "44d21ea8099c6b9eab8ebb94233dee88959a744d38583442f4f99117ed141b94",
-          "before": null
-        },
-        "component": {
-          "after": "625cf20c79b4a43def6a7e7b096ddf91c5b42986a856f116d8d8d1abfa037883",
-          "before": null
-        },
-        "test_all_owner_and_inherited_bindings": {
-          "after": "c23c84d48f4f0df10b6990f474950b4c03f700f73dd985d0cff5f83600ed5240",
-          "before": null
-        },
-        "test_no_spend": {
-          "after": "295bf403d0724d9b7d4a32372012126cc3f61ffe1e249bfa71b85e7019b4c5d3",
-          "before": null
-        },
-        "test_paid_response": {
-          "after": "19f0836153b5da35a0eac52d83dec55cd99b0c9bf1869bf82c70c215a99ea8c6",
-          "before": null
-        },
-        "test_second_move_of_same_phase_cannot_reopen_paid_response": {
-          "after": "bfb83369f80040d98c9bf9dcc315f9a6af342ca4e132ba933dfb2ce9e901c064",
-          "before": null
-        },
-        "test_source_owners": {
-          "after": "4bd56eebc559dc7a2eca666ee22372d9f0aafb3feae95d813b5fa60675ce34e5",
-          "before": null
-        },
-        "test_stock_boundaries": {
-          "after": "535f477c8d1b66fe2d4b0500d3bc08398bd2ed19f6baecde6e9adb2abc5c73ea",
-          "before": null
-        },
-        "test_stock_model_heights_and_base_provenance": {
-          "after": "8a4c7c750bf1298cf4449595e8bd760885580236ee8b757f7717bc93ab3193b6",
-          "before": null
-        },
-        "test_stock_response": {
-          "after": "21217724804e14d9d11e7083e373aec6629ba945e90ad775ccda81b6073e55ef",
-          "before": null
-        },
-        "test_wrong_keyword": {
-          "after": "e79b8f7248c909a2365ac37205db60554fa2e1f26445055f2a4a0b63dfb07279",
-          "before": null
-        }
-      }
-    },
-    "tests/rules/section15/test_december_shooting_move.py": {
-      "after_sha256": "747022737cdc91d0eb0c084cd52fcc80215268a01a5aea3f05b98e1565f60044",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "f4fb94663ef9ae37113a12c350200e0906852fd6f2e00d092db7220f5a702c94",
-          "before": null
-        },
-        "_component": {
-          "after": "d3ff4f1c03144ff17a9f681e992f124ce9906e233d196578d8cf8aa325933aa8",
-          "before": null
-        },
-        "_pay_and_move": {
-          "after": "bc9d3378e692d5c8c8ba1db309f23ae42e468c1d0e3cf1db601fc4ef415ab334",
-          "before": null
-        },
-        "_shoot": {
-          "after": "57fd05c067435f4fe5349818fc2a8463747e0fee7ab282d50a045443a0c8000c",
-          "before": null
-        },
-        "test_corvex_occupied_frame": {
-          "after": "cf75a4f063c9dc430d3131d22fa5a1156c165d55349af4ad9f0cef9956c2ea74",
-          "before": null
-        },
-        "test_ineligible_target_does_not_redirect_to_eligible_bystander": {
-          "after": "e2820fbe30e0e15a2275b7755fe9e0bba356fdc87f1a0e31ff0871a8e68d5b6d",
-          "before": null
-        },
-        "test_original_target_alone_can_move_after_a_miss": {
-          "after": "f424f422bd9552138f09a45edb0157fc75edb57e964fc02f64930ca0f9c25819",
-          "before": null
-        },
-        "test_stock_response": {
-          "after": "d85077bccf22d7804726569f082bdcea1645b40a0f520c9053cbb4215725d255",
-          "before": null
-        },
-        "test_stock_restrictions": {
-          "after": "7db813302ff22b69fe0eed43ac58727ae463b5cd32179b555866fba2ae52ae79",
-          "before": null
-        }
-      }
-    },
-    "tests/support/reactive_enemy.py": {
-      "after_sha256": "b5f4e87905d47538803b6bff3a6133e3ca26d960cee27493c8ba4158868028a3",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "b038e0da508064b99af5d8e6336d1dadb231b8d35aa8174ac2ca2e608803f87d",
-          "before": null
-        },
-        "move_enemy": {
-          "after": "3506d9fbf8641ea381d47902aaa7c5f2ca40354d2467d008b9ff2551af1293d2",
-          "before": null
-        }
-      }
-    },
-    "tests/support/reactive_movement.py": {
-      "after_sha256": "0d7c402efee21331d12fb5ae67a793f9e179d52bb3e97087d3e8b74660cf7708",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "9e567f1e5517f4ab67cd68f7a331447526e2d54e96b3c7e151d225e2187e346d",
-          "before": null
-        },
-        "_poses": {
-          "after": "c75e9b9dcf4c7c1ff2306a7d32a5c78887145a4c2006734bc3e4b8607a25e0d0",
-          "before": null
-        },
-        "accept_move": {
-          "after": "85ca6ddfa04c9b504f3141b318c3536860c1c8836dcd8716bee24feae28d76ce",
-          "before": null
-        },
-        "game_for": {
-          "after": "8ed1deafe007bf716dbedeb23a036cdd07cc0bde855f982087beeb7a602823e9",
-          "before": null
-        }
-      }
-    },
-    "tests/support/reactive_stock.py": {
-      "after_sha256": "3cf8415840e9b7c999794e4ca7d9d0f7c1fb4ff907c3e8bd49683ff374ea926d",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "5179914e9ab1ff81fcc07fd2b9ba07effe4dc36d31aa4ec667a57718743d6038",
+          "after": "c1ae91b9025784ca0948bb02a2e90c90d2f0d417d7884556b082edd749c03fa3",
           "before": null
         },
         "army": {
-          "after": "157a001be3bd2925c18578d81e3616f22ba7497ca9a83979be169a13c88c3b0c",
+          "after": "8b64a48d190a9ee37b6b5178bcfaf6dac0715bf29934aa95440a35f311a3be4e",
           "before": null
         },
-        "config": {
-          "after": "91472b825275c8d9b5572ab406977ea1ce44d7747bdb34c61f3580639c0e2a9d",
-          "before": null
-        },
-        "poses": {
-          "after": "9e1d882601ff3b1895013e15e9563301d38ff0278bc830fb5d264b146983fb1a",
+        "session": {
+          "after": "1e8f7e02847c8a31123fb842d71276db339f232d19d07beffbafba14e9933dfd",
           "before": null
         },
         "stock_control": {
-          "after": "ab9f69b07d30d45cb15791412cc401509efdf5801a0d7b548b3a12549f2be956",
+          "after": "2932eff7b2f515284fec6bde7dfbce945778b1461092f4dd550999858a254d7f",
           "before": null
-        }
-      }
-    },
-    "tests/support/selected_target_defence.py": {
-      "after_sha256": "9edc7a3178f3e9e99e7ffa114606d4d677ead9321d99184e28a0700f250539bb",
-      "before_sha256": "9c0c4487328735a29c751220aac49180ce424c2d8e1da7824d96955e4747adae",
-      "owners": {
-        "@module": {
-          "after": "fef505a3cf1d7335a50605012ce18671d27d8c5cf7be809fd2c480c02d93f795",
-          "before": "ee4b1d0d1af065b308e86848c525c857e18f8e9f0e85244e64a148c405c56913"
-        },
-        "defence_session": {
-          "after": "033046b0cee2c914d3b6f942514e6496ec65a014f02c91efbad7d0be2bb63b43",
-          "before": "9c847a20085fcd829a6264213fdbe93c14538000540249e46b5a724c60807906"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "fd4a2bf667cb9f0b8e26e43a56ac6e532148577d59bb71b1de34b67a7965b38c",
-      "before_sha256": "feac698056cec2064866f0e49b52495e6d7692e6df70fdc5dd469a2ff8f93688",
+      "after_sha256": "9355752f8067b0e53020a228ae68a5dafc7f5b5a0cbc7d42136230a7a2a2f967",
+      "before_sha256": "fd4a2bf667cb9f0b8e26e43a56ac6e532148577d59bb71b1de34b67a7965b38c",
       "owners": {
         "@module": {
-          "after": "b8cd3a95e218582543f6e72f61629ab3162d3a89f33855f39751ffcd57ac760f",
-          "before": "e87baf2022f1eb28711ffbf745e91ce19264f6b3e0c92cea49964cdd3e056b99"
+          "after": "c1e325f1c0d101bc0a2b6cb2616b01e555f57775cef25e0c480f62bfb8dcfd93",
+          "before": "b8cd3a95e218582543f6e72f61629ab3162d3a89f33855f39751ffcd57ac760f"
         },
         "RuntimeContentSemanticCoveragePayload": {
-          "after": "fc820c8ab98fc26cd372d1d836bce086bc976ca7cde3b5102db771cde3897a94",
-          "before": "a6a6cb23f893f08783b2d44db1afd592efc0ac93398c4f6aaa7604ca4c9a3b1f"
+          "after": "47d6dd8da5961a7c5015d4d6924bd146c60cdb546e8a16e473452110152460ae",
+          "before": "fc820c8ab98fc26cd372d1d836bce086bc976ca7cde3b5102db771cde3897a94"
         },
         "_compact_faction_guide": {
-          "after": "e71e93b236e39fc75f8a7cf7891da7d8f658164f80274cc7c81dc32e48ac37c2",
-          "before": "074bd60c819cff96bff27949c17c114c9e36b86837a042fbd973c1a8846a5ba9"
+          "after": "a4b155c8343928bc6de641cefef88ea7cff5966eae7c0437af2fdc2c4764d1c5",
+          "before": "e71e93b236e39fc75f8a7cf7891da7d8f658164f80274cc7c81dc32e48ac37c2"
         },
         "runtime_content_semantic_coverage_payload": {
-          "after": "b457ddfb355947f2e4249ddb14382ec043a3677bd08c48d3ea2698ae31aa70d2",
-          "before": "b6ce75150b2802ad7e44174435a6bfa6a14b35c73a501a585b2f167a8b5a6dad"
+          "after": "f9c33b4ac5547748c9ac325ca13e7ff8f308ff1abc73b5ecdc49ffd46aae812a",
+          "before": "b457ddfb355947f2e4249ddb14382ec043a3677bd08c48d3ea2698ae31aa70d2"
         },
         "support_matrix_markdown": {
-          "after": "b45b1b751fe7437cc182b51ecc1e066a06c48b9c4c040db9c724f00cbfaaeaf9",
-          "before": "a079fb9820be96719f403fffe8e7a183ecfecc5941f7e1206e75ed0db00b5e24"
-        }
-      }
-    },
-    "tools/reactive_move_report.py": {
-      "after_sha256": "4cb5ec735d2e95d639c64d9f8cc53bec67597b85d664d272adb24717fff6d7e8",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "a2d16d655a1cf6faf0ecf97ed3d96ca4016217643700bd11ec6c4c2e859d8ad0",
-          "before": null
-        },
-        "Response": {
-          "after": "8ed90fec5594965422cba2af9b0f5ace467b0402a598605be9b07894f44dfa48",
-          "before": null
-        },
-        "matrix": {
-          "after": "d40854831770d55539af8abcb656c2ad801aa6b501f4431750d93c29169b11b2",
-          "before": null
-        },
-        "responses": {
-          "after": "6c7abab834fc54f3b6ba4f02ee2888fcf21d51ad1681eab775412d120f9dafce",
-          "before": null
-        },
-        "selected": {
-          "after": "2b6ea5ac3690e6faf5f75f0857f1bbefc89a2dfc1d279f8ac975e40400846790",
-          "before": null
-        },
-        "source_notes": {
-          "after": "79645a4593ffe5983166343ebc4936e2df396e62ea7bac760fea94f700fdb511",
-          "before": null
-        },
-        "view_rows": {
-          "after": "9db5eb310f66de1e8d5b08f08233e1c27a152eb9a52f8c90faf95693bc0a5eb1",
-          "before": null
+          "after": "d17d21f496ef6b78b4a15491ae2597c7509c3e936c0e5dc393e823e85f763519",
+          "before": "b45b1b751fe7437cc182b51ecc1e066a06c48b9c4c040db9c724f00cbfaaeaf9"
         }
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "f2ba044828087f17cd09367ea07a16b949f500f3af7d44a4ad406238ffb1195d",
-      "before_sha256": "e529854a5a5a61780704ae034807ca2b2c577c8a8d91771d51101fc1d098f70c",
+      "after_sha256": "1d0bc775f5ab84cb87686b39d2c839ac0f7c08945327c4495adcc96ac6b50394",
+      "before_sha256": "f2ba044828087f17cd09367ea07a16b949f500f3af7d44a4ad406238ffb1195d",
       "owners": {
         "registered_provenance_text": {
-          "after": "19e6b00f1e952148560ddab705327bd3adcb7a76459a8386c2b07fef31bcbe08",
-          "before": "2e2a2622cd3d7d9dc3d1bb36e0e4920c753589b156baff671475150f9e681cfe"
+          "after": "9372b82e3291196c02d439b5bfade1b9ca28f7ed7b84929342fd1f45aa28a8d0",
+          "before": "19e6b00f1e952148560ddab705327bd3adcb7a76459a8386c2b07fef31bcbe08"
+        }
+      }
+    },
+    "tools/weapon_grant_report.py": {
+      "after_sha256": "71fc385599a015ec09529a563ceeba0ab0f3dd3e2efcea519523ce1757f9a65b",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "2702c665b8f1b8743d10bcc18198401fb3e538ce71c5a917c11551deb485a58e",
+          "before": null
+        },
+        "GrantRow": {
+          "after": "282e2eb4327bdf906ff92e14f4d5ebdb86727fc76419d95cf221c6ba1ae77d6d",
+          "before": null
+        },
+        "matrix": {
+          "after": "38abc012ce18ff5302cb352ea60cdd36660a051d3dd81a0a12523c46cf6dda16",
+          "before": null
+        },
+        "rows": {
+          "after": "379379e38e2e54b540355e617b63b5e8c1e41e4f477146645433cbb11a0a48f7",
+          "before": null
+        },
+        "source_notes": {
+          "after": "2b918d0944bfda28b60d514fcd2e8b7693a59bd02823c2cb85183ed9f97f1b3c",
+          "before": null
+        },
+        "view_rows": {
+          "after": "2447688a8f27c730555430b807315730e4fd56710d75e1374d8bb49dc8c86a49",
+          "before": null
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/december-reactive-389ec226-external_contract_source_reuse.json",
-    "movement": "docs/performance/current/december-reactive-389ec226-movement.json",
-    "player_boundary": "docs/performance/current/december-reactive-389ec226-player_boundary.json",
-    "reconstruction": "docs/performance/current/december-reactive-389ec226-reconstruction.json",
-    "setup": "docs/performance/current/december-reactive-389ec226-setup.json",
-    "visibility": "docs/performance/current/december-reactive-389ec226-visibility.json"
+    "dice": "docs/performance/current/december-grants-0ae87e34-dice.json",
+    "external_contract_source_reuse": "docs/performance/current/december-grants-0ae87e34-external_contract_source_reuse.json",
+    "fight": "docs/performance/current/december-grants-0ae87e34-fight.json",
+    "reconstruction": "docs/performance/current/december-grants-0ae87e34-reconstruction.json",
+    "setup": "docs/performance/current/december-grants-0ae87e34-setup.json",
+    "visibility": "docs/performance/current/december-grants-0ae87e34-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "39a580c93ad2ca07e2a67377b88116b228ec2edf28b3d5379ed257aa7503b67d",
+  "operation_map_sha256": "80e0d0261d735fbbcb2f9f9cdc9c4da0bba8a0f568ca607777fb25f18f2758af",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "ci/behavioral-hosted-timing-hints.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue6-behavioral-hosted-timing-hints"
+      ],
+      "rationale": "Use the 27 completed observations for the 8953-case scheduling inventory, including all 24 new weapon-grant cases.",
+      "selected_families": [],
+      "source_obligation": "Schedule every selected behavioral case once across twelve shards with completed timing evidence and unchanged eligibility.",
+      "unchanged_work": "Only the placement of test workloads changes. Runtime rules, gates, timing limits and the protected shard one allowance remain unchanged."
+    },
+    "ci/behavioral-selector-transfers-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "behavioral-selector-transfers"
+      ],
+      "rationale": "Preserve existing layouts and assign measured selectors for the new warm and cold inventories without moving shard one.",
+      "selected_families": [],
+      "source_obligation": "Schedule every selected behavioral case once across twelve shards with completed timing evidence and unchanged eligibility.",
+      "unchanged_work": "Only the placement of test workloads changes. Runtime rules, gates, timing limits and the protected shard one allowance remain unchanged."
+    },
     "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
       "category": "rule_semantics",
       "operations": [
         "december-target-profile-report-data",
         "supported-acts-current-semantic-artifact"
       ],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in runtime_content_semantic_coverage.json.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in runtime_content_semantic_coverage.json.",
       "selected_families": [],
-      "source_obligation": "Preserve distinct December card owners, local test status, inherited routes and the exact evidence for the current candidate.",
-      "unchanged_work": "These evidence and reporting changes leave the game simulation, solver, cache strategy and adapter wire format unchanged."
+      "source_obligation": "Preserve distinct December owners, local session status, routing coverage and the exact evidence for this candidate.",
+      "unchanged_work": "These evidence and reporting changes leave simulation, solver, cache strategy and adapter wire format unchanged."
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
       "category": "rule_semantics",
       "operations": [
         "blood-offering-catalog-and-admission"
       ],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in ABILITY_SUPPORT_MATRIX_V2.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in ABILITY_SUPPORT_MATRIX_V2.md.",
       "selected_families": [],
-      "source_obligation": "Preserve distinct December card owners, local test status, inherited routes and the exact evidence for the current candidate.",
-      "unchanged_work": "These evidence and reporting changes leave the game simulation, solver, cache strategy and adapter wire format unchanged."
+      "source_obligation": "Preserve distinct December owners, local session status, routing coverage and the exact evidence for this candidate.",
+      "unchanged_work": "These evidence and reporting changes leave simulation, solver, cache strategy and adapter wire format unchanged."
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
@@ -996,23 +834,15 @@
         "native-ranged-attack-count-reroll",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Describe the shared payment and movement proposal choices and restoration at the response boundary.",
+      "rationale": "Document eligibility before payment, the decline outcome and continuation through the usual requests.",
       "selected_families": [],
-      "source_obligation": "Preserve distinct December card owners, local test status, inherited routes and the exact evidence for the current candidate.",
-      "unchanged_work": "These evidence and reporting changes leave the game simulation, solver, cache strategy and adapter wire format unchanged."
+      "source_obligation": "Preserve distinct December owners, local session status, routing coverage and the exact evidence for this candidate.",
+      "unchanged_work": "These evidence and reporting changes leave simulation, solver, cache strategy and adapter wire format unchanged."
     },
     "docs/factions/adeptus-custodes.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in adeptus-custodes.md.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/astra-militarum.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in astra-militarum.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in adeptus-custodes.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1020,7 +850,7 @@
     "docs/factions/black-templars.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in black-templars.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in black-templars.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1028,15 +858,7 @@
     "docs/factions/blood-angels.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in blood-angels.md.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/chaos-space-marines.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in chaos-space-marines.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in blood-angels.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1044,7 +866,7 @@
     "docs/factions/dark-angels.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in dark-angels.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in dark-angels.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1052,15 +874,7 @@
     "docs/factions/deathwatch.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in deathwatch.md.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/genestealer-cults.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in genestealer-cults.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in deathwatch.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1068,7 +882,7 @@
     "docs/factions/grey-knights.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in grey-knights.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in grey-knights.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1076,15 +890,7 @@
     "docs/factions/guides/adeptus-custodes.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in adeptus-custodes.md.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/guides/astra-militarum.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in astra-militarum.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in adeptus-custodes.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1092,7 +898,7 @@
     "docs/factions/guides/black-templars.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in black-templars.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in black-templars.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1100,15 +906,7 @@
     "docs/factions/guides/blood-angels.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in blood-angels.md.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/guides/chaos-space-marines.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in chaos-space-marines.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in blood-angels.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1116,7 +914,7 @@
     "docs/factions/guides/dark-angels.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in dark-angels.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in dark-angels.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1124,15 +922,7 @@
     "docs/factions/guides/deathwatch.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in deathwatch.md.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/guides/genestealer-cults.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in genestealer-cults.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in deathwatch.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1140,7 +930,7 @@
     "docs/factions/guides/grey-knights.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in grey-knights.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in grey-knights.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1148,7 +938,7 @@
     "docs/factions/guides/imperial-fists.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in imperial-fists.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in imperial-fists.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1156,7 +946,7 @@
     "docs/factions/guides/iron-hands.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in iron-hands.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in iron-hands.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1164,15 +954,7 @@
     "docs/factions/guides/leagues-of-votann.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in leagues-of-votann.md.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/guides/necrons.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in necrons.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in leagues-of-votann.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1180,7 +962,7 @@
     "docs/factions/guides/orks.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in orks.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in orks.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1188,7 +970,7 @@
     "docs/factions/guides/raven-guard.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in raven-guard.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in raven-guard.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1196,7 +978,7 @@
     "docs/factions/guides/salamanders.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in salamanders.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in salamanders.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1204,7 +986,7 @@
     "docs/factions/guides/space-marines.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in space-marines.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in space-marines.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1212,7 +994,7 @@
     "docs/factions/guides/space-wolves.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in space-wolves.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in space-wolves.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1220,7 +1002,7 @@
     "docs/factions/guides/ultramarines.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in ultramarines.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in ultramarines.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1228,7 +1010,7 @@
     "docs/factions/guides/white-scars.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in white-scars.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in white-scars.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1236,15 +1018,7 @@
     "docs/factions/leagues-of-votann.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in leagues-of-votann.md.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/necrons.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in necrons.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in leagues-of-votann.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1252,7 +1026,7 @@
     "docs/factions/orks.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in orks.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in orks.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1260,7 +1034,7 @@
     "docs/factions/space-marines.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in space-marines.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in space-marines.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1268,60 +1042,60 @@
     "docs/factions/space-wolves.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the local reactive Normal move evidence and distinguish owner cards from inherited routes in space-wolves.md.",
+      "rationale": "Document December weapon grant evidence and distinguish canonical owners from inherited routes in space-wolves.md.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/december-reactive-389ec226-external_contract_source_reuse.json": {
+    "docs/performance/current/december-grants-0ae87e34-dice.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Preserve the matched base and candidate measurements for external_contract_source_reuse with provisional host and runtime identities.",
+      "rationale": "Preserve matched base and candidate measurements for dice with provisional host and runtime identities.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/december-reactive-389ec226-movement.json": {
+    "docs/performance/current/december-grants-0ae87e34-external_contract_source_reuse.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Preserve the matched base and candidate measurements for movement with provisional host and runtime identities.",
+      "rationale": "Preserve matched base and candidate measurements for external_contract_source_reuse with provisional host and runtime identities.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/december-reactive-389ec226-player_boundary.json": {
+    "docs/performance/current/december-grants-0ae87e34-fight.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Preserve the matched base and candidate measurements for player_boundary with provisional host and runtime identities.",
+      "rationale": "Preserve matched base and candidate measurements for fight with provisional host and runtime identities.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/december-reactive-389ec226-reconstruction.json": {
+    "docs/performance/current/december-grants-0ae87e34-reconstruction.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Preserve the matched base and candidate measurements for reconstruction with provisional host and runtime identities.",
+      "rationale": "Preserve matched base and candidate measurements for reconstruction with provisional host and runtime identities.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/december-reactive-389ec226-setup.json": {
+    "docs/performance/current/december-grants-0ae87e34-setup.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Preserve the matched base and candidate measurements for setup with provisional host and runtime identities.",
+      "rationale": "Preserve matched base and candidate measurements for setup with provisional host and runtime identities.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/december-reactive-389ec226-visibility.json": {
+    "docs/performance/current/december-grants-0ae87e34-visibility.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Preserve the matched base and candidate measurements for visibility with provisional host and runtime identities.",
+      "rationale": "Preserve matched base and candidate measurements for visibility with provisional host and runtime identities.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/december-reactive-389ec226-external-contract.sha256": {
+    "docs/performance/december-grants-0ae87e34-external-contract.sha256": {
       "category": "governance",
       "operations": [],
       "rationale": "Pin the exact external comparison bytes for historical source identity validation.",
@@ -1339,12 +1113,22 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Map the changed movement owners, test controls and reporting functions to existing benchmark families and preserve historical selectors.",
+      "rationale": "Identify changed grant, eligibility, report and test owners using the existing measurement families.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Preserve distinct December card owners, local test status, inherited routes and the exact evidence for the current candidate.",
-      "unchanged_work": "These evidence and reporting changes leave the game simulation, solver, cache strategy and adapter wire format unchanged."
+      "source_obligation": "Preserve distinct December owners, local session status, routing coverage and the exact evidence for this candidate.",
+      "unchanged_work": "These evidence and reporting changes leave simulation, solver, cache strategy and adapter wire format unchanged."
+    },
+    "scripts/live_behavioral_shards.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "rationale": "Bind the two new layouts to the exact transfer data and preserve the shard one ceiling and execution limits.",
+      "selected_families": [],
+      "source_obligation": "Schedule every selected behavioral case once across twelve shards with completed timing evidence and unchanged eligibility.",
+      "unchanged_work": "Only the placement of test workloads changes. Runtime rules, gates, timing limits and the protected shard one allowance remain unchanged."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1353,126 +1137,154 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Bind the updated runtime and source package to its generated engine identity.",
+      "rationale": "Bind the selected-unit runtime and source artifact to the generated engine identity.",
       "selected_families": [],
-      "source_obligation": "The December v1008 owner cards require a 1 CP response in the printed window for an eligible unengaged unit with a witnessed Normal move.",
-      "unchanged_work": "The existing movement solver, visibility queries, replay format and cache policy remain in use. Matched cases cover the selected sensitive operations."
-    },
-    "src/warhammer40k_core/engine/core_movement_end_sequencing.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-paid-movement-core-movement-end-sequencing"
-      ],
-      "rationale": "Capture the falling unit and opponents engaged immediately before its Fall Back so only that pair can respond.",
-      "selected_families": [
-        "movement",
-        "player_boundary",
-        "reconstruction"
-      ],
-      "source_obligation": "The December v1008 owner cards require a 1 CP response in the printed window for an eligible unengaged unit with a witnessed Normal move.",
-      "unchanged_work": "The existing movement solver, visibility queries, replay format and cache policy remain in use. Matched cases cover the selected sensitive operations."
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py": {
       "category": "rule_semantics",
       "operations": [
         "december-faction-runtime-assembly"
       ],
-      "rationale": "Load the twelve source-linked optional movement responses through the December faction content provider.",
+      "rationale": "Load selected December weapon grants alongside the defensive and movement contributions.",
       "selected_families": [
         "reconstruction",
         "setup"
       ],
-      "source_obligation": "The December v1008 owner cards require a 1 CP response in the printed window for an eligible unengaged unit with a witnessed Normal move.",
-      "unchanged_work": "The existing movement solver, visibility queries, replay format and cache policy remain in use. Matched cases cover the selected sensitive operations."
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/reactive_move_v1008.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/weapon_grants_v1008.py": {
       "category": "rule_semantics",
       "operations": [
-        "december-paid-movement-reactive-move-v1008"
+        "december-weapon-grant-bindings"
       ],
-      "rationale": "Bind paid card descriptors to enemy move completion, Fall Back, shooting completion and opposing Movement phase end.",
+      "rationale": "Create one selected-unit binding per activation window for the selected source parent.",
       "selected_families": [
         "reconstruction",
         "setup"
       ],
-      "source_obligation": "The December v1008 owner cards require a 1 CP response in the printed window for an eligible unengaged unit with a witnessed Normal move.",
-      "unchanged_work": "The existing movement solver, visibility queries, replay format and cache policy remain in use. Matched cases cover the selected sensitive operations."
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
     },
-    "src/warhammer40k_core/engine/movement_phase_engagement_history.py": {
+    "src/warhammer40k_core/engine/generic_rule_attack_hooks.py": {
       "category": "rule_semantics",
       "operations": [
-        "december-paid-movement-movement-phase-engagement-history"
+        "december-weapon-grant-generic-rule-attack-hooks",
+        "world-eaters-fight-allocated-damage"
       ],
-      "rationale": "Recover the opening engagement and pre-move positions for phase-end and Fall Back offers from recorded poses.",
+      "rationale": "Share the existing source-aware weapon grant function between declaration and attack gathering.",
       "selected_families": [
-        "movement",
-        "player_boundary",
+        "fight",
         "reconstruction"
       ],
-      "source_obligation": "The December v1008 owner cards require a 1 CP response in the printed window for an eligible unengaged unit with a witnessed Normal move.",
-      "unchanged_work": "The existing movement solver, visibility queries, replay format and cache policy remain in use. Matched cases cover the selected sensitive operations."
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
     },
-    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+    "src/warhammer40k_core/engine/phases/shooting_eligibility.py": {
       "category": "rule_semantics",
       "operations": [
-        "gore-hungry-onslaught-source-backed-terrain",
-        "order135-visibility-hot-consumers",
-        "paid-fall-back-reaction-source",
-        "queue9-charge-reaction-targets",
-        "skulls-beget-blood-shooting-resolution"
+        "december-weapon-grant-shooting-eligibility",
+        "ranged-engagement-and-target-query-consumers"
       ],
-      "rationale": "Reject ineligible Normal movers and enforce owner, timing, target identity and engagement constraints before payment.",
+      "rationale": "Check the same engagement restrictions and affordable selection options before offering an advanced shooter.",
       "selected_families": [
+        "reconstruction",
         "visibility"
       ],
-      "source_obligation": "The December v1008 owner cards require a 1 CP response in the printed window for an eligible unengaged unit with a witnessed Normal move.",
-      "unchanged_work": "The existing movement solver, visibility queries, replay format and cache policy remain in use. Matched cases cover the selected sensitive operations."
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
     },
-    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
+    "src/warhammer40k_core/engine/phases/shooting_firing_deck.py": {
       "category": "rule_semantics",
       "operations": [
-        "order135-visibility-hot-consumers"
+        "led-unit-assault-eligibility"
       ],
-      "rationale": "Validate trigger payload requirements for nearby enemies, prior engagement and the attacked unit.",
+      "rationale": "Use paid unit-wide Assault effects on advanced models before declarations, including attached components.",
       "selected_families": [
+        "dice",
+        "reconstruction",
         "visibility"
       ],
-      "source_obligation": "The December v1008 owner cards require a 1 CP response in the printed window for an eligible unengaged unit with a witnessed Normal move.",
-      "unchanged_work": "The existing movement solver, visibility queries, replay format and cache policy remain in use. Matched cases cover the selected sensitive operations."
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
     },
-    "src/warhammer40k_core/engine/triggered_movement_selection.py": {
+    "src/warhammer40k_core/engine/phases/shooting_handler.py": {
       "category": "rule_semantics",
       "operations": [
-        "december-paid-movement-triggered-movement-selection"
+        "ci78-cutover-owners-4ae20fd642e2091e24a42bd057119705c09b616291f7ed0270bebc184db282fc",
+        "december-weapon-grant-shooting-handler",
+        "native-ranged-attack-count-reroll",
+        "scorn-the-witch-reaction"
       ],
-      "rationale": "Resolve a paid Normal move through the shared movement selection, distance roll and path proposal.",
+      "rationale": "Pass the active Stratagem catalog and costs into shooting selection, validation and application.",
       "selected_families": [
-        "movement",
-        "player_boundary",
-        "reconstruction"
+        "reconstruction",
+        "visibility"
       ],
-      "source_obligation": "The December v1008 owner cards require a 1 CP response in the printed window for an eligible unengaged unit with a witnessed Normal move.",
-      "unchanged_work": "The existing movement solver, visibility queries, replay format and cache policy remain in use. Matched cases cover the selected sensitive operations."
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/reactive-move.json": {
+    "src/warhammer40k_core/engine/phases/shooting_reactions.py": {
       "category": "rule_semantics",
       "operations": [
-        "source-record"
+        "december-weapon-grant-shooting-reactions"
       ],
-      "rationale": "Retain the printed December rules and distinct faction, detachment and chapter view ownership.",
-      "selected_families": [],
-      "source_obligation": "The December v1008 owner cards require a 1 CP response in the printed window for an eligible unengaged unit with a witnessed Normal move.",
-      "unchanged_work": "The existing movement solver, visibility queries, replay format and cache policy remain in use. Matched cases cover the selected sensitive operations."
+      "rationale": "Finish a spent selection without a declaration if the advanced unit still has no Assault weapon.",
+      "selected_families": [
+        "reconstruction",
+        "visibility"
+      ],
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/reactive_move_v1008.py": {
+    "src/warhammer40k_core/engine/phases/shooting_unit_selection.py": {
       "category": "rule_semantics",
       "operations": [
-        "source-record"
+        "dark-pact-timing-scope-044",
+        "december-weapon-grant-shooting-unit-selection"
       ],
-      "rationale": "Load source-backed detachment, keyword, distance and timing requirements from the December inventory.",
+      "rationale": "Use consistent eligibility when the player chooses or skips a shooter and share the existing no-attack completion.",
+      "selected_families": [
+        "reconstruction",
+        "visibility"
+      ],
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
+    },
+    "src/warhammer40k_core/engine/selected_shooting_assault.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-weapon-grant-selected-shooting-assault"
+      ],
+      "rationale": "Preview direct unconditional Assault choices using engine-owned costs and apply the paid effect through the shared grant.",
+      "selected_families": [
+        "reconstruction",
+        "visibility"
+      ],
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/weapon-grants.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-weapon-grant-weapon-grants"
+      ],
+      "rationale": "Preserve eleven December source spans and the identities of their 34 displayed contexts.",
       "selected_families": [],
-      "source_obligation": "The December v1008 owner cards require a 1 CP response in the printed window for an eligible unengaged unit with a witnessed Normal move.",
-      "unchanged_work": "The existing movement solver, visibility queries, replay format and cache policy remain in use. Matched cases cover the selected sensitive operations."
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/weapon_grants_v1008.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-weapon-grant-weapon-grants-v1008"
+      ],
+      "rationale": "Load verified card spans and construct typed weapon grants with phase-specific weapon scopes.",
+      "selected_families": [],
+      "source_obligation": "The December v1008 Stratagem grants a weapon ability to the eligible selected unit for this phase, subject to the printed window and cost.",
+      "unchanged_work": "Retain existing geometry, attack ordering, dice consumption, restoration and cache ownership. The matched drivers exercise the selected sensitive operations."
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "category": "measured_workload",
@@ -1480,87 +1292,47 @@
         "skulls-exact-source-and-native-qualification",
         "speedup-test-admission"
       ],
-      "rationale": "Exercise the December paid movement controls through the common stock roster and decision paths in test_generated_faction_docs.py.",
+      "rationale": "Exercise selected-unit grants with source-linked roster, replay and support evidence in test_generated_faction_docs.py.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/data/reactive-move-stock-v1008.json": {
+    "tests/code_quality/test_parallel_pr_validation.py": {
       "category": "measured_workload",
       "operations": [
-        "december-paid-movement-reactive-move-stock-v1008"
+        "canonical-deployment-behavioral-shard-selectors"
       ],
-      "rationale": "Exercise the December paid movement controls through the common stock roster and decision paths in reactive-move-stock-v1008.json.",
+      "rationale": "Exercise both new registered partitions under the existing selector and scheduling constraints.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/rules/section15/test_december_reactive_history.py": {
+    "tests/data/weapon-grant-stock-v1008.json": {
       "category": "measured_workload",
       "operations": [
-        "december-paid-movement-test-december-reactive-history"
+        "december-weapon-grant-weapon-grant-stock-v1008"
       ],
-      "rationale": "Exercise the December paid movement controls through the common stock roster and decision paths in test_december_reactive_history.py.",
+      "rationale": "Exercise selected-unit grants with source-linked roster, replay and support evidence in weapon-grant-stock-v1008.json.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/rules/section15/test_december_reactive_move.py": {
+    "tests/rules/section15/test_december_weapon_grants.py": {
       "category": "measured_workload",
       "operations": [
-        "december-paid-movement-test-december-reactive-move"
+        "december-weapon-grant-test-december-weapon-grants"
       ],
-      "rationale": "Exercise the December paid movement controls through the common stock roster and decision paths in test_december_reactive_move.py.",
+      "rationale": "Exercise selected-unit grants with source-linked roster, replay and support evidence in test_december_weapon_grants.py.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/rules/section15/test_december_shooting_move.py": {
+    "tests/support/weapon_grant_stock.py": {
       "category": "measured_workload",
       "operations": [
-        "december-paid-movement-test-december-shooting-move"
+        "december-weapon-grant-weapon-grant-stock"
       ],
-      "rationale": "Exercise the December paid movement controls through the common stock roster and decision paths in test_december_shooting_move.py.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/support/reactive_enemy.py": {
-      "category": "measured_workload",
-      "operations": [
-        "december-paid-movement-reactive-enemy"
-      ],
-      "rationale": "Exercise the December paid movement controls through the common stock roster and decision paths in reactive_enemy.py.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/support/reactive_movement.py": {
-      "category": "measured_workload",
-      "operations": [
-        "december-paid-movement-reactive-movement"
-      ],
-      "rationale": "Exercise the December paid movement controls through the common stock roster and decision paths in reactive_movement.py.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/support/reactive_stock.py": {
-      "category": "measured_workload",
-      "operations": [
-        "december-paid-movement-reactive-stock"
-      ],
-      "rationale": "Exercise the December paid movement controls through the common stock roster and decision paths in reactive_stock.py.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/support/selected_target_defence.py": {
-      "category": "measured_workload",
-      "operations": [
-        "selected-target-defence-fixtures"
-      ],
-      "rationale": "Exercise the December paid movement controls through the common stock roster and decision paths in selected_target_defence.py.",
+      "rationale": "Exercise selected-unit grants with source-linked roster, replay and support evidence in weapon_grant_stock.py.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1571,35 +1343,35 @@
         "december-target-profile-matrix",
         "qualification40-exact-ded6452f144f095b"
       ],
-      "rationale": "Include paid Normal move owners and their inherited views in the generated matrix and faction notes.",
+      "rationale": "Include selected-unit weapon grants in versioned support data and generated faction guides.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Preserve distinct December card owners, local test status, inherited routes and the exact evidence for the current candidate.",
-      "unchanged_work": "These evidence and reporting changes leave the game simulation, solver, cache strategy and adapter wire format unchanged."
-    },
-    "tools/reactive_move_report.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "december-paid-movement-reactive-move-report"
-      ],
-      "rationale": "Separate implemented movement bindings, local stock evidence and inherited view routing in support reports.",
-      "selected_families": [],
-      "source_obligation": "Preserve distinct December card owners, local test status, inherited routes and the exact evidence for the current candidate.",
-      "unchanged_work": "These evidence and reporting changes leave the game simulation, solver, cache strategy and adapter wire format unchanged."
+      "source_obligation": "Preserve distinct December owners, local session status, routing coverage and the exact evidence for this candidate.",
+      "unchanged_work": "These evidence and reporting changes leave simulation, solver, cache strategy and adapter wire format unchanged."
     },
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
       "operations": [
         "registered-source-provenance-projection"
       ],
-      "rationale": "Authenticate only the exact new external contract report before interpreting its historical snapshot hash keys.",
+      "rationale": "Authenticate only the exact new external contract comparison before interpreting historical snapshot keys.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Preserve distinct December card owners, local test status, inherited routes and the exact evidence for the current candidate.",
-      "unchanged_work": "These evidence and reporting changes leave the game simulation, solver, cache strategy and adapter wire format unchanged."
+      "source_obligation": "Preserve distinct December owners, local session status, routing coverage and the exact evidence for this candidate.",
+      "unchanged_work": "These evidence and reporting changes leave simulation, solver, cache strategy and adapter wire format unchanged."
+    },
+    "tools/weapon_grant_report.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "december-weapon-grant-weapon-grant-report"
+      ],
+      "rationale": "Distinguish owner stock session coverage from inherited view routing checks.",
+      "selected_families": [],
+      "source_obligation": "Preserve distinct December owners, local session status, routing coverage and the exact evidence for this candidate.",
+      "unchanged_work": "These evidence and reporting changes leave simulation, solver, cache strategy and adapter wire format unchanged."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b952aa0a6b276bde522759aa2d44381fb54fc413a67f70c8160dc7b8790616f2"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:471af75ff5541e6df4b71e299c7ef8f92b75e48f00266844f8ae7991c99128d7"
 }

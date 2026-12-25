@@ -64,6 +64,7 @@ def test_generated_faction_documents_are_current(
     generated = generated_faction_documents
     _check_december_defensive_rows(filename, generated)
     _check_reactive_moves(filename, generated)
+    _check_weapon_grants(filename, generated)
     committed_filenames = {path.name for path in FACTION_DOCS_DIR.glob("*.md")}
 
     assert tuple(generated) == FACTION_DOCUMENT_FILENAMES
@@ -884,3 +885,45 @@ def _check_reactive_moves(filename: str, generated: dict[str, str]) -> None:
             assert guide.count(p.card.stratagem_id) == 1
             if f"{view}.md" in generated:
                 assert generated[f"{view}.md"].count(p.card.source_id) == 1
+
+
+def _check_weapon_grants(filename: str, generated: dict[str, str]) -> None:
+    from tools.weapon_grant_report import rows
+
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th.weapon_grants_v1008 import (
+        grants,
+    )
+
+    coverage = ROOT / "data/generated/ability_coverage/runtime_content_semantic_coverage.json"
+    records = rows()
+    assert json.loads(coverage.read_bytes())["december_weapon_grants"] == records
+    cards = {p.card.source_id: p for p in grants()}
+    assert len(records) == len(cards) == 11
+    assert sum(len(r["tests"]) for r in records) == 14
+    assert sum(len(r["inherited_views"]) for r in records) == 23
+    for row in records:
+        if filename != f"{row['owner']}.md" and not (
+            filename == "space-marines.md" and row["owner"] == "iron-hands"
+        ):
+            continue
+        card = cards[row["source_id"]]
+        assert row["owner"] == card.owner
+        assert row["target"] == card.target
+        assert row["when"] == card.when
+        assert set(row["inherited_views"]) == set(card.views) - {card.owner}
+        for view in card.views:
+            if view == "anathema-psykana":
+                assert "Anathema Psykana shares the card" in (
+                    FACTION_DOCS_DIR / "adeptus-custodes.md"
+                ).read_text(encoding="utf-8")
+                continue
+            guide = (FACTION_DOCS_DIR / "guides" / f"{view}.md").read_text(encoding="utf-8")
+            (line,) = [
+                line
+                for line in guide.splitlines()
+                if line.startswith(f"| {card.label} | {card.name} | {card.cost} |")
+            ]
+            evidence = "Stock session" if view == card.owner else f"Inherited from {card.owner}"
+            assert line.endswith(f"| {evidence} |")
+            if f"{view}.md" in generated:
+                assert generated[f"{view}.md"].count(card.card.source_id) == 1

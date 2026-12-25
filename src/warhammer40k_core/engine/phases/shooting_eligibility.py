@@ -91,6 +91,8 @@ def _legal_shooting_unit_ids(
     ruleset_descriptor: RulesetDescriptor,
     army_catalog: ArmyCatalog,
     shooting_target_restriction_hooks: ShootingTargetRestrictionHookRegistry | None = None,
+    stratagem_index: StratagemCatalogIndex,
+    costs: StratagemCostModifierRegistry,
     candidate_unit_ids: tuple[str, ...] | None = None,
 ) -> tuple[str, ...]:
     active_player_id = _active_player_id(state)
@@ -106,12 +108,6 @@ def _legal_shooting_unit_ids(
         ):
             continue
         rules_unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
-        if not _rules_unit_can_select_to_shoot(
-            state=state,
-            rules_unit=rules_unit,
-            army_catalog=army_catalog,
-        ):
-            continue
         if _legal_shooting_types_for_rules_unit(
             state=state,
             rules_unit=rules_unit,
@@ -120,6 +116,36 @@ def _legal_shooting_unit_ids(
             shooting_target_restriction_hooks=shooting_target_restriction_hooks,
         ):
             legal.append(rules_unit.unit_instance_id)
+        elif _rules_unit_advanced_this_turn(
+            state=state, rules_unit=rules_unit, player_id=active_player_id
+        ):
+            from warhammer40k_core.engine.battlefield_presence import rules_unit_has_present_model
+            from warhammer40k_core.engine.selected_shooting_assault import (
+                assault_available_on_selection,
+            )
+
+            if (
+                shooting_state_restriction_reason(
+                    state=state, rules_unit=rules_unit, player_id=active_player_id
+                )
+                is None
+                and rules_unit_has_present_model(state=state, rules_unit=rules_unit)
+                and assault_available_on_selection(
+                    state=state,
+                    player_id=active_player_id,
+                    unit_id=unit_id,
+                    index=stratagem_index,
+                    costs=costs,
+                )
+                and not _engaged_for_shooting(
+                    state, rules_unit, active_player_id, ruleset_descriptor
+                )
+                and any(
+                    _available_weapons_for_model(model=model, army_catalog=army_catalog)
+                    for model in rules_unit.alive_models()
+                )
+            ):
+                legal.append(rules_unit.unit_instance_id)
     return tuple(sorted(legal))
 
 
@@ -394,6 +420,22 @@ def _unit_has_legal_shooting_declaration(
     return False
 
 
+def _engaged_for_shooting(
+    state: GameState,
+    rules_unit: RulesUnitView,
+    actor_id: str,
+    ruleset_descriptor: RulesetDescriptor,
+) -> bool:
+    return rules_unit.unit_instance_id not in disregarded_ranged_engagement_unit_ids(
+        state, actor_id
+    ) and _rules_unit_within_enemy_engagement_range(
+        scenario=_battlefield_scenario(state),
+        ruleset_descriptor=ruleset_descriptor,
+        rules_unit=rules_unit,
+        player_id=actor_id,
+    )
+
+
 def _legal_shooting_types_for_rules_unit(
     *,
     state: GameState,
@@ -423,14 +465,7 @@ def _legal_shooting_types_for_rules_unit(
     advanced = _rules_unit_advanced_this_turn(
         state=state, rules_unit=rules_unit, player_id=actor_id
     )
-    engaged = rules_unit.unit_instance_id not in disregarded_ranged_engagement_unit_ids(
-        state, actor_id
-    ) and _rules_unit_within_enemy_engagement_range(
-        scenario=_battlefield_scenario(state),
-        ruleset_descriptor=ruleset_descriptor,
-        rules_unit=rules_unit,
-        player_id=actor_id,
-    )
+    engaged = _engaged_for_shooting(state, rules_unit, actor_id, ruleset_descriptor)
     if advanced:
         if not engaged and _rules_unit_has_assault_ranged_weapon(
             state=state, rules_unit=rules_unit, army_catalog=army_catalog, player_id=actor_id

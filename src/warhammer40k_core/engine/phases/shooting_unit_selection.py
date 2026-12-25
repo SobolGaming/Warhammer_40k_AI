@@ -37,6 +37,7 @@ __all__ = (
     "_apply_shooting_unit_selected_effect_grants",
     "_apply_shooting_unit_selected_grant_decision",
     "_apply_shooting_unit_selection_decision",
+    "_end_selected_shooting_without_attacks",
     "_record_shooting_unit_selected_grant_effects",
     "_request_shooting_unit_selected_grant_decision_if_available",
     "_selected_shooting_unit_grants_from_payload",
@@ -52,6 +53,8 @@ __all__ = (
 
 def _apply_shooting_unit_selection_decision(
     *,
+    stratagem_index: StratagemCatalogIndex,
+    costs: StratagemCostModifierRegistry,
     state: GameState,
     result: DecisionResult,
     decisions: DecisionController,
@@ -70,6 +73,8 @@ def _apply_shooting_unit_selection_decision(
         raise GameLifecycleError("Shooting unit selection requires shooting_phase_state.")
     if result.selected_option_id == COMPLETE_SHOOTING_PHASE_OPTION_ID:
         skipped_unit_ids = _legal_shooting_unit_ids(
+            stratagem_index=stratagem_index,
+            costs=costs,
             state=state,
             shooting_state=shooting_state,
             ruleset_descriptor=ruleset_descriptor,
@@ -92,6 +97,8 @@ def _apply_shooting_unit_selection_decision(
     payload = _decision_payload_object(result.payload)
     unit_instance_id = _payload_string(payload, key="unit_instance_id")
     legal_unit_ids = _legal_shooting_unit_ids(
+        stratagem_index=stratagem_index,
+        costs=costs,
         state=state,
         shooting_state=shooting_state,
         ruleset_descriptor=ruleset_descriptor,
