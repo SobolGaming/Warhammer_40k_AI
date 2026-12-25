@@ -63,7 +63,7 @@ def stock_control() -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]
     raw = (Path(__file__).parents[1] / "data" / "weapon-grant-stock-v1008.json").read_bytes()
     assert (
         sha256(raw).hexdigest()
-        == "3b2d88b65dbd00126d0b54ad69592f283d48c69f177892f0bf5140c6a708bec8"
+        == "3b2b03ded2d9d7b2a864ad4a07bac4fdd76a124b9034a65f3d63406568655636"
     )
     data = json.loads(raw)
     return (
