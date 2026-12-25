@@ -285,7 +285,7 @@ The v1008 opt-in covers **15 owner cards** in 62 displayed contexts. Each owner 
 
 ## December reactive Normal moves
 
-These 12 optional owner cards cover 25 displayed views. Each costs 1 CP and requires an unengaged target in the opponent's indicated phase. Stock means a priced December roster with provisional geometry. Component tests use the same engine decisions with controlled geometry. Sammael still needs the FRAME body shape, position over the base and underside clearance. Inherited views have routing checks only. These local checks do not establish independent review, merge status or complete army support.
+These 12 optional owner cards cover 25 displayed views. Each costs 1 CP and requires an unengaged target in the opponent's indicated phase. Stock means a priced December roster with provisional geometry. Component tests use the same engine decisions with controlled geometry. Sammael's FRAME uses three raised sections based on the owner's nominal dimensions. Inherited views have routing checks only. These local checks do not establish independent review, merge status or complete army support.
 
 [Card provenance](../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/reactive-move.json) · [Native controls](../tests/rules/section15/)
 
@@ -296,7 +296,7 @@ These 12 optional owner cards cover 25 displayed views. Each costs 1 CP and requ
 | astra-militarum | designation-force | TRIGGERED ALERTS | Enemy ends move within 8″ | D3+3″ | Stock | — | `faction-app:astra-militarum:detachment:designation-force:v1008:stratagem:6bfd916ef729b7ddac10a2bec1987a1dce429e98bad8a4bf392cdebef6bbf5a1` |
 | blood-angels | encarmine-speartip | INEXORABLE VALOUR | Previously engaged enemy ends Fall Back | D3+3″ | Stock | — | `faction-app:blood-angels:detachment:encarmine-speartip:v1008:stratagem:186308c921651bfe1c0decbb0be98de081102b39db77fc78f4e71ea58375e58b` |
 | chaos-space-marines | devotees-of-destruction | SNARE OF FIRE | Enemy ends move within 8″ | D3+3″ | Stock | — | `faction-app:chaos-space-marines:detachment:devotees-of-destruction:v1008:stratagem:7bc9865f707816c69ae9228349ad4afd6dd566ce2975e9db16284b5275495f10` |
-| dark-angels | darkflight-pursuit | WE ARE VENGEANCE | Targeting enemy finishes Shooting | D3+3″ | Component | — | `faction-app:dark-angels:detachment:darkflight-pursuit:v1008:stratagem:13e5261b2a71a8f176438e8587a33009355233e3d1fb5f94c15b94e2cf325073` |
+| dark-angels | darkflight-pursuit | WE ARE VENGEANCE | Targeting enemy finishes Shooting | D3+3″ | Stock | — | `faction-app:dark-angels:detachment:darkflight-pursuit:v1008:stratagem:13e5261b2a71a8f176438e8587a33009355233e3d1fb5f94c15b94e2cf325073` |
 | genestealer-cults | purestrain-broodswarm | INHUMAN REACTIONS | Enemy ends move within 8″ | D3+3″ | Stock | — | `faction-app:genestealer-cults:detachment:purestrain-broodswarm:v1008:stratagem:8f0f4d9eb7320781b47a18839d85626a04aa3509b2dc38d0cc9cc02b46d1b1a8` |
 | grey-knights | immaterial-interdiction | RESPONSIVE DISPLACEMENT | Previously engaged enemy ends Fall Back | D3+3″ | Stock | — | `faction-app:grey-knights:detachment:immaterial-interdiction:v1008:stratagem:62514f8bfec7f2bab7f87637d03ca21346faa8c56f2e2dd0c6ac152b9cecc594` |
 | leagues-of-votann | farseekers | ECONOMY OF MOTION | Enemy ends move within 8″ | D3+3″ | Stock | — | `faction-app:leagues-of-votann:detachment:farseekers:v1008:stratagem:746cacd3d8fe218f99a870f03a7363dc9a6cae9d0034faf76819a8fb810e7574` |

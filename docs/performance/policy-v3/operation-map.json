@@ -55228,8 +55228,11 @@
         "_component",
         "_pay_and_move",
         "_shoot",
+        "test_corvex_occupied_frame",
         "test_ineligible_target_does_not_redirect_to_eligible_bystander",
-        "test_original_target_alone_can_move_after_a_miss"
+        "test_original_target_alone_can_move_after_a_miss",
+        "test_stock_response",
+        "test_stock_restrictions"
       ],
       "families": [],
       "sensitive": false,

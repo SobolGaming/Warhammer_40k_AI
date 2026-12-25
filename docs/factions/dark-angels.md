@@ -30,7 +30,7 @@ The December v1008 Stratagems below supplement the pack inventory. Supported res
 
 December v1008 paid Normal moves have partial verification. See [movement matrix](../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves).
 
-- WE ARE VENGEANCE · Component · `faction-app:dark-angels:detachment:darkflight-pursuit:v1008:stratagem:13e5261b2a71a8f176438e8587a33009355233e3d1fb5f94c15b94e2cf325073`
+- WE ARE VENGEANCE · Stock · `faction-app:dark-angels:detachment:darkflight-pursuit:v1008:stratagem:13e5261b2a71a8f176438e8587a33009355233e3d1fb5f94c15b94e2cf325073`
 - RESPONSIVE TACTICS · Inherited routing · `faction-app:space-marines:detachment:gladius-task-force:v1008:stratagem:43708460e5306b7f5247cef04aeb365c995604265c885070a471e8b9212db41b`
 
 ## Detachments
