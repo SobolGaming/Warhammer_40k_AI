@@ -271,6 +271,7 @@ class ShootingPhaseHandler:
             and shooting_state.selected_shooting_type is None
         ):
             selected_to_shoot_stratagem_status = _request_selected_to_shoot_stratagem_if_available(
+                army_catalog=_army_catalog_for_handler(self),
                 state=state,
                 decisions=decisions,
                 shooting_state=shooting_state,
@@ -341,6 +342,8 @@ class ShootingPhaseHandler:
             return mission_action_status
 
         legal_unit_ids = _legal_shooting_unit_ids(
+            stratagem_index=self.stratagem_index,
+            costs=self.stratagem_cost_modifier_registry,
             state=state,
             shooting_state=shooting_state,
             ruleset_descriptor=_ruleset_descriptor_for_handler(self),
@@ -599,6 +602,8 @@ class ShootingPhaseHandler:
                 payload={"invalid_reason": "shooting_unit_wrong_context"},
             )
         legal_unit_ids = _legal_shooting_unit_ids(
+            stratagem_index=self.stratagem_index,
+            costs=self.stratagem_cost_modifier_registry,
             state=state,
             shooting_state=shooting_state,
             ruleset_descriptor=_ruleset_descriptor_for_handler(self),
@@ -997,6 +1002,8 @@ class ShootingPhaseHandler:
             )
         if result.decision_type == SELECT_SHOOTING_UNIT_DECISION_TYPE:
             return _apply_shooting_unit_selection_decision(
+                stratagem_index=self.stratagem_index,
+                costs=self.stratagem_cost_modifier_registry,
                 state=state,
                 result=result,
                 decisions=decisions,

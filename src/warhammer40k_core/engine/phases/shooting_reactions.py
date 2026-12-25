@@ -209,6 +209,7 @@ def _request_active_shooting_phase_stratagem_if_available(
 
 def _request_selected_to_shoot_stratagem_if_available(
     *,
+    army_catalog: ArmyCatalog,
     state: GameState,
     decisions: DecisionController,
     shooting_state: ShootingPhaseState,
@@ -246,9 +247,28 @@ def _request_selected_to_shoot_stratagem_if_available(
         timing_window_id=_selected_to_shoot_timing_window_id(selection),
         trigger_payload=trigger_payload,
     )
-    if stratagem_window_declined_for_context(decisions=decisions, context=context):
-        return None
-    if _stratagem_used_for_context(decisions=decisions, context=context):
+    if stratagem_window_declined_for_context(
+        decisions=decisions, context=context
+    ) or _stratagem_used_for_context(decisions=decisions, context=context):
+        # Selection is consumed even if the player declines the only way to
+        # obtain a legal shooting type. Do not create a declaration or a shot.
+        view = rules_unit_view_by_id(state=state, unit_instance_id=selection.unit_instance_id)
+        if _rules_unit_advanced_this_turn(
+            state=state, rules_unit=view, player_id=selection.player_id
+        ) and not _rules_unit_has_assault_ranged_weapon(
+            state=state, rules_unit=view, army_catalog=army_catalog, player_id=selection.player_id
+        ):
+            from warhammer40k_core.engine.phases.shooting_unit_selection import (
+                _end_selected_shooting_without_attacks,
+            )
+
+            _end_selected_shooting_without_attacks(
+                state=state,
+                decisions=decisions,
+                selection=selection,
+                reason="declined_assault_grant",
+            )
+            return LifecycleStatus.advanced(stage=state.stage)
         return None
     options = stratagem_use_options_from_index(
         state=state,

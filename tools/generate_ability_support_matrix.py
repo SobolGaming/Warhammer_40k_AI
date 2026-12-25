@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict, cast
 
 if TYPE_CHECKING or __package__:
-    from tools import reactive_move_report, target_profile_report
+    from tools import reactive_move_report, target_profile_report, weapon_grant_report
     from tools.ability_support_sources import (
         ability_support_index_inputs,
         load_ability_support_sources,
@@ -61,6 +61,7 @@ if TYPE_CHECKING or __package__:
 else:
     import reactive_move_report
     import target_profile_report
+    import weapon_grant_report
     from ability_support_sources import (
         ability_support_index_inputs,
         load_ability_support_sources,
@@ -615,6 +616,7 @@ class RuntimeContentFactionSemanticCoveragePayload(TypedDict):
 class RuntimeContentSemanticCoveragePayload(TypedDict):
     december_target_responses: list[target_profile_report.Response]
     december_reactive_moves: list[reactive_move_report.Response]
+    december_weapon_grants: list[weapon_grant_report.GrantRow]
     schema_version: str
     source_package_id: str
     source_package_hash: str
@@ -1461,6 +1463,7 @@ def runtime_content_semantic_coverage_payload() -> RuntimeContentSemanticCoverag
         "factions": faction_payloads,
         "december_target_responses": target_profile_report.responses(),
         "december_reactive_moves": reactive_move_report.responses(),
+        "december_weapon_grants": weapon_grant_report.rows(),
     }
 
 
@@ -3134,6 +3137,7 @@ def support_matrix_markdown(
         target_profile_report.matrix(runtime_semantic_payload["december_target_responses"])
     )
     lines.extend(reactive_move_report.matrix(runtime_semantic_payload["december_reactive_moves"]))
+    lines.extend(weapon_grant_report.matrix(runtime_semantic_payload["december_weapon_grants"]))
     lines.extend(_runtime_hook_inventory_markdown(category_rows, ability_rows=ability_rows))
     lines.append("")
     return "\n".join(lines)
@@ -4027,6 +4031,7 @@ def _compact_faction_guide(
     )
     stratagems.extend(target_profile_report.view_rows(faction_id))
     stratagems.extend(reactive_move_report.view_rows(faction_id))
+    stratagems.extend(weapon_grant_report.view_rows(faction_id))
     notes: list[str] = []
     if faction_id == EMPERORS_CHILDREN_FACTION_ID:
         source = ec_report.december_source_summary(
@@ -4098,6 +4103,7 @@ def _compact_faction_guide(
     ]
     notes.extend(target_profile_report.source_notes(faction_id))
     notes.extend(reactive_move_report.source_notes(faction_id))
+    notes.extend(weapon_grant_report.source_notes(faction_id))
     if notes:
         lines.extend(("", *notes))
     for title, heading, entries in sections:

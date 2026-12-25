@@ -55295,6 +55295,202 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "december-weapon-grant-bindings": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/weapon_grants_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_record",
+        "contributions_for_catalog"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-weapon-grant-generic-rule-attack-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_hooks.py"
+      ],
+      "owners": [
+        "_profile_with_weapon_ability_grant",
+        "profile_with_weapon_ability_grant"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-weapon-grant-shooting-eligibility": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_eligibility.py"
+      ],
+      "owners": [
+        "_engaged_for_shooting",
+        "_legal_shooting_unit_ids"
+      ],
+      "families": [
+        "visibility",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-weapon-grant-shooting-handler": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_handler.py"
+      ],
+      "owners": [
+        "ShootingPhaseHandler.invalid_shooting_unit_selection_status"
+      ],
+      "families": [
+        "visibility",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-weapon-grant-shooting-reactions": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_reactions.py"
+      ],
+      "owners": [
+        "_request_selected_to_shoot_stratagem_if_available"
+      ],
+      "families": [
+        "visibility",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-weapon-grant-shooting-unit-selection": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_unit_selection.py"
+      ],
+      "owners": [
+        "_apply_shooting_unit_selection_decision"
+      ],
+      "families": [
+        "visibility",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-weapon-grant-selected-shooting-assault": {
+      "paths": [
+        "src/warhammer40k_core/engine/selected_shooting_assault.py"
+      ],
+      "owners": [
+        "@module",
+        "_grants_assault",
+        "assault_available_on_selection",
+        "with_paid_assault"
+      ],
+      "families": [
+        "visibility",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "december-weapon-grant-weapon-grants": {
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/weapon-grants.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-weapon-grant-weapon-grants-v1008": {
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/weapon_grants_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "WeaponGrant",
+        "WeaponGrant.card",
+        "WeaponGrant.rule",
+        "WeaponGrant.views",
+        "_Inventory",
+        "grants"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-weapon-grant-weapon-grant-stock-v1008": {
+      "paths": [
+        "tests/data/weapon-grant-stock-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-weapon-grant-test-december-weapon-grants": {
+      "paths": [
+        "tests/rules/section15/test_december_weapon_grants.py"
+      ],
+      "owners": [
+        "@module",
+        "_advance",
+        "_charge",
+        "_profiles",
+        "_select",
+        "test_catalog_routing_and_timing",
+        "test_fight_grant_on_opposing_turn",
+        "test_granted_and_printed_abilities_share_one_descriptor",
+        "test_ineligible_selection",
+        "test_source_inventory",
+        "test_stock_grant",
+        "test_unaffordable_assault_does_not_unlock_selection"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-weapon-grant-weapon-grant-stock": {
+      "paths": [
+        "tests/support/weapon_grant_stock.py"
+      ],
+      "owners": [
+        "@module",
+        "army",
+        "session",
+        "stock_control"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-weapon-grant-weapon-grant-report": {
+      "paths": [
+        "tools/weapon_grant_report.py"
+      ],
+      "owners": [
+        "@module",
+        "GrantRow",
+        "matrix",
+        "rows",
+        "source_notes",
+        "view_rows"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

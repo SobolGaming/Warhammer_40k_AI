@@ -2169,6 +2169,17 @@ may emit an optional active-player request with trigger kind
 `selected_to_shoot_unit_instance_id`, `selected_unit_instance_id`, and the
 engine-owned shooting-unit selection payload.
 
+An advanced, unengaged unit with a ranged weapon can appear in
+`select_shooting_unit` when a legal, affordable selected-unit Stratagem would
+grant Assault to its ranged weapons. The engine rechecks availability at
+submission. Selection alone grants no keyword. Payment enables Assault shooting
+through the usual type and declaration requests. If the player declines and
+the unit lacks any Assault weapon, the engine emits
+`shooting_selection_ended_without_attacks` with reason `declined_assault_grant`.
+The unit remains selected, spends no CP and makes no attacks. Adapters resume
+the next engine request. An existing Assault weapon preserves the ordinary
+shooting type choice after a decline.
+
 At the end of the Fight phase, a bearer-only additional fight uses
 `select_faction_rule_fight_phase_end_option`. Acceptance records
 `additional_model_fight_selected` with `additional_model_instance_id` on the

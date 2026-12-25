@@ -628,8 +628,12 @@ def _available_own_weapons_for_model(
     )
 
     assault_grants: tuple[CatalogWeaponKeywordGrant, ...] = ()
+    check_paid_assault = False
     if state.advanced_unit_states:
         view = rules_unit_view_by_id(state=state, unit_instance_id=unit.unit_instance_id)
+        check_paid_assault = bool(state.persisting_effects) and _rules_unit_advanced_this_turn(
+            state=state, rules_unit=view, player_id=owner_player_id
+        )
         if view.is_attached_rules_unit and _rules_unit_advanced_is_restricted_to_assault_weapons(
             state=state, rules_unit=view, player_id=owner_player_id
         ):
@@ -646,6 +650,15 @@ def _available_own_weapons_for_model(
             effects,
             owner_player_id=owner_player_id,
         )
+        if check_paid_assault:
+            from warhammer40k_core.engine.selected_shooting_assault import with_paid_assault
+
+            weapon_profile = with_paid_assault(
+                state=state,
+                unit_id=unit.unit_instance_id,
+                player_id=owner_player_id,
+                profile=weapon_profile,
+            )
         for grant in assault_grants:
             weapon_profile = profile_with_catalog_weapon_keyword_grant(
                 profile=weapon_profile, grant=grant

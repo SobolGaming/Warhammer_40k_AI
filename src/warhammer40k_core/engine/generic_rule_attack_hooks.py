@@ -148,7 +148,7 @@ def generic_rule_modified_weapon_profile(context: WeaponProfileModifierContext) 
     ):
         if not _weapon_scope_matches_profile(effect.parameters, profile):
             continue
-        profile = _profile_with_weapon_ability_grant(profile=profile, effect=effect)
+        profile = profile_with_weapon_ability_grant(profile=profile, effect=effect)
     for effect in _matching_generic_attack_effects(
         state=context.state,
         attacking_unit_instance_id=context.attacking_unit_instance_id,
@@ -1101,7 +1101,7 @@ def _timing_window_for_roll_type(
     return requested_roll_type
 
 
-def _profile_with_weapon_ability_grant(
+def profile_with_weapon_ability_grant(
     *,
     profile: WeaponProfile,
     effect: GenericAttackEffect,
@@ -1415,6 +1415,7 @@ __all__ = (
     "generic_rule_unit_characteristic_modifiers",
     "generic_rule_wound_roll_modifier",
     "generic_unit_effect_applies",
+    "profile_with_weapon_ability_grant",
     "rule_ir_modified_weapon_profile",
     "rule_ir_weapon_ability_granted_profile",
     "rule_ir_weapon_selector_applies",

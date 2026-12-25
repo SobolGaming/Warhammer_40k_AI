@@ -304,6 +304,26 @@ These 12 optional owner cards cover 25 displayed views. Each costs 1 CP and requ
 | orks | taktikal-brigade | WHILE THEIR BACKS ARE TURNED | End of Movement after opening engagement | 6″ | Stock | — | `faction-app:orks:detachment:taktikal-brigade:v1008:stratagem:98286db87a122739af06be30188a935ca25a36dbab62ebb2b88f956cd34e4631` |
 | space-marines | gladius-task-force | RESPONSIVE TACTICS | Enemy ends move within 8″ | D6″ | Stock | black-templars, blood-angels, dark-angels, deathwatch, imperial-fists, iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars | `faction-app:space-marines:detachment:gladius-task-force:v1008:stratagem:43708460e5306b7f5247cef04aeb365c995604265c885070a471e8b9212db41b` |
 
+## December weapon grants
+
+These opt-in v1008 Stratagems use the normal selected-unit decision. Shooting requires your turn. Fight works on either turn. Grants expire at phase end. The [stock roster tests](../tests/rules/section15/test_december_weapon_grants.py) cover payment, decline, attacks, restore and replay for each owner window. Inherited views have catalog routing checks only. These results are separate from historical pack totals and do not certify complete armies.
+
+Advanced Stabilisers allows an unengaged advanced unit to select Assault shooting after payment. The Pallas control uses a provisional raised hull. Medusa's Wrath uses the Iron Hands card and Space Marines pricing. [Source captures](../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/weapon-grants.json)
+
+| Owner | Detachment | Stratagem | CP | When | Effect | Inherited views |
+| --- | --- | --- | ---: | --- | --- | --- |
+| adeptus-custodes | Grav‑Assault Force | ADVANCED STABILISERS | 1 | Your Shooting phase, when a friendly GRAV‑ASSAULT unit is selected to shoot. | Your unit’s ranged attacks have [ASSAULT]. | anathema-psykana |
+| black-templars | Vow-sworn Crusaders | FOR THE EMPEROR'S HONOUR! | 1 | The Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to fight. | Your unit’s melee attacks have [PRECISION]. | — |
+| grey-knights | Argent Assault | A THREAT ENDED | 1 | Fight phase, when a friendly PALADIN SQUAD unit is selected to fight. | Your unit’s melee attacks have [PRECISION]. | — |
+| grey-knights | Immaterial Interdiction | BLADES FROM THE BEYOND | 1 | Fight phase, when a friendly INTERCEPTOR SQUAD unit that made a charge move this turn is selected to fight. | Your unit’s melee attacks have [LANCE]. | — |
+| iron-hands | Medusa's Wrath | METHODICAL BRUTALITY | 1 | Your Shooting phase or the Fight phase when a friendly ADEPTUS ASTARTES unit is selected to attack. | Your unit’s attacks have [SUSTAINED HITS 1]. | — |
+| leagues-of-votann | Farseekers | NO SHOT WASTED | 1 | Your Shooting phase, when a friendly HERNKYN unit is selected to shoot. | Your unit’s ranged attacks have [LETHAL HITS]. | — |
+| orks | Shoota Boyz | NEVER ENOUGH DAKKA | 1 | Your Shooting phase, when a friendly ORKS INFANTRY unit is selected to shoot. | Your unit’s ranged attacks have [SUSTAINED HITS 1]. | — |
+| space-marines | Gravis Linebreaker Force | ANNIHILATING FORCE | 1 | Your Shooting phase or the Fight phase, when a friendly GRAVIS unit is selected to attack. | Your unit’s attacks have [LETHAL HITS]. | black-templars, blood-angels, dark-angels, deathwatch, imperial-fists, iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars |
+| space-marines | Gravis Siege Force | ANNIHILATING FORCE | 1 | Your Shooting phase or the Fight phase, when a friendly GRAVIS unit is selected to attack. | Your unit’s attacks have [LETHAL HITS]. | black-templars, blood-angels, dark-angels, deathwatch, imperial-fists, iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars |
+| space-wolves | Saga of the Beastslayer | UNBRIDLED FEROICITY | 1 | Fight phase, when a friendly BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN unit is selected to fight. | Your unit’s melee attacks have [LANCE]. | — |
+| space-wolves | Saga of the Great Wolf | FANGS OF THE PACK | 1 | Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY/MOUNTED unit is selected to fight. | Your unit’s melee attacks have [PRECISION]. | — |
+
 ## Runtime Hook Inventory
 
 This bottom inventory lists the hook, modifier, effect, handler, and runtime consumer IDs currently surfaced by generated ability rows, Core Stratagem records, or registered runtime-content contributions. Pregame mustering/list construction enforcement is reported in the Mustering / List Construction Support section instead of this phase/query inventory.
