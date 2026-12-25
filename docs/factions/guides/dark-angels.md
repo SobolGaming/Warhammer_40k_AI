@@ -6,6 +6,15 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 reactive Normal moves
+
+[Movement evidence](../../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves) covers these 1 CP responses. Inherited views share the owner’s canonical card. The Sammael test approximates Corvex with three raised sections using the owner’s estimates for the taper, 12 mm forward offset and 28 mm clearance.
+
+| Detachment | Stratagem | Up to | Local evidence | Canonical ID |
+| --- | --- | --- | --- | --- |
+| darkflight-pursuit | WE ARE VENGEANCE | D3+3″ | Stock | `v1008:dark-angels:darkflight-pursuit:13e5261b2a71a8f176438e8587a33009355233e3d1fb5f94c15b94e2cf325073` |
+| gladius-task-force | RESPONSIVE TACTICS | D6″ | Inherited routing | `v1008:space-marines:gladius-task-force:43708460e5306b7f5247cef04aeb365c995604265c885070a471e8b9212db41b` |
+
 ### December v1008 responses
 
 The [December response matrix](../../ABILITY_SUPPORT_MATRIX_V2.md#december-target-responses) supplements the historical inventory below. Owner tests use strict stock lists and provisional geometry. Inherited cards share the parent identity and have routing checks only.

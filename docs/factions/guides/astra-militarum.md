@@ -6,6 +6,14 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 reactive Normal moves
+
+[Movement evidence](../../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves) covers these 1 CP responses. Inherited views share the owner’s canonical card.
+
+| Detachment | Stratagem | Up to | Local evidence | Canonical ID |
+| --- | --- | --- | --- | --- |
+| designation-force | TRIGGERED ALERTS | D3+3″ | Stock | `v1008:astra-militarum:designation-force:6bfd916ef729b7ddac10a2bec1987a1dce429e98bad8a4bf392cdebef6bbf5a1` |
+
 ### December v1008 responses
 
 The [December response matrix](../../ABILITY_SUPPORT_MATRIX_V2.md#december-target-responses) supplements the historical inventory below. Owner tests use strict stock lists and provisional geometry. Inherited cards share the parent identity and have routing checks only.

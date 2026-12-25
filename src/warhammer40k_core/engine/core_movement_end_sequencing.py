@@ -7,6 +7,10 @@ from functools import partial
 from warhammer40k_core.engine.decision_request import parameterized_decision_option
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.fire_overwatch import fire_overwatch_has_potential_shooter
+from warhammer40k_core.engine.movement_phase_engagement_history import (
+    ENGAGED_AT_MOVEMENT_START_UNIT_IDS_KEY,
+    movement_end_engagement_context,
+)
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.phases.movement_reactions import (
     _stratagem_target_proposal_payload_factory,
@@ -24,6 +28,9 @@ from warhammer40k_core.engine.stratagems import (
     StratagemTargetProposal,
     stratagem_target_proposal_from_index,
     stratagem_window_declined_for_context,
+)
+from warhammer40k_core.engine.stratagems_generic_metadata import (
+    TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
 )
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionHookRegistry
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
@@ -107,6 +114,14 @@ def core_movement_end_candidates(
             ):
                 candidates.append(candidate)
         window_id = f"generic-end-movement-round-{state.battle_round:02d}-player-{player}"
+        history_required = any(
+            not record.disabled
+            and record.definition.timing.phase is BattlePhase.MOVEMENT
+            and isinstance(payload := record.definition.effect_payload, dict)
+            and payload.get(TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY)
+            == ENGAGED_AT_MOVEMENT_START_UNIT_IDS_KEY
+            for record in indexes[player].records_for(TimingTriggerKind.END_PHASE)
+        )
         eligibility = StratagemEligibilityContext.from_state(
             state=state,
             player_id=player,
@@ -115,6 +130,13 @@ def core_movement_end_candidates(
             trigger_payload={
                 "timing_window_id": window_id,
                 "trigger_window": "end_opponent_movement_phase",
+                **(
+                    movement_end_engagement_context(
+                        state=state, decisions=decisions, player_id=player
+                    )
+                    if history_required
+                    else {}
+                ),
             },
         )
         candidates.extend(

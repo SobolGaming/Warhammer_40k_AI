@@ -206,9 +206,9 @@ def bound_target_unavailable_reason(
     from warhammer40k_core.engine.paid_transport_disembark import paid_disembark_unavailable_reason
 
     source_id = target_binding.target_unit_instance_id
-    if _payload_bool_or_false(effect_payload, "target_requires_every_model_in_terrain") and (
-        source_id is None or not _every_model_in_terrain(state, source_id)
-    ):
+    if optional_generic_metadata_bool(
+        effect_payload, "target_requires_every_model_in_terrain"
+    ) and (source_id is None or not _every_model_in_terrain(state, source_id)):
         return "target_not_in_terrain"
     if COMPANION_FACTION_PAIR_KEY in effect_payload:
         if source_id is None:
@@ -270,7 +270,7 @@ def companion_stratagem_target_id(
     definition: StratagemDefinition, effect_selection: JsonValue
 ) -> str | None:
     payload = definition.effect_payload
-    if isinstance(payload, dict) and _payload_bool_or_false(
+    if isinstance(payload, dict) and optional_generic_metadata_bool(
         payload, COMPANION_IS_STRATAGEM_TARGET_KEY
     ):
         return companion_unit_id_or_none(effect_selection)
@@ -358,13 +358,13 @@ def companion_effect_selections_for_binding(
         raise GameLifecycleError("Companion selection requires a target unit.")
     payload = _payload_object(definition.effect_payload)
     selections: list[JsonValue] = []
-    if _payload_bool_or_false(payload, COMPANION_OPTIONAL_KEY):
+    if optional_generic_metadata_bool(payload, COMPANION_OPTIONAL_KEY):
         selections.append(None)
     target_unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_id)
     unit_ids = tuple(
         unit.unit_instance_id for unit in friendly_units(state=state, player_id=context.player_id)
     )
-    if _payload_bool_or_false(payload, COMPANION_CANONICAL_RULES_UNIT_KEY):
+    if optional_generic_metadata_bool(payload, COMPANION_CANONICAL_RULES_UNIT_KEY):
         from warhammer40k_core.engine.rules_units import rules_unit_views_for_state
 
         unit_ids = tuple(
@@ -380,7 +380,7 @@ def companion_effect_selections_for_binding(
             payload=payload, target_unit=target_unit, companion_unit=companion
         ):
             continue
-        if _payload_bool_or_false(
+        if optional_generic_metadata_bool(
             payload,
             COMPANION_FORBIDDEN_IF_WITHIN_ENGAGEMENT_RANGE_KEY,
         ):
@@ -498,7 +498,7 @@ def companion_selection_error(
     payload = _payload_object(definition.effect_payload)
     companion_id = companion_unit_id_or_none(effect_selection)
     if companion_id is None:
-        if _payload_bool_or_false(payload, COMPANION_OPTIONAL_KEY):
+        if optional_generic_metadata_bool(payload, COMPANION_OPTIONAL_KEY):
             return None
         return f"{COMPANION_UNIT_CONTEXT_KEY}_required"
     if target_binding is None or target_binding.target_unit_instance_id is None:
@@ -528,7 +528,7 @@ def companion_selection_error(
             and rules_unit_is_battle_shocked(state=state, unit_instance_id=companion_id)
         ):
             return "companion_stratagem_target_battle_shocked"
-    if _payload_bool_or_false(payload, COMPANION_MATCHES_TARGET_POLICY_KEY):
+    if optional_generic_metadata_bool(payload, COMPANION_MATCHES_TARGET_POLICY_KEY):
         from warhammer40k_core.engine.stratagems_targeting import _target_binding_error
 
         target_spec = definition.target_spec
@@ -548,16 +548,16 @@ def companion_selection_error(
         )
         if target_error is not None:
             return f"companion_{target_error}"
-    if _payload_bool_or_false(payload, COMPANION_CANONICAL_RULES_UNIT_KEY) and (
+    if optional_generic_metadata_bool(payload, COMPANION_CANONICAL_RULES_UNIT_KEY) and (
         companion.unit_instance_id != companion_id or not companion.alive_models()
     ):
         return "companion_unit_not_canonical_or_alive"
-    if _payload_bool_or_false(
+    if optional_generic_metadata_bool(
         payload,
         COMPANION_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY,
     ) and not unit_arrived_from_reserves_this_turn(state=state, unit_instance_id=companion_id):
         return "companion_unit_not_arrived_from_reserves_this_turn"
-    if _payload_bool_or_false(payload, COMPANION_FORBIDDEN_IF_WITHIN_ENGAGEMENT_RANGE_KEY):
+    if optional_generic_metadata_bool(payload, COMPANION_FORBIDDEN_IF_WITHIN_ENGAGEMENT_RANGE_KEY):
         from warhammer40k_core.engine.stratagems_geometry import (
             _unit_is_within_enemy_engagement_range,
         )
@@ -799,7 +799,7 @@ def _payload_object(value: JsonValue) -> dict[str, JsonValue]:
     return value
 
 
-def _payload_bool_or_false(payload: dict[str, JsonValue], key: str) -> bool:
+def optional_generic_metadata_bool(payload: dict[str, JsonValue], key: str) -> bool:
     value = payload.get(key)
     if value is None:
         return False
@@ -827,3 +827,28 @@ def _canonical_keyword(keyword: str) -> str:
     if type(keyword) is not str:
         raise GameLifecycleError("Keyword must be a string.")
     return keyword.strip().upper().replace("_", " ").replace("-", " ")
+
+
+def movement_target_error(
+    state: GameState,
+    context: StratagemEligibilityContext,
+    target_unit_id: str,
+    effect_payload: dict[str, JsonValue],
+) -> str | None:
+    if optional_generic_metadata_bool(
+        effect_payload, key="target_requires_normal_move_eligibility"
+    ):
+        from warhammer40k_core.engine.triggered_movement_selection import (
+            triggered_normal_move_ineligibility,
+        )
+
+        reason = triggered_normal_move_ineligibility(state, context.player_id, target_unit_id)
+        if reason is not None:
+            return reason
+    if optional_generic_metadata_bool(effect_payload, key=TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY):
+        from warhammer40k_core.engine.surge_movement import surge_ineligibility
+
+        surge_error = surge_ineligibility(state, target_unit_id)
+        if surge_error is not None:
+            return surge_error
+    return None

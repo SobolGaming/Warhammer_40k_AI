@@ -6,6 +6,14 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 reactive Normal moves
+
+[Movement evidence](../../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves) covers these 1 CP responses. Inherited views share the owner’s canonical card.
+
+| Detachment | Stratagem | Up to | Local evidence | Canonical ID |
+| --- | --- | --- | --- | --- |
+| farseekers | ECONOMY OF MOTION | D3+3″ | Stock | `v1008:leagues-of-votann:farseekers:746cacd3d8fe218f99a870f03a7363dc9a6cae9d0034faf76819a8fb810e7574` |
+
 The current listing contains **22 in-scope datasheet references** and **10 detachment references**. 0 listed units have matching historical component-report rows. Shared source URLs are counted once in the audit, even when several faction views list them.
 
 **Current full-game support is not certified.** Fieldability requires a legal selected roster, current points and equipment, accepted model geometry, and successful engine validation. Playability additionally requires every selected rule to execute; replay verification is a separate gate. A source page or a loaded module does not establish these properties.

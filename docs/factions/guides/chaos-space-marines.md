@@ -6,6 +6,14 @@ Snapshot: 5 September 2026, 40k.app current view (latest published App-data vers
 
 ## What can I use?
 
+### December v1008 reactive Normal moves
+
+[Movement evidence](../../ABILITY_SUPPORT_MATRIX_V2.md#december-reactive-normal-moves) covers these 1 CP responses. Inherited views share the owner’s canonical card.
+
+| Detachment | Stratagem | Up to | Local evidence | Canonical ID |
+| --- | --- | --- | --- | --- |
+| devotees-of-destruction | SNARE OF FIRE | D3+3″ | Stock | `v1008:chaos-space-marines:devotees-of-destruction:7bc9865f707816c69ae9228349ad4afd6dd566ce2975e9db16284b5275495f10` |
+
 The current listing contains **54 in-scope datasheet references** and **17 detachment references**. 2 listed units have matching historical component-report rows. Shared source URLs are counted once in the audit, even when several faction views list them.
 
 **Current full-game support is not certified.** Fieldability requires a legal selected roster, current points and equipment, accepted model geometry, and successful engine validation. Playability additionally requires every selected rule to execute; replay verification is a separate gate. A source page or a loaded module does not establish these properties.

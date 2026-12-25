@@ -133,6 +133,31 @@ def triggered_movement_unit_selection_request(
     )
 
 
+def triggered_normal_move_ineligibility(
+    state: GameState, player_id: str, unit_id: str
+) -> str | None:
+    """Use the same movement restrictions before payment and before selection."""
+    from warhammer40k_core.engine.large_model_restrictions import large_model_activity_reason
+    from warhammer40k_core.engine.movement_locks import movement_lock_reason
+
+    reason = large_model_activity_reason(state, unit_id, MovementMode.NORMAL.value)
+    if reason is not None:
+        return reason
+    lock = movement_lock_reason(state, unit_id)
+    if lock is not None:
+        return lock
+    if not triggered_movement_unit_has_placed_living_source(state=state, unit_instance_id=unit_id):
+        return "missing_placed_living_source"
+    phase = state.current_battle_phase
+    if phase is None:
+        raise GameLifecycleError("Triggered movement requires current battle phase.")
+    if state.normal_move_states_for_unit_phase(
+        player_id=player_id, battle_round=state.battle_round, phase=phase, unit_instance_id=unit_id
+    ):
+        return "already_made_normal_move_this_phase"
+    return None
+
+
 def _eligible_units_after_normal_move_restriction(
     *,
     state: GameState,
@@ -144,7 +169,16 @@ def _eligible_units_after_normal_move_restriction(
     from warhammer40k_core.engine.movement_locks import movement_lock_reason
     from warhammer40k_core.engine.surge_movement import surge_ineligibility
 
-    living_source_units = tuple(
+    if (
+        descriptor.movement_mode is MovementMode.NORMAL
+        and descriptor.movement_kind is not TriggeredMovementKind.SURGE
+    ):
+        return tuple(
+            unit
+            for unit in eligible_units
+            if triggered_normal_move_ineligibility(state, player_id, unit.unit_instance_id) is None
+        )
+    return tuple(
         unit
         for unit in eligible_units
         if (
@@ -170,24 +204,6 @@ def _eligible_units_after_normal_move_restriction(
         )
         and triggered_movement_unit_has_placed_living_source(
             state=state,
-            unit_instance_id=unit.unit_instance_id,
-        )
-    )
-    if (
-        descriptor.movement_mode is not MovementMode.NORMAL
-        or descriptor.movement_kind is TriggeredMovementKind.SURGE
-    ):
-        return living_source_units
-    current_phase = state.current_battle_phase
-    if current_phase is None:
-        raise GameLifecycleError("Triggered movement requires current battle phase.")
-    return tuple(
-        unit
-        for unit in living_source_units
-        if not state.normal_move_states_for_unit_phase(
-            player_id=player_id,
-            battle_round=state.battle_round,
-            phase=current_phase,
             unit_instance_id=unit.unit_instance_id,
         )
     )

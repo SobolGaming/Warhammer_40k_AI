@@ -21,6 +21,9 @@ from warhammer40k_core.engine.stratagems_generic_metadata import stratagem_turn_
 from warhammer40k_core.engine.stratagems_model import StratagemEligibilityContext
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.reactive_move_v1008 import (
+    ReactiveMove,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.target_profile_v1008 import (
     TargetProfile,
 )
@@ -65,10 +68,12 @@ def defence_session(
     alternate: DatasheetKeywordSet | None = None,
     allies: tuple[FactionDefinition, ...] = (),
     ally_abilities: tuple[DatasheetAbilityDescriptor, ...] = (),
-    profile: TargetProfile | None = None,
+    profile: TargetProfile | ReactiveMove | None = None,
     in_position: bool = True,
     rifle: tuple[int, int] | None = None,
     second_attacker: bool = False,
+    second_origin: Pose | None = None,
+    movement_origins: dict[str, Pose] | None = None,
     alternate_name: str = "Ordinary",
     partial_terrain: bool = False,
     initial_cp: int | None = None,
@@ -107,7 +112,7 @@ def defence_session(
         source_ids=("fixture:eligible",),
     )
     if partial_terrain:
-        assert profile is not None
+        assert isinstance(profile, TargetProfile)
         assert profile.terrain
         assert in_position
         eligible = replace(eligible, composition=(replace(eligible.composition[0], max_models=2),))
@@ -179,7 +184,7 @@ def defence_session(
         "target": Pose.at(12 if fight else 19, 10),
         "idle": Pose.at(19, 21),
     }
-    if profile is not None and in_position:
+    if isinstance(profile, TargetProfile) and in_position:
         mission = config.mission_setup
         assert mission is not None
         x = 12 if fight else 19
@@ -220,10 +225,15 @@ def defence_session(
             }
         config = replace(config, mission_setup=mission)
     if second_attacker:
-        origins["second"] = Pose.at(10, 15)
+        origins["second"] = Pose.at(10, 15) if second_origin is None else second_origin
+    if movement_origins is not None:
+        assert phase is BattlePhase.MOVEMENT
+        assert movement_origins.keys() == origins.keys()
+        origins = movement_origins
     life, _ = fight_lifecycle(
         game_id=config.game_id,
         battle_phase=phase,
+        record_deployment=phase is BattlePhase.MOVEMENT,
         turn_player_id=active,
         alpha_unit_ids=("target", "idle"),
         enemy_unit_ids=enemies,
@@ -239,7 +249,8 @@ def defence_session(
     )
     assert life.state is not None
     amount = 1 if profile is None else profile.cost
-    grant_cp(life.state, player_id=A, amount=amount if initial_cp is None else initial_cp)
+    if initial_cp != 0:
+        grant_cp(life.state, player_id=A, amount=amount if initial_cp is None else initial_cp)
     return LocalGameSession(life)
 
 

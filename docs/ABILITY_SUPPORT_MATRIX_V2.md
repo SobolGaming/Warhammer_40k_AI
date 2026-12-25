@@ -283,6 +283,27 @@ The v1008 opt-in covers **15 owner cards** in 62 displayed contexts. Each owner 
 | space-wolves | Champions of Fenris | HEROIC RESOLVE | 2 | Damage | — | `faction-app:space-wolves:detachment:champions-of-fenris:v1008:stratagem:10dac16e7ec04cf2562e4f9452876493eeeac369340888d5913a7df4d92fe555` |
 | tyranids | Crusher Stampede | SUBDERMAL CYSTS | 2 | Damage | — | `faction-app:tyranids:detachment:crusher-stampede:v1008:stratagem:6ab1e0fffa6a3cab41392e68e3741df2a5a0a8b598bba3d0da4bbd653073b815` |
 
+## December reactive Normal moves
+
+These 12 optional owner cards cover 25 displayed views. Each costs 1 CP and requires an unengaged target in the opponent's indicated phase. Stock means a priced December roster with provisional geometry. Component tests use the same engine decisions with controlled geometry. Sammael's FRAME uses three raised sections based on the owner's nominal dimensions. Inherited views have routing checks only. These local checks do not establish independent review, merge status or complete army support.
+
+[Card provenance](../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/reactive-move.json) · [Native controls](../tests/rules/section15/)
+
+| Owner | Detachment | Stratagem | Trigger | Up to | Evidence | Views | Source ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| adeptus-custodes | guardians-of-the-throne | SWIFT AS THE EAGLE | Enemy ends move within 8″ | D3+3″ | Stock | anathema-psykana | `faction-app:adeptus-custodes:detachment:guardians-of-the-throne:v1008:stratagem:acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20` |
+| adeptus-custodes | honoured-companions | SWIFT AS THE EAGLE | Enemy ends move within 8″ | D3+3″ | Stock | anathema-psykana | `faction-app:adeptus-custodes:detachment:honoured-companions:v1008:stratagem:acc5201de03cccfd70a2e19554703dacd4a27eb9b58fd7c6bdf9b0b9cce4dc20` |
+| astra-militarum | designation-force | TRIGGERED ALERTS | Enemy ends move within 8″ | D3+3″ | Stock | — | `faction-app:astra-militarum:detachment:designation-force:v1008:stratagem:6bfd916ef729b7ddac10a2bec1987a1dce429e98bad8a4bf392cdebef6bbf5a1` |
+| blood-angels | encarmine-speartip | INEXORABLE VALOUR | Previously engaged enemy ends Fall Back | D3+3″ | Stock | — | `faction-app:blood-angels:detachment:encarmine-speartip:v1008:stratagem:186308c921651bfe1c0decbb0be98de081102b39db77fc78f4e71ea58375e58b` |
+| chaos-space-marines | devotees-of-destruction | SNARE OF FIRE | Enemy ends move within 8″ | D3+3″ | Stock | — | `faction-app:chaos-space-marines:detachment:devotees-of-destruction:v1008:stratagem:7bc9865f707816c69ae9228349ad4afd6dd566ce2975e9db16284b5275495f10` |
+| dark-angels | darkflight-pursuit | WE ARE VENGEANCE | Targeting enemy finishes Shooting | D3+3″ | Stock | — | `faction-app:dark-angels:detachment:darkflight-pursuit:v1008:stratagem:13e5261b2a71a8f176438e8587a33009355233e3d1fb5f94c15b94e2cf325073` |
+| genestealer-cults | purestrain-broodswarm | INHUMAN REACTIONS | Enemy ends move within 8″ | D3+3″ | Stock | — | `faction-app:genestealer-cults:detachment:purestrain-broodswarm:v1008:stratagem:8f0f4d9eb7320781b47a18839d85626a04aa3509b2dc38d0cc9cc02b46d1b1a8` |
+| grey-knights | immaterial-interdiction | RESPONSIVE DISPLACEMENT | Previously engaged enemy ends Fall Back | D3+3″ | Stock | — | `faction-app:grey-knights:detachment:immaterial-interdiction:v1008:stratagem:62514f8bfec7f2bab7f87637d03ca21346faa8c56f2e2dd0c6ac152b9cecc594` |
+| leagues-of-votann | farseekers | ECONOMY OF MOTION | Enemy ends move within 8″ | D3+3″ | Stock | — | `faction-app:leagues-of-votann:detachment:farseekers:v1008:stratagem:746cacd3d8fe218f99a870f03a7363dc9a6cae9d0034faf76819a8fb810e7574` |
+| necrons | skyshroud-spearhead | SWIFT AS DEATH | Enemy ends move within 8″ | D3+3″ | Stock | — | `faction-app:necrons:detachment:skyshroud-spearhead:v1008:stratagem:87e7d7145dd40560e65a862abeaf46c030e4d6abc694c3db2527f32d5a3c905c` |
+| orks | taktikal-brigade | WHILE THEIR BACKS ARE TURNED | End of Movement after opening engagement | 6″ | Stock | — | `faction-app:orks:detachment:taktikal-brigade:v1008:stratagem:98286db87a122739af06be30188a935ca25a36dbab62ebb2b88f956cd34e4631` |
+| space-marines | gladius-task-force | RESPONSIVE TACTICS | Enemy ends move within 8″ | D6″ | Stock | black-templars, blood-angels, dark-angels, deathwatch, imperial-fists, iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars | `faction-app:space-marines:detachment:gladius-task-force:v1008:stratagem:43708460e5306b7f5247cef04aeb365c995604265c885070a471e8b9212db41b` |
+
 ## Runtime Hook Inventory
 
 This bottom inventory lists the hook, modifier, effect, handler, and runtime consumer IDs currently surfaced by generated ability rows, Core Stratagem records, or registered runtime-content contributions. Pregame mustering/list construction enforcement is reported in the Mustering / List Construction Support section instead of this phase/query inventory.

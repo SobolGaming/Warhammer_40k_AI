@@ -31,7 +31,8 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     TARGET_EXCLUSIVE_WITH_STRATAGEM_KEY,
     TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
     TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY,
-    TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
+    movement_target_error,
+    optional_generic_metadata_bool as _optional_generic_metadata_bool,
     COMPANION_EMBARK_WHOLLY_WITHIN_KEY,
     bound_target_unavailable_reason,
     command_engagement_stratagem,
@@ -755,14 +756,10 @@ def _generic_rule_ir_stratagem_unavailable_reason(
         )
         if target_unit_id not in allowed_unit_ids:
             return "target_unit_not_in_trigger_context"
-    if target_unit_id is not None and _optional_generic_metadata_bool(
-        effect_payload, key=TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY
-    ):
-        from warhammer40k_core.engine.surge_movement import surge_ineligibility
-
-        surge_error = surge_ineligibility(state, target_unit_id)
-        if surge_error is not None:
-            return surge_error
+    if target_unit_id is not None:
+        movement_error = movement_target_error(state, context, target_unit_id, effect_payload)
+        if movement_error is not None:
+            return movement_error
     if (
         _optional_generic_metadata_bool(
             effect_payload,
@@ -989,19 +986,6 @@ def _trigger_payload_value_is_empty(value: JsonValue) -> bool:
     if isinstance(value, list | dict | str):
         return not value
     return False
-
-
-def _optional_generic_metadata_bool(
-    effect_payload: dict[str, JsonValue],
-    *,
-    key: str,
-) -> bool:
-    value = effect_payload.get(key)
-    if value is None:
-        return False
-    if type(value) is not bool:
-        raise GameLifecycleError(f"{key} must be a bool.")
-    return value
 
 
 def _optional_generic_metadata_identifier(
