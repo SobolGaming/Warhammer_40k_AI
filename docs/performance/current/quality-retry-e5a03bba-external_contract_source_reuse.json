@@ -1,0 +1,101 @@
+{
+  "base": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "2635cb385d84f552d85422045103e7d0d7b62dfd585a700dfbdcd54c8a362125",
+    "host": {
+      "cpu": "x86_64",
+      "logical_cpus": 64,
+      "memory_bytes": 67359338496,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2cb16b461a86537a5e90265792de79d948b1c5ccf5eab6a85339c15fe382a4f7",
+    "samples": {
+      "orphan-write-independent-check": [
+        90.09,
+        90.606,
+        90.275
+      ]
+    },
+    "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
+  },
+  "base_revision": "e5a03bbaa456350fcaff00fdecb7493542960b77",
+  "budget_profile": "current-change-relative-v1",
+  "family": "external_contract_source_reuse",
+  "generated_output_binding": {
+    "base": [
+      "7a4f0dbd51aeffdd3cea01821235004d56ef4a5996158514f1954b821c760a78",
+      "7a4f0dbd51aeffdd3cea01821235004d56ef4a5996158514f1954b821c760a78",
+      "7a4f0dbd51aeffdd3cea01821235004d56ef4a5996158514f1954b821c760a78"
+    ],
+    "head": [
+      "7a4f0dbd51aeffdd3cea01821235004d56ef4a5996158514f1954b821c760a78",
+      "7a4f0dbd51aeffdd3cea01821235004d56ef4a5996158514f1954b821c760a78",
+      "7a4f0dbd51aeffdd3cea01821235004d56ef4a5996158514f1954b821c760a78"
+    ]
+  },
+  "head": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "2635cb385d84f552d85422045103e7d0d7b62dfd585a700dfbdcd54c8a362125",
+    "host": {
+      "cpu": "x86_64",
+      "logical_cpus": 64,
+      "memory_bytes": 67359338496,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2cb16b461a86537a5e90265792de79d948b1c5ccf5eab6a85339c15fe382a4f7",
+    "samples": {
+      "orphan-write-independent-check": [
+        90.059,
+        90.287,
+        90.204
+      ]
+    },
+    "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
+  },
+  "head_input_digest": "1e2e39361ec1981d5d9fd9225db71b1c2f08866004e83f71ac907d3e5734df60",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2cb16b461a86537a5e90265792de79d948b1c5ccf5eab6a85339c15fe382a4f7",
+  "historical_failures": [],
+  "input_binding": {
+    "common": {
+      "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Abilities.json": "ad836ea16f2e2e1b5ab64a03e6731ad99a2d27994ab01c0df01ec267c71ea39c",
+      "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets.json": "f99c8ac2d4dcfcaf809689d1dac6dc277fa74f0e52efb0e0efd5093aef823b32",
+      "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets_abilities.json": "45e1eb1fb71438d1e2a9d4d916184083a3e5f397b1e3a2d1c1ff1eb77ddd4a01",
+      "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets_keywords.json": "697a2656222bf4dfd1f933f2e8bfd4dff0b37ed19abdd3f8e345b3afe2540531",
+      "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets_leader.json": "6dcc73d4706fa32675fe77b83532cc573cd96e8196e9c7b7e8097b96e3c2fc68",
+      "docs/source_rules/faq-warhammer-open-tacoma-2026-dtb3ingprd-cvcl2agtfd.pdf": "5beadb2c29e100a31bb7ee54f429498555e07430997063111aa4694556568f97",
+      "docs/source_rules/tacoma-open-2026-source-package.json": "6723634f13a3ccb0239c1238fef7847163550a532fb9ff0dc7578ada0ea14e38",
+      "pyproject.toml": "5787c735843ae9253c855e84e8e748171c98f5987a1c42ddcdb57cfe49237e56",
+      "scripts/check_ci_attribution_supervisor.py": "7c8b85d11761f71cd63ae66fb1647f63fd8fddab9f60094cafba068ec3652008",
+      "scripts/ci_attribution_supervisor.py": "4d3bf3cadfb7920745a5d38c07455554040c253084a6f1b90eb5aac646abf79d",
+      "scripts/source_reuse_experiment.py": "35540be02aed66e5388ad5f513ee8b6622a5b57b65b73b587422cb6e227a2954",
+      "tests/code_quality/test_phase18m_conformance_boundary.py": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be",
+      "tests/conftest.py": "3fa680e71214d3a8d64298b03eb08a3e2c1a0fcf30269480a1d033adb10f9317",
+      "tests/timing_plugin.py": "658a309a9f34a70eabf9ce11fe6ecd093473ee13b36a8ccef13fa351c483c2fc",
+      "uv.lock": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b"
+    },
+    "common_sha256": "2635cb385d84f552d85422045103e7d0d7b62dfd585a700dfbdcd54c8a362125",
+    "contract_trees_sha256": {
+      "base": "7a4f0dbd51aeffdd3cea01821235004d56ef4a5996158514f1954b821c760a78",
+      "head": "7a4f0dbd51aeffdd3cea01821235004d56ef4a5996158514f1954b821c760a78"
+    },
+    "family": "external_contract_source_reuse",
+    "head_input_digest": "1e2e39361ec1981d5d9fd9225db71b1c2f08866004e83f71ac907d3e5734df60",
+    "inventories_sha256": {
+      "base": "6f1c8c7ebeda7f08f1a443a7d7d3472de9f6b9a4608c290ad76990aa2df57b24",
+      "head": "eb8ffb1f49e374d07993151fdaf16d0d0c3cf0f5642d940ce3a9570616b1ee80"
+    },
+    "schema": "tool-input-content-v1"
+  },
+  "policy": "rules-engine-performance-v3",
+  "workload_id": "external-contract-orphan-write-independent-check-v1"
+}
