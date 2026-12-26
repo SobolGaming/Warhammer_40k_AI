@@ -84,6 +84,13 @@ def validate_pending_battlefield_request_consistency(
     event_records: tuple[EventRecord, ...],
     stratagem_cost_modifier_registry: StratagemCostModifierRegistry | None,
 ) -> None:
+    from warhammer40k_core.engine.attack_ability_source_retention import (
+        validate_attack_source_inventory,
+    )
+
+    validate_attack_source_inventory(
+        state=state, records=event_records, pending_request=pending_request
+    )
     validate_pending_rapid_ingress_authority(
         state=state,
         pending_request=pending_request,

@@ -92,6 +92,9 @@ from tests.shared.category_migration.return_on_death import (
     return_on_death_module,
 )
 
+from warhammer40k_core.engine.return_placement_legality import return_space
+from warhammer40k_core.geometry.return_placement_proof import closer_return_exists
+
 
 def test_return_on_death_success_requests_placement_and_rejects_invalid_submission() -> None:
     state = _battle_state_with_destroyed_beta_unit()
@@ -230,7 +233,7 @@ def test_return_on_death_rejects_far_placement_when_illegal_anchor_has_closer_ca
         ruleset_descriptor=descriptor,
         owner_player_id=pending.owner_player_id,
     )
-    closest = return_on_death_module._nearest_legal_destroyed_anchor_candidate(  # pyright: ignore[reportPrivateUsage]
+    space = return_space(
         state=state,
         anchor=anchor,
         ruleset_descriptor=descriptor,
@@ -241,8 +244,11 @@ def test_return_on_death_rejects_far_placement_when_illegal_anchor_has_closer_ca
         placement=far_placement,
         model_instance_id=anchor.model_instance_id,
     )
-    assert closest is not None
-    assert closest.pose.distance_2d_to(anchor.pose) < far_anchor.pose.distance_2d_to(anchor.pose)
+    assert closer_return_exists(
+        space,
+        distance=far_anchor.pose.distance_3d_to(anchor.pose),
+        tolerance=return_on_death_module.RETURN_ON_DEATH_CLOSEST_PLACEMENT_TOLERANCE_INCHES,
+    )
     state.record_pending_return_on_death(pending)
     request = build_return_on_death_placement_request(state=state, pending=pending)
     result = _placement_result(request=request, placement=far_placement)

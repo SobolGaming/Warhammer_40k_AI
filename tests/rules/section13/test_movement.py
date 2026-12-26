@@ -70,9 +70,7 @@ def test_r2_physical_endpoint_cannot_borrow_sibling_keyword(
     physical: str,
     borrowed: str,
 ) -> None:
-    from warhammer40k_core.engine.emergency_disembark_placement import (
-        _setup_terrain,  # pyright: ignore[reportPrivateUsage]
-    )
+    from warhammer40k_core.engine.endpoint_placement import setup_terrain_for_model
 
     unit, bound, terrain = _r2_bound_endpoint(
         section13_definitions,
@@ -95,7 +93,7 @@ def test_r2_physical_endpoint_cannot_borrow_sibling_keyword(
         placement_label="physical endpoint",
     )
     assert setup is not None
-    assert not _setup_terrain(
+    assert not setup_terrain_for_model(
         terrain,
         unit.own_models[0],
         RulesetDescriptor.warhammer_40000_eleventh(),
@@ -111,9 +109,7 @@ def test_r2_physical_source_keyword_survives_classification(
     kind: TerrainFeatureKind,
     physical: str,
 ) -> None:
-    from warhammer40k_core.engine.emergency_disembark_placement import (
-        _setup_terrain,  # pyright: ignore[reportPrivateUsage]
-    )
+    from warhammer40k_core.engine.endpoint_placement import setup_terrain_for_model
 
     unit, bound, terrain = _r2_bound_endpoint(
         section13_definitions,
@@ -128,7 +124,7 @@ def test_r2_physical_source_keyword_survives_classification(
     )
     assert classified.upper_floor_allowed_keywords == narrowed.upper_floor_allowed_keywords
     assert bound.validate().is_valid, bound.validate().to_payload()
-    assert _setup_terrain(
+    assert setup_terrain_for_model(
         terrain,
         unit.own_models[0],
         RulesetDescriptor.warhammer_40000_eleventh(),

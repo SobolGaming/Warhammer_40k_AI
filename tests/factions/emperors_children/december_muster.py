@@ -306,3 +306,68 @@ def rapid_transport_config(
     if not focused:
         assert roster.declared_total_points == 1990
     return _mission_config(RAPID_LAYOUT, catalog, geometries, (roster, roster), "rapid-transport")
+
+
+def unholy_fortune_config() -> GameConfig:
+    """One December Coterie bearer with its actual attached bodyguard and a Peerless Prince."""
+    from warhammer40k_core.core.detachment import DetachmentDefinition, EnhancementDefinition
+    from warhammer40k_core.engine.army_mustering import WarlordSelection
+
+    base_catalog, geometry = december.roster_catalog("court-of-slaughter")
+    catalog = additional.detachment_catalog(base_catalog)
+    base = player_army_list_from_json_bytes(december.roster_bytes("court-of-slaughter"))
+    faction = december.source_package().faction_by_id(FACTION)
+    (det,) = (d for d in faction.detachments if d.detachment_id == "coterie-of-the-conceited")
+    (pledge,) = (e for e in det.enhancements if e.enhancement_id == "pledge-of-unholy-fortune")
+    assert pledge.points == 30
+    # The registered runtime uses the stable rule ID. Pricing and assignment retain the MFM source.
+    enhancement = EnhancementDefinition(
+        enhancement_id="000010014005",
+        name=pledge.name,
+        points=pledge.points,
+        source_id=pledge.source_id,
+        target_required_faction_keywords=("EMPEROR'S CHILDREN",),
+    )
+    detachment = DetachmentDefinition(
+        detachment_id=det.detachment_id,
+        canonical_detachment_id=det.detachment_id,
+        name=det.name,
+        faction_id=FACTION,
+        detachment_point_cost=det.detachment_point_cost,
+        force_disposition_ids=det.allowed_force_disposition_ids,
+        source_ids=(det.source_id,),
+        enhancement_ids=(enhancement.enhancement_id,),
+    )
+    catalog = replace(
+        catalog,
+        catalog_id="december-ec-unholy-fortune",
+        detachments=(*catalog.detachments, detachment),
+        enhancements=(*catalog.enhancements, enhancement),
+    )
+    bare = _bare_units(base, catalog)
+    lord, guard, prince = "lord-kakophonist-1", "noise-marines-1", "daemon-prince-of-slaanesh"
+    (pair,) = (a for a in base.attachment_declarations if a.source_unit_selection_id == lord)
+    assert pair.bodyguard_unit_selection_id == guard
+
+    def roster(detachment_id: str, leader: str, *, attached: bool) -> PlayerArmyList:
+        profile = bare[leader].selection.model_profile_selections[0]
+        return _candidate(
+            replace(
+                base,
+                warlord_selection=WarlordSelection(
+                    profile.model_profile_id, 1, leader, f"player-army-list:{detachment_id}:warlord"
+                ),
+            ),
+            catalog,
+            detachment_id,
+            "priority-assets",
+            {k: bare[k] for k in ((lord, guard) if attached else (prince,))},
+            (pair,) if attached else (),
+            ((lord, enhancement.enhancement_id),) if attached else (),
+        )
+
+    rosters = (
+        roster(detachment.detachment_id, lord, attached=True),
+        roster(additional.PEERLESS, prince, attached=False),
+    )
+    return _mission_config(PEERLESS_LAYOUT, catalog, geometry, rosters, "pledge")

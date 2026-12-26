@@ -1,4 +1,4 @@
-"""Bearer-scoped replacement of an attack die, limited to once per player turn."""
+"""Bearer-scoped replacement of an attack die, with source-specific ownership and frequency."""
 
 from __future__ import annotations
 
@@ -27,6 +27,7 @@ from warhammer40k_core.engine.timing_windows import (
 )
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.army_mustering import ArmyDefinition
     from warhammer40k_core.engine.game_state import GameState
 
 _ENHANCEMENT_CONTEXT_KEY = "enhancement_override"
@@ -36,14 +37,22 @@ _identify = IdentifierValidator(GameLifecycleError)
 
 @dataclass(frozen=True, slots=True)
 class EnhancementDiceOverrideBinding:
-    enhancement_id: str
+    enhancement_id: str | None
     source_rule_id: str
     label: str
     roll_types: tuple[str, ...]
     replacement_value: int
+    datasheet_id: str | None = None
+    ability_id: str | None = None
 
     def __post_init__(self) -> None:
-        _identify("enhancement_id", self.enhancement_id)
+        if self.enhancement_id is None:
+            _identify("datasheet_id", self.datasheet_id)
+            _identify("ability_id", self.ability_id)
+        else:
+            _identify("enhancement_id", self.enhancement_id)
+            if self.datasheet_id is not None or self.ability_id is not None:
+                raise GameLifecycleError("An attack die replacement must have one source kind.")
         _identify("source_rule_id", self.source_rule_id)
         if (
             type(self.roll_types) is not tuple
@@ -54,6 +63,42 @@ class EnhancementDiceOverrideBinding:
             or not 1 <= self.replacement_value <= 6
         ):
             raise GameLifecycleError("Invalid enhancement dice replacement binding.")
+
+    def bearers(self, army: ArmyDefinition, rolling_model: JsonValue) -> tuple[str, ...]:
+        if self.enhancement_id is not None:
+            return assigned_enhancement_bearer_model_ids(army, enhancement_id=self.enhancement_id)
+        return tuple(
+            model.model_instance_id
+            for unit in army.units
+            if unit.datasheet_id == self.datasheet_id
+            and any(
+                a.ability_id == self.ability_id and a.source_id == self.source_rule_id
+                for a in unit.datasheet_abilities
+            )
+            for model in unit.own_models
+            if model.model_instance_id == rolling_model
+        )
+
+    def owner_fields(self) -> dict[str, JsonValue]:
+        if self.enhancement_id is not None:
+            return {"enhancement_id": self.enhancement_id}
+        return {"datasheet_id": self.datasheet_id, "ability_id": self.ability_id}
+
+
+_DATASHEET_CONTEXT_KEY = "model_override"
+
+
+def _source_key(entitlement: dict[str, JsonValue]) -> str:
+    return _DATASHEET_CONTEXT_KEY if "datasheet_id" in entitlement else _ENHANCEMENT_CONTEXT_KEY
+
+
+def _usage_key(entitlement: dict[str, JsonValue]) -> tuple[object, ...]:
+    return (
+        entitlement["source_rule_id"],
+        entitlement["bearer_model_id"],
+        entitlement["battle_round"],
+        entitlement["turn_player_id"] if "enhancement_id" in entitlement else None,
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -82,7 +127,9 @@ def is_enhancement_dice_override_request(request: DecisionRequest) -> bool:
     return (
         request.decision_type == DICE_RESULT_OVERRIDE_DECISION_TYPE
         and isinstance(request.payload, dict)
-        and _ENHANCEMENT_CONTEXT_KEY in request.payload
+        and (
+            _ENHANCEMENT_CONTEXT_KEY in request.payload or _DATASHEET_CONTEXT_KEY in request.payload
+        )
     )
 
 
@@ -109,10 +156,9 @@ def enhancement_dice_override_request(
     if occurrence.roll.original_result.spec.actor_id != view.owner_player_id:
         return None
     army = state.army_definition_for_player(view.owner_player_id)
-    if army is None or rules_unit_is_battle_shocked(
-        state=state, unit_instance_id=view.unit_instance_id
-    ):
+    if army is None:
         return None
+    shocked = rules_unit_is_battle_shocked(state=state, unit_instance_id=view.unit_instance_id)
     owner_model_ids = {model.model_instance_id for model in view.alive_models()}
     if occurrence.model_id not in owner_model_ids or state.battlefield_state is None:
         return None
@@ -122,9 +168,8 @@ def enhancement_dice_override_request(
         for binding in bindings
         if occurrence.roll_type in binding.roll_types
         and occurrence.roll.current_total != binding.replacement_value
-        for model_id in assigned_enhancement_bearer_model_ids(
-            army, enhancement_id=binding.enhancement_id
-        )
+        and (binding.enhancement_id is None or not shocked)
+        for model_id in binding.bearers(army, occurrence.model_id)
         if model_id in owner_model_ids and model_id in placed
     )
     if not eligible:
@@ -133,7 +178,7 @@ def enhancement_dice_override_request(
         raise GameLifecycleError("Attack dice replacement has more than one enhancement bearer.")
     binding, model_id = eligible[0]
     entitlement: dict[str, JsonValue] = {
-        "enhancement_id": binding.enhancement_id,
+        **binding.owner_fields(),
         "source_rule_id": binding.source_rule_id,
         "bearer_model_id": model_id,
         "replacement_value": binding.replacement_value,
@@ -148,7 +193,7 @@ def enhancement_dice_override_request(
         and (
             prior.get("roll_id") == roll_id
             or (
-                prior.get(_ENHANCEMENT_CONTEXT_KEY) == entitlement
+                _usage_key(_request_data(record.request)[1]) == _usage_key(entitlement)
                 and record.result.selected_option_id == "use"
             )
         )
@@ -162,7 +207,7 @@ def enhancement_dice_override_request(
         payload={
             **occurrence.payload(),
             "roll_id": roll_id,
-            _ENHANCEMENT_CONTEXT_KEY: entitlement,
+            _source_key(entitlement): entitlement,
         },
         options=(
             DecisionOption("decline", f"Decline {binding.label}", {"action": "decline"}),
@@ -284,7 +329,7 @@ def _resolution_event(
     )
     return DICE_RESULT_OVERRIDE_EVENT_TYPE, {
         **common,
-        _ENHANCEMENT_CONTEXT_KEY: entitlement,
+        _source_key(entitlement): entitlement,
         "roll_type": context["roll_type"],
         "updated_roll_state": validate_json_value(updated.to_payload()),
     }
@@ -316,6 +361,7 @@ def validate_enhancement_dice_override_history(
 ) -> None:
     events = decisions.event_log.records
     used: set[tuple[object, ...]] = set()
+    offered: set[str] = set()
     for record in decisions.records:
         request, result = record.request, record.result
         if not is_enhancement_dice_override_request(request):
@@ -325,11 +371,10 @@ def validate_enhancement_dice_override_history(
         player = state.army_definition_for_player(actor)
         if player is None or not any(
             binding.source_rule_id == entitlement["source_rule_id"]
-            and binding.enhancement_id == entitlement["enhancement_id"]
+            and all(entitlement.get(k) == v for k, v in binding.owner_fields().items())
             and binding.replacement_value == entitlement["replacement_value"]
             and context["roll_type"] in binding.roll_types
-            and entitlement["bearer_model_id"]
-            in assigned_enhancement_bearer_model_ids(player, enhancement_id=binding.enhancement_id)
+            and entitlement["bearer_model_id"] in binding.bearers(player, context["model_id"])
             for binding in decisions.enhancement_dice_override_bindings
         ):
             raise GameLifecycleError("Recorded dice override has no enhancement entitlement.")
@@ -374,9 +419,14 @@ def validate_enhancement_dice_override_history(
             event_log=EventLog.from_payload([event.to_payload() for event in prefix_events])
         )
         roll_id = _identify("roll_id", context["roll_id"])
+        if _usage_key(entitlement) in used or roll_id in offered:
+            raise GameLifecycleError("Recorded replacement was already offered or spent.")
+        offered.add(roll_id)
         roll = latest_roll_state(decisions=prefix, roll_id=roll_id)
         if (
             validate_json_value(roll.to_payload()) != context["roll_state"]
+            or roll.result_override is not None
+            or roll.current_total == entitlement["replacement_value"]
             or roll.original_result.spec.actor_id != actor
             or not _physical_roll_matches_step(roll, context["roll_type"])
         ):
@@ -429,9 +479,7 @@ def validate_enhancement_dice_override_history(
             ):
                 raise GameLifecycleError("Unfinished enhancement override lost its owning attack.")
         if result.selected_option_id == "use":
-            if key in used:
-                raise GameLifecycleError("Enhancement dice override was used twice in one turn.")
-            used.add(key)
+            used.add(_usage_key(entitlement))
 
 
 def _historical_turn(state: GameState, events: tuple[EventRecord, ...]) -> tuple[int, str] | None:
@@ -485,8 +533,41 @@ def _physical_roll_matches_step(roll: DiceRollState, step: JsonValue) -> bool:
 
 def _request_data(request: DecisionRequest) -> tuple[dict[str, JsonValue], dict[str, JsonValue]]:
     context = request.payload
-    if not isinstance(context, dict) or not isinstance(
-        entitlement := context.get(_ENHANCEMENT_CONTEXT_KEY), dict
+    if not isinstance(context, dict):
+        raise GameLifecycleError("Attack dice override payload is invalid.")
+    keys = set(context) & {_ENHANCEMENT_CONTEXT_KEY, _DATASHEET_CONTEXT_KEY}
+    if len(keys) != 1:
+        raise GameLifecycleError("Attack dice override must have one source.")
+    key = keys.pop()
+    entitlement = context[key]
+    if not isinstance(entitlement, dict) or key != _source_key(entitlement):
+        raise GameLifecycleError("Attack dice override source kind is invalid.")
+    ids = {"ability_id", "datasheet_id"} if key == _DATASHEET_CONTEXT_KEY else {"enhancement_id"}
+    if (
+        set(entitlement)
+        != ids
+        | {
+            "bearer_model_id",
+            "source_rule_id",
+            "replacement_value",
+            "battle_round",
+            "turn_player_id",
+        }
+        or type(entitlement["battle_round"]) is not int
+        or type(entitlement["replacement_value"]) is not int
+        or set(context)
+        != {
+            key,
+            "roll_type",
+            "sequence_id",
+            "attack_context_id",
+            "unit_id",
+            "model_id",
+            "roll_state",
+            "roll_id",
+        }
     ):
-        raise GameLifecycleError("Enhancement dice override payload is invalid.")
+        raise GameLifecycleError("Attack die ownership fields drifted.")
+    for field in ids | {"source_rule_id", "bearer_model_id", "turn_player_id"}:
+        _identify(field, entitlement[field])
     return context, entitlement

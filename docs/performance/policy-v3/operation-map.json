@@ -289,6 +289,7 @@
         "@module",
         "_fluxmaster_ir",
         "_fluxmaster_rule_ir",
+        "altered_reality_binding",
         "select_fluxmaster_defences"
       ],
       "families": [
@@ -322,6 +323,8 @@
       ],
       "owners": [
         "@module",
+        "assert_aura_consumer",
+        "assert_selected_datasheet_binding",
         "december_config",
         "december_config_with_cavalry",
         "events",
@@ -362,11 +365,19 @@
         "_compact",
         "_defences",
         "_keep",
+        "_next_round_reality",
         "_only_object",
+        "_shoot_fluxmaster",
         "_source",
         "_verify_source",
+        "test_altered_reality_applies_to_the_attackers_die",
+        "test_altered_reality_offer_follows_physical_save",
         "test_fluxmaster_attached_stealth_gives_one_cover_adjustment",
-        "test_fluxmaster_defences_follow_attachment"
+        "test_fluxmaster_defences_expire_after_precision_kill",
+        "test_fluxmaster_defences_follow_attachment",
+        "test_fluxmaster_stock_attack_profiles_and_physical_replacement",
+        "test_unattached_fluxmaster_stealth_and_invulnerable_save_are_model_scoped",
+        "test_shocked_fluxmaster_can_still_replace_its_own_hit"
       ],
       "families": [],
       "mandatory": true,
@@ -379,7 +390,8 @@
       "owners": [
         "@module",
         "test_december_audits_bind_one_registered_catalog",
-        "test_december_owner_catalogs_keep_their_identity_and_isolate_berzerkers"
+        "test_december_owner_catalogs_keep_their_identity_and_isolate_berzerkers",
+        "test_stock_daemon_attachments_match_december_mfm"
       ],
       "families": [],
       "mandatory": true,
@@ -602,6 +614,8 @@
         "@module",
         "EnhancementDiceOverrideBinding",
         "EnhancementDiceOverrideBinding.__post_init__",
+        "EnhancementDiceOverrideBinding.bearers",
+        "EnhancementDiceOverrideBinding.owner_fields",
         "EnhancementDiceOverrideOccurrence",
         "EnhancementDiceOverrideOccurrence.payload",
         "_current_occurrence",
@@ -609,6 +623,8 @@
         "_physical_roll_matches_step",
         "_request_data",
         "_resolution_event",
+        "_source_key",
+        "_usage_key",
         "apply_enhancement_dice_override",
         "enhancement_dice_override_request",
         "enhancement_roll_owner_evidence",
@@ -1088,9 +1104,15 @@
         "PendingReturnOnDeath",
         "PendingReturnOnDeath.__post_init__",
         "PendingReturnOnDeathPayload",
+        "ReturnPlacementProofError",
         "ReturnRestoreWoundsMode",
+        "_assert_destroyed_position_anchor",
+        "_nearest_legal_destroyed_anchor_candidate",
+        "_parse_return_on_death_placement_submission",
+        "_placement_within_enemy_engagement_range",
         "_restore_returned_target",
         "_return_on_death_roll_spec",
+        "_validate_return_on_death_placement",
         "apply_return_on_death_placement_decision"
       ],
       "families": [
@@ -46107,6 +46129,9 @@
         "src/warhammer40k_core/engine/faction_content/runtime_evidence.py"
       ],
       "owners": [
+        "@module",
+        "RuntimeEvidenceProvider",
+        "_selected_descriptor_evidence",
         "active_runtime_evidence_inventory"
       ],
       "families": [
@@ -53632,7 +53657,8 @@
         "_descriptor",
         "_syphon",
         "runtime_contribution",
-        "_barrages"
+        "_barrages",
+        "binding"
       ],
       "families": [
         "dice",
@@ -53792,10 +53818,11 @@
       ],
       "owners": [
         "@module",
-        "_config",
+        "_assert_yellow_claws_after_decline",
         "_check_sullen_request",
-        "test_last_blue_removal_ends_sullen",
+        "_config",
         "test_december_blue_casualty_materializes_a_brimstone_after_shooting",
+        "test_last_blue_removal_ends_sullen",
         "test_materialized_brimstone_sharing_the_blue_profile_cannot_sustain_the_aura",
         "test_sullen_malevolence_leadership_at_the_battle_shock_boundary"
       ],
@@ -53831,7 +53858,8 @@
         "test_syllesske_delightful_agonies_returns_full_at_phase_end",
         "test_syllesske_failed_first_death_roll_stays_spent",
         "test_delightful_agonies_cannot_return_into_the_killers_engagement_range",
-        "test_syllesske_returns_only_outside_enemy_engagement_range"
+        "test_syllesske_returns_only_outside_enemy_engagement_range",
+        "_second_shooting_death"
       ],
       "families": [],
       "sensitive": false,
@@ -54150,7 +54178,10 @@
         "continuation",
         "_resume",
         "_route",
-        "_complete"
+        "_complete",
+        "Disruption.effect",
+        "Disruption.roll_spec",
+        "Disruption.validate_history"
       ],
       "families": [
         "visibility",
@@ -54533,6 +54564,7 @@
       ],
       "owners": [
         "@module",
+        "check_garden_departure",
         "check_garden_history",
         "check_warp_rifts"
       ],
@@ -55674,6 +55706,355 @@
         "download",
         "resolve",
         "unpack"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "retained-lifetime-attack-ability-source-retention": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_ability_source_retention.py"
+      ],
+      "owners": [
+        "_pending_mortal_source_deaths",
+        "validate_attack_source_inventory"
+      ],
+      "families": [
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "selected-descriptor-registration": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_descriptor_consumption.py"
+      ],
+      "owners": [
+        "@module",
+        "CatalogDescriptorConsumptionRecord",
+        "ReviewedDescriptorBinding",
+        "ReviewedDescriptorBinding.matches",
+        "catalog_descriptor_consumption_for",
+        "reviewed_descriptor_consumers"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "retained-lifetime-lifecycle-payload-consistency": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_payload_consistency.py"
+      ],
+      "owners": [
+        "validate_pending_battlefield_request_consistency"
+      ],
+      "families": [
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "selected-descriptor-owner": {
+      "paths": [
+        "src/warhammer40k_core/engine/ability_coverage.py"
+      ],
+      "owners": [
+        "ability_coverage_row_for_descriptor"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "selected-descriptor-daemons": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/descriptor_consumption.py"
+      ],
+      "owners": [
+        "@module",
+        "_reviewed_bindings",
+        "descriptor_consumption_records"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "retained-attack-source-construction": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_ability_source_retention.py"
+      ],
+      "owners": [
+        "@module",
+        "retain_attack_ability_source",
+        "_attack_source"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "optional-discount-authority-generic-rule-ability-registry": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_registry.py"
+      ],
+      "owners": [
+        "GenericRuleStratagemCostChoiceAbility",
+        "GenericRuleStratagemCostChoiceAbility.__post_init__"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "optional-discount-authority-optional-stratagem-discounts": {
+      "paths": [
+        "src/warhammer40k_core/engine/optional_stratagem_discounts.py"
+      ],
+      "owners": [
+        "_settled_discount_uses",
+        "validate_discount_history"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "optional-discount-authority-stratagem-cost-choice-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_cost_choice_hooks.py"
+      ],
+      "owners": [
+        "StratagemCostChoiceHookBinding",
+        "StratagemCostChoiceHookBinding.__post_init__"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-proof-identity-slimux": {
+      "paths": [
+        "tests/factions/chaos_daemons/slimux.py"
+      ],
+      "owners": [
+        "submit_group_discount"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "optional-discount-authority-test-pageant-discount-history": {
+      "paths": [
+        "tests/factions/emperors_children/integration/test_pageant_discount_history.py"
+      ],
+      "owners": [
+        "@module",
+        "test_pageant_use_requires_the_original_discount_choice"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "shooting-phase-start-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/shooting_phase_start_hooks.py"
+      ],
+      "owners": [
+        "ShootingPhaseStartHookBinding",
+        "ShootingPhaseStartHookBinding.__post_init__",
+        "ShootingPhaseStartHookRegistry.validate_history"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-v1008-physical-roll-controls": {
+      "paths": [
+        "tests/factions/chaos_daemons/altered_reality.py"
+      ],
+      "owners": [
+        "@module",
+        "check_opposing_save",
+        "check_round_frequency",
+        "check_shocked_bearer"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "ec-v1008-pledge-muster": {
+      "paths": [
+        "tests/factions/emperors_children/december_muster.py"
+      ],
+      "owners": [
+        "unholy_fortune_config"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "ec-v1008-pledge-turn-controls": {
+      "paths": [
+        "tests/factions/emperors_children/integration/test_unholy_fortune_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_fire",
+        "_shooting",
+        "_use",
+        "test_battle_shock_blocks_the_pledge_for_a_living_bearers_unit",
+        "test_pledge_reopens_for_a_bodyguard_save_in_the_same_round"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-v1008-horror-leaders": {
+      "paths": [
+        "tests/factions/chaos_daemons/horror_leaders.py"
+      ],
+      "owners": [
+        "@module",
+        "horror_roster"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-v1008-test-horror-leaders-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_horror_leaders_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_attack",
+        "_defend",
+        "test_horror_leader_window",
+        "test_reject_wrong_or_duplicate_horror_leader"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "first-death-setup-terrain": {
+      "paths": [
+        "src/warhammer40k_core/engine/endpoint_placement.py"
+      ],
+      "owners": [
+        "setup_terrain_for_model"
+      ],
+      "families": [
+        "fight",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "first-death-return-endpoint-legality": {
+      "paths": [
+        "src/warhammer40k_core/engine/return_placement_legality.py"
+      ],
+      "owners": [
+        "@module",
+        "model_endpoint_violation",
+        "return_space",
+        "validate_model_placement_endpoints",
+        "validate_returned_model_endpoints"
+      ],
+      "families": [
+        "fight",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-v1008-test-devastating-profiles-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_devastating_profiles_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_config",
+        "_resolve_shooting",
+        "test_native_devastating_wounds",
+        "test_printed_devastating_wounds"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-v1008-test-skarbrand-damaged-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_skarbrand_damaged_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_wounded",
+        "test_skarbrand_attacks",
+        "test_skarbrand_damage_uses_both_printed_profiles"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "return-placement-geometry-tests": {
+      "paths": [
+        "tests/rules/rules24/unit/test_return_placement_proof.py"
+      ],
+      "owners": [
+        "@module",
+        "_closer",
+        "_round",
+        "_space",
+        "test_body_measurement_and_rotation",
+        "test_continuous_exclusion_boundary",
+        "test_friendly_obstruction_and_exact_original_pose",
+        "test_solid_corner_and_side_match_physical_owner",
+        "test_solid_wall_blocks_the_radial_exit",
+        "test_support_plane_and_board_edge"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "return-placement-legacy-test-ownership": {
+      "paths": [
+        "tests/unit/test_return_on_death.py"
+      ],
+      "owners": [
+        "test_return_on_death_rejects_far_placement_when_illegal_anchor_has_closer_candidate"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "return-placement-terrain-keyword-authority": {
+      "paths": [
+        "tests/code_quality/test_d07_upper_floor_preservation.py"
+      ],
+      "owners": [
+        "test_d07_upper_floor_owners_do_not_re_normalize_catalog_keyword_identity"
       ],
       "families": [],
       "mandatory": true,

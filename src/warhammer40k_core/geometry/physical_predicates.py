@@ -15,7 +15,7 @@ from warhammer40k_core.geometry.exact_path import ExactDiskSweep
 from warhammer40k_core.geometry.model_body import ModelBodyPart
 from warhammer40k_core.geometry.placement_predicates import Footprint, PlacementPredicates, rational
 from warhammer40k_core.geometry.pose import GeometryError, Pose
-from warhammer40k_core.geometry.visibility_algebra import Formula, both, decide, term
+from warhammer40k_core.geometry.visibility_algebra import Formula, both, decide, either, term
 from warhammer40k_core.geometry.visibility_shapes import rational_rotation
 
 _OVERLAP_TOLERANCE = Fraction(1, 1_000_000_000)
@@ -37,6 +37,31 @@ def nonoverlapping(predicates: PlacementPredicates, first: Footprint, second: Fo
         second.support_at_most(nx, ny, b),
         ((second.x - first.x) * nx + (second.y - first.y) * ny).ge(a + b - _OVERLAP_TOLERANCE),
     )
+
+
+def separated_from_solid(
+    predicates: PlacementPredicates,
+    part: Footprint,
+    wall: Footprint,
+) -> Formula:
+    """Separate a returning prism from a fixed rectangular Solid wall."""
+    if wall.kind != "rectangle" or part.kind != "circle" or part.a <= _OVERLAP_TOLERANCE:
+        return nonoverlapping(predicates, part, wall)
+    u, v = wall.local(part.x, part.y)
+    radius2 = (part.a - _OVERLAP_TOLERANCE) ** 2
+    # Closest point on a side or corner, measured in the wall's coordinate frame.
+    regions: list[Formula] = []
+    for sx in (-1, 1):
+        dx = u * sx - wall.a
+        regions.append(both(dx.ge(0), (dx**2 * wall.determinant).ge(radius2)))
+        dy = v * sx - wall.b
+        regions.append(both(dy.ge(0), (dy**2 * wall.determinant).ge(radius2)))
+        for sy in (-1, 1):
+            dy = v * sy - wall.b
+            regions.append(
+                both(dx.ge(0), dy.ge(0), ((dx**2 + dy**2) * wall.determinant).ge(radius2))
+            )
+    return either(*regions)
 
 
 @lru_cache(maxsize=4096)

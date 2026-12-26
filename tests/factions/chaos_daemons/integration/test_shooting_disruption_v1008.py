@@ -1,5 +1,6 @@
 """Stock December opponent Shooting-start choices with a real enemy shooter."""
 
+from copy import deepcopy
 from dataclasses import replace
 
 import pytest
@@ -15,8 +16,9 @@ from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
     swallow_energy,
 )
+from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import UnitMusterSelection
-from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.geometry.pose import Pose
@@ -167,6 +169,22 @@ def test_opponent_shooting_disruption(changeling: bool, seed: str, face: int) ->
         if face != 6:
             (effect,) = effects
             assert effect.to_payload() == saved
+            # A legal shooter menu alone cannot establish the penalty on its future attacks.
+            restored = exact_restore(life)
+            assert restored.pending_decision_request() == pending
+            broken = deepcopy(restored.to_payload())
+            broken["state"]["persisting_effects"].remove(effect.to_payload())
+            with pytest.raises(GameLifecycleError, match="Shooting disruption effect inventory"):
+                GameLifecycle.from_payload(broken)
+            broken = deepcopy(restored.to_payload())
+            (receipt,) = (
+                e
+                for e in broken["decisions"]["event_log"]
+                if e["event_type"] == "shooting_disruption_resolved"
+            )
+            payload_object(receipt["payload"])["d6"] = 6
+            with pytest.raises(GameLifecycleError, match="Shooting disruption resolution"):
+                GameLifecycle.from_payload(broken)
     if face in (2, 5):
         grant = choose(session, target, result_id="attacker")
         assert grant.decision_type == "select_shooting_unit_grant"

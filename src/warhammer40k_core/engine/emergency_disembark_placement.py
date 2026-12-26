@@ -8,13 +8,13 @@ from fractions import Fraction
 from warhammer40k_core.core.objectives import ObjectiveMarker
 from warhammer40k_core.core.ruleset_descriptor import (
     RulesetDescriptor,
-    TerrainEndpointSupportPolicy,
 )
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldScenario,
     UnitPlacement,
     geometry_model_for_placement,
 )
+from warhammer40k_core.engine.endpoint_placement import setup_terrain_for_model
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
 from warhammer40k_core.engine.rules_units import RulesUnitView
@@ -26,7 +26,6 @@ from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 from warhammer40k_core.geometry.disembark_fit import base_fits_disembark_distance
 from warhammer40k_core.geometry.emergency_setup_proof import (
     EmergencySetupQuery,
-    SetupTerrain,
     emergency_setup_pose_exists,
     emergency_setup_pose_is_legal,
 )
@@ -122,7 +121,9 @@ class _PlacementContext:
             enemies=self.enemies,
             partners=partners,
             terrain=tuple(
-                _setup_terrain(feature, unit.own_model_by_id(passenger.model_id), self.ruleset)
+                setup_terrain_for_model(
+                    feature, unit.own_model_by_id(passenger.model_id), self.ruleset
+                )
                 for feature in self.terrain
             ),
             objective_disks=tuple(
@@ -151,32 +152,6 @@ class _PlacementContext:
             preferred_distance=None,
             required_neighbors=required_neighbors,
         )
-
-
-def _setup_terrain(
-    feature: TerrainFeatureDefinition,
-    model: ModelInstance,
-    ruleset: RulesetDescriptor,
-) -> SetupTerrain:
-    policy = ruleset.terrain_movement_policy.policy_for_feature_kind(
-        feature.feature_kind,
-        endpoint_classification=feature.classification if feature.floors else None,
-    )
-    allowed = policy.endpoint_support_policy is not TerrainEndpointSupportPolicy.NOT_ALLOWED_ON_TOP
-    return SetupTerrain(
-        feature=feature,
-        ground_allowed=allowed,
-        elevated_allowed=allowed
-        and policy.endpoint_support_policy
-        is not TerrainEndpointSupportPolicy.ALLOWED_ON_GROUND_FLOOR_ONLY
-        and (
-            not policy.ground_floor_only_unless_keyword
-            or bool(set(model.keywords).intersection(policy.upper_floor_allowed_keywords))
-        ),
-        no_overhang=policy.no_overhang_required,
-        ground_containment=policy.endpoint_support_policy
-        is TerrainEndpointSupportPolicy.ALLOWED_ON_TOP_WITH_NO_OVERHANG,
-    )
 
 
 def append_emergency_disembark_placement_violations(

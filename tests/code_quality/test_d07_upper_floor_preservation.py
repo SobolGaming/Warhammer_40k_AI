@@ -174,12 +174,12 @@ def test_d07_native_geometry_rejection_owner_is_unchanged() -> None:
 
 
 def test_d07_upper_floor_owners_do_not_re_normalize_catalog_keyword_identity() -> None:
-    owners = {
-        "endpoint_placement.py": "terrain_endpoint_placement_violation",
-        "model_movement_permission.py": "model_movement_terrain_context",
-        "emergency_disembark_placement.py": "_setup_terrain",
-    }
-    for name, function in owners.items():
+    owners = (
+        ("endpoint_placement.py", "terrain_endpoint_placement_violation"),
+        ("model_movement_permission.py", "model_movement_terrain_context"),
+        ("endpoint_placement.py", "setup_terrain_for_model"),
+    )
+    for name, function in owners:
         tree = ast.parse((ROOT / "src/warhammer40k_core/engine" / name).read_text())
         owner = next(
             node

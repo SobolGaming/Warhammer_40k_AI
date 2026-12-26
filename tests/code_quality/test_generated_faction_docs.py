@@ -411,7 +411,17 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "| [Detachment rules](#detachment-rules) | 13 | 0 | 0 |" in document
     assert "| [Enhancements](#enhancements) | 29 | 0 | 0 |" in document
     assert "| [Stratagems](#stratagems) | 46 | 0 | 0 |" in document
-    assert "| [Unit datasheets](#unit-datasheets) | 44 | 9 | 0 |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 48 | 5 | 0 |" in document
+    assert "Altered Reality can change one of its own" in visible
+    assert "Seed the Garden of Nurgle" in visible
+    assert "Beast Handler" in visible
+    assert "Heroic Intervention" in visible
+    assert "Delightful Agonies" in visible
+    assert "first destruction" in visible
+    assert "Formless Horror" in visible
+    assert "Mischief and Confusion" in visible
+    assert "Fluxmaster — Altered Reality" not in visible
+    assert "Horticulous Slimux — Seed the Garden of Nurgle" not in visible
     reviews = {r.datasheet_id: r for g in _chaos_daemons_datasheet_review_groups() for r in g.rows}
     beast = reviews["000001134"]
     assert "Grotesque Regeneration restores" in beast.supported_semantics
@@ -424,9 +434,13 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Rotigus" in nurgle[1]
     for allegiance, unit in (
         ("Nurgle", "Epidemius"),
+        ("Nurgle", "Horticulous Slimux"),
         ("Slaanesh", "Infernal Enrapturess"),
+        ("Slaanesh", "Syll'esske"),
         ("Nurgle", "Great Unclean One"),
         ("Tzeentch", "Changecaster"),
+        ("Tzeentch", "Fluxmaster"),
+        ("Tzeentch", "The Changeling"),
         ("Undivided", "Daemon Prince of Chaos"),
     ):
         (row,) = (g for g in groups if g[0].strip() == allegiance)
@@ -438,6 +452,17 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Daemonettes" in slaanesh[1]
     (tzeentch,) = (row for row in groups if row[0].strip() == "Tzeentch")
     assert "Exalted Flamer" in tzeentch[1]
+    assert set(tzeentch[2].strip().split("<br>")) == {"Blue Horrors", "The Blue Scribes"}
+    assert set(slaanesh[2].strip().split("<br>")) == {
+        "Contorted Epitome",
+        "Tormentbringer",
+    }
+    assert "closest legal position on a supported surface" in visible
+    assert "strike and sweep profiles" in visible
+    assert "focused Infernal Gaze" in visible
+    assert "can each lead Blue Horrors or Pink Horrors" in visible
+    assert "outside the shared roster catalog" in visible
+    assert nurgle[2].strip() == "Feculent Gnarlmaw"
     assert "follows v1008 over pack page 78" in visible
     assert "greater control at the end of a phase" in visible
     assert "catalog warning remains open" not in visible

@@ -621,6 +621,11 @@ def stratagem_cost_choice_hook_bindings(
                 StratagemCostChoiceHookBinding(
                     hook_id=descriptor.hook_id(source),
                     source_id=descriptor.source_rule_id,
+                    optional_discount_modifier_id=(
+                        None
+                        if descriptor.optional_discount_modifier_id_builder is None
+                        else descriptor.optional_discount_modifier_id_builder(source)
+                    ),
                     request_handler=stratagem_cost_choice_request_handler_for_descriptor(
                         source,
                         descriptor,

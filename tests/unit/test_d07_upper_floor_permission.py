@@ -8,8 +8,10 @@ from tests.d07_upper_floor_helpers import model_ownership_config, upper_floor_co
 
 from warhammer40k_core.core.ruleset_descriptor import TerrainFeatureKind
 from warhammer40k_core.engine.battlefield_state import ModelPlacement, geometry_model_for_placement
-from warhammer40k_core.engine.emergency_disembark_placement import _setup_terrain
-from warhammer40k_core.engine.endpoint_placement import terrain_endpoint_placement_violation
+from warhammer40k_core.engine.endpoint_placement import (
+    setup_terrain_for_model,
+    terrain_endpoint_placement_violation,
+)
 from warhammer40k_core.engine.model_movement_permission import model_movement_terrain_context
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.unit_factory import UnitFactory
@@ -54,7 +56,10 @@ def test_upper_floor_setup_and_movement_are_model_owned(keyword: str) -> None:
         placement_label="D07 setup",
     )
     assert (result is None) is permitted
-    assert _setup_terrain(feature, model, config.ruleset_descriptor).elevated_allowed is permitted
+    assert (
+        setup_terrain_for_model(feature, model, config.ruleset_descriptor).elevated_allowed
+        is permitted
+    )
     context = TerrainPathLegalityContext(
         moving_model=physical,
         witness=PathWitness.for_paths(((physical.model_id, (physical.pose, Pose.at(12, 13, 3))),)),

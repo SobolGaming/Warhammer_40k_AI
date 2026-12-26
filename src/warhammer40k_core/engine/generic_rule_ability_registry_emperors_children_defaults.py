@@ -50,6 +50,7 @@ def emperors_children_court_of_the_phoenician_stratagem_cost_choice_abilities() 
 ]:
     return (
         GenericRuleStratagemCostChoiceAbility(
+            optional_discount_modifier_id_builder=_master_of_the_pageant_cost_modifier_id,
             ability_id=court_ir.MASTER_OF_THE_PAGEANT_STRATAGEM_COST_REDUCTION_ABILITY,
             coverage_descriptor_id=court_ir.COURT_OF_THE_PHOENICIAN_DETACHMENT_RULE_DESCRIPTOR_ID,
             source_rule_id=_COURT_OF_THE_PHOENICIAN_RULE_SOURCE_ID,
