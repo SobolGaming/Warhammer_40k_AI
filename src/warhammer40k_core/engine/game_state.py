@@ -1589,6 +1589,11 @@ class GameState:
                 sort_values=True,
             )
         )
+        # Resolution retains the first-death record, even when the return roll fails.
+        if self.return_on_death_consumed_keys != sorted(
+            pending.consumed_key() for pending in self.pending_return_on_death
+        ):
+            raise GameLifecycleError("GameState return_on_death_consumed_keys drift.")
         self.secondary_mission_choices = _validate_secondary_choices(
             self.secondary_mission_choices,
             player_ids=self.player_ids,

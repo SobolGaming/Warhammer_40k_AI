@@ -21,7 +21,7 @@ from . import mfm_2026_12, shadow_legion_allies_v1008
 
 SORCERER_ID = "000000938"
 SOURCE_ID = "40k-app:v1008:chaos-space-marines:sorcerer"
-_DIGEST = "9eb976b914b4544cf312bfe1ebfe856bb9efcdc6bb7c3f923493a9c3936d8055"
+_DIGEST = "9c64e13623432493dd244b1828916d310bdcb2650da1a362d16304de0021c601"
 
 
 def _verified_bytes() -> bytes:

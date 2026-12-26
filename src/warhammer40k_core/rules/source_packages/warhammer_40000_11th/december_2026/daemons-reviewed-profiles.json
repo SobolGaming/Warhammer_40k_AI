@@ -700,6 +700,14 @@
                   "40k-app:v1008:chaos-daemons:changecaster",
                   "gw-11e-mfm-2026-12:faction:chaos-daemons:unit:units-changecaster:leader"
                 ]
+              },
+              {
+                "bodyguard_datasheet_id": "000002584",
+                "required_wargear_ids": [],
+                "source_ids": [
+                  "40k-app:v1008:chaos-daemons:changecaster",
+                  "gw-11e-mfm-2026-12:faction:chaos-daemons:unit:units-changecaster:leader"
+                ]
               }
             ]
           }
@@ -4204,6 +4212,14 @@
                   "40k-app:v1008:chaos-daemons:fluxmaster",
                   "gw-11e-mfm-2026-12:faction:chaos-daemons:unit:units-fluxmaster:leader"
                 ]
+              },
+              {
+                "bodyguard_datasheet_id": "000002584",
+                "required_wargear_ids": [],
+                "source_ids": [
+                  "40k-app:v1008:chaos-daemons:fluxmaster",
+                  "gw-11e-mfm-2026-12:faction:chaos-daemons:unit:units-fluxmaster:leader"
+                ]
               }
             ]
           }
@@ -5640,7 +5656,22 @@
           "wargear_id": "000001134:putrid-appendages",
           "weapon_profiles": [
             {
-              "abilities": [],
+              "abilities": [
+                {
+                  "ability_id": "devastating-wounds:mortal_wounds",
+                  "ability_kind": "devastating_wounds",
+                  "condition": null,
+                  "name": "Devastating Wounds",
+                  "parameters": [
+                    {
+                      "name": "effect",
+                      "value": "mortal_wounds"
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                }
+              ],
               "armor_penetration": {
                 "applied_modifier_ids": [],
                 "base": -1,
@@ -6996,6 +7027,138 @@
       "datasheet": {
         "abilities": [
           {
+            "ability_id": "000002584:daemonic-icon",
+            "effect_description": "Models in the bearer’s unit have a Leadership characteristic of 6+.",
+            "name": "Daemonic Icon",
+            "parameter_tokens": [],
+            "rule_ir_diagnostics": [],
+            "rule_ir_payload": {
+              "clauses": [
+                {
+                  "clause_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:daemonic-icon:clause:001",
+                  "conditions": [],
+                  "diagnostics": [],
+                  "duration": null,
+                  "effects": [
+                    {
+                      "kind": "set_characteristic",
+                      "parameters": [
+                        {
+                          "key": "characteristic",
+                          "value": "leadership"
+                        },
+                        {
+                          "key": "value",
+                          "value": "6+"
+                        }
+                      ],
+                      "source_span": {
+                        "end": 66,
+                        "start": 28,
+                        "text": "have a Leadership characteristic of 6+"
+                      }
+                    }
+                  ],
+                  "source_span": {
+                    "end": 67,
+                    "start": 0,
+                    "text": "Models in the bearer's unit have a Leadership characteristic of 6+."
+                  },
+                  "target": {
+                    "kind": "this_unit",
+                    "parameters": [],
+                    "source_span": {
+                      "end": 27,
+                      "start": 0,
+                      "text": "Models in the bearer's unit"
+                    }
+                  },
+                  "template_id": "phase17c:characteristic-set",
+                  "trigger": null,
+                  "unsupported_reason": null
+                }
+              ],
+              "diagnostics": [],
+              "ir_hash": "643ebc71845f660950294eafc00afa93910f5790de61efdc69ae388d7f1a533e",
+              "normalized_text": "Models in the bearer's unit have a Leadership characteristic of 6+.",
+              "parser_version": "phase17c-rule-parser-v4",
+              "rule_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:daemonic-icon",
+              "schema_version": "phase17c-rule-ir-v1",
+              "source_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:daemonic-icon"
+            },
+            "source_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:daemonic-icon",
+            "source_kind": "wargear",
+            "source_wargear_id": "000002584:daemonic-icon",
+            "support": "generic_rule_ir",
+            "timing_tags": []
+          },
+          {
+            "ability_id": "000002584:instrument-of-chaos",
+            "effect_description": "Add 1 to Charge rolls made for the bearer’s unit.",
+            "name": "Instrument of Chaos",
+            "parameter_tokens": [],
+            "rule_ir_diagnostics": [],
+            "rule_ir_payload": {
+              "clauses": [
+                {
+                  "clause_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:instrument-of-chaos:clause:001",
+                  "conditions": [],
+                  "diagnostics": [],
+                  "duration": null,
+                  "effects": [
+                    {
+                      "kind": "modify_dice_roll",
+                      "parameters": [
+                        {
+                          "key": "delta",
+                          "value": 1
+                        },
+                        {
+                          "key": "roll_type",
+                          "value": "charge"
+                        }
+                      ],
+                      "source_span": {
+                        "end": 21,
+                        "start": 0,
+                        "text": "Add 1 to Charge rolls"
+                      }
+                    }
+                  ],
+                  "source_span": {
+                    "end": 49,
+                    "start": 0,
+                    "text": "Add 1 to Charge rolls made for the bearer's unit."
+                  },
+                  "target": {
+                    "kind": "this_unit",
+                    "parameters": [],
+                    "source_span": {
+                      "end": 48,
+                      "start": 22,
+                      "text": "made for the bearer's unit"
+                    }
+                  },
+                  "template_id": "phase17c:dice-roll-modifier",
+                  "trigger": null,
+                  "unsupported_reason": null
+                }
+              ],
+              "diagnostics": [],
+              "ir_hash": "4bec1c38d31acc0dc9348ca3bfa28f6a1bd1baca88d807d4c5cf2f0b4b85f8ac",
+              "normalized_text": "Add 1 to Charge rolls made for the bearer's unit.",
+              "parser_version": "phase17c-rule-parser-v4",
+              "rule_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:instrument-of-chaos",
+              "schema_version": "phase17c-rule-ir-v1",
+              "source_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:instrument-of-chaos"
+            },
+            "source_id": "40k-app:v1008:chaos-daemons:pink-horrors:000002584:instrument-of-chaos",
+            "source_kind": "wargear",
+            "source_wargear_id": "000002584:instrument-of-chaos",
+            "support": "generic_rule_ir",
+            "timing_tags": []
+          },
+          {
             "ability_id": "000008343",
             "effect_description": "Each time this unit makes an ingress move (20.04), if every model in this unit has this ability, it can be set up anywhere on the battlefield that is more than 8\" horizontally from all enemy units, even if that is within your opponent’s deployment zone.",
             "name": "Deep Strike",
@@ -7666,6 +7829,64 @@
         "wargear_options": [
           {
             "allowed_wargear_ids": [
+              "000002584:daemonic-icon"
+            ],
+            "conditions": [
+              {
+                "kind": "model_not_equipped_with",
+                "wargear_ids": [
+                  "000002584:instrument-of-chaos"
+                ]
+              }
+            ],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "add_wargear",
+                "model_count": 1,
+                "wargear_count": 1,
+                "wargear_id": "000002584:daemonic-icon"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "000002584:pink-horror",
+            "option_id": "000002584:daemonic-icon:option-2",
+            "source_ids": [
+              "40k-app:v1008:chaos-daemons:pink-horrors"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "000002584:instrument-of-chaos"
+            ],
+            "conditions": [
+              {
+                "kind": "model_not_equipped_with",
+                "wargear_ids": [
+                  "000002584:daemonic-icon"
+                ]
+              }
+            ],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "add_wargear",
+                "model_count": 1,
+                "wargear_count": 1,
+                "wargear_id": "000002584:instrument-of-chaos"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "000002584:pink-horror",
+            "option_id": "000002584:instrument-of-chaos:option-1",
+            "source_ids": [
+              "40k-app:v1008:chaos-daemons:pink-horrors"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
               "000002584:coruscating-pink-flames"
             ],
             "conditions": [],
@@ -7871,6 +8092,22 @@
       },
       "source_id": "faction-app:chaos-daemons:datasheet:pink-horrors",
       "wargear": [
+        {
+          "name": "Daemonic Icon",
+          "source_ids": [
+            "40k-app:v1008:chaos-daemons:pink-horrors"
+          ],
+          "wargear_id": "000002584:daemonic-icon",
+          "weapon_profiles": []
+        },
+        {
+          "name": "Instrument of Chaos",
+          "source_ids": [
+            "40k-app:v1008:chaos-daemons:pink-horrors"
+          ],
+          "wargear_id": "000002584:instrument-of-chaos",
+          "weapon_profiles": []
+        },
         {
           "name": "Coruscating Pink Flames",
           "source_ids": [

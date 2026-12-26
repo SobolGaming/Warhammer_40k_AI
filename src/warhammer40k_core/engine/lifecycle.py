@@ -1165,6 +1165,19 @@ class GameLifecycle:
             refreshed_bundle.battle_round_start_hook_registry.validate_history(
                 state=lifecycle._require_state(), decisions=lifecycle.decision_controller
             )
+            from warhammer40k_core.engine.optional_stratagem_discounts import (
+                validate_discount_history,
+            )
+
+            validate_discount_history(
+                state=lifecycle._require_state(),
+                decisions=lifecycle.decision_controller,
+                choices=refreshed_bundle.stratagem_cost_choice_hook_registry,
+                costs=refreshed_bundle.stratagem_cost_modifier_registry,
+            )
+            refreshed_bundle.shooting_phase_start_hook_registry.validate_history(
+                state=lifecycle._require_state(), decisions=lifecycle.decision_controller
+            )
             refreshed_bundle.turn_end_hook_registry.validate_history(
                 state=lifecycle._require_state(), decisions=lifecycle.decision_controller
             )

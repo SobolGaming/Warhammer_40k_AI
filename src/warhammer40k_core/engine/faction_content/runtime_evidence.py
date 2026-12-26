@@ -32,6 +32,7 @@ from warhammer40k_core.engine.catalog_datasheet_rule_support import (
 )
 from warhammer40k_core.engine.catalog_descriptor_consumption import (
     catalog_descriptor_registered_runtime_consumer_ids,
+    reviewed_descriptor_consumers,
 )
 from warhammer40k_core.engine.catalog_rule_consumption import (
     CATALOG_IR_NAMED_WEAPON_ABILITY_CHOICE_CONSUMER_ID,
@@ -67,6 +68,7 @@ class RuntimeEvidenceProvider(StrEnum):
     BATTLE_FORMATION_HOOK = "battle_formation_hook_ids"
     START_BATTLE_HOOK = "start_battle_hook_ids"
     BATTLE_ROUND_START_HOOK = "battle_round_start_hook_ids"
+    DATASHEET_DICE_OVERRIDE = "datasheet_dice_override"
     TURN_END_HOOK = "turn_end_hook_ids"
     COMMAND_PHASE_START_HOOK = "command_phase_start_hook_ids"
     FIGHT_PHASE_START_HOOK = "fight_phase_start_hook_ids"
@@ -122,6 +124,7 @@ _RUNTIME_EVIDENCE_SUMMARY_PROVIDERS: Final = tuple(
     for provider in RuntimeEvidenceProvider
     if provider
     not in {
+        RuntimeEvidenceProvider.DATASHEET_DICE_OVERRIDE,
         RuntimeEvidenceProvider.ENHANCEMENT_EFFECT_BINDING,
         RuntimeEvidenceProvider.EVENT_SUBSCRIPTION,
         RuntimeEvidenceProvider.EVENT_SOURCE_RULE,
@@ -212,6 +215,93 @@ class ActiveRuntimeEvidenceInventory:
         return frozenset(record for record in self.records if record.evidence_id == validated_id)
 
 
+def _selected_descriptor_evidence(
+    bundle: RuntimeContentBundle,
+) -> set[ActiveRuntimeEvidenceRecord]:
+    from warhammer40k_core.engine.runtime_modifiers import (
+        UnitCharacteristicModifierBinding,
+        WoundRollModifierBinding,
+    )
+    from warhammer40k_core.engine.turn_end_hooks import TurnEndHookBinding
+
+    records: set[ActiveRuntimeEvidenceRecord] = set()
+    modifiers = bundle.runtime_modifier_registry
+    active_modifiers: tuple[UnitCharacteristicModifierBinding | WoundRollModifierBinding, ...] = (
+        *modifiers.all_unit_characteristic_bindings(),
+        *modifiers.all_wound_roll_bindings(),
+    )
+    for descriptor in reviewed_descriptor_consumers():
+        reviewed = descriptor.reviewed
+        if reviewed is None or descriptor.runtime_consumer_ids != (descriptor.ability_id,):
+            raise GameLifecycleError("Reviewed descriptor requires one qualified consumer.")
+        if (
+            not any(item.source_id == reviewed.source_id for item in active_modifiers)
+            and not any(
+                item.source_id == reviewed.source_id
+                for item in bundle.turn_end_hook_registry.all_bindings()
+            )
+            and not any(
+                die.source_rule_id == reviewed.source_id
+                for die in bundle.enhancement_dice_override_bindings
+            )
+        ):
+            continue
+        binding = reviewed.binding()
+        if isinstance(binding, (UnitCharacteristicModifierBinding, WoundRollModifierBinding)):
+            matched = tuple(
+                mod
+                for mod in active_modifiers
+                if mod.modifier_id == descriptor.ability_id or mod.source_id == reviewed.source_id
+            )
+            if binding.modifier_id != descriptor.ability_id or matched != (binding,):
+                continue
+            source = binding.source_id
+            provider = (
+                RuntimeEvidenceProvider.UNIT_CHARACTERISTIC_MODIFIER
+                if isinstance(binding, UnitCharacteristicModifierBinding)
+                else RuntimeEvidenceProvider.WOUND_ROLL_MODIFIER
+            )
+        elif isinstance(binding, TurnEndHookBinding):
+            hooks = tuple(
+                item
+                for item in bundle.turn_end_hook_registry.all_bindings()
+                if item.hook_id == binding.hook_id or item.source_id == binding.source_id
+            )
+            if hooks != (binding,):
+                continue
+            source = binding.source_id
+            provider = RuntimeEvidenceProvider.TURN_END_HOOK
+        else:
+            if (
+                binding.enhancement_id is not None
+                or binding.datasheet_id != reviewed.datasheet_id
+                or binding.ability_id != descriptor.ability_id
+            ):
+                raise GameLifecycleError("Reviewed die replacement requires a datasheet owner.")
+            overrides = tuple(
+                item
+                for item in bundle.enhancement_dice_override_bindings
+                if item.source_rule_id == binding.source_rule_id
+                or (item.datasheet_id, item.ability_id)
+                == (binding.datasheet_id, binding.ability_id)
+            )
+            if overrides != (binding,):
+                continue
+            source = binding.source_rule_id
+            provider = RuntimeEvidenceProvider.DATASHEET_DICE_OVERRIDE
+        if source != reviewed.source_id:
+            raise GameLifecycleError("Reviewed descriptor binding source differs from its owner.")
+        records.add(
+            ActiveRuntimeEvidenceRecord(
+                evidence_id=descriptor.ability_id,
+                provider=provider,
+                owner_content_id=reviewed.datasheet_id,
+                source_id=source,
+            )
+        )
+    return records
+
+
 def active_runtime_evidence_inventory(
     bundle: RuntimeContentBundle,
 ) -> ActiveRuntimeEvidenceInventory:
@@ -220,6 +310,8 @@ def active_runtime_evidence_inventory(
     payload = cast(Mapping[str, JsonValue], bundle.to_summary_payload())
     records: set[ActiveRuntimeEvidenceRecord] = set()
     active_handler_ids: set[str] = set()
+    # A reviewed modifier's public ID alone cannot prove which handler was installed.
+    reviewed_ids = {record.ability_id for record in reviewed_descriptor_consumers()}
     for provider in _RUNTIME_EVIDENCE_SUMMARY_PROVIDERS:
         values = payload[provider.value]
         if not isinstance(values, list) or any(type(value) is not str for value in values):
@@ -229,6 +321,7 @@ def active_runtime_evidence_inventory(
         records.update(
             ActiveRuntimeEvidenceRecord(evidence_id=value, provider=provider)
             for value in typed_values
+            if value not in reviewed_ids
         )
 
     enhancement_bindings = bundle.enhancement_effect_registry.all_bindings()
@@ -280,6 +373,7 @@ def active_runtime_evidence_inventory(
         )
         for execution_id in active_execution_ids
     )
+    records.update(_selected_descriptor_evidence(bundle))
     return ActiveRuntimeEvidenceInventory.from_records(records)
 
 

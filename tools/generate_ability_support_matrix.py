@@ -4994,6 +4994,8 @@ def _chaos_daemons_support_markdown(
         "000001129:tally-of-pestilence",
         "000001132:infected-outbreak",
         "000001133:mischief-makers",
+        "000001464:altered-reality",
+        "000001466:seed-the-garden-of-nurgle",
         "000002582:relentless-carnage",
     }
     catalog, _ = mfm_2026_12.roster_catalog("monster-mash")
@@ -5021,6 +5023,13 @@ def _chaos_daemons_support_markdown(
     }
     reviews = _chaos_daemons_datasheet_review_groups()
     reviewed_ids = {row.datasheet_id for group in reviews for row in group.rows}
+    stock_ids = {sheet.datasheet_id for sheet in catalog.datasheets}
+    outside_stock = sorted(
+        row.datasheet
+        for group in reviews
+        for row in group.rows
+        if row.datasheet_id not in stock_ids
+    )
     allied_gaps = [
         f"- {sheet.name} \u2014 {', '.join(gaps[sheet.datasheet_id])}"
         for sheet in catalog.datasheets
@@ -5067,6 +5076,12 @@ def _chaos_daemons_support_markdown(
             "The simulator uses App data v1008 and December MFM v1.7. "
             "Earlier rule tests are historical evidence until repeated against this pack.",
             "",
+            f"The two December lists share {len(reviewed_ids & stock_ids)} Daemon profiles. "
+            "The ability totals also include separate component reviews. The following units "
+            "are outside the shared roster catalog and cannot be selected there.",
+            "",
+            ", ".join(outside_stock) + ".",
+            "",
             "## Playing the December lists",
             "",
             "- Cavalcade Shadow Bloodthirster (1,995 points) and Monster Mash (1,990 points) "
@@ -5081,8 +5096,13 @@ def _chaos_daemons_support_markdown(
             "A Doomsday bell kill can return a destroyed Plaguebearer even with Precision "
             "from Epic Challenge. A Bilesword kill cannot. The model uses a 130 mm base "
             "and the owner\u2019s provisional 105 mm height estimate.",
-            "- A Changecaster grants Sustained Hits 1 to ranged weapons while leading. "
+            "- The Changecaster and Fluxmaster can each lead Blue Horrors or Pink Horrors. "
+            "A bodyguard can have only one of these leaders. "
+            "The Changecaster grants Sustained Hits 1 to ranged weapons while leading. "
             "Storm of Mutating Sorcery requires the bearer to hit the selected Infantry unit.",
+            "- Pink Horrors can give one model a Daemonic Icon and a different model an "
+            "Instrument of Chaos. Each bearer grants its unit Leadership 6+ or +1 to Charge "
+            "rolls respectively. Split replacements inherit neither item.",
             "- Rotigus can select a visible enemy within 24 inches at Fight start. Virulent "
             "Blessing adds Damage at allocation for Nurgle Legiones Daemonica attackers.",
             "- Heights are representative. Skullmaster uses 68 mm and both Daemonette profiles "
@@ -5121,6 +5141,41 @@ def _chaos_daemons_support_markdown(
             "plaguebearers) follows v1008 over pack page 78. Plaguebearers secure a controlled "
             "marker in range at the end of their Command phase. They retain it on a tie and "
             "lose it only when the opponent has greater control at the end of a phase.",
+            "",
+            "The [Fluxmaster](https://www.40k.app/1008/factions/chaos-daemons/units/"
+            "fluxmaster) gives its unit Stealth and imposes a \u22121 penalty on melee Hit rolls "
+            "against that unit. Altered Reality can change one of its own Hit rolls, Wound "
+            "rolls or saving throws to an unmodified 6 once per battle round. Models it "
+            "leads cannot use that replacement.",
+            "",
+            "At the end of your Movement phase, if [Horticulous Slimux]"
+            "(https://www.40k.app/1008/factions/chaos-daemons/units/horticulous-slimux) "
+            "is within one Area Terrain feature, Seed the Garden of Nurgle puts that feature "
+            "in your Shadow of Chaos for the rest of the battle, even after Slimux leaves. "
+            "Beast Handler allows Charge rerolls while he leads a unit. Once per battle "
+            "his unit can use Heroic Intervention for 1 CP less, independently of another "
+            "unit's use in the same phase.",
+            "",
+            "While [Syll'Esske](https://www.40k.app/1008/factions/chaos-daemons/units/"
+            "syllesske) leads a unit, successful unmodified melee Wound rolls of 5+ "
+            "score Critical Wounds. Delightful Agonies triggers only on the first destruction. "
+            "At phase end a 2+ returns the model with full wounds outside enemy Engagement "
+            "Range. A failed roll also spends the ability. Use the original pose if legal, "
+            "otherwise choose the closest legal position on a supported surface.",
+            "",
+            "At 1\u20137 wounds Skarbrand adds two attacks to both the strike and sweep profiles "
+            "of Slaughter and Carnage. Bellow of Endless Fury is unaffected. Healing to eight "
+            "wounds ends the bonus. Putrid Appendages and the allied Sorcerer's focused "
+            "Infernal Gaze apply Devastating Wounds on Critical Wounds. The ordinary gaze "
+            "does not.",
+            "",
+            "[The Changeling](https://www.40k.app/1008/factions/chaos-daemons/units/"
+            "the-changeling) uses Formless Horror to make attackers test for Battle-shock "
+            "before selecting it as a target. Failure bars that attacker from targeting it for "
+            "the rest of the phase. At the start of the opponent's "
+            "Shooting phase, Mischief and Confusion requires a visible enemy within 12 inches "
+            "if one is available. A roll of 2 to 5 gives that unit a -1 Hit penalty for the "
+            "phase and a 6 prevents it from shooting.",
             "",
             *(
                 f"- {d.name} \u2014 {', '.join(gaps[d.datasheet_id])}"
@@ -5497,7 +5552,8 @@ def _chaos_daemons_khorne_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
             supported_semantics=(
                 "Deep Strike, Deadly Demise descriptor evidence, Murderlust Advance-and-Charge, "
                 "The Shadow of Chaos, Greater Daemon of Khorne Shadow aura, and Rage Embodied "
-                "melee Attacks aura are consumed."
+                "melee Attacks aura are consumed. Both Slaughter and Carnage profiles gain "
+                "two attacks at 1\u20137 wounds."
             ),
             semantics_needed="None.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
@@ -5651,23 +5707,24 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Fluxmaster",
             datasheet_id="000001464",
-            source_basis="PDF pages 46-47; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis="December App v1008, Fluxmaster, datasheet 000001464.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, The Shadow of Chaos, and led-unit hit modifier semantics are "
-                "structured paths."
+                "Deep Strike, The Shadow of Chaos, unit Stealth and the melee Hit penalty "
+                "apply. Altered Reality changes one of this model's Hit rolls, Wound rolls "
+                "or saving throws to an unmodified 6 once per battle round."
             ),
-            semantics_needed="Altered Reality dice-result substitution.",
+            semantics_needed="None.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
         DatasheetGroupReviewRow(
             datasheet="Kairos Fateweaver",
             datasheet_id="000001117",
-            source_basis="PDF pages 38-39; supersedes Wahapedia.",
+            source_basis="December App v1008, Kairos Fateweaver, datasheet 000001117.",
             ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, Deadly Demise D6, The Shadow of Chaos, and Greater Daemon of "
-                "Tzeentch Shadow aura, One Head Looks Forward Leadership-test CP gain, and "
+                "Deep Strike, Deadly Demise D6, The Shadow of Chaos, Greater Daemon of "
+                "Tzeentch Shadow aura, Strategic Commander, Tactical Leader and "
                 "One Head Looks Back non-cumulative Stratagem-cost increase are consumed."
             ),
             semantics_needed="None.",
@@ -5696,7 +5753,7 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Pink Horrors",
             datasheet_id="000002584",
-            source_basis="PDF pages 54-55; supersedes Wahapedia.",
+            source_basis="December App v1008, Pink Horrors, datasheet 000002584.",
             ir_coverage="All consumed",
             supported_semantics=(
                 "Deep Strike, The Shadow of Chaos, Daemonic Icon Leadership, and "
@@ -5733,15 +5790,13 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="The Changeling",
             datasheet_id="000001118",
-            source_basis="PDF pages 42-43; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis="December App v1008, The Changeling, datasheet 000001118.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, Lone Operative, Stealth, and The Shadow of Chaos are consumed."
+                "Deep Strike, Lone Operative, Stealth, The Shadow of Chaos, Formless Horror "
+                "before commitment and the Shooting-phase effects of Mischief and Confusion."
             ),
-            semantics_needed=(
-                "Formless Horror pre-target Battle-shock and target-denial trigger; Mischief "
-                "and Confusion random hit/no-shoot outcome."
-            ),
+            semantics_needed="None.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
     )
@@ -5756,7 +5811,8 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
             ir_coverage="All consumed",
             supported_semantics=(
                 'Deadly Demise 1, Deep Strike, Scouts 6", and The Shadow of Chaos are '
-                "known structured paths. Grotesque Regeneration restores the living model's "
+                "known structured paths. Putrid Appendages has Devastating Wounds. "
+                "Grotesque Regeneration restores the living model's "
                 "lost wounds at the end of each phase through shared catalog RuleIR."
             ),
             semantics_needed="None for the listed rules.",
@@ -5827,16 +5883,15 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
         DatasheetGroupReviewRow(
             datasheet="Horticulous Slimux",
             datasheet_id="000001466",
-            source_basis="PDF pages 76-77; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis="December App v1008, Horticulous Slimux, datasheet 000001466.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, The Shadow of Chaos, and Beast Handler charge reroll semantics "
-                "are structured paths."
+                "Deep Strike, The Shadow of Chaos, Beast Handler charge rerolls while leading "
+                "and the once-per-battle Heroic Intervention discount and extra use apply. "
+                "Seed the Garden of Nurgle extends Shadow to the area at Movement end "
+                "for the rest of the battle."
             ),
-            semantics_needed=(
-                "Heroic Intervention Stratagem cost and extra-use semantics; Seed the Garden "
-                "terrain Shadow extension."
-            ),
+            semantics_needed="None.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
         DatasheetGroupReviewRow(
@@ -5892,9 +5947,8 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
             source_basis="PDF pages 68-69; supersedes Wahapedia.",
             ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, Feel No Pain 5+, The Shadow of Chaos, and critical-hit-on-5+ "
-                "semantics, plus Feculent Despair Battle-shock modifier aura, are structured "
-                "paths."
+                "Deep Strike, Feel No Pain 5+, critical hits on a successful unmodified "
+                "5+ while leading and the Feculent Despair Battle-shock aura are structured."
             ),
             semantics_needed="None.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
@@ -6059,13 +6113,13 @@ def _chaos_daemons_slaanesh_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Syll'esske",
             datasheet_id="000001649",
-            source_basis="PDF pages 96-97; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis="December App v1008, Syll'Esske, datasheet 000001649.",
+            ir_coverage="All consumed",
             supported_semantics=(
-                "Deep Strike, The Shadow of Chaos, and Prince of Slaanesh critical wound "
-                "modifier semantics are structured paths."
+                "Deep Strike, The Shadow of Chaos, Prince of Slaanesh on successful melee "
+                "Wound rolls while leading, and the closest legal phase-end return on first death."
             ),
-            semantics_needed="Delightful Agonies destroyed-model resurrection.",
+            semantics_needed="None.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
         DatasheetGroupReviewRow(
