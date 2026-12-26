@@ -61,6 +61,7 @@ from warhammer40k_core.core.ruleset_descriptor import (
 )
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
 from warhammer40k_core.engine.phase import LifecycleStatusKind
 from warhammer40k_core.engine.phases.shooting_model import AvailableWeaponPayload
 
@@ -258,6 +259,8 @@ def terminal(
                 ),
             ),
         )
+        assert config.mission_setup is not None
+        policy = mission_scoring_policies_from_setup(config.mission_setup)
         session = LocalGameSession()
         session.start(config)
         status = session.advance_until_decision_or_terminal()
@@ -279,9 +282,15 @@ def terminal(
             else:
                 context = PlayerDecisionContext.from_view(view, choice_seed=7)
                 chosen = _terminal_progress_option_id(cast(dict[str, JsonValue], context.request))
-                # Prefix choices need ordinary commits, not two full lifecycle
-                # reconstructions and a discarded training row per decision.
-                before_checkpoint = session.to_persistence_payload()
+                # Only the final round of this compact game needs a predecessor snapshot.
+                # Never reuse an earlier checkpoint if automatic advancement skips that round.
+                state = session.lifecycle.state
+                assert state is not None
+                before_checkpoint = (
+                    session.to_persistence_payload()
+                    if state.battle_round >= policy.game_length_battle_rounds
+                    else None
+                )
                 status = session.submit_viewer_option(
                     viewer=ViewerContext.for_player(request.actor_id),
                     request_id=context.request["request_id"],
@@ -291,6 +300,7 @@ def terminal(
                 if status.status_kind is LifecycleStatusKind.ADVANCED:
                     status = session.advance_until_decision_or_terminal()
                 if status.status_kind is LifecycleStatusKind.TERMINAL:
+                    assert before_checkpoint is not None
                     return {
                         "before": before_checkpoint,
                         "after": session.to_persistence_payload(),
