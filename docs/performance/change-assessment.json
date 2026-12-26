@@ -42,11 +42,11 @@
       }
     },
     "docs/performance/current/quality-retry-e5a03bba-external_contract_source_reuse.json": {
-      "after_sha256": "b4e754549396bdd46c4123b5e8436cf9480a368994bb3f6ac85871ce255994e7",
+      "after_sha256": "5f401499d00a87f9b387562732fd2d77c79e2a0f13fcbd5d49c2bfbab0f4120c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b4e754549396bdd46c4123b5e8436cf9480a368994bb3f6ac85871ce255994e7",
+          "after": "5f401499d00a87f9b387562732fd2d77c79e2a0f13fcbd5d49c2bfbab0f4120c",
           "before": null
         }
       }
@@ -58,6 +58,16 @@
         "@document": {
           "after": "cad6d8af835681b91edf09c323c08e028d72fe00c08b3ebba75b00c9bde466e4",
           "before": "41a63b23aa04ea4aef5dd01a73d55475e06daeec7d2d6ea8bf6916735e982f9e"
+        }
+      }
+    },
+    "docs/performance/quality-retry-e5a03bba-external-contract.sha256": {
+      "after_sha256": "639431675b886efe28a6cd4ae51daad1377487deb9afbb82992df15786213583",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "639431675b886efe28a6cd4ae51daad1377487deb9afbb82992df15786213583",
+          "before": null
         }
       }
     },
@@ -116,6 +126,16 @@
         "test_quality_retry_verifies_bytes_before_lane_admission": {
           "after": "afb9f8f249d2e0a454c56247d5280b5f7b776ed176a2e796c4e3857e4e12f15d",
           "before": null
+        }
+      }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "8e8ded64260af198926521be0124550ad08ac5da46802ffd62c07e334e319a20",
+      "before_sha256": "39c11ad8da6800b80cb001d1873fab741dfe6f9aabe5318ad7c032aa24a0fb9d",
+      "owners": {
+        "registered_provenance_text": {
+          "after": "b0a2acc8967396d85c260466d061d0e407f9076813bad51fca12f08bbfa3e8d0",
+          "before": "01bd5346b0a3c0fa291c8cbc1bb6c026d8571c9456d27241483dd83a3366a4f2"
         }
       }
     }
@@ -188,6 +208,14 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "docs/performance/quality-retry-e5a03bba-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the complete reviewed external contract report before validating its historical source inventory.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "scripts/quality_artifacts.py": {
       "category": "measured_workload",
       "operations": [
@@ -211,6 +239,18 @@
       "operations": [],
       "rationale": "Check successful and mixed attempts plus invalid origin, upload, digest and sealed-file rejections.",
       "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "measured_workload",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Check the exact quality retry report and pin using the existing bounded historical input projection.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
       "source_obligation": null,
       "unchanged_work": null
     }

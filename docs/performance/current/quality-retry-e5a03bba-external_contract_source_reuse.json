@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2cb16b461a86537a5e90265792de79d948b1c5ccf5eab6a85339c15fe382a4f7",
     "samples": {
       "orphan-write-independent-check": [
-        90.09,
-        90.606,
-        90.275
+        90.758,
+        87.503,
+        86.862
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
@@ -55,14 +55,14 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2cb16b461a86537a5e90265792de79d948b1c5ccf5eab6a85339c15fe382a4f7",
     "samples": {
       "orphan-write-independent-check": [
-        90.059,
-        90.287,
-        90.204
+        89.776,
+        87.255,
+        87.037
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "head_input_digest": "1e2e39361ec1981d5d9fd9225db71b1c2f08866004e83f71ac907d3e5734df60",
+  "head_input_digest": "30efe4105be0c850c7f9459b30b353ee291ef074848d51383292b309238abebe",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2cb16b461a86537a5e90265792de79d948b1c5ccf5eab6a85339c15fe382a4f7",
   "historical_failures": [],
   "input_binding": {
@@ -89,10 +89,10 @@
       "head": "7a4f0dbd51aeffdd3cea01821235004d56ef4a5996158514f1954b821c760a78"
     },
     "family": "external_contract_source_reuse",
-    "head_input_digest": "1e2e39361ec1981d5d9fd9225db71b1c2f08866004e83f71ac907d3e5734df60",
+    "head_input_digest": "30efe4105be0c850c7f9459b30b353ee291ef074848d51383292b309238abebe",
     "inventories_sha256": {
       "base": "6f1c8c7ebeda7f08f1a443a7d7d3472de9f6b9a4608c290ad76990aa2df57b24",
-      "head": "eb8ffb1f49e374d07993151fdaf16d0d0c3cf0f5642d940ce3a9570616b1ee80"
+      "head": "84a57e0c736164c89a5df343df3b5a2a2986f597a620b2c67346f05be8590eff"
     },
     "schema": "tool-input-content-v1"
   },
