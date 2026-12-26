@@ -2,13 +2,31 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+import pytest
+
+from warhammer40k_core.adapters.capability_manifest_runtime import (
+    validate_selected_ability_runtime_evidence,
+)
+from warhammer40k_core.core.datasheet import CatalogAbilitySupport
 from warhammer40k_core.core.ruleset_descriptor import (
     RulesetDescriptor,
 )
+from warhammer40k_core.engine.ability_coverage import (
+    AbilityCoverageSupportStage,
+    ability_coverage_row_for_descriptor,
+)
 from warhammer40k_core.engine.event_log import EventRecord
+from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
+from warhammer40k_core.engine.faction_content.runtime_evidence import (
+    RuntimeEvidenceProvider,
+    active_runtime_evidence_inventory,
+)
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.player_army_list import (
     PlayerArmyList,
     army_muster_request_from_player_army_list,
@@ -76,3 +94,125 @@ def exact_restore(life: GameLifecycle) -> GameLifecycle:
     restored = GameLifecycle.from_payload(checkpoint)
     assert restored.to_payload() == checkpoint
     return restored
+
+
+def assert_aura_consumer(
+    config: GameConfig,
+    bundle: RuntimeContentBundle,
+    *,
+    datasheet_id: str,
+    source: str,
+    category: str,
+    provider: RuntimeEvidenceProvider,
+) -> None:
+    catalog = config.army_catalog
+    assert catalog is not None
+    sheet = catalog.datasheet_by_id(datasheet_id)
+    (ability,) = (a for a in sheet.abilities if a.source_id == source)
+    row = ability_coverage_row_for_descriptor(
+        catalog_id=catalog.catalog_id,
+        datasheet_id=datasheet_id,
+        datasheet_name=sheet.name,
+        ability=ability,
+    )
+    assert row.catalog_support is CatalogAbilitySupport.DESCRIPTOR_ONLY
+    assert row.support_stage is AbilityCoverageSupportStage.ENGINE_CONSUMED
+    assert row.semantic_categories == (category,)
+    assert row.runtime_consumer_ids == (ability.ability_id,)
+    registry = bundle.runtime_modifier_registry
+    if provider is RuntimeEvidenceProvider.UNIT_CHARACTERISTIC_MODIFIER:
+        changed = replace(
+            registry,
+            unit_characteristic_modifier_bindings=tuple(
+                replace(item, source_id=source + ":drift")
+                if item.modifier_id == ability.ability_id
+                else item
+                for item in registry.all_unit_characteristic_bindings()
+            ),
+        )
+    else:
+        assert provider is RuntimeEvidenceProvider.WOUND_ROLL_MODIFIER
+        changed = replace(
+            registry,
+            wound_roll_modifier_bindings=tuple(
+                replace(item, source_id=source + ":drift")
+                if item.modifier_id == ability.ability_id
+                else item
+                for item in registry.all_wound_roll_bindings()
+            ),
+        )
+    assert_selected_datasheet_binding(
+        config,
+        bundle,
+        datasheet_id=datasheet_id,
+        ability_id=ability.ability_id,
+        source=source,
+        provider=provider,
+        invalid=(replace(bundle, runtime_modifier_registry=changed),),
+        catalog_support=CatalogAbilitySupport.DESCRIPTOR_ONLY,
+    )
+
+
+def assert_selected_datasheet_binding(
+    config: GameConfig,
+    bundle: RuntimeContentBundle,
+    *,
+    datasheet_id: str,
+    ability_id: str,
+    source: str,
+    provider: RuntimeEvidenceProvider,
+    invalid: tuple[RuntimeContentBundle, ...],
+    catalog_support: CatalogAbilitySupport = CatalogAbilitySupport.UNSUPPORTED,
+) -> None:
+    catalog = config.army_catalog
+    assert catalog is not None
+    sheet = catalog.datasheet_by_id(datasheet_id)
+    (ability,) = (a for a in sheet.abilities if a.ability_id == ability_id)
+    assert ability.source_id == source
+    assert ability.support is catalog_support
+    row = ability_coverage_row_for_descriptor(
+        catalog_id=catalog.catalog_id,
+        datasheet_id=datasheet_id,
+        datasheet_name=sheet.name,
+        ability=ability,
+    )
+    assert row.support_stage is AbilityCoverageSupportStage.ENGINE_CONSUMED
+    assert row.catalog_support is catalog_support
+    assert row.runtime_consumer_ids == (ability_id,)
+    for changed in (
+        replace(ability, source_id=source + ":drift"),
+        replace(ability, effect_description=ability.effect_description + "!"),
+    ):
+        unverified = ability_coverage_row_for_descriptor(
+            catalog_id=catalog.catalog_id,
+            datasheet_id=datasheet_id,
+            datasheet_name=sheet.name,
+            ability=changed,
+        )
+        assert unverified.support_stage is not AbilityCoverageSupportStage.ENGINE_CONSUMED
+        assert not unverified.runtime_consumer_ids
+    with pytest.raises(GameLifecycleError, match="Descriptor consumer datasheet"):
+        ability_coverage_row_for_descriptor(
+            catalog_id=catalog.catalog_id,
+            datasheet_id="000001120",
+            datasheet_name="Lord of Change",
+            ability=ability,
+        )
+    expected = active_runtime_evidence_inventory(bundle)
+    (record,) = expected.records_for_evidence_id(ability_id)
+    assert (record.provider, record.source_id, record.owner_content_id) == (
+        provider,
+        source,
+        datasheet_id,
+    )
+    validate_selected_ability_runtime_evidence(
+        ability_rows=(row,), expected_active_evidence=expected, active_evidence=expected
+    )
+    assert invalid
+    for altered in invalid:
+        observed = active_runtime_evidence_inventory(altered)
+        assert not observed.records_for_evidence_id(ability_id)
+        with pytest.raises(GameLifecycleError, match="inactive runtime consumer evidence"):
+            validate_selected_ability_runtime_evidence(
+                ability_rows=(row,), expected_active_evidence=expected, active_evidence=observed
+            )

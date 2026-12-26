@@ -1,4 +1,4 @@
-"""Daemonettes, app v1008 and December pack pp. 106-107."""
+"""Daemonettes and Pink Horror bearer bonuses from the December v1008 profiles."""
 
 import pytest
 
@@ -16,17 +16,20 @@ from warhammer40k_core.engine.unit_abilities import unit_has_deep_strike, unit_h
 from warhammer40k_core.geometry.pose import Pose
 
 SHEET = "000001142"
+PINK = "000002584"
 ICON = "daemonic-icon"
 INSTRUMENT = "instrument-of-chaos"
 UNIT = "own:daemons"
 
 
-def _session(phase: BattlePhase, *, lost: str | None = None) -> LocalGameSession:
+def _session(
+    phase: BattlePhase, *, lost: str | None = None, sheet: str = SHEET
+) -> LocalGameSession:
     d = december_definitions()
     battle = scene(
         d,
         (
-            selection(d, SHEET, "daemons", equipment=(ICON, INSTRUMENT)),
+            selection(d, sheet, "daemons", equipment=(ICON, INSTRUMENT)),
             selection(d, "000002582", "spare"),
         ),
         (selection(d, "000001117", "target"),),
@@ -35,17 +38,27 @@ def _session(phase: BattlePhase, *, lost: str | None = None) -> LocalGameSession
     )
     unit = battle.units[UNIT]
     assert unit_has_deep_strike(unit)
-    assert unit_has_fights_first(unit)
+    assert unit_has_fights_first(unit) is (sheet == SHEET)
     assert not unit_has_fights_first(battle.units["foe:target"])
     assert len(unit.own_models) == 10
     bearers: dict[str, str] = {}
     for suffix in (ICON, INSTRUMENT):
-        (model,) = (m for m in unit.own_models if f"{SHEET}:{suffix}" in m.wargear_ids)
-        assert model.model_profile_id == f"{SHEET}:daemonettes"
+        (model,) = (m for m in unit.own_models if f"{sheet}:{suffix}" in m.wargear_ids)
+        assert model.model_profile_id == (
+            SHEET + ":daemonettes" if sheet == SHEET else PINK + ":pink-horror"
+        )
         bearers[suffix] = model.model_instance_id
     assert bearers[ICON] != bearers[INSTRUMENT]
-    assert all(f"{SHEET}:slashing-claws" in m.wargear_ids for m in unit.own_models)
-    locate(battle, UNIT, tuple(Pose.at(10 + i % 2 * 1.1, 10 + i // 2 * 1.1) for i in range(10)))
+    weapons = (
+        {SHEET + ":slashing-claws"}
+        if sheet == SHEET
+        else {PINK + ":pink-claws", PINK + ":coruscating-pink-flames"}
+    )
+    assert all(weapons.issubset(m.wargear_ids) for m in unit.own_models)
+    spacing = 1.1 if sheet == SHEET else 1.4
+    locate(
+        battle, UNIT, tuple(Pose.at(10 + i % 2 * spacing, 10 + i // 2 * spacing) for i in range(10))
+    )
     locate(battle, "own:spare", (Pose.at(38, 29),))
     locate(battle, "foe:target", (Pose.at(13 if phase == BattlePhase.FIGHT else 17, 10),))
     anchor(battle)
@@ -74,10 +87,13 @@ def _resume(session: LocalGameSession) -> LocalGameSession:
     return restored
 
 
+@pytest.mark.parametrize("sheet", [SHEET, PINK], ids=["daemonettes", "pink"])
 @pytest.mark.parametrize("lost", [ICON, INSTRUMENT])
 @pytest.mark.parametrize("phase", [BattlePhase.COMMAND, BattlePhase.CHARGE])
-def test_only_the_surviving_bearer_grants_its_bonus(phase: BattlePhase, lost: str) -> None:
-    session = _session(phase, lost=lost)
+def test_only_the_surviving_bearer_grants_its_bonus(
+    phase: BattlePhase, lost: str, sheet: str
+) -> None:
+    session = _session(phase, lost=lost, sheet=sheet)
     pending = begin(session)
     assert pending.actor_id == "owner"
     session = _resume(session)

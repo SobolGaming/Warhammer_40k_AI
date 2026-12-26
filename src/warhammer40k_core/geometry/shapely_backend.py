@@ -97,6 +97,24 @@ class _AffinityModule(Protocol):
     ) -> _Geometry: ...
 
 
+class _Exterior(Protocol):
+    @property
+    def coords(self) -> tuple[Point2D, ...]: ...
+
+
+class _PolygonFootprint(Protocol):
+    @property
+    def exterior(self) -> _Exterior: ...
+
+
+def footprint_vertices(footprint: FootprintGeometry) -> tuple[Point2D, ...]:
+    """Use the actual closed polygon of a base or terrain volume, without repeating its start."""
+    ring = tuple(cast(_PolygonFootprint, footprint).exterior.coords)
+    if len(ring) < 4 or ring[0] != ring[-1]:
+        raise GeometryError("A footprint requires a closed exterior ring.")
+    return ring[:-1]
+
+
 def footprint_for_base(base: BaseShape, pose: Pose) -> _Geometry:
     return _cached_base_footprint(_base_footprint_key(base, pose))
 

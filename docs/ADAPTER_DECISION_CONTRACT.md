@@ -2343,6 +2343,18 @@ Phase 12C source-backed Core Stratagems are adapter-visible through these handle
   state, marker set, fingerprint, and resource balance are revalidated before
   queue pop. Visible unit projections expose starting and remaining public unit
   resource counts; hidden-unit redaction also removes those counts.
+- The same finite `select_dice_result_override` decision also serves
+  bearer abilities. The existing `enhancement_override` branch retains its
+  assignment and player-turn checks. For a datasheet ability such as Altered
+  Reality, `model_override` identifies the datasheet, ability, source rule,
+  bearer, replacement value, round and active player. Only the owner of the
+  physical die may answer. The attack context binds the attacking model on
+  Hit and Wound rolls and the allocated defender on a save. Attachment does
+  not transfer this permission. The request exposes the current roll only.
+  Declining leaves later rolls eligible. Using the ability replaces this
+  result without another draw or a unit-resource spend, once per bearer and
+  source across both turns of the round. Restore checks the issued decision,
+  physical die, owner, turn history, replacement event and attack step.
 - `core:insane-bravery`: parameterized `submit_stratagem_target_proposal` for a unit pending a Battle-shock test that is not already Battle-shocked. The engine applies the shared friendly-Stratagem target restriction when deciding whether to emit the optional window and revalidates it before queue pop, CP spend, use recording, or auto-pass mutation. Accepted use records a persisting auto-pass effect and the Command phase resolves the Battle-shock test as passed without adapter-owned mutation. The source-backed once-per-battle restriction is unchanged.
 - `core:rapid-ingress`: parameterized target proposal for a friendly canonical rules unit currently in Strategic Reserves, excluding current model-owned `AIRCRAFT`, at the end of the opponent Movement phase in battle round 2 or later. Availability, finite options, target proposals, and pending placement preflight share authoritative eligibility. First-round use, excluded targets, and changed proposal timing contexts reject before queue pop, CP spend, or use accounting. Standalone restoration binds pending target/placement requests to their original decision event and accepted use provenance; a generic `from_start_of_battle` placement permission cannot waive Rapid Ingress eligibility. Accepted use spends CP and records the Stratagem use, then emits a `submit_placement_proposal` request using the existing placement proposal contract. The placement answer must also go through `GameLifecycle.submit_decision(...)`. When Rapid Ingress is offered from a Phase 12A reaction window, the reaction frame continues from the target proposal to the placement proposal and the parent resumes only after a valid placement resolves. Rule-invalid but well-formed placement proposals are recorded as rejected attempts and emit a fresh pending placement request for retry; stale, malformed, or wrong-context placement proposals are rejected before queue pop.
   Pending Rapid Ingress target restoration uses the same target-aware affordability
@@ -4393,15 +4405,25 @@ destroyed unit/model IDs, `placement_anchor: "destroyed_position"`,
 `placement_kind: "battlefield_set_up"`, and
 `restriction.not_within_engagement_range_of_enemy_units: true`.
 
-The submitted payload must preserve `submission_kind` and include an
-`attempted_placement` `UnitPlacement` for the destroyed model or destroyed unit.
-The engine validates the pending record, actor, target unit/model set,
-return-to-battlefield placement kind, destroyed-position anchor, as-close-as-possible
-proof when the destroyed position is inside enemy Engagement Range, and the
-not-within-enemy-Engagement-Range rule before restoring fixed remaining wounds or
-full-health models/units and placing them on the battlefield. Adapters must not restore
-wounds, alter removed-model state, choose dice results, or mutate battlefield placement
-locally.
+A submission contains exactly `submission_kind` and `attempted_placement`.
+The kind must match the request. The `UnitPlacement` and each child model must
+belong to the pending player's army and identify the required removed casualties.
+The engine validates the whole group against the current battlefield, including
+support, terrain, other models, the battlefield edge and enemy Engagement Range.
+
+Use the recorded pose whenever it remains legal. If blocked, minimize the
+three-dimensional displacement of the destroyed model's center across legal
+facings and support elevations. A legal proposal is too far if another legal
+setup is closer by more than 0.000001 inches. This tolerance does not change
+Engagement Range. For a group, a closer anchor with the other submitted models
+fixed proves the proposal too far. If excluding those models changes that
+conclusion and a joint placement cannot be proved, the engine reports
+`ReturnPlacementProofError` and leaves the request pending. An unresolved
+geometry query likewise leaves the request pending.
+
+After validation the engine restores the prescribed wounds and places the
+returning models. Adapters must not restore wounds, alter removed-model state,
+choose dice results or mutate battlefield placement locally.
 
 Malformed, stale, wrong-pending, wrong-actor, wrong-unit, wrong-model,
 placement-kind drift, pending-state drift, Engagement Range violations, and

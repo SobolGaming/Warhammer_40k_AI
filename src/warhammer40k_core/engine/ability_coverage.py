@@ -553,6 +553,13 @@ def ability_coverage_row_for_descriptor(
 ) -> AbilityCoverageRow:
     if type(ability) is not DatasheetAbilityDescriptor:
         raise GameLifecycleError("Ability coverage requires a DatasheetAbilityDescriptor.")
+    descriptor = catalog_descriptor_consumption_for(ability)
+    if (
+        descriptor is not None
+        and descriptor.reviewed is not None
+        and descriptor.reviewed.datasheet_id != datasheet_id
+    ):
+        raise GameLifecycleError("Descriptor consumer datasheet differs from its reviewed owner.")
     rule_ir = _rule_ir_for_ability(ability)
     consumer_ids = _runtime_consumer_ids(ability=ability, rule_ir=rule_ir)
     from warhammer40k_core.engine.native_gathering_cover_rules import (

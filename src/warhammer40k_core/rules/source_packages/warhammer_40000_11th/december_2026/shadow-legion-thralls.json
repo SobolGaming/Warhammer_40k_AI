@@ -567,7 +567,22 @@
           }
         },
         {
-          "abilities": [],
+          "abilities": [
+            {
+              "ability_id": "devastating-wounds:mortal_wounds",
+              "ability_kind": "devastating_wounds",
+              "condition": null,
+              "name": "Devastating Wounds",
+              "parameters": [
+                {
+                  "name": "effect",
+                  "value": "mortal_wounds"
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
           "armor_penetration": {
             "applied_modifier_ids": [],
             "base": -2,

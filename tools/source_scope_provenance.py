@@ -271,6 +271,9 @@ def registered_provenance_text(
         "docs/performance/current/quality-retry-e5a03bba-external_contract_source_reuse.json": (
             "docs/performance/quality-retry-e5a03bba-external-contract.sha256"
         ),
+        "docs/performance/current/shared-gameplay-6a127c1b-external_contract_source_reuse.json": (
+            "docs/performance/shared-gameplay-6a127c1b-external-contract.sha256"
+        ),
     }
     if relative in daemons_reports:
         pin = root / daemons_reports[relative]

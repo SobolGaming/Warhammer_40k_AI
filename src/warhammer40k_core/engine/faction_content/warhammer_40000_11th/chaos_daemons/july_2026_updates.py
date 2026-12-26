@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.engine.abilities import (
@@ -64,6 +65,9 @@ from .detachments.daemonic_incursion.rule import (
     DAEMONIC_INCURSION_DETACHMENT_ID,
     LEGIONES_DAEMONICA,
 )
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.enhancement_dice_overrides import EnhancementDiceOverrideBinding
 
 CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:july_2026_runtime_updates"
 FRIENDLY_UNIT_TARGET_POLICY_ID = "friendly_unit"
@@ -322,6 +326,28 @@ def _kairos_rule_ir(row: JulyChaosDaemonsRuntimeRow) -> RuleIR:
 _FLUXMASTER_PAGE = "40k-app:v1008:chaos-daemons:fluxmaster"
 
 
+def altered_reality_binding() -> EnhancementDiceOverrideBinding:
+    from warhammer40k_core.engine.enhancement_dice_overrides import EnhancementDiceOverrideBinding
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        chaos_daemons_admission_v1008,
+    )
+
+    reviewed, _ = chaos_daemons_admission_v1008.expanded_catalog()
+    sheet = reviewed.datasheet_by_id(FLUXMASTER_DATASHEET_ID)
+    (replacement,) = tuple(
+        a for a in sheet.abilities if a.ability_id == "000001464:altered-reality"
+    )
+    return EnhancementDiceOverrideBinding(
+        enhancement_id=None,
+        datasheet_id=sheet.datasheet_id,
+        ability_id=replacement.ability_id,
+        source_rule_id=replacement.source_id,
+        label=replacement.name,
+        roll_types=("hit", "wound", "save"),
+        replacement_value=6,
+    )
+
+
 def select_fluxmaster_defences(
     *,
     catalog: ArmyCatalog,
@@ -363,6 +389,33 @@ def select_fluxmaster_defences(
     ):
         raise GameLifecycleError("Fluxmaster requires its exact reviewed defence descriptor.")
 
+    (replacement,) = tuple(
+        a for a in expected.abilities if a.ability_id == "000001464:altered-reality"
+    )
+    if (
+        replacement.effect_description
+        != (
+            "Once per battle round, after a Hit roll, a Wound roll, or a saving throw is made "
+            "for this model, you can change the result of that roll to an unmodified 6."
+        )
+        or replacement.source_id != f"{_FLUXMASTER_PAGE}:{replacement.ability_id}"
+        or tuple(
+            a
+            for a in sheet.abilities
+            if a.ability_id == replacement.ability_id or a.source_id == replacement.source_id
+        )
+        != (replacement,)
+    ):
+        raise GameLifecycleError("Fluxmaster requires the reviewed die replacement source.")
+    if any(
+        binding.source_rule_id == replacement.source_id
+        or (binding.datasheet_id, binding.ability_id)
+        == (sheet.datasheet_id, replacement.ability_id)
+        for part in contributions
+        for binding in part.enhancement_dice_override_bindings
+    ):
+        raise GameLifecycleError("Fluxmaster die replacement already registered.")
+    override = altered_reality_binding()
     legacy = _fluxmaster_records()
     ir = _fluxmaster_ir(source_id=defence.source_id, text=defence.effect_description)
     records = {
@@ -398,6 +451,7 @@ def select_fluxmaster_defences(
     return tuple(
         replace(
             part,
+            enhancement_dice_override_bindings=(*part.enhancement_dice_override_bindings, override),
             ability_records=tuple(records.get(r.record_id, r) for r in part.ability_records),
         )
         if part.contribution_id == owner_id

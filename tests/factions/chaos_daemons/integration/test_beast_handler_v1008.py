@@ -187,6 +187,41 @@ def _next_intervention(original: LocalGameSession, leader: str, *, spent: bool) 
     assert prior
     assert all(u.battle_round == 1 for u in prior)
     assert sum(_SOURCE in u.command_point_modifier_source_ids for u in prior) == int(spent)
+    # Even coordinated state + emitted-use drift cannot erase the accepted
+    # discount, or turn a paid Intervention into a spent discount.
+    from copy import deepcopy
+
+    from tests.support.section02_consumers import payload_object
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    changed = deepcopy(session.lifecycle.to_payload())
+    assert changed["state"] is not None
+    (use_row,) = (
+        row for row in changed["state"]["stratagem_use_records"] if row["use_id"] == prior[0].use_id
+    )
+    (use_event,) = (
+        payload_object(item["payload"])
+        for item in changed["decisions"]["event_log"]
+        if item["event_type"] == "stratagem_used"
+        and payload_object(item["payload"])["use_id"] == prior[0].use_id
+    )
+    assert prior[0].stratagem_id == "heroic-intervention"
+    assert prior[0].target_binding.target_unit_instance_id == leader
+    assert use_event == use_row
+    assert "command_point_modifier_source_ids" in use_row
+    assert use_row["command_point_modifier_source_ids"] == ([_SOURCE] if spent else [])
+    use_row["command_point_modifier_source_ids"] = [] if spent else [_SOURCE]
+    use_event["command_point_modifier_source_ids"] = [] if spent else [_SOURCE]
+    with pytest.raises(GameLifecycleError, match="Optional discount modifier source drift"):
+        GameLifecycle.from_payload(changed)
+    if spent:
+        use_row["command_point_modifier_ids"] = []
+        use_event["command_point_modifier_ids"] = []
+        with pytest.raises(
+            GameLifecycleError, match="Optional discount choice and applied modifier disagree"
+        ):
+            GameLifecycle.from_payload(changed)
     for _ in range(48):
         current = begin(session)
         if (
@@ -369,6 +404,7 @@ def test_grotesque_regeneration_heals_the_attached_beast_after_enemy_shooting() 
 @pytest.mark.parametrize("budget", [1, 2])
 def test_beast_handler_attached_intervention_spends_last_cp_and_rerolls_charge(budget: int) -> None:
     """The discount targets the group while the whole-roll permission retains its leader."""
+    from tests.factions.chaos_daemons.slimux import submit_group_discount
     from tests.support.section15_fixtures import binding, request, submit
     from warhammer40k_core.adapters.access_control import ViewerContext
     from warhammer40k_core.engine.command_points import CommandPointSourceKind
@@ -482,8 +518,8 @@ def test_beast_handler_attached_intervention_spends_last_cp_and_rerolls_charge(b
     assert state.command_point_total("player-a") == budget
     assert not state.stratagem_use_records_for_player("player-a")
     exact_restore(life)
-    interrupt = choose(
-        session, "use_discount" if budget == 1 else "decline_discount", result_id="pay-group"
+    interrupt = submit_group_discount(
+        session, discount, option="use_discount" if budget == 1 else "decline_discount"
     )
     assert interrupt.decision_type == "select_charging_unit"
     assert interrupt.actor_id == "player-a"
@@ -1334,6 +1370,44 @@ def test_seed_the_garden_grants_shadow_to_the_slimux_area_at_movement_end(inside
         battle_phase=BattlePhase.MOVEMENT,
         turn_player_id="player-a",
     )
+    if inside:
+        from tests.factions.chaos_daemons.december_game import assert_selected_datasheet_binding
+        from warhammer40k_core.engine.faction_content.runtime_evidence import (
+            RuntimeEvidenceProvider,
+        )
+        from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+
+        ability = "000001466:seed-the-garden-of-nurgle"
+        source_id = "40k-app:v1008:chaos-daemons:horticulous-slimux:" + ability
+        bundle = runtime_content_bundle(life)
+        registry = bundle.turn_end_hook_registry
+        (hook,) = (h for h in registry.bindings if h.hook_id == source_id + ":area")
+        rest = tuple(h for h in registry.bindings if h != hook)
+        assert_selected_datasheet_binding(
+            config,
+            bundle,
+            datasheet_id="000001466",
+            ability_id=ability,
+            source=source_id,
+            provider=RuntimeEvidenceProvider.TURN_END_HOOK,
+            invalid=tuple(
+                replace(
+                    bundle,
+                    turn_end_hook_registry=replace(registry, bindings=changed),
+                    # Rebuild only this hook's derived event entry from the changed registry.
+                    hook_bindings_by_event={
+                        event: tuple(entry for entry in bindings if entry.binding != hook)
+                        for event, bindings in bundle.hook_bindings_by_event.items()
+                    },
+                )
+                for changed in (
+                    rest,
+                    (*rest, replace(hook, source_id=source_id + ":drift")),
+                    (*rest, replace(hook, trigger_kind=TimingTriggerKind.END_TURN)),
+                    (*rest, replace(hook, history_validator=None)),
+                )
+            ),
+        )
     state = life.state
     assert state is not None
     assert state.mission_setup is not None
@@ -1390,6 +1464,18 @@ def test_seed_the_garden_grants_shadow_to_the_slimux_area_at_movement_end(inside
         if a != area
     )
     check_garden_history(restored, other, inside, area.logical_terrain_area_id, alternative)
+
+    if inside:
+        from tests.factions.chaos_daemons.garden_authority import check_garden_departure
+
+        check_garden_departure(
+            session,
+            request,
+            source,
+            other,
+            units["belakor"].unit_instance_id,
+            area.logical_terrain_area_id,
+        )
 
 
 @pytest.mark.parametrize("clear", [False, True])

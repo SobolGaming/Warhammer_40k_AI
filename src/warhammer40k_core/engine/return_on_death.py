@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass, replace
 from enum import StrEnum
 from typing import TYPE_CHECKING, TypedDict, cast
@@ -9,6 +8,7 @@ from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.army_mustering import ArmyDefinition
+from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldPlacementKind,
     BattlefieldRuntimeState,
@@ -33,11 +33,17 @@ from warhammer40k_core.engine.movement_proposals import (
 )
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.return_placement_legality import (
+    model_endpoint_violation,
+    return_space,
     validate_returned_model_endpoints,
 )
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
-from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.engine.unit_ownership import UnitOwnershipError
+from warhammer40k_core.geometry.endpoint_support import model_has_endpoint_support
+from warhammer40k_core.geometry.pose import GeometryError
+from warhammer40k_core.geometry.return_placement_proof import closer_return_exists
+from warhammer40k_core.geometry.visibility_algebra import VisibilityComputationError
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.decision_controller import DecisionController
@@ -52,9 +58,10 @@ RETURN_ON_DEATH_FAILED_ROLL_EVENT_TYPE = "return_on_death_failed_roll"
 RETURN_ON_DEATH_SET_BACK_UP_REQUESTED_EVENT_TYPE = "return_on_death_set_back_up_requested"
 RETURN_ON_DEATH_SET_BACK_UP_COMPLETED_EVENT_TYPE = "return_on_death_set_back_up_completed"
 RETURN_ON_DEATH_CLOSEST_PLACEMENT_TOLERANCE_INCHES = 1e-6
-RETURN_ON_DEATH_CLOSEST_CANDIDATE_STEP_INCHES = 0.25
-RETURN_ON_DEATH_CLOSEST_CANDIDATE_STEPS = 32
-RETURN_ON_DEATH_CLOSEST_CANDIDATE_DIRECTIONS = 16
+
+
+class ReturnPlacementProofError(GameLifecycleError):
+    """Closest placement could not be decided."""
 
 
 class ReturnDestroyedTargetScope(StrEnum):
@@ -538,27 +545,30 @@ def _parse_return_on_death_placement_submission(
     if pending.owner_player_id != result.actor_id:
         raise GameLifecycleError("Return-on-death actor drift.")
     result_payload = _payload_object(result.payload)
-    if result_payload.get("submission_kind") == SUBMIT_RETURN_ON_DEATH_PLACEMENT_DECISION_TYPE:
-        attempted = result_payload.get("attempted_placement")
-        if not isinstance(attempted, dict):
-            raise GameLifecycleError("Return-on-death attempted_placement must be object.")
-        placement_payload = cast(
-            PlacementProposalPayloadPayload,
-            {
-                "proposal_request_id": request.request_id,
-                "proposal_kind": ProposalKind.REINFORCEMENT.value,
-                "unit_instance_id": pending.destroyed_unit_instance_id,
-                "placement_kind": BattlefieldPlacementKind.RETURN_TO_BATTLEFIELD.value,
-                "attempted_placement": attempted,
-            },
-        )
-    else:
-        placement_payload = cast(PlacementProposalPayloadPayload, result_payload)
-    submission = PlacementProposalPayload.from_payload(placement_payload)
-    if submission.unit_instance_id != pending.destroyed_unit_instance_id:
-        raise GameLifecycleError("Return-on-death placement unit drift.")
-    if submission.placement_kind is not BattlefieldPlacementKind.RETURN_TO_BATTLEFIELD:
-        raise GameLifecycleError("Return-on-death placement kind must return to battlefield.")
+    if (
+        set(result_payload) != {"submission_kind", "attempted_placement"}
+        or result_payload["submission_kind"] != SUBMIT_RETURN_ON_DEATH_PLACEMENT_DECISION_TYPE
+    ):
+        raise GameLifecycleError("Return-on-death submission shape or kind drift.")
+    attempted = result_payload["attempted_placement"]
+    if not isinstance(attempted, dict):
+        raise GameLifecycleError("Return-on-death attempted_placement must be object.")
+    placement_payload = cast(
+        PlacementProposalPayloadPayload,
+        {
+            "proposal_request_id": request.request_id,
+            "proposal_kind": ProposalKind.REINFORCEMENT.value,
+            "unit_instance_id": pending.destroyed_unit_instance_id,
+            "placement_kind": BattlefieldPlacementKind.RETURN_TO_BATTLEFIELD.value,
+            "attempted_placement": attempted,
+        },
+    )
+    try:
+        submission = PlacementProposalPayload.from_payload(placement_payload)
+    except (GeometryError, UnitOwnershipError) as exc:
+        raise GameLifecycleError("Malformed return-on-death model placement.") from exc
+    if submission.require_unit_placement().to_payload() != attempted:
+        raise GameLifecycleError("Return-on-death attempted placement schema drift.")
     _validate_return_on_death_placement(
         state=state,
         pending=pending,
@@ -581,6 +591,13 @@ def _validate_return_on_death_placement(
         raise GameLifecycleError("Return-on-death placement requires battlefield_state.")
     if placement.unit_instance_id != pending.destroyed_unit_instance_id:
         raise GameLifecycleError("Return-on-death placement unit drift.")
+    owner = state.army_definition_for_player(pending.owner_player_id)
+    if (
+        owner is None
+        or placement.player_id != pending.owner_player_id
+        or placement.army_id != owner.army_id
+    ):
+        raise GameLifecycleError("Return-on-death placement owner drift.")
     model_ids = {model.model_instance_id for model in placement.model_placements}
     if pending.target_scope is ReturnDestroyedTargetScope.DESTROYED_MODEL:
         if model_ids != {pending.destroyed_model_instance_id}:
@@ -590,17 +607,15 @@ def _validate_return_on_death_placement(
         expected_ids = {model.model_instance_id for model in unit.own_models}
         if model_ids != expected_ids:
             raise GameLifecycleError("Return-on-death unit placement must include all models.")
+    if not model_ids.issubset(state.battlefield_state.removed_model_ids) or any(
+        _model_by_id(state=state, model_instance_id=model_id).is_alive for model_id in model_ids
+    ):
+        raise GameLifecycleError("Return-on-death placement requires removed casualties.")
     validate_returned_model_endpoints(
         state=state,
         ruleset_descriptor=ruleset_descriptor,
         placements=placement.model_placements,
         placement_label="Return-on-death placement",
-    )
-    _assert_destroyed_position_anchor(
-        state=state,
-        pending=pending,
-        placement=placement,
-        ruleset_descriptor=ruleset_descriptor,
     )
     if pending.engagement_range_restriction:
         _assert_not_within_enemy_engagement_range(
@@ -609,6 +624,12 @@ def _validate_return_on_death_placement(
             ruleset_descriptor=ruleset_descriptor,
             owner_player_id=pending.owner_player_id,
         )
+    _assert_destroyed_position_anchor(
+        state=state,
+        pending=pending,
+        placement=placement,
+        ruleset_descriptor=ruleset_descriptor,
+    )
 
 
 def _assert_destroyed_position_anchor(
@@ -630,35 +651,78 @@ def _assert_destroyed_position_anchor(
         placement=placement,
         model_instance_id=anchor.model_instance_id,
     )
+    battlefield = state.battlefield_state
+    if battlefield is None:
+        raise GameLifecycleError("Return-on-death placement requires battlefield_state.")
+    for item in placement.model_placements:
+        if not model_has_endpoint_support(
+            geometry_model_for_placement(
+                model=_model_by_id(state=state, model_instance_id=item.model_instance_id),
+                placement=item,
+            ),
+            terrain=(),
+            features=battlefield.terrain_features,
+        ):
+            raise GameLifecycleError("Return-on-death placement has no supporting surface.")
     if attempted_anchor.pose == anchor.pose:
         return
-    if _model_placement_within_enemy_engagement_range(
+    space = return_space(
         state=state,
-        model_placement=anchor,
+        anchor=anchor,
         ruleset_descriptor=ruleset_descriptor,
         owner_player_id=pending.owner_player_id,
-    ):
-        nearest_legal = _nearest_legal_destroyed_anchor_candidate(
+    )
+    partners = tuple(
+        geometry_model_for_placement(
+            model=_model_by_id(state=state, model_instance_id=item.model_instance_id),
+            placement=item,
+        )
+        for item in placement.model_placements
+        if item.model_instance_id != anchor.model_instance_id
+    )
+    # A complete submitted group supplies a feasible witness whenever only
+    # its anchor needs to move. Never assume partners can be relocated.
+    fixed = replace(space, blockers=space.blockers + partners)
+    if (
+        model_has_endpoint_support(space.anchor, terrain=(), features=battlefield.terrain_features)
+        and model_endpoint_violation(
+            model=space.anchor,
+            scenario=battlefield_scenario_for_state(state=state),
+            blockers=fixed.blockers,
+            ruleset_descriptor=ruleset_descriptor,
+            placement_label="Return-on-death placement",
+        )
+        is None
+        and not _model_placement_within_enemy_engagement_range(
             state=state,
-            anchor=anchor,
+            model_placement=anchor,
             ruleset_descriptor=ruleset_descriptor,
             owner_player_id=pending.owner_player_id,
         )
-        if nearest_legal is None:
-            raise GameLifecycleError(
-                "Return-on-death closest legal placement proof is unavailable."
-            )
-        attempted_distance = attempted_anchor.pose.distance_2d_to(anchor.pose)
-        nearest_distance = nearest_legal.pose.distance_2d_to(anchor.pose)
+    ):
+        raise GameLifecycleError(
+            "Return-on-death placement must use destroyed position when legal."
+        )
+    distance = attempted_anchor.pose.distance_3d_to(anchor.pose)
+    tolerance = RETURN_ON_DEATH_CLOSEST_PLACEMENT_TOLERANCE_INCHES
+    try:
+        closer = closer_return_exists(fixed, distance=distance, tolerance=tolerance)
         if (
-            attempted_distance
-            > nearest_distance + RETURN_ON_DEATH_CLOSEST_PLACEMENT_TOLERANCE_INCHES
+            partners
+            and not closer
+            and closer_return_exists(space, distance=distance, tolerance=tolerance)
         ):
-            raise GameLifecycleError(
-                "Return-on-death placement must be as close as possible to destroyed position."
+            raise ReturnPlacementProofError(
+                "Return-on-death joint closest placement proof is unavailable."
             )
-        return
-    raise GameLifecycleError("Return-on-death placement must use destroyed position when legal.")
+    except VisibilityComputationError as exc:
+        raise ReturnPlacementProofError(
+            "Return-on-death closest legal placement proof is unavailable."
+        ) from exc
+    if closer:
+        raise GameLifecycleError(
+            "Return-on-death placement must be as close as possible to destroyed position."
+        )
 
 
 def _destroyed_model_placement_from_pending(pending: PendingReturnOnDeath) -> ModelPlacement:
@@ -681,35 +745,6 @@ def _placement_for_model(*, placement: UnitPlacement, model_instance_id: str) ->
         if model_placement.model_instance_id == requested_model_id:
             return model_placement
     raise GameLifecycleError("Return-on-death placement is missing destroyed anchor model.")
-
-
-def _nearest_legal_destroyed_anchor_candidate(
-    *,
-    state: GameState,
-    anchor: ModelPlacement,
-    ruleset_descriptor: RulesetDescriptor,
-    owner_player_id: str,
-) -> ModelPlacement | None:
-    for step in range(1, RETURN_ON_DEATH_CLOSEST_CANDIDATE_STEPS + 1):
-        distance = step * RETURN_ON_DEATH_CLOSEST_CANDIDATE_STEP_INCHES
-        for direction_index in range(RETURN_ON_DEATH_CLOSEST_CANDIDATE_DIRECTIONS):
-            angle = math.tau * (direction_index / RETURN_ON_DEATH_CLOSEST_CANDIDATE_DIRECTIONS)
-            candidate = anchor.with_pose(
-                Pose.at(
-                    x=anchor.pose.position.x + (math.cos(angle) * distance),
-                    y=anchor.pose.position.y + (math.sin(angle) * distance),
-                    z=anchor.pose.position.z,
-                    facing_degrees=anchor.pose.facing.degrees,
-                )
-            )
-            if not _model_placement_within_enemy_engagement_range(
-                state=state,
-                model_placement=candidate,
-                ruleset_descriptor=ruleset_descriptor,
-                owner_player_id=owner_player_id,
-            ):
-                return candidate
-    return None
 
 
 def _assert_not_within_enemy_engagement_range(
@@ -765,11 +800,14 @@ def _placement_within_enemy_engagement_range(
         )
         for model_placement in placement.model_placements
     )
+    scenario = battlefield_scenario_for_state(state=state)
     for placed_army in battlefield.placed_armies:
         if placed_army.player_id == owner_player_id:
             continue
         for enemy_unit in placed_army.unit_placements:
             for enemy_placement in enemy_unit.model_placements:
+                if not scenario.model_is_present_at_placement(enemy_placement):
+                    continue
                 enemy_model = geometry_model_for_placement(
                     model=_model_by_id(
                         state=state,

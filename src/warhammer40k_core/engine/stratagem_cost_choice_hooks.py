@@ -123,10 +123,15 @@ class StratagemCostChoiceHookBinding:
     source_id: str
     request_handler: StratagemCostChoiceRequestHandler | None = None
     result_handler: StratagemCostChoiceResultHandler | None = None
+    optional_discount_modifier_id: str | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
+        if self.optional_discount_modifier_id is not None:
+            _validate_identifier(
+                "optional_discount_modifier_id", self.optional_discount_modifier_id
+            )
         if self.request_handler is None and self.result_handler is None:
             raise GameLifecycleError("StratagemCostChoiceHookBinding requires a handler.")
         if self.request_handler is not None and not callable(self.request_handler):

@@ -46,7 +46,7 @@ _DIGESTS = {
         "4b4a1002440dd0caaa279e350d2b8c01e4a286dbe10bc52efc64c94f1cd41c16"
     ),
     "vehicle-zerkers": "5924c5e0cfe963db607b9897939cf2811b91e15d96ddbecc4f2d1c96cf252605",
-    "monster-mash": "18a2dfe2fbb94138cf470f9c585927cc5831b28da9d5eaf4f3031ab479057848",
+    "monster-mash": "a4608f80565a99eb010fa625ceb0d8e58ba640143ff2aa97f3b3287918539893",
 }
 
 

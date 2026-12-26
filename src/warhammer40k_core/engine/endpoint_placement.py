@@ -11,8 +11,9 @@ from warhammer40k_core.core.ruleset_descriptor import (
 )
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.phase import GameLifecycleError
-from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 from warhammer40k_core.geometry import shapely_backend
+from warhammer40k_core.geometry.emergency_setup_proof import SetupTerrain
 from warhammer40k_core.geometry.measurement import objective_marker_endpoint_is_clear
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.geometry.terrain import TerrainFeatureDefinition, TerrainSupportSurface
@@ -147,6 +148,32 @@ class ObjectiveMarkerEndpointPlacementViolation:
             model_instance_id=payload["model_instance_id"],
             blocker_id=payload["blocker_id"],
         )
+
+
+def setup_terrain_for_model(
+    feature: TerrainFeatureDefinition,
+    model: ModelInstance,
+    ruleset: RulesetDescriptor,
+) -> SetupTerrain:
+    policy = ruleset.terrain_movement_policy.policy_for_feature_kind(
+        feature.feature_kind,
+        endpoint_classification=feature.classification if feature.floors else None,
+    )
+    allowed = policy.endpoint_support_policy is not TerrainEndpointSupportPolicy.NOT_ALLOWED_ON_TOP
+    return SetupTerrain(
+        feature=feature,
+        ground_allowed=allowed,
+        elevated_allowed=allowed
+        and policy.endpoint_support_policy
+        is not TerrainEndpointSupportPolicy.ALLOWED_ON_GROUND_FLOOR_ONLY
+        and (
+            not policy.ground_floor_only_unless_keyword
+            or bool(set(model.keywords).intersection(policy.upper_floor_allowed_keywords))
+        ),
+        no_overhang=policy.no_overhang_required,
+        ground_containment=policy.endpoint_support_policy
+        is TerrainEndpointSupportPolicy.ALLOWED_ON_TOP_WITH_NO_OVERHANG,
+    )
 
 
 def terrain_endpoint_placement_violation(

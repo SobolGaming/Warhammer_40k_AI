@@ -89,14 +89,16 @@ def runtime_contribution() -> RuntimeContentContribution:
         contribution_id=SHEET_SOURCE,
         turn_end_hook_bindings=(_barrages().binding(),),
         mortal_wound_feel_no_pain_hook_bindings=(_barrages().continuation(),),
-        wound_roll_modifier_bindings=(
-            WoundRollModifierBinding(
-                modifier_id=ABILITY,
-                source_id=SOURCE,
-                handler=_syphon,
-                gathering_handler=_syphon,
-            ),
-        ),
+        wound_roll_modifier_bindings=(binding(),),
+    )
+
+
+def binding() -> WoundRollModifierBinding:
+    return WoundRollModifierBinding(
+        modifier_id=ABILITY,
+        source_id=SOURCE,
+        handler=_syphon,
+        gathering_handler=_syphon,
     )
 
 
