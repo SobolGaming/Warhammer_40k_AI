@@ -32,11 +32,11 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "bdd868bf56bd877fa6712981a6a24310bb358bf21293fecabd811f6ae429344d",
+      "after_sha256": "95edf0f3644214226603fd1a5758c8e9102a3677469dca2adef1351f0faa82d3",
       "before_sha256": "4d278f2dec1233a2f02bd81d58444357397817b65b69522d4471867602a642db",
       "owners": {
         "@document": {
-          "after": "bdd868bf56bd877fa6712981a6a24310bb358bf21293fecabd811f6ae429344d",
+          "after": "95edf0f3644214226603fd1a5758c8e9102a3677469dca2adef1351f0faa82d3",
           "before": "4d278f2dec1233a2f02bd81d58444357397817b65b69522d4471867602a642db"
         }
       }
@@ -288,16 +288,28 @@
       }
     },
     "src/warhammer40k_core/engine/battle_shock_state_history.py": {
-      "after_sha256": "fe3c0f36a4ed16532df735a5efa38e6a84d0881d642b0aa38929a8815b3b6713",
+      "after_sha256": "6ae4b67f6e10fb38de249e871605a41e834431b48643619bec3f4a54e4305690",
       "before_sha256": "90f560d17466ac741c1e98af6da173e34067648abfc0c8c6c4bfeeb8e12c0636",
       "owners": {
+        "@module": {
+          "after": "3ecbf7bafcc7ec9fea3650d587d404e18409c5c20e33f7895b452642275915db",
+          "before": "3287cec7ffb634604b2c6dbaae7008562ca6c135fd7cd126c309701a16f7b322"
+        },
         "_historical_unit_inventory": {
-          "after": "6f7cffcd705967909896ab3e573443fd869b0ce401dd961f668b35e1dd46fe40",
+          "after": "660c27f610717737eba30236b709c2cc91ae194f4365cfa4f5f03c5c05265147",
           "before": "38977097718f4de79b3850ba2fa254614c7e4ce5f4c696c5e12f1e1bec069fcd"
         },
         "_replay_battle_shock_state_until": {
-          "after": "4d762838dcbb24fd0cca4c68e947eee5cbf9094a10e26ff98543620b18650d90",
+          "after": "1b65c1a37148918457f0a8f8ac21361d06cfae1e96d2779bce7947447db40b52",
           "before": "1b6225c4472cfdc6f5aff16491b58ad918f387a3f4c68ad38d1f7447b1db1dcf"
+        },
+        "_unit_inventory_before_event": {
+          "after": "b312a4cd265e7bef30a3d208608b2c49f6862bdb88f7a0c209c405d5959c5154",
+          "before": null
+        },
+        "_unit_inventory_from_armies": {
+          "after": "5110916592c959b532aeb0c4c59e380515a8075a58f5841c0b6508c161efdd78",
+          "before": null
         }
       }
     },
@@ -3933,7 +3945,7 @@
       "operations": [
         "d04-combat-direct-status"
       ],
-      "rationale": "Use one authenticated unit inventory for historical Battle-shock membership and Movement area target restoration across catalog handoffs.",
+      "rationale": "Use one authenticated unit inventory for historical Battle-shock membership and Movement area target restoration across catalog handoffs. Resolve stable roster ownership directly and use event-bound membership for any materialized model or unit predecessor.",
       "selected_families": [
         "reconstruction"
       ],
@@ -6118,5 +6130,5 @@
       "unchanged_work": "Preserve physical ownership, exact decisions, restore and replay without changing support for missing stock."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:eb9a77d80f1322a0ce7bb192b3852e494215403904fc87cabf70d64290f1ce6e"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f41c0418b61bcf2e71c84a1fce62179e9b266598a093031181a454af96ee351e"
 }

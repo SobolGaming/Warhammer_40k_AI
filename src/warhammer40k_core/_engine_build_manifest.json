@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:eb9a77d80f1322a0ce7bb192b3852e494215403904fc87cabf70d64290f1ce6e",
-  "fingerprint": "eb9a77d80f1322a0ce7bb192b3852e494215403904fc87cabf70d64290f1ce6e",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f41c0418b61bcf2e71c84a1fce62179e9b266598a093031181a454af96ee351e",
+  "fingerprint": "f41c0418b61bcf2e71c84a1fce62179e9b266598a093031181a454af96ee351e",
   "resource_count": 3611,
   "resources": [
     {
@@ -1500,9 +1500,9 @@
       "sha256": "94cc8e301b41347237c016dd7a7e408e78d1ecb7cc5a6406f3645026e9c9d058"
     },
     {
-      "byte_length": 20834,
+      "byte_length": 21532,
       "path": "warhammer40k_core/engine/battle_shock_state_history.py",
-      "sha256": "fe3c0f36a4ed16532df735a5efa38e6a84d0881d642b0aa38929a8815b3b6713"
+      "sha256": "6ae4b67f6e10fb38de249e871605a41e834431b48643619bec3f4a54e4305690"
     },
     {
       "byte_length": 12785,
