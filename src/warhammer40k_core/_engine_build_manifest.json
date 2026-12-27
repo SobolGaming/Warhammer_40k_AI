@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a9e898d28af21bf9a6725e85be0e7d19bc3b8ac4a61af769428a10b8805f4d22",
-  "fingerprint": "a9e898d28af21bf9a6725e85be0e7d19bc3b8ac4a61af769428a10b8805f4d22",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b98e93547e9ee6721453035c7e9a732eda23ffb2e58a14a93466a059121e6918",
+  "fingerprint": "b98e93547e9ee6721453035c7e9a732eda23ffb2e58a14a93466a059121e6918",
   "resource_count": 3611,
   "resources": [
     {
@@ -4920,14 +4920,14 @@
       "sha256": "d867c6395100394c52ca18079a1a810942f9fa78e3af9844248ffb56396d600e"
     },
     {
-      "byte_length": 71987,
+      "byte_length": 71997,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
-      "sha256": "a38c240571e600b4c0a6b3059004b93998326e8f6850ca41d9c2cbed93b756b5"
+      "sha256": "a083fa934350aa67c6d9ac218c74973326761ee664aecfda6a66cd85832e6b4a"
     },
     {
-      "byte_length": 60145,
+      "byte_length": 60155,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_outcome_authority.py",
-      "sha256": "40d524465d082b747b4e919747c1b58f07ceb9f90e9d415e206521179bca7b39"
+      "sha256": "1f7d7ba529af75016c035b34bbb9ad20fbbd153c17db1f16a4818c88d5864a77"
     },
     {
       "byte_length": 12871,
@@ -4945,9 +4945,9 @@
       "sha256": "a0103eb2eada5cb4f1ee8623abedd43821683a4ec6ed5e22e08ee0e883c11c82"
     },
     {
-      "byte_length": 13971,
+      "byte_length": 14599,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/daemonic_terror.py",
-      "sha256": "7cad273dfd018c61736484c6787b205074c342ef5ac4b19d63deff5cc9b8e15d"
+      "sha256": "01dbf61e00b672597b280baadd5dd8c4c6a23a0fdf748ba478f09f3a4bb48c93"
     },
     {
       "byte_length": 59425,

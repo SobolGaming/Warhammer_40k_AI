@@ -1096,7 +1096,7 @@ def _resolve_daemonic_terror(
     )
     route = (
         continue_rule_mortal_wound_application
-        if daemonic_terror.needs_reactions(context.state, target_rules_unit)
+        if daemonic_terror.needs_reactions(context.state, target_rules_unit, progress)
         else continue_mortal_wound_application
     )
     routed = route(

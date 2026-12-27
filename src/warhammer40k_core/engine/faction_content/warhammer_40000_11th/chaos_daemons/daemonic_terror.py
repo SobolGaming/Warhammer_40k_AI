@@ -48,11 +48,26 @@ from warhammer40k_core.engine.rules_units import RulesUnitView
 PENDING_EVENT_TYPE = "chaos_daemons_daemonic_terror_mortal_wounds_pending"
 
 
-def needs_reactions(state: GameState, target: RulesUnitView) -> bool:
-    return any(
-        state.destruction_reaction_sources_for_model(model_instance_id=m.model_instance_id)
-        for m in target.own_models
-    )
+def needs_reactions(
+    state: GameState, target: RulesUnitView, progress: MortalWoundApplicationProgress
+) -> bool:
+    """Use the destruction path only when the packet can kill a reaction source."""
+    # A pending allocation may already have applied some wounds. Reconstruct
+    # the same opening threshold used before the first wound was allocated.
+    for model in target.own_models:
+        opening_wounds = model.current_wounds + sum(
+            hit.wounds_lost
+            for hit in progress.applications
+            if hit.model_instance_id == model.model_instance_id
+        )
+        if (
+            0 < opening_wounds <= progress.mortal_wounds
+            and state.destruction_reaction_sources_for_model(
+                model_instance_id=model.model_instance_id
+            )
+        ):
+            return True
+    return False
 
 
 def _source(progress: MortalWoundApplicationProgress) -> dict[str, JsonValue]:

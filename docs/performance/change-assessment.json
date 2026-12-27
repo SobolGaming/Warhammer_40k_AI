@@ -266,11 +266,11 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "f935ad8f020de93d8be81d1b72f3b501d4eef019f21b5b0143b7a213a22dd4ca",
+      "after_sha256": "308b26d3809a7ae914276c9058c13904d9e6d68a64448c66198a4406cc5bfb1b",
       "before_sha256": "4d278f2dec1233a2f02bd81d58444357397817b65b69522d4471867602a642db",
       "owners": {
         "@document": {
-          "after": "f935ad8f020de93d8be81d1b72f3b501d4eef019f21b5b0143b7a213a22dd4ca",
+          "after": "308b26d3809a7ae914276c9058c13904d9e6d68a64448c66198a4406cc5bfb1b",
           "before": "4d278f2dec1233a2f02bd81d58444357397817b65b69522d4471867602a642db"
         }
       }
@@ -1020,7 +1020,7 @@
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py": {
-      "after_sha256": "a38c240571e600b4c0a6b3059004b93998326e8f6850ca41d9c2cbed93b756b5",
+      "after_sha256": "a083fa934350aa67c6d9ac218c74973326761ee664aecfda6a66cd85832e6b4a",
       "before_sha256": "3394da8f9003f2cd4e5c4f7289f0099374f1748b30de8f2ca1ed569e26854d9b",
       "owners": {
         "@module": {
@@ -1036,7 +1036,7 @@
           "before": "9b20cf902f2e40c22d071d470e3c6df5aa1c152ee6553e837921e2bab0671bea"
         },
         "_resolve_daemonic_terror": {
-          "after": "2ca9b45012460f48e2b23281ad835fb6a5e7d4d1f2f1a12f21e750d4dcf26cf5",
+          "after": "918850a9c5b392a671a267778e19bde862aebc1598bbfda64377541886c1aeaa",
           "before": "c8e4a0f82bfe9d6711cc1cd10a745f731b10e297ecd405ce8d598e83f44ab5e5"
         },
         "_resolve_july_battleline_daemonic_manifestation": {
@@ -1058,7 +1058,7 @@
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_outcome_authority.py": {
-      "after_sha256": "40d524465d082b747b4e919747c1b58f07ceb9f90e9d415e206521179bca7b39",
+      "after_sha256": "1f7d7ba529af75016c035b34bbb9ad20fbbd153c17db1f16a4818c88d5864a77",
       "before_sha256": "8c05218711dfe1993ce47188067cef8533f044ad0c94f4c2b523c580ab801a04",
       "owners": {
         "@module": {
@@ -1106,7 +1106,7 @@
           "before": "e306e852e0a41db67146bcf7052d8bb9607989af4ef1cb423d1f1751bae0d1b5"
         },
         "validate_daemonic_terror_pending_outcome": {
-          "after": "659c1984a7f25ef699077725436d5f7552c0c228312f12c4c78fbec55d439f68",
+          "after": "ee7b48f5da35ebe10fbe1d4cefb4fb89838d3437ad7c1fb7e685c8e0d392f239",
           "before": "6f6946f8f4e6c2377606ff66c7b03ff3e0157b796e86d4801f179b5c148ef2c5"
         },
         "validate_july_daemonic_manifestation_pending_outcome": {
@@ -1116,7 +1116,7 @@
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/daemonic_terror.py": {
-      "after_sha256": "7cad273dfd018c61736484c6787b205074c342ef5ac4b19d63deff5cc9b8e15d",
+      "after_sha256": "01dbf61e00b672597b280baadd5dd8c4c6a23a0fdf748ba478f09f3a4bb48c93",
       "before_sha256": null,
       "owners": {
         "@module": {
@@ -1144,7 +1144,7 @@
           "before": null
         },
         "needs_reactions": {
-          "after": "1e71034e4696efa21f2ba33d09cb86e383e15a630e8ede076e6911613128d646",
+          "after": "ae8fbd637694e537e5fd5d08581a9784edd02ab728805ed139ac959a8c389ce4",
           "before": null
         },
         "resolve_routed": {
@@ -3040,7 +3040,7 @@
       }
     },
     "tests/factions/chaos_daemons/integration/test_attached_movement_v1008.py": {
-      "after_sha256": "0b60191514be347290bfe4f74a5798e323fe1b92c78619b0c8ea9aec46f16dce",
+      "after_sha256": "b8ca05584e7924b5b3e3526e540db7227ba79280e29d3d7f259672a4e723b9d7",
       "before_sha256": null,
       "owners": {
         "@module": {
@@ -3076,7 +3076,7 @@
           "before": null
         },
         "_pair": {
-          "after": "f101c39bd6a6168639e27b58c6c8f486c08deff646e2663fd7ac4a50e20471de",
+          "after": "4b9e7362eede3957e620ceeaf9dd03cf6cf9bcdac247ad0d03230f563442410e",
           "before": null
         },
         "_with_competing_leader": {
@@ -4299,7 +4299,7 @@
         "phase-end-healing-source-and-report",
         "source-record"
       ],
-      "rationale": "Validate post-allocation fitted geometry and resolve stock and bearer limits before attachments and verify per-selection MFM prices and source rows at setup and restore. Check attached deployments and movement or validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Check FRAME coherency and reserve clearance using physical distance subjects. Exercise direct and inherited arrival limits and Fortification engagement through the native owner. Verify the fist exchanges, per-bearer and per-size allied loadouts, exact source profiles and associated shooting, paired and fist melee and replay in the existing Shadow Legion admission path. Resolve unit-scoped destruction reactions from exact December chariot equipment and source ownership. Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Exclude recorded pre-move casualties from completed Fall Back paths while retaining stationary survivors. Displace living survivors only and bind the corrected path to the original action and completed damage or forced test. Validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Verify the scoped allocated model Damage reroll IR and refusal of unsupported unit lookup. Verify the scoped physical allocated damage reroll request validation and replay. Keep independent weapon grant slots when rule identity agrees and display labels vary. Preserve rejection of conflicts in values and structural selectors. Separate the active physical owner of a prey mark from eligible models in its current attached rules unit and retain the source when the target expires. Apply fixed Wounds once at construction for the equipped model and reduce allocated Damage according to the source target scope. Resolve modifier targets and objective contributors against current attached groups. Resolve additive fixed Wounds for every equipped physical copy once at construction. Enforce one complete paired exchange per purchased member of a flagged model profile. Apply exact leading-save clauses to the active source and its surviving starting formation. Bind exact whole-clause model and equipped-bearer leading saves to the active source and its surviving starting formation. Re-evaluate the exact current leading grant at ordinary and mortal damage. Re-evaluate the printed psychic-only Feel No Pain condition on a leading grant at damage time. Resolve typed wargear and mixed damage protections for the actual allocated physical model. Bind living physical wargear separately from unit beneficiaries and reject ordinary attacks for mortal-only grants. Regenerate the combined runtime identity and preserve every applicable source and test owner. Require exact physical equipment multiplicity and model, source and geometry identity for ten provisional hull configurations. Include the original dice and wounded model for shooting disruption and revalidate revival capacity after a split. Bind the raised Disc and independent historical regression inputs. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths.",
+      "rationale": "Validate post-allocation fitted geometry and resolve stock and bearer limits before attachments and verify per-selection MFM prices and source rows at setup and restore. Check attached deployments and movement or validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Check FRAME coherency and reserve clearance using physical distance subjects. Exercise direct and inherited arrival limits and Fortification engagement through the native owner. Verify the fist exchanges, per-bearer and per-size allied loadouts, exact source profiles and associated shooting, paired and fist melee and replay in the existing Shadow Legion admission path. Resolve unit-scoped destruction reactions from exact December chariot equipment and source ownership. Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Exclude recorded pre-move casualties from completed Fall Back paths while retaining stationary survivors. Displace living survivors only and bind the corrected path to the original action and completed damage or forced test. Validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Verify the scoped allocated model Damage reroll IR and refusal of unsupported unit lookup. Verify the scoped physical allocated damage reroll request validation and replay. Keep independent weapon grant slots when rule identity agrees and display labels vary. Preserve rejection of conflicts in values and structural selectors. Separate the active physical owner of a prey mark from eligible models in its current attached rules unit and retain the source when the target expires. Apply fixed Wounds once at construction for the equipped model and reduce allocated Damage according to the source target scope. Resolve modifier targets and objective contributors against current attached groups. Resolve additive fixed Wounds for every equipped physical copy once at construction. Enforce one complete paired exchange per purchased member of a flagged model profile. Apply exact leading-save clauses to the active source and its surviving starting formation. Bind exact whole-clause model and equipped-bearer leading saves to the active source and its surviving starting formation. Re-evaluate the exact current leading grant at ordinary and mortal damage. Re-evaluate the printed psychic-only Feel No Pain condition on a leading grant at damage time. Resolve typed wargear and mixed damage protections for the actual allocated physical model. Bind living physical wargear separately from unit beneficiaries and reject ordinary attacks for mortal-only grants. Regenerate the combined runtime identity and preserve every applicable source and test owner. Require exact physical equipment multiplicity and model, source and geometry identity for ten provisional hull configurations. Include the original dice and wounded model for shooting disruption and revalidate revival capacity after a split. Bind the raised Disc and independent historical regression inputs. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths. Route only potentially lethal Terror packets through destruction reactions using the same opening wounds on restore.",
       "selected_families": [
         "setup"
       ],
@@ -4804,7 +4804,7 @@
         "p08-terror-army-rule",
         "round4-battle-shock-event-wounds"
       ],
-      "rationale": "Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Reconstruct a single owner choice between healing and returning at post-replacement capacity.",
+      "rationale": "Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Reconstruct a single owner choice between healing and returning at post-replacement capacity. Route only potentially lethal Terror packets through destruction reactions using the same opening wounds on restore.",
       "selected_families": [
         "cavalcade-authority-comparison",
         "fight",
@@ -4824,7 +4824,7 @@
         "p08-manifestation-battle-shock-outcome-authority",
         "p08-terror-battle-shock-outcome-authority"
       ],
-      "rationale": "Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Reconstruct a single owner choice between healing and returning at post-replacement capacity.",
+      "rationale": "Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Reconstruct a single owner choice between healing and returning at post-replacement capacity. Route only potentially lethal Terror packets through destruction reactions using the same opening wounds on restore.",
       "selected_families": [
         "cavalcade-authority-comparison",
         "fight",
@@ -4840,7 +4840,7 @@
       "operations": [
         "p08-terror-daemonic-terror"
       ],
-      "rationale": "Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight.",
+      "rationale": "Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Route only potentially lethal Terror packets through destruction reactions using the same opening wounds on restore.",
       "selected_families": [
         "dice",
         "dice_sustained",
@@ -6266,7 +6266,7 @@
         "p10-grant-test-attached-movement-v1008",
         "p11-mark-test-attached-movement-v1008"
       ],
-      "rationale": "Validate post-allocation fitted geometry and resolve stock and bearer limits before attachments and verify per-selection MFM prices and source rows at setup and restore. Check attached deployments and movement or validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Check Manifestation and the single Leader rule. Verify mandatory Support and optional Leader attachment to Storm Guardians, Dragon Knights and Windriders with December identities, exact pricing and strict session replay. Keep independent weapon grant slots when rule identity agrees and display labels vary. Preserve rejection of conflicts in values and structural selectors. Separate the active physical owner of a prey mark from eligible models in its current attached rules unit and retain the source when the target expires. Select the existing upper-cost MFM v1.7 row for a legal count strictly between two plain printed limits. Preserve purchased count, exact components, occurrence, prior ledgers and printed source identity.",
+      "rationale": "Validate post-allocation fitted geometry and resolve stock and bearer limits before attachments and verify per-selection MFM prices and source rows at setup and restore. Check attached deployments and movement or validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Check Manifestation and the single Leader rule. Verify mandatory Support and optional Leader attachment to Storm Guardians, Dragon Knights and Windriders with December identities, exact pricing and strict session replay. Keep independent weapon grant slots when rule identity agrees and display labels vary. Preserve rejection of conflicts in values and structural selectors. Separate the active physical owner of a prey mark from eligible models in its current attached rules unit and retain the source when the target expires. Select the existing upper-cost MFM v1.7 row for a legal count strictly between two plain printed limits. Preserve purchased count, exact components, occurrence, prior ledgers and printed source identity. Keep the pinned attached Tormentbringer profile separate from its standalone catalog variant and matching geometry.",
       "selected_families": [],
       "source_obligation": "MFM v1.7 Starting Strength, Flesh Hounds 5 for 80 or 10 for 150.",
       "unchanged_work": "Reuse the attached Karanak movement and replay, with separate purchased-size assertions."
@@ -6719,5 +6719,5 @@
       "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a9e898d28af21bf9a6725e85be0e7d19bc3b8ac4a61af769428a10b8805f4d22"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b98e93547e9ee6721453035c7e9a732eda23ffb2e58a14a93466a059121e6918"
 }

@@ -297,7 +297,7 @@ def validate_daemonic_terror_pending_outcome(
     if interrupted is None:
         # Split can replace the tested roster before the damage decision.
         live = rules_unit_view_by_id(state=context.state, unit_instance_id=target.unit_instance_id)
-        if routed != daemonic_terror.needs_reactions(context.state, live):
+        if routed != daemonic_terror.needs_reactions(context.state, live, progress):
             raise GameLifecycleError("Daemonic Terror reaction routing drifted.")
     evidence = (
         validate_rule_mortal_wound_progress(progress) if routed else progress.destruction_evidence

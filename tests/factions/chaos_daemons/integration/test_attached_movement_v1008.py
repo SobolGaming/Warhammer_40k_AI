@@ -142,11 +142,27 @@ def _pair(key: str, rival: str | None = None) -> tuple[GameConfig, set[str]]:
         }
     else:
         assert not descriptors
+    # This pinned package supplies an attached Tormentbringer instead of the
+    # standalone stock variant. Keep every other stock datasheet unchanged.
+    stock_sheets = stock.datasheets
+    stock_geometry = cfg.model_geometries
+    if request.source_package_id == data["tormentbringer"]["request"]["source_package_id"]:
+        overlap = {sheet.datasheet_id for sheet in stock_sheets} & {
+            sheet.datasheet_id for sheet in sheets
+        }
+        assert overlap == {"000004100"}
+        (solo,) = (sheet for sheet in stock_sheets if sheet.datasheet_id == "000004100")
+        (standalone,) = solo.model_profiles
+        stock_geometry = tuple(
+            row for row in stock_geometry if row.model_profile_id != standalone.model_profile_id
+        )
+        assert len(stock_geometry) + 1 == len(cfg.model_geometries)
+        stock_sheets = tuple(sheet for sheet in stock_sheets if sheet.datasheet_id != "000004100")
     catalog = replace(
         stock,
         catalog_id=request.catalog_id,
         source_package_id=request.source_package_id,
-        datasheets=stock.datasheets + sheets,
+        datasheets=stock_sheets + sheets,
         wargear=stock.wargear + tuple(Wargear.from_payload(v) for v in overlay["gear"]),
     )
     pack = prices.source_package()
@@ -171,7 +187,7 @@ def _pair(key: str, rival: str | None = None) -> tuple[GameConfig, set[str]]:
     paired = replace(
         cfg,
         army_catalog=catalog,
-        model_geometries=cfg.model_geometries + geometry,
+        model_geometries=stock_geometry + geometry,
         army_muster_requests=(request, replace(request, army_id="cav", player_id="player-b")),
         mission_setup=mission,
     )
