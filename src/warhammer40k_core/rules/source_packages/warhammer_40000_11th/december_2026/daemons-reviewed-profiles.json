@@ -228,35 +228,100 @@
             },
             "canonical_units": "inches",
             "coordinate_frame": "model_centered_z_up",
-            "document_reference": "tests/factions/chaos_daemons/integration/fixtures/the-blue-scribes.json",
-            "evidence_id": "000001119:the-blue-scribes:footprint",
-            "evidence_kind": "unverified_estimate",
-            "measurement_kind": "footprint",
-            "origin": "footprint_center_table_surface",
+            "document_reference": "data/source_audits/chaos_daemons_2026_12/blue-scribes-geometry-v2.json",
+            "evidence_id": "000001119:the-blue-scribes:base",
+            "evidence_kind": "user_supplied_estimate",
+            "measurement_kind": "support_base",
+            "origin": "support_base_center_table_surface",
             "reviewer_status": "provisional_estimate",
             "source_dimensions": {
               "diameter": 60.0
             },
-            "source_id": "fixture:the-blue-scribes:base-estimate",
+            "source_id": "owner:chaos-daemons:the-blue-scribes:flying-base-estimate:v2",
             "source_units": "millimeters",
             "url": null
           },
           {
             "canonical_dimensions": {
-              "height": 2.7559055118110236
+              "body_top": 1.6535433070866143,
+              "length": 2.1653543307086616,
+              "width": 2.1653543307086616
             },
             "canonical_units": "inches",
             "coordinate_frame": "model_centered_z_up",
-            "document_reference": "tests/factions/chaos_daemons/integration/fixtures/the-blue-scribes.json",
-            "evidence_id": "000001119:the-blue-scribes:height",
-            "evidence_kind": "unverified_estimate",
-            "measurement_kind": "height",
-            "origin": "footprint_center_table_surface",
+            "document_reference": "data/source_audits/chaos_daemons_2026_12/blue-scribes-geometry-v2.json",
+            "evidence_id": "000001119:the-blue-scribes:disc",
+            "evidence_kind": "user_supplied_estimate",
+            "measurement_kind": "footprint",
+            "origin": "support_base_center_table_surface",
             "reviewer_status": "provisional_estimate",
             "source_dimensions": {
-              "height": 70.0
+              "body_top": 42.0,
+              "length": 55.0,
+              "width": 55.0
             },
-            "source_id": "fixture:the-blue-scribes:height-estimate",
+            "source_id": "owner:chaos-daemons:the-blue-scribes:flying-base-estimate:v2",
+            "source_units": "millimeters",
+            "url": null
+          },
+          {
+            "canonical_dimensions": {
+              "body_top": 2.834645669291339,
+              "length": 2.5590551181102366,
+              "width": 2.440944881889764
+            },
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "document_reference": "data/source_audits/chaos_daemons_2026_12/blue-scribes-geometry-v2.json",
+            "evidence_id": "000001119:the-blue-scribes:envelope",
+            "evidence_kind": "user_supplied_estimate",
+            "measurement_kind": "footprint",
+            "origin": "support_base_center_table_surface",
+            "reviewer_status": "provisional_estimate",
+            "source_dimensions": {
+              "body_top": 72.0,
+              "length": 65.0,
+              "width": 62.0
+            },
+            "source_id": "owner:chaos-daemons:the-blue-scribes:flying-base-estimate:v2",
+            "source_units": "millimeters",
+            "url": null
+          },
+          {
+            "canonical_dimensions": {
+              "height": 2.834645669291339
+            },
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "document_reference": "data/source_audits/chaos_daemons_2026_12/blue-scribes-geometry-v2.json",
+            "evidence_id": "000001119:the-blue-scribes:height",
+            "evidence_kind": "user_supplied_estimate",
+            "measurement_kind": "height",
+            "origin": "support_base_center_table_surface",
+            "reviewer_status": "provisional_estimate",
+            "source_dimensions": {
+              "height": 72.0
+            },
+            "source_id": "owner:chaos-daemons:the-blue-scribes:flying-base-estimate:v2",
+            "source_units": "millimeters",
+            "url": null
+          },
+          {
+            "canonical_dimensions": {
+              "z_offset": 1.1811023622047245
+            },
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "document_reference": "data/source_audits/chaos_daemons_2026_12/blue-scribes-geometry-v2.json",
+            "evidence_id": "000001119:the-blue-scribes:z-offset",
+            "evidence_kind": "user_supplied_estimate",
+            "measurement_kind": "z_offset",
+            "origin": "support_base_center_table_surface",
+            "reviewer_status": "provisional_estimate",
+            "source_dimensions": {
+              "z_offset": 30.0
+            },
+            "source_id": "owner:chaos-daemons:the-blue-scribes:flying-base-estimate:v2",
             "source_units": "millimeters",
             "url": null
           }
@@ -264,22 +329,35 @@
         "footprint": {
           "canonical_units": "inches",
           "coordinate_frame": "model_centered_z_up",
-          "evidence_id": "000001119:the-blue-scribes:footprint",
-          "footprint_id": "000001119:the-blue-scribes:footprint",
-          "footprint_kind": "circular",
-          "origin": "footprint_center_table_surface",
+          "evidence_id": "000001119:the-blue-scribes:envelope",
+          "footprint_id": "000001119:the-blue-scribes:envelope",
+          "footprint_kind": "oval",
+          "origin": "support_base_center_table_surface",
           "parts": [
             {
               "canonical_units": "inches",
               "coordinate_frame": "model_centered_z_up",
-              "evidence_id": "000001119:the-blue-scribes:footprint",
-              "footprint_kind": "circular",
+              "evidence_id": "000001119:the-blue-scribes:disc",
+              "footprint_kind": "oval",
               "offset_x_inches": 0.0,
               "offset_y_inches": 0.0,
-              "origin": "footprint_center_table_surface",
-              "part_id": "base",
-              "radius_x_inches": 1.1811023622047245,
-              "radius_y_inches": 1.1811023622047245,
+              "origin": "support_base_center_table_surface",
+              "part_id": "disc",
+              "radius_x_inches": 1.0826771653543308,
+              "radius_y_inches": 1.0826771653543308,
+              "source_units": "millimeters"
+            },
+            {
+              "canonical_units": "inches",
+              "coordinate_frame": "model_centered_z_up",
+              "evidence_id": "000001119:the-blue-scribes:envelope",
+              "footprint_kind": "oval",
+              "offset_x_inches": 0.05905511811023623,
+              "offset_y_inches": 0.0,
+              "origin": "support_base_center_table_surface",
+              "part_id": "envelope",
+              "radius_x_inches": 1.2795275590551183,
+              "radius_y_inches": 1.220472440944882,
               "source_units": "millimeters"
             }
           ],
@@ -289,21 +367,51 @@
           "canonical_units": "inches",
           "coordinate_frame": "model_centered_z_up",
           "evidence_id": "000001119:the-blue-scribes:height",
-          "height_inches": 2.7559055118110236,
-          "origin": "footprint_center_table_surface",
+          "height_inches": 2.834645669291339,
+          "origin": "support_base_center_table_surface",
           "source_units": "millimeters"
         },
         "model_geometry_id": "000001119:the-blue-scribes",
         "model_profile_id": "000001119:the-blue-scribes",
-        "rules_footprint_policy": "use_footprint",
+        "rules_footprint_policy": "use_support_base",
         "source_ids": [
           "40k-app:v1008:chaos-daemons:the-blue-scribes",
-          "fixture:the-blue-scribes:base-estimate",
-          "fixture:the-blue-scribes:height-estimate",
-          "gw-11e-warhammer-event-companion-2026-12:base-size:page-66-chaos-daemons-the-blue-scribes"
+          "gw-11e-warhammer-event-companion-2026-12:base-size:page-66-chaos-daemons-the-blue-scribes",
+          "owner:chaos-daemons:the-blue-scribes:flying-base-estimate",
+          "owner:chaos-daemons:the-blue-scribes:flying-base-estimate:v2"
         ],
-        "support_base": null,
-        "z_offset": null
+        "support_base": {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "000001119:the-blue-scribes:base",
+          "footprint_id": "000001119:the-blue-scribes:base",
+          "footprint_kind": "circular",
+          "origin": "support_base_center_table_surface",
+          "parts": [
+            {
+              "canonical_units": "inches",
+              "coordinate_frame": "model_centered_z_up",
+              "evidence_id": "000001119:the-blue-scribes:base",
+              "footprint_kind": "circular",
+              "offset_x_inches": 0.0,
+              "offset_y_inches": 0.0,
+              "origin": "support_base_center_table_surface",
+              "part_id": "base",
+              "radius_x_inches": 1.1811023622047245,
+              "radius_y_inches": 1.1811023622047245,
+              "source_units": "millimeters"
+            }
+          ],
+          "source_units": "millimeters"
+        },
+        "z_offset": {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "000001119:the-blue-scribes:z-offset",
+          "origin": "support_base_center_table_surface",
+          "source_units": "millimeters",
+          "z_offset_inches": 1.1811023622047245
+        }
       },
       "source_id": "faction-app:chaos-daemons:datasheet:the-blue-scribes",
       "wargear": [

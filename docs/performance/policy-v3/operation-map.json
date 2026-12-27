@@ -53988,7 +53988,9 @@
         "tests/factions/chaos_daemons/unit/test_december_geometry.py"
       ],
       "owners": [
-        "test_tormentbringer_stock_estimate_stays_provisional"
+        "test_tormentbringer_stock_estimate_stays_provisional",
+        "_check_flying_envelope",
+        "test_scribes_estimates_match_the_same_non_frame_model_in_both_catalogs"
       ],
       "families": [],
       "sensitive": false,
@@ -58142,6 +58144,52 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "sharp-quills-preservation-runner": {
+      "paths": [
+        "scripts/verify_sharp_quills_v1.py"
+      ],
+      "owners": [
+        "@module",
+        "inputs",
+        "main",
+        "receive",
+        "sha",
+        "validate",
+        "verify_passes"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-blue-scribes-geometry-source": {
+      "paths": [
+        "data/source_audits/chaos_daemons_2026_12/blue-scribes-geometry-v2.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "setup",
+        "visibility"
+      ],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-blue-scribes-ingress": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_scribes_ingress_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_allocate",
+        "_config",
+        "_ranges",
+        "test_scribes_ingress_then_barrages"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

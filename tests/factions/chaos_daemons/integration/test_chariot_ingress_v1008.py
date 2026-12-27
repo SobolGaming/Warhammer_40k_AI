@@ -591,7 +591,7 @@ def test_sharp_quills_apply_anti_to_the_target_unit_before_allocation(attached: 
         )
         for r in (our, foe)
     )
-    # Preserve a natural wound roll of 5 in both legal formations.
+    # Keep the original seed per formation and the same fixed positions.
     config = replace(
         config, army_muster_requests=paid, private_rng_seed=("03" if attached else "01") * 32
     )
@@ -657,20 +657,42 @@ def test_sharp_quills_apply_anti_to_the_target_unit_before_allocation(attached: 
         assert (w["strength"], w["toughness"], w["target_number"]) == (2, 6, 6)
         assert w["critical_threshold"] == (2 if attached else 6)
         assert w["critical_is_threshold"] is attached
-    # A 5 fails on the detached T6 guard, but is critical for the attached
-    # unit even though only the non-Psyker Bodyguard is in engagement range.
-    assert [w["unmodified_roll"] for w in wounds] == ([5] if attached else [5, 3])
-    assert all(w["successful"] is attached for w in wounds)
-    assert all(w["critical"] is attached for w in wounds)
-    assert sum(s["step"] == "critical_wound" for s in steps) == int(attached)
+    # Anti applies before allocation. The attached guard takes both wounds,
+    # including the critical 5, while a 4 fails against the detached guard.
+    assert [h["unmodified_roll"] for h in hits] == ([5, 6, 5, 5] if attached else [1, 1, 1, 6])
+    assert [w["unmodified_roll"] for w in wounds] == ([1, 1, 5, 6] if attached else [4])
+    expected = [False, False, True, True] if attached else [False]
+    for wound, success in zip(wounds, expected, strict=True):
+        assert wound["successful"] is success
+        assert wound["critical"] is success
+    assert sum(s["step"] == "critical_wound" for s in steps) == (2 if attached else 0)
     saves = [payload_object(s["payload"]) for s in steps if s["step"] == "save"]
     if attached:
-        (save,) = saves
-        assert save["allocated_model_id"] == recipient.model_instance_id
-        assert (save["unmodified_roll"], save["target_number"]) == (6, 5)
-        assert save["successful"] is True
+        assert len(saves) == 2
+        for save, face in zip(saves, (1, 3), strict=True):
+            assert save["allocated_model_id"] == recipient.model_instance_id
+            assert (save["unmodified_roll"], save["target_number"]) == (face, 5)
+            assert save["successful"] is False
     else:
         assert not saves
+    damage = [
+        payload_object(payload_object(s["payload"])["damage_application"])
+        for s in steps
+        if s["step"] == "damage"
+    ]
+    assert len(damage) == (2 if attached else 0)
+    for item, before in zip(damage, (7, 6) if attached else (), strict=True):
+        assert item["model_instance_id"] == recipient.model_instance_id
+        assert item["damage_kind"] == "normal"
+        assert item["requested_damage"] == item["wounds_lost"] == 1
+        assert item["starting_wounds_remaining"] == before
+        assert item["final_wounds_remaining"] == before - 1
+        assert item["excess_damage_lost"] == 0
+        assert item["destroyed"] is False
+    final_state = game.lifecycle.state
+    assert final_state is not None
+    guard_model = model_by_id(state=final_state, model_instance_id=recipient.model_instance_id)
+    assert guard_model.current_wounds == (5 if attached else 7)
     assert not events(game, "mortal_wound_model_allocated")
     assert not events(game, "model_destroyed")
     exact_restore(game.lifecycle)
