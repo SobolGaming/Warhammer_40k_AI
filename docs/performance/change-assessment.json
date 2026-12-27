@@ -41,6 +41,136 @@
         }
       }
     },
+    "docs/performance/current/december-combined-606e266a8f6e-cavalcade-authority-comparison.json": {
+      "after_sha256": "a6e504fecc4c3531ec207e9ca4e132fbb436c2f306b444f04d582465959aa446",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "a6e504fecc4c3531ec207e9ca4e132fbb436c2f306b444f04d582465959aa446",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-dice.json": {
+      "after_sha256": "8487cd80a4737e0b8ccdb4a562af13e6bade963ef6b0dd72b2135f003a31ba11",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "8487cd80a4737e0b8ccdb4a562af13e6bade963ef6b0dd72b2135f003a31ba11",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-dice_sustained.json": {
+      "after_sha256": "442772218a3f5fee2de8bc78a0fe741c4a94de76c188ca5d9163739cb748e01e",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "442772218a3f5fee2de8bc78a0fe741c4a94de76c188ca5d9163739cb748e01e",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-external_contract_source_reuse.json": {
+      "after_sha256": "190d2374dd5647ac5861e4be84c6caa61915dac344ab051a5d5858156cb2ca22",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "190d2374dd5647ac5861e4be84c6caa61915dac344ab051a5d5858156cb2ca22",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-fight.json": {
+      "after_sha256": "e266ac1eb3b84ea4d5ace8ddb0104d3e7ef257ecf453927f81eb229664c2482a",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "e266ac1eb3b84ea4d5ace8ddb0104d3e7ef257ecf453927f81eb229664c2482a",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-movement.json": {
+      "after_sha256": "12f7ead6fab12039d81e7e2ff77d172875aeb5a856a330866567f4a770d32ef0",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "12f7ead6fab12039d81e7e2ff77d172875aeb5a856a330866567f4a770d32ef0",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-objective_control.json": {
+      "after_sha256": "05b9d5842c915c2ee285859b2d31e7626ba7c92b2e7a63ba5c9d40304b9abd6f",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "05b9d5842c915c2ee285859b2d31e7626ba7c92b2e7a63ba5c9d40304b9abd6f",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-reconstruction.json": {
+      "after_sha256": "1d9cb4b6fb44b1d17e1fb1d175d19f96be11515e517fe4314c350c7ad2ee0668",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "1d9cb4b6fb44b1d17e1fb1d175d19f96be11515e517fe4314c350c7ad2ee0668",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-revival.json": {
+      "after_sha256": "96a8db4fe71aa6cf3a9270badb238d8eab0aa77350fe3119fe77af985fe5acc2",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "96a8db4fe71aa6cf3a9270badb238d8eab0aa77350fe3119fe77af985fe5acc2",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-roster.json": {
+      "after_sha256": "a282042cf549c13d1e8905eac151155ec5866abe617bd5e8ea6afa94bbae566a",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "a282042cf549c13d1e8905eac151155ec5866abe617bd5e8ea6afa94bbae566a",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-setup.json": {
+      "after_sha256": "ac41a9cc94b7ab8f28c81e6c99f55209cf5d9ce29bde1932b3c0580a9182a234",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "ac41a9cc94b7ab8f28c81e6c99f55209cf5d9ce29bde1932b3c0580a9182a234",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-shock_reconstruction.json": {
+      "after_sha256": "b21c66be1ed246156ff2faff5d7a532b642f94b49ca38f575b6283581665d702",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "b21c66be1ed246156ff2faff5d7a532b642f94b49ca38f575b6283581665d702",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-visibility.json": {
+      "after_sha256": "730e9741356f6b429a3cd71d9258c776f928c5e91f6af8f8d9ee397c1781b0f3",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "730e9741356f6b429a3cd71d9258c776f928c5e91f6af8f8d9ee397c1781b0f3",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "1692250e5676a64b109738949bf696b5dc6bea0afa99e4117f7c2cb075374e6a",
       "before_sha256": "421caa5f3c5e99727465fbabb868285d7ef9a629dde15b3c6f1e8bffdb131f78",
@@ -3837,19 +3967,19 @@
     }
   },
   "comparisons": {
-    "cavalcade-authority-comparison": "pending/cavalcade-authority-comparison",
-    "dice": "pending/dice",
-    "dice_sustained": "pending/dice_sustained",
-    "external_contract_source_reuse": "pending/external_contract_source_reuse",
-    "fight": "pending/fight",
-    "movement": "pending/movement",
-    "objective_control": "pending/objective_control",
-    "reconstruction": "pending/reconstruction",
-    "revival": "pending/revival",
-    "roster": "pending/roster",
-    "setup": "pending/setup",
-    "shock_reconstruction": "pending/shock_reconstruction",
-    "visibility": "pending/visibility"
+    "cavalcade-authority-comparison": "docs/performance/current/december-combined-606e266a8f6e-cavalcade-authority-comparison.json",
+    "dice": "docs/performance/current/december-combined-606e266a8f6e-dice.json",
+    "dice_sustained": "docs/performance/current/december-combined-606e266a8f6e-dice_sustained.json",
+    "external_contract_source_reuse": "docs/performance/current/december-combined-606e266a8f6e-external_contract_source_reuse.json",
+    "fight": "docs/performance/current/december-combined-606e266a8f6e-fight.json",
+    "movement": "docs/performance/current/december-combined-606e266a8f6e-movement.json",
+    "objective_control": "docs/performance/current/december-combined-606e266a8f6e-objective_control.json",
+    "reconstruction": "docs/performance/current/december-combined-606e266a8f6e-reconstruction.json",
+    "revival": "docs/performance/current/december-combined-606e266a8f6e-revival.json",
+    "roster": "docs/performance/current/december-combined-606e266a8f6e-roster.json",
+    "setup": "docs/performance/current/december-combined-606e266a8f6e-setup.json",
+    "shock_reconstruction": "docs/performance/current/december-combined-606e266a8f6e-shock_reconstruction.json",
+    "visibility": "docs/performance/current/december-combined-606e266a8f6e-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
@@ -3900,6 +4030,110 @@
       "selected_families": [],
       "source_obligation": "Section 09.07, December Bane of Cowards and Hysterical Frenzy retain the physical obstacle until reaction completion. Karanak December prey permits melee wound rerolls by models in its unit against the selected enemy and mandates selection after destruction. The Shadow of Chaos authorizes one wounded model or eligible non-Character casualties from the same D3.",
       "unchanged_work": "Preserve completed hazard rolls, damage, rejection provenance, source selection, movement path and decision history. The existing selection request, result, record and replay payloads remain intact. The live source and supplied attack axes must agree. Preserve the finite request sequence, owner, prior placements, reaction provenance and physical model identity."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-cavalcade-authority-comparison.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched cavalcade-authority-comparison evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-dice.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-dice_sustained.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice_sustained evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-movement.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched movement evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-objective_control.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched objective_control evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-revival.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched revival evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-roster.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched roster evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-shock_reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched shock_reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-combined-606e266a8f6e-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched visibility evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
