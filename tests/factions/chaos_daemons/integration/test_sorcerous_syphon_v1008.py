@@ -947,7 +947,15 @@ def test_barrage_first_death_at_movement_end() -> None:
 
 
 def test_barrage_and_failed_shock_keep_their_original_roster_after_split() -> None:
-    """The lone Pink is in range. Its attached Herald is outside and survives Split."""
+    _barrage_split(historical=True)
+
+
+def test_barrage_and_passed_shock_with_raised_disc_after_split() -> None:
+    _barrage_split(historical=False)
+
+
+def _barrage_split(*, historical: bool) -> None:
+    """The same roster under the original and current Scribes visibility inputs."""
     from tests.factions.chaos_daemons.enrapturess import assert_replay, psychic_melee_config, resume
     from tests.factions.chaos_daemons.horror_leaders import BLUE, CASTER, PINK, horror_roster
     from tests.order130_helpers import session_from_casualty_checkpoint
@@ -963,6 +971,37 @@ def test_barrage_and_failed_shock_keep_their_original_roster_after_split() -> No
     from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 
     config = horror_roster(CASTER, PINK, attached=True, seed="06")
+    if historical:
+        import hashlib
+        import json
+        from pathlib import Path
+
+        from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
+
+        # 8a020094, daemons-reviewed-profiles.json /components/0/geometry.
+        # Preserve this regression's original visibility and deterministic dice history.
+        data = (
+            Path(__file__)
+            .with_name("fixtures")
+            .joinpath("scribes-barrage-8a020094.json")
+            .read_bytes()
+        )
+        assert (
+            hashlib.sha256(data).hexdigest()
+            == "a7146ce3792e427bf39af359a08dc0b531212b75c29aa7e3398969eef145e69b"
+        )
+        archived = ModelGeometryCatalogRecord.from_payload(json.loads(data))
+        assert archived.model_geometry_id == sorcerous_syphon.MODEL_PROFILE
+        assert config.model_geometries is not None
+        geometry_ids = tuple(r.model_geometry_id for r in config.model_geometries)
+        assert geometry_ids.count(archived.model_geometry_id) == 1
+        config = replace(
+            config,
+            model_geometries=tuple(
+                archived if r.model_geometry_id == archived.model_geometry_id else r
+                for r in config.model_geometries
+            ),
+        )
     assert config.army_catalog is not None
     ours, opp = config.army_muster_requests
     extra = UnitMusterSelection(
@@ -1073,39 +1112,61 @@ def test_barrage_and_failed_shock_keep_their_original_roster_after_split() -> No
     assert change["retained_model_instance_ids"] == list(blues)
     current = s.lifecycle.state
     assert current is not None
-    (shock,) = current.battle_shocked_unit_states
-    assert shock.unit_instance_id == uid
-    assert shock.model_instance_ids == (*guard.own_model_ids(), *units["leader"].own_model_ids())
-    q = begin(s)
-    assert q.decision_type == "select_mortal_wound_model"
-    assert q.actor_id == "player-b"
-    assert {o.option_id for o in q.options} == set(blues)
-    from warhammer40k_core.engine.lifecycle import GameLifecycle
     from warhammer40k_core.engine.phase import GameLifecycleError
 
-    # Substituting the new roster into an older status loses its ownership proof.
-    exact_restore(s.lifecycle)
-    changed = s.lifecycle.to_payload()
-    changed["state"]["battle_shocked_unit_states"][0]["model_instance_ids"] = [
-        *blues,
-        *units["leader"].own_model_ids(),
-    ]
-    with pytest.raises(GameLifecycleError, match="Battle-shock state rows lack exact event"):
-        GameLifecycle.from_payload(changed)
-    s = resume(s)
-    assert choose(s, blues[0], result_id="terror").decision_type == "select_shooting_unit"
-    current = s.lifecycle.state
-    assert current is not None
-    assert current.battle_shocked_unit_states == [shock]
-    survivor = rules_unit_view_by_id(state=current, unit_instance_id=uid)
-    assert {m.model_instance_id for m in survivor.alive_models()} == {
-        blues[1],
-        *units["leader"].own_model_ids(),
-    }
+    if historical:
+        (shock,) = current.battle_shocked_unit_states
+        assert shock.unit_instance_id == uid
+        assert shock.model_instance_ids == (
+            *guard.own_model_ids(),
+            *units["leader"].own_model_ids(),
+        )
+        q = begin(s)
+        assert q.decision_type == "select_mortal_wound_model"
+        assert q.actor_id == "player-b"
+        assert {o.option_id for o in q.options} == set(blues)
+        from warhammer40k_core.engine.lifecycle import GameLifecycle
+
+        # Substituting the new roster into an older status loses its ownership proof.
+        exact_restore(s.lifecycle)
+        changed = s.lifecycle.to_payload()
+        changed["state"]["battle_shocked_unit_states"][0]["model_instance_ids"] = [
+            *blues,
+            *units["leader"].own_model_ids(),
+        ]
+        with pytest.raises(GameLifecycleError, match="Battle-shock state rows lack exact event"):
+            GameLifecycle.from_payload(changed)
+        s = resume(s)
+        assert choose(s, blues[0], result_id="terror").decision_type == "select_shooting_unit"
+        current = s.lifecycle.state
+        assert current is not None
+        assert current.battle_shocked_unit_states == [shock]
+        survivor = rules_unit_view_by_id(state=current, unit_instance_id=uid)
+        assert {m.model_instance_id for m in survivor.alive_models()} == {
+            blues[1],
+            *units["leader"].own_model_ids(),
+        }
+    else:
+        (result,) = events(s.lifecycle, "battle_shock_test_resolved")
+        resolved = payload_object(payload_object(result.payload)["battle_shock_result"])
+        assert (resolved["total"], resolved["leadership_target"], resolved["passed"]) == (
+            7,
+            7,
+            True,
+        )
+        assert not current.battle_shocked_unit_states
+        assert not events(s.lifecycle, "chaos_daemons_daemonic_terror_mortal_wounds_pending")
+        assert begin(s).decision_type == "select_shooting_unit"
+        survivor = rules_unit_view_by_id(state=current, unit_instance_id=uid)
+        assert {m.model_instance_id for m in survivor.alive_models()} == {
+            *blues,
+            *units["leader"].own_model_ids(),
+        }
+        exact_restore(s.lifecycle)
     assert len(events(s.lifecycle, "catalog_model_materialization_roll_resolved")) == 1
     assert_replay(s)
 
-    # A surviving Herald and Blue do not erase the paid Pink casualties.
+    # Surviving replacements do not erase the paid Pink casualties.
     from warhammer40k_core.engine.secondary_model_destruction_history import (
         secondary_model_destructions_for_boundary,
         validate_secondary_model_destruction_boundary_history,
@@ -1123,7 +1184,7 @@ def test_barrage_and_failed_shock_keep_their_original_roster_after_split() -> No
         assert len(paid) == 10
         for record, expected in (
             (movement, {mid: paid[mid] for mid in others}),
-            (shooting_record, {**paid, blues[0]: 1}),
+            (shooting_record, {**paid, blues[0]: 1} if historical else paid),
         ):
             history = secondary_model_destructions_for_boundary(state=boundary, record=record)
             losses = [m for row in history for m in row.destroyed_models]

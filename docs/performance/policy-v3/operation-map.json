@@ -53908,7 +53908,9 @@
         "test_barrage_trigger",
         "test_barrage_multi",
         "test_barrage_first_death_at_movement_end",
-        "test_barrage_and_failed_shock_keep_their_original_roster_after_split"
+        "test_barrage_and_failed_shock_keep_their_original_roster_after_split",
+        "_barrage_split",
+        "test_barrage_and_passed_shock_with_raised_disc_after_split"
       ],
       "families": [],
       "sensitive": false,
@@ -58191,6 +58193,17 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "historical-scribes-barrage-8a020094": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/fixtures/scribes-barrage-8a020094.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "mandatory": true,
+      "sensitive": false,
+      "families": []
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

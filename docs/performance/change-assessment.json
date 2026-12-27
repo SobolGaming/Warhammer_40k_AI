@@ -222,11 +222,11 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "f5d5542aced4269460990e136e65c83b6bae2e5027aaa0c736f7248e9dd62337",
+      "after_sha256": "1bd264d95b01ef4f9afadae765d869e8da2610b7ac266c70f78a2571df0e17ba",
       "before_sha256": "421caa5f3c5e99727465fbabb868285d7ef9a629dde15b3c6f1e8bffdb131f78",
       "owners": {
         "@document": {
-          "after": "f5d5542aced4269460990e136e65c83b6bae2e5027aaa0c736f7248e9dd62337",
+          "after": "1bd264d95b01ef4f9afadae765d869e8da2610b7ac266c70f78a2571df0e17ba",
           "before": "421caa5f3c5e99727465fbabb868285d7ef9a629dde15b3c6f1e8bffdb131f78"
         }
       }
@@ -3063,6 +3063,16 @@
         }
       }
     },
+    "tests/factions/chaos_daemons/integration/fixtures/scribes-barrage-8a020094.json": {
+      "after_sha256": "a7146ce3792e427bf39af359a08dc0b531212b75c29aa7e3398969eef145e69b",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "a7146ce3792e427bf39af359a08dc0b531212b75c29aa7e3398969eef145e69b",
+          "before": null
+        }
+      }
+    },
     "tests/factions/chaos_daemons/integration/test_attached_movement_v1008.py": {
       "after_sha256": "b8ca05584e7924b5b3e3526e540db7227ba79280e29d3d7f259672a4e723b9d7",
       "before_sha256": null,
@@ -3110,6 +3120,16 @@
         "test_attached_normal_move": {
           "after": "0c72c2c8591cf3c6b4d2693309d4b1f6a0b4e71ed76ead4efc07854484146260",
           "before": null
+        }
+      }
+    },
+    "tests/factions/chaos_daemons/integration/test_beast_handler_v1008.py": {
+      "after_sha256": "f9699ca45701e52343ff259b485bd3de87d3d4f2cd7f04613ea98acd11a001d8",
+      "before_sha256": "8130bcdb136fe51f09b7f691abfaebe58d2abe9a2c124642fd70df15d72a8ef6",
+      "owners": {
+        "test_beast_handler_loses_only_leading_reroll_on_last_bodyguard_death": {
+          "after": "de4380f830901f70860c98939e959d4147c23d95a925d0b2703152cfb817e7cd",
+          "before": "9f6385959cefa106b1c0d5aecd2ba6273c1572b1889a3b991eb0d559b41f2edc"
         }
       }
     },
@@ -3354,11 +3374,19 @@
       }
     },
     "tests/factions/chaos_daemons/integration/test_sorcerous_syphon_v1008.py": {
-      "after_sha256": "a456f0f870670eaa3240702c1aafcdeb519e24806217de340cd92d8656608358",
+      "after_sha256": "c6d622625e80b9a924d4dd86b99d98f95b9a64a3162b6e1fd90f6b57786bef02",
       "before_sha256": "6be19e93ddd9227fdab66a6d2c6fe35eac54fc2b815c4d1cd9099d0fa7bc3a5b",
       "owners": {
+        "_barrage_split": {
+          "after": "7c1b31a8eec067c3f88322cf6260ee86dba0e27b82dbf6c397fd915f536c4ab7",
+          "before": null
+        },
         "test_barrage_and_failed_shock_keep_their_original_roster_after_split": {
-          "after": "02e860d1a0ed3ef053f569ff83ff51028892df3a17318e00bc1fdf7b036fbd8a",
+          "after": "d1db1d82e77c5e457b6c3064548033d99b1c165411078c2cc974bc28543aba08",
+          "before": null
+        },
+        "test_barrage_and_passed_shock_with_raised_disc_after_split": {
+          "after": "fe7fc6cbce28748905918191b17f1304dae4ca8d6415b46fd1e61132a0d436cf",
           "before": null
         }
       }
@@ -4101,7 +4129,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "7102e327a21a0e7994a478628e8b714749fe2b173892dc7ecb83f5fd37aa2d66",
+  "operation_map_sha256": "0684f8407783da40cce7be8ad8c4d28f91c9c55c2d3127c76c4dfcbd3d62e857",
   "policy": "rules-engine-performance-v3",
   "rows": {
     ".github/workflows/ci.yml": {
@@ -6323,6 +6351,16 @@
       "source_obligation": "Tormentbringer 000004100 Hysterical Frenzy on its own attached formation with Hellflayers 000001144. Verify physical source through attack completion.",
       "unchanged_work": "Preserve optional decisions, per-model rolled reactions, mortal and normal damage provenance, cleanup timing and exact replay."
     },
+    "tests/factions/chaos_daemons/integration/fixtures/scribes-barrage-8a020094.json": {
+      "category": "measured_workload",
+      "operations": [
+        "historical-scribes-barrage-8a020094"
+      ],
+      "rationale": "Pin the original Scribes model geometry for the retained failed Battle-shock regression.",
+      "selected_families": [],
+      "source_obligation": "Preserve the exact typed geometry record at components/0/geometry from 8a020094.",
+      "unchanged_work": "Keep current catalog geometry and the earlier failed Battle-shock assertions separate."
+    },
     "tests/factions/chaos_daemons/integration/test_attached_movement_v1008.py": {
       "category": "measured_workload",
       "operations": [
@@ -6334,6 +6372,16 @@
       "selected_families": [],
       "source_obligation": "MFM v1.7 Starting Strength, Flesh Hounds 5 for 80 or 10 for 150.",
       "unchanged_work": "Reuse the attached Karanak movement and replay, with separate purchased-size assertions."
+    },
+    "tests/factions/chaos_daemons/integration/test_beast_handler_v1008.py": {
+      "category": "measured_workload",
+      "operations": [
+        "december-daemons-test-beast-handler-v1008"
+      ],
+      "rationale": "Check surviving Leader permission after loss of the last Bodyguard under section 19.04.",
+      "selected_families": [],
+      "source_obligation": "Bind the offered charge reroll to the surviving source and verify the explicit decline.",
+      "unchanged_work": "Keep the original setup and seed, resource accounting, state restoration and exact replay."
     },
     "tests/factions/chaos_daemons/integration/test_blue_split_fight_v1008.py": {
       "category": "measured_workload",
@@ -6422,7 +6470,7 @@
       "operations": [
         "december-daemons-test-sorcerous-syphon-v1008"
       ],
-      "rationale": "Use one authenticated unit inventory for historical Battle-shock membership and Movement area target restoration across catalog handoffs.",
+      "rationale": "Preserve historical failed Battle-shock and current raised Disc success at the same seed and poses, with original roster attribution across Split.",
       "selected_families": [],
       "source_obligation": "Bind the physical models at the recorded event, preserving attached membership, status ownership and original source and target range.",
       "unchanged_work": "Keep original poses, dice, command and attack sequencing, disembark and state validation, provider boundaries and pending decisions."

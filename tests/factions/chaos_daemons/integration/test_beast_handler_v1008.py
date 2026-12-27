@@ -697,7 +697,7 @@ def test_beast_handler_loses_only_leading_reroll_on_last_bodyguard_death() -> No
                     "player-a"
                 ],
             )
-            is None
+            == permission
         )
     assert state.command_point_total("player-a") == 1
     window = choose(session, "complete_charge_phase", result_id="decline-enemy-charge")
@@ -721,7 +721,15 @@ def test_beast_handler_loses_only_leading_reroll_on_last_bodyguard_death() -> No
     assert use.command_point_modifier_source_ids == (_SOURCE,)
     assert use.command_point_transaction_id
     assert state.command_point_total("player-a") == 0
-    after = choose(session, group, result_id="survivor-charge")
+    # Under 19.04 the original surviving Leader keeps its own grant.
+    offer = choose(session, group, result_id="survivor-charge")
+    assert offer.decision_type == "select_dice_reroll"
+    assert offer.actor_id == "player-a"
+    assert tuple(o.option_id for o in offer.options) == ("decline", "reroll:0,1")
+    assert payload_object(offer.payload)["permission"] == permission.to_payload()
+    assert not events(life, "charge_roll_resolved")
+    exact_restore(life)
+    after = choose(session, "decline", result_id="survivor-decline")
     assert after.decision_type != "select_dice_reroll"
     (event,) = events(life, "charge_roll_resolved")
     roll = ChargeRollResult.from_payload(
