@@ -81,6 +81,146 @@
         }
       }
     },
+    "docs/performance/current/december-901-reviewed-cavalcade-authority-comparison.json": {
+      "after_sha256": "fc9c8fbf6d5b430764ec7bcce92854a5ff1181478a6730fe3323cd908e1439dc",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "fc9c8fbf6d5b430764ec7bcce92854a5ff1181478a6730fe3323cd908e1439dc",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-dice.json": {
+      "after_sha256": "7371115e0171fe1f12708fbb4c09a6f2d7c682022d1571b2056dfed659c34211",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "7371115e0171fe1f12708fbb4c09a6f2d7c682022d1571b2056dfed659c34211",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-dice_sustained.json": {
+      "after_sha256": "d7792547df15291f913ad19bc15625775c2e3312d6a06a1ba54e777232c94c96",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "d7792547df15291f913ad19bc15625775c2e3312d6a06a1ba54e777232c94c96",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-external_contract_source_reuse.json": {
+      "after_sha256": "0756c701ea59e4be3af8d64a1e49f0ead093867a2af5cf32bf2d40ba8c4c7349",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "0756c701ea59e4be3af8d64a1e49f0ead093867a2af5cf32bf2d40ba8c4c7349",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-fight.json": {
+      "after_sha256": "77c9691348d5180603559a169109fda5e44c0eefa474276c24d0621c5541f255",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "77c9691348d5180603559a169109fda5e44c0eefa474276c24d0621c5541f255",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-movement.json": {
+      "after_sha256": "aa706f87ca1d3256109b5c03750768b4625543ad579ddf51a3d6ea1bb817b6af",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "aa706f87ca1d3256109b5c03750768b4625543ad579ddf51a3d6ea1bb817b6af",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-objective_control.json": {
+      "after_sha256": "9ab3348c4c3a4d92b3c3ce14c81c922ca4a2cb587157b229c87fc370af71a493",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "9ab3348c4c3a4d92b3c3ce14c81c922ca4a2cb587157b229c87fc370af71a493",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-reconstruction.json": {
+      "after_sha256": "b46881730d951212d4861d7cfa581cf716b1dce66b977ae2e364a4ea4595494d",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "b46881730d951212d4861d7cfa581cf716b1dce66b977ae2e364a4ea4595494d",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-revival.json": {
+      "after_sha256": "0de2a12357ffb68c25b5888093f203e3de3c7146a6b8e8ebd1e0dd742a9aefb5",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "0de2a12357ffb68c25b5888093f203e3de3c7146a6b8e8ebd1e0dd742a9aefb5",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-roster.json": {
+      "after_sha256": "602511a3f6c1940dffcc036a8c00b39ea6edfaeb71d3f4995948688ab84c3632",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "602511a3f6c1940dffcc036a8c00b39ea6edfaeb71d3f4995948688ab84c3632",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-setup.json": {
+      "after_sha256": "b1c5da40372c8a8b90014d5bd1d485924c9ca122bbdc52aca0a32c7034c3fd62",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "b1c5da40372c8a8b90014d5bd1d485924c9ca122bbdc52aca0a32c7034c3fd62",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-shock_reconstruction.json": {
+      "after_sha256": "6b075fb8c945443e7725375d6967fa8170facca961626ffb1fdb3a6bee76e4a8",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "6b075fb8c945443e7725375d6967fa8170facca961626ffb1fdb3a6bee76e4a8",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/december-901-reviewed-visibility.json": {
+      "after_sha256": "bbacad7fd7a1a0dcfd5862bf6488ba03149ece3080bb4ee7928c0649de1c9dc5",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "bbacad7fd7a1a0dcfd5862bf6488ba03149ece3080bb4ee7928c0649de1c9dc5",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/december-901-reviewed-external-contract.sha256": {
+      "after_sha256": "fc5cf52e0429fa466a2ab65d38b15a56b507ba025ffc205e75f7ccd68bcccc9b",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "fc5cf52e0429fa466a2ab65d38b15a56b507ba025ffc205e75f7ccd68bcccc9b",
+          "before": null
+        }
+      }
+    },
     "docs/performance/december-combined-606e266a8f6e-external-contract.sha256": {
       "after_sha256": "166922c5e15273a66f04e6771022ecc5957ecb7686624396b8fecbe0a4ef95c7",
       "before_sha256": null,
@@ -4113,19 +4253,19 @@
     }
   },
   "comparisons": {
-    "cavalcade-authority-comparison": "pending/cavalcade-authority-comparison",
-    "dice": "pending/dice",
-    "dice_sustained": "pending/dice_sustained",
-    "external_contract_source_reuse": "pending/external_contract_source_reuse",
-    "fight": "pending/fight",
-    "movement": "pending/movement",
-    "objective_control": "pending/objective_control",
-    "reconstruction": "pending/reconstruction",
-    "revival": "pending/revival",
-    "roster": "pending/roster",
-    "setup": "pending/setup",
-    "shock_reconstruction": "pending/shock_reconstruction",
-    "visibility": "pending/visibility"
+    "cavalcade-authority-comparison": "docs/performance/current/december-901-reviewed-cavalcade-authority-comparison.json",
+    "dice": "docs/performance/current/december-901-reviewed-dice.json",
+    "dice_sustained": "docs/performance/current/december-901-reviewed-dice_sustained.json",
+    "external_contract_source_reuse": "docs/performance/current/december-901-reviewed-external_contract_source_reuse.json",
+    "fight": "docs/performance/current/december-901-reviewed-fight.json",
+    "movement": "docs/performance/current/december-901-reviewed-movement.json",
+    "objective_control": "docs/performance/current/december-901-reviewed-objective_control.json",
+    "reconstruction": "docs/performance/current/december-901-reviewed-reconstruction.json",
+    "revival": "docs/performance/current/december-901-reviewed-revival.json",
+    "roster": "docs/performance/current/december-901-reviewed-roster.json",
+    "setup": "docs/performance/current/december-901-reviewed-setup.json",
+    "shock_reconstruction": "docs/performance/current/december-901-reviewed-shock_reconstruction.json",
+    "visibility": "docs/performance/current/december-901-reviewed-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
@@ -4213,6 +4353,118 @@
       "selected_families": [],
       "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
       "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
+    },
+    "docs/performance/current/december-901-reviewed-cavalcade-authority-comparison.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched cavalcade-authority-comparison evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-dice.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-dice_sustained.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice_sustained evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-movement.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched movement evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-objective_control.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched objective_control evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-revival.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched revival evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-roster.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched roster evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-shock_reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched shock_reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/december-901-reviewed-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched visibility evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/december-901-reviewed-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+      "selected_families": [],
+      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
+      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
     },
     "docs/performance/december-combined-606e266a8f6e-external-contract.sha256": {
       "category": "governance",
