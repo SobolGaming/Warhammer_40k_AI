@@ -859,6 +859,7 @@ class GenericRuleStratagemCostChoiceAbility:
     hook_id_builder: GenericRuleHookIdBuilder
     request_builder: StratagemCostChoiceRequestBuilder
     result_builder: StratagemCostChoiceResultBuilder
+    optional_discount_modifier_id_builder: GenericRuleHookIdBuilder | None = None
 
     @property
     def hook_family(self) -> GenericRuleAbilityHookFamily:
@@ -871,6 +872,10 @@ class GenericRuleStratagemCostChoiceAbility:
             source_rule_id=self.source_rule_id,
             set_validated_values=self._set_validated_identity,
         )
+        if self.optional_discount_modifier_id_builder is not None:
+            _validate_callable(
+                "Optional discount modifier ID builder", self.optional_discount_modifier_id_builder
+            )
         _validate_callable(
             "Generic stratagem cost choice ability hook_id_builder",
             self.hook_id_builder,

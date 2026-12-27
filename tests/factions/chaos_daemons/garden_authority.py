@@ -7,6 +7,8 @@ import json
 import pytest
 
 from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
+from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import army_rule
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.lifecycle import GameLifecycle
@@ -230,7 +232,6 @@ def check_warp_rifts(config: GameConfig, *, clear: bool) -> None:
         condition.allows(
             models=models, scenario=scenario, deployment_zones=mission.deployment_zones
         )
-    from warhammer40k_core.adapters.local_session import LocalGameSession
     from warhammer40k_core.engine.event_log import validate_json_value
     from warhammer40k_core.engine.movement_proposals import (
         MovementProposalRequest,
@@ -382,3 +383,159 @@ def check_warp_rifts(config: GameConfig, *, clear: bool) -> None:
                 match=r"Ingress placement|Arrival terrain|distance grant",
             ):
                 GameLifecycle.from_payload(altered)
+
+
+def check_garden_departure(
+    session: LocalGameSession,
+    request: DecisionRequest,
+    source: str,
+    beast: str,
+    opponent: str,
+    area_id: str,
+) -> None:
+    from math import isclose
+
+    from tests.factions.chaos_daemons.december_formation import FORMATION_DECISIONS
+    from tests.factions.chaos_daemons.december_game import events, exact_restore
+    from tests.support.section11_fixtures import choose, witness
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
+        terrain_shadow,
+    )
+    from warhammer40k_core.engine.mission_terrain import (
+        mission_logical_terrain_area_by_id,
+        model_intersects_logical_terrain_area,
+    )
+    from warhammer40k_core.engine.movement_proposals import (
+        MovementProposalPayload,
+        MovementProposalRequest,
+    )
+    from warhammer40k_core.engine.phase import LifecycleStatusKind
+    from warhammer40k_core.engine.replay import ReplayRunner
+    from warhammer40k_core.engine.rules_unit_geometry import (
+        placed_alive_geometry_models_for_rules_unit,
+    )
+    from warhammer40k_core.engine.stratagems import stratagem_decline_payload
+
+    life = session.lifecycle
+    (grant,) = events(life, "arrival_terrain_area_established")
+    # Carry the same game forward. Neither side attacks, B stays put.
+    for index in range(24):
+        state = life.state
+        assert state is not None
+        family = request.decision_type
+        actor = request.actor_id
+        rid = f"garden-transition-{index}"
+        if family == "select_movement_unit":
+            if actor == "player-a":
+                break
+            assert actor == "player-b"
+            option = opponent
+        elif family == "select_movement_action":
+            assert actor == "player-b"
+            option = "remain_stationary"
+        elif family == "select_shooting_unit":
+            option = "complete_shooting_phase"
+        elif family == "submit_stratagem_target_proposal":
+            outcome = session.submit_parameterized_payload(
+                request_id=request.request_id, result_id=rid, payload=stratagem_decline_payload()
+            )
+            assert outcome.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+            assert outcome.decision_request is not None
+            request = outcome.decision_request
+            continue
+        elif family in ("resolve_sequencing_order", "select_faction_rule_battle_round_option"):
+            option = request.options[0].option_id
+        else:
+            assert family == "use_stratagem", request
+            option = "decline_stratagem_window"
+        assert option in {row.option_id for row in request.options}
+        request = choose(session, option, result_id=rid)
+    else:
+        pytest.fail("No second Movement phase for the seeded army")
+    state = life.state
+    assert state is not None
+    assert state.battle_round == 2
+    assert state.current_battle_phase is BattlePhase.MOVEMENT
+    assert state.active_player_id == "player-a"
+    action = choose(session, source, result_id="garden-leave")
+    assert action.decision_type == "select_movement_action"
+    proposal = choose(session, "normal_move", result_id="garden-walk")
+    assert proposal.decision_type == "submit_movement_proposal"
+    context = MovementProposalRequest.from_decision_request_payload(proposal.payload)
+    assert context.unit_instance_id == source
+    assert context.movement_phase_action is not None
+    assert context.context is not None
+    mode = context.context["movement_mode"]
+    assert isinstance(mode, str)
+    move = MovementProposalPayload(
+        proposal.request_id,
+        context.proposal_kind,
+        source,
+        context.movement_phase_action,
+        witness(state, source, 0.0, -1.3),
+        movement_mode=mode,
+    )
+    result = session.submit_parameterized_payload(
+        request_id=proposal.request_id,
+        result_id="garden-path",
+        payload=validate_json_value(move.to_payload()),
+    )
+    assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, result.message
+    assert result.decision_request is not None
+    assert result.decision_request.decision_type == "select_movement_unit"
+    assert (
+        choose(session, beast, result_id="garden-beast").decision_type == "select_movement_action"
+    )
+    pending = choose(session, "remain_stationary", result_id="garden-hold")
+    # Round two can have paid windows at the end of Movement.
+    for index in range(6):
+        assert life.state is not None
+        if life.state.current_battle_phase is BattlePhase.SHOOTING:
+            break
+        assert life.state.current_battle_phase is BattlePhase.MOVEMENT, pending
+        assert exact_restore(life).pending_decision_request() == pending
+        rid = f"garden-phase-end-{index}"
+        if pending.decision_type == "submit_stratagem_target_proposal":
+            status = session.submit_parameterized_payload(
+                request_id=pending.request_id, result_id=rid, payload=stratagem_decline_payload()
+            )
+            assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+            assert status.decision_request is not None
+            pending = status.decision_request
+        else:
+            assert pending.decision_type == "use_stratagem", pending
+            pending = choose(session, "decline_stratagem_window", result_id=rid)
+    assert life.state is not None
+    assert life.state.current_battle_phase is BattlePhase.SHOOTING, pending
+    for current in (life, exact_restore(life)):
+        check = current.state
+        assert check is not None
+        assert check.current_battle_phase is BattlePhase.SHOOTING
+        assert check.battle_round == 2
+        assert check.active_player_id == "player-a"
+        assert check.mission_setup is not None
+        assert events(current, grant.event_type) == (grant,)
+        assert any(effect.to_payload() == grant.payload for effect in check.persisting_effects)
+        assert terrain_shadow.granted_area_ids(check, "player-a") == (area_id,)
+        assert terrain_shadow.granted_area_ids(check, "player-b") == ()
+        assert check.battlefield_state is not None
+        placement = check.battlefield_state.unit_placement_by_id(source)
+        (position,) = placement.model_placements
+        assert isclose(position.pose.position.x, 34.0, rel_tol=0, abs_tol=1e-9)
+        assert isclose(position.pose.position.y, 16.4, rel_tol=0, abs_tol=1e-9)
+        area = mission_logical_terrain_area_by_id(
+            check.mission_setup, logical_terrain_area_id=area_id
+        )
+        for recipient, present in ((source, False), (beast, True)):
+            (model,) = placed_alive_geometry_models_for_rules_unit(
+                state=check, unit_instance_id=recipient
+            )
+            assert model_intersects_logical_terrain_area(model, area=area) is present
+            assert terrain_shadow.reaches(check, "player-a", recipient) is present
+        assert army_rule.unit_within_shadow_of_chaos(
+            state=check, player_id="player-a", unit_instance_id=beast
+        )
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="garden-left")).run()
+    assert replay.reproduced_exactly
+    assert replay.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS

@@ -51,7 +51,9 @@ def runtime_contribution() -> RuntimeContentContribution:
             StratagemCostModifierBinding(_HOOK, _SOURCE, _cost, repeat_target=_repeat),
         ),
         stratagem_cost_choice_hook_bindings=(
-            StratagemCostChoiceHookBinding(_HOOK, _SOURCE, _request, _accept),
+            StratagemCostChoiceHookBinding(
+                _HOOK, _SOURCE, _request, _accept, optional_discount_modifier_id=_HOOK
+            ),
         ),
     )
 
@@ -153,6 +155,7 @@ def _cost(context: StratagemCostModifierContext) -> ModifierTerm | None:
     if not context.preview_optional_discounts and not recorded_stratagem_discount_choice(
         decisions=context.decisions,
         hook_id=_HOOK,
+        source_request_id=context.source_decision_request_id,
         source_result_id=context.source_decision_result_id,
     ):
         return None

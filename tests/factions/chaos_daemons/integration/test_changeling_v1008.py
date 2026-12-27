@@ -142,6 +142,21 @@ def _check_range(operative: str, datasheet_id: str, diameter_mm: int, gap: int) 
     attacker = units["belakor"]
     target = units[operative].unit_instance_id
     view = rules_unit_view_by_id(state=state, unit_instance_id=target)
+    from warhammer40k_core.engine.stealth import (
+        native_stealth_model_sources,
+        rules_unit_stealth_sources,
+    )
+
+    (model_id,) = units[operative].own_model_ids()
+    expected = (
+        ("40k-app:v1008:chaos-daemons:the-changeling:stealth",)
+        if operative == "the-changeling"
+        else ()
+    )
+    assert native_stealth_model_sources(view) == {model_id: expected}
+    assert (
+        rules_unit_stealth_sources(state=state, target_unit_instance_id=target) is not None
+    ) is bool(expected)
     profile = lone_operative_profile_for_rules_unit(view)
     assert profile is not None
     assert profile.source_id == f"40k-app:v1008:chaos-daemons:{operative}:lone-operative"

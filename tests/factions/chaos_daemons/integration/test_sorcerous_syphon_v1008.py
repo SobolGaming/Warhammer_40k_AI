@@ -9,7 +9,7 @@ from dataclasses import replace
 import pytest
 
 from tests.factions.chaos_daemons.december_formation import formation_model_scene, formation_session
-from tests.factions.chaos_daemons.december_game import events, exact_restore
+from tests.factions.chaos_daemons.december_game import assert_aura_consumer, events, exact_restore
 from tests.factions.chaos_daemons.december_psychic import epitome_daemonettes_config
 from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
 from tests.support.section02_consumers import payload_object
@@ -19,6 +19,7 @@ from tests.support.section11_fixtures import begin, choose
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.attack_gathering_wound_rules import WoundGatheringContext
 from warhammer40k_core.engine.catalog_attack_context_rule_runtime import rules_units_within
+from warhammer40k_core.engine.faction_content.runtime_evidence import RuntimeEvidenceProvider
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
     sorcerous_syphon,
     swallow_energy,
@@ -156,6 +157,14 @@ def test_sorcerous_syphon_at_physical_boundary(
     )
     profiles = {p.profile_id: p for item in catalog.wargear for p in item.weapon_profiles}
     profile = profiles[weapon]
+    assert_aura_consumer(
+        config,
+        runtime_content_bundle(life),
+        datasheet_id="000001119",
+        source="40k-app:v1008:chaos-daemons:the-blue-scribes:000001119:sorcerous-syphon",
+        category="datasheet.aura.psychic_wound_roll_modifier",
+        provider=RuntimeEvidenceProvider.WOUND_ROLL_MODIFIER,
+    )
     attacker = units[attacker_key]
     firing_id = attacker.own_models[int(scene == "unit")].model_instance_id
     for current in (life, exact_restore(life)):

@@ -1,11 +1,14 @@
 """December Blue Horrors Leadership aura in live and restored formations."""
 
+from __future__ import annotations
+
 from dataclasses import replace
+from typing import TYPE_CHECKING
 
 import pytest
 
 from tests.factions.chaos_daemons.december_formation import formation_model_scene
-from tests.factions.chaos_daemons.december_game import exact_restore
+from tests.factions.chaos_daemons.december_game import assert_aura_consumer, exact_restore
 from tests.factions.chaos_daemons.enrapturess import enrapturess_config
 from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
 from warhammer40k_core.core.modifiers import ModifierOperation, ModifierTerm
@@ -21,6 +24,7 @@ from warhammer40k_core.engine.battle_shock_test_service import (
     BattleShockTestRuntime,
     materialize_battle_shock_test_request,
 )
+from warhammer40k_core.engine.faction_content.runtime_evidence import RuntimeEvidenceProvider
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import AttachmentDeclaration, UnitMusterSelection
@@ -29,6 +33,10 @@ from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.unit_factory import UnitFactory
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.geometry.pose import Pose
+
+if TYPE_CHECKING:
+    from warhammer40k_core.adapters.local_session import LocalGameSession
+    from warhammer40k_core.engine.decision_request import DecisionRequest
 
 SOURCE = "40k-app:v1008:chaos-daemons:blue-horrors:000002583:sullen-malevolence"
 PROFILE = "000002583:blue-horrors"
@@ -83,8 +91,9 @@ def test_sullen_malevolence_leadership_at_the_battle_shock_boundary(
     def ranks(x: int) -> tuple[Pose, ...]:
         return tuple(Pose.at(x + i * 1.2, y) for y in (54, 55.2) for i in range(5))
 
+    config = _config()
     life, units = formation_model_scene(
-        config=_config(),
+        config=config,
         poses={
             "caster": (Pose.at(28, 55),),
             "blue": ranks(21),
@@ -93,6 +102,14 @@ def test_sullen_malevolence_leadership_at_the_battle_shock_boundary(
         },
         battle_phase=BattlePhase.SHOOTING,
         turn_player_id="player-b",
+    )
+    assert_aura_consumer(
+        config,
+        runtime_content_bundle(life),
+        datasheet_id="000002583",
+        source=SOURCE,
+        category="datasheet.aura.leadership_modifier",
+        provider=RuntimeEvidenceProvider.UNIT_CHARACTERISTIC_MODIFIER,
     )
     for current in (life, exact_restore(life)):
         for name, delta in (("belakor", penalty), ("other", 0)):
@@ -734,6 +751,10 @@ def test_last_blue_removal_ends_sullen() -> None:
     (survivor,) = rules_unit_view_by_id(state=life.state, unit_instance_id=uid).alive_models()
     assert survivor.model_instance_id in brimstones
     assert offer["eligible_model_instance_ids"] == [survivor.model_instance_id]
+    _assert_yellow_claws_after_decline(
+        session.fork(), request, survivor.model_instance_id, uid, harp.unit_instance_id
+    )
+    assert begin(session) == request
     before = (
         rules_unit_view_by_id(state=life.state, unit_instance_id=enemy)
         .alive_models()[0]
@@ -788,3 +809,164 @@ def test_last_blue_removal_ends_sullen() -> None:
     (issued,) = (e for e in after if e.event_type == "decision_requested")
     assert payload_object(issued.payload)["request_id"] == following.request_id
     assert_replay(session)
+
+
+def _assert_yellow_claws_after_decline(
+    branch: LocalGameSession,
+    offer: DecisionRequest,
+    bearer: str,
+    attacker: str,
+    harp: str,
+) -> None:
+    from tests.factions.chaos_daemons.december_game import events
+    from tests.factions.chaos_daemons.enrapturess import assert_replay, resume
+    from tests.support.section02_consumers import payload_object
+    from tests.support.section04_fixtures import weapon_rows
+    from tests.support.section11_fixtures import begin, choose
+    from tests.support.section12_fixtures import melee_payload
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.phase import LifecycleStatusKind
+
+    assert begin(branch) == offer
+    assert offer.actor_id == "player-a"
+    life = branch.lifecycle
+    prefix = len(life.decision_controller.event_log.records)
+    decline = branch.submit_parameterized_payload(
+        request_id=offer.request_id,
+        result_id="keep-brimstone",
+        payload={
+            "proposal_kind": "fight_model_sacrifice",
+            "proposal_request_id": offer.request_id,
+            "target_unit_instance_id": None,
+            "model_instance_ids": [],
+        },
+    )
+    assert decline.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    for index in range(4):
+        request = begin(branch)
+        if request.decision_type != "select_core_ability_instance":
+            break
+        assert payload_object(request.payload)["ability_family"] == "fights_first"
+        choose(branch, min(o.option_id for o in request.options), result_id=f"keep-core-{index}")
+    else:
+        pytest.fail("No melee declaration after the issued core choices")
+    assert request.decision_type == "submit_melee_declaration"
+    assert request.actor_id == "player-a"
+    (weapon,) = weapon_rows(request)
+    gear = "000002583:yellow-claws"
+    assert weapon["model_instance_id"] == bearer
+    assert weapon["wargear_id"] == gear
+    assert weapon["weapon_profile_id"] == gear + ":1"
+    assert weapon["fixed_attacks"] == 2
+    assert (
+        weapon["engaged_target_unit_instance_ids"]
+        == payload_object(offer.payload)["eligible_target_unit_instance_ids"]
+    )
+    printed = payload_object(weapon["weapon_profile"])
+    assert printed["source_ids"] == ["40k-app:v1008:chaos-daemons:blue-horrors"]
+    assert printed["keywords"] == []
+    assert payload_object(printed["skill"])["base"] == 5
+    assert payload_object(printed["strength"])["base"] == 2
+    assert payload_object(printed["armor_penetration"])["base"] == 0
+    assert payload_object(printed["damage_profile"])["fixed_damage"] == 1
+    proposal = payload_object(melee_payload(request, attack=False))
+    assert proposal["unit_instance_id"] == attacker
+    assert (
+        proposal["source_decision_request_id"]
+        == payload_object(offer.payload)["activation_request_id"]
+    )
+    assert proposal["source_decision_result_id"] == "brimstones-fight"
+    proposal["declarations"] = validate_json_value(
+        [
+            {
+                "attacker_model_instance_id": bearer,
+                "wargear_id": gear,
+                "weapon_profile_id": gear + ":1",
+                "weapon_instance_id": weapon["weapon_instance_id"],
+                "selected_weapon_ability_ids": [],
+                "target_allocations": [{"target_unit_instance_id": harp}],
+            }
+        ]
+    )
+    branch = resume(branch)
+    life = branch.lifecycle
+    status = branch.submit_parameterized_payload(
+        request_id=request.request_id, result_id="yellow-claws", payload=proposal
+    )
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.message
+    for index in range(6):
+        history = life.decision_controller.event_log.records[prefix:]
+        if any(event.event_type == "fight_activation_completed" for event in history):
+            break
+        next_request = begin(branch)
+        assert next_request.decision_type in {"select_core_ability_instance", "use_stratagem"}
+        if next_request.decision_type == "select_core_ability_instance":
+            assert payload_object(next_request.payload)["ability_family"] == "fights_first"
+            choice = min(o.option_id for o in next_request.options)
+        else:
+            choice = "decline_stratagem_window"
+        choose(branch, choice, result_id=f"finish-claws-{index}")
+
+    history = life.decision_controller.event_log.records[prefix:]
+    assert not any(
+        event.event_type
+        in {
+            "fight_model_sacrifice_rolled",
+            "fight_model_sacrifice_destroyed",
+            "fight_model_sacrifice_damage",
+            "melee_declaration_not_available",
+        }
+        for event in history
+    )
+    relevant = [
+        event
+        for event in history
+        if event.event_type
+        in {
+            "fight_model_sacrifice_completed",
+            "melee_declaration_accepted",
+            "attack_sequence_completed",
+            "fight_selection_completed",
+            "unit_has_fought",
+            "fight_activation_completed",
+        }
+    ]
+    assert [event.event_type for event in relevant] == [
+        "fight_model_sacrifice_completed",
+        "melee_declaration_accepted",
+        "attack_sequence_completed",
+        "fight_selection_completed",
+        "unit_has_fought",
+        "fight_activation_completed",
+    ]
+    kept, accepted, completed, selected, fought, ended = (
+        payload_object(event.payload) for event in relevant
+    )
+    assert kept["request_id"] == offer.request_id
+    assert kept["result_id"] == "keep-brimstone"
+    assert kept["target_unit_instance_id"] is None
+    assert kept["model_instance_ids"] == []
+    assert accepted["request_id"] == request.request_id
+    assert accepted["result_id"] == "yellow-claws"
+    assert payload_object(accepted["proposal"])["declarations"] == proposal["declarations"]
+    sequence = accepted["attack_sequence_id"]
+    assert completed["sequence_id"] == selected["attack_sequence_id"] == sequence
+    assert selected["has_fought"] is True
+    assert fought["attack_sequence_id"] == sequence
+    assert ended["result_id"] == "brimstones-fight"
+    hits = [
+        payload_object(step["payload"])
+        for event in events(life, "attack_sequence_step")
+        if (step := payload_object(event.payload))["sequence_id"] == sequence
+        and step["step"] == "hit"
+    ]
+    assert len(hits) == 2
+    for hit in hits:
+        assert hit["weapon_profile_id"] == gear + ":1"
+        assert hit["target_number"] == 5
+        assert hit["skipped"] is False
+        assert hit["roll_state"] is not None
+    assert life.state is not None
+    remaining = rules_unit_view_by_id(state=life.state, unit_instance_id=attacker).alive_models()
+    assert [m.model_instance_id for m in remaining] == [bearer]
+    assert_replay(branch)

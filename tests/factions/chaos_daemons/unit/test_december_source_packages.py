@@ -238,3 +238,29 @@ def test_december_runtime_sources_preserve_legacy_inventory() -> None:
             exploding,
         }
     )
+
+
+@pytest.mark.parametrize("owner", ["monster-mash", "cavalcade-shadow-bloodthirster"])
+def test_stock_daemon_attachments_match_december_mfm(owner: str) -> None:
+    from warhammer40k_core.core.attachment_eligibility import AttachmentRole
+    from warhammer40k_core.engine.army_points import catalog_with_mfm_attachment_allowances
+
+    stock, _ = mfm.roster_catalog(owner)
+    overlay = catalog_with_mfm_attachment_allowances(
+        catalog=stock, faction_id="chaos-daemons", source_package=mfm.source_package()
+    )
+    assert stock == overlay
+    for sheet_id, slug in (("000001462", "changecaster"), ("000001464", "fluxmaster")):
+        sheet = stock.datasheet_by_id(sheet_id)
+        (eligibility,) = sheet.attachment_eligibilities
+        assert eligibility.role is AttachmentRole.LEADER
+        assert tuple(target.bodyguard_datasheet_id for target in eligibility.targets) == (
+            "000002583",
+            "000002584",
+        )
+        for target in eligibility.targets:
+            assert target.required_wargear_ids == ()
+            assert target.source_ids == (
+                "40k-app:v1008:chaos-daemons:" + slug,
+                "gw-11e-mfm-2026-12:faction:chaos-daemons:unit:units-" + slug + ":leader",
+            )

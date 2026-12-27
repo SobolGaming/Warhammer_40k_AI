@@ -32,7 +32,7 @@ from warhammer40k_core.engine.player_army_list import (
     player_army_list_from_json_bytes,
 )
 from warhammer40k_core.engine.replay import ReplayRunner
-from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
+from warhammer40k_core.engine.wargear_selections import ModelProfileSelection, WargearSelection
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_sources_v1008 as sources,
 )
@@ -44,6 +44,8 @@ SHEET = "000002584"
 PROFILE = "000002584:pink-horror"
 FLAMES = "000002584:coruscating-pink-flames"
 CLAWS = "000002584:pink-claws"
+ICON = SHEET + ":daemonic-icon"
+INSTRUMENT = SHEET + ":instrument-of-chaos"
 
 
 def test_reviewed_pink_stock() -> None:
@@ -59,12 +61,25 @@ def test_reviewed_pink_stock() -> None:
     assert DatasheetDefinition.from_payload(sheet.to_payload()) == sheet
     (entry,) = sheet.composition
     assert (entry.model_profile_id, entry.min_models, entry.max_models) == (PROFILE, 10, 10)
-    assert [o.default_wargear_ids for o in sheet.wargear_options] == [(FLAMES,), (CLAWS,)]
+    assert [o.default_wargear_ids for o in sheet.wargear_options] == [(), (), (FLAMES,), (CLAWS,)]
     assert [o.option_id for o in sheet.wargear_options] == [
+        SHEET + ":daemonic-icon:option-2",
+        SHEET + ":instrument-of-chaos:option-1",
         PROFILE + ":default:coruscating-pink-flames",
         PROFILE + ":default:pink-claws",
     ]
     gear = {w.wargear_id: w for w in catalog.wargear}
+    for option, item, other in zip(
+        sheet.wargear_options[:2], (ICON, INSTRUMENT), (INSTRUMENT, ICON), strict=True
+    ):
+        assert option.model_profile_id == PROFILE
+        assert option.allowed_wargear_ids == (item,)
+        assert (option.min_selections, option.max_selections) == (0, 1)
+        (condition,) = option.conditions
+        assert condition.wargear_ids == (other,)
+        assert gear[item].source_ids == sheet.source_ids
+        (ability,) = (a for a in sheet.abilities if a.source_wargear_id == item)
+        assert ability.source_id == sheet.source_ids[0] + ":" + item
     for item in (FLAMES, CLAWS):
         (weapon,) = gear[item].weapon_profiles
         assert weapon.profile_id == item + ":standard"
@@ -163,8 +178,10 @@ def test_pink_stock_strict_reserves_restore_and_replay() -> None:
         GameLifecycle.from_payload(changed)
 
 
-@pytest.mark.parametrize(("seed", "casualties"), [("01", 2), ("02", 4)])
-def test_stock_pink_split_after_casualty(seed: str, casualties: int) -> None:
+@pytest.mark.parametrize(
+    ("seed", "casualties", "attached"), [("01", 2, False), ("02", 4, False), ("02", 2, True)]
+)
+def test_stock_pink_split_after_casualty(seed: str, casualties: int, attached: bool) -> None:
 
     from tests.factions.chaos_daemons.december_formation import (
         formation_model_scene,
@@ -172,36 +189,62 @@ def test_stock_pink_split_after_casualty(seed: str, casualties: int) -> None:
     )
     from tests.factions.chaos_daemons.december_game import events
     from tests.factions.chaos_daemons.enrapturess import enrapturess_config
+    from tests.factions.chaos_daemons.horror_leaders import CASTER, PINK, horror_roster
     from tests.support.section02_consumers import payload_object
     from tests.support.section04_fixtures import weapon_rows
     from tests.support.section10_fixtures import submit
     from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
     from warhammer40k_core.geometry.pose import Pose
 
     # Preserve the paid ten-model selection in a compact legal roster against Be'lakor.
-    base = enrapturess_config(attached=False, solo=True, seed=seed)
-    pink_request = _pink_config(base, 150).army_muster_requests[0]
-    own, enemy = base.army_muster_requests
-    assert own.points_source_package_id == pink_request.points_source_package_id
-    assert pink_request.unit_selections[-1].unit_selection_id == "pink"
-    assert pink_request.unit_points[-1].unit_selection_id == "pink"
-    own = replace(
-        own,
-        unit_selections=(*own.unit_selections, pink_request.unit_selections[-1]),
-        unit_points=(*own.unit_points, pink_request.unit_points[-1]),
-    )
+    if attached:
+        base = horror_roster(CASTER, PINK, attached=True, seed=seed)
+        own, enemy = base.army_muster_requests
+        leader_key, guard_key = "leader", "guard"
+        caster, guard = own.unit_selections
+        outfitted = replace(
+            guard,
+            wargear_selections=(
+                WargearSelection(ICON + ":option-2", PROFILE, (ICON,)),
+                WargearSelection(INSTRUMENT + ":option-1", PROFILE, (INSTRUMENT,)),
+            ),
+        )
+        own = replace(own, unit_selections=(caster, outfitted))
+    else:
+        base = enrapturess_config(attached=False, solo=True, seed=seed)
+        pink_request = _pink_config(base, 150).army_muster_requests[0]
+        own, enemy = base.army_muster_requests
+        assert own.points_source_package_id == pink_request.points_source_package_id
+        assert pink_request.unit_selections[-1].unit_selection_id == "pink"
+        assert pink_request.unit_points[-1].unit_selection_id == "pink"
+        own = replace(
+            own,
+            unit_selections=(*own.unit_selections, pink_request.unit_selections[-1]),
+            unit_points=(*own.unit_points, pink_request.unit_points[-1]),
+        )
+        leader_key, guard_key = "harp", "pink"
     life, units = formation_model_scene(
         config=replace(base, army_muster_requests=(own, enemy)),
         poses={
-            "harp": (Pose.at(18, 55),),
-            "pink": tuple(Pose.at(29 + i * 1.4, y) for y in (55, 56.4) for i in range(5)),
+            leader_key: (Pose.at(26.9, 55.7) if attached else Pose.at(18, 55),),
+            guard_key: tuple(Pose.at(29 + i * 1.4, y) for y in (55, 56.4) for i in range(5)),
             "belakor": (Pose.at(40.5, 55),),
         },
         battle_phase=BattlePhase.SHOOTING,
         turn_player_id="player-b",
     )
     session = formation_session(life)
-    pink = units["pink"]
+    pink = units[guard_key]
+    assert life.state is not None
+    bearers = {
+        model.model_instance_id
+        for model in pink.own_models
+        if {ICON, INSTRUMENT}.intersection(model.wargear_ids)
+    }
+    assert len(bearers) == (2 if attached else 0)
+    target = rules_unit_view_by_id(state=life.state, unit_instance_id=pink.unit_instance_id)
+    assert target.is_attached_rules_unit is attached
     belakor = units["belakor"]
     assert len(pink.own_models) == 10
     assert begin(session).decision_type == "select_shooting_unit"
@@ -214,7 +257,7 @@ def test_stock_pink_split_after_casualty(seed: str, casualties: int) -> None:
         for r in weapon_rows(declaration)
         if r["weapon_profile_id"] == "000001148:betraying-shades:witchfire"
     ]
-    status = submit(session, [shade], [pink.unit_instance_id], "normal")
+    status = submit(session, [shade], [target.unit_instance_id], "normal")
     assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
     for i in range(12):
         request = begin(session)
@@ -224,7 +267,8 @@ def test_stock_pink_split_after_casualty(seed: str, casualties: int) -> None:
         ):
             break
         assert request.actor_id == "player-a"
-        victim = next(o.option_id for o in request.options if o.option_id in pink.own_model_ids())
+        eligible = bearers if attached else set(pink.own_model_ids())
+        victim = next(o.option_id for o in request.options if o.option_id in eligible)
         choose(session, victim, result_id=f"allocate-{i}")
     else:
         pytest.fail("Incomplete attack")
@@ -255,7 +299,6 @@ def test_stock_pink_split_after_casualty(seed: str, casualties: int) -> None:
     )
     from warhammer40k_core.engine.event_log import validate_json_value
     from warhammer40k_core.engine.movement_proposals import PlacementProposalPayload, ProposalKind
-    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 
     created: set[str] = set()
     if seed == "01":
@@ -265,7 +308,9 @@ def test_stock_pink_split_after_casualty(seed: str, casualties: int) -> None:
         assert not events(life, "catalog_models_materialized")
         assert not events(life, "catalog_unit_datasheet_replaced")
         return
-    assert [payload_object(r["roll"])["current_total"] for r in rolls] == [3, 6]
+    assert [payload_object(r["roll"])["current_total"] for r in rolls] == (
+        [1, 5] if attached else [3, 6]
+    )
     assert request.decision_type == "submit_catalog_model_materialization_placement"
     assert life.config.model_geometries is not None
     profile = "000002584:blue-horror-brimstone-horror"
@@ -325,6 +370,14 @@ def test_stock_pink_split_after_casualty(seed: str, casualties: int) -> None:
     assert not events(life, "catalog_unit_datasheet_replaced")
     assert life.state
     view = rules_unit_view_by_id(state=life.state, unit_instance_id=pink.unit_instance_id)
+    assert view.is_attached_rules_unit is attached
+    if attached:
+        assert dead == bearers
+        assert all({ICON, INSTRUMENT}.isdisjoint(m.wargear_ids) for m in view.alive_models())
+        (leader,) = units[leader_key].own_model_ids()
+        assert {m.model_instance_id for m in view.alive_models()} == (
+            (set(pink.own_model_ids()) - dead) | created | {leader}
+        )
     assert {
         m.model_instance_id for m in view.alive_models() if m.model_profile_id == profile
     } == created

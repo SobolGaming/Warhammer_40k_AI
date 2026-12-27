@@ -3163,9 +3163,21 @@ def test_gift_of_chaos_requires_a_psychic_hit(weapon: str) -> None:
     target = "army-alpha:guo"
     actor = "cav:sorcerer"
     fight = weapon == "force-weapon"
+    profile, seed = {
+        "bolt-pistol": ("000000938:bolt-pistol:standard", "27"),
+        "infernal-gaze": ("000000938:infernal-gaze:witchfire", "06"),
+        "force-weapon": ("000000938:force-weapon:standard", "03"),
+    }[weapon]
     phase = BattlePhase.FIGHT if fight else BattlePhase.SHOOTING
+    # All offered profiles enter the RNG journal, including focused Witchfire.
+    # Keep successful hits for both ranged controls and a passing Gift test.
     session, _ = _stock_scene(
-        "", "sorcerer", False, phase, guo_x=8.65 if fight else 15, seed="03" * 32 if fight else None
+        "",
+        "sorcerer",
+        False,
+        phase,
+        guo_x=8.65 if fight else 15,
+        seed=seed * 32,
     )
     initial = session.decision_record_count()
 
@@ -3198,8 +3210,7 @@ def test_gift_of_chaos_requires_a_psychic_hit(weapon: str) -> None:
         (row,) = (
             w
             for w in weapon_rows(request)
-            if w["wargear_id"] == "000000938:" + weapon
-            and w["weapon_profile_id"] != "000000938:infernal-gaze:focused-witchfire"
+            if w["wargear_id"] == "000000938:" + weapon and w["weapon_profile_id"] == profile
         )
         payload = shooting_payload(request, [row], [target])
     status = session.submit_parameterized_payload(
@@ -3214,9 +3225,14 @@ def test_gift_of_chaos_requires_a_psychic_hit(weapon: str) -> None:
         e["payload"] for e in _move_events(session, "attack_sequence_step") if e["step"] == "hit"
     ]
     assert any(isinstance(hit, dict) and hit["successful"] is True for hit in hit_events)
+    for hit in hit_events:
+        assert isinstance(hit, dict)
+        assert hit["weapon_profile_id"] == profile
+        assert hit["is_psychic_attack"] is (weapon != "bolt-pistol")
     assert not _move_events(session, event)
     if weapon == "bolt-pistol":
         assert offered.decision_type == "select_shooting_unit"
+        assert not _move_events(session, "mortal_wound_model_allocated")
         _movement_replay(session, initial)
         return
     assert offered.decision_type == f"select_{phase.value}_completion_option"

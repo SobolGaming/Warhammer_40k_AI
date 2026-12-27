@@ -52,6 +52,7 @@ def master_of_the_pageant_command_point_cost_modifier(
     if not context.preview_optional_discounts and not recorded_stratagem_discount_choice(
         decisions=context.decisions,
         hook_id=MASTER_OF_THE_PAGEANT_COST_CHOICE_HOOK_ID,
+        source_request_id=context.source_decision_request_id,
         source_result_id=context.source_decision_result_id,
     ):
         return None

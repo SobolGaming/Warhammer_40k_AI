@@ -183,7 +183,11 @@ class ShootingPhaseStartHookBinding:
         Callable[[ShootingPhaseStartRequestContext], tuple[TimingRuleCandidate, ...]] | None
     ) = None
 
+    history_validator: Callable[[GameState, DecisionController], None] | None = None
+
     def __post_init__(self) -> None:
+        if self.history_validator is not None and not callable(self.history_validator):
+            raise GameLifecycleError("Shooting-start history validator must be callable.")
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
         if (
@@ -223,6 +227,11 @@ class ShootingPhaseStartHookRegistry:
 
     def all_bindings(self) -> tuple[ShootingPhaseStartHookBinding, ...]:
         return self.bindings
+
+    def validate_history(self, *, state: GameState, decisions: DecisionController) -> None:
+        for binding in self.bindings:
+            if binding.history_validator is not None:
+                binding.history_validator(state, decisions)
 
     def next_request_for(
         self,

@@ -191,6 +191,15 @@ def _lethal_volley() -> tuple[LocalGameSession, UnitPlacement, str, str]:
 
 
 def test_syllesske_delightful_agonies_returns_full_at_phase_end() -> None:
+    from copy import deepcopy
+
+    import pytest
+
+    from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.movement_proposals import PlacementProposalPayload, ProposalKind
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
     session, original, source_unit, end_id = _lethal_volley()
     target = original.unit_instance_id
     (casualty,) = original.model_placements
@@ -235,6 +244,48 @@ def test_syllesske_delightful_agonies_returns_full_at_phase_end() -> None:
     checkpoint = session.to_persistence_payload()
     resumed = LocalGameSession.from_persistence_payload(checkpoint)
     assert resumed.to_persistence_payload() == checkpoint
+    # A self-consistent placement owned by the other player must be rejected
+    # before resolving the pending return, restoring wounds or popping the queue.
+    foreign_owner = replace(
+        original,
+        player_id="player-b",
+        model_placements=(replace(casualty, player_id="player-b"),),
+    )
+    malformed = payload_object(validate_json_value(original.to_payload()))
+    models = malformed["model_placements"]
+    assert isinstance(models, list)
+    payload_object(models[0])["pose"] = {}
+    for result_id, invalid in (
+        (
+            "foreign-owner",
+            {
+                "submission_kind": request.decision_type,
+                "attempted_placement": foreign_owner.to_payload(),
+            },
+        ),
+        (
+            "empty-pose",
+            {"submission_kind": request.decision_type, "attempted_placement": malformed},
+        ),
+        (
+            "unrelated-envelope",
+            PlacementProposalPayload(
+                proposal_request_id=request.request_id,
+                proposal_kind=ProposalKind.REINFORCEMENT,
+                placement_kind=BattlefieldPlacementKind.RETURN_TO_BATTLEFIELD,
+                unit_instance_id=target,
+                attempted_placement=original,
+            ).to_payload(),
+        ),
+    ):
+        rejected = resumed.submit_parameterized_payload(
+            request_id=request.request_id,
+            result_id=result_id,
+            payload=validate_json_value(invalid),
+        )
+        assert rejected.status_kind is LifecycleStatusKind.INVALID
+        assert resumed.to_persistence_payload() == checkpoint
+        assert begin(resumed) == request
     # The original pose is still legal. An otherwise valid endpoint a quarter
     # inch away cannot satisfy the closest-possible requirement.
     displaced = replace(original, model_placements=(replace(casualty, pose=Pose.at(22.25, 57.5)),))
@@ -291,6 +342,171 @@ def test_syllesske_delightful_agonies_returns_full_at_phase_end() -> None:
         .run()
         .reproduced_exactly
     )
+
+    # After the return resolves, the spent key must still belong to that casualty.
+    saved = restored.lifecycle.to_payload()
+    (killer,) = after.army_definitions[1].source_unit_by_id(source_unit).own_models
+    foreign = f"{source}/{source}:clause:001/{killer.model_instance_id}/battle"
+    assert foreign != spent
+    changes: tuple[list[str], ...] = ([], [foreign], sorted([spent, foreign]))
+    for keys in changes:
+        changed = deepcopy(saved)
+        changed_state = changed["state"]
+        assert changed_state is not None
+        assert changed_state["return_on_death_consumed_keys"] == [spent]
+        changed_state["return_on_death_consumed_keys"] = keys
+        with pytest.raises(GameLifecycleError, match="return_on_death_consumed_keys"):
+            GameLifecycle.from_payload(changed)
+    assert restored.lifecycle.to_payload() == saved
+    _second_shooting_death(restored, original, source_unit, spent)
+
+
+def _second_shooting_death(
+    session: LocalGameSession, original: UnitPlacement, source_unit: str, spent: str
+) -> None:
+    from tests.support.sorcerer_native import native_choice
+    from warhammer40k_core.engine.destruction_provenance import (
+        DestructionAttackKind,
+        ModelDestructionAttribution,
+    )
+
+    life = session.lifecycle
+    assert life.state is not None
+    (first_return,) = life.state.pending_return_on_death
+    assert first_return.resolved
+    (casualty,) = original.model_placements
+    mid = casualty.model_instance_id
+    unit_id = original.unit_instance_id
+    (first_death,) = events(life, "model_destroyed")
+    (placement,) = events(life, "return_on_death_set_back_up_completed")
+    saw_own_turn = False
+    selected_spell = False
+    for _ in range(48):
+        q = begin(session)
+        assert life.state is not None
+        turn = life.state.battle_round, life.state.active_player_id
+        assert turn in {(1, "player-b"), (2, "player-a"), (2, "player-b")}
+        if turn == (2, "player-a"):
+            saw_own_turn = True
+        if turn == (2, "player-b") and q.decision_type == "select_shooting_unit":
+            assert q.actor_id == "player-b"
+            break
+        if (
+            turn == (2, "player-b")
+            and q.decision_type == "select_faction_rule_shooting_phase_start_option"
+        ):
+            assert q.actor_id == "player-b"
+            (spell,) = [o for o in q.options if o.option_id.endswith("_sustained_hits_d3")]
+            choose(session, spell.option_id, result_id="second-magicks")
+            selected_spell = True
+            continue
+        assert q.decision_type in {
+            "select_faction_rule_battle_round_option",
+            "resolve_sequencing_order",
+            "select_movement_unit",
+            "select_movement_action",
+            "select_shooting_unit",
+            "select_charging_unit",
+            "use_stratagem",
+            "submit_stratagem_target_proposal",
+        }, q
+        native_choice(session)
+    else:
+        raise AssertionError("Missing second enemy Shooting phase")
+    assert saw_own_turn
+    assert selected_spell
+    assert life.state.battlefield_state is not None
+    assert life.state.battlefield_state.unit_placement_by_id(unit_id) == original
+    (returned,) = life.state.army_definitions[0].source_unit_by_id(unit_id).own_models
+    assert returned.current_wounds == 9
+
+    declarations: list[str] = []
+    for step in range(64):
+        q = begin(session)
+        current = life.state
+        assert current is not None
+        assert (current.battle_round, current.active_player_id) == (2, "player-b")
+        if current.current_battle_phase in (BattlePhase.CHARGE, BattlePhase.FIGHT):
+            break
+        assert current.current_battle_phase is BattlePhase.SHOOTING
+        if q.decision_type == "select_shooting_unit":
+            assert q.actor_id == "player-b"
+            assert current.battlefield_state is not None
+            if mid in current.battlefield_state.removed_model_ids:
+                choose(session, "complete_shooting_phase", result_id="second-end")
+                continue
+            assert len(declarations) < 2
+            shooter = source_unit if not declarations else "cav:belakor"
+            profiles = (
+                ("000001120:bolt-of-change:focused-witchfire", "000001120:rod-of-sorcery:standard")
+                if not declarations
+                else ("000001148:betraying-shades:witchfire",)
+            )
+            choose(session, shooter, result_id=f"second-unit-{step}")
+            request = choose(session, "normal", result_id=f"second-mode-{step}")
+            assert request.decision_type == "submit_shooting_declaration"
+            rows = [r for r in weapon_rows(request) if r["weapon_profile_id"] in profiles]
+            assert len(rows) == len(profiles)
+            assert all(any(row["weapon_profile_id"] == p for row in rows) for p in profiles)
+            result = submit(
+                session, rows, [unit_id] * len(rows), "normal", result_id=f"second-shot-{step}"
+            )
+            assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, result
+            declarations.append(shooter)
+            continue
+        if q.decision_type == "select_target_replacement":
+            choose(session, "decline_target_replacement", result_id=f"second-decline-{step}")
+            continue
+        assert q.decision_type in {
+            "select_attack_weapon_group",
+            "select_attack_allocation_order",
+            "select_resolve_target_unit",
+            "select_damage_allocation_model",
+            "select_mortal_wound_model",
+            "resolve_sequencing_order",
+            "select_psychic_attack_modifier_ignores",
+            "use_stratagem",
+            "submit_stratagem_target_proposal",
+            "resolve_reaction_window",
+        }, q
+        native_choice(session)
+    else:
+        raise AssertionError("Second Shooting phase did not close")
+    assert declarations
+    assert current.battlefield_state is not None
+    assert mid in current.battlefield_state.removed_model_ids
+    assert not current.army_definitions[0].source_unit_by_id(unit_id).own_models[0].is_alive
+    first, second = [
+        e
+        for e in events(life, "model_destroyed")
+        if payload_object(e.payload)["model_instance_id"] == mid
+    ]
+    assert first == first_death
+    trace = life.decision_controller.event_log.records
+    assert trace.index(placement) < trace.index(second)
+    assert isinstance(second.payload, dict)
+    kill = ModelDestructionAttribution.from_model_destroyed_payload(second.payload)
+    assert kill.destroying_player_id == "player-b"
+    assert kill.source_rules_unit_instance_id == declarations[-1]
+    assert kill.destruction_provenance.attack_kind is DestructionAttackKind.RANGED
+    assert current.pending_return_on_death == [first_return]
+    assert current.return_on_death_consumed_keys == [spent]
+    for kind in (
+        "pending_created",
+        "roll_resolved",
+        "set_back_up_requested",
+        "set_back_up_completed",
+    ):
+        (original_event,) = events(life, "return_on_death_" + kind)
+        assert trace.index(original_event) < trace.index(second)
+    saved = session.to_persistence_payload()
+    actual = LocalGameSession.from_persistence_payload(saved)
+    assert actual.to_persistence_payload() == saved
+    artifact = actual.replay_artifact(artifact_id="syllesske-second-death")
+    replay = ReplayRunner.from_payload(artifact).run()
+    assert replay.reproduced_exactly
+    assert replay.reproduced_decision_count == len(artifact["decision_records"]) > 0
+    assert replay.final_event_log_hash == replay_event_log_hash(life)
 
 
 def test_syllesske_advance_only_allows_the_assault_whip_at_nine_inches() -> None:
@@ -527,11 +743,18 @@ def test_delightful_agonies_cannot_return_into_the_killers_engagement_range() ->
     assert policy.horizontal_inches == 2.0
     # The original and a 1.0000005-inch gap are still engaged. The
     # 2.4-inch gap is clear, but unnecessarily far from the original pose.
-    for name, x in (("engaged", 22.0), ("inside", 22.1000005), ("too-far", 23.5)):
+    for name, x, z in (
+        ("engaged", 22.0, 0),
+        ("inside", 22.1000005, 0),
+        ("floating", 22.0, 10),
+        ("beyond-tolerance", 23.100002, 0),
+        ("clear-but-farther", 23.2, 0),
+        ("too-far", 23.5, 0),
+    ):
         attempt = (
             original
             if name == "engaged"
-            else replace(original, model_placements=(replace(casualty, pose=Pose.at(x, 57.5)),))
+            else replace(original, model_placements=(replace(casualty, pose=Pose.at(x, 57.5, z)),))
         )
         validate_returned_model_endpoints(
             state=state,

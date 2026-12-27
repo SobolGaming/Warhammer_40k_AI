@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from warhammer40k_core.core.datasheet import DatasheetAbilityDescriptor
-from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
+from warhammer40k_core.core.dice import DiceExpression, DiceRollResult, DiceRollSpec
 from warhammer40k_core.engine.ability_presence import active_ability_model_ids_for_unit
 from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
 from warhammer40k_core.engine.damage_allocation import (
@@ -16,7 +16,7 @@ from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRe
 from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
 from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
-from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
     MortalWoundDestructionEvidence,
@@ -89,6 +89,7 @@ class Disruption:
             source_id=self.source,
             candidate_handler=self.candidates,
             result_handler=self.apply,
+            history_validator=self.validate_history,
         )
 
     def modifier(self) -> HitRollModifierBinding:
@@ -189,6 +190,134 @@ class Disruption:
             ),
         )
 
+    def roll_spec(self, model: str) -> DiceRollSpec:
+        return DiceRollSpec(
+            expression=DiceExpression(quantity=1, sides=6),
+            reason=self.descriptor().name,
+            roll_type=_KIND,
+            actor_id=model,
+        )
+
+    def effect(self, data: dict[str, JsonValue], battle_round: int) -> PersistingEffect:
+        return PersistingEffect(
+            effect_id=self.hook + ":" + _text(data, "request_id"),
+            source_rule_id=self.source,
+            owner_player_id=_text(data, "player_id"),
+            target_unit_instance_ids=(_text(data, "target_unit_instance_id"),),
+            started_battle_round=battle_round,
+            started_phase=BattlePhase.SHOOTING,
+            expiration=EffectExpiration.end_phase(
+                battle_round=battle_round,
+                phase=BattlePhase.SHOOTING,
+                player_id=_text(data, "active_player_id"),
+            ),
+            effect_payload={
+                **data,
+                "effect_kind": SHOOTING_PROHIBITION_EFFECT_KIND if data["d6"] == 6 else _PENALTY,
+            },
+        )
+
+    def validate_history(self, state: GameState, decisions: DecisionController) -> None:
+        """Derive the active penalty or prohibition from the issued pair and its own D6."""
+        from warhammer40k_core.engine.mutation_decision_authority import (
+            decision_event_payload_matches,
+            validate_record_event_closure,
+        )
+
+        events = decisions.event_log.records
+        active: list[PersistingEffect] = []
+        resolved: set[int] = set()
+        for record in decisions.records:
+            request, result = record.request, record.result
+            if (
+                request.decision_type
+                != SELECT_FACTION_RULE_SHOOTING_PHASE_START_OPTION_DECISION_TYPE
+                or not isinstance(request.payload, dict)
+                or request.payload.get("hook_id") != self.hook
+                or result.selected_option_id == "decline"
+            ):
+                continue
+            choice = result.payload
+            if not isinstance(choice, dict):
+                raise GameLifecycleError("Shooting disruption selection drift.")
+            number = choice.get("battle_round")
+            model = _text(choice, "source_model_instance_id")
+            if (
+                type(number) is not int
+                or not 1 <= number <= state.battle_round
+                or choice.get("source_rule_id") != self.source
+                or choice.get("hook_id") != self.hook
+                or choice.get("game_id") != state.game_id
+                or choice.get("phase") != BattlePhase.SHOOTING.value
+                or choice.get("player_id") != request.actor_id
+                or choice.get("active_player_id") not in state.player_ids
+                or choice.get("active_player_id") == request.actor_id
+                or state.unit_instance_id_for_model(model) != choice.get("source_unit_instance_id")
+            ):
+                raise GameLifecycleError("Shooting disruption source drift.")
+            indices = [
+                i + 1
+                for i, event in enumerate(events)
+                if event.event_type == "decision_recorded"
+                and decision_event_payload_matches(event.payload, record.to_payload())
+            ]
+            if len(indices) != 1 or indices[0] >= len(events):
+                raise GameLifecycleError("Shooting disruption missing decision or roll.")
+            (index,) = indices
+            validate_record_event_closure(event_records=events, mutation_index=index, record=record)
+            die = events[index]
+            if die.event_type != "dice_rolled" or not isinstance(die.payload, dict):
+                raise GameLifecycleError("Shooting disruption missing D6.")
+            face = die.payload.get("total")
+            if type(face) is not int or not 1 <= face <= 6:
+                raise GameLifecycleError("Shooting disruption invalid D6.")
+            roll_id = _text(die.payload, "roll_id")
+            expected = DiceRollResult(roll_id, self.roll_spec(model), (face,), face, "rng")
+            if canonical_json(die.payload) != canonical_json(expected.to_payload()):
+                raise GameLifecycleError("Shooting disruption roll drift.")
+            # Backlash can pause before its resolution event. It never grants an effect.
+            if face == 1 and self.psyker_backlash:
+                continue
+            data: dict[str, JsonValue] = {
+                **choice,
+                "request_id": request.request_id,
+                "result_id": result.result_id,
+                "d6": face,
+                "roll_id": roll_id,
+            }
+            if face >= 2:
+                effect = self.effect(data, number)
+                data["persisting_effect"] = validate_json_value(effect.to_payload())
+                if (
+                    state.current_battle_phase is BattlePhase.SHOOTING
+                    and state.battle_round == number
+                    and state.active_player_id == choice["active_player_id"]
+                ):
+                    active.append(effect)
+            if (
+                index + 1 >= len(events)
+                or events[index + 1].event_type != _KIND + "_resolved"
+                or canonical_json(events[index + 1].payload) != canonical_json(data)
+            ):
+                raise GameLifecycleError("Shooting disruption resolution drift.")
+            resolved.add(index + 1)
+
+        for i, event in enumerate(events):
+            if (
+                event.event_type == _KIND + "_resolved"
+                and isinstance(event.payload, dict)
+                and event.payload.get("source_rule_id") == self.source
+                and "persisting_effect" in event.payload
+                and i not in resolved
+            ):
+                raise GameLifecycleError("Shooting disruption unexpected effect event.")
+        actual = [e for e in state.persisting_effects if e.source_rule_id == self.source]
+        if actual != active or any(
+            canonical_json(a.to_payload()) != canonical_json(b.to_payload())
+            for a, b in zip(actual, active, strict=True)
+        ):
+            raise GameLifecycleError("Shooting disruption effect inventory drift.")
+
     def apply(self, context: ShootingPhaseStartResultContext) -> bool | LifecycleStatus:
         req = context.request
         if not isinstance(req.payload, dict) or req.payload.get("hook_id") != self.hook:
@@ -204,14 +333,7 @@ class Disruption:
             raise GameLifecycleError("Shooting disruption requires a selected pair.")
         model = _text(choice, "source_model_instance_id")
         dice = DiceRollManager(state.private_rng_seed, event_log=context.decisions.event_log)
-        roll = dice.roll(
-            DiceRollSpec(
-                expression=DiceExpression(quantity=1, sides=6),
-                reason=self.descriptor().name,
-                roll_type=_KIND,
-                actor_id=model,
-            )
-        )
+        roll = dice.roll(self.roll_spec(model))
         face = roll.current_total
         data: dict[str, JsonValue] = {
             **choice,
@@ -223,23 +345,7 @@ class Disruption:
         if face == 1 and self.psyker_backlash:
             return _backlash(context, dice, data)
         if face >= 2:
-            effect = PersistingEffect(
-                effect_id=self.hook + ":" + req.request_id,
-                source_rule_id=self.source,
-                owner_player_id=_text(data, "player_id"),
-                target_unit_instance_ids=(_text(data, "target_unit_instance_id"),),
-                started_battle_round=state.battle_round,
-                started_phase=BattlePhase.SHOOTING,
-                expiration=EffectExpiration.end_phase(
-                    battle_round=state.battle_round,
-                    phase=BattlePhase.SHOOTING,
-                    player_id=_text(data, "active_player_id"),
-                ),
-                effect_payload={
-                    **data,
-                    "effect_kind": SHOOTING_PROHIBITION_EFFECT_KIND if face == 6 else _PENALTY,
-                },
-            )
+            effect = self.effect(data, state.battle_round)
             state.record_persisting_effect(effect)
             data["persisting_effect"] = validate_json_value(effect.to_payload())
         context.decisions.event_log.append(_KIND + "_resolved", data)

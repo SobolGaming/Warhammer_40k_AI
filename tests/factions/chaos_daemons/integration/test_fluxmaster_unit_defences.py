@@ -1,11 +1,15 @@
-"""December ordinary Fluxmaster/Blue Horrors. Staged Fight, no prior turn claim."""
+"""December stock Fluxmaster and Blue Horrors in staged Shooting and Fight phases."""
 
 import json
+from copy import deepcopy
 from dataclasses import replace
+from hashlib import sha256
 
 import msgspec
 import pytest
 
+from tests.epic_challenge_helpers import epic_proposal, epic_request, submit_epic
+from tests.factions.chaos_daemons.altered_reality import check_opposing_save, check_round_frequency
 from tests.factions.chaos_daemons.december_formation import (
     FORMATION_DECISIONS,
     formation_model_scene,
@@ -19,17 +23,24 @@ from tests.support.section04_fixtures import weapon_rows
 from tests.support.section10_fixtures import accepted_pools, submit
 from tests.support.section11_fixtures import begin, choose
 from tests.support.section12_fixtures import declare, melee_payload, submit_move
+from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.engine.abilities import AbilityCatalogRecord
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
-from warhammer40k_core.engine.decision_request import DecisionRequest
-from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.boundary_sequencing import start_turn_context
+from warhammer40k_core.engine.command_points import CommandPointSourceKind
+from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
+from warhammer40k_core.engine.enhancement_dice_overrides import (
+    validate_enhancement_dice_override_history,
+)
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.movement_proposals import MovementProposalRequest, ProposalKind
-from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.physical_engagement import (
     current_physically_engaged_enemy_rules_unit_ids,
     geometry_models_are_physically_engaged,
@@ -46,6 +57,7 @@ from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import HitRollModifierContext
 from warhammer40k_core.engine.shooting_targets import BENEFIT_OF_COVER_RULE_ID
 from warhammer40k_core.engine.stealth import rules_unit_stealth_sources, stealth_source_inventory
+from warhammer40k_core.engine.timing_window_events import record_timing_window_boundary
 from warhammer40k_core.engine.unit_coherency import rules_unit_coherency_result
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRPayload
@@ -70,7 +82,7 @@ LAYOUT = "take-and-hold-vs-purge-the-foe-layout-1"
 STAFF = "000001120:staff-of-tzeentch:standard"
 
 
-def _compact(attached: bool) -> GameConfig:
+def _compact(attached: bool, *, challenge: bool = False, pink: bool = False) -> GameConfig:
     config = december_config()
     catalog = config.army_catalog
     assert not config.allow_legacy_non_strict_rosters
@@ -89,14 +101,17 @@ def _compact(attached: bool) -> GameConfig:
             "army-alpha",
             "daemonic-incursion",
             "take-and-hold",
-            (("leader", "000001464", 70), ("guard", "000002583", 115)),
+            (
+                ("leader", "000001464", 70),
+                ("guard", "000002584", 150) if pink else ("guard", "000002583", 115),
+            ),
         ),
         (
             "player-b",
             "army-beta",
             "shadow-legion",
             "purge-the-foe",
-            (("caster", "000001120", 310),),
+            (("caster", "000001148", 390),) if challenge else (("caster", "000001120", 310),),
         ),
     ):
         assert mission.force_disposition_id_for_player(player) == disposition
@@ -106,7 +121,7 @@ def _compact(attached: bool) -> GameConfig:
         assert all(sheet in allowed.unit_datasheet_ids for _, sheet, _ in entries)
         units: list[PlayerArmyListUnitPayload] = []
         for key, sheet, cost in entries:
-            (model,) = catalog.datasheet_by_id(sheet).model_profiles
+            (model,) = catalog.datasheet_by_id(sheet).composition
             units.append(
                 {
                     "declared_points": cost,
@@ -159,7 +174,7 @@ def _compact(attached: bool) -> GameConfig:
         assert req.roster_legality_required
         assert req.force_disposition_id == disposition
         assert calculate_mfm_army_points(catalog=catalog, request=req).total_points == (
-            185 if player == "player-a" else 310
+            (220 if pink else 185) if player == "player-a" else 390 if challenge else 310
         )
         requests.append(req)
     return replace(config, army_muster_requests=tuple(requests))
@@ -491,14 +506,21 @@ def _keep(
     return choose(session, "keep-all-modifiers", result_id=f"retain-{index}")
 
 
-def test_fluxmaster_attached_stealth_gives_one_cover_adjustment() -> None:
-    config = _compact(True)
+def _shoot_fluxmaster(
+    *, attached: bool, seed: str | None = None
+) -> tuple[GameLifecycle, LocalGameSession, str, str, dict[str, JsonValue]]:
+    config = _compact(attached)
+    if seed is not None:
+        config = replace(config, private_rng_seed=seed * 32, turn_order=("player-b", "player-a"))
     _source(config)
     life, units = formation_model_scene(
         config=config,
         poses={
-            "leader": (Pose.at(27, 55),),
-            "guard": compact_test_unit_poses(origin=Pose.at(30, 55), model_count=10),
+            # Keep the unrelated, unattached guard outside the firing lane and weapon range.
+            "leader": (Pose.at(27 if attached else 34.25, 55),),
+            "guard": compact_test_unit_poses(
+                origin=Pose.at(30, 55 if attached else 4), model_count=10
+            ),
             "caster": (Pose.at(40.55, 55),),
         },
         battle_phase=BattlePhase.SHOOTING,
@@ -506,15 +528,28 @@ def test_fluxmaster_attached_stealth_gives_one_cover_adjustment() -> None:
     )
     guard, leader, lord = (units[k].unit_instance_id for k in ("guard", "leader", "caster"))
     assert life.state is not None
-    view = rules_unit_view_by_id(state=life.state, unit_instance_id=guard)
-    assert view.is_attached_rules_unit
-    assert len(view.alive_models()) == 11
+    view = rules_unit_view_by_id(state=life.state, unit_instance_id=guard if attached else leader)
+    assert view.is_attached_rules_unit is attached
+    assert len(view.alive_models()) == (11 if attached else 1)
+    (bearer,) = units["leader"].own_model_ids()
+    assert bearer in {model.model_instance_id for model in view.alive_models()}
     target = view.unit_instance_id
     (shooter,) = placed_alive_geometry_models_for_rules_unit(
         state=life.state, unit_instance_id=lord
     )
     victims = placed_alive_geometry_models_for_rules_unit(state=life.state, unit_instance_id=target)
     assert all(1 < shooter.range_to(model) < 18 for model in victims)
+    if not attached:
+        assert len(victims) == 1
+        assert shooter.range_to(victims[0]) > 2
+    if not attached:
+        # Staged first turn. Retain the engine timing owner in the replay prefix.
+        assert life.state.turn_order[0] == "player-b"
+        window = start_turn_context(life.state).timing_window
+        for completed in (False, True):
+            record_timing_window_boundary(
+                decisions=life.decision_controller, window=window, completed=completed
+            )
     session = formation_session(life)
     request = begin(session)
     assert request.actor_id == "player-b"
@@ -526,8 +561,9 @@ def test_fluxmaster_attached_stealth_gives_one_cover_adjustment() -> None:
     request = choose(session, spell.option_id, result_id="magicks")
     assert request.decision_type == "select_shooting_unit"
     assert request.actor_id == "player-b"
-    _verify_source(life, target, leader, lord, True)
-    _verify_source(exact_restore(life), target, leader, lord, True)
+    guard_target = target if attached else guard
+    _verify_source(life, guard_target, leader, lord, attached)
+    _verify_source(exact_restore(life), guard_target, leader, lord, attached)
     choose(session, lord, result_id="shooter")
     declaration = choose(session, "normal", result_id="normal")
     assert declaration.decision_type == "submit_shooting_declaration"
@@ -537,6 +573,12 @@ def test_fluxmaster_attached_stealth_gives_one_cover_adjustment() -> None:
     (pool,) = accepted_pools(session)
     assert not pool["targeting_rule_ids"]
     assert pool["hit_roll_modifier"] == 0
+    assert pool["target_unit_instance_id"] == target
+    return life, session, target, bearer, row
+
+
+def test_fluxmaster_attached_stealth_gives_one_cover_adjustment() -> None:
+    life, session, target, bearer, row = _shoot_fluxmaster(attached=True)
     request = begin(session)
     for i in range(9):
         request = _keep(session, request, row, target, _BOLT, i)
@@ -547,3 +589,885 @@ def test_fluxmaster_attached_stealth_gives_one_cover_adjustment() -> None:
     result = ReplayRunner.from_payload(session.replay_artifact(artifact_id="ranged-attached")).run()
     assert result.reproduced_exactly
     assert result.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS
+
+    # Shared Stealth does not transfer the leader's personal save replacement.
+    assert life.state is not None
+    view = rules_unit_view_by_id(state=life.state, unit_instance_id=target)
+    assert view.is_attached_rules_unit
+    living = {model.model_instance_id for model in view.alive_models()}
+    assert bearer in living
+    guards = living - {bearer}
+    assert len(guards) == 10
+    army = life.state.army_definition_for_player("player-a")
+    assert army is not None
+    source = "40k-app:v1008:chaos-daemons:fluxmaster:000001464:altered-reality"
+    (binding,) = (
+        item
+        for item in life.decision_controller.enhancement_dice_override_bindings
+        if item.source_rule_id == source
+    )
+    assert binding.enhancement_id is None
+    assert "save" in binding.roll_types
+    assert binding.bearers(army, bearer) == (bearer,)
+    assert all(binding.bearers(army, mid) == () for mid in guards)
+    assert request.decision_type == "select_damage_allocation_model"
+    assert request.actor_id == "player-a"
+    assert {option.option_id for option in request.options} == guards
+    allocation = payload_object(request.payload)
+    pending_die = payload_object(allocation["save_die"])
+    group = payload_object(allocation["allocation_group"])
+    checkpoint = session.to_persistence_payload()
+    with pytest.raises(DecisionError, match="not in the finite action space"):
+        session.submit_option(
+            request_id=request.request_id, option_id=bearer, result_id="divert-to-leader"
+        )
+    assert session.to_persistence_payload() == checkpoint
+    chosen = request.options[0].option_id
+    following = choose(session, chosen, result_id="guard-save")
+    assert following.decision_type != "select_dice_result_override"
+    saves = [
+        payload_object(step["payload"])
+        for event in events(life, "attack_sequence_step")
+        if (step := payload_object(event.payload))["step"] == "save"
+    ]
+    assert saves
+    assert saves[0]["allocated_model_id"] == chosen
+    assert saves[0]["weapon_profile_id"] == _BOLT
+    assert saves[0]["allocation_group_id"] == group["group_id"]
+    assert saves[0]["roll_state"] == pending_die["roll_state"]
+    natural = saves[0]["unmodified_roll"]
+    assert natural == pending_die["value"]
+    assert type(natural) is int
+    assert 1 <= natural < 6
+    assert not events(life, "dice_result_overridden")
+    assert exact_restore(life).pending_decision_request() == following
+    suffix = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="ranged-attached-guard")
+    ).run()
+    assert suffix.reproduced_exactly
+    assert suffix.reproduced_decision_count == result.reproduced_decision_count + 1
+
+
+@pytest.mark.parametrize("seed", ["a1", "02"])
+def test_unattached_fluxmaster_stealth_and_invulnerable_save_are_model_scoped(seed: str) -> None:
+    life, session, target, bearer, row = _shoot_fluxmaster(attached=False, seed=seed)
+    assert life.state is not None
+    stealth = rules_unit_stealth_sources(
+        state=life.state,
+        target_unit_instance_id=target,
+        runtime_modifier_registry=runtime_content_bundle(life).runtime_modifier_registry,
+    )
+    assert stealth is not None
+    inventory: JsonValue = {"effects": [], "obscuring_models": None, "stealth": stealth}
+    expected = (
+        BENEFIT_OF_COVER_RULE_ID + ":" + sha256(canonical_json(inventory).encode()).hexdigest()
+    )
+    request = begin(session)
+    for i in range(9):
+        entry = _only_object(payload_object(request.payload)["modifiers"])
+        assert payload_object(entry["modifier"])["modifier_id"] == expected
+        request = _keep(session, request, row, target, _BOLT, i)
+        if request.decision_type == "select_dice_result_override":
+            break
+        if any(
+            payload_object(e.payload)["step"] == "save"
+            for e in events(life, "attack_sequence_step")
+        ):
+            break
+    declined: set[str] = set()
+    for index in range(30):
+        if request.decision_type != "select_dice_result_override":
+            break
+        assert request.actor_id == "player-a"
+        offer = payload_object(request.payload)
+        assert offer["model_id"] == bearer
+        assert offer["roll_type"] == "save"
+        roll_id = payload_text(offer["roll_id"])
+        assert roll_id not in declined
+        declined.add(roll_id)
+        request = choose(session, "decline", result_id=f"keep-save-{index}")
+    assert declined
+    assert request.decision_type != "select_dice_result_override"
+    steps = [payload_object(e.payload) for e in events(life, "attack_sequence_step")]
+    hits = [payload_object(s["payload"]) for s in steps if s["step"] == "hit"]
+    assert hits
+    assert all((h["target_number"], h["modifier"]) == (3, 0) for h in hits)
+    saves = [payload_object(s["payload"]) for s in steps if s["step"] == "save"]
+    assert saves
+    assert len(declined) == sum(save["unmodified_roll"] != 6 for save in saves)
+    assert not events(life, "dice_result_overridden")
+    for save in saves:
+        assert save["allocated_model_id"] == bearer
+        assert save["weapon_profile_id"] == _BOLT
+        options = save["save_options"]
+        assert isinstance(options, list)
+        assert [
+            (payload_object(o)["save_kind"], payload_object(o)["target_number"]) for o in options
+        ] == [("armour", 7), ("invulnerable", 4)]
+        roll = save["unmodified_roll"]
+        assert type(roll) is int
+        assert 1 <= roll <= 6
+        assert save["successful"] is (roll >= 4)
+        if roll >= 4:
+            assert (save["save_kind"], save["target_number"], save["resolution_rule"]) == (
+                "invulnerable",
+                4,
+                "invulnerable_save",
+            )
+        else:
+            # Failed saves record the last checked option, even for a natural one.
+            assert (save["save_kind"], save["target_number"]) == ("armour", 6)
+            assert save["resolution_rule"] == ("unmodified_1" if roll == 1 else "failed")
+    if seed == "a1":
+        assert any(save["resolution_rule"] == "unmodified_1" for save in saves)
+    else:
+        assert [save["unmodified_roll"] for save in saves] == [2, 4, 4]
+    assert exact_restore(life).pending_decision_request() == request
+    result = ReplayRunner.from_payload(session.replay_artifact(artifact_id="ranged-solo")).run()
+    assert result.reproduced_exactly
+    assert result.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS
+
+
+def test_altered_reality_offer_follows_physical_save() -> None:
+    life, session, target, bearer, row = _shoot_fluxmaster(attached=False, seed="02")
+    request = begin(session)
+    for i in range(9):
+        if request.decision_type != "select_psychic_attack_modifier_ignores":
+            break
+        request = _keep(session, request, row, target, _BOLT, i)
+    assert request.decision_type == "select_dice_result_override"
+    assert request.actor_id == "player-a"
+    assert {o.option_id for o in request.options} == {"decline", "use"}
+    context = payload_object(request.payload)
+    assert context["model_id"] == bearer
+    assert context["roll_type"] == "save"
+    assert payload_object(context["model_override"])["bearer_model_id"] == bearer
+    assert payload_object(context["roll_state"])["current_total"] == 2
+    assert exact_restore(life).pending_decision_request() == request
+    for player in ("player-a", "player-b"):
+        visible = session.view_for_context(viewer=ViewerContext.for_player(player))[
+            "pending_decision"
+        ]
+        assert visible is not None
+        assert visible["actor_id"] == "player-a"
+        assert visible["decision_type"] == request.decision_type
+        assert payload_object(visible["payload"])["model_override"] == context["model_override"]
+        assert "private_rng_seed" not in canonical_json(visible["payload"])
+    before = life.to_payload()
+    with pytest.raises(GameLifecycleError, match="does not own"):
+        session.submit_viewer_option(
+            viewer=ViewerContext.for_player("player-b"),
+            request_id=request.request_id,
+            option_id="use",
+            result_id="wrong-owner",
+        )
+    assert life.to_payload() == before
+    assert life.state is not None
+    cp = life.state.command_point_total("player-a")
+    resources = [item.to_payload() for item in life.state.unit_resource_ledgers]
+    nxt = choose(session, "use", result_id="use-reality")
+    assert life.state.command_point_total("player-a") == cp
+    assert [item.to_payload() for item in life.state.unit_resource_ledgers] == resources
+    (event,) = events(life, "dice_result_overridden")
+    override = payload_object(event.payload)
+    assert override["roll_id"] == context["roll_id"]
+    assert override["model_override"] == context["model_override"]
+    assert nxt.decision_type != "select_dice_result_override"
+    saves = [
+        payload_object(step["payload"])
+        for event in events(life, "attack_sequence_step")
+        if (step := payload_object(event.payload))["step"] == "save"
+    ]
+    assert saves[0]["allocated_model_id"] == bearer
+    assert saves[0]["unmodified_roll"] == 6
+    assert saves[0]["successful"] is True
+    assert saves[0]["save_kind"] == "invulnerable"
+    assert len(saves) > 1
+    restored = exact_restore(life)
+    assert restored.pending_decision_request() == nxt
+    for field in ("ability_id", "source_rule_id", "bearer_model_id", "actor_id", "both"):
+        history = deepcopy(life.decision_controller.to_payload())
+        (record,) = [
+            r for r in history["records"] if r["request"]["request_id"] == request.request_id
+        ]
+        data = payload_object(record["request"]["payload"])
+        if field == "actor_id":
+            record["request"]["actor_id"] = "player-b"
+            record["result"]["actor_id"] = "player-b"
+        elif field == "both":
+            data["enhancement_override"] = data["model_override"]
+        else:
+            payload_object(data["model_override"])[field] = "wrong-owner"
+        controller = DecisionController.from_payload(history)
+        controller.enhancement_dice_override_bindings = (
+            life.decision_controller.enhancement_dice_override_bindings
+        )
+        with pytest.raises(
+            GameLifecycleError, match="one source" if field == "both" else "entitlement"
+        ):
+            validate_enhancement_dice_override_history(state=life.state, decisions=controller)
+    check_round_frequency(restored, target, bearer)
+    result = ReplayRunner.from_payload(session.replay_artifact(artifact_id="reality")).run()
+    assert result.reproduced_exactly
+
+    assert result.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS
+
+
+@pytest.mark.parametrize("step", ["hit", "wound"])
+def test_altered_reality_applies_to_the_attackers_die(step: str) -> None:
+    config = replace(
+        _compact(False), private_rng_seed="02" * 32, turn_order=("player-a", "player-b")
+    )
+    life, units = formation_model_scene(
+        config=config,
+        poses={
+            "leader": (Pose.at(34.25, 55),),
+            "guard": compact_test_unit_poses(origin=Pose.at(30, 4), model_count=10),
+            "caster": (Pose.at(40.55, 55),),
+        },
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id="player-a",
+    )
+    if step == "hit":
+        from tests.factions.chaos_daemons.december_game import assert_selected_datasheet_binding
+        from warhammer40k_core.engine.faction_content.runtime_evidence import (
+            RuntimeEvidenceProvider,
+        )
+
+        ability = "000001464:altered-reality"
+        source = "40k-app:v1008:chaos-daemons:fluxmaster:" + ability
+        bundle = runtime_content_bundle(life)
+        bindings = bundle.enhancement_dice_override_bindings
+        (override,) = (item for item in bindings if item.source_rule_id == source)
+        assert override.enhancement_id is None
+        rest = tuple(item for item in bindings if item != override)
+        assert_selected_datasheet_binding(
+            config,
+            bundle,
+            datasheet_id="000001464",
+            ability_id=ability,
+            source=source,
+            provider=RuntimeEvidenceProvider.DATASHEET_DICE_OVERRIDE,
+            invalid=tuple(
+                replace(bundle, enhancement_dice_override_bindings=changed)
+                for changed in (
+                    rest,
+                    (*rest, replace(override, source_rule_id=source + ":drift")),
+                    (*rest, replace(override, datasheet_id="000002583")),
+                    (*rest, replace(override, ability_id=ability + ":drift")),
+                    (*rest, replace(override, roll_types=("hit", "save"))),
+                    (*rest, replace(override, replacement_value=5)),
+                    (*rest, override, override),
+                )
+            ),
+        )
+    assert life.state is not None
+    window = start_turn_context(life.state).timing_window
+    for completed in (False, True):
+        record_timing_window_boundary(
+            decisions=life.decision_controller, window=window, completed=completed
+        )
+    session = formation_session(life)
+    request = begin(session)
+    assert request.decision_type == "select_shooting_unit", request
+    choose(session, units["leader"].unit_instance_id, result_id="shooter")
+    declaration = choose(session, "normal", result_id="normal")
+    (row,) = [
+        r
+        for r in weapon_rows(declaration)
+        if r["weapon_profile_id"] == "000001464:arcane-fireball:1"
+    ]
+    status = submit(session, [row], [units["caster"].unit_instance_id], "normal")
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    request = begin(session)
+    (bearer,) = units["leader"].own_model_ids()
+    for index in range(6):
+        assert request.decision_type == "select_dice_result_override", request
+        assert request.actor_id == "player-a"
+        offer = payload_object(request.payload)
+        assert offer["model_id"] == bearer
+        if offer["roll_type"] == step:
+            break
+        request = choose(session, "decline", result_id=f"decline-{index}")
+    offer = payload_object(request.payload)
+    assert offer["roll_type"] == step
+    assert exact_restore(life).pending_decision_request() == request
+    nxt = choose(session, "use", result_id=f"reality-{step}")
+    assert nxt.decision_type != "select_dice_result_override"
+    (event,) = events(life, "dice_result_overridden")
+    assert payload_object(event.payload)["roll_id"] == offer["roll_id"]
+    (resolved,) = [
+        payload_object(s["payload"])
+        for e in events(life, "attack_sequence_step")
+        if (s := payload_object(e.payload))["step"] == step
+        and s["attack_context_id"] == offer["attack_context_id"]
+    ]
+    assert resolved["unmodified_roll"] == 6
+    assert exact_restore(life).pending_decision_request() == nxt
+    result = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id=f"fireball-{step}")
+    ).run()
+    assert result.reproduced_exactly
+    assert result.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS
+    if step == "hit":
+        _next_round_reality(session, offer, units["caster"].unit_instance_id)
+
+
+def _next_round_reality(
+    original: LocalGameSession, first: dict[str, JsonValue], target: str
+) -> None:
+    from tests.support.sorcerer_native import native_choice
+
+    saved = original.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(saved)
+    assert session.to_persistence_payload() == saved
+    life = session.lifecycle
+    paid = payload_object(first["model_override"])
+    assert paid["battle_round"] == 1
+    assert paid["turn_player_id"] == "player-a"
+    assert paid["bearer_model_id"] == first["model_id"]
+    assert paid["ability_id"] == "000001464:altered-reality"
+    assert paid["source_rule_id"] == (
+        "40k-app:v1008:chaos-daemons:fluxmaster:000001464:altered-reality"
+    )
+    saw_opponent = False
+    for _ in range(48):
+        q = begin(session)
+        state = life.state
+        assert state is not None
+        turn = (state.battle_round, state.active_player_id)
+        assert turn in {(1, "player-a"), (1, "player-b"), (2, "player-a")}
+        if q.decision_type == "select_shooting_unit":
+            assert q.actor_id == state.active_player_id
+            if turn == (2, "player-a"):
+                break
+            if turn == (1, "player-b"):
+                if not saw_opponent:
+                    check_opposing_save(
+                        session,
+                        target,
+                        payload_text(first["unit_id"]),
+                        payload_text(first["model_id"]),
+                    )
+                saw_opponent = True
+        assert q.decision_type in {
+            "select_faction_rule_battle_round_option",
+            "select_faction_rule_shooting_phase_start_option",
+            "resolve_sequencing_order",
+            "select_movement_unit",
+            "select_movement_action",
+            "select_shooting_unit",
+            "select_charging_unit",
+            "use_stratagem",
+            "submit_stratagem_target_proposal",
+        }, q
+        native_choice(session)
+    else:
+        pytest.fail("Missing second-round shooting selection")
+    assert saw_opponent
+    assert life.state is not None
+    assert life.state.current_battle_phase is BattlePhase.SHOOTING
+    assert len(events(life, "shooting_declaration_accepted")) == 1
+    assert len(events(life, "dice_result_overridden")) == 1
+    choose(session, payload_text(first["unit_id"]), result_id="round-two-shooter")
+    declaration = choose(session, "normal", result_id="round-two-normal")
+    profile = "000001464:arcane-fireball:1"
+    (weapon,) = [r for r in weapon_rows(declaration) if r["weapon_profile_id"] == profile]
+    status = submit(session, [weapon], [target], "normal", result_id="round-two-declare")
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
+    (pool,) = accepted_pools(session)
+    assert pool["attacker_model_instance_id"] == first["model_id"]
+    assert pool["weapon_instance_id"] == weapon["weapon_instance_id"]
+    assert pool["target_unit_instance_id"] == target
+    printed = payload_object(pool["weapon_profile"])
+    assert printed["profile_id"] == profile
+    assert printed["source_ids"] == ["40k-app:v1008:chaos-daemons:fluxmaster"]
+    assert printed["keywords"] == ["Psychic"]
+    assert payload_object(printed["attack_profile"])["fixed_attacks"] == 3
+    assert payload_object(printed["skill"])["base"] == 3
+    assert payload_object(printed["range_profile"])["distance_inches"] == 18
+    assert payload_object(printed["strength"])["base"] == 5
+    assert payload_object(printed["armor_penetration"])["base"] == -1
+    damage = payload_object(printed["damage_profile"])
+    assert damage["dice_expression"] == {"quantity": 1, "sides": 3, "modifier": 0}
+    request = begin(session)
+    for index in range(6):
+        if request.decision_type != "use_stratagem":
+            break
+        assert "decline_stratagem_window" in {o.option_id for o in request.options}
+        request = choose(session, "decline_stratagem_window", result_id=f"before-use-{index}")
+    assert request.decision_type == "select_dice_result_override", request
+    assert request.actor_id == "player-a"
+    offer = payload_object(request.payload)
+    assert offer["model_override"] == {**paid, "battle_round": 2}
+    assert offer["model_id"] == first["model_id"]
+    assert offer["unit_id"] == first["unit_id"]
+    assert offer["sequence_id"] != first["sequence_id"]
+    assert offer["roll_id"] != first["roll_id"]
+    assert offer["roll_type"] in ("hit", "wound")
+    assert payload_object(offer["roll_state"])["current_total"] != 6
+    assert exact_restore(life).pending_decision_request() == request
+    nxt = choose(session, "use", result_id="round-two-reality")
+    for index in range(16):
+        if nxt.decision_type != "use_stratagem":
+            break
+        assert "decline_stratagem_window" in {o.option_id for o in nxt.options}
+        nxt = choose(session, "decline_stratagem_window", result_id=f"after-use-{index}")
+    assert nxt.decision_type == "select_shooting_unit", nxt
+    assert nxt.decision_type != "select_dice_result_override"
+    assert exact_restore(life).pending_decision_request() == nxt
+    one, two = (payload_object(e.payload) for e in events(life, "dice_result_overridden"))
+    assert one["roll_id"] == first["roll_id"]
+    assert two["roll_id"] == offer["roll_id"]
+    assert two["model_override"] == offer["model_override"]
+    (resolved,) = [
+        payload_object(row["payload"])
+        for event in events(life, "attack_sequence_step")
+        if (row := payload_object(event.payload))["sequence_id"] == offer["sequence_id"]
+        and row["step"] == offer["roll_type"]
+        and row["attack_context_id"] == offer["attack_context_id"]
+    ]
+    assert resolved["weapon_profile_id"] == profile
+    assert resolved["unmodified_roll"] == 6
+    assert resolved["critical"] is True
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="round-two")).run()
+    assert replay.reproduced_exactly
+    assert replay.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS
+
+
+@pytest.mark.parametrize("pink", [False, True], ids=["blue", "pink"])
+def test_fluxmaster_defences_expire_after_precision_kill(pink: bool) -> None:
+    spacing = 1.4 if pink else 1.15
+    config = replace(
+        _compact(True, challenge=True, pink=pink),
+        private_rng_seed="01" * 32,
+        turn_order=("player-b", "player-a"),
+    )
+    life, units = formation_model_scene(
+        config=config,
+        poses={
+            "leader": (Pose.at(27.8, 55),),
+            "guard": tuple(
+                Pose.at(30 + i * spacing, y) for y in (55, 55 + spacing) for i in range(5)
+            ),
+            "caster": (Pose.at(24.4, 55),),
+        },
+        battle_phase=BattlePhase.FIGHT,
+        turn_player_id="player-b",
+    )
+    assert life.state is not None
+    window = start_turn_context(life.state).timing_window
+    for completed in (False, True):
+        record_timing_window_boundary(
+            decisions=life.decision_controller, window=window, completed=completed
+        )
+    life.state.gain_command_points(
+        player_id="player-b",
+        amount=1,
+        source_id="fixture:initial",
+        source_kind=CommandPointSourceKind.COMMAND_PHASE_START,
+        cap_exempt=True,
+    )
+    session = formation_session(life)
+    req = epic_request(session, player="player-b")
+    (caster,) = units["caster"].own_model_ids()
+    before = life.state.command_point_total("player-b")
+    submit_epic(session, req, epic_proposal(req, model_id=caster))
+    (epic,) = life.state.stratagem_use_records
+    assert (epic.player_id, epic.stratagem_id) == ("player-b", "epic-challenge")
+    assert epic.command_point_cost == 1
+    assert life.state.command_point_total("player-b") == before - 1
+    shot = begin(session)
+    assert shot.decision_type == "submit_melee_declaration"
+    payload = payload_object(melee_payload(shot))
+    entry = _only_object(payload["declarations"])
+    entry["weapon_profile_id"] = "000001148:the-blade-of-shadows:strike"
+    result = session.submit_parameterized_payload(
+        request_id=shot.request_id, result_id="strike", payload=payload
+    )
+    assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    request = begin(session)
+    (leader,) = units["leader"].own_model_ids()
+    assert (request.actor_id, request.decision_type) == ("player-b", "select_precision_allocation")
+    request = choose(session, "allocation-group:character:" + leader, result_id="precision")
+    declined: set[str] = set()
+    for i in range(6):
+        if request.decision_type != "select_dice_result_override":
+            break
+        context = payload_object(request.payload)
+        assert (context["model_id"], context["roll_type"]) == (leader, "save")
+        die = payload_text(context["roll_id"])
+        assert die not in declined
+        assert request.actor_id == "player-a"
+        if not declined:
+            assert payload_object(context["model_override"])["bearer_model_id"] == leader
+            assert payload_object(context["roll_state"])["current_total"] != 6
+            fork = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
+            assert fork.lifecycle.pending_decision_request() == request
+            after = choose(fork, "use", result_id="change-attached-save")
+            assert after.decision_type != "select_dice_result_override"
+            assert fork.lifecycle.state is not None
+            assert fork.lifecycle.state.command_point_ledgers == life.state.command_point_ledgers
+            (changed,) = events(fork.lifecycle, "dice_result_overridden")
+            replacement = payload_object(changed.payload)
+            assert replacement["roll_id"] == die
+            assert replacement["model_override"] == context["model_override"]
+            (saved,) = [
+                row
+                for event in events(fork.lifecycle, "attack_sequence_step")
+                if (step := payload_object(event.payload))["step"] == "save"
+                and (row := payload_object(step["payload"]))["allocated_model_id"] == leader
+                and payload_object(payload_object(row["roll_state"])["original_result"])["roll_id"]
+                == die
+            ]
+            assert saved["unmodified_roll"] == 6
+            assert saved["successful"] is True
+            assert exact_restore(fork.lifecycle).pending_decision_request() == after
+            brief = ReplayRunner.from_payload(fork.replay_artifact(artifact_id="save")).run()
+            assert brief.reproduced_exactly
+            count = fork.decision_record_count() - FORMATION_DECISIONS
+            assert brief.reproduced_decision_count == count
+            assert life.pending_decision_request() == request
+        declined.add(die)
+        request = choose(session, "decline", result_id=f"retain-save-{i}")
+    assert declined
+    assert life.state.battlefield_state is not None
+    assert leader in life.state.battlefield_state.removed_model_ids, request
+    assert request.decision_type == "select_damage_allocation_model"
+    assert request.actor_id == "player-a"
+    # 19.04 retains the grant for the remainder of this attacking unit's attacks.
+    middle = exact_restore(life)
+    assert middle.state is not None
+    snapshot = middle.to_payload()
+    (retained,) = (
+        item
+        for item in snapshot["state"]["persisting_effects"]
+        if isinstance(item["effect_payload"], dict)
+        and item["effect_payload"].get("model_instance_id") == leader
+        and payload_object(item["effect_payload"]).get("effect_kind")
+        == "attack_scoped_attached_ability_source"
+    )
+    missing = deepcopy(snapshot)
+    missing["state"]["persisting_effects"].remove(retained)
+    with pytest.raises(GameLifecycleError, match="Attack ability source inventory drift"):
+        GameLifecycle.from_payload(missing)
+    # Dropping both copies cannot hide the pending casualty itself.
+    (receipt,) = (
+        row
+        for row in missing["decisions"]["event_log"]
+        if row["event_type"] == "attack_ability_source_retained" and row["payload"] == retained
+    )
+    receipt["event_type"] = "unrelated_receipt"
+    with pytest.raises(GameLifecycleError, match="Attack ability source inventory drift"):
+        GameLifecycle.from_payload(missing)
+    during = rules_unit_view_by_id(
+        state=middle.state, unit_instance_id=units["guard"].unit_instance_id
+    )
+    _, granted, _ = stealth_source_inventory(
+        state=middle.state,
+        target_unit_instance_id=during.unit_instance_id,
+        runtime_modifier_registry=runtime_content_bundle(middle).runtime_modifier_registry,
+    )
+    assert granted == {m.model_instance_id for m in during.alive_models()}
+    assert leader not in granted
+    for i in range(6):
+        if request.decision_type != "select_damage_allocation_model":
+            break
+        assert request.actor_id == "player-a"
+        request = choose(session, request.options[0].option_id, result_id=f"allocate-guard-{i}")
+    assert events(life, "melee_attack_sequence_completed"), request
+    saves = [
+        payload_object(part["payload"])
+        for event in events(life, "attack_sequence_step")
+        if (part := payload_object(event.payload))["step"] == "save"
+    ]
+    guards = set(units["guard"].own_model_ids())
+    assert any(payload_text(save["allocated_model_id"]) in guards for save in saves)
+    assert declined == {
+        payload_text(payload_object(roll["original_result"])["roll_id"])
+        for save in saves
+        if save["allocated_model_id"] == leader
+        and (roll := payload_object(save["roll_state"]))["current_total"] != 6
+    }
+    assert not events(life, "dice_result_overridden")
+    assert events(life, "attack_ability_sources_expired")
+    restored = exact_restore(life)
+    revived = deepcopy(restored.to_payload())
+    revived["state"]["persisting_effects"].append(retained)
+    with pytest.raises(GameLifecycleError, match="Attack ability source inventory drift"):
+        GameLifecycle.from_payload(revived)
+    assert restored.state is not None
+    view = rules_unit_view_by_id(
+        state=restored.state, unit_instance_id=units["guard"].unit_instance_id
+    )
+    assert view.alive_models()
+    _, covered, _ = stealth_source_inventory(
+        state=restored.state,
+        target_unit_instance_id=view.unit_instance_id,
+        runtime_modifier_registry=runtime_content_bundle(restored).runtime_modifier_registry,
+    )
+    assert not covered
+    (blade,) = [
+        profile
+        for item in config.army_catalog.wargear
+        for profile in item.weapon_profiles
+        if profile.profile_id == entry["weapon_profile_id"]
+    ]
+    for checkpoint, defender, modifier in ((middle, during, -1), (restored, view, 0)):
+        assert checkpoint.state is not None
+        hit = HitRollModifierContext(
+            checkpoint.state,
+            units["caster"].unit_instance_id,
+            caster,
+            defender.unit_instance_id,
+            blade,
+            BattlePhase.FIGHT,
+        )
+        registry = runtime_content_bundle(checkpoint).runtime_modifier_registry
+        assert registry.hit_roll_modifier(hit) == modifier
+    origin = session.replay_artifact(artifact_id="precision-expiry")
+    replay = ReplayRunner.from_payload(origin).run()
+    assert replay.reproduced_exactly
+    assert replay.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS
+
+
+@pytest.mark.parametrize("melee", [False, True], ids=["focused", "combat"])
+def test_fluxmaster_stock_attack_profiles_and_physical_replacement(melee: bool) -> None:
+    from tests.support.section12_fixtures import decline_moves, select_fight
+
+    config = replace(
+        _compact(False), private_rng_seed="02" * 32, turn_order=("player-a", "player-b")
+    )
+    life, units = formation_model_scene(
+        config=config,
+        poses={
+            "leader": (Pose.at(34.25, 55),),
+            "guard": compact_test_unit_poses(origin=Pose.at(30, 4), model_count=10),
+            "caster": (Pose.at(38.55 if melee else 40.55, 55),),
+        },
+        battle_phase=BattlePhase.FIGHT if melee else BattlePhase.SHOOTING,
+        turn_player_id="player-a",
+    )
+    state = life.state
+    assert state is not None
+    turn = start_turn_context(state).timing_window
+    for closed in (False, True):
+        record_timing_window_boundary(
+            decisions=life.decision_controller, window=turn, completed=closed
+        )
+    source = units["leader"]
+    (model,) = source.own_models
+    bearer = model.model_instance_id
+    target = units["caster"].unit_instance_id
+    assert source.datasheet_id == "000001464"
+    assert current_physically_engaged_enemy_rules_unit_ids(
+        state=state, unit_instance_id=source.unit_instance_id
+    ) == ((target,) if melee else ())
+    session = formation_session(life)
+    gear = "000001464:" + ("herald-combat-weapon" if melee else "arcane-fireball")
+    profile = gear + (":1" if melee else ":2")
+    assert model.wargear_ids.count(gear) == 1
+    if melee:
+        start = decline_moves(session)
+        assert start.actor_id == "player-a"
+        request = select_fight(session, source.unit_instance_id)
+        if request.decision_type == "select_fight_unit_grant":
+            assert request.actor_id == "player-a"
+            request = choose(session, "decline_fight_unit_grant", result_id="no-grant")
+        assert request.decision_type == "submit_melee_declaration"
+        (weapon,) = weapon_rows(request)
+        assert weapon["engaged_target_unit_instance_ids"] == [target]
+    else:
+        start = begin(session)
+        assert start.decision_type == "select_shooting_unit"
+        assert start.actor_id == "player-a"
+        choose(session, source.unit_instance_id, result_id="shooter")
+        request = choose(session, "normal", result_id="normal")
+        assert request.decision_type == "submit_shooting_declaration"
+        modes = weapon_rows(request)
+        assert {payload_text(row["weapon_profile_id"]) for row in modes} == {gear + ":1", profile}
+        (weapon,) = [row for row in modes if row["weapon_profile_id"] == profile]
+        assert all(row["weapon_instance_id"] == weapon["weapon_instance_id"] for row in modes)
+    assert request.actor_id == "player-a"
+    assert weapon["model_instance_id"] == bearer
+    assert weapon["wargear_id"] == gear
+    assert weapon["weapon_profile_id"] == profile
+    assert exact_restore(life).pending_decision_request() == request
+    if melee:
+        status = declare(session)
+        (accepted,) = events(life, "melee_declaration_accepted")
+        receipt = payload_object(accepted.payload)
+        assert receipt["request_id"] == request.request_id
+        declarations = payload_object(receipt["proposal"])["declarations"]
+        assert isinstance(declarations, list)
+        (item,) = declarations
+        declared = payload_object(item)
+        assert declared["target_allocations"] == [{"target_unit_instance_id": target}]
+        printed = payload_object(weapon["weapon_profile"])
+    else:
+        status = submit(session, [weapon], [target], "normal")
+        (declared,) = accepted_pools(session)
+        assert declared["target_unit_instance_id"] == target
+        printed = payload_object(declared["weapon_profile"])
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.message
+    assert declared["attacker_model_instance_id"] == bearer
+    assert declared["weapon_instance_id"] == weapon["weapon_instance_id"]
+    assert declared["weapon_profile_id"] == profile
+    assert printed["profile_id"] == profile
+    assert printed["source_ids"] == ["40k-app:v1008:chaos-daemons:fluxmaster"]
+    assert printed["keywords"] == (
+        ["Psychic"] if melee else ["Devastating Wounds", "Hazardous", "Psychic"]
+    )
+    assert payload_object(printed["attack_profile"])["fixed_attacks"] == 3
+    assert payload_object(printed["skill"])["base"] == (4 if melee else 3)
+    assert payload_object(printed["strength"])["base"] == (4 if melee else 6)
+    assert payload_object(printed["armor_penetration"])["base"] == (-1 if melee else -2)
+    damage = payload_object(printed["damage_profile"])
+    if melee:
+        assert damage["fixed_damage"] == 1
+    else:
+        assert damage["dice_expression"] == {"quantity": 1, "sides": 3, "modifier": 0}
+
+    psychic_contexts: list[str] = []
+
+    def retain_melee_penalty(menu: DecisionRequest) -> DecisionRequest:
+        assert melee
+        assert menu.actor_id == "player-a"
+        assert menu.decision_type == "select_psychic_attack_modifier_ignores"
+        context = payload_object(menu.payload)
+        assert context["attacker_model_instance_id"] == bearer
+        assert context["weapon_profile_id"] == profile
+        assert context["target_unit_instance_id"] == target
+        assert context["source_phase"] == "fight"
+        assert context["hit_roll_modifier"] == -1
+        modifier = _only_object(context["modifiers"])
+        assert modifier["kind"] == "hit_roll"
+        assert payload_object(modifier["modifier"])["source_id"] == (
+            "gw-11e-phase17e-faction-coverage-2026-27:phase17e:chaos-daemons:shadow-legion:rule:source-text"
+        )
+        psychic_contexts.append(payload_text(context["attack_context_id"]))
+        assert "keep-all-modifiers" in {o.option_id for o in menu.options}
+        return choose(session, "keep-all-modifiers", result_id=f"retain-{len(psychic_contexts)}")
+
+    step = "hit" if melee else "wound"
+    for index in range(6):
+        pending = begin(session)
+        if pending.decision_type == "select_psychic_attack_modifier_ignores":
+            retain_melee_penalty(pending)
+            continue
+        assert pending.decision_type == "select_dice_result_override", pending
+        assert pending.actor_id == "player-a"
+        offer = payload_object(pending.payload)
+        assert offer["model_id"] == bearer
+        entitlement = payload_object(offer["model_override"])
+        assert entitlement["bearer_model_id"] == bearer
+        assert entitlement["datasheet_id"] == source.datasheet_id
+        assert entitlement["ability_id"] == "000001464:altered-reality"
+        assert entitlement["source_rule_id"] == (
+            "40k-app:v1008:chaos-daemons:fluxmaster:000001464:altered-reality"
+        )
+        assert entitlement["replacement_value"] == 6
+        assert "enhancement_id" not in entitlement
+        if offer["roll_type"] == step:
+            break
+        assert offer["roll_type"] == "hit"
+        choose(session, "decline", result_id=f"decline-{index}")
+    else:
+        pytest.fail(f"No issued Fluxmaster {step} option")
+    assert exact_restore(life).pending_decision_request() == pending
+    nxt = choose(session, "use", result_id=f"reality-{step}")
+    assert nxt.decision_type != "select_dice_result_override"
+    for _ in range(2):
+        if nxt.decision_type != "select_psychic_attack_modifier_ignores":
+            break
+        nxt = retain_melee_penalty(nxt)
+    (override,) = events(life, "dice_result_overridden")
+    assert payload_object(override.payload)["roll_id"] == offer["roll_id"]
+    (completed,) = events(life, "attack_sequence_completed")
+    assert payload_object(completed.payload)["sequence_id"] == offer["sequence_id"]
+    steps = [payload_object(event.payload) for event in events(life, "attack_sequence_step")]
+    assert all(item["sequence_id"] == offer["sequence_id"] for item in steps)
+    hits = [payload_object(row["payload"]) for row in steps if row["step"] == "hit"]
+    assert len(hits) == 3
+    assert all(hit["weapon_profile_id"] == profile for hit in hits)
+    (changed,) = (
+        payload_object(row["payload"])
+        for row in steps
+        if row["attack_context_id"] == offer["attack_context_id"] and row["step"] == step
+    )
+    assert changed["weapon_profile_id"] == profile
+    assert changed["unmodified_roll"] == 6
+    assert changed["critical"] is True
+    hazards = events(life, "hazardous_test_resolved")
+    effects = events(life, "devastating_wounds_mortal_wounds_applied")
+    if melee:
+        assert psychic_contexts == [
+            row["attack_context_id"] for row in steps if row["step"] == "hit"
+        ]
+        assert all(hit["modifier"] == -1 for hit in hits)
+        assert not hazards
+        assert not effects
+        assert any(
+            row["step"] == "wound" and row["attack_context_id"] == offer["attack_context_id"]
+            for row in steps
+        )
+    else:
+        (hazard,) = hazards
+        checked = payload_object(hazard.payload)
+        assert checked["sequence_id"] == offer["sequence_id"]
+        assert checked["attacking_unit_instance_id"] == source.unit_instance_id
+        assert checked["hazardous_weapon_instance_ids"] == [weapon["weapon_instance_id"]]
+        assert checked["hazardous_weapon_profile_ids"] == [profile]
+        dice = payload_object(checked["roll_state"])["current_values"]
+        assert isinstance(dice, list)
+        (die,) = dice
+        assert type(die) is int
+        assert 1 <= die <= 6
+        assert checked["successful"] is (die > 2)
+        assert checked["mortal_wounds"] == int(die <= 2)
+        (application,) = (
+            payload_object(row["payload"])
+            for row in steps
+            if row["step"] == "damage" and row["attack_context_id"] == offer["attack_context_id"]
+        )
+        assert application["saving_throw"] is None
+        packet = payload_object(application["deferred_mortal_wounds"])
+        assert packet["source_rule_id"] == "weapon-ability:devastating-wounds"
+        assert packet["source_model_instance_id"] == bearer
+        assert packet["target_unit_instance_id"] == target
+        assert payload_object(packet["source_weapon_profile"])["profile_id"] == profile
+        damage_count = packet["mortal_wounds"]
+        assert type(damage_count) is int
+        assert 1 <= damage_count <= 3
+        applied_ids: list[str] = []
+        for effect in effects:
+            body = payload_object(effect.payload)
+            assert body["sequence_id"] == offer["sequence_id"]
+            assert body["target_unit_instance_id"] == target
+            ids = body["attack_context_ids"]
+            assert isinstance(ids, list)
+            applied_ids.extend(payload_text(i) for i in ids)
+        assert applied_ids.count(payload_text(offer["attack_context_id"])) == 1
+    assert exact_restore(life).pending_decision_request() == nxt
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="flux-weapons")).run()
+    assert replay.reproduced_exactly, replay.diagnostics
+    assert replay.reproduced_decision_count == session.decision_record_count() - FORMATION_DECISIONS
+
+
+def test_shocked_fluxmaster_can_still_replace_its_own_hit() -> None:
+    from tests.factions.chaos_daemons.altered_reality import check_shocked_bearer
+
+    config = replace(
+        _compact(False), private_rng_seed="0e" * 32, turn_order=("player-a", "player-b")
+    )
+    life, units = formation_model_scene(
+        config=config,
+        poses={
+            "leader": (Pose.at(27, 55),),
+            "guard": compact_test_unit_poses(origin=Pose.at(30, 4), model_count=10),
+            "caster": (Pose.at(40.55, 55),),
+        },
+        battle_phase=BattlePhase.COMMAND,
+        turn_player_id="player-a",
+    )
+    check_shocked_bearer(life, units["leader"], units["caster"].unit_instance_id)
