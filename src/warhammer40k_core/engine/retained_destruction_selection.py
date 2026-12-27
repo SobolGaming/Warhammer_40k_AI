@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import replace
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
 from warhammer40k_core.core.validation import IdentifierValidator
@@ -178,6 +178,25 @@ def is_retention_request(request: DecisionRequest) -> bool:
     return isinstance(context, dict) and context.get("context_kind") == RETENTION_CONTEXT_KIND
 
 
+def pending_retention_offer(
+    *, state: GameState, request: DecisionRequest
+) -> RetainedModelDestruction:
+    """Authenticate a live offer by request ID and its full physical casualty context."""
+    if not is_retention_request(request):
+        raise GameLifecycleError("Fight On Death retention request kind drift.")
+    offers = tuple(
+        record
+        for record in retained_destructions(state=state)
+        if record.stage is RetainedDestructionStage.OFFERED
+        and record.request_id == request.request_id
+    )
+    if len(offers) != 1 or canonical_json(
+        retention_request(offers[0]).to_payload()
+    ) != canonical_json(request.to_payload()):
+        raise GameLifecycleError("Retained destruction offer authority drifted.")
+    return offers[0]
+
+
 def validate_retention_request(
     *,
     state: GameState,
@@ -186,19 +205,8 @@ def validate_retention_request(
     result: DecisionResult,
 ) -> RetainedModelDestruction:
     result.validate_for_request(request)
-    if not is_retention_request(request):
-        raise GameLifecycleError("Fight On Death retention request kind drift.")
-    payload = cast(dict[str, JsonValue], request.payload)
-    context = cast(dict[str, JsonValue], payload["destruction_context"])
-    record = retained_destruction_for_model(
-        state=state,
-        model_instance_id=_identifier("model_instance_id", context.get("model_instance_id")),
-    )
-    if record is None:
-        raise GameLifecycleError("Fight On Death retention request authority drift.")
+    record = pending_retention_offer(state=state, request=request)
     validate_retained_placement(state=state, record=record)
-    if retention_request(record) != request:
-        raise GameLifecycleError("Fight On Death finite options drift.")
     validate_retention_grants(state=state, record=record, event_records=event_records)
     _source, action = retained_attack_selection(request=request, result=result)
     if action is RetainedAttackAction.SHOOT:

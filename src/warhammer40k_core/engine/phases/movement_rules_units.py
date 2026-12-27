@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from warhammer40k_core.core.objectives import ObjectiveMarker
 from warhammer40k_core.core.ruleset_descriptor import MovementMode, RulesetDescriptor
 from warhammer40k_core.engine.abilities import AbilityCatalogIndex
+from warhammer40k_core.engine.battlefield_presence import scenario_rules_unit_view
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldScenario,
     ModelDisplacementKind,
@@ -36,7 +37,7 @@ from warhammer40k_core.engine.phases.movement_state import (
     _ResolvedUnitMove,
 )
 from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
-from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
+from warhammer40k_core.engine.rules_units import RulesUnitView
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.unit_coherency import (
     UnitCoherencyContext,
@@ -68,15 +69,17 @@ def rules_unit_placement_for_movement(
     scenario: BattlefieldScenario,
     unit_instance_id: str,
 ) -> tuple[RulesUnitView, RulesUnitPlacement]:
-    rules_unit = rules_unit_view_by_id(
-        state=state,
+    rules_unit = scenario_rules_unit_view(
+        scenario=scenario,
         unit_instance_id=unit_instance_id,
     )
     if rules_unit.unit_instance_id != unit_instance_id:
         raise GameLifecycleError("Movement requires canonical rules-unit identity.")
     # Only living models can move. Retained casualties stay physically present
     # in the authoritative scenario for collision and reaction resolution.
-    movers = scenario.battlefield_state.with_removed_models(rules_unit.retained_model_ids)
+    movers = scenario.battlefield_state
+    if rules_unit.retained_model_ids:
+        movers = movers.with_removed_models(rules_unit.retained_model_ids)
     placement = RulesUnitPlacement.from_battlefield(view=rules_unit, battlefield_state=movers)
     return rules_unit, placement
 

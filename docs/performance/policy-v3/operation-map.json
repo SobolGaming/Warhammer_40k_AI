@@ -56451,7 +56451,8 @@
         "invalid_retention_request_status",
         "offer_fight_on_death_retention",
         "validate_retention_grants",
-        "validate_retention_request"
+        "validate_retention_request",
+        "pending_retention_offer"
       ],
       "families": [
         "fight",

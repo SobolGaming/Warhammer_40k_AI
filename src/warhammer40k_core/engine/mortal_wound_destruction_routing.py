@@ -17,7 +17,6 @@ from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.event_log import (
     EventRecord,
     JsonValue,
-    canonical_json,
     validate_json_value,
 )
 from warhammer40k_core.engine.model_destruction_cause_authority import ModelDestructionCauseKind
@@ -48,7 +47,6 @@ from warhammer40k_core.engine.retained_destruction_state import (
     RetainedModelDestruction,
     destruction_cause_ancestor_ids,
     retained_destruction_for_model,
-    retained_destructions,
 )
 from warhammer40k_core.engine.unplaced_rule_mortal_wound_casualty import (
     UNPLACED_RULE_CASUALTY_EVENT,
@@ -487,7 +485,7 @@ def pending_rule_damage_for_request(
     """Follow an interrupted rule's casualty or collateral cause to its original packet."""
     from warhammer40k_core.engine.retained_destruction_selection import (
         is_retention_request,
-        retention_request,
+        pending_retention_offer,
     )
 
     if not is_retention_request(request):
@@ -503,17 +501,7 @@ def pending_rule_damage_for_request(
         if len(matches) > 1:
             raise GameLifecycleError("Rule destruction has ambiguous damage authority.")
         return matches[0] if matches else None
-    offers = tuple(
-        record
-        for record in retained_destructions(state=state)
-        if record.stage is RetainedDestructionStage.OFFERED
-        and record.request_id == request.request_id
-    )
-    if len(offers) != 1 or canonical_json(
-        retention_request(offers[0]).to_payload()
-    ) != canonical_json(request.to_payload()):
-        raise GameLifecycleError("Retained destruction offer authority drifted.")
-    record = offers[0]
+    record = pending_retention_offer(state=state, request=request)
     causes = destruction_cause_ancestor_ids(state=state, cause_id=record.cause_id) | {
         record.cause_id
     }

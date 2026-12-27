@@ -138,12 +138,16 @@ def _identifiers(value: JsonValue) -> tuple[str, ...]:
 
 
 def catalog_attack_casualties(
-    records: tuple[EventRecord, ...], completion_index: int, sequence: str, *, cutoff: int
+    records: tuple[EventRecord, ...],
+    completion_index: int,
+    sequence: str,
+    *,
+    cutoff: int,
+    aggregated: dict[str, int],
 ) -> dict[int, dict[str, JsonValue]]:
     """Attack damage precedes completion. Hazardous is resolved in its aftermath."""
     # Require uniqueness across the entire log. Only aggregates already
     # recorded at this boundary can authorize the pending roll or handoff.
-    aggregated = validate_materialization_destruction_history(records)
     result: dict[int, dict[str, JsonValue]] = {}
     for index, event in enumerate(records[:cutoff]):
         if event.event_type != "model_destroyed":
@@ -220,7 +224,11 @@ def validate_materialization_roll_casualty(
     earlier = records[:roll_index]
     attacks = completed_attack_sequence(event_records=earlier, sequence_id=attack_sequence_id)
     casualties = catalog_attack_casualties(
-        records, completion_index, attack_sequence_id, cutoff=roll_index
+        records,
+        completion_index,
+        attack_sequence_id,
+        cutoff=roll_index,
+        aggregated=validate_materialization_destruction_history(records),
     )
     matches_by_id = [
         i for i, data in casualties.items() if data.get("model_instance_id") == destroyed_model_id

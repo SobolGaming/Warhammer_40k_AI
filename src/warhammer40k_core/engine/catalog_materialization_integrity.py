@@ -22,6 +22,7 @@ from warhammer40k_core.engine.battlefield_state import (
 from warhammer40k_core.engine.catalog_materialization_destruction_history import (
     casualty_timing_matches,
     catalog_attack_casualties,
+    validate_materialization_destruction_history,
     validate_materialization_roll_casualty,
 )
 from warhammer40k_core.engine.catalog_materialization_dice import (
@@ -274,6 +275,7 @@ def _validate_replacement(
                 len(through_cause) - 1,
                 _required_string(context, "sequence_id"),
                 cutoff=len(earlier),
+                aggregated=validate_materialization_destruction_history(earlier),
             )
         )
     deaths = casualties.values()

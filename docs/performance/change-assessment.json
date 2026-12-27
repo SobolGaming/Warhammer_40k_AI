@@ -11,6 +11,26 @@
         }
       }
     },
+    "FACTION_INTEGRATION.md": {
+      "after_sha256": "f8666a25715c6a1ff1b5dc3372a8f3a010af93a4981f996b51778bebb06d939a",
+      "before_sha256": "a8e9678dbadef41f0cf861f96561fa3db6e5e3856c55f27e180222809b5e0aeb",
+      "owners": {
+        "@document": {
+          "after": "f8666a25715c6a1ff1b5dc3372a8f3a010af93a4981f996b51778bebb06d939a",
+          "before": "a8e9678dbadef41f0cf861f96561fa3db6e5e3856c55f27e180222809b5e0aeb"
+        }
+      }
+    },
+    "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
+      "after_sha256": "c10814c9f5df3ebd8df2141ee6b49f1bbc58ada176d8c16ca19b75d14f3fcc10",
+      "before_sha256": "e87cebbf1f2bd884e1f6acf1e5aa5ac895284625b675366604ee683ab0d2e793",
+      "owners": {
+        "@document": {
+          "after": "c10814c9f5df3ebd8df2141ee6b49f1bbc58ada176d8c16ca19b75d14f3fcc10",
+          "before": "e87cebbf1f2bd884e1f6acf1e5aa5ac895284625b675366604ee683ab0d2e793"
+        }
+      }
+    },
     "data/source_audits/chaos_daemons_2026_12/blue-scribes-geometry-v2.json": {
       "after_sha256": "7535642beec20fa09c0a521e216ee67adbae4c5d370d5863a09f789af3d467dc",
       "before_sha256": null,
@@ -41,7 +61,37 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-cavalcade-authority-comparison.json": {
+    "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md": {
+      "after_sha256": "961f0ea57a1e015afdf512e1a70b5586664483f17a160f2a3af6e9df7e4ef476",
+      "before_sha256": "f21c376e61d5379af86903a260fe642f5e94cb17ddb3c2428e5cd254de798dad",
+      "owners": {
+        "@document": {
+          "after": "961f0ea57a1e015afdf512e1a70b5586664483f17a160f2a3af6e9df7e4ef476",
+          "before": "f21c376e61d5379af86903a260fe642f5e94cb17ddb3c2428e5cd254de798dad"
+        }
+      }
+    },
+    "docs/factions/chaos-daemons.md": {
+      "after_sha256": "795ae1fe6191ddcf836812cfd134ded3ff67f89cab84b73f23632bb0d004f9ce",
+      "before_sha256": "725ae3696f42a1b545f9f640549349655f22b5ec1a487f8e6425a24fcd583fc2",
+      "owners": {
+        "@document": {
+          "after": "795ae1fe6191ddcf836812cfd134ded3ff67f89cab84b73f23632bb0d004f9ce",
+          "before": "725ae3696f42a1b545f9f640549349655f22b5ec1a487f8e6425a24fcd583fc2"
+        }
+      }
+    },
+    "docs/performance/december-combined-606e266a8f6e-external-contract.sha256": {
+      "after_sha256": "166922c5e15273a66f04e6771022ecc5957ecb7686624396b8fecbe0a4ef95c7",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "166922c5e15273a66f04e6771022ecc5957ecb7686624396b8fecbe0a4ef95c7",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-cavalcade-authority-comparison.json": {
       "after_sha256": "a6e504fecc4c3531ec207e9ca4e132fbb436c2f306b444f04d582465959aa446",
       "before_sha256": null,
       "owners": {
@@ -51,7 +101,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-dice.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-dice.json": {
       "after_sha256": "8487cd80a4737e0b8ccdb4a562af13e6bade963ef6b0dd72b2135f003a31ba11",
       "before_sha256": null,
       "owners": {
@@ -61,7 +111,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-dice_sustained.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-dice_sustained.json": {
       "after_sha256": "442772218a3f5fee2de8bc78a0fe741c4a94de76c188ca5d9163739cb748e01e",
       "before_sha256": null,
       "owners": {
@@ -71,7 +121,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-external_contract_source_reuse.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-external_contract_source_reuse.json": {
       "after_sha256": "190d2374dd5647ac5861e4be84c6caa61915dac344ab051a5d5858156cb2ca22",
       "before_sha256": null,
       "owners": {
@@ -81,7 +131,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-fight.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-fight.json": {
       "after_sha256": "e266ac1eb3b84ea4d5ace8ddb0104d3e7ef257ecf453927f81eb229664c2482a",
       "before_sha256": null,
       "owners": {
@@ -91,7 +141,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-movement.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-movement.json": {
       "after_sha256": "12f7ead6fab12039d81e7e2ff77d172875aeb5a856a330866567f4a770d32ef0",
       "before_sha256": null,
       "owners": {
@@ -101,7 +151,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-objective_control.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-objective_control.json": {
       "after_sha256": "05b9d5842c915c2ee285859b2d31e7626ba7c92b2e7a63ba5c9d40304b9abd6f",
       "before_sha256": null,
       "owners": {
@@ -111,7 +161,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-reconstruction.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-reconstruction.json": {
       "after_sha256": "1d9cb4b6fb44b1d17e1fb1d175d19f96be11515e517fe4314c350c7ad2ee0668",
       "before_sha256": null,
       "owners": {
@@ -121,7 +171,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-revival.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-revival.json": {
       "after_sha256": "96a8db4fe71aa6cf3a9270badb238d8eab0aa77350fe3119fe77af985fe5acc2",
       "before_sha256": null,
       "owners": {
@@ -131,7 +181,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-roster.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-roster.json": {
       "after_sha256": "a282042cf549c13d1e8905eac151155ec5866abe617bd5e8ea6afa94bbae566a",
       "before_sha256": null,
       "owners": {
@@ -141,7 +191,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-setup.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-setup.json": {
       "after_sha256": "ac41a9cc94b7ab8f28c81e6c99f55209cf5d9ce29bde1932b3c0580a9182a234",
       "before_sha256": null,
       "owners": {
@@ -151,7 +201,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-shock_reconstruction.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-shock_reconstruction.json": {
       "after_sha256": "b21c66be1ed246156ff2faff5d7a532b642f94b49ca38f575b6283581665d702",
       "before_sha256": null,
       "owners": {
@@ -161,7 +211,7 @@
         }
       }
     },
-    "docs/performance/current/december-combined-606e266a8f6e-visibility.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-visibility.json": {
       "after_sha256": "730e9741356f6b429a3cd71d9258c776f928c5e91f6af8f8d9ee397c1781b0f3",
       "before_sha256": null,
       "owners": {
@@ -172,11 +222,11 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "1692250e5676a64b109738949bf696b5dc6bea0afa99e4117f7c2cb075374e6a",
+      "after_sha256": "f5d5542aced4269460990e136e65c83b6bae2e5027aaa0c736f7248e9dd62337",
       "before_sha256": "421caa5f3c5e99727465fbabb868285d7ef9a629dde15b3c6f1e8bffdb131f78",
       "owners": {
         "@document": {
-          "after": "1692250e5676a64b109738949bf696b5dc6bea0afa99e4117f7c2cb075374e6a",
+          "after": "f5d5542aced4269460990e136e65c83b6bae2e5027aaa0c736f7248e9dd62337",
           "before": "421caa5f3c5e99727465fbabb868285d7ef9a629dde15b3c6f1e8bffdb131f78"
         }
       }
@@ -216,11 +266,11 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "311a56bcff72a2fb03c270b4e891ad82c7693f3dbf4400671eaf40e3663b0f40",
+      "after_sha256": "f935ad8f020de93d8be81d1b72f3b501d4eef019f21b5b0143b7a213a22dd4ca",
       "before_sha256": "4d278f2dec1233a2f02bd81d58444357397817b65b69522d4471867602a642db",
       "owners": {
         "@document": {
-          "after": "311a56bcff72a2fb03c270b4e891ad82c7693f3dbf4400671eaf40e3663b0f40",
+          "after": "f935ad8f020de93d8be81d1b72f3b501d4eef019f21b5b0143b7a213a22dd4ca",
           "before": "4d278f2dec1233a2f02bd81d58444357397817b65b69522d4471867602a642db"
         }
       }
@@ -656,7 +706,7 @@
       }
     },
     "src/warhammer40k_core/engine/catalog_materialization_destruction_history.py": {
-      "after_sha256": "5b2bd5e59347d7e9c619b413ce4fd68288c1c0953e8e1ac08106c862e26ad8ad",
+      "after_sha256": "f61bba4df922ffb099c25102365beece97205122ee656fd0613dce95c87cdf22",
       "before_sha256": "32ae04b07c541d12fdef27c1a86be2d0968886ea66850f5adb6e75d71d7fae8a",
       "owners": {
         "@module": {
@@ -668,7 +718,7 @@
           "before": null
         },
         "catalog_attack_casualties": {
-          "after": "a90adf2ce9b947b3adbf92c8872ba8e430d8ceef5a3b8df960811468fcf4ed0a",
+          "after": "d34411cf8488f6672dcf3dd5efa0156cf332cc9725989167fd183602c15a8f33",
           "before": null
         },
         "validate_materialization_destruction_history": {
@@ -676,7 +726,7 @@
           "before": "bc51de34cb8ba171740c99b56b87ca7099d7b0b0f7bc0688f05d770b878edc4f"
         },
         "validate_materialization_roll_casualty": {
-          "after": "7dd29c9baba1c530c795bc76026bee747c2523210f781177a50369bc160c4cea",
+          "after": "63ce7c7ef8a91f8fdf97fbddc212161b896fcf32493513d6e421bd16c2c1ac3b",
           "before": null
         }
       }
@@ -708,11 +758,11 @@
       }
     },
     "src/warhammer40k_core/engine/catalog_materialization_integrity.py": {
-      "after_sha256": "ab7e1686db60f28bdf3725d3738abc08d516a03d171dd63f1dab69fd78cb6723",
+      "after_sha256": "cdaeab1c3439d77cd8977ed66941a4ede458d497f38edd634352c5f8eba1ad1d",
       "before_sha256": "fcfbb1ab3c9b26b88782c8673308969370c695fad7e1b03f41c6a755945ebcd4",
       "owners": {
         "@module": {
-          "after": "06db81ad3ef146d4e4df79fc2e9116499e7ee68279ea22de64eddf64254aad10",
+          "after": "2978101187c6f7cc4f29503a57f5e58aa3bea7c42ccc4fbfe7eb47e924e579fe",
           "before": "88819ebae91175e454d816ed9103f5b7a59b0b930d08a95bb01f89866f4e8634"
         },
         "_destroyed_model_ids_for_sequence": {
@@ -720,7 +770,7 @@
           "before": "22543691e26f980b1a6ea1a9b4ac2dce10a38b1d6a13faa1e62386f31ce8f2fa"
         },
         "_validate_replacement": {
-          "after": "d52f069929a323a0010753e36cfcace175fbc65e776c89ee72b3d05c7fd09e2e",
+          "after": "6a9cc9db20f849c14dc0343e2c86831076e6afa47379fcfef00b9de97e0075b0",
           "before": "4ac9837dd89272d2beeb52c8b259f6d78e082ebc86b7519cd752b9b6f4d3ff5b"
         },
         "_validate_roll": {
@@ -1594,13 +1644,9 @@
       }
     },
     "src/warhammer40k_core/engine/mortal_wound_destruction_routing.py": {
-      "after_sha256": "89fb4698b3fab11f09450ce2f7ce5910a9159d019021c5838abc18c0bdcd6050",
+      "after_sha256": "59dc4ac09b7aac4ba5a6e99996378bb05f5317f485fd557469fc9068fa44d7bc",
       "before_sha256": "edce526a8f40ed06405f944b8532d79ca0aa49c880cd0706973a2ec89b928c70",
       "owners": {
-        "@module": {
-          "after": "3c4773bb3b96d1054328e47dee5d1c7a95a3da92a15aaf9d21790e367825d5ed",
-          "before": "f843d182b7e6f4ab61ea366a26ee336539d77f7a64a1120d2d18d20aa8225aca"
-        },
         "_packet_causes": {
           "after": "56b46f3f9339c741e757011c00bb21587a0aefb8fa88af9edb7f1cfc1b2c78b8",
           "before": null
@@ -1618,7 +1664,7 @@
           "before": null
         },
         "pending_rule_damage_for_request": {
-          "after": "d2c62b388c2c68cfcc4d33433618e533385a5296da23c5b116c30b589206da97",
+          "after": "2fe6727656c0a2c6166cf952e5e24c66f4c35b9bccbade6329d973063e612da2",
           "before": null
         },
         "pending_rule_mortal_wound_logical_deaths": {
@@ -1768,11 +1814,11 @@
       }
     },
     "src/warhammer40k_core/engine/phases/movement_rules_units.py": {
-      "after_sha256": "900453f8a6ed64066cbe12bc71fcafaa9db5c2d9329d104455d07c1c3e9cb284",
+      "after_sha256": "bdf96913fc545062bd275d13da3f7f296742bc4c501e4d861b12696de5623a10",
       "before_sha256": "ff696b40359a274b8066f0d92e3aa9c32fba40c0ec6a344113f479e8a52876d5",
       "owners": {
         "@module": {
-          "after": "f18d4a2ef438011d6c52e0a57e083863696269bf12878ca5a3694624a739aa8c",
+          "after": "2c110bd6c75eb5f58a8cfd1286097d2f74278807904431b06f4bf1d99805a314",
           "before": "66da619e4cd7dc767d4acc12b295fb9139c5b64242060bd7915c2d5f1ba8fc86"
         },
         "_scenario_with_component_placement": {
@@ -1788,7 +1834,7 @@
           "before": null
         },
         "rules_unit_placement_for_movement": {
-          "after": "96ed7ec0535e425301d99cb2ec67be012e515196053b9a1a04b3b43358b13367",
+          "after": "6bd2ffc5752d31973180133b269d3d75b52fe076cdc7ff24c12922d8e6c855d8",
           "before": "23193e6939b911f332d5e99c22dd6d6b69ac8e4a5e25b26b3411afbe3f434ddd"
         }
       }
@@ -1960,11 +2006,11 @@
       }
     },
     "src/warhammer40k_core/engine/retained_destruction_selection.py": {
-      "after_sha256": "04dc48912eabd495f6e79a80f2aea06ccddb94b64fafed1939186cab71abc642",
+      "after_sha256": "5dbff7feee438c6f98e5fe2ce43b6695f271d8b64b0c3769c3531b04bcc62bc1",
       "before_sha256": "2bc7511b55485c4d195c37bf4efdad73806c81cd4753d5d14d65bdaef2dab77d",
       "owners": {
         "@module": {
-          "after": "1d44a053a0e583ea95da0c22312b0d0ea2c820f64a153ae916ac5a8029895aaa",
+          "after": "ed5713b80906fc6d57810ca313a749b7298d7fca09dc5463266849a4ea843ef9",
           "before": "10b2512836cb13d6fb0476f77cd1d5b3264a20ffe75eb29088e71e3fcd4cbcbd"
         },
         "_eligible_sources": {
@@ -1987,12 +2033,16 @@
           "after": "474e6378a75c11d8276467ff23ed0f55dd060346902b2915d9872efd3cdf35ed",
           "before": "b4f6a0e1fb47798b7a2e7d328753b19a062a2c2a1dc2a0b8432e964a1e6ca715"
         },
+        "pending_retention_offer": {
+          "after": "2c5260f09ee86cb1a4dfe8a3e6d3a39e0f7e4034d184f960dd0e348fa4cd250d",
+          "before": null
+        },
         "validate_retention_grants": {
           "after": "8d6944f846eea396425740ff6ed4b6fccc61705ba3566c6b33b8dda815859ac3",
           "before": "6b653fb4200ed45018f80e390933b1a633ef25e82ed09ae8e126eaa1645a98f6"
         },
         "validate_retention_request": {
-          "after": "9d2c4036644820b959b9cbec37063f398fb33d1f23f95fef1b69fb1de651686d",
+          "after": "d0e899d1d0f201c6500af6b42032d2b15caa17e8b0d906a6987653005cf393ca",
           "before": "ceae040f2db4ecae0bb44364471daae1490abdae8a0687addb4248ca9ec7145a"
         }
       }
@@ -2758,6 +2808,30 @@
         "compile_specialized_rule_clauses": {
           "after": "f0a2e68ad5e56c54597172e9059b35059149e5686bbfb236a2a0d5fa89cbcd22",
           "before": "91f0ac69286fbc8b9c18f6efb51e3f3715181e4e51bd765353291a1d65ba40e3"
+        }
+      }
+    },
+    "tests/code_quality/test_phase14h_attack_resolution_convergence.py": {
+      "after_sha256": "f524b74e47bdfeade17a96dbd40f7c141dcbd064d27c05264128fceb6aad8948",
+      "before_sha256": "051e2b2d157f9e4138b295f0363d07104b06a13237f1ed9948adadc5f039674c",
+      "owners": {
+        "@module": {
+          "after": "52a19a10aa14685660176262e44d4aef357301615680a012582876a6f5503e18",
+          "before": "06d413ad30c59742be5a8322cddf0a6486afb4e187443a38983dd17eb6810b0b"
+        },
+        "test_battlefield_removal_owners_converge_or_are_explicitly_non_authoritative": {
+          "after": "dbdbc0b0184945eed58cf339d8a5fa97e04ac272d7a7eb8451330589363afc29",
+          "before": "2b07222baa13150930cfeb0497605ff24a98b9e285b89ece13c5b222acbcebfa"
+        }
+      }
+    },
+    "tests/code_quality/test_unit_model_semantics.py": {
+      "after_sha256": "3cc0314a8b6696c066777a5981683e11a72f7ab7d1e02d06d5ed6b1423c89ee9",
+      "before_sha256": "98443fa6d130f86cf3a68a4713a4b1195ee5515613250e761ecb83926beebe16",
+      "owners": {
+        "@module": {
+          "after": "5c3dcd5ace870c7f975893042a8100ad18349a6a76e8ac36a8fedd109764048f",
+          "before": "e71dde4b401e5b1220ad4e0538b7654fe0f1a19164078c56988d22282e8330c8"
         }
       }
     },
@@ -3964,26 +4038,36 @@
           "before": "fbd975379e2c2502710a06a9a625a2c8b0eaeb74de0c72a36566fc06512ebb9e"
         }
       }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "bd53835453716d2d55f762fc5cd95c71bfd9c78243e6d58b9b14dcf62a7ec209",
+      "before_sha256": "d090431b625a002659eb18d79e5ff73d8aa1d35c6671eb4caaddc8f4adb7cd1f",
+      "owners": {
+        "registered_provenance_text": {
+          "after": "213b6505171ef38c572d662b72f9a3090b21af85c2e6bc5d20d00bfc968d0f91",
+          "before": "8cfb174c7ceb08fcea65def21962432a69de9e992d788710e6ba8cc3c0458d24"
+        }
+      }
     }
   },
   "comparisons": {
-    "cavalcade-authority-comparison": "docs/performance/current/december-combined-606e266a8f6e-cavalcade-authority-comparison.json",
-    "dice": "docs/performance/current/december-combined-606e266a8f6e-dice.json",
-    "dice_sustained": "docs/performance/current/december-combined-606e266a8f6e-dice_sustained.json",
-    "external_contract_source_reuse": "docs/performance/current/december-combined-606e266a8f6e-external_contract_source_reuse.json",
-    "fight": "docs/performance/current/december-combined-606e266a8f6e-fight.json",
-    "movement": "docs/performance/current/december-combined-606e266a8f6e-movement.json",
-    "objective_control": "docs/performance/current/december-combined-606e266a8f6e-objective_control.json",
-    "reconstruction": "docs/performance/current/december-combined-606e266a8f6e-reconstruction.json",
-    "revival": "docs/performance/current/december-combined-606e266a8f6e-revival.json",
-    "roster": "docs/performance/current/december-combined-606e266a8f6e-roster.json",
-    "setup": "docs/performance/current/december-combined-606e266a8f6e-setup.json",
-    "shock_reconstruction": "docs/performance/current/december-combined-606e266a8f6e-shock_reconstruction.json",
-    "visibility": "docs/performance/current/december-combined-606e266a8f6e-visibility.json"
+    "cavalcade-authority-comparison": "pending/cavalcade-authority-comparison",
+    "dice": "pending/dice",
+    "dice_sustained": "pending/dice_sustained",
+    "external_contract_source_reuse": "pending/external_contract_source_reuse",
+    "fight": "pending/fight",
+    "movement": "pending/movement",
+    "objective_control": "pending/objective_control",
+    "reconstruction": "pending/reconstruction",
+    "revival": "pending/revival",
+    "roster": "pending/roster",
+    "setup": "pending/setup",
+    "shock_reconstruction": "pending/shock_reconstruction",
+    "visibility": "pending/visibility"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "892513a2a01cb31d868e38c3c3915a48e09562be889c35e9e30908277f53f730",
+  "operation_map_sha256": "7102e327a21a0e7994a478628e8b714749fe2b173892dc7ecb83f5fd37aa2d66",
   "policy": "rules-engine-performance-v3",
   "rows": {
     ".github/workflows/ci.yml": {
@@ -3996,6 +4080,27 @@
       "selected_families": [],
       "source_obligation": "Immutable original V1 source, geometry and assertions remain tied to the public e56b8498 snapshot and pinned historical archive.",
       "unchanged_work": "Keep twelve live shards, coverage and deadlines unchanged. Historical samples contribute no current coverage."
+    },
+    "FACTION_INTEGRATION.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-acts-current-source-documentation"
+      ],
+      "rationale": "Refresh the Phase 17I classification digest against the generated report.",
+      "selected_families": [],
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
+    },
+    "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "order121-generated-semantic-evidence",
+        "phase-end-healing-source-and-report"
+      ],
+      "rationale": "Recompute the cross-source audit against current generated ability records.",
+      "selected_families": [],
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
     "data/source_audits/chaos_daemons_2026_12/blue-scribes-geometry-v2.json": {
       "category": "rule_semantics",
@@ -4031,109 +4136,133 @@
       "source_obligation": "Section 09.07, December Bane of Cowards and Hysterical Frenzy retain the physical obstacle until reaction completion. Karanak December prey permits melee wound rerolls by models in its unit against the selected enemy and mandates selection after destruction. The Shadow of Chaos authorizes one wounded model or eligible non-Character casualties from the same D3.",
       "unchanged_work": "Preserve completed hazard rolls, damage, rejection provenance, source selection, movement path and decision history. The existing selection request, result, record and replay payloads remain intact. The live source and supplied attack axes must agree. Preserve the finite request sequence, owner, prior placements, reaction provenance and physical model identity."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-cavalcade-authority-comparison.json": {
+    "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched cavalcade-authority-comparison evidence against the exact merged base and frozen candidate.",
+      "rationale": "Keep generated current support documents and the historical provenance checksum bound to their exact sources.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-dice.json": {
+    "docs/factions/chaos-daemons.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched dice evidence against the exact merged base and frozen candidate.",
+      "rationale": "Keep generated current support documents and the historical provenance checksum bound to their exact sources.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-dice_sustained.json": {
+    "docs/performance/december-combined-606e266a8f6e-external-contract.sha256": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched dice_sustained evidence against the exact merged base and frozen candidate.",
+      "rationale": "Keep generated current support documents and the historical provenance checksum bound to their exact sources.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-external_contract_source_reuse.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-cavalcade-authority-comparison.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-fight.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-dice.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-movement.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-dice_sustained.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched movement evidence against the exact merged base and frozen candidate.",
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-objective_control.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-external_contract_source_reuse.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched objective_control evidence against the exact merged base and frozen candidate.",
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-reconstruction.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-fight.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-revival.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-movement.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched revival evidence against the exact merged base and frozen candidate.",
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-roster.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-objective_control.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched roster evidence against the exact merged base and frozen candidate.",
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-setup.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-reconstruction.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-shock_reconstruction.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-revival.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched shock_reconstruction evidence against the exact merged base and frozen candidate.",
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
-    "docs/performance/current/december-combined-606e266a8f6e-visibility.json": {
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-roster.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched visibility evidence against the exact merged base and frozen candidate.",
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
+    },
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
+      "selected_families": [],
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
+    },
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-shock_reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
+      "selected_families": [],
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
+    },
+    "docs/performance/historical/december-901-606e266a/december-combined-606e266a8f6e-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Preserve the original comparison bytes for 606e266a without claiming them for the corrected runtime.",
+      "selected_families": [],
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
@@ -4145,7 +4274,7 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Validate post-allocation fitted geometry and resolve stock and bearer limits before attachments and verify per-selection MFM prices and source rows at setup and restore. Check attached deployments and movement or validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Check FRAME coherency and reserve clearance using physical distance subjects. Exercise direct and inherited arrival limits and Fortification engagement through the native owner. Verify the fist exchanges, per-bearer and per-size allied loadouts, exact source profiles and associated shooting, paired and fist melee and replay in the existing Shadow Legion admission path. Check Manifestation and the single Leader rule. Verify mandatory Support and optional Leader attachment to Storm Guardians, Dragon Knights and Windriders with December identities, exact pricing and strict session replay. Resolve unit-scoped destruction reactions from exact December chariot equipment and source ownership. Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Exclude recorded pre-move casualties from completed Fall Back paths while retaining stationary survivors. Displace living survivors only and bind the corrected path to the original action and completed damage or forced test. Validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Verify the scoped allocated model Damage reroll IR and refusal of unsupported unit lookup. Verify the scoped physical allocated damage reroll request validation and replay. Keep independent weapon grant slots when rule identity agrees and display labels vary. Preserve rejection of conflicts in values and structural selectors. Separate the active physical owner of a prey mark from eligible models in its current attached rules unit and retain the source when the target expires. Apply fixed Wounds once at construction for the equipped model and reduce allocated Damage according to the source target scope. Resolve modifier targets and objective contributors against current attached groups. Resolve additive fixed Wounds for every equipped physical copy once at construction. Enforce one complete paired exchange per purchased member of a flagged model profile. Apply exact leading-save clauses to the active source and its surviving starting formation. Bind exact whole-clause model and equipped-bearer leading saves to the active source and its surviving starting formation. Re-evaluate the exact current leading grant at ordinary and mortal damage. Re-evaluate the printed psychic-only Feel No Pain condition on a leading grant at damage time. Resolve typed wargear and mixed damage protections for the actual allocated physical model. Bind living physical wargear separately from unit beneficiaries and reject ordinary attacks for mortal-only grants. Regenerate the combined runtime identity and preserve every applicable source and test owner. Require exact physical equipment multiplicity and model, source and geometry identity for ten provisional hull configurations. Include the original dice and wounded model for shooting disruption and revalidate revival capacity after a split. Bind the raised Disc and independent historical regression inputs.",
+      "rationale": "Validate post-allocation fitted geometry and resolve stock and bearer limits before attachments and verify per-selection MFM prices and source rows at setup and restore. Check attached deployments and movement or validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Check FRAME coherency and reserve clearance using physical distance subjects. Exercise direct and inherited arrival limits and Fortification engagement through the native owner. Verify the fist exchanges, per-bearer and per-size allied loadouts, exact source profiles and associated shooting, paired and fist melee and replay in the existing Shadow Legion admission path. Check Manifestation and the single Leader rule. Verify mandatory Support and optional Leader attachment to Storm Guardians, Dragon Knights and Windriders with December identities, exact pricing and strict session replay. Resolve unit-scoped destruction reactions from exact December chariot equipment and source ownership. Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Exclude recorded pre-move casualties from completed Fall Back paths while retaining stationary survivors. Displace living survivors only and bind the corrected path to the original action and completed damage or forced test. Validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Verify the scoped allocated model Damage reroll IR and refusal of unsupported unit lookup. Verify the scoped physical allocated damage reroll request validation and replay. Keep independent weapon grant slots when rule identity agrees and display labels vary. Preserve rejection of conflicts in values and structural selectors. Separate the active physical owner of a prey mark from eligible models in its current attached rules unit and retain the source when the target expires. Apply fixed Wounds once at construction for the equipped model and reduce allocated Damage according to the source target scope. Resolve modifier targets and objective contributors against current attached groups. Resolve additive fixed Wounds for every equipped physical copy once at construction. Enforce one complete paired exchange per purchased member of a flagged model profile. Apply exact leading-save clauses to the active source and its surviving starting formation. Bind exact whole-clause model and equipped-bearer leading saves to the active source and its surviving starting formation. Re-evaluate the exact current leading grant at ordinary and mortal damage. Re-evaluate the printed psychic-only Feel No Pain condition on a leading grant at damage time. Resolve typed wargear and mixed damage protections for the actual allocated physical model. Bind living physical wargear separately from unit beneficiaries and reject ordinary attacks for mortal-only grants. Regenerate the combined runtime identity and preserve every applicable source and test owner. Require exact physical equipment multiplicity and model, source and geometry identity for ten provisional hull configurations. Include the original dice and wounded model for shooting disruption and revalidate revival capacity after a split. Bind the raised Disc and independent historical regression inputs. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
@@ -4170,7 +4299,7 @@
         "phase-end-healing-source-and-report",
         "source-record"
       ],
-      "rationale": "Validate post-allocation fitted geometry and resolve stock and bearer limits before attachments and verify per-selection MFM prices and source rows at setup and restore. Check attached deployments and movement or validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Check FRAME coherency and reserve clearance using physical distance subjects. Exercise direct and inherited arrival limits and Fortification engagement through the native owner. Verify the fist exchanges, per-bearer and per-size allied loadouts, exact source profiles and associated shooting, paired and fist melee and replay in the existing Shadow Legion admission path. Resolve unit-scoped destruction reactions from exact December chariot equipment and source ownership. Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Exclude recorded pre-move casualties from completed Fall Back paths while retaining stationary survivors. Displace living survivors only and bind the corrected path to the original action and completed damage or forced test. Validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Verify the scoped allocated model Damage reroll IR and refusal of unsupported unit lookup. Verify the scoped physical allocated damage reroll request validation and replay. Keep independent weapon grant slots when rule identity agrees and display labels vary. Preserve rejection of conflicts in values and structural selectors. Separate the active physical owner of a prey mark from eligible models in its current attached rules unit and retain the source when the target expires. Apply fixed Wounds once at construction for the equipped model and reduce allocated Damage according to the source target scope. Resolve modifier targets and objective contributors against current attached groups. Resolve additive fixed Wounds for every equipped physical copy once at construction. Enforce one complete paired exchange per purchased member of a flagged model profile. Apply exact leading-save clauses to the active source and its surviving starting formation. Bind exact whole-clause model and equipped-bearer leading saves to the active source and its surviving starting formation. Re-evaluate the exact current leading grant at ordinary and mortal damage. Re-evaluate the printed psychic-only Feel No Pain condition on a leading grant at damage time. Resolve typed wargear and mixed damage protections for the actual allocated physical model. Bind living physical wargear separately from unit beneficiaries and reject ordinary attacks for mortal-only grants. Regenerate the combined runtime identity and preserve every applicable source and test owner. Require exact physical equipment multiplicity and model, source and geometry identity for ten provisional hull configurations. Include the original dice and wounded model for shooting disruption and revalidate revival capacity after a split. Bind the raised Disc and independent historical regression inputs.",
+      "rationale": "Validate post-allocation fitted geometry and resolve stock and bearer limits before attachments and verify per-selection MFM prices and source rows at setup and restore. Check attached deployments and movement or validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Check FRAME coherency and reserve clearance using physical distance subjects. Exercise direct and inherited arrival limits and Fortification engagement through the native owner. Verify the fist exchanges, per-bearer and per-size allied loadouts, exact source profiles and associated shooting, paired and fist melee and replay in the existing Shadow Legion admission path. Resolve unit-scoped destruction reactions from exact December chariot equipment and source ownership. Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Exclude recorded pre-move casualties from completed Fall Back paths while retaining stationary survivors. Displace living survivors only and bind the corrected path to the original action and completed damage or forced test. Validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Verify the scoped allocated model Damage reroll IR and refusal of unsupported unit lookup. Verify the scoped physical allocated damage reroll request validation and replay. Keep independent weapon grant slots when rule identity agrees and display labels vary. Preserve rejection of conflicts in values and structural selectors. Separate the active physical owner of a prey mark from eligible models in its current attached rules unit and retain the source when the target expires. Apply fixed Wounds once at construction for the equipped model and reduce allocated Damage according to the source target scope. Resolve modifier targets and objective contributors against current attached groups. Resolve additive fixed Wounds for every equipped physical copy once at construction. Enforce one complete paired exchange per purchased member of a flagged model profile. Apply exact leading-save clauses to the active source and its surviving starting formation. Bind exact whole-clause model and equipped-bearer leading saves to the active source and its surviving starting formation. Re-evaluate the exact current leading grant at ordinary and mortal damage. Re-evaluate the printed psychic-only Feel No Pain condition on a leading grant at damage time. Resolve typed wargear and mixed damage protections for the actual allocated physical model. Bind living physical wargear separately from unit beneficiaries and reject ordinary attacks for mortal-only grants. Regenerate the combined runtime identity and preserve every applicable source and test owner. Require exact physical equipment multiplicity and model, source and geometry identity for ten provisional hull configurations. Include the original dice and wounded model for shooting disruption and revalidate revival capacity after a split. Bind the raised Disc and independent historical regression inputs. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths.",
       "selected_families": [
         "setup"
       ],
@@ -4446,7 +4575,7 @@
       "operations": [
         "p08-split-catalog-materialization-destruction-history"
       ],
-      "rationale": "Validate the actual triggering casualty and its unique physical D6 at Split result, pending placement and restore.",
+      "rationale": "Validate the actual triggering casualty and its unique physical D6 at Split result, pending placement and restore. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths.",
       "selected_families": [
         "dice",
         "dice_sustained",
@@ -4477,7 +4606,7 @@
         "december-pink-handoff-validation",
         "split-geometry-catalog-materialization-integrity"
       ],
-      "rationale": "Validate the actual triggering casualty and its unique physical D6 at Split result, pending placement and restore.",
+      "rationale": "Validate the actual triggering casualty and its unique physical D6 at Split result, pending placement and restore. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths.",
       "selected_families": [
         "reconstruction",
         "roster"
@@ -5047,7 +5176,7 @@
         "p08-terror-mortal-wound-destruction-routing",
         "queue8-rule-wound-destruction-continuation"
       ],
-      "rationale": "Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight.",
+      "rationale": "Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths.",
       "selected_families": [
         "fight",
         "reconstruction",
@@ -5188,7 +5317,7 @@
         "movement-witness-membership-validation",
         "order126-sequential-physical-movement"
       ],
-      "rationale": "Displace living survivors only and bind the corrected path to the original action and completed damage or forced test.",
+      "rationale": "Displace living survivors only and bind the corrected path to the original action and completed damage or forced test. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths.",
       "selected_families": [
         "movement",
         "reconstruction",
@@ -5301,7 +5430,7 @@
         "p07-reaction-retained-destruction-selection",
         "wrath-undeniable-fight-retention"
       ],
-      "rationale": "Resolve unit-scoped destruction reactions from exact December chariot equipment and source ownership.",
+      "rationale": "Resolve unit-scoped destruction reactions from exact December chariot equipment and source ownership. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths.",
       "selected_families": [
         "fight",
         "reconstruction"
@@ -5952,6 +6081,22 @@
       "source_obligation": "Upgrade leading protection only after credited Fight destruction, preserving eligibility and expiry through replay.",
       "unchanged_work": "Preserve physical ownership, exact decisions, restore and replay without changing support for missing stock."
     },
+    "tests/code_quality/test_phase14h_attack_resolution_convergence.py": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Audit physical engagement callers and prove movement filters retained casualties only on a temporary projection.",
+      "selected_families": [],
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
+    },
+    "tests/code_quality/test_unit_model_semantics.py": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Audit physical engagement callers and prove movement filters retained casualties only on a temporary projection.",
+      "selected_families": [],
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
+    },
     "tests/core_stratagem_helpers.py": {
       "category": "measured_workload",
       "operations": [
@@ -6560,7 +6705,19 @@
       "selected_families": [],
       "source_obligation": "Bind the printed MFM v1.7 rows for both Kroot attachment choices and the two Votann companion units, preserving the original price source.",
       "unchanged_work": "Preserve physical ownership, exact decisions, restore and replay without changing support for missing stock."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "measured_workload",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Authenticate exact external-contract reports before recognizing historical input paths.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
+      "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2425f88d7d8e23548fa55dc008850e68fa1bf53dc7a08da3370cc48ed80b6945"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a9e898d28af21bf9a6725e85be0e7d19bc3b8ac4a61af769428a10b8805f4d22"
 }
