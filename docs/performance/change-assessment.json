@@ -1,6 +1,26 @@
 {
-  "base": "6a127c1b2e9cc54f4b2465f3f135a5ab84a0135b",
+  "base": "e56b8498fa4a4aaa7a0da5c488c8656d07dda15b",
   "changes": {
+    "ci/behavioral-hosted-timing-hints.json": {
+      "after_sha256": "2a9cb1c9d5a08198c581923699b9ae99b9a5518697a36682baa4d5fbbdc00a00",
+      "before_sha256": "c0f47e98dc1967dc662e89942587782c32141a95b6c2a8ad18801ebdf6aa68ba",
+      "owners": {
+        "@document": {
+          "after": "2a9cb1c9d5a08198c581923699b9ae99b9a5518697a36682baa4d5fbbdc00a00",
+          "before": "c0f47e98dc1967dc662e89942587782c32141a95b6c2a8ad18801ebdf6aa68ba"
+        }
+      }
+    },
+    "ci/behavioral-selector-transfers-v1.json": {
+      "after_sha256": "1a09351629c32c7e7ded98c4d19d12762649527daeae57ce0872a8f8c2b2eb0b",
+      "before_sha256": "213df3b05c0def600161d893036f106836cf0c3213aa13ab014c69ae35c76204",
+      "owners": {
+        "@document": {
+          "after": "1a09351629c32c7e7ded98c4d19d12762649527daeae57ce0872a8f8c2b2eb0b",
+          "before": "213df3b05c0def600161d893036f106836cf0c3213aa13ab014c69ae35c76204"
+        }
+      }
+    },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "after_sha256": "3549854847f3ab388d9314cce1d5a6172071879e862eaa8ba1c6be62ad528f98",
       "before_sha256": "3c1cefab438df24b9bd8718d42d7fbba2b40e49388ffe891d1e611fa073fdb27",
@@ -32,121 +52,121 @@
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-dice.json": {
-      "after_sha256": "f4952184b16430f41e4ebdde5fdd476e5dff989e2be4f26c92c55c37d2fce4b0",
+      "after_sha256": "cbfe88a02115d36cc0f289f7ee2ca0c9db3a6b0f46bddf4b2d14cd1d22b9ab3c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f4952184b16430f41e4ebdde5fdd476e5dff989e2be4f26c92c55c37d2fce4b0",
+          "after": "cbfe88a02115d36cc0f289f7ee2ca0c9db3a6b0f46bddf4b2d14cd1d22b9ab3c",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-dice_sustained.json": {
-      "after_sha256": "7ff4d7c64b0936260d9b2d4708f27a32e9697b8d584bdda7cdc0db0f2c5ea052",
+      "after_sha256": "2cfe457f2b16f54d9fea86bd27f0d81997c2420451848c8bc8eb5bd11618a552",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "7ff4d7c64b0936260d9b2d4708f27a32e9697b8d584bdda7cdc0db0f2c5ea052",
+          "after": "2cfe457f2b16f54d9fea86bd27f0d81997c2420451848c8bc8eb5bd11618a552",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-external_contract_source_reuse.json": {
-      "after_sha256": "07b380045fd453ca52e07a416dffd9bf76a80d2e1c3b22c7846ccbfac5a0d52c",
+      "after_sha256": "e2f27cb836b4372230c71883d14b11cfff8f63c80d2a39a4bf5754725417e3be",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "07b380045fd453ca52e07a416dffd9bf76a80d2e1c3b22c7846ccbfac5a0d52c",
+          "after": "e2f27cb836b4372230c71883d14b11cfff8f63c80d2a39a4bf5754725417e3be",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-fight.json": {
-      "after_sha256": "0a9db06257324da926b8ea2d86967e278bded940410ae7e3dc7db7f3751ba517",
+      "after_sha256": "5e1b2c774fb50801d21921e8709e1ce7c35f0ec2715bfd04eecceda22a1a3bc0",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "0a9db06257324da926b8ea2d86967e278bded940410ae7e3dc7db7f3751ba517",
+          "after": "5e1b2c774fb50801d21921e8709e1ce7c35f0ec2715bfd04eecceda22a1a3bc0",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-fight_selection_reconstruction.json": {
-      "after_sha256": "5087cfc0e7d4c73b57d9ee1bbbb2d70649769dc71bc339b8edf4f6c90da2cd93",
+      "after_sha256": "45d02ee6cae52c49ac7b0f5f802cd91bd62226b62728a1c1dae8bbb2ba761efa",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "5087cfc0e7d4c73b57d9ee1bbbb2d70649769dc71bc339b8edf4f6c90da2cd93",
+          "after": "45d02ee6cae52c49ac7b0f5f802cd91bd62226b62728a1c1dae8bbb2ba761efa",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-movement.json": {
-      "after_sha256": "7c140799129dfeef13bdff7294ce6974c4454c7806059f6cf1674dcb860905b4",
+      "after_sha256": "3ee9d965d6a2d559818d7f38e502d67c538618ccab2787c46a52e083ec52cc5d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "7c140799129dfeef13bdff7294ce6974c4454c7806059f6cf1674dcb860905b4",
+          "after": "3ee9d965d6a2d559818d7f38e502d67c538618ccab2787c46a52e083ec52cc5d",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-native_charge_rerolls.json": {
-      "after_sha256": "759192c9697f07bf10ba1fb95c2542d952e0ca80a56f0b5e63856e7a71c07888",
+      "after_sha256": "f9cfa0c53476046df3c36d850ed177617cdd3830a99159de847c603f80adaf12",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "759192c9697f07bf10ba1fb95c2542d952e0ca80a56f0b5e63856e7a71c07888",
+          "after": "f9cfa0c53476046df3c36d850ed177617cdd3830a99159de847c603f80adaf12",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-reconstruction.json": {
-      "after_sha256": "c77ced37c4dfc81ede1c9eb959ea26a8babe8a7b649d577a8960267d9845976f",
+      "after_sha256": "4f122a86673982c4c8a9b1fd8d44ec5e77de8c025467e296dca9806aa0088592",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "c77ced37c4dfc81ede1c9eb959ea26a8babe8a7b649d577a8960267d9845976f",
+          "after": "4f122a86673982c4c8a9b1fd8d44ec5e77de8c025467e296dca9806aa0088592",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-roster.json": {
-      "after_sha256": "cd0afbc109427d15b5df7b55d8161f2f00cace27bcd63cde18335c506d7960b1",
+      "after_sha256": "cfcdaf9ec94e308ca9575816788243f4d67dfdd0a3f8630cd2aea75114676b8c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "cd0afbc109427d15b5df7b55d8161f2f00cace27bcd63cde18335c506d7960b1",
+          "after": "cfcdaf9ec94e308ca9575816788243f4d67dfdd0a3f8630cd2aea75114676b8c",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-setup.json": {
-      "after_sha256": "b5e3c59b037c62b427bcdddb39fe68628e52788eec7c37293482ba38d8f554dd",
+      "after_sha256": "bb8224c9a75cb72ad3ed13c65157eff5dfc15d2fec1f85b314aef5fc892a0bbf",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b5e3c59b037c62b427bcdddb39fe68628e52788eec7c37293482ba38d8f554dd",
+          "after": "bb8224c9a75cb72ad3ed13c65157eff5dfc15d2fec1f85b314aef5fc892a0bbf",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-shock_reconstruction.json": {
-      "after_sha256": "88153e6f931a99423410153108eea961332a4d4916c65c2660205dcf327f922e",
+      "after_sha256": "bbdd042d264cc0b94cc2cb662d64a192c7ac9152596ba9ce032381da900830b3",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "88153e6f931a99423410153108eea961332a4d4916c65c2660205dcf327f922e",
+          "after": "bbdd042d264cc0b94cc2cb662d64a192c7ac9152596ba9ce032381da900830b3",
           "before": null
         }
       }
     },
     "docs/performance/current/shared-gameplay-6a127c1b-visibility.json": {
-      "after_sha256": "8f7dae2a26f6fa4ad51c26cdd5924546ecf68b97c8ea80aaabceb908be3eaece",
+      "after_sha256": "257bff0daf1df4b5f6f88d58ef4cf5594d17a54dc5dd27ab1ceb97d974d84b82",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8f7dae2a26f6fa4ad51c26cdd5924546ecf68b97c8ea80aaabceb908be3eaece",
+          "after": "257bff0daf1df4b5f6f88d58ef4cf5594d17a54dc5dd27ab1ceb97d974d84b82",
           "before": null
         }
       }
@@ -162,12 +182,22 @@
       }
     },
     "docs/performance/shared-gameplay-6a127c1b-external-contract.sha256": {
-      "after_sha256": "68a440ac6d6b75fb1a07d0406854c62e1243168e3e511fe991aa288e344e175f",
+      "after_sha256": "74e85c99ccf46da424f2b5a207ec3201ac8dbc7221215eb2a722f18ba2528920",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "68a440ac6d6b75fb1a07d0406854c62e1243168e3e511fe991aa288e344e175f",
+          "after": "74e85c99ccf46da424f2b5a207ec3201ac8dbc7221215eb2a722f18ba2528920",
           "before": null
+        }
+      }
+    },
+    "scripts/live_behavioral_shards.py": {
+      "after_sha256": "570bfdc05327b144c7c1fb1738ddeb89404a7bc576c1ce414545a17379399b9b",
+      "before_sha256": "56d85ecd05d850494f6ecbdbaa20006ad8a72ec32e6adee803d8a68d1770f978",
+      "owners": {
+        "_final_assignments": {
+          "after": "3d8633be0066a89b860c65b8e69a732259bc68e4f011d40f1412d4cf0240bebe",
+          "before": "d0a9f9541383bb68ccbd46cbea844c2c894f03d5b636738dc7403dc236e98bb0"
         }
       }
     },
@@ -823,6 +853,16 @@
         }
       }
     },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "after_sha256": "9294a89d6681e913e38600ee1d4bb1f82934c1c446cb99ea924150eb6e586bc0",
+      "before_sha256": "846e3371aea6981a1aec1eede10c9f765364dcbef621e35d8635a8d05a2cba73",
+      "owners": {
+        "_check_completed_transfers": {
+          "after": "4eecd85d0f835c049ec43bccae3a662dc51a3d5987975b1ea87fc4027042a518",
+          "before": "cce636893202338f48602fd68d462c273a78eaa0c542fcbdd7f5596704df1ded"
+        }
+      }
+    },
     "tests/factions/chaos_daemons/altered_reality.py": {
       "after_sha256": "c67c2a6fb6642a784257277279a8d8e0aa9064579947983735d9291778c0f75f",
       "before_sha256": null,
@@ -1175,6 +1215,16 @@
         }
       }
     },
+    "tests/factions/chaos_daemons/unit/test_shadow_legion_allies.py": {
+      "after_sha256": "3a178e6fa703c5fcb546fa76238fc71c9f91e51f739e14a105aff86a94936809",
+      "before_sha256": "dfb152ed924ddf7ff55b13604f09e8064bd0323402ba936528c9fa15c1659f0b",
+      "owners": {
+        "test_gift_of_chaos_requires_a_psychic_hit": {
+          "after": "cb51a8ba094032d4cf5af46ca2782edf40a8e28539603e468feb0a327583919f",
+          "before": "9f1dcaacfba15ab4802614f70cb64d4c9344dc64fdc4dcde8273b8cfb8da334a"
+        }
+      }
+    },
     "tests/factions/emperors_children/december_muster.py": {
       "after_sha256": "2dcd5032d24ff5e001a44f0df519ab7d31e5cd9f6eb777267f386239485a3a67",
       "before_sha256": "c26777a7a8c0979e5e262d0b8074939e707d64a5fb5b46e0f5907dcf9226d132",
@@ -1373,6 +1423,26 @@
   "operation_map_sha256": "681a432cab78250295eeab1b3883db02aaebd2df06e53b1840c26836dd323937",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "ci/behavioral-hosted-timing-hints.json": {
+      "category": "measured_workload",
+      "operations": [
+        "queue6-behavioral-hosted-timing-hints"
+      ],
+      "rationale": "Preserve all 9,075 cases under the current shard deadlines with measured timing hints and verified selector assignments.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "ci/behavioral-selector-transfers-v1.json": {
+      "category": "measured_workload",
+      "operations": [
+        "behavioral-selector-transfers"
+      ],
+      "rationale": "Preserve all 9,075 cases under the current shard deadlines with measured timing hints and verified selector assignments.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "measured_workload",
       "operations": [
@@ -1517,6 +1587,16 @@
       "category": "governance",
       "operations": [],
       "rationale": "Pin the exact matched external contract comparison for validation of its historical source inventory.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "scripts/live_behavioral_shards.py": {
+      "category": "measured_workload",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "rationale": "Preserve all 9,075 cases under the current shard deadlines with measured timing hints and verified selector assignments.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1978,6 +2058,16 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "category": "measured_workload",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "rationale": "Preserve all 9,075 cases under the current shard deadlines with measured timing hints and verified selector assignments.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "tests/factions/chaos_daemons/altered_reality.py": {
       "category": "measured_workload",
       "operations": [
@@ -2157,6 +2247,16 @@
         "daemons-v1008-package-regression"
       ],
       "rationale": "Exercise the scoped native decisions, controls or source assertions in test_december_source_packages.py.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/factions/chaos_daemons/unit/test_shadow_legion_allies.py": {
+      "category": "measured_workload",
+      "operations": [
+        "daemons-shadow-v1008-fixture-test-shadow-legion-allies"
+      ],
+      "rationale": "Verify successful Psychic and ordinary hits against deterministic rolls from the full Sorcerer profile choice.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
