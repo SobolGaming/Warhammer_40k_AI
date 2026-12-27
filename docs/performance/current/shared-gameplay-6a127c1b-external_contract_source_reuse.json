@@ -7,7 +7,7 @@
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359338496,
+      "memory_bytes": 67359375360,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2cb16b461a86537a5e90265792de79d948b1c5ccf5eab6a85339c15fe382a4f7",
     "samples": {
       "orphan-write-independent-check": [
-        87.378,
-        87.479,
-        87.774
+        91.567,
+        91.91,
+        92.126
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
@@ -46,7 +46,7 @@
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359338496,
+      "memory_bytes": 67359375360,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -55,14 +55,14 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:23a14f3f3b032d47e9c608ff86381f6db9e24faf7ad6b0b3a94fb7cb5460fe8b",
     "samples": {
       "orphan-write-independent-check": [
-        79.587,
-        79.3,
-        79.225
+        92.143,
+        92.122,
+        92.339
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "head_input_digest": "40678ac7d5fd6817e28dac229607a1d8695962b4edb8c7d81c46696c77c06d1b",
+  "head_input_digest": "1198e4737145bed11f9a44caf9ef4adc6db7cee0f74d7c896a7d14914ef6afb8",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:23a14f3f3b032d47e9c608ff86381f6db9e24faf7ad6b0b3a94fb7cb5460fe8b",
   "historical_failures": [],
   "input_binding": {
@@ -89,10 +89,10 @@
       "head": "7a4f0dbd51aeffdd3cea01821235004d56ef4a5996158514f1954b821c760a78"
     },
     "family": "external_contract_source_reuse",
-    "head_input_digest": "40678ac7d5fd6817e28dac229607a1d8695962b4edb8c7d81c46696c77c06d1b",
+    "head_input_digest": "1198e4737145bed11f9a44caf9ef4adc6db7cee0f74d7c896a7d14914ef6afb8",
     "inventories_sha256": {
       "base": "af0f05e85e823ce37e1a84ee10fb344e4bcf49758f14177f3cfcb1ce64454204",
-      "head": "d80dc2196d75b4ea0216d50400301d494dc73890a6df3fde745dd9a7eed96ebb"
+      "head": "cc409efe8bdecc1f73d7fc5f875d17589fd666d55a18e4876b821234b2cb3c89"
     },
     "schema": "tool-input-content-v1"
   },
