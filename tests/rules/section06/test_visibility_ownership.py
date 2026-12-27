@@ -256,6 +256,18 @@ def test_faq63_incoming_body_part_and_clipped_outgoing_origin(bounded: bool) -> 
             assert targets[-1].contains_point(mixed.clear_corridor[1])
         assert resolve_physical_visibility.cache_info().currsize == 0
         assert resolve_visibility_pair.cache_info().currsize == 0
+        if composite and not blocked:
+            # One target component is exposed without the wall and hidden
+            # from both origins with it. The other still has a clear ray.
+            exposed = resolve_physical_visibility(observers, targets, (), (), bounds)
+            partial = resolve_physical_visibility(
+                observers, targets, targets[:1], targets[:1], bounds
+            )
+            assert exposed.model_fully_visible
+            assert partial.model_visible
+            assert not partial.model_fully_visible
+            assert partial.clear_corridor is not None
+            assert targets[-1].contains_point(partial.clear_corridor[1])
         assert not hasattr(evidence, "model_fully_visible")
         assert evidence.model_visible is (not blocked)
         if blocked:

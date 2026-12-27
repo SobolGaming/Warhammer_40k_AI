@@ -266,11 +266,11 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "308b26d3809a7ae914276c9058c13904d9e6d68a64448c66198a4406cc5bfb1b",
+      "after_sha256": "7352eaf7eb978db5392534c48b9b060874b63268ccbd5f19a85f5f927dbd0bca",
       "before_sha256": "4d278f2dec1233a2f02bd81d58444357397817b65b69522d4471867602a642db",
       "owners": {
         "@document": {
-          "after": "308b26d3809a7ae914276c9058c13904d9e6d68a64448c66198a4406cc5bfb1b",
+          "after": "7352eaf7eb978db5392534c48b9b060874b63268ccbd5f19a85f5f927dbd0bca",
           "before": "4d278f2dec1233a2f02bd81d58444357397817b65b69522d4471867602a642db"
         }
       }
@@ -2387,6 +2387,30 @@
         }
       }
     },
+    "src/warhammer40k_core/geometry/physical_visibility.py": {
+      "after_sha256": "78279f96465a2f1945d1999ab60bd88fd5f74094623bdbd178ae5f351c8ac104",
+      "before_sha256": "9a6ef36b773142084a839dae44acc66b21155953363499aa94ce2c7b3749b007",
+      "owners": {
+        "resolve_physical_visibility_uncached": {
+          "after": "b7975ca0a3796cd6385c1c17002a88758510b6bc6b57834cc188651d1d447803",
+          "before": "8836de71db0ab2d6c6ad72495c760ad1e285322b4dfec0ff05787f33b318c619"
+        }
+      }
+    },
+    "src/warhammer40k_core/geometry/physical_visibility_formulas.py": {
+      "after_sha256": "fde59de9ddbded6ab36c2dc45cb563a8fce7ca2ab47c2ea6fa7afa50a03f221f",
+      "before_sha256": "c0fecd678987bc4d16361bb64dbc706543213ccfefd523b216ef390a26701a1f",
+      "owners": {
+        "@module": {
+          "after": "7a46bb5b1b44549b61b212a4f71baaf898f6c1ba6a1010559a33cb509fe172b8",
+          "before": "1babd6e0b116df9a23cf6443ec071c592f1ce778dedd8c0bb71197b9f9914d75"
+        },
+        "decide_physical_full": {
+          "after": "060dd015b6679818c73cc556276224e3f51b3d652ff580b6469bba29de7c8a93",
+          "before": "b4d72293cfcd7646c57fa71b0b92d23ff03b05d9965f52952b950fcccdd0c879"
+        }
+      }
+    },
     "src/warhammer40k_core/rules/allocated_attack_rule_parser.py": {
       "after_sha256": "22fa5613409fbea8375cc0d92e2c5f54669c351dc69fba48586701f9df79bed5",
       "before_sha256": "8383d9648c4910665102279a14fc9a3162171e4d242aba7be63564ff20dec537",
@@ -3593,6 +3617,16 @@
         }
       }
     },
+    "tests/rules/section06/test_visibility_ownership.py": {
+      "after_sha256": "56861b427f376be9fc45e43b6db9af823d3b4eaeddc46cde302770f20c795679",
+      "before_sha256": "7863b5747eb63c3f6d26562da55d93a6b05f1a41e5f7285eaa54448550430f08",
+      "owners": {
+        "test_faq63_incoming_body_part_and_clipped_outgoing_origin": {
+          "after": "c77d5b2150774e44d098a2e53ff55467ab49cf593f5da8a6e5a7d281aa4e74b1",
+          "before": "299d54b0f48b6830e2f283b31c395671d63f235426c0a9264562f8adfc41df02"
+        }
+      }
+    },
     "tests/rules/section09/test_fortification_engagement.py": {
       "after_sha256": "9eb0513fc7611730381e48ececb64008393220ff936ba0fc0f7e7cf09ed18494",
       "before_sha256": "7548cfaa5bd694d0a9c0a4b672655f3800c9a43190ed14a5fdd1c91b7a8defb1",
@@ -4299,7 +4333,7 @@
         "phase-end-healing-source-and-report",
         "source-record"
       ],
-      "rationale": "Validate post-allocation fitted geometry and resolve stock and bearer limits before attachments and verify per-selection MFM prices and source rows at setup and restore. Check attached deployments and movement or validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Check FRAME coherency and reserve clearance using physical distance subjects. Exercise direct and inherited arrival limits and Fortification engagement through the native owner. Verify the fist exchanges, per-bearer and per-size allied loadouts, exact source profiles and associated shooting, paired and fist melee and replay in the existing Shadow Legion admission path. Resolve unit-scoped destruction reactions from exact December chariot equipment and source ownership. Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Exclude recorded pre-move casualties from completed Fall Back paths while retaining stationary survivors. Displace living survivors only and bind the corrected path to the original action and completed damage or forced test. Validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Verify the scoped allocated model Damage reroll IR and refusal of unsupported unit lookup. Verify the scoped physical allocated damage reroll request validation and replay. Keep independent weapon grant slots when rule identity agrees and display labels vary. Preserve rejection of conflicts in values and structural selectors. Separate the active physical owner of a prey mark from eligible models in its current attached rules unit and retain the source when the target expires. Apply fixed Wounds once at construction for the equipped model and reduce allocated Damage according to the source target scope. Resolve modifier targets and objective contributors against current attached groups. Resolve additive fixed Wounds for every equipped physical copy once at construction. Enforce one complete paired exchange per purchased member of a flagged model profile. Apply exact leading-save clauses to the active source and its surviving starting formation. Bind exact whole-clause model and equipped-bearer leading saves to the active source and its surviving starting formation. Re-evaluate the exact current leading grant at ordinary and mortal damage. Re-evaluate the printed psychic-only Feel No Pain condition on a leading grant at damage time. Resolve typed wargear and mixed damage protections for the actual allocated physical model. Bind living physical wargear separately from unit beneficiaries and reject ordinary attacks for mortal-only grants. Regenerate the combined runtime identity and preserve every applicable source and test owner. Require exact physical equipment multiplicity and model, source and geometry identity for ten provisional hull configurations. Include the original dice and wounded model for shooting disruption and revalidate revival capacity after a split. Bind the raised Disc and independent historical regression inputs. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths. Route only potentially lethal Terror packets through destruction reactions using the same opening wounds on restore.",
+      "rationale": "Validate post-allocation fitted geometry and resolve stock and bearer limits before attachments and verify per-selection MFM prices and source rows at setup and restore. Check attached deployments and movement or validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Check FRAME coherency and reserve clearance using physical distance subjects. Exercise direct and inherited arrival limits and Fortification engagement through the native owner. Verify the fist exchanges, per-bearer and per-size allied loadouts, exact source profiles and associated shooting, paired and fist melee and replay in the existing Shadow Legion admission path. Resolve unit-scoped destruction reactions from exact December chariot equipment and source ownership. Carry Daemonic Terror damage through pending mortal destruction decisions in Command and Fight. Exclude recorded pre-move casualties from completed Fall Back paths while retaining stationary survivors. Displace living survivors only and bind the corrected path to the original action and completed damage or forced test. Validate leading, bearer and ranged profile grants against the active Hit or Wound die, weapon, source and target. Verify the scoped allocated model Damage reroll IR and refusal of unsupported unit lookup. Verify the scoped physical allocated damage reroll request validation and replay. Keep independent weapon grant slots when rule identity agrees and display labels vary. Preserve rejection of conflicts in values and structural selectors. Separate the active physical owner of a prey mark from eligible models in its current attached rules unit and retain the source when the target expires. Apply fixed Wounds once at construction for the equipped model and reduce allocated Damage according to the source target scope. Resolve modifier targets and objective contributors against current attached groups. Resolve additive fixed Wounds for every equipped physical copy once at construction. Enforce one complete paired exchange per purchased member of a flagged model profile. Apply exact leading-save clauses to the active source and its surviving starting formation. Bind exact whole-clause model and equipped-bearer leading saves to the active source and its surviving starting formation. Re-evaluate the exact current leading grant at ordinary and mortal damage. Re-evaluate the printed psychic-only Feel No Pain condition on a leading grant at damage time. Resolve typed wargear and mixed damage protections for the actual allocated physical model. Bind living physical wargear separately from unit beneficiaries and reject ordinary attacks for mortal-only grants. Regenerate the combined runtime identity and preserve every applicable source and test owner. Require exact physical equipment multiplicity and model, source and geometry identity for ten provisional hull configurations. Include the original dice and wounded model for shooting disruption and revalidate revival capacity after a split. Bind the raised Disc and independent historical regression inputs. Reconcile authenticated destruction history, retained casualty offers and movement projections with the shared validation paths. Route only potentially lethal Terror packets through destruction reactions using the same opening wounds on restore. Include the exact multi-part visibility certificate.",
       "selected_families": [
         "setup"
       ],
@@ -5686,6 +5720,36 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "src/warhammer40k_core/geometry/physical_visibility.py": {
+      "category": "algorithm_or_search",
+      "operations": [
+        "geometry-search",
+        "cache-policy"
+      ],
+      "rationale": "Prove a hidden exposed point of a multi-part target before invoking complete real-algebraic quantification.",
+      "selected_families": [
+        "movement",
+        "reconstruction",
+        "setup",
+        "visibility"
+      ],
+      "source_obligation": "Every observer prism must be obstructed and exact self-visibility must use the entire target union and battlefield bounds.",
+      "unchanged_work": "Preserve original prism inputs, terrain, self-occlusion, corridor width, fingerprints and full solver on inconclusive witnesses."
+    },
+    "src/warhammer40k_core/geometry/physical_visibility_formulas.py": {
+      "category": "algorithm_or_search",
+      "operations": [
+        "geometry-search"
+      ],
+      "rationale": "Prove a hidden exposed point of a multi-part target before invoking complete real-algebraic quantification.",
+      "selected_families": [
+        "movement",
+        "setup",
+        "visibility"
+      ],
+      "source_obligation": "Every observer prism must be obstructed and exact self-visibility must use the entire target union and battlefield bounds.",
+      "unchanged_work": "Preserve original prism inputs, terrain, self-occlusion, corridor width, fingerprints and full solver on inconclusive witnesses."
+    },
     "src/warhammer40k_core/rules/allocated_attack_rule_parser.py": {
       "category": "rule_semantics",
       "operations": [
@@ -6508,6 +6572,16 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "tests/rules/section06/test_visibility_ownership.py": {
+      "category": "measured_workload",
+      "operations": [
+        "qualification40-exact-f00d2df9ee40b370"
+      ],
+      "rationale": "Prove a partially obstructed multi-part physical model remains visible without granting full visibility.",
+      "selected_families": [],
+      "source_obligation": "Use the same lower-level real physical prisms, clipped and unclipped observer geometry and original target union.",
+      "unchanged_work": "Retain prior bounded and unbounded cases and exact cache and result assertions."
+    },
     "tests/rules/section09/test_fortification_engagement.py": {
       "category": "measured_workload",
       "operations": [
@@ -6719,5 +6793,5 @@
       "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b98e93547e9ee6721453035c7e9a732eda23ffb2e58a14a93466a059121e6918"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9a390703c11bcbe73c38949acae59e39f84e7d5dcdef874298461fa46f4e7396"
 }
