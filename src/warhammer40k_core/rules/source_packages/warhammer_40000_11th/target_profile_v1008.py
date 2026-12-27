@@ -150,7 +150,7 @@ def stock_control() -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]
     )
     if (
         sha256(raw).hexdigest()
-        != "615901b210d143ea071d22843501c35d50c65bf04debfaf6d4b0e3cd097115b7"
+        != "d80ad8b0e5bbb335e8182cec7230c8ac9dcf483e49c9160026d7a8c2af556b6b"
     ):
         raise SourcePackageArtifactError("December stock control drifted.")
     data = json.loads(raw)

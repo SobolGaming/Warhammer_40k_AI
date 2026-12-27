@@ -638,11 +638,15 @@ def _destruction_completion_records_by_identity(
     battlefield = state.battlefield_state
     if battlefield is None:
         return ()
+    from warhammer40k_core.engine.model_ownership_history import component_model_history
+
+    # An attachment keeps its original membership through a datasheet handoff.
+    # The predecessor contains only already-dead models missing from the roster.
     models_by_id = {
         model.model_instance_id: model
         for army in state.army_definitions
         for unit in army.units
-        for model in unit.own_models
+        for model in component_model_history(state, unit)
     }
     if type(starts_with_all_models_alive) is not bool:
         raise GameLifecycleError("Unit-destruction initial-presence mode must be bool.")

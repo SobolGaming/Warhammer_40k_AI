@@ -5,6 +5,8 @@ import re
 from warhammer40k_core.core.attributes import Characteristic
 from warhammer40k_core.rules.parsed_tokens import TextSpan
 from warhammer40k_core.rules.rule_ir import (
+    RuleCondition,
+    RuleConditionKind,
     RuleEffectKind,
     RuleEffectSpec,
     RuleIRError,
@@ -33,9 +35,23 @@ _CHARACTERISTIC_RE = re.compile(
     r"(?:this|that|selected|target)\s+unit))?",
     re.IGNORECASE,
 )
+_BEARER_WOUNDS_RE = re.compile(
+    r"Add\s+(?P<value>[1-9][0-9]*)\s+to\s+the\s+bearer['\u2019]s\s+Wounds\s+characteristic\.?",
+    re.IGNORECASE,
+)
 _SET_CHARACTERISTIC_RE = re.compile(
     rf"\b(?:have|has)\s+a\s+(?P<characteristic>{_CHARACTERISTIC_NAMES})\s+"
     r"characteristic\s+of\s+(?P<value>[A-Za-z0-9+/-]+)(?=[\s.,;)]|$)",
+    re.IGNORECASE,
+)
+_LEADING_UNIT_RE = re.compile(
+    r"\bwhile\s+this\s+model\s+is\s+leading\s+a\s+unit\b",
+    re.IGNORECASE,
+)
+_LEADING_INVULNERABLE_SAVE_RE = re.compile(
+    r"(?P<condition>while\s+(?:this\s+model|(?P<bearer>the\s+bearer))\s+is\s+leading\s+a\s+unit),"
+    r"\s+models\s+in\s+(?P<recipient>that\s+unit)\s+"
+    r"have\s+a\s+(?P<value>[2-6])\+\s+invulnerable\s+save\.?",
     re.IGNORECASE,
 )
 _INVULNERABLE_SAVE_RE = re.compile(
@@ -87,7 +103,51 @@ _CHARACTERISTIC_BY_LABEL = {
 }
 
 
+def leading_bearer_save_match(text: str) -> re.Match[str] | None:
+    match = _LEADING_INVULNERABLE_SAVE_RE.fullmatch(text)
+    return match if match and match.group("bearer") else None
+
+
+def parse_leading_unit_conditions(clause_span: TextSpan) -> tuple[RuleCondition, ...]:
+    bearer = leading_bearer_save_match(clause_span.text)
+    if bearer is not None:
+        start, end = bearer.span("condition")
+        span = TextSpan(
+            text=clause_span.text[start:end],
+            start=clause_span.start + start,
+            end=clause_span.start + end,
+        )
+        relationship = "bearer_leading_unit"
+    else:
+        match = _LEADING_UNIT_RE.search(clause_span.text)
+        if match is None:
+            return ()
+        span = _span_from_match(clause_span, match)
+        relationship = "this_model_leading_unit"
+    return (
+        RuleCondition(
+            kind=RuleConditionKind.TARGET_CONSTRAINT,
+            source_span=span,
+            parameters=parameters_from_pairs((("relationship", relationship),)),
+        ),
+    )
+
+
 def parse_characteristic_effects(clause_span: TextSpan) -> tuple[RuleEffectSpec, ...]:
+    bearer = _BEARER_WOUNDS_RE.fullmatch(clause_span.text)
+    if bearer is not None:
+        return (
+            RuleEffectSpec(
+                kind=RuleEffectKind.MODIFY_CHARACTERISTIC,
+                source_span=clause_span,
+                parameters=parameters_from_pairs(
+                    (
+                        ("characteristic", Characteristic.WOUNDS.value),
+                        ("delta", int(bearer.group("value"))),
+                    )
+                ),
+            ),
+        )
     effects: list[RuleEffectSpec] = []
     list_spans: list[tuple[int, int]] = []
     for match in _CHARACTERISTIC_LIST_RE.finditer(clause_span.text):
@@ -141,7 +201,10 @@ def parse_characteristic_effects(clause_span: TextSpan) -> tuple[RuleEffectSpec,
                 ),
             )
         )
-    for match in _INVULNERABLE_SAVE_RE.finditer(clause_span.text):
+    leading_save = _LEADING_INVULNERABLE_SAVE_RE.fullmatch(clause_span.text)
+    for match in (
+        (leading_save,) if leading_save else _INVULNERABLE_SAVE_RE.finditer(clause_span.text)
+    ):
         effects.append(
             RuleEffectSpec(
                 kind=RuleEffectKind.SET_CHARACTERISTIC,

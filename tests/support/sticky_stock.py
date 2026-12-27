@@ -55,7 +55,7 @@ def stock_control() -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]
     raw = (Path(__file__).parents[1] / "data" / "sticky-stock-v1008.json").read_bytes()
     assert (
         sha256(raw).hexdigest()
-        == "82175979d94b1c5126999426eadf910e1c8bb32bce68412bf8cdb30448224543"
+        == "16445f38cd4e78a2f6dc3da249c8eadfed1483e21bad7b733a0068ff72eecc53"
     )
     data = json.loads(raw)
     return (

@@ -23,6 +23,7 @@ from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.weapon_profiles import WeaponKeyword
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
 from warhammer40k_core.engine.battle_shock import battle_shock_leadership_target_for_rules_unit
+from warhammer40k_core.engine.battlefield_state import ModelPlacement
 from warhammer40k_core.engine.catalog_selected_target_effects import (
     SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_DECISION_TYPE as CHOICE,
 )
@@ -468,3 +469,370 @@ def test_blue_infiltration_requires_every_component(attached: bool) -> None:
     ).run()
     assert replay.reproduced_exactly
     assert replay.reproduced_decision_count == resumed.decision_record_count()
+
+
+@pytest.mark.parametrize(
+    "scene",
+    ["vacancy", "split-refilled", "wounded-herald", "wounded-after-split", "heal-or-return"],
+)
+def test_storm_rechecks_manifestation_capacity_after_split(scene: str) -> None:
+    """A dead original can coexist with a full unit when Split succeeds."""
+    from tests.factions.chaos_daemons.enrapturess import assert_replay, psychic_melee_config, resume
+    from tests.factions.chaos_daemons.horror_leaders import BLUE, CASTER, horror_roster
+    from tests.order89_healing_helpers import wound_models_with_recorded_priority
+    from tests.support.section02_consumers import payload_text
+    from tests.support.section11_fixtures import choose as select_option
+    from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind, UnitPlacement
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
+        army_rule,
+    )
+    from warhammer40k_core.engine.movement_proposals import PlacementProposalPayload, ProposalKind
+    from warhammer40k_core.engine.phase import LifecycleStatusKind
+
+    after_split = scene == "wounded-after-split"
+    mixed = scene == "heal-or-return"
+    wounded = scene == "wounded-herald" or after_split or mixed
+    refilled = scene == "split-refilled" or after_split
+    config = horror_roster(CASTER, BLUE, attached=wounded, seed="01")
+    ours, opponent = config.army_muster_requests
+    theirs = replace(
+        psychic_melee_config(friendly=False).army_muster_requests[0],
+        player_id=opponent.player_id,
+        army_id=opponent.army_id,
+        force_disposition_id=opponent.force_disposition_id,
+        detachment_selection=opponent.detachment_selection,
+    )
+    life, units = formation_model_scene(
+        config=replace(config, army_muster_requests=(ours, theirs)),
+        poses={
+            "leader": (Pose.at(26.9, 55.7) if wounded else Pose.at(18, 55),),
+            "guard": tuple(Pose.at(29 + i * 1.4, y) for y in (55, 56.4) for i in range(5)),
+            "caster": (Pose.at(40.5, 55),),
+        },
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id="player-b",
+    )
+    assert life.state is not None
+    uid = rules_unit_view_by_id(
+        state=life.state, unit_instance_id=units["guard"].unit_instance_id
+    ).unit_instance_id
+    (leader,) = units["leader"].own_model_ids()
+    if wounded:
+        wound_models_with_recorded_priority(life, uid, (leader,))
+        life = exact_restore(life)
+    s = formation_session(life)
+    assert life.state is not None
+    field = life.state.battlefield_state
+    assert field is not None
+    assert army_rule.unit_within_shadow_of_chaos(
+        state=life.state, player_id="player-a", unit_instance_id=uid
+    )
+    if wounded:
+        (before,) = [
+            m
+            for m in rules_unit_view_by_id(state=life.state, unit_instance_id=uid).alive_models()
+            if m.model_instance_id == leader
+        ]
+        assert before.current_wounds == before.initial_wounds - 1
+    assert begin(s).decision_type == "select_shooting_unit"
+    q = shooting_request(s, units["caster"].unit_instance_id)
+    (row,) = [w for w in weapon_rows(q) if w["weapon_profile_id"] == "000001462:arcane-fireball:1"]
+    if after_split or mixed:
+        from tests.support.section04_fixtures import shooting_payload
+
+        shot = s.submit_parameterized_payload(
+            request_id=q.request_id,
+            result_id="arcane-fireball",
+            payload=shooting_payload(q, [row], [uid]),
+        )
+        assert shot.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    else:
+        declare_shooting(s, q, [row], [uid])
+    allocations = 1 if wounded else 3
+    for i in range(allocations):
+        q = begin(s)
+        assert q.decision_type == "select_damage_allocation_model"
+        assert q.actor_id == "player-a"
+        selected = q.options[-1 if refilled and i == 2 else 0]
+        result_id = f"defend-{i}" if after_split or mixed else f"step-{i}"
+        select_option(s, selected.option_id, result_id=result_id)
+    q = begin(s)
+    assert q.decision_type == CHOICE
+    (storm,) = q.options
+    q = select_option(
+        s,
+        storm.option_id,
+        result_id="test" if mixed else "storm" if after_split else f"step-{allocations}",
+    )
+    (test,) = events(life, "battle_shock_test_resolved")
+    result = payload_object(payload_object(test.payload)["battle_shock_result"])
+    assert result["passed"] is True
+    rolls = events(life, "catalog_model_materialization_roll_resolved")
+    lost = None
+    if scene == "wounded-herald":
+        assert not rolls
+    else:
+        (roll,) = rolls
+        info = payload_object(roll.payload)
+        assert info["successful"] is refilled
+        lost = payload_text(info["destroyed_model_instance_id"])
+        assert lost in units["guard"].own_model_ids()
+        assert q.actor_id == "player-a"
+    if mixed:
+        assert lost is not None
+        _assert_manifestation_alternatives(
+            s, uid, field.model_placement_by_id(leader), field.model_placement_by_id(lost)
+        )
+        return
+    if refilled:
+        assert lost is not None
+        assert q.decision_type == "submit_catalog_model_materialization_placement"
+        ids = payload_object(q.payload)["model_instance_ids"]
+        assert isinstance(ids, list)
+        (mid,) = ids
+        slot = field.model_placement_by_id(lost)
+        proposal = PlacementProposalPayload(
+            proposal_request_id=q.request_id,
+            proposal_kind=ProposalKind.MODEL_MATERIALIZATION,
+            unit_instance_id=slot.unit_instance_id,
+            placement_kind=BattlefieldPlacementKind.SPLIT_UNIT,
+            attempted_placement=UnitPlacement(
+                army_id=slot.army_id,
+                player_id=slot.player_id,
+                unit_instance_id=slot.unit_instance_id,
+                model_placements=(replace(slot, model_instance_id=payload_text(mid)),),
+            ),
+        )
+        s = resume(s)
+        life = s.lifecycle
+        status = s.submit_parameterized_payload(
+            request_id=q.request_id,
+            result_id="split-0" if after_split else "split-4",
+            payload=validate_json_value(proposal.to_payload()),
+        )
+        assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+        assert life.state is not None
+        live = rules_unit_view_by_id(state=life.state, unit_instance_id=uid).alive_models()
+        expected = (set(units["guard"].own_model_ids()) - {lost}) | {payload_text(mid)}
+        if wounded:
+            expected.add(leader)
+        assert {m.model_instance_id for m in live} == expected
+    if wounded:
+        assert not events(life, "chaos_daemons_daemonic_manifestation_revival_pending")
+        (healing,) = events(life, "chaos_daemons_daemonic_manifestation_healing_resolved")
+        heal = payload_object(healing.payload)
+        assert heal["battle_shock_result_id"] == result["result_id"]
+        assert heal["unit_instance_id"] == uid
+        if after_split:
+            (birth,) = events(life, "catalog_models_materialized")
+            history = life.decision_controller.event_log.records
+            assert history.index(test) < history.index(birth) < history.index(healing)
+        assert life.state is not None
+        living = rules_unit_view_by_id(state=life.state, unit_instance_id=uid).alive_models()
+        (restored,) = [m for m in living if m.model_instance_id == leader]
+        assert restored.current_wounds == restored.initial_wounds
+        assert len(living) == 11
+        assert begin(s).decision_type == "select_charging_unit"
+        assert_replay(s)
+        return
+    assert lost is not None
+    (roll,) = rolls
+    if refilled:
+        assert not events(life, "chaos_daemons_daemonic_manifestation_revival_pending")
+        (outcome,) = events(life, "chaos_daemons_daemonic_manifestation_no_effect")
+        reason = payload_object(outcome.payload)
+        assert reason["no_effect_reason"] == "battleline_unit_at_or_above_starting_strength"
+        assert reason["battle_shock_result_id"] == result["result_id"]
+        assert begin(s).decision_type == "select_charging_unit"
+    else:
+        assert q.decision_type == "select_healing_model"
+        (outcome,) = events(life, "chaos_daemons_daemonic_manifestation_revival_pending")
+        reason = payload_object(outcome.payload)
+        assert reason["eligible_destroyed_model_ids"] == [lost]
+        assert reason["battle_shock_result_id"] == result["result_id"]
+        s = resume(s)
+        finish = next(o.option_id for o in q.options if o.option_id.endswith(":finish"))
+        assert select_option(s, finish, result_id="decline").decision_type == "select_charging_unit"
+    history = life.decision_controller.event_log.records
+    assert history.index(test) < history.index(roll) < history.index(outcome)
+    proof = payload_object(reason["d3_result"])
+    die = payload_object(proof["source_d6_result"])
+    assert die["source"] == "rng"
+    assert proof["value"] in (1, 2, 3)
+    assert_replay(s)
+
+
+def _assert_manifestation_alternatives(
+    session: LocalGameSession, uid: str, herald_slot: ModelPlacement, slot: ModelPlacement
+) -> None:
+    from copy import deepcopy
+
+    from tests.factions.chaos_daemons.enrapturess import assert_replay, resume
+    from tests.support.section11_fixtures import choose as select_option
+    from warhammer40k_core.engine.battlefield_state import UnitPlacement
+    from warhammer40k_core.engine.decision_result import DecisionResult
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatusKind
+
+    request = begin(session)
+    assert request.decision_type == "select_healing_model"
+    assert request.actor_id == "player-a"
+    leader = herald_slot.model_instance_id
+    lost = slot.model_instance_id
+    from tests.support.section02_consumers import payload_text
+
+    options = {
+        payload_text(payload_object(o.payload)["selection_kind"]): o for o in request.options
+    }
+    assert set(options) == {"heal_wound", "revive_model", "finish"}
+    assert len(request.options) == 3
+    for kind, model in (("heal_wound", leader), ("revive_model", lost), ("finish", None)):
+        choice = payload_object(options[kind].payload)
+        assert choice["model_instance_id"] == model
+        assert choice["target_unit_instance_id"] == uid
+        assert choice["legal_model_ids"] == ([leader] if kind == "heal_wound" else [lost])
+    assert payload_object(
+        payload_object(payload_object(request.payload)["effect"])["source_context"]
+    )["alternative_heal_model_ids"] == [leader]
+    session = resume(session)
+    life = session.lifecycle
+    before = deepcopy(life.to_payload())
+    heal = DecisionResult.for_request(
+        request=request, selected_option_id=options["heal_wound"].option_id, result_id="heal"
+    )
+
+    forged = deepcopy(heal.payload)
+    ctx = payload_object(payload_object(forged)["source_context"])
+    assert ctx["revive_model_full_health"] is True
+    ctx["revive_model_full_health"] = 1
+    assert (
+        payload_object(payload_object(forged)["source_context"])["revive_model_full_health"]
+        is not True
+    )
+    for bad in (
+        replace(heal, payload=forged),
+        replace(heal, actor_id="player-b"),
+        replace(heal, payload=options["revive_model"].payload),
+    ):
+        denied = life.submit_decision(bad)
+        assert denied.status_kind is LifecycleStatusKind.INVALID
+        assert life.to_payload() == before
+    changed = deepcopy(life.to_payload())
+    (offer,) = changed["decisions"]["queue"]["pending_requests"]
+    offer["options"] = [
+        o
+        for o in offer["options"]
+        if payload_object(o["payload"])["selection_kind"] != "heal_wound"
+    ]
+    with pytest.raises(GameLifecycleError):
+        GameLifecycle.from_payload(changed)
+    for kind in ("heal_wound", "revive_model", "finish"):
+        branch = session.fork()
+        q = select_option(branch, options[kind].option_id, result_id=kind)
+        if kind == "revive_model":
+            assert q.decision_type == "submit_healing_revival_placement"
+            assert q.actor_id == "player-a"
+            assert payload_object(q.payload)["component_unit_instance_id"] == slot.unit_instance_id
+            branch = resume(branch)
+            altered = deepcopy(branch.lifecycle.to_payload())
+            history = altered["decisions"]
+            record = history["records"][-1]
+            assert record["request"]["request_id"] == request.request_id
+            record["request"]["options"] = offer["options"]
+            for event in history["event_log"]:
+                if (
+                    event["event_type"] == "decision_requested"
+                    and payload_object(event["payload"])["request_id"] == request.request_id
+                ):
+                    event["payload"] = validate_json_value(record["request"])
+                if (
+                    event["event_type"] == "decision_recorded"
+                    and payload_object(event["payload"])["record_id"] == record["record_id"]
+                ):
+                    event["payload"] = validate_json_value(record)
+            with pytest.raises(
+                GameLifecycleError,
+                match=r"Daemonic Manifestation (initial request|revival selection) drifted",
+            ):
+                GameLifecycle.from_payload(altered)
+            for place in (herald_slot, slot):
+                snapshot = branch.lifecycle.to_payload()
+                status = branch.submit_parameterized_payload(
+                    request_id=q.request_id,
+                    result_id="return-" + place.model_instance_id,
+                    payload={
+                        "proposal_request_id": q.request_id,
+                        "proposal_kind": "healing_revival_placement",
+                        "unit_instance_id": slot.unit_instance_id,
+                        "placement_kind": "return_to_battlefield",
+                        "attempted_placement": validate_json_value(
+                            UnitPlacement(
+                                army_id=slot.army_id,
+                                player_id=slot.player_id,
+                                unit_instance_id=place.unit_instance_id,
+                                model_placements=(place,),
+                            ).to_payload()
+                        ),
+                    },
+                )
+                if place != slot:
+                    assert status.status_kind is LifecycleStatusKind.INVALID
+                    assert branch.lifecycle.to_payload() == snapshot
+                else:
+                    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
+        assert begin(branch).decision_type == "select_charging_unit"
+        current = branch.lifecycle.state
+        assert current is not None
+        live = rules_unit_view_by_id(state=current, unit_instance_id=uid).alive_models()
+        (herald,) = [m for m in live if m.model_instance_id == leader]
+        assert herald.current_wounds == herald.initial_wounds - int(kind != "heal_wound")
+        assert (lost in {m.model_instance_id for m in live}) == (kind == "revive_model")
+        assert len(live) == 10 + int(kind == "revive_model")
+        (done,) = events(branch.lifecycle, "healing_resolved")
+        effect = payload_object(payload_object(done.payload)["effect"])
+        assert effect["amount"] == 3
+        steps = effect["resolved_steps"]
+        assert isinstance(steps, list)
+        assert [payload_object(step)["step_kind"] for step in steps] == (
+            [kind] if kind == "finish" else [kind, "no_effect", "no_effect"]
+        )
+        assert (
+            len(events(branch.lifecycle, "chaos_daemons_daemonic_manifestation_revival_pending"))
+            == 1
+        )
+        if kind == "heal_wound":
+            altered = deepcopy(branch.lifecycle.to_payload())
+            history = altered["decisions"]
+            record = history["records"][-1]
+            assert record["request"]["request_id"] == request.request_id
+            record["result"]["selected_option_id"] = options["finish"].option_id
+            record["result"]["payload"] = options["finish"].payload
+            with pytest.raises(
+                GameLifecycleError, match="Daemonic Manifestation selection ledger drifted"
+            ):
+                GameLifecycle.from_payload(altered)
+            for event in history["event_log"]:
+                if (
+                    event["event_type"] == "decision_recorded"
+                    and payload_object(event["payload"])["record_id"] == record["record_id"]
+                ):
+                    event["payload"] = validate_json_value(record)
+            with pytest.raises(
+                GameLifecycleError, match="Daemonic Manifestation healing step drifted"
+            ):
+                GameLifecycle.from_payload(altered)
+            (marker,) = [
+                event
+                for event in history["event_log"]
+                if event["event_type"] == "chaos_daemons_daemonic_manifestation_revival_pending"
+            ]
+            original = payload_object(payload_object(marker["payload"])["healing_effect"])
+            assert payload_object(original["source_context"]).pop("alternative_heal_model_ids") == [
+                leader
+            ]
+            with pytest.raises(
+                GameLifecycleError, match="Daemonic Manifestation pending evidence drifted"
+            ):
+                GameLifecycle.from_payload(altered)
+        assert_replay(branch)

@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from warhammer40k_core.core.datasheet import DatasheetAbilityDescriptor
-from warhammer40k_core.core.dice import DiceExpression, DiceRollResult, DiceRollSpec
+from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
 from warhammer40k_core.engine.ability_presence import active_ability_model_ids_for_unit
 from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
 from warhammer40k_core.engine.damage_allocation import (
@@ -15,6 +15,7 @@ from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
 from warhammer40k_core.engine.dice import DiceRollManager
+from warhammer40k_core.engine.dice_roll_history import recorded_rng_d3, recorded_rng_d6
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
 from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.game_state import GameState
@@ -265,26 +266,25 @@ class Disruption:
                 raise GameLifecycleError("Shooting disruption missing decision or roll.")
             (index,) = indices
             validate_record_event_closure(event_records=events, mutation_index=index, record=record)
-            die = events[index]
-            if die.event_type != "dice_rolled" or not isinstance(die.payload, dict):
-                raise GameLifecycleError("Shooting disruption missing D6.")
-            face = die.payload.get("total")
-            if type(face) is not int or not 1 <= face <= 6:
-                raise GameLifecycleError("Shooting disruption invalid D6.")
-            roll_id = _text(die.payload, "roll_id")
-            expected = DiceRollResult(roll_id, self.roll_spec(model), (face,), face, "rng")
-            if canonical_json(die.payload) != canonical_json(expected.to_payload()):
-                raise GameLifecycleError("Shooting disruption roll drift.")
-            # Backlash can pause before its resolution event. It never grants an effect.
-            if face == 1 and self.psyker_backlash:
-                continue
+            die = recorded_rng_d6(
+                events=events,
+                source_index=index,
+                source_spec=self.roll_spec(model),
+                label="Shooting disruption",
+            )
+            face = die.total
             data: dict[str, JsonValue] = {
                 **choice,
                 "request_id": request.request_id,
                 "result_id": result.result_id,
                 "d6": face,
-                "roll_id": roll_id,
+                "roll_id": die.roll_id,
             }
+            if face == 1 and self.psyker_backlash:
+                completed = _validate_backlash(decisions, state.game_id, data, index)
+                if completed is not None:
+                    resolved.add(completed)
+                continue
             if face >= 2:
                 effect = self.effect(data, number)
                 data["persisting_effect"] = validate_json_value(effect.to_payload())
@@ -303,14 +303,11 @@ class Disruption:
             resolved.add(index + 1)
 
         for i, event in enumerate(events):
-            if (
-                event.event_type == _KIND + "_resolved"
-                and isinstance(event.payload, dict)
-                and event.payload.get("source_rule_id") == self.source
-                and "persisting_effect" in event.payload
-                and i not in resolved
-            ):
-                raise GameLifecycleError("Shooting disruption unexpected effect event.")
+            if event.event_type != _KIND + "_resolved":
+                continue
+            owner = event.payload.get("source_rule_id") if isinstance(event.payload, dict) else None
+            if owner not in _SOURCES or (owner == self.source and i not in resolved):
+                raise GameLifecycleError("Shooting disruption unexpected resolution event.")
         actual = [e for e in state.persisting_effects if e.source_rule_id == self.source]
         if actual != active or any(
             canonical_json(a.to_payload()) != canonical_json(b.to_payload())
@@ -355,6 +352,7 @@ class Disruption:
 MISCHIEF = Disruption("000001118", "the-changeling", "mischief-and-confusion", False)
 FASCINATION = Disruption("000001647", "contorted-epitome", "horrible-fascination", True)
 PROFILES = (MISCHIEF, FASCINATION)
+_SOURCES = tuple(profile.source for profile in PROFILES)
 
 
 def _pairs(
@@ -422,6 +420,87 @@ def _text(data: dict[str, JsonValue], key: str) -> str:
     return value
 
 
+def _backlash_context(data: dict[str, JsonValue]) -> dict[str, JsonValue]:
+    return {
+        "source_kind": _KIND,
+        "phase": BattlePhase.SHOOTING.value,
+        "resolution": data,
+    }
+
+
+def _validate_backlash(
+    decisions: DecisionController, game_id: str, data: dict[str, JsonValue], index: int
+) -> int | None:
+    """A failed cast owns a D3 and one self-damage application instead of a penalty."""
+    from warhammer40k_core.engine.mortal_wound_application_authority import (
+        completion_events_for_authority,
+        mortal_wound_application_authority_from_event,
+    )
+    from warhammer40k_core.engine.mortal_wound_model_allocation import pending_mortal_wound_progress
+
+    events = decisions.event_log.records
+    model = _text(data, "source_model_instance_id")
+    player = _text(data, "player_id")
+    root = _text(data, "source_rules_unit_instance_id")
+    key = _KIND + ":" + _text(data, "request_id")
+    die = recorded_rng_d3(
+        events=events,
+        source_index=index + 1,
+        source_spec=DiceRollManager.d3_source_spec(
+            reason="Shooting disruption mortal wounds",
+            roll_type=_KIND + "_d3",
+            actor_id=model,
+        ),
+        label="Shooting disruption",
+    )
+    expected: dict[str, JsonValue] = {**data, "mortal_wounds": die.value}
+    context = _backlash_context(expected)
+    start = index + 3
+    if start >= len(events):
+        raise GameLifecycleError("Shooting disruption lacks its mortal wound packet.")
+    authority = mortal_wound_application_authority_from_event(events[start])
+    evidence = authority.destruction_evidence
+    if (
+        authority.game_id != game_id
+        or authority.application_id != key
+        or authority.source_rule_id != FASCINATION.source
+        or canonical_json(authority.source_context) != canonical_json(context)
+        or authority.target_unit_instance_id != root
+        or authority.defender_player_id != player
+        or authority.mortal_wounds != die.value
+        or authority.spill_over
+        or authority.priority_model_ids != (model,)
+        or evidence is None
+        or evidence.destroying_player_id != player
+        or evidence.source_model_instance_id != model
+        or evidence.source_rules_unit_instance_id != root
+        or evidence.destruction_source_kind is not DestructionSourceKind.ABILITY
+        or evidence.action_phase is not BattlePhase.SHOOTING
+        or evidence.parent_battle_phase is not BattlePhase.SHOOTING
+        or evidence.source_step != _KIND
+    ):
+        raise GameLifecycleError("Shooting disruption self-damage source drift.")
+    ends = completion_events_for_authority(authority=authority, event_records=events[start + 1 :])
+    if not ends and any(
+        (progress := pending_mortal_wound_progress(q, event_records=events)) is not None
+        and progress.application_id == key
+        and canonical_json(progress.source_context) == canonical_json(context)
+        for q in decisions.queue.pending_requests
+    ):
+        return None
+    if len(ends) != 1 or not isinstance(ends[0].payload, dict):
+        raise GameLifecycleError("Shooting disruption lacks its completed damage.")
+    expected["mortal_wound_application"] = ends[0].payload["application"]
+    receipt = events.index(ends[0], start + 1) + 1
+    if (
+        receipt >= len(events)
+        or events[receipt].event_type != _KIND + "_resolved"
+        or canonical_json(events[receipt].payload) != canonical_json(expected)
+    ):
+        raise GameLifecycleError("Shooting disruption self-damage resolution drift.")
+    return receipt
+
+
 def _backlash(
     context: ShootingPhaseStartResultContext, dice: DiceRollManager, data: dict[str, JsonValue]
 ) -> bool | LifecycleStatus:
@@ -436,11 +515,7 @@ def _backlash(
     progress = MortalWoundApplicationProgress.start(
         application_id=_KIND + ":" + context.request.request_id,
         source_rule_id=FASCINATION.source,
-        source_context={
-            "source_kind": _KIND,
-            "phase": BattlePhase.SHOOTING.value,
-            "resolution": data,
-        },
+        source_context=_backlash_context(data),
         target_unit_instance_id=root,
         defender_player_id=player,
         mortal_wounds=amount,

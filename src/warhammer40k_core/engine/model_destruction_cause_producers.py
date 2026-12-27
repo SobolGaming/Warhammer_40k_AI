@@ -221,11 +221,13 @@ def record_mortal_wound_model_destruction_cause(
     logical_death_event: EventRecord,
     destroyed_model_placement: ModelPlacement,
     removal_record: ModelRemovalRecord,
+    pending: bool = False,
 ) -> ModelDestructionCauseAuthority:
     return record_model_destruction_cause(
         state,
         cause_kind=ModelDestructionCauseKind.MORTAL_WOUND,
         producer_id=application_id,
+        source_authority_finalized=not pending,
         model_instance_id=model_instance_id,
         physical_unit_instance_id=physical_unit_instance_id,
         rules_unit_instance_id=rules_unit_instance_id,
@@ -963,8 +965,7 @@ def _validate_mortal_wound_cause_restore(
         cause_kind="mortal-wound",
     )
     if (
-        not authority.source_authority_finalized
-        or context.get("context_kind") != _MORTAL_WOUND_CONTEXT_KIND
+        context.get("context_kind") != _MORTAL_WOUND_CONTEXT_KIND
         or context.get("application_id") != authority.producer_id
         or authority.source_event_records
         or authority.source_decision_records
@@ -972,6 +973,10 @@ def _validate_mortal_wound_cause_restore(
         != _parent_cause_ids_from_context(context.get("source_context"))
     ):
         raise GameLifecycleError("Mortal-wound destruction cause authority drift.")
+    from warhammer40k_core.engine.retained_attack_mortals import validate_if_retained
+
+    if validate_if_retained(state, authority, event_records):
+        return
     destroyed_event = _mdcpv.required_destroyed_event(authority)
     destroyed_payload = _mdcpv.json_object_value(
         destroyed_event.payload,
@@ -1083,6 +1088,9 @@ def _validate_rule_effect_cause_restore(
     decision_records: tuple[DecisionRecord, ...],
     pending_decision_requests: tuple[DecisionRequest, ...],
 ) -> None:
+    from warhammer40k_core.engine.companion_casualties import validate_companion_origin
+
+    validate_companion_origin(state, authority, event_records)
     context = authority.producer_context
     base_fields = {
         "context_kind",

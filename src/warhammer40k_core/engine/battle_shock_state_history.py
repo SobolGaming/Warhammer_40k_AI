@@ -139,7 +139,9 @@ def _replay_battle_shock_state_until(
     decision_records: tuple[DecisionRecord, ...],
     stop_index: int,
 ) -> tuple[dict[str, BattleShockedUnitState], set[str]]:
-    owner_by_unit_id, model_ids_by_unit_id = _historical_unit_inventory(state=state)
+    owner_by_unit_id, model_ids_by_unit_id = _historical_unit_inventory(
+        state=state, event_records=event_records, event_index=stop_index
+    )
     attached_by_identity = _starting_attached_records_by_identity(state=state)
     active_attached_ids = {
         record.rules_unit_instance_id
@@ -154,7 +156,18 @@ def _replay_battle_shock_state_until(
             replay_emergency_disembark_battle_shock,
         )
 
-        if is_emergency_disembark_completion(event):
+        emergency = is_emergency_disembark_completion(event)
+        # A later replacement changes the live roster, never a recorded status.
+        # Include casualties, as the engine does when recording the original failure.
+        if (state.catalog_materialized_model_ids or state.catalog_unit_predecessors) and (
+            emergency
+            or event.event_type
+            in {"combat_disembark_battle_shock_applied", _BATTLE_SHOCK_RESOLVED_EVENT}
+        ):
+            _, model_ids_by_unit_id = _historical_unit_inventory(
+                state=state, event_records=event_records, event_index=event_index
+            )
+        if emergency:
             replay_emergency_disembark_battle_shock(
                 state=state,
                 event_records=event_records,
@@ -351,15 +364,20 @@ def _apply_resolved_event(
 def _historical_unit_inventory(
     *,
     state: GameState,
+    event_records: tuple[EventRecord, ...],
+    event_index: int,
 ) -> tuple[dict[str, str], dict[str, tuple[str, ...]]]:
+    from warhammer40k_core.engine.objective_control_replacement_history import (
+        catalog_armies_before_event,
+    )
+
+    armies, _ = catalog_armies_before_event(state, event_records, event_index)
     owner_by_unit_id = {
-        unit.unit_instance_id: army.player_id
-        for army in state.army_definitions
-        for unit in army.units
+        unit.unit_instance_id: army.player_id for army in armies for unit in army.units
     }
     model_ids_by_unit_id = {
         unit.unit_instance_id: tuple(model.model_instance_id for model in unit.own_models)
-        for army in state.army_definitions
+        for army in armies
         for unit in army.units
     }
     for record in (row for row in starting_rules_unit_inventory(state) if row.is_attached):

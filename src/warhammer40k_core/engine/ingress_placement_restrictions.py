@@ -227,7 +227,7 @@ def validate_inherited_placement(
         for enemy_id, enemy in geometry.items():
             if (
                 owners[enemy_id] != player_id
-                and model.base_distance_to(enemy) <= restrictions.enemy_distance_inches
+                and model.rules_horizontal_distance_to(enemy) <= restrictions.enemy_distance_inches
             ):
                 invalid.add(model.model_id)
         for row in restrictions.source_distances:

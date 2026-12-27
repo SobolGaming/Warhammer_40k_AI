@@ -224,6 +224,7 @@ def test_failed_split_after_hellblades_leaves_no_brimstone_at_fight_selection() 
     assert roll["current_total"] == 1
     assert p["successful"] is False
     assert not events(life, CATALOG_MODELS_MATERIALIZED_EVENT)
+    _assert_split_die_binding(s, trigger.event_id)
     state = life.state
     assert state is not None
     view = rules_unit_view_by_id(state=state, unit_instance_id=BLUE_UNIT_ID)
@@ -306,6 +307,32 @@ def test_successful_split_uses_configured_geometry_for_placement_restore_and_rep
         if i == 0:
             s = resume(s)
             snapshot = s.lifecycle.to_payload()
+            _assert_split_die_binding(s, trigger.event_id)
+            # Also reject a live proposal before consuming the request or changing the board.
+            broken = s.fork()
+            log = broken.lifecycle.decision_controller.event_log
+            tampered = payload_object(trigger.payload).copy()
+            tampered["roll"] = payload_object(tampered["roll"]).copy()
+            wrong = payload_object(tampered["roll"])
+            wrong["original_result"] = payload_object(wrong["original_result"]).copy()
+            previous = payload_object(payload_object(rolls[0].payload)["roll"])
+            payload_object(wrong["original_result"])["roll_id"] = payload_object(
+                previous["original_result"]
+            )["roll_id"]
+            log.replace_records(
+                tuple(
+                    replace(row, payload=tampered) if row.event_id == trigger.event_id else row
+                    for row in log.records
+                )
+            )
+            before = broken.lifecycle.to_payload()
+            denied = broken.submit_parameterized_payload(
+                request_id=request.request_id,
+                result_id="unrelated-roll",
+                payload=_split_placement(request, mid, pose),
+            )
+            assert denied.status_kind is LifecycleStatusKind.INVALID
+            assert broken.lifecycle.to_payload() == before
             for j, (identity, where) in enumerate(((mid, Pose.at(28, 54)), (_blue(1), pose))):
                 bad = s.submit_parameterized_payload(
                     request_id=request.request_id,
@@ -354,6 +381,7 @@ def test_successful_split_uses_configured_geometry_for_placement_restore_and_rep
         assert payload_object(payload["roll"])["current_total"] == total
         assert payload["successful"] is (total >= 4)
     assert len(events(s.lifecycle, CATALOG_MODELS_MATERIALIZED_EVENT)) == 3
+    _assert_split_die_binding(s, rolls[-1].event_id)
     assert_replay(s)
 
     # This group has three Brimstones only because of the recorded attack and Split.
@@ -697,3 +725,43 @@ def _assert_sacrifice_viewers(
         assert accepted["target_unit_instance_id"] == TARGET_UNIT_ID
         assert accepted["model_instance_ids"] == [models[i][0]]
     assert_replay(session)
+
+
+def _assert_split_die_binding(session: LocalGameSession, event_id: str) -> None:
+    """A placement or failed Split cannot borrow another casualty's roll."""
+    from copy import deepcopy
+
+    import pytest
+
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    checkpoint = session.lifecycle.to_payload()
+    history = checkpoint["decisions"]["event_log"]
+    (index,) = (i for i, row in enumerate(history) if row["event_id"] == event_id)
+    assert history[index]["event_type"] == CATALOG_MODEL_MATERIALIZATION_ROLL_EVENT
+    assert history[index - 1]["event_type"] == "dice_rolled"
+    trigger = payload_object(history[index]["payload"])
+    result = payload_object(payload_object(trigger["roll"])["original_result"])
+    assert result == history[index - 1]["payload"]
+    prior = next(
+        payload_object(r["payload"])
+        for r in reversed(history[: index - 1])
+        if r["event_type"] == "dice_rolled"
+    )
+    assert result["roll_id"] != prior["roll_id"]
+    changed = deepcopy(checkpoint)
+    reported = payload_object(changed["decisions"]["event_log"][index]["payload"])
+    payload_object(payload_object(reported["roll"])["original_result"])["roll_id"] = prior[
+        "roll_id"
+    ]
+    with pytest.raises(GameLifecycleError, match="materialization physical roll drift"):
+        GameLifecycle.from_payload(changed)
+    if trigger["successful"] is False:
+        changed = deepcopy(checkpoint)
+        reported = payload_object(changed["decisions"]["event_log"][index]["payload"])
+        assert reported["battle_round"] == 1
+        reported["battle_round"] = 2
+        with pytest.raises(GameLifecycleError, match="materialization roll timing drift"):
+            GameLifecycle.from_payload(changed)
+    assert session.lifecycle.to_payload() == checkpoint

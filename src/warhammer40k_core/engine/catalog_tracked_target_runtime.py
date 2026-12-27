@@ -2,15 +2,19 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
+from warhammer40k_core.core.datasheet import CatalogAbilitySupport
 from warhammer40k_core.core.descriptor_hash import canonical_payload_sha256
 from warhammer40k_core.engine.abilities import (
     GENERIC_RULE_IR_ABILITY_HANDLER_ID,
     AbilityCatalogIndex,
     AbilityCatalogRecord,
 )
-from warhammer40k_core.engine.ability_presence import active_ability_model_ids_for_unit
+from warhammer40k_core.engine.ability_presence import (
+    ability_presence,
+    active_ability_model_ids_for_unit,
+)
 from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.battle_round_hooks import (
     BattleRoundStartHookBinding,
@@ -60,9 +64,62 @@ from warhammer40k_core.rules.rule_ir import (
     RuleClause,
     RuleEffectKind,
     RuleEffectSpec,
+    RuleIR,
+    RuleIRPayload,
     RuleTriggerKind,
     parameter_payload,
 )
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.game_state import GameState
+
+
+def model_mark_allows_attacker(
+    *,
+    state: GameState,
+    mark: TrackedTargetRecord,
+    unit_id: str,
+    model_id: str | None,
+    attack_kind: str,
+    roll_type: str,
+) -> bool:
+    """A model owns its mark. Only a matching reroll clause can share it."""
+    if model_id is None or mark.source_model_instance_id is None:
+        return False
+    group = rules_unit_view_by_id(state=state, unit_instance_id=mark.source_unit_instance_id)
+    if unit_id not in (group.unit_instance_id, mark.source_unit_instance_id):
+        return False
+    active = ability_presence(state=state, rules_unit=group).active_model_ids
+    if mark.source_model_instance_id not in active or model_id not in active:
+        return False
+    if model_id == mark.source_model_instance_id:
+        return True
+    if unit_id != group.unit_instance_id:
+        return False
+    source = group.component_unit_for_model(mark.source_model_instance_id)
+    for ability in source.datasheet_abilities:
+        if (
+            ability.source_id != mark.source_rule_id
+            or ability.ability_id != mark.source_ability_id
+            or ability.support is not CatalogAbilitySupport.GENERIC_RULE_IR
+        ):
+            continue
+        rule = RuleIR.from_payload(cast(RuleIRPayload, ability.rule_ir_payload))
+        if rule.source_id != mark.source_rule_id:
+            raise GameLifecycleError("Tracked-target reroll source drift.")
+        for clause in rule.clauses:
+            if clause.trigger is None or clause.trigger.kind is not RuleTriggerKind.DICE_ROLL:
+                continue
+            trigger = parameter_payload(clause.trigger.parameters)
+            if (
+                trigger.get("actor") == "model_in_this_models_unit"
+                and trigger.get("tracked_target_role") == mark.role.value
+                and trigger.get("tracked_target_owner") == mark.owner_scope.value
+                and (attack_kind, roll_type)
+                in catalog_rule_tracked_target_supported_attack_roll_pairs_for_clause(clause)
+            ):
+                return True
+    return False
 
 
 @dataclass(frozen=True, slots=True)
@@ -473,10 +530,18 @@ def _tracked_target_reselection_request(
             state=context.state,
             unit=unit,
         )
+        if expired_record.owner_scope is TrackedTargetOwnerScope.THIS_MODEL and (
+            unit.unit_instance_id != expired_record.source_unit_instance_id
+            or expired_record.source_model_instance_id not in current_model_ids
+        ):
+            continue
         if not current_model_ids:
             continue
         for record in index.records_for(TimingTriggerKind.AFTER_UNIT_DESTROYED):
-            if record.definition.source_id != expired_record.source_rule_id:
+            if (
+                record.definition.source_id != expired_record.source_rule_id
+                or record.definition.ability_id != expired_record.source_ability_id
+            ):
                 continue
             if not catalog_rule_record_source_matches_unit(
                 record=record,
@@ -509,11 +574,17 @@ def _reselection_request_for_clause(
     unit: UnitInstance,
     related_records: tuple[AbilityCatalogRecord, ...],
 ) -> DecisionRequest | None:
-    source_rules_unit_instance_id = rules_unit_view_by_id(
-        state=context.state,
+    from warhammer40k_core.engine.tracked_target_state import (
+        canonical_tracked_target_source_unit_id,
+    )
+
+    source_id = canonical_tracked_target_source_unit_id(
+        armies=tuple(context.state.army_definitions),
         unit_instance_id=unit.unit_instance_id,
-    ).unit_instance_id
-    if source_rules_unit_instance_id != expired_record.source_unit_instance_id:
+        model_instance_id=expired_record.source_model_instance_id,
+        owner_scope=expired_record.owner_scope,
+    )
+    if source_id != expired_record.source_unit_instance_id:
         raise GameLifecycleError("Tracked-target reselection source unit drift.")
     for effect_index, effect in enumerate(clause.effects):
         if effect.kind is not RuleEffectKind.SELECT_TRACKED_TARGET:

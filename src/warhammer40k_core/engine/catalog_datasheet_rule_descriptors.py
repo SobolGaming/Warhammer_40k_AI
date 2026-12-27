@@ -78,10 +78,17 @@ class CatalogInvulnerableSaveDescriptor:
     target_number: int
     target_kind: RuleTargetKind
 
+    requires_equipped_bearer: bool
+
+    @property
+    def requires_source_leading(self) -> bool:
+        return self.target_kind is RuleTargetKind.SELECTED_UNIT
+
 
 @dataclass(frozen=True, slots=True)
 class CatalogAllocatedAttackDamageModifierDescriptor:
     delta: int
+    target_kind: RuleTargetKind
 
 
 @dataclass(frozen=True, slots=True)
@@ -475,6 +482,91 @@ def faction_resource_refund_roll_descriptor_for_clause(
         roll_expression="D6",
         success_threshold=3,
     )
+
+
+@dataclass(frozen=True, slots=True)
+class CatalogProtectionDescriptor:
+    target: RuleTargetKind
+    threshold: int
+    psychic_only: bool
+    mortal_wounds: bool = False
+    requires_bearer: bool = False
+    fight_kill_threshold: int | None = None
+
+
+def catalog_protection_descriptor(clause: RuleClause) -> CatalogProtectionDescriptor | None:
+    """Recognize exact scope combinations, never an unrestricted subset of a grant."""
+    if (
+        not clause.is_supported
+        or clause.template_id != "phase17c:grant-ability"
+        or clause.trigger is not None
+        or clause.duration is not None
+        or clause.target is None
+        or clause.target.parameters
+        or len(clause.effects) != 1
+        or clause.effects[0].kind is not RuleEffectKind.GRANT_ABILITY
+    ):
+        return None
+    params = parameter_payload(clause.effects[0].parameters)
+    threshold = params.get("threshold")
+    if type(threshold) is not int or not 2 <= threshold <= 6:
+        return None
+    base = {"ability": "Feel No Pain", "threshold": threshold}
+    psychic = {**base, "attack_condition": "psychic_attack"}
+    target = clause.target.kind
+    if target is RuleTargetKind.SELECTED_UNIT:
+        if len(clause.conditions) != 1 or not _clause_has_leading_relationship(clause):
+            return None
+        replacement_key = "after_enemy_unit_destroyed_in_fight_until_battle_end"
+        replacement = params.get(replacement_key)
+        if (
+            type(replacement) is int
+            and 2 <= replacement <= 6
+            and params == {**base, replacement_key: replacement}
+        ):
+            return CatalogProtectionDescriptor(
+                target, threshold, psychic_only=False, fight_kill_threshold=replacement
+            )
+        if params in (base, psychic):
+            return CatalogProtectionDescriptor(target, threshold, psychic_only=params == psychic)
+    elif not clause.conditions:
+        if target is RuleTargetKind.THIS_MODEL and params == psychic:
+            return CatalogProtectionDescriptor(target, threshold, psychic_only=True)
+        if target is RuleTargetKind.THIS_MODEL and params == {**psychic, "mortal_wounds": True}:
+            return CatalogProtectionDescriptor(
+                target, threshold, psychic_only=True, mortal_wounds=True, requires_bearer=True
+            )
+        if target is RuleTargetKind.THIS_MODEL and params == base:
+            return CatalogProtectionDescriptor(
+                target, threshold, psychic_only=False, requires_bearer=True
+            )
+        requires_bearer = params.get("requires_bearer") is True
+        if requires_bearer:
+            if target is not RuleTargetKind.THIS_UNIT:
+                return None
+            base["requires_bearer"] = True
+            psychic["requires_bearer"] = True
+        if target in (RuleTargetKind.THIS_UNIT, RuleTargetKind.THIS_MODEL) and params == {
+            **base,
+            "attack_condition": "mortal_only",
+            "mortal_wounds": True,
+        }:
+            return CatalogProtectionDescriptor(
+                target,
+                threshold,
+                psychic_only=False,
+                mortal_wounds=True,
+                requires_bearer=requires_bearer,
+            )
+        if target is RuleTargetKind.THIS_UNIT and params == {**psychic, "mortal_wounds": True}:
+            return CatalogProtectionDescriptor(
+                target,
+                threshold,
+                psychic_only=True,
+                mortal_wounds=True,
+                requires_bearer=requires_bearer,
+            )
+    return None
 
 
 def _clause_has_leading_relationship(clause: RuleClause) -> bool:
@@ -1112,12 +1204,27 @@ def invulnerable_save_descriptor_for_clause(
         }
         or clause.trigger is not None
         or clause.target is None
-        or clause.target.kind not in {RuleTargetKind.THIS_MODEL, RuleTargetKind.THIS_UNIT}
         or clause.target.parameters
         or clause.duration is not None
-        or clause.conditions
         or len(clause.effects) != 1
     ):
+        return None
+    requires_bearer = False
+    if clause.target.kind is RuleTargetKind.SELECTED_UNIT:
+        if (
+            clause.template_id != CHARACTERISTIC_SET_TEMPLATE_ID
+            or len(clause.conditions) != 1
+            or clause.conditions[0].kind is not RuleConditionKind.TARGET_CONSTRAINT
+        ):
+            return None
+        condition = parameter_payload(clause.conditions[0].parameters)
+        requires_bearer = condition == {"relationship": "bearer_leading_unit"}
+        if not requires_bearer and condition != {"relationship": "this_model_leading_unit"}:
+            return None
+    elif clause.conditions or clause.target.kind not in {
+        RuleTargetKind.THIS_MODEL,
+        RuleTargetKind.THIS_UNIT,
+    }:
         return None
     effect = clause.effects[0]
     parameters = parameter_payload(effect.parameters)
@@ -1131,6 +1238,7 @@ def invulnerable_save_descriptor_for_clause(
     ):
         return None
     return CatalogInvulnerableSaveDescriptor(
+        requires_equipped_bearer=requires_bearer,
         target_number=value,
         target_kind=clause.target.kind,
     )
@@ -1151,7 +1259,7 @@ def allocated_attack_damage_modifier_descriptor_for_clause(
             "timing_window": "attack_allocated",
         }
         or clause.target is None
-        or clause.target.kind is not RuleTargetKind.THIS_MODEL
+        or clause.target.kind not in {RuleTargetKind.THIS_MODEL, RuleTargetKind.THIS_UNIT}
         or clause.target.parameters
         or clause.duration is not None
         or clause.conditions
@@ -1169,7 +1277,9 @@ def allocated_attack_damage_modifier_descriptor_for_clause(
         or delta >= 0
     ):
         return None
-    return CatalogAllocatedAttackDamageModifierDescriptor(delta=delta)
+    return CatalogAllocatedAttackDamageModifierDescriptor(
+        delta=delta, target_kind=clause.target.kind
+    )
 
 
 def passive_hit_reroll_descriptor_for_clause(

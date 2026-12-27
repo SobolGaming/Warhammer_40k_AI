@@ -1,4 +1,4 @@
-"""Consume attack rerolls gated by a surviving leader or nearest eligible target."""
+"""Consume attack rerolls gated by source, weapon and target."""
 
 from __future__ import annotations
 
@@ -8,11 +8,11 @@ from dataclasses import dataclass
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.dice import RerollComponentSelectionPolicy, RerollPermission
 from warhammer40k_core.core.range_profiles import RangeProfileKind
+from warhammer40k_core.engine.abilities import AbilitySourceKind
 from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
     CatalogDatasheetClauseSource,
     current_effect_target_model_ids,
     source_applies_to_rules_unit,
-    source_currently_leading_rules_unit,
 )
 from warhammer40k_core.engine.catalog_nested_attack_reroll_runtime import (
     target_is_closest_eligible,
@@ -22,7 +22,7 @@ from warhammer40k_core.engine.generic_rule_attack_conditions import (
     closest_attack_target_distance_inches,
 )
 from warhammer40k_core.engine.phase import BattlePhase
-from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+from warhammer40k_core.engine.rules_units import rules_unit_is_battle_shocked, rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
     AttackRerollPermissionBinding,
     AttackRerollPermissionContext,
@@ -45,6 +45,14 @@ class ScopedAttackReroll:
     unmodified_value: int | None = None
     closest_range_inches: float | None = None
     mandatory: bool = False
+    all_attacks: bool = False
+    weapon_profile_id: str | None = None
+    target_keywords: tuple[str, ...] = ()
+    exclude_keywords: bool = False
+    requires_spotted_target: bool = False
+    requires_closest_eligible: bool = False
+    requires_unshocked_melee_model: bool = False
+    unit_hit_source: AbilitySourceKind | None = None
 
 
 def scoped_attack_reroll(clause: RuleClause) -> ScopedAttackReroll | None:
@@ -68,9 +76,40 @@ def scoped_attack_reroll(clause: RuleClause) -> ScopedAttackReroll | None:
         return None
     gate = parameter_payload(condition.parameters)
     params = parameter_payload(effect.parameters)
+    if (
+        clause.target.kind is RuleTargetKind.THIS_MODEL
+        and gate == {"relationship": "this_model_unit_not_battle_shocked"}
+        and params == {"attack_kind": "melee", "mandatory": False, "roll_type": "hit"}
+        and params["mandatory"] is False
+    ):
+        return ScopedAttackReroll(roll_type="hit", requires_unshocked_melee_model=True)
+    if (
+        clause.target.kind is RuleTargetKind.THIS_UNIT
+        and gate == {"relationship": "this_model_leading_unit"}
+        and params.get("mandatory") is False
+        and params.get("attack_kind") == "any"
+        and set(params) == {"attack_kind", "mandatory", "roll_type"}
+        and isinstance(full_roll := params.get("roll_type"), str)
+        and full_roll in ("hit", "wound")
+    ):
+        return ScopedAttackReroll(roll_type=full_roll, all_attacks=True)
+    explicit = "mandatory" in params
     mandatory = params.pop("mandatory", False)
     roll = params.get("roll_type")
     value = params.get("reroll_unmodified_value")
+    if (
+        clause.target.kind is RuleTargetKind.THIS_UNIT
+        and gate == {"relationship": "attacking_unit_spotted_target"}
+        and explicit
+        and mandatory is False
+        and params == {"attack_kind": "any", "roll_type": "hit"}
+    ):
+        return ScopedAttackReroll(
+            roll_type="hit",
+            unit_hit_source=AbilitySourceKind.DATASHEET,
+            all_attacks=True,
+            requires_spotted_target=True,
+        )
     if (
         clause.target.kind is RuleTargetKind.THIS_UNIT
         and gate == {"relationship": "this_model_leading_unit"}
@@ -82,6 +121,106 @@ def scoped_attack_reroll(clause: RuleClause) -> ScopedAttackReroll | None:
         and params == {"attack_kind": "melee", "roll_type": roll, "reroll_unmodified_value": value}
     ):
         return ScopedAttackReroll(roll_type=roll, unmodified_value=value, mandatory=mandatory)
+
+    if (
+        clause.target.kind is RuleTargetKind.THIS_UNIT
+        and (gate, params.get("attack_kind"))
+        in (
+            ({"relationship": "wargear_bearer_unit"}, "any"),
+            ({"relationship": "wargear_bearer_unit"}, "ranged"),
+            ({"relationship": "attacking_unit"}, "ranged"),
+            ({"relationship": "attacking_unit_closest_eligible"}, "ranged"),
+        )
+        and mandatory is True
+        and type(value) is int
+        and value == 1
+        and roll == "hit"
+        and set(params) == {"attack_kind", "roll_type", "reroll_unmodified_value"}
+    ):
+        return ScopedAttackReroll(
+            roll_type="hit",
+            unmodified_value=value,
+            mandatory=True,
+            all_attacks=params["attack_kind"] == "any",
+            requires_closest_eligible=gate["relationship"] == "attacking_unit_closest_eligible",
+            unit_hit_source=AbilitySourceKind.WARGEAR
+            if gate["relationship"] == "wargear_bearer_unit"
+            else AbilitySourceKind.DATASHEET,
+        )
+
+    profile_id = gate.get("weapon_profile_id")
+    keywords = gate.get("required_keywords")
+    mode = gate.get("keyword_match")
+    if (
+        clause.target.kind is RuleTargetKind.THIS_UNIT
+        and isinstance(profile_id, str)
+        and profile_id.strip()
+        and isinstance(keywords, tuple)
+        and keywords
+        and mode in ("any", "none")
+        and set(gate) == {"weapon_profile_id", "required_keywords", "keyword_match"}
+        and mandatory is True
+        and type(value) is int
+        and value == 1
+        and params == {"attack_kind": "ranged", "roll_type": "wound", "reroll_unmodified_value": 1}
+    ):
+        return ScopedAttackReroll(
+            roll_type="wound",
+            unmodified_value=value,
+            mandatory=True,
+            weapon_profile_id=profile_id,
+            target_keywords=keywords,
+            exclude_keywords=mode == "none",
+        )
+
+    if (
+        clause.target.kind is RuleTargetKind.THIS_MODEL
+        and explicit
+        and mandatory is False
+        and roll == "hit"
+        and set(params) == {"attack_kind", "roll_type"}
+        and isinstance(keywords, tuple)
+        and gate
+        == {"gate_subject": "attack_target", "keyword_match": "any", "required_keywords": keywords}
+        and (params["attack_kind"], keywords)
+        in (
+            ("any", ("CHARACTER",)),
+            ("any", ("FLY",)),
+            ("ranged", ("FLY",)),
+            ("ranged", ("TITANIC", "TOWERING")),
+        )
+    ):
+        return ScopedAttackReroll(
+            roll_type="hit", target_keywords=keywords, all_attacks=params["attack_kind"] == "any"
+        )
+    if (
+        clause.target.kind is RuleTargetKind.THIS_UNIT
+        and explicit
+        and gate
+        == {
+            "gate_subject": "attack_target",
+            "keyword_match": "any",
+            "required_keywords": ("MONSTER", "VEHICLE"),
+        }
+    ):
+        if mandatory is False and params == {"attack_kind": "any", "roll_type": "wound"}:
+            return ScopedAttackReroll(
+                roll_type="wound", target_keywords=("MONSTER", "VEHICLE"), all_attacks=True
+            )
+        if (
+            mandatory is True
+            and type(value) is int
+            and value == 1
+            and isinstance(roll, str)
+            and roll in ("hit", "wound")
+            and params == {"attack_kind": "ranged", "roll_type": roll, "reroll_unmodified_value": 1}
+        ):
+            return ScopedAttackReroll(
+                roll_type=roll,
+                mandatory=True,
+                unmodified_value=1,
+                target_keywords=("MONSTER", "VEHICLE"),
+            )
 
     distance = gate.get("maximum_distance_inches")
     if (
@@ -135,7 +274,53 @@ def scoped_attack_reroll_handler(
             not in current_effect_target_model_ids(state=context.state, source=source)
         ):
             return None
-        if descriptor.closest_range_inches is not None:
+        if descriptor.requires_unshocked_melee_model:
+            if not is_melee_attack_reroll(context) or rules_unit_is_battle_shocked(
+                state=context.state, unit_instance_id=source.unit.unit_instance_id
+            ):
+                return None
+        elif descriptor.unit_hit_source is not None or descriptor.target_keywords:
+            if (
+                descriptor.unit_hit_source is not None
+                and source.record.source_kind is not descriptor.unit_hit_source
+            ):
+                return None
+            weapon = context.weapon_profile
+            if weapon is None:
+                return None
+            if context.source_phase is BattlePhase.SHOOTING:
+                if weapon.range_profile.kind is not RangeProfileKind.DISTANCE:
+                    return None
+            elif not (descriptor.all_attacks and is_melee_attack_reroll(context)):
+                return None
+            if descriptor.requires_spotted_target:
+                from warhammer40k_core.engine.faction_content.attack_target_status import (
+                    attack_target_is_spotted,
+                )
+
+                if not attack_target_is_spotted(context):
+                    return None
+            if descriptor.requires_closest_eligible and (
+                context.shooting_type is None
+                or army_catalog is None
+                or not target_is_closest_eligible(context, restrictions, army_catalog)
+            ):
+                return None
+            if descriptor.target_keywords:
+                if (
+                    descriptor.weapon_profile_id is not None
+                    and weapon.profile_id != descriptor.weapon_profile_id
+                ):
+                    return None
+                target = rules_unit_view_by_id(
+                    state=context.state, unit_instance_id=context.target_unit_instance_id
+                )
+                matched = not set(descriptor.target_keywords).isdisjoint(
+                    (*target.keywords, *target.faction_keywords)
+                )
+                if matched == descriptor.exclude_keywords:
+                    return None
+        elif descriptor.closest_range_inches is not None:
             if (
                 context.weapon_profile is None
                 or context.weapon_profile.range_profile.kind is not RangeProfileKind.DISTANCE
@@ -152,16 +337,16 @@ def scoped_attack_reroll_handler(
             ):
                 return None
         else:
-            view = rules_unit_view_by_id(
-                state=context.state, unit_instance_id=context.attacking_unit_instance_id
-            )
-            if (
-                not is_melee_attack_reroll(context)
-                or not source_currently_leading_rules_unit(
-                    source=source, context_unit_id=view.unit_instance_id, state=context.state
-                )
-                or not any(component.role == "bodyguard" for component in view.living_components)
+            # Rule 19.04 preserves a starting Leader/Support's own grant after
+            # Bodyguard loss. Source lifetime and living recipients are checked above.
+            if not context.state.unit_started_battle_as_attached_leader_or_support(
+                source.unit.unit_instance_id
             ):
+                return None
+            if descriptor.all_attacks:
+                if context.source_phase not in {BattlePhase.SHOOTING, BattlePhase.FIGHT}:
+                    return None
+            elif not is_melee_attack_reroll(context):
                 return None
 
         payload: dict[str, JsonValue] = {

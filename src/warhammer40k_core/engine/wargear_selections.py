@@ -161,16 +161,29 @@ class WargearSelection:
             raise ListValidationError(
                 "WargearSelection bearer assignments must cover every selected wargear ID."
             )
+        object.__setattr__(self, "bearer_assignments", assignments)
         assignment_count = sum(assignment.selection_count for assignment in assignments)
         if (
             assignments
             and self.selection_count is not None
             and assignment_count != self.selection_count
+            and self.shared_bearer_count() != self.selection_count
         ):
             raise ListValidationError(
                 "WargearSelection bearer assignment count must match selection_count."
             )
-        object.__setattr__(self, "bearer_assignments", assignments)
+
+    def shared_bearer_count(self) -> int | None:
+        """A candidate bundled count; only the option can authorize grouping."""
+        if not self.bearer_assignments:
+            return None
+        by_gear: dict[str, dict[int, int]] = {}
+        for mark in self.bearer_assignments:
+            by_gear.setdefault(mark.wargear_id, {})[mark.model_ordinal] = mark.selection_count
+        first = next(iter(by_gear.values()))
+        if any(other != first for other in by_gear.values()):
+            return None
+        return sum(first.values())
 
     @property
     def resolved_selection_count(self) -> int:

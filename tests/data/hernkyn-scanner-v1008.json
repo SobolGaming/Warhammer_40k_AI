@@ -1,0 +1,73 @@
+{
+  "ability": "Each time a model in the bearer’s unit makes a ranged attack, re‑roll a Hit roll of 1.",
+  "gear": {
+    "name": "panspectral scanner",
+    "source_ids": [
+      "40k-app:v1008:29cafbddb94aa0338316f795a68cf55c1a345cd5bd5a104666167632cd767148"
+    ],
+    "wargear_id": "draft-gear:799cd628a08bb4506fd7e28e0aca662ab203e51f6574075d4a9de7f2d6e4601f",
+    "weapon_profiles": []
+  },
+  "option": {
+    "allowed_wargear_ids": [
+      "draft-gear:799cd628a08bb4506fd7e28e0aca662ab203e51f6574075d4a9de7f2d6e4601f"
+    ],
+    "conditions": [
+      {
+        "kind": "model_not_equipped_with",
+        "wargear_ids": [
+          "draft-gear:21909fcd2bf5be33be734a97425f5a73bd8e0a86257ae1cdbfaf779450d048ab",
+          "draft-gear:3342cd179c00ea4fbd8bc09a40c04b8c2367eca548d8852bfe536e25d0ef01de",
+          "draft-gear:9670b5b69f6ef825bd108c29a1671aad98fe627a53e812be87b1982a5ad42376",
+          "draft-gear:d125ac445bb69fe149ee7d40eb01bb324a17fe37c48d349df7b42046f23fbfe3"
+        ]
+      }
+    ],
+    "default_wargear_ids": [],
+    "effects": [
+      {
+        "kind": "add_wargear",
+        "model_count": 1,
+        "wargear_count": 1,
+        "wargear_id": "draft-gear:799cd628a08bb4506fd7e28e0aca662ab203e51f6574075d4a9de7f2d6e4601f"
+      }
+    ],
+    "max_selections": 1,
+    "min_selections": 0,
+    "model_profile_id": "draft-model:94907f9426d7f0ffac0cac23621af235c605fa88c021fe9e625365d4ac2e7b7c",
+    "option_id": "draft-option:09f03b4777c4708dade9961bef399e628b86ef5e417f6d5e157bcc05cf4ae468",
+    "selection_limit": {
+      "max_group_selections": 1,
+      "max_group_selections_per_increment": 1,
+      "max_option_selections_per_increment": 1,
+      "models_per_increment": 1,
+      "selection_group_id": "draft-group:5cd5bfd7709497bda4b5d4b4898d13803f7e8450b5e26ccac4ccbe57faf1dff8"
+    },
+    "source_ids": [
+      "40k-app:v1008:ce879ccdc67ff91ae26126c6f075abb6f20c01c3837f43b45c23215f66653026"
+    ]
+  },
+  "source": {
+    "batch_filename": "warhammer-v1008-card-batch20-20261222.json",
+    "capture_timestamp": "2026-12-23T02:42:23.132Z",
+    "card_index": 10,
+    "raw_main_sha256": "d0f0340a6f4bb2d7569b43b07547667e9518485f460d71b5b01c7f7ba421ec96"
+  },
+  "spans": [
+    [
+      127,
+      128,
+      "7e1dd1d61ba282c31f7d4ff144ce53b0e8e32fa86a736caaed4dbac41154ea59"
+    ],
+    [
+      131,
+      132,
+      "57798fc739e1adf7d1ccc387fe7ce10d569b2a4dda1868a639c71ec336c2a588"
+    ],
+    [
+      136,
+      138,
+      "a5335357c4ded371a3117e79812aae5f6fece37e745f2f6d08c3d7194e2be785"
+    ]
+  ]
+}

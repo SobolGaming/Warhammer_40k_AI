@@ -28,6 +28,7 @@ from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue
 from warhammer40k_core.engine.model_ownership_history import (
     catalog_ids_before,
     component_model_history,
+    historical_starting_wounds_by_model_id,
     pruned_ids,
 )
 from warhammer40k_core.engine.mortal_wound_application_authority import (
@@ -209,7 +210,7 @@ def physical_model_authority_before_event(
     if not initial_model_ids <= current_model_ids:
         raise GameLifecycleError("Physical event-bound initial model inventory drifted.")
     model_ids_by_rules_unit_id = _model_ids_by_rules_unit_id(state=state)
-    starting_wounds_by_model_id = _starting_wounds_by_model_id(state=state)
+    starting_wounds_by_model_id = historical_starting_wounds_by_model_id(state=state)
     destruction_by_id = _primary_unit_destruction_by_id(state=state)
     departure_by_id = _primary_battlefield_departure_by_id(state=state)
     no_trigger_destroyed_departure_ids = _no_trigger_destroyed_departure_ids(state=state)
@@ -510,7 +511,7 @@ def validate_primary_mission_boundary_physical_authority(
     current_model_ids = frozenset(current)
     initial_model_ids = _initial_model_ids(state=state)
     model_ids_by_rules_unit_id = _model_ids_by_rules_unit_id(state=state)
-    starting_wounds_by_model_id = _starting_wounds_by_model_id(state=state)
+    starting_wounds_by_model_id = historical_starting_wounds_by_model_id(state=state)
     destruction_by_id = _primary_unit_destruction_by_id(state=state)
     departure_by_id = _primary_battlefield_departure_by_id(state=state)
     no_trigger_destroyed_departure_ids = _no_trigger_destroyed_departure_ids(state=state)
@@ -1314,25 +1315,6 @@ def _current_authority_by_model(*, state: GameState) -> dict[str, _PhysicalAutho
                     wounds_remaining=model.current_wounds,
                 )
     return current
-
-
-def _starting_wounds_by_model_id(*, state: GameState) -> dict[str, int]:
-    values = {
-        model.model_instance_id: model.initial_wounds
-        for army in state.army_definitions
-        for unit in army.units
-        for model in unit.own_models
-    }
-    if len(values) != sum(
-        len(unit.own_models) for army in state.army_definitions for unit in army.units
-    ):
-        raise GameLifecycleError("Primary mission physical model inventory is duplicated.")
-    for _, model in state.catalog_predecessors:
-        mid, wounds = model.model_instance_id, model.initial_wounds
-        if mid in values:
-            raise GameLifecycleError("Pruned physical identity still present.")
-        values[mid] = wounds
-    return values
 
 
 def _model_ids_by_rules_unit_id(*, state: GameState) -> dict[str, tuple[str, ...]]:

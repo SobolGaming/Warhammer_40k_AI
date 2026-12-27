@@ -1915,7 +1915,7 @@ def append_common_reserve_placement_violations(
                     )
                 )
         for enemy_model in enemy_models:
-            if model.base_distance_to(enemy_model) <= enemy_distance_inches:
+            if model.rules_horizontal_distance_to(enemy_model) <= enemy_distance_inches:
                 violations.append(
                     ReservePlacementViolation(
                         violation_code=ReservePlacementViolationCode.RESERVE_ENEMY_DISTANCE,

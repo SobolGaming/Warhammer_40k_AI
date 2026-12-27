@@ -1217,6 +1217,13 @@ def _active_self_mortal_wound_continuation_count(
         SELECTED_TO_FIGHT_SELF_MORTAL_WOUNDS_SOURCE_KIND,
     )
 
+    if authority.destruction_evidence is not None:
+        return sum(
+            c.cause_kind is ModelDestructionCauseKind.MORTAL_WOUND
+            and c.producer_id == authority.application_id
+            and not c.source_authority_finalized
+            for c in state.model_destruction_cause_authorities
+        )
     source_context = authority.source_context
     if not isinstance(source_context, dict) or source_context.get("source_kind") != (
         SELECTED_TO_FIGHT_SELF_MORTAL_WOUNDS_SOURCE_KIND

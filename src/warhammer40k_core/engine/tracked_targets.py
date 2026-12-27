@@ -604,6 +604,8 @@ def tracked_target_reroll_permission_contexts_for_unit(
     attack_kind: str | None,
     target_unit_instance_id: str | None,
 ) -> tuple[SourceBackedRerollPermissionContext, ...]:
+    from warhammer40k_core.engine.catalog_tracked_target_runtime import model_mark_allows_attacker
+
     requested_player = _validate_identifier("player_id", player_id)
     requested_unit = _validate_identifier("unit_instance_id", unit_instance_id)
     requested_model = _validate_optional_identifier("model_instance_id", model_instance_id)
@@ -625,12 +627,6 @@ def tracked_target_reroll_permission_contexts_for_unit(
             continue
         if record.owner_player_id != requested_player:
             continue
-        if record.source_unit_instance_id != requested_unit:
-            continue
-        if record.owner_scope is TrackedTargetOwnerScope.THIS_MODEL and (
-            requested_model is None or record.source_model_instance_id != requested_model
-        ):
-            continue
         if record.target_unit_instance_id != requested_target:
             continue
         if requested_attack_kind is None:
@@ -640,6 +636,18 @@ def tracked_target_reroll_permission_contexts_for_unit(
         ):
             continue
         if requested_timing != requested_roll_type:
+            continue
+        if record.owner_scope is TrackedTargetOwnerScope.THIS_MODEL:
+            if not model_mark_allows_attacker(
+                state=state,
+                mark=record,
+                unit_id=requested_unit,
+                model_id=requested_model,
+                attack_kind=requested_attack_kind,
+                roll_type=requested_roll_type,
+            ):
+                continue
+        elif record.source_unit_instance_id != requested_unit:
             continue
         supported_attack_roll_pairs = record.supported_attack_roll_pairs
         permission = RerollPermission(

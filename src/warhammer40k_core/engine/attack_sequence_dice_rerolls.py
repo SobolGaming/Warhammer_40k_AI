@@ -648,6 +648,60 @@ def _request_source_backed_hit_reroll_if_available(
     weapon_profile: WeaponProfile | None = None,
     shooting_type: ShootingType | None = None,
 ) -> LifecycleStatus | None:
+    request = build_source_backed_hit_reroll_request(
+        state=state,
+        decisions=decisions,
+        roll_state=roll_state,
+        attacking_unit_instance_id=attacking_unit_instance_id,
+        attacker_model_instance_id=attacker_model_instance_id,
+        target_unit_instance_id=target_unit_instance_id,
+        attack_context_id=attack_context_id,
+        source_phase=source_phase,
+        weapon_profile_id=weapon_profile_id,
+        runtime_modifier_registry=runtime_modifier_registry,
+        weapon_profile=weapon_profile,
+        shooting_type=shooting_type,
+    )
+    if request is None:
+        return None
+    if roll_state is None:
+        raise GameLifecycleError("Hit reroll request lost its dice state.")
+    actor_id = request.actor_id
+    decisions.request_decision(request)
+    return LifecycleStatus.waiting_for_decision(
+        stage=state.stage,
+        decision_request=request,
+        payload={
+            "phase": source_phase.value,
+            "phase_body_status": "attack_hit_source_backed_reroll_pending",
+            "battle_round": state.battle_round,
+            "active_player_id": state.active_player_id,
+            "player_id": actor_id,
+            "roll_id": roll_state.original_result.roll_id,
+            "roll_type": roll_state.original_result.spec.roll_type,
+            "affected_unit_instance_id": attacking_unit_instance_id,
+            "attack_context_id": attack_context_id,
+            "pending_request_id": request.request_id,
+        },
+    )
+
+
+def build_source_backed_hit_reroll_request(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    roll_state: DiceRollState | None,
+    attacking_unit_instance_id: str,
+    attacker_model_instance_id: str | None = None,
+    target_unit_instance_id: str | None = None,
+    attack_context_id: str,
+    source_phase: BattlePhase,
+    weapon_profile_id: str,
+    runtime_modifier_registry: RuntimeModifierRegistry | None = None,
+    weapon_profile: WeaponProfile | None = None,
+    shooting_type: ShootingType | None = None,
+    request_id: str | None = None,
+) -> DecisionRequest | None:
     if roll_state is None:
         return None
     if source_phase not in {BattlePhase.SHOOTING, BattlePhase.FIGHT}:
@@ -693,9 +747,9 @@ def _request_source_backed_hit_reroll_if_available(
     ):
         return None
     manager = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log)
-    request = manager.build_reroll_request(
+    return manager.build_reroll_request(
         roll_state,
-        request_id=state.next_decision_request_id(),
+        request_id=state.next_decision_request_id() if request_id is None else request_id,
         actor_id=actor_id,
         permission=permission,
         extra_payload={
@@ -710,23 +764,6 @@ def _request_source_backed_hit_reroll_if_available(
                 "hit_roll_state": validate_json_value(roll_state.to_payload()),
                 "source_payload": validate_json_value(permission_context.source_payload),
             },
-        },
-    )
-    decisions.request_decision(request)
-    return LifecycleStatus.waiting_for_decision(
-        stage=state.stage,
-        decision_request=request,
-        payload={
-            "phase": source_phase.value,
-            "phase_body_status": "attack_hit_source_backed_reroll_pending",
-            "battle_round": state.battle_round,
-            "active_player_id": state.active_player_id,
-            "player_id": actor_id,
-            "roll_id": roll_state.original_result.roll_id,
-            "roll_type": roll_state.original_result.spec.roll_type,
-            "affected_unit_instance_id": attacking_unit_instance_id,
-            "attack_context_id": attack_context_id,
-            "pending_request_id": request.request_id,
         },
     )
 
@@ -1203,6 +1240,8 @@ def build_source_backed_wound_reroll_request(
         source_phase=source_phase,
         attack_kind=_source_backed_attack_kind_for_phase(source_phase),
         roll_type=roll_state.original_result.spec.roll_type,
+        weapon_profile=pool.weapon_profile,
+        shooting_type=pool.shooting_type,
         registry=_runtime_modifier_registry(runtime_modifier_registry),
     )
     permission_contexts += intrinsic_wound_reroll_contexts(

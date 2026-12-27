@@ -1,5 +1,6 @@
 """Admission through the registered mission, geometry and faction boundaries."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -73,6 +74,43 @@ def test_standard_graph_resolves_all_reviewed_layouts() -> None:
 
 
 def test_december_closed_source_and_scoring() -> None:
+    from tests.support import reactive_stock, sticky_stock, weapon_grant_stock
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import target_profile_v1008
+
+    primary = prices.source_package()
+    assert prices.roster_prices("chaos-daemons") is primary
+    supplemental = prices.roster_prices("genestealer-cults")
+    assert replace(supplemental, factions=primary.factions) == primary
+    assert not {f.faction_id for f in supplemental.factions}.intersection(
+        f.faction_id for f in primary.factions
+    )
+    reviewed = (
+        target_profile_v1008.stock_control()[2],
+        reactive_stock.stock_control()[2],
+        sticky_stock.stock_control()[2],
+        weapon_grant_stock.stock_control()[2],
+    )
+    for source in reviewed:
+        assert replace(source, factions=primary.factions) == primary
+    assert {f.faction_id for f in supplemental.factions} == {
+        f.faction_id for source in reviewed for f in source.factions
+    }
+    for faction in supplemental.factions:
+        originals = [
+            f for source in reviewed for f in source.factions if f.faction_id == faction.faction_id
+        ]
+        assert faction.raw_name == originals[0].raw_name
+        for original in originals:
+            assert (original.source_id, original.url_path) == (faction.source_id, faction.url_path)
+            if original.raw_name != faction.raw_name:
+                assert (faction.faction_id, faction.raw_name, original.raw_name) == (
+                    "leagues-of-votann",
+                    "Leagues of Votann",
+                    "Leagues Of Votann",
+                )
+        assert set(faction.units) == {u for f in originals for u in f.units}
+        assert set(faction.detachments) == {d for f in originals for d in f.detachments}
+
     package = prices.faction_package()
     assert len(package.source_evidence_catalog.records) == 112
     assert (

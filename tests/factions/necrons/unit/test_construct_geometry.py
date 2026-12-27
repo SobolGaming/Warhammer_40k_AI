@@ -2,6 +2,7 @@
 
 import json
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -9,6 +10,7 @@ from warhammer40k_core.core.model_geometry_catalog import (
     GeometryReviewStatus,
     ModelGeometryCatalogRecord,
 )
+from warhammer40k_core.engine.large_model_setup import deployment_body_containment
 from warhammer40k_core.geometry.base import CircularBase
 from warhammer40k_core.geometry.model_geometry import ModelGeometry
 from warhammer40k_core.geometry.physical_model import models_overlap_physically, physical_top
@@ -70,6 +72,15 @@ def test_raised_frame(
     if slug == "tesseract-vault":
         assert not models_overlap_physically(body, marker(100, 100, 100))
         assert models_overlap_physically(body, marker(0, 120, 100))
+        # Crossed arms project 125 mm aligned and only 171/sqrt(2) mm diagonally.
+        # The support clears in both poses. The provisional hull fits after rotation.
+        for angle, clears in ((45, True), (0, False)):
+            pose = Pose.at(122 / 25.4, 10, facing_degrees=angle)
+            placed = replace(body, pose=pose)
+            assert deployment_body_containment(
+                model=placed, zones=(), width=20, depth=20, unrestricted_zone=True
+            ) == (True, clears)
+            assert placed.pose == pose
 
 
 def test_unknown_construct_has_no_geometry_default() -> None:

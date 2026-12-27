@@ -215,10 +215,11 @@ def _apply_fall_back_result(
     battlefield_state = state.battlefield_state
     if battlefield_state is None:
         raise GameLifecycleError("Fall Back requires battlefield_state.")
-    removal_ids = set(fall_back_result.witness.model_ids()).intersection(
-        battlefield_state.removed_model_ids
+    retained = scenario.present_destroyed_model_ids
+    casualty_ids = set(fall_back_result.witness.model_ids()).intersection(
+        (*battlefield_state.removed_model_ids, *retained)
     )
-    prior_outcome_ids = tuple(sorted(removal_ids.difference(destroyed_model_ids)))
+    prior_outcome_ids = tuple(sorted(casualty_ids.difference(destroyed_model_ids)))
     prior_outcome_payload: dict[str, JsonValue] = {}
     if prior_outcome_ids:
         from warhammer40k_core.engine.phases.movement_escape_mortals import (
@@ -249,8 +250,42 @@ def _apply_fall_back_result(
             placement=surviving_placement,
             rules_unit_instance_id=movement_unit_id,
         )
-        if not survivor_coherency_result.is_coherent:
-            violation_code = "unit_coherency_broken"
+        violation_code = None if survivor_coherency_result.is_coherent else "unit_coherency_broken"
+        if set(retained).intersection(casualty_ids):
+            from warhammer40k_core.engine.phases.movement_escape_mortals import (
+                retained_escape_path_blocked,
+            )
+
+            if retained_escape_path_blocked(
+                state=state,
+                decisions=decisions,
+                movement_proposal_request_id=movement_proposal_request_id,
+                ruleset_descriptor=ruleset_descriptor,
+                resolution=fall_back_result,
+                casualty_ids=casualty_ids,
+                ability_index=ability_index,
+                runtime_modifier_registry=runtime_modifier_registry,
+            ):
+                violation_code = "retained_model_blocks_path"
+        if violation_code is not None:
+            message = (
+                "Fall Back surviving endpoint violates unit coherency."
+                if violation_code == "unit_coherency_broken"
+                else "A retained casualty blocks the surviving Fall Back path."
+            )
+            if prior_outcome_ids and mortal_wound_application is None:
+                from warhammer40k_core.engine.phases.movement_escape_mortals import (
+                    reject_forced_survivor_path,
+                )
+
+                return reject_forced_survivor_path(
+                    state=state,
+                    decisions=decisions,
+                    movement_proposal_request_id=movement_proposal_request_id,
+                    resolution=fall_back_result,
+                    violation_code=violation_code,
+                    message=message,
+                )
             invalid_payload = _movement_action_invalid_payload(
                 state=state,
                 active_player_id=active_player_id,
@@ -286,7 +321,7 @@ def _apply_fall_back_result(
                 )
             return LifecycleStatus.invalid(
                 stage=GameLifecycleStage.BATTLE,
-                message="Fall Back surviving endpoint violates unit coherency.",
+                message=message,
                 payload={
                     "phase": BattlePhase.MOVEMENT.value,
                     "phase_body_status": "movement_action_invalid",
@@ -324,15 +359,21 @@ def _apply_fall_back_result(
             unit_placement=engagement_placement,
             ruleset_descriptor=ruleset_descriptor,
         )
-    attempted = surviving_placement
-    if attempted is None:
-        updated_battlefield = battlefield_state
-    elif isinstance(attempted, UnitPlacement):
-        updated_battlefield = battlefield_state.with_unit_placement(attempted)
-    else:
-        updated_battlefield = battlefield_state
-        for component in attempted.component_unit_placements:
-            updated_battlefield = updated_battlefield.with_unit_placement(component)
+    updated_battlefield = battlefield_state
+    if surviving_placement is not None:
+        from warhammer40k_core.engine.phases.movement_rules_units import (
+            component_with_retained_models,
+        )
+
+        components = (
+            (surviving_placement,)
+            if isinstance(surviving_placement, UnitPlacement)
+            else surviving_placement.component_unit_placements
+        )
+        for component in components:
+            updated_battlefield = updated_battlefield.with_unit_placement(
+                component_with_retained_models(scenario=scenario, component=component)
+            )
     state.replace_battlefield_state(updated_battlefield)
     if destroyed_model_ids and mortal_wound_application is None:
         destruction_source_id = _payload_string(
@@ -598,11 +639,16 @@ def _request_embark_after_move_or_complete_activation(
         "desperate_escape_mortal_application_id" in movement_payload
         or "prior_battle_shock_casualty_ids" in movement_payload
     ):
-        surviving_paths = tuple(
-            path
-            for path in witness.model_paths
-            if battlefield_state.model_placement_or_none(path[0]) is not None
+        # A retained casualty still has a pose. A stationary survivor has no
+        # displacement. Use the casualties established before this move.
+        destroyed = _payload_json_array(movement_payload, key="destroyed_model_ids")
+        prior = (
+            _payload_json_array(movement_payload, key="prior_battle_shock_casualty_ids")
+            if "prior_battle_shock_casualty_ids" in movement_payload
+            else []
         )
+        casualties = set(_validate_identifier_tuple("Fall Back casualties", (*destroyed, *prior)))
+        surviving_paths = tuple(path for path in witness.model_paths if path[0] not in casualties)
         witness = PathWitness.for_paths(surviving_paths) if surviving_paths else None
         movements = movement_payload.get("model_movements")
         if not isinstance(movements, list):
@@ -613,8 +659,7 @@ def _request_embark_after_move_or_complete_activation(
                 item
                 for item in movements
                 if isinstance(item, dict)
-                and battlefield_state.model_placement_or_none(cast(str, item["model_instance_id"]))
-                is not None
+                and _payload_string(item, key="model_instance_id") not in casualties
             ],
         }
     if fall_back_applied_event_id is not None:

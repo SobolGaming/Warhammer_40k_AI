@@ -28,6 +28,8 @@ def feel_no_pain_source_applies_to_attack(
         )
     if source.attack_condition is None:
         return True
+    if source.attack_condition is FeelNoPainAttackCondition.MORTAL_ONLY:
+        return False
     if source.attack_condition is FeelNoPainAttackCondition.PSYCHIC_ATTACK:
         return is_psychic_attack
     raise GameLifecycleError("Unsupported Feel No Pain attack condition.")

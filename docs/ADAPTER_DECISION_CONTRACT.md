@@ -1275,6 +1275,12 @@ avoid enemy models. These models skip the mode's hazard, but a separate rule can
 their rolls. The engine computes this field from the accepted PathWitness and start engagement.
 When casualties require a corrected survivor path, the engine retains completed rolls and damage.
 Each surviving model whose corrected path creates a new hazard rolls once before movement.
+Only living survivors move. A casualty retained for a reaction remains at its original base.
+If it blocks the submitted path, the engine records `retained_model_blocks_path` and requests
+a corrected witness. The retry context key `desperate_escape_completed_packet_id` identifies
+the completed hazard application or, when a forced test caused the casualty without a hazard
+application, the forced Battle-shock test result. The engine validates the link to the original
+movement action, casualty, rejected proposal and recorded decisions.
 
 The engine resolves any Hazard Roll casualties, applies the grouped `PathWitness` transition, and
 then checks the unit's authoritative Battle-shock state. If at least one model survives and the
@@ -2531,16 +2537,22 @@ the rolled maximum. Those flags and IDs are validated as part of the serialized
 `submit_healing_revival_placement` requests and must not apply the wound or
 revival result locally.
 
-The July 22, 2026 Chaos Daemons `Daemonic Manifestation` candidate provider
-uses this existing healing contract for its successful Battleline branch. The
-engine rolls D3, excludes destroyed CHARACTER component models, binds the
-remaining destroyed-model IDs, optional-finish permission, and the owning
-player in `source_context`, and then emits the ordinary model-selection and
-placement requests until the player finishes or D3 models have been returned.
-The candidate remains opt-in until the July source
-promotion; the default June provider continues to emit its typed unsupported
-diagnostic. No July-specific adapter option, proposal kind, or mutation path is
-introduced.
+The Chaos Daemons `Daemonic Manifestation` revival provider uses this same
+contract. A successful Battle-shock test in the Shadow of Chaos produces one
+D3. A Battleline unit can return up to that many destroyed non-Character models
+instead of healing a single wounded model. Capacity is measured at activation,
+after any intervening model replacements. When a return is legal, the engine
+binds the owner, destroyed IDs and optional finish in the revival effect.
+If wounded models are also eligible, the first `select_healing_model` request
+includes their physical IDs in `source_context.alternative_heal_model_ids`.
+Its request-level `selection_kind` and `legal_model_ids` describe the revival
+branch. Each emitted option carries its own `selection_kind` and corresponding
+legal IDs. The owner may choose `heal_wound`, `revive_model` or `finish`.
+The first heal locks the remaining amount to that model. The first return
+commits to returning models, subject to placement and the existing finish
+option. Neither branch rolls again. Only the selected return can open
+`submit_healing_revival_placement` for its physical component. The earlier
+June provider retains its unsupported diagnostic for Battleline returns.
 
 Order 56 / contract 26 defines the nested finite `select_weapon_ability_instance`
 request for **every duplicated weapon family** in Shooting and Fight Select
@@ -4263,7 +4275,10 @@ Accepted selections create a replay-safe `TrackedTargetRecord`. Replacement
 selections expire the previous active record for the same source/unit/model
 scope/role and record the replacement target. Attack-sequence rerolls are exposed
 only through the existing source-backed reroll decision path after the engine
-confirms the attacking model or unit matches the tracked-target owner scope and
+confirms the attacker is eligible under the source clause. A model-owned mark
+stays with its physical owner across replacement. Other models in its current
+unit may use it only when the reroll clause includes them and the source is
+active. In every case,
 the exact `(attack_kind, roll_type)` pair and target unit match the active
 tracked-target record.
 

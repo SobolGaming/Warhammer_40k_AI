@@ -31,6 +31,7 @@ from warhammer40k_core.engine.structured_wargear_validation import (
     validate_replace_wargear_effect_count,
 )
 from warhammer40k_core.engine.wargear_bearer_assignment_validation import (
+    option_selection_count,
     validate_wargear_bearer_assignments,
 )
 from warhammer40k_core.engine.wargear_selections import (
@@ -896,6 +897,23 @@ def resolve_wargear_selections(
                 wargear_ids=option.default_wargear_ids,
             )
         _validate_wargear_selection_against_option(selection, option)
+        # Physical copy counts come from the catalog, never a caller-modified grant.
+        if (
+            selection.wargear_ids
+            and any(
+                effect.kind
+                in (
+                    WargearOptionEffectKind.ADD_WARGEAR,
+                    WargearOptionEffectKind.ADD_WARGEAR_IF_SELECTED,
+                )
+                for effect in option.effects
+            )
+            and option
+            not in _catalog_datasheet_by_id(catalog, datasheet.datasheet_id).wargear_options
+        ):
+            raise ListValidationError(
+                "Catalog mismatch for structured wargear option effect count."
+            )
         for wargear_id in selection.wargear_ids:
             _catalog_wargear_by_id(catalog, wargear_id)
         resolved.append(selection)
@@ -1097,7 +1115,7 @@ def _validate_wargear_selection_against_option(
         raise ListValidationError("WargearSelection does not satisfy minimum selections.")
     if selected_count > option.max_selections:
         raise ListValidationError("WargearSelection exceeds maximum selections.")
-    if selection.resolved_selection_count > 1 and option.selection_limit is None:
+    if option_selection_count(selection, option) > 1 and option.selection_limit is None:
         raise ListValidationError(
             "WargearSelection selection_count exceeds an unscaled option limit."
         )
@@ -1161,13 +1179,11 @@ def _validate_wargear_option_semantics(
                     "WargearSelection violates a structured wargear option condition."
                 )
         for effect in option.effects:
-            if effect.kind is WargearOptionEffectKind.ADD_WARGEAR:
+            if effect.kind in {
+                WargearOptionEffectKind.ADD_WARGEAR,
+                WargearOptionEffectKind.ADD_WARGEAR_IF_SELECTED,
+            }:
                 _validate_add_wargear_effect_count(selection=selection, effect=effect)
-            elif effect.kind is WargearOptionEffectKind.ADD_WARGEAR_IF_SELECTED:
-                _validate_conditional_add_wargear_effect_count(
-                    selection=selection,
-                    effect=effect,
-                )
             elif effect.kind in {
                 WargearOptionEffectKind.REMOVE_WARGEAR_IF_SELECTED,
                 WargearOptionEffectKind.REPLACE_WARGEAR,
@@ -1280,8 +1296,11 @@ def _validate_scaled_wargear_selection_limits(
                 models_per_increment=limit.models_per_increment,
                 max_group_selections_per_increment=limit.max_group_selections_per_increment,
                 max_option_selections_per_increment=limit.max_option_selections_per_increment,
-                selected_count=selections_by_option_id[option.option_id].resolved_selection_count,
+                selected_count=option_selection_count(
+                    selections_by_option_id[option.option_id], option
+                ),
                 max_group_selections=limit.max_group_selections,
+                max_option_selections=limit.max_option_selections,
             )
         )
     validate_scaled_wargear_selections(
@@ -1296,24 +1315,11 @@ def _validate_add_wargear_effect_count(
     selection: WargearSelection,
     effect: DatasheetWargearOptionEffect,
 ) -> None:
-    selected_wargear_count = sum(
-        1 for wargear_id in selection.wargear_ids if wargear_id == effect.wargear_id
-    )
-    if selected_wargear_count != effect.wargear_count:
-        raise ListValidationError(
-            "WargearSelection does not satisfy a structured wargear option effect count."
-        )
-
-
-def _validate_conditional_add_wargear_effect_count(
-    *,
-    selection: WargearSelection,
-    effect: DatasheetWargearOptionEffect,
-) -> None:
-    selected_wargear_count = sum(
-        1 for wargear_id in selection.wargear_ids if wargear_id == effect.wargear_id
-    )
-    if selected_wargear_count not in {0, effect.wargear_count}:
+    # IDs activate grants once. The allocator materializes the declared physical copies.
+    activations = selection.wargear_ids.count(effect.wargear_id)
+    if effect.kind is WargearOptionEffectKind.ADD_WARGEAR_IF_SELECTED and not activations:
+        return
+    if activations != 1:
         raise ListValidationError(
             "WargearSelection does not satisfy a structured wargear option effect count."
         )

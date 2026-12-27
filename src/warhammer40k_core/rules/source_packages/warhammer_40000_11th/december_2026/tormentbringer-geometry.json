@@ -1,0 +1,105 @@
+{
+  "schema": "explicit-provisional-model-geometry-v1",
+  "datasheet_id": "000004100",
+  "model_profile_name": "Tormentbringer",
+  "sculpt": "Tormentbringer on Exalted Seeker Chariot, stock plastic kit",
+  "configuration": "Matched-play December v1008 Tormentbringer with elevated rider and intact lashes, Seeker tongues and slashing claws on standard 120 x 92 mm oval. Excludes other chariots, conversions and alternate poses.",
+  "reference_url": "https://www.40k.app/1008/factions/chaos-daemons/units/tormentbringer",
+  "kit_reference": "https://assets.warhammer-community.com/eng_11-02_warhammer_40000_faction_pack_chaos_daemons-xjdr0v2gia-pegn6mif0x.pdf#page=101",
+  "height_mm": 90.0,
+  "measurement_origin": "Table surface at bottom of base",
+  "measurement_endpoint": "Highest projected tip of intact whip or rider silhouette, whichever is higher",
+  "provider_identity": "u/suicune678, Hedonites of Slaanesh Model Scale/Size Chart v2.0, 25 March 2021, image 3, right-hand Exalted Seeker Chariot",
+  "image_url": "https://i.redd.it/e4854wtwb7p61.png",
+  "method": "Agent-selected nominal estimate using a second observer’s chart reading at 1363 px display width. Overall span y=393 to 584, base long axis 255 px. 191 × 120 / 255 = 89.88 mm, rounded to 90 mm.",
+  "confidence": "Unverified. No physical measurement or quantitative error bound. Chart rider and lash pose may differ from target. Projection, scaling and reading endpoints introduce uncertainty.",
+  "replacement_policy": "Replace with a new version upon receipt of a reviewed measurement of this stock configuration from table to highest point. Retain this record for provenance.",
+  "evidence_kind": "unverified_estimate",
+  "reviewer_status": "provisional_estimate",
+  "geometry": {
+    "evidence": [
+      {
+        "canonical_dimensions": {
+          "length": 4.724409448818898,
+          "width": 3.6220472440944884
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Event Companion, December 2026, page 66",
+        "evidence_id": "000004100:tormentbringer:footprint",
+        "evidence_kind": "official_base_size",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "accepted",
+        "source_dimensions": {
+          "length": 120.0,
+          "width": 92.0
+        },
+        "source_id": "gw-11e-warhammer-event-companion-2026-12:base-size:page-66-chaos-daemons-tormentbringer",
+        "source_units": "millimeters",
+        "url": "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf"
+      },
+      {
+        "canonical_dimensions": {
+          "height": 3.5433070866141736
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "data/source_audits/tormentbringer_2026_12/geometry.json",
+        "evidence_id": "000004100:tormentbringer:height",
+        "evidence_kind": "unverified_estimate",
+        "measurement_kind": "height",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "height": 90.0
+        },
+        "source_id": "estimate:2026-12:tormentbringer:exalted-seeker-chariot:stock",
+        "source_units": "millimeters",
+        "url": "https://www.reddit.com/r/Slaanesh/comments/md2f1o/"
+      }
+    ],
+    "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "000004100:tormentbringer:footprint",
+      "footprint_id": "000004100:tormentbringer:footprint",
+      "footprint_kind": "oval",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "000004100:tormentbringer:footprint",
+          "footprint_kind": "oval",
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "origin": "footprint_center_table_surface",
+          "part_id": "base",
+          "radius_x_inches": 2.362204724409449,
+          "radius_y_inches": 1.8110236220472442,
+          "source_units": "millimeters"
+        }
+      ],
+      "source_units": "millimeters"
+    },
+    "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "000004100:tormentbringer:height",
+      "height_inches": 3.5433070866141736,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+    },
+    "model_geometry_id": "000004100:tormentbringer",
+    "model_profile_id": "000004100:tormentbringer",
+    "rules_footprint_policy": "use_footprint",
+    "source_ids": [
+      "40k-app:v1008:chaos-daemons:tormentbringer",
+      "estimate:2026-12:tormentbringer:exalted-seeker-chariot:stock",
+      "gw-11e-warhammer-event-companion-2026-12:base-size:page-66-chaos-daemons-tormentbringer"
+    ],
+    "support_base": null,
+    "z_offset": null
+  }
+}

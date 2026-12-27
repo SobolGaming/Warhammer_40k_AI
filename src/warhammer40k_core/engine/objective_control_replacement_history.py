@@ -179,6 +179,22 @@ def catalog_armies_for_inventory(
     return armies
 
 
+def catalog_armies_before_event(
+    state: GameState, records: tuple[EventRecord, ...], index: int
+) -> tuple[tuple[ArmyDefinition, ...], frozenset[str]]:
+    """Recover component membership, profiles and later-pruned IDs at an event boundary."""
+    from warhammer40k_core.engine.model_ownership_history import catalog_ids_before
+
+    armies = tuple(state.army_definitions)
+    if not state.catalog_materialized_model_ids and not state.catalog_unit_predecessors:
+        return armies, frozenset()
+    current = frozenset(
+        mid for army in armies for unit in army.units for mid in unit.own_model_ids()
+    )
+    expected = catalog_ids_before(current, records, index)
+    return catalog_armies_for_inventory(state, expected), expected - current
+
+
 def catalog_starting_armies(state: GameState) -> tuple[ArmyDefinition, ...]:
     """Recover original strength inputs without changing the roster used for occupancy."""
     if not state.catalog_materialized_model_ids and not state.catalog_unit_predecessors:

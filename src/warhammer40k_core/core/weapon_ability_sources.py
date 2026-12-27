@@ -151,6 +151,11 @@ def preserve_native_keyword_occurrences(
     return replace(profile, ability_sources=(*sources, *repeated))
 
 
+def _same_ability_semantics(left: AbilityDescriptor, right: AbilityDescriptor) -> bool:
+    """Catalog and granted labels may differ. Every typed rule field must agree."""
+    return left == right or left == replace(right, name=left.name)
+
+
 def grant_weapon_ability(
     profile: WeaponProfile,
     *,
@@ -181,7 +186,7 @@ def grant_weapon_ability(
     abilities = profile.abilities
     if ability is not None:
         matches = tuple(item for item in abilities if item.ability_id == ability.ability_id)
-        if matches and matches != (ability,):
+        if matches and (len(matches) != 1 or not _same_ability_semantics(matches[0], ability)):
             raise AbilitySourceError("Weapon grant descriptor identity has conflicting semantics.")
         if not matches:
             abilities = (*abilities, ability)
@@ -235,9 +240,12 @@ def replace_weapon_ability_descriptors(
             raise AbilitySourceError(
                 "Weapon descriptor replacement must retain its ability family."
             )
-        if replacement.ability_id in updated and updated[replacement.ability_id] != replacement:
+        current = updated.get(replacement.ability_id)
+        if current is not None and not _same_ability_semantics(current, replacement):
             raise AbilitySourceError("Weapon descriptor replacement has conflicting semantics.")
-        updated[replacement.ability_id] = replacement
+        # Prefer the surviving destination's own label, independent of remap order.
+        if current is None or old_id == replacement.ability_id:
+            updated[replacement.ability_id] = replacement
     return replace(
         profile,
         abilities=tuple(updated.values()),

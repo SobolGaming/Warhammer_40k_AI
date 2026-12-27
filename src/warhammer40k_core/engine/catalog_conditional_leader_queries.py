@@ -374,15 +374,28 @@ def conditional_leading_source_unit_applies(
             or active_ability_model_ids_for_unit(state=state, unit=component.unit)
         )
     )
-    if len(source_components) != 1:
+    bodyguards = tuple(c.unit for c in view.components if c.role == "bodyguard")
+    if len(source_components) != 1 or len(bodyguards) != 1:
         return False
+    (bodyguard,) = bodyguards
+    if bodyguard.unit_instance_id in present_component_ids or active_ability_model_ids_for_unit(
+        state=state, unit=bodyguard
+    ):
+        return True
+
+    # Core 19.04 preserves a starting Leader or Support's own grant after
+    # Bodyguard loss. A split successor must have contained both components.
+    formation_id = (
+        view.split_record.source_unit_instance_id
+        if view.split_record is not None
+        else view.unit_instance_id
+    )
+    original_source = source_components[0].unit.source_unit_instance_id
     return any(
-        component.role == "bodyguard"
-        and (
-            component.unit.unit_instance_id in present_component_ids
-            or active_ability_model_ids_for_unit(state=state, unit=component.unit)
-        )
-        for component in view.components
+        record.attached_unit_instance_id == formation_id
+        and bodyguard.source_unit_instance_id == record.bodyguard_unit_instance_id
+        and original_source in record.leader_or_support_unit_instance_ids()
+        for record in state.starting_attached_unit_records
     )
 
 

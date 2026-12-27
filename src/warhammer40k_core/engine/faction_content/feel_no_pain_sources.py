@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from functools import cache
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.engine.damage_allocation_validation import (
     validate_unique_sorted_exact_type_tuple,
@@ -44,6 +44,112 @@ def _model_providers() -> dict[str, ModelProvider]:
     }
 
 
+def _catalog_sources(
+    state: GameState, view: RulesUnitView, model_id: str, package_id: str
+) -> tuple[FeelNoPainSource, ...]:
+    from warhammer40k_core.core.datasheet import CatalogAbilitySourceKind, CatalogAbilitySupport
+    from warhammer40k_core.engine.ability_catalog import catalog_record_id
+    from warhammer40k_core.engine.ability_presence import active_ability_model_ids_for_unit
+    from warhammer40k_core.engine.catalog_conditional_leader_queries import (
+        conditional_leading_source_unit_applies,
+    )
+    from warhammer40k_core.engine.catalog_datasheet_rule_descriptors import (
+        catalog_protection_descriptor,
+    )
+    from warhammer40k_core.engine.catalog_source_model_presence import (
+        current_wargear_bearer_model_ids,
+    )
+    from warhammer40k_core.engine.damage_allocation import (
+        FeelNoPainAttackCondition,
+        FeelNoPainSource,
+    )
+    from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRPayload, RuleTargetKind
+
+    if not view.model_by_id(model_id).is_alive:
+        return ()
+    grants: list[FeelNoPainSource] = []
+    for component in view.components:
+        unit = component.unit
+        for ability in unit.datasheet_abilities:
+            if (
+                ability.support is not CatalogAbilitySupport.GENERIC_RULE_IR
+                or ability.rule_ir_payload is None
+            ):
+                continue
+            rule = RuleIR.from_payload(cast(RuleIRPayload, ability.rule_ir_payload))
+            for clause in rule.clauses:
+                grant = catalog_protection_descriptor(clause)
+                if grant is None:
+                    continue
+                active = active_ability_model_ids_for_unit(state=state, unit=unit)
+                if not active:
+                    continue
+                if grant.requires_bearer or (
+                    grant.target is RuleTargetKind.THIS_MODEL
+                    and grant.psychic_only
+                    and ability.source_kind is CatalogAbilitySourceKind.WARGEAR
+                ):
+                    if (
+                        ability.source_kind is not CatalogAbilitySourceKind.WARGEAR
+                        or ability.source_wargear_id is None
+                    ):
+                        continue
+                    bearers = current_wargear_bearer_model_ids(
+                        unit=unit,
+                        current_model_instance_ids=active,
+                        wargear_id=ability.source_wargear_id,
+                    )
+                    if not bearers or (
+                        grant.target is RuleTargetKind.THIS_MODEL and model_id not in bearers
+                    ):
+                        continue
+                    record_id = catalog_record_id(
+                        source_package_id=package_id,
+                        datasheet_id=unit.datasheet_id,
+                        descriptor=ability,
+                        clause=clause if len(rule.clauses) > 1 else None,
+                    )
+                    source_id = f"{record_id}:{clause.clause_id}:effect-000"
+                else:
+                    if grant.target is RuleTargetKind.THIS_MODEL and model_id not in active:
+                        continue
+                    if ability.source_kind is not CatalogAbilitySourceKind.DATASHEET:
+                        continue
+                    if (
+                        grant.target is RuleTargetKind.SELECTED_UNIT
+                        and not conditional_leading_source_unit_applies(
+                            state=state,
+                            rules_unit_instance_id=view.unit_instance_id,
+                            source_unit_instance_id=unit.unit_instance_id,
+                        )
+                    ):
+                        continue
+                    source_id = f"catalog-ir:{unit.unit_instance_id}:{clause.clause_id}:effect-000"
+                threshold = grant.threshold
+                if grant.fight_kill_threshold is not None:
+                    from warhammer40k_core.engine.catalog_fight_protection import (
+                        has_fight_destruction,
+                    )
+
+                    if has_fight_destruction(
+                        state, view.unit_instance_id, unit.unit_instance_id, clause.clause_id
+                    ):
+                        threshold = grant.fight_kill_threshold
+                grants.append(
+                    FeelNoPainSource(
+                        source_id=source_id,
+                        threshold=threshold,
+                        attack_condition=FeelNoPainAttackCondition.PSYCHIC_ATTACK
+                        if grant.psychic_only
+                        else FeelNoPainAttackCondition.MORTAL_ONLY
+                        if grant.mortal_wounds
+                        else None,
+                        mortal_wounds=grant.mortal_wounds,
+                    )
+                )
+    return tuple(grants)
+
+
 def feel_no_pain_sources_for_damage(
     *, state: GameState, model_instance_id: str
 ) -> tuple[FeelNoPainSource, ...]:
@@ -58,6 +164,10 @@ def feel_no_pain_sources_for_damage(
     # Unrelated armies should not need a model or formation lookup.
     if (
         not any(
+            army.attached_units or any(u.datasheet_abilities for u in army.units)
+            for army in state.army_definitions
+        )
+        and not any(
             tag in model_providers
             for army in state.army_definitions
             for tag in army.detachment_selection.detachment_ids
@@ -66,13 +176,6 @@ def feel_no_pain_sources_for_damage(
             assignment.enhancement_id in providers
             for army in state.army_definitions
             for assignment in army.enhancement_assignments
-        )
-        and not any(
-            unit.datasheet_id == swallow_energy.DATASHEET
-            and swallow_energy.SHEET_SOURCE in unit.datasheet_source_ids
-            for army in state.army_definitions
-            for unit in army.units
-            if army.attached_units
         )
     ):
         return native
@@ -99,10 +202,17 @@ def feel_no_pain_sources_for_damage(
         if (lookup := model_providers.get(tag)) is not None
         and (grant := lookup(state, unit, model_instance_id)) is not None
     )
+    # A materialized wargear record has the same stable identity. Preserve only
+    # exact equality here so conflicting data still reaches duplicate validation.
+    catalog = tuple(
+        source
+        for source in _catalog_sources(state, unit, model_instance_id, army.source_package_id)
+        if source not in native and source not in by_model
+    )
     swallow = swallow_energy.feel_no_pain_source(state, unit)
     additional = () if swallow is None else (swallow,)
     return validate_unique_sorted_exact_type_tuple(
-        (*native, *dynamic, *by_model, *additional),
+        (*native, *catalog, *dynamic, *by_model, *additional),
         item_type=FeelNoPainSource,
         collection_label="Feel No Pain damage sources",
         identity=lambda source: source.source_id,

@@ -107,3 +107,16 @@ def assert_replay(s: LocalGameSession) -> None:
         .run()
         .reproduced_exactly
     )
+
+
+def opposed_heralds_config() -> GameConfig:
+    herald = ("000001462:changecaster", 1)
+    return _muster(
+        "02",
+        (
+            _unit("harp", 60, (PROFILE, 1)),
+            _unit("scribes", 75, ("000001119:the-blue-scribes", 1)),
+            _unit("herald", 60, herald),
+        ),
+        (_unit("caster", 60, herald),),
+    )

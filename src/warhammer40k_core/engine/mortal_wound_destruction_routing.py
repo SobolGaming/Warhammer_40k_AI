@@ -14,7 +14,12 @@ from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.dice import DiceRollManager
-from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import (
+    EventRecord,
+    JsonValue,
+    canonical_json,
+    validate_json_value,
+)
 from warhammer40k_core.engine.model_destruction_cause_authority import ModelDestructionCauseKind
 from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
     MortalWoundDestructionEvidence,
@@ -43,6 +48,7 @@ from warhammer40k_core.engine.retained_destruction_state import (
     RetainedModelDestruction,
     destruction_cause_ancestor_ids,
     retained_destruction_for_model,
+    retained_destructions,
 )
 from warhammer40k_core.engine.unplaced_rule_mortal_wound_casualty import (
     UNPLACED_RULE_CASUALTY_EVENT,
@@ -80,7 +86,9 @@ def prepare_rule_mortal_wound_progress(
     )
 
 
-def validate_rule_mortal_wound_progress(progress: MortalWoundApplicationProgress) -> None:
+def validate_rule_mortal_wound_progress(
+    progress: MortalWoundApplicationProgress,
+) -> MortalWoundDestructionEvidence:
     if (
         progress.destruction_evidence is not None
         or progress.logical_death_cause_binding != _binding(progress)
@@ -94,6 +102,7 @@ def validate_rule_mortal_wound_progress(progress: MortalWoundApplicationProgress
             )
         if evidence.destruction_attribution.source_rules_unit_instance_id is not None:
             raise GameLifecycleError("Unplaced rule wounds require a player-owned source.")
+    return evidence
 
 
 def _binding(progress: MortalWoundApplicationProgress) -> MortalWoundLogicalDeathCauseBinding:
@@ -210,8 +219,7 @@ def _resume_destructions(
         continue_applied_mortal_wound_destruction_with_rule_reactions,
     )
 
-    validate_rule_mortal_wound_progress(progress)
-    evidence = _evidence(progress)
+    evidence = validate_rule_mortal_wound_progress(progress)
     for damage in progress.applications:
         if not damage.destroyed:
             continue
@@ -432,6 +440,115 @@ def advance_rule_mortal_wound_destructions(
     )
 
 
+def _packet_causes(state: GameState, progress: MortalWoundApplicationProgress) -> set[str]:
+    packet_deaths = {event.event_id for event in progress.logical_death_events}
+    return {
+        cause.cause_id
+        for cause in state.model_destruction_cause_authorities
+        if cause.cause_kind is ModelDestructionCauseKind.RULE_EFFECT
+        and cause.producer_context.get("source_result_id") == progress.application_id
+        and cause.producer_context.get("source_rule_id") == progress.source_rule_id
+        and cause.logical_death_event.event_id in packet_deaths
+    }
+
+
+def _rule_damage_root(request: DecisionRequest) -> dict[str, JsonValue] | None:
+    from warhammer40k_core.engine.rule_deadly_demise_continuation import (
+        RULE_MODEL_DESTRUCTION_COLLATERAL_COMPLETION_KIND,
+        RuleDeadlyDemiseSecondaryContinuation,
+    )
+    from warhammer40k_core.engine.rule_deadly_demise_mortal_wound_routing import (
+        is_rule_model_destruction_mortal_wound_request,
+        rule_deadly_demise_source_context,
+    )
+    from warhammer40k_core.engine.rule_model_destruction import (
+        is_rule_model_destruction_reaction_request,
+    )
+
+    if is_rule_model_destruction_mortal_wound_request(request):
+        root = rule_deadly_demise_source_context(request).get("root_context")
+    elif is_rule_model_destruction_reaction_request(request) and isinstance(request.payload, dict):
+        root = request.payload.get("destruction_context")
+    else:
+        return None
+    if not isinstance(root, dict):
+        raise GameLifecycleError("Rule destruction lacks its damage context.")
+    while root.get("completion_kind") == RULE_MODEL_DESTRUCTION_COLLATERAL_COMPLETION_KIND:
+        continuation = root.get("completion_continuation")
+        if not isinstance(continuation, dict):
+            raise GameLifecycleError("Rule collateral damage lacks its continuation.")
+        root = RuleDeadlyDemiseSecondaryContinuation.from_payload(continuation).root_context
+    return root
+
+
+def pending_rule_damage_for_request(
+    *, state: GameState, events: tuple[EventRecord, ...], request: DecisionRequest
+) -> MortalWoundApplicationProgress | None:
+    """Follow an interrupted rule's casualty or collateral cause to its original packet."""
+    from warhammer40k_core.engine.retained_destruction_selection import (
+        is_retention_request,
+        retention_request,
+    )
+
+    if not is_retention_request(request):
+        root = _rule_damage_root(request)
+        if root is None:
+            return None
+        matches = tuple(
+            p
+            for p in pending_rule_mortal_wound_destructions(events)
+            if p.application_id == root.get("source_result_id")
+            and p.source_rule_id == root.get("source_rule_id")
+        )
+        if len(matches) > 1:
+            raise GameLifecycleError("Rule destruction has ambiguous damage authority.")
+        return matches[0] if matches else None
+    offers = tuple(
+        record
+        for record in retained_destructions(state=state)
+        if record.stage is RetainedDestructionStage.OFFERED
+        and record.request_id == request.request_id
+    )
+    if len(offers) != 1 or canonical_json(
+        retention_request(offers[0]).to_payload()
+    ) != canonical_json(request.to_payload()):
+        raise GameLifecycleError("Retained destruction offer authority drifted.")
+    record = offers[0]
+    causes = destruction_cause_ancestor_ids(state=state, cause_id=record.cause_id) | {
+        record.cause_id
+    }
+    matches = tuple(
+        packet
+        for packet in pending_rule_mortal_wound_destructions(events)
+        if _packet_causes(state, packet).intersection(causes)
+    )
+    if len(matches) > 1:
+        raise GameLifecycleError("Retained destruction has ambiguous damage authority.")
+    return matches[0] if matches else None
+
+
+def first_rule_damage_request(
+    events: tuple[EventRecord, ...], progress: MortalWoundApplicationProgress
+) -> tuple[int, str]:
+    """A single packet may open several successive destruction decisions."""
+    starts = tuple(
+        index
+        for index, event in enumerate(events)
+        if event.event_type == STARTED
+        and progress_from_destruction_start(event).application_id == progress.application_id
+    )
+    if len(starts) != 1:
+        raise GameLifecycleError("Interrupted rule damage start drifted.")
+    for index in range(starts[0] + 1, len(events)):
+        event = events[index]
+        if event.event_type == "decision_requested" and isinstance(event.payload, dict):
+            request_id = event.payload.get("request_id")
+            if type(request_id) is str:
+                return index, request_id
+            break
+    raise GameLifecycleError("Interrupted rule damage lacks its first destruction request.")
+
+
 def pending_rule_mortal_wound_logical_deaths(
     *,
     state: GameState,
@@ -462,15 +579,7 @@ def pending_rule_mortal_wound_logical_deaths(
         # Retained requests identify a retention record, not their damage packet.
         # Restore has authenticated its history and the cause ledger, including
         # parent links. Collateral retention can descend from a packet casualty.
-        packet_deaths = {event.event_id for event in progress.logical_death_events}
-        packet_causes = {
-            cause.cause_id
-            for cause in state.model_destruction_cause_authorities
-            if cause.cause_kind is ModelDestructionCauseKind.RULE_EFFECT
-            and cause.producer_context.get("source_result_id") == progress.application_id
-            and cause.producer_context.get("source_rule_id") == progress.source_rule_id
-            and cause.logical_death_event.event_id in packet_deaths
-        }
+        packet_causes = _packet_causes(state, progress)
         retained_owner = bool(packet_causes) and any(
             (record.stage is RetainedDestructionStage.OFFERED or record.is_retained)
             and (

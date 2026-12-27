@@ -1,0 +1,16 @@
+{
+  "audit_id": "december-v1008-daemons-hellflayers-2026-12-23",
+  "audit_sha256": "d3b47f58cbc5800eb74a2d91fcef06b136b4bd79a83b9118e37320e83ffd92a7",
+  "records": [
+    {
+      "capture_sha256": "7493b9628c9e06f00906de4ede27a7c7cb93bacd209c02831df4747d63489f7c",
+      "end": 948,
+      "observed_at": "2026-12-23T17:39:15.809Z",
+      "rules_sha256": "7ebd133b06a2c72c675a6ac57e3f706925cd9a958c1d6577ec089bead08a4e45",
+      "source_id": "faction-app:chaos-daemons:datasheet:hellflayers",
+      "start": 61,
+      "trailer_sha256": "8ec46d9a4abefb3ba72bb780ff39c9f4826178bd84816c9cef62213966b4088d",
+      "url": "https://www.40k.app/1008/factions/chaos-daemons/units/hellflayers"
+    }
+  ]
+}

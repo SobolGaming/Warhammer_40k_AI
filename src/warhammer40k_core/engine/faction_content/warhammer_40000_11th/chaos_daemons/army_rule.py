@@ -33,35 +33,36 @@ from warhammer40k_core.engine.battle_shock_hooks import (
     battle_shock_modifier_applications_from_modifiers,
 )
 from warhammer40k_core.engine.damage_allocation import (
-    MortalWoundApplication,
     MortalWoundApplicationProgress,
     continue_mortal_wound_application,
 )
-from warhammer40k_core.engine.decision_controller import DecisionController
-from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.faction_content.common import canonical_keyword as _canonical_keyword
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
     battle_shock_territory_authority,
+    daemonic_terror,
 )
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
     datasheets as chaos_daemons_datasheets,
 )
 from warhammer40k_core.engine.game_state import GameState
-from warhammer40k_core.engine.healing import HealingEffect, resolve_healing_until_blocked
+from warhammer40k_core.engine.healing import (
+    HealingEffect,
+    healing_has_revival_capacity,
+    resolve_healing_until_blocked,
+)
 from warhammer40k_core.engine.healing_geometry import healing_phase_start_model_ids
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
     MortalWoundDestructionEvidence,
 )
-from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
-    MortalWoundFeelNoPainContinuationContext,
-    MortalWoundFeelNoPainContinuationHookBinding,
+from warhammer40k_core.engine.mortal_wound_destruction_routing import (
+    continue_rule_mortal_wound_application,
 )
-from warhammer40k_core.engine.mortal_wound_model_allocation import (
-    resolve_mortal_wound_decision,
+from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
+    MortalWoundFeelNoPainContinuationHookBinding,
 )
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlContext,
@@ -72,7 +73,6 @@ from warhammer40k_core.engine.objective_control import (
 from warhammer40k_core.engine.phase import (
     BattlePhase,
     GameLifecycleError,
-    GameLifecycleStage,
     LifecycleStatus,
 )
 from warhammer40k_core.engine.rule_aura_resolution import aura_affected_unit_ids
@@ -92,7 +92,7 @@ from warhammer40k_core.engine.sticky_objective_control import (
     StickyObjectiveControlState,
     apply_sticky_objective_control,
 )
-from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
+from warhammer40k_core.engine.unit_factory import UnitInstance
 from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.measurement import DistanceMeasurementContext
 from warhammer40k_core.geometry.pose import Pose
@@ -197,6 +197,7 @@ def _runtime_contribution(
                     battleline_revival_enabled=source_rule_id == JULY_SOURCE_RULE_ID,
                 ),
                 pending_outcome_authority_validator=pending_outcome_authority_validator,
+                completed_outcome_authority_validator=daemonic_terror.validate_completed_terror,
                 historical_contribution_handler=historical_handler,
             ),
         ),
@@ -205,7 +206,8 @@ def _runtime_contribution(
                 hook_id=DAEMONIC_TERROR_MORTAL_WOUND_HOOK_ID,
                 source_id=source_rule_id,
                 source_kind=DAEMONIC_TERROR_MORTAL_WOUNDS_SOURCE_KIND,
-                handler=apply_daemonic_terror_mortal_wound_decision,
+                handler=daemonic_terror.apply_daemonic_terror_mortal_wound_decision,
+                completion_handler=daemonic_terror.complete_terror,
             ),
         ),
     )
@@ -853,21 +855,34 @@ def _resolve_daemonic_manifestation(
         roll_type="chaos_daemons.daemonic_manifestation_d3",
         actor_id=target_rules_unit.unit_instance_id,
     )
-    if rules_unit_has_keyword(target_rules_unit, "BATTLELINE"):
-        destroyed_model_ids = _eligible_destroyed_non_character_model_ids(
-            state=context.state,
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
+        manifestation_healing,
+    )
+
+    battleline = rules_unit_has_keyword(target_rules_unit, "BATTLELINE")
+    no_effect_reason = "unit_has_no_wounded_models"
+    if battleline:
+        if context.state.battlefield_state is None:
+            raise GameLifecycleError("Destroyed model lookup requires battlefield_state.")
+        destroyed_model_ids = manifestation_healing.eligible_destroyed_non_character_model_ids(
+            removed_ids=set(context.state.battlefield_state.removed_model_ids),
             rules_unit=target_rules_unit,
         )
-        if destroyed_model_ids:
-            if not battleline_revival_enabled:
-                _emit_daemonic_manifestation_unsupported(
-                    context=context,
-                    target_rules_unit=target_rules_unit,
-                    d3_result=d3_result,
-                    source_rule_id=source_rule_id,
-                    unsupported_reason="battleline_model_return_requires_placement_decision",
-                )
-                return None
+        if destroyed_model_ids and not battleline_revival_enabled:
+            _emit_daemonic_manifestation_unsupported(
+                context=context,
+                target_rules_unit=target_rules_unit,
+                d3_result=d3_result,
+                source_rule_id=source_rule_id,
+                unsupported_reason="battleline_model_return_requires_placement_decision",
+            )
+            return None
+        if destroyed_model_ids and healing_has_revival_capacity(
+            rules_unit=target_rules_unit,
+            starting_strength=context.state.starting_strength_record_for_unit(
+                target_rules_unit.unit_instance_id
+            ),
+        ):
             return _resolve_july_battleline_daemonic_manifestation(
                 context=context,
                 daemon_player_id=daemon_player_id,
@@ -877,31 +892,24 @@ def _resolve_daemonic_manifestation(
                 hook_id=hook_id,
                 source_rule_id=source_rule_id,
             )
+        no_effect_reason = (
+            "battleline_unit_at_or_above_starting_strength"
+            if destroyed_model_ids
+            else "battleline_unit_has_no_destroyed_models"
+        )
+    # With no legal return, the original one-model heal still applies. A wounded
+    # attached Character is eligible for this, but never for a Battleline return.
+    if (battleline and not battleline_revival_enabled) or not any(
+        model.current_wounds < model.initial_wounds for model in target_rules_unit.alive_models()
+    ):
         _emit_daemonic_manifestation_no_effect(
             context=context,
             target_rules_unit=target_rules_unit,
             d3_result=d3_result,
             source_rule_id=source_rule_id,
-            no_effect_reason="battleline_unit_has_no_destroyed_models",
+            no_effect_reason=no_effect_reason,
         )
         return None
-    wounded_models: list[ModelInstance] = []
-    for model in target_rules_unit.own_models:
-        if model.is_alive and model.current_wounds < model.initial_wounds:
-            wounded_models.append(model)
-    if not wounded_models:
-        _emit_daemonic_manifestation_no_effect(
-            context=context,
-            target_rules_unit=target_rules_unit,
-            d3_result=d3_result,
-            source_rule_id=source_rule_id,
-            no_effect_reason="unit_has_no_wounded_models",
-        )
-        return None
-    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
-        manifestation_healing,
-    )
-
     return manifestation_healing.resolve_manifestation_healing(
         context=context,
         daemon_player_id=daemon_player_id,
@@ -922,6 +930,10 @@ def _resolve_july_battleline_daemonic_manifestation(
     hook_id: str,
     source_rule_id: str,
 ) -> LifecycleStatus:
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
+        manifestation_healing,
+    )
+
     effect = HealingEffect(
         effect_id=(f"{hook_id}:daemonic-manifestation-battleline:{context.result.result_id}"),
         target_unit_instance_id=target_rules_unit.unit_instance_id,
@@ -940,6 +952,7 @@ def _resolve_july_battleline_daemonic_manifestation(
                 "player_id": daemon_player_id,
                 "unit_instance_id": target_rules_unit.unit_instance_id,
                 "eligible_revival_model_ids": list(destroyed_model_ids),
+                **manifestation_healing.alternative_healing_context(target_rules_unit),
                 "revive_destroyed_models_only": True,
                 "revive_model_full_health": True,
                 "allow_revival_finish": True,
@@ -1081,101 +1094,24 @@ def _resolve_daemonic_terror(
         spill_over=True,
         defender_player_id=result.request.player_id,
     )
-    routed = continue_mortal_wound_application(
+    route = (
+        continue_rule_mortal_wound_application
+        if daemonic_terror.needs_reactions(context.state, target_rules_unit)
+        else continue_mortal_wound_application
+    )
+    routed = route(
         state=context.state,
         decisions=context.decisions,
         request_id=context.state.next_decision_request_id(),
         progress=progress,
         dice_manager=context.dice_manager,
     )
-    return _resolve_routed_daemonic_terror_mortal_wounds(
+    return daemonic_terror.resolve_routed(
         state=context.state,
         decisions=context.decisions,
-        routed_request=routed.request,
-        routed_application=routed.application,
-        routed_progress=routed.progress,
+        routed=routed,
         result_id=None,
     )
-
-
-def apply_daemonic_terror_mortal_wound_decision(
-    context: MortalWoundFeelNoPainContinuationContext,
-) -> LifecycleStatus | None:
-    if type(context) is not MortalWoundFeelNoPainContinuationContext:
-        raise GameLifecycleError("Daemonic Terror mortal wound continuation requires context.")
-    routed = resolve_mortal_wound_decision(
-        state=context.state,
-        decisions=context.decisions,
-        request=context.request,
-        result=context.result,
-        next_request_id=context.state.next_decision_request_id(),
-        dice_manager=context.dice_manager,
-    )
-    return _resolve_routed_daemonic_terror_mortal_wounds(
-        state=context.state,
-        decisions=context.decisions,
-        routed_request=routed.request,
-        routed_application=routed.application,
-        routed_progress=routed.progress,
-        result_id=context.result.result_id,
-    )
-
-
-def _resolve_routed_daemonic_terror_mortal_wounds(
-    *,
-    state: GameState,
-    decisions: DecisionController,
-    routed_request: DecisionRequest | None,
-    routed_application: MortalWoundApplication | None,
-    routed_progress: MortalWoundApplicationProgress,
-    result_id: str | None,
-) -> LifecycleStatus | None:
-    source_context = routed_progress.source_context
-    if not isinstance(source_context, dict):
-        raise GameLifecycleError("Daemonic Terror mortal wound source context is invalid.")
-    if source_context.get("source_kind") != DAEMONIC_TERROR_MORTAL_WOUNDS_SOURCE_KIND:
-        raise GameLifecycleError("Daemonic Terror mortal wound source kind drifted.")
-    resolution_payload = source_context.get("resolution_payload")
-    if not isinstance(resolution_payload, dict):
-        raise GameLifecycleError("Daemonic Terror resolution payload is invalid.")
-    phase = BattlePhase(cast(str, resolution_payload.get("phase")))
-    if routed_request is not None:
-        decisions.request_decision(routed_request)
-        decisions.event_log.append(
-            "chaos_daemons_daemonic_terror_mortal_wounds_pending",
-            validate_json_value(
-                {
-                    **resolution_payload,
-                    "decision_request_id": routed_request.request_id,
-                    "remaining_mortal_wounds": routed_progress.remaining_mortal_wounds,
-                }
-            ),
-        )
-        return LifecycleStatus.waiting_for_decision(
-            stage=GameLifecycleStage.BATTLE,
-            decision_request=routed_request,
-            payload={
-                "phase": phase.value,
-                "decision_type": routed_request.decision_type,
-                "source_rule_id": routed_progress.source_rule_id,
-                "source_kind": DAEMONIC_TERROR_MORTAL_WOUNDS_SOURCE_KIND,
-                "target_unit_instance_id": routed_progress.target_unit_instance_id,
-                "remaining_mortal_wounds": routed_progress.remaining_mortal_wounds,
-            },
-        )
-    if routed_application is None:
-        raise GameLifecycleError("Daemonic Terror mortal wound routing did not complete.")
-    applied_payload: dict[str, JsonValue] = {
-        **resolution_payload,
-        "mortal_wound_application": validate_json_value(routed_application.to_payload()),
-    }
-    if result_id is not None:
-        applied_payload["decision_result_id"] = result_id
-    decisions.event_log.append(
-        "chaos_daemons_daemonic_terror_mortal_wounds_applied",
-        validate_json_value(applied_payload),
-    )
-    return None
 
 
 def _fight_outcome_test_history(
@@ -1910,31 +1846,6 @@ def _emit_daemonic_manifestation_no_effect(
             "no_effect_reason": _validate_identifier("no_effect_reason", no_effect_reason),
             "d3_result": validate_json_value(d3_result.to_payload()),
         },
-    )
-
-
-def _eligible_destroyed_non_character_model_ids(
-    *,
-    state: GameState,
-    rules_unit: RulesUnitView,
-) -> tuple[str, ...]:
-    if state.battlefield_state is None:
-        raise GameLifecycleError("Destroyed model lookup requires battlefield_state.")
-    removed_ids = set(state.battlefield_state.removed_model_ids)
-    character_model_ids = set(rules_unit.character_model_ids(rules_unit.own_models))
-    for component in rules_unit.components:
-        if unit_has_keyword(component.unit, "CHARACTER"):
-            character_model_ids.update(
-                model.model_instance_id for model in component.unit.own_models
-            )
-    return tuple(
-        sorted(
-            model.model_instance_id
-            for model in rules_unit.own_models
-            if not model.is_alive
-            and model.model_instance_id in removed_ids
-            and model.model_instance_id not in character_model_ids
-        )
     )
 
 

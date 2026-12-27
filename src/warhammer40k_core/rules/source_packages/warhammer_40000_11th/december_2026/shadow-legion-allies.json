@@ -1800,6 +1800,105 @@
             "source_ids": [
               "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
             ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:chaos-lord-in-terminator-armour:combi-weapon"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:combi-bolter",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:combi-weapon"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:chaos-lord-in-terminator-armour:chaos-lord-in-terminator-armour",
+            "option_id": "csm-v1008:chaos-lord-in-terminator-armour:chaos-lord-in-terminator-armour:combi-weapon:swap",
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:chaos-lord-in-terminator-armour:paired-accursed-weapons"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:combi-bolter",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:paired-accursed-weapons"
+              },
+              {
+                "kind": "remove_wargear_if_selected",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:exalted-weapon",
+                "wargear_count": 0,
+                "wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:paired-accursed-weapons"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:chaos-lord-in-terminator-armour:chaos-lord-in-terminator-armour",
+            "option_id": "csm-v1008:chaos-lord-in-terminator-armour:chaos-lord-in-terminator-armour:paired-accursed-weapons:swap",
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:chaos-lord-in-terminator-armour:chainfist"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:exalted-weapon",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:chainfist"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:chaos-lord-in-terminator-armour:chaos-lord-in-terminator-armour",
+            "option_id": "csm-v1008:chaos-lord-in-terminator-armour:chaos-lord-in-terminator-armour:chainfist:swap",
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:chaos-lord-in-terminator-armour:power-fist"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:exalted-weapon",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:power-fist"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:chaos-lord-in-terminator-armour:chaos-lord-in-terminator-armour",
+            "option_id": "csm-v1008:chaos-lord-in-terminator-armour:chaos-lord-in-terminator-armour:power-fist:swap",
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+            ]
           }
         ]
       },
@@ -2011,6 +2110,293 @@
                 "characteristic": "strength",
                 "final": 5,
                 "raw": 5,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combi-weapon",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+          ],
+          "wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:combi-weapon",
+          "weapon_profiles": [
+            {
+              "abilities": [
+                {
+                  "ability_id": "anti-keyword:infantry:4",
+                  "ability_kind": "anti_keyword",
+                  "condition": null,
+                  "name": "Anti-Infantry 4+",
+                  "parameters": [
+                    {
+                      "name": "keyword",
+                      "value": "INFANTRY"
+                    },
+                    {
+                      "name": "threshold",
+                      "value": 4
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                },
+                {
+                  "ability_id": "devastating-wounds:mortal_wounds",
+                  "ability_kind": "devastating_wounds",
+                  "condition": null,
+                  "name": "Devastating Wounds",
+                  "parameters": [
+                    {
+                      "name": "effect",
+                      "value": "mortal_wounds"
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                },
+                {
+                  "ability_id": "rapid-fire:1",
+                  "ability_kind": "rapid_fire",
+                  "condition": null,
+                  "name": "Rapid Fire 1",
+                  "parameters": [
+                    {
+                      "name": "value",
+                      "value": 1
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -1,
+                "characteristic": "armor_penetration",
+                "final": -1,
+                "raw": -1,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 1
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Devastating Wounds",
+                "Rapid Fire"
+              ],
+              "name": "Combi-weapon",
+              "profile_id": "csm-v1008:chaos-lord-in-terminator-armour:combi-weapon:standard",
+              "range_profile": {
+                "distance_inches": 24,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "ballistic_skill",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 5,
+                "characteristic": "strength",
+                "final": 5,
+                "raw": 5,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paired accursed weapons",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+          ],
+          "wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:paired-accursed-weapons",
+          "weapon_profiles": [
+            {
+              "abilities": [],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -2,
+                "characteristic": "armor_penetration",
+                "final": -2,
+                "raw": -2,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 7
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Twin-linked"
+              ],
+              "name": "Paired accursed weapons",
+              "profile_id": "csm-v1008:chaos-lord-in-terminator-armour:paired-accursed-weapons:standard",
+              "range_profile": {
+                "distance_inches": null,
+                "kind": "melee"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 2,
+                "characteristic": "weapon_skill",
+                "final": 2,
+                "raw": 2,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 5,
+                "characteristic": "strength",
+                "final": 5,
+                "raw": 5,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Chainfist",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+          ],
+          "wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:chainfist",
+          "weapon_profiles": [
+            {
+              "abilities": [
+                {
+                  "ability_id": "anti-keyword:vehicle:3",
+                  "ability_kind": "anti_keyword",
+                  "condition": null,
+                  "name": "Anti-Vehicle 3+",
+                  "parameters": [
+                    {
+                      "name": "keyword",
+                      "value": "VEHICLE"
+                    },
+                    {
+                      "name": "threshold",
+                      "value": 3
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -2,
+                "characteristic": "armor_penetration",
+                "final": -2,
+                "raw": -2,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 5
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 2
+              },
+              "keywords": [],
+              "name": "Chainfist",
+              "profile_id": "csm-v1008:chaos-lord-in-terminator-armour:chainfist:standard",
+              "range_profile": {
+                "distance_inches": null,
+                "kind": "melee"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "weapon_skill",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 8,
+                "characteristic": "strength",
+                "final": 8,
+                "raw": 8,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Power fist",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+          ],
+          "wargear_id": "csm-v1008:chaos-lord-in-terminator-armour:power-fist",
+          "weapon_profiles": [
+            {
+              "abilities": [],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -2,
+                "characteristic": "armor_penetration",
+                "final": -2,
+                "raw": -2,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 5
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 2
+              },
+              "keywords": [],
+              "name": "Power fist",
+              "profile_id": "csm-v1008:chaos-lord-in-terminator-armour:power-fist:standard",
+              "range_profile": {
+                "distance_inches": null,
+                "kind": "melee"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 2,
+                "characteristic": "weapon_skill",
+                "final": 2,
+                "raw": 2,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:chaos-lord-in-terminator-armour"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 8,
+                "characteristic": "strength",
+                "final": 8,
+                "raw": 8,
                 "value_kind": "numeric"
               }
             }
@@ -3550,6 +3936,29 @@
             "source_ids": [
               "40k-app:v1008:chaos-space-marines:sorcerer-in-terminator-armour"
             ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:sorcerer-in-terminator-armour:combi-weapon"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:sorcerer-in-terminator-armour:combi-bolter",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:sorcerer-in-terminator-armour:combi-weapon"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:sorcerer-in-terminator-armour:sorcerer-in-terminator-armour",
+            "option_id": "csm-v1008:sorcerer-in-terminator-armour:sorcerer-in-terminator-armour:combi-weapon:swap",
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:sorcerer-in-terminator-armour"
+            ]
           }
         ]
       },
@@ -3903,6 +4312,110 @@
                 "characteristic": "strength",
                 "final": 6,
                 "raw": 6,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combi-weapon",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:sorcerer-in-terminator-armour"
+          ],
+          "wargear_id": "csm-v1008:sorcerer-in-terminator-armour:combi-weapon",
+          "weapon_profiles": [
+            {
+              "abilities": [
+                {
+                  "ability_id": "anti-keyword:infantry:4",
+                  "ability_kind": "anti_keyword",
+                  "condition": null,
+                  "name": "Anti-Infantry 4+",
+                  "parameters": [
+                    {
+                      "name": "keyword",
+                      "value": "INFANTRY"
+                    },
+                    {
+                      "name": "threshold",
+                      "value": 4
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                },
+                {
+                  "ability_id": "devastating-wounds:mortal_wounds",
+                  "ability_kind": "devastating_wounds",
+                  "condition": null,
+                  "name": "Devastating Wounds",
+                  "parameters": [
+                    {
+                      "name": "effect",
+                      "value": "mortal_wounds"
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                },
+                {
+                  "ability_id": "rapid-fire:1",
+                  "ability_kind": "rapid_fire",
+                  "condition": null,
+                  "name": "Rapid Fire 1",
+                  "parameters": [
+                    {
+                      "name": "value",
+                      "value": 1
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -1,
+                "characteristic": "armor_penetration",
+                "final": -1,
+                "raw": -1,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 1
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Devastating Wounds",
+                "Rapid Fire"
+              ],
+              "name": "Combi-weapon",
+              "profile_id": "csm-v1008:sorcerer-in-terminator-armour:combi-weapon:standard",
+              "range_profile": {
+                "distance_inches": 24,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "ballistic_skill",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:sorcerer-in-terminator-armour"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 5,
+                "characteristic": "strength",
+                "final": 5,
+                "raw": 5,
                 "value_kind": "numeric"
               }
             }
@@ -4304,6 +4817,313 @@
             "min_selections": 1,
             "model_profile_id": "csm-v1008:legionaries:legionary",
             "option_id": "csm-v1008:legionaries:legionary:close-combat-weapon:reference",
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:legionaries"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:legionaries:balefire-tome"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:legionaries:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:balefire-tome"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:legionaries:legionary",
+            "option_id": "csm-v1008:legionaries:legionary:balefire-tome:swap",
+            "selection_limit": {
+              "max_group_selections": 1,
+              "max_group_selections_per_increment": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:legionaries:balefire-tome:group"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:legionaries"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:legionaries:flamer"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:legionaries:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:flamer"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:legionaries:legionary",
+            "option_id": "csm-v1008:legionaries:legionary:special:flamer",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:legionaries:special"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:legionaries"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:legionaries:havoc-autocannon"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:legionaries:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:havoc-autocannon"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:legionaries:legionary",
+            "option_id": "csm-v1008:legionaries:legionary:special:havoc-autocannon",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:legionaries:special"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:legionaries"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:legionaries:heavy-bolter"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:legionaries:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:heavy-bolter"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:legionaries:legionary",
+            "option_id": "csm-v1008:legionaries:legionary:special:heavy-bolter",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:legionaries:special"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:legionaries"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:legionaries:lascannon"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:legionaries:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:lascannon"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:legionaries:legionary",
+            "option_id": "csm-v1008:legionaries:legionary:special:lascannon",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:legionaries:special"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:legionaries"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:legionaries:meltagun"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:legionaries:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:meltagun"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:legionaries:legionary",
+            "option_id": "csm-v1008:legionaries:legionary:special:meltagun",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:legionaries:special"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:legionaries"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:legionaries:missile-launcher"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:legionaries:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:missile-launcher"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:legionaries:legionary",
+            "option_id": "csm-v1008:legionaries:legionary:special:missile-launcher",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:legionaries:special"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:legionaries"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:legionaries:plasma-gun"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:legionaries:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:plasma-gun"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:legionaries:legionary",
+            "option_id": "csm-v1008:legionaries:legionary:special:plasma-gun",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:legionaries:special"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:legionaries"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:legionaries:reaper-chaincannon"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:legionaries:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:reaper-chaincannon"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:legionaries:legionary",
+            "option_id": "csm-v1008:legionaries:legionary:special:reaper-chaincannon",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:legionaries:special"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:legionaries"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:legionaries:astartes-chainsword",
+              "csm-v1008:legionaries:plasma-pistol"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:legionaries:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:plasma-pistol"
+              },
+              {
+                "kind": "add_wargear",
+                "model_count": 1,
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:legionaries:astartes-chainsword"
+              }
+            ],
+            "max_selections": 2,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:legionaries:legionary",
+            "option_id": "csm-v1008:legionaries:legionary:special:pistol-and-chainsword",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:legionaries:special"
+            },
             "source_ids": [
               "40k-app:v1008:chaos-space-marines:legionaries"
             ]
@@ -4785,6 +5605,789 @@
                 "applied_modifier_ids": [],
                 "base": 3,
                 "characteristic": "ballistic_skill",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 5,
+                "characteristic": "strength",
+                "final": 5,
+                "raw": 5,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Balefire tome",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:legionaries"
+          ],
+          "wargear_id": "csm-v1008:legionaries:balefire-tome",
+          "weapon_profiles": [
+            {
+              "abilities": [],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -1,
+                "characteristic": "armor_penetration",
+                "final": -1,
+                "raw": -1,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 2
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Psychic"
+              ],
+              "name": "Balefire tome",
+              "profile_id": "csm-v1008:legionaries:balefire-tome:standard",
+              "range_profile": {
+                "distance_inches": 18,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "ballistic_skill",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 5,
+                "characteristic": "strength",
+                "final": 5,
+                "raw": 5,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Flamer",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:legionaries"
+          ],
+          "wargear_id": "csm-v1008:legionaries:flamer",
+          "weapon_profiles": [
+            {
+              "abilities": [],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "armor_penetration",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": {
+                  "modifier": 0,
+                  "quantity": 1,
+                  "sides": 6
+                },
+                "fixed_attacks": null
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Ignores Cover",
+                "Torrent"
+              ],
+              "name": "Flamer",
+              "profile_id": "csm-v1008:legionaries:flamer:standard",
+              "range_profile": {
+                "distance_inches": 12,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "ballistic_skill",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "source_dash"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "strength",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Havoc autocannon",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:legionaries"
+          ],
+          "wargear_id": "csm-v1008:legionaries:havoc-autocannon",
+          "weapon_profiles": [
+            {
+              "abilities": [],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -1,
+                "characteristic": "armor_penetration",
+                "final": -1,
+                "raw": -1,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 2
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 3
+              },
+              "keywords": [],
+              "name": "Havoc autocannon",
+              "profile_id": "csm-v1008:legionaries:havoc-autocannon:standard",
+              "range_profile": {
+                "distance_inches": 48,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "ballistic_skill",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 9,
+                "characteristic": "strength",
+                "final": 9,
+                "raw": 9,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Heavy bolter",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:legionaries"
+          ],
+          "wargear_id": "csm-v1008:legionaries:heavy-bolter",
+          "weapon_profiles": [
+            {
+              "abilities": [
+                {
+                  "ability_id": "heavy:stationary-or-policy-defined",
+                  "ability_kind": "heavy",
+                  "condition": "stationary_or_policy_defined",
+                  "name": "Heavy",
+                  "parameters": [],
+                  "target_keywords": [],
+                  "timing": "movement_conditioned"
+                },
+                {
+                  "ability_id": "sustained-hits:1",
+                  "ability_kind": "sustained_hits",
+                  "condition": null,
+                  "name": "Sustained Hits 1",
+                  "parameters": [
+                    {
+                      "name": "value",
+                      "value": 1
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -1,
+                "characteristic": "armor_penetration",
+                "final": -1,
+                "raw": -1,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 3
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 2
+              },
+              "keywords": [
+                "Heavy",
+                "Sustained Hits"
+              ],
+              "name": "Heavy bolter",
+              "profile_id": "csm-v1008:legionaries:heavy-bolter:standard",
+              "range_profile": {
+                "distance_inches": 36,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "ballistic_skill",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 5,
+                "characteristic": "strength",
+                "final": 5,
+                "raw": 5,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lascannon",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:legionaries"
+          ],
+          "wargear_id": "csm-v1008:legionaries:lascannon",
+          "weapon_profiles": [
+            {
+              "abilities": [
+                {
+                  "ability_id": "heavy:stationary-or-policy-defined",
+                  "ability_kind": "heavy",
+                  "condition": "stationary_or_policy_defined",
+                  "name": "Heavy",
+                  "parameters": [],
+                  "target_keywords": [],
+                  "timing": "movement_conditioned"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -3,
+                "characteristic": "armor_penetration",
+                "final": -3,
+                "raw": -3,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 1
+              },
+              "damage_profile": {
+                "dice_expression": {
+                  "modifier": 1,
+                  "quantity": 1,
+                  "sides": 6
+                },
+                "fixed_damage": null
+              },
+              "keywords": [
+                "Heavy"
+              ],
+              "name": "Lascannon",
+              "profile_id": "csm-v1008:legionaries:lascannon:standard",
+              "range_profile": {
+                "distance_inches": 48,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "ballistic_skill",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 12,
+                "characteristic": "strength",
+                "final": 12,
+                "raw": 12,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Meltagun",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:legionaries"
+          ],
+          "wargear_id": "csm-v1008:legionaries:meltagun",
+          "weapon_profiles": [
+            {
+              "abilities": [
+                {
+                  "ability_id": "melta:2",
+                  "ability_kind": "melta",
+                  "condition": null,
+                  "name": "Melta 2",
+                  "parameters": [
+                    {
+                      "name": "value",
+                      "value": 2
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -4,
+                "characteristic": "armor_penetration",
+                "final": -4,
+                "raw": -4,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 1
+              },
+              "damage_profile": {
+                "dice_expression": {
+                  "modifier": 0,
+                  "quantity": 1,
+                  "sides": 6
+                },
+                "fixed_damage": null
+              },
+              "keywords": [
+                "Melta"
+              ],
+              "name": "Meltagun",
+              "profile_id": "csm-v1008:legionaries:meltagun:standard",
+              "range_profile": {
+                "distance_inches": 12,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "ballistic_skill",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 9,
+                "characteristic": "strength",
+                "final": 9,
+                "raw": 9,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missile launcher",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:legionaries"
+          ],
+          "wargear_id": "csm-v1008:legionaries:missile-launcher",
+          "weapon_profiles": [
+            {
+              "abilities": [
+                {
+                  "ability_id": "heavy:stationary-or-policy-defined",
+                  "ability_kind": "heavy",
+                  "condition": "stationary_or_policy_defined",
+                  "name": "Heavy",
+                  "parameters": [],
+                  "target_keywords": [],
+                  "timing": "movement_conditioned"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "armor_penetration",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": {
+                  "modifier": 0,
+                  "quantity": 1,
+                  "sides": 6
+                },
+                "fixed_attacks": null
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Blast",
+                "Heavy"
+              ],
+              "name": "Missile launcher (frag)",
+              "profile_id": "csm-v1008:legionaries:missile-launcher:frag",
+              "range_profile": {
+                "distance_inches": 48,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "ballistic_skill",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "strength",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              }
+            },
+            {
+              "abilities": [
+                {
+                  "ability_id": "heavy:stationary-or-policy-defined",
+                  "ability_kind": "heavy",
+                  "condition": "stationary_or_policy_defined",
+                  "name": "Heavy",
+                  "parameters": [],
+                  "target_keywords": [],
+                  "timing": "movement_conditioned"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -2,
+                "characteristic": "armor_penetration",
+                "final": -2,
+                "raw": -2,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 1
+              },
+              "damage_profile": {
+                "dice_expression": {
+                  "modifier": 0,
+                  "quantity": 1,
+                  "sides": 6
+                },
+                "fixed_damage": null
+              },
+              "keywords": [
+                "Heavy"
+              ],
+              "name": "Missile launcher (krak)",
+              "profile_id": "csm-v1008:legionaries:missile-launcher:krak",
+              "range_profile": {
+                "distance_inches": 48,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "ballistic_skill",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 9,
+                "characteristic": "strength",
+                "final": 9,
+                "raw": 9,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Plasma gun",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:legionaries"
+          ],
+          "wargear_id": "csm-v1008:legionaries:plasma-gun",
+          "weapon_profiles": [
+            {
+              "abilities": [
+                {
+                  "ability_id": "rapid-fire:1",
+                  "ability_kind": "rapid_fire",
+                  "condition": null,
+                  "name": "Rapid Fire 1",
+                  "parameters": [
+                    {
+                      "name": "value",
+                      "value": 1
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -2,
+                "characteristic": "armor_penetration",
+                "final": -2,
+                "raw": -2,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 1
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Rapid Fire"
+              ],
+              "name": "Plasma gun (standard)",
+              "profile_id": "csm-v1008:legionaries:plasma-gun:standard",
+              "range_profile": {
+                "distance_inches": 24,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "ballistic_skill",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 7,
+                "characteristic": "strength",
+                "final": 7,
+                "raw": 7,
+                "value_kind": "numeric"
+              }
+            },
+            {
+              "abilities": [
+                {
+                  "ability_id": "rapid-fire:1",
+                  "ability_kind": "rapid_fire",
+                  "condition": null,
+                  "name": "Rapid Fire 1",
+                  "parameters": [
+                    {
+                      "name": "value",
+                      "value": 1
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -3,
+                "characteristic": "armor_penetration",
+                "final": -3,
+                "raw": -3,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 1
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 2
+              },
+              "keywords": [
+                "Hazardous",
+                "Rapid Fire"
+              ],
+              "name": "Plasma gun (supercharge)",
+              "profile_id": "csm-v1008:legionaries:plasma-gun:supercharge",
+              "range_profile": {
+                "distance_inches": 24,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "ballistic_skill",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 8,
+                "characteristic": "strength",
+                "final": 8,
+                "raw": 8,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reaper chaincannon",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:legionaries"
+          ],
+          "wargear_id": "csm-v1008:legionaries:reaper-chaincannon",
+          "weapon_profiles": [
+            {
+              "abilities": [
+                {
+                  "ability_id": "heavy:stationary-or-policy-defined",
+                  "ability_kind": "heavy",
+                  "condition": "stationary_or_policy_defined",
+                  "name": "Heavy",
+                  "parameters": [],
+                  "target_keywords": [],
+                  "timing": "movement_conditioned"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "armor_penetration",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 8
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Heavy"
+              ],
+              "name": "Reaper chaincannon",
+              "profile_id": "csm-v1008:legionaries:reaper-chaincannon:standard",
+              "range_profile": {
+                "distance_inches": 24,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "ballistic_skill",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:legionaries"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 5,
+                "characteristic": "strength",
+                "final": 5,
+                "raw": 5,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Astartes chainsword",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:legionaries"
+          ],
+          "wargear_id": "csm-v1008:legionaries:astartes-chainsword",
+          "weapon_profiles": [
+            {
+              "abilities": [],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -1,
+                "characteristic": "armor_penetration",
+                "final": -1,
+                "raw": -1,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 4
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [],
+              "name": "Astartes chainsword",
+              "profile_id": "csm-v1008:legionaries:astartes-chainsword:standard",
+              "range_profile": {
+                "distance_inches": null,
+                "kind": "melee"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "weapon_skill",
                 "final": 3,
                 "raw": 3,
                 "value_kind": "numeric"
@@ -6342,6 +7945,222 @@
             "source_ids": [
               "40k-app:v1008:chaos-space-marines:chosen"
             ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:chosen:combi-weapon"
+            ],
+            "conditions": [
+              {
+                "kind": "model_not_equipped_with",
+                "wargear_ids": [
+                  "csm-v1008:chosen:power-fist"
+                ]
+              }
+            ],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chosen:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:chosen:combi-weapon"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:chosen:chosen-champion",
+            "option_id": "csm-v1008:chosen:chosen-champion:combi-weapon:swap",
+            "selection_limit": {
+              "max_group_selections_per_increment": 2,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:chosen:combi-weapon:group"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:chosen"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:chosen:combi-weapon"
+            ],
+            "conditions": [
+              {
+                "kind": "model_not_equipped_with",
+                "wargear_ids": [
+                  "csm-v1008:chosen:power-fist"
+                ]
+              }
+            ],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chosen:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:chosen:combi-weapon"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:chosen:chosen",
+            "option_id": "csm-v1008:chosen:chosen:combi-weapon:swap",
+            "selection_limit": {
+              "max_group_selections_per_increment": 2,
+              "max_option_selections_per_increment": 2,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:chosen:combi-weapon:group"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:chosen"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:chosen:paired-accursed-weapons"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chosen:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:chosen:paired-accursed-weapons"
+              },
+              {
+                "kind": "remove_wargear_if_selected",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chosen:accursed-weapon",
+                "wargear_count": 0,
+                "wargear_id": "csm-v1008:chosen:paired-accursed-weapons"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:chosen:chosen",
+            "option_id": "csm-v1008:chosen:chosen:paired-accursed-weapons:swap",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:chosen:paired-accursed-weapons:group"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:chosen"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:chosen:paired-accursed-weapons"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chosen:boltgun",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:chosen:paired-accursed-weapons"
+              },
+              {
+                "kind": "remove_wargear_if_selected",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chosen:accursed-weapon",
+                "wargear_count": 0,
+                "wargear_id": "csm-v1008:chosen:paired-accursed-weapons"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:chosen:chosen-champion",
+            "option_id": "csm-v1008:chosen:chosen-champion:paired-accursed-weapons:swap",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:chosen:paired-accursed-weapons:group"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:chosen"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:chosen:power-fist"
+            ],
+            "conditions": [
+              {
+                "kind": "model_equipped_with",
+                "wargear_ids": [
+                  "csm-v1008:chosen:boltgun"
+                ]
+              }
+            ],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chosen:accursed-weapon",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:chosen:power-fist"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:chosen:chosen",
+            "option_id": "csm-v1008:chosen:chosen:power-fist:swap",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:chosen:power-fist:group"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:chosen"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "csm-v1008:chosen:power-fist"
+            ],
+            "conditions": [
+              {
+                "kind": "model_equipped_with",
+                "wargear_ids": [
+                  "csm-v1008:chosen:boltgun"
+                ]
+              }
+            ],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "csm-v1008:chosen:accursed-weapon",
+                "wargear_count": 1,
+                "wargear_id": "csm-v1008:chosen:power-fist"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "csm-v1008:chosen:chosen-champion",
+            "option_id": "csm-v1008:chosen:chosen-champion:power-fist:swap",
+            "selection_limit": {
+              "max_group_selections_per_increment": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 5,
+              "selection_group_id": "csm-v1008:chosen:power-fist:group"
+            },
+            "source_ids": [
+              "40k-app:v1008:chaos-space-marines:chosen"
+            ]
           }
         ]
       },
@@ -6675,6 +8494,220 @@
                 "characteristic": "strength",
                 "final": 5,
                 "raw": 5,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combi-weapon",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:chosen"
+          ],
+          "wargear_id": "csm-v1008:chosen:combi-weapon",
+          "weapon_profiles": [
+            {
+              "abilities": [
+                {
+                  "ability_id": "anti-keyword:infantry:4",
+                  "ability_kind": "anti_keyword",
+                  "condition": null,
+                  "name": "Anti-Infantry 4+",
+                  "parameters": [
+                    {
+                      "name": "keyword",
+                      "value": "INFANTRY"
+                    },
+                    {
+                      "name": "threshold",
+                      "value": 4
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                },
+                {
+                  "ability_id": "devastating-wounds:mortal_wounds",
+                  "ability_kind": "devastating_wounds",
+                  "condition": null,
+                  "name": "Devastating Wounds",
+                  "parameters": [
+                    {
+                      "name": "effect",
+                      "value": "mortal_wounds"
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                },
+                {
+                  "ability_id": "rapid-fire:1",
+                  "ability_kind": "rapid_fire",
+                  "condition": null,
+                  "name": "Rapid Fire 1",
+                  "parameters": [
+                    {
+                      "name": "value",
+                      "value": 1
+                    }
+                  ],
+                  "target_keywords": [],
+                  "timing": "attack_sequence"
+                }
+              ],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -1,
+                "characteristic": "armor_penetration",
+                "final": -1,
+                "raw": -1,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 1
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Devastating Wounds",
+                "Rapid Fire"
+              ],
+              "name": "Combi-weapon",
+              "profile_id": "csm-v1008:chosen:combi-weapon:standard",
+              "range_profile": {
+                "distance_inches": 24,
+                "kind": "distance"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 4,
+                "characteristic": "ballistic_skill",
+                "final": 4,
+                "raw": 4,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:chosen"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 5,
+                "characteristic": "strength",
+                "final": 5,
+                "raw": 5,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paired accursed weapons",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:chosen"
+          ],
+          "wargear_id": "csm-v1008:chosen:paired-accursed-weapons",
+          "weapon_profiles": [
+            {
+              "abilities": [],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -2,
+                "characteristic": "armor_penetration",
+                "final": -2,
+                "raw": -2,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 5
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 1
+              },
+              "keywords": [
+                "Twin-linked"
+              ],
+              "name": "Paired accursed weapons",
+              "profile_id": "csm-v1008:chosen:paired-accursed-weapons:standard",
+              "range_profile": {
+                "distance_inches": null,
+                "kind": "melee"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "weapon_skill",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:chosen"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 5,
+                "characteristic": "strength",
+                "final": 5,
+                "raw": 5,
+                "value_kind": "numeric"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Power fist",
+          "source_ids": [
+            "40k-app:v1008:chaos-space-marines:chosen"
+          ],
+          "wargear_id": "csm-v1008:chosen:power-fist",
+          "weapon_profiles": [
+            {
+              "abilities": [],
+              "armor_penetration": {
+                "applied_modifier_ids": [],
+                "base": -2,
+                "characteristic": "armor_penetration",
+                "final": -2,
+                "raw": -2,
+                "value_kind": "numeric"
+              },
+              "attack_profile": {
+                "dice_expression": null,
+                "fixed_attacks": 4
+              },
+              "damage_profile": {
+                "dice_expression": null,
+                "fixed_damage": 2
+              },
+              "keywords": [],
+              "name": "Power fist",
+              "profile_id": "csm-v1008:chosen:power-fist:standard",
+              "range_profile": {
+                "distance_inches": null,
+                "kind": "melee"
+              },
+              "skill": {
+                "applied_modifier_ids": [],
+                "base": 3,
+                "characteristic": "weapon_skill",
+                "final": 3,
+                "raw": 3,
+                "value_kind": "numeric"
+              },
+              "source_ids": [
+                "40k-app:v1008:chaos-space-marines:chosen"
+              ],
+              "strength": {
+                "applied_modifier_ids": [],
+                "base": 8,
+                "characteristic": "strength",
+                "final": 8,
+                "raw": 8,
                 "value_kind": "numeric"
               }
             }

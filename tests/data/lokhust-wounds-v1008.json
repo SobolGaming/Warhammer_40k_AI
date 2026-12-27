@@ -1,0 +1,320 @@
+{
+  "ability": {
+    "ability_id": "lokhust-heavy-destroyers:optimised-for-slaughter",
+    "effect_description": "Each time a model in this unit makes an attack with an enmitic exterminator that targets a unit (excluding MONSTERS and VEHICLES ), re-roll a Wound roll of 1. Each time a model in this unit makes an attack with a gauss destructor that targets a MONSTER or VEHICLE, re-roll a Wound roll of 1.",
+    "name": "Optimised for Slaughter",
+    "parameter_tokens": [],
+    "rule_ir_diagnostics": [],
+    "rule_ir_payload": {
+      "clauses": [
+        {
+          "clause_id": "40k-app:v1008:4472f9218386f0e70310f3a2d92929fe591bfccdcf82f1faa64c286cf74c515c:clause:001",
+          "conditions": [
+            {
+              "kind": "target_constraint",
+              "parameters": [
+                {
+                  "key": "keyword_match",
+                  "value": "none"
+                },
+                {
+                  "key": "required_keywords",
+                  "value": [
+                    "MONSTER",
+                    "VEHICLE"
+                  ]
+                },
+                {
+                  "key": "weapon_profile_id",
+                  "value": "lokhust-heavy-destroyers:v1008:enmitic-exterminator:34"
+                }
+              ],
+              "source_span": {
+                "end": 158,
+                "start": 0,
+                "text": "Each time a model in this unit makes an attack with an enmitic exterminator that targets a unit (excluding MONSTERS and VEHICLES ), re-roll a Wound roll of 1."
+              }
+            }
+          ],
+          "diagnostics": [],
+          "duration": null,
+          "effects": [
+            {
+              "kind": "reroll_permission",
+              "parameters": [
+                {
+                  "key": "attack_kind",
+                  "value": "ranged"
+                },
+                {
+                  "key": "mandatory",
+                  "value": true
+                },
+                {
+                  "key": "reroll_unmodified_value",
+                  "value": 1
+                },
+                {
+                  "key": "roll_type",
+                  "value": "wound"
+                }
+              ],
+              "source_span": {
+                "end": 157,
+                "start": 132,
+                "text": "re-roll a Wound roll of 1"
+              }
+            }
+          ],
+          "source_span": {
+            "end": 158,
+            "start": 0,
+            "text": "Each time a model in this unit makes an attack with an enmitic exterminator that targets a unit (excluding MONSTERS and VEHICLES ), re-roll a Wound roll of 1."
+          },
+          "target": {
+            "kind": "this_unit",
+            "parameters": [],
+            "source_span": {
+              "end": 30,
+              "start": 21,
+              "text": "this unit"
+            }
+          },
+          "template_id": "phase17c:reroll-permission",
+          "trigger": null,
+          "unsupported_reason": null
+        },
+        {
+          "clause_id": "40k-app:v1008:4472f9218386f0e70310f3a2d92929fe591bfccdcf82f1faa64c286cf74c515c:clause:002",
+          "conditions": [
+            {
+              "kind": "target_constraint",
+              "parameters": [
+                {
+                  "key": "keyword_match",
+                  "value": "any"
+                },
+                {
+                  "key": "required_keywords",
+                  "value": [
+                    "MONSTER",
+                    "VEHICLE"
+                  ]
+                },
+                {
+                  "key": "weapon_profile_id",
+                  "value": "lokhust-heavy-destroyers:stock:gauss-destructor:34"
+                }
+              ],
+              "source_span": {
+                "end": 291,
+                "start": 159,
+                "text": "Each time a model in this unit makes an attack with a gauss destructor that targets a MONSTER or VEHICLE, re-roll a Wound roll of 1."
+              }
+            }
+          ],
+          "diagnostics": [],
+          "duration": null,
+          "effects": [
+            {
+              "kind": "reroll_permission",
+              "parameters": [
+                {
+                  "key": "attack_kind",
+                  "value": "ranged"
+                },
+                {
+                  "key": "mandatory",
+                  "value": true
+                },
+                {
+                  "key": "reroll_unmodified_value",
+                  "value": 1
+                },
+                {
+                  "key": "roll_type",
+                  "value": "wound"
+                }
+              ],
+              "source_span": {
+                "end": 290,
+                "start": 265,
+                "text": "re-roll a Wound roll of 1"
+              }
+            }
+          ],
+          "source_span": {
+            "end": 291,
+            "start": 159,
+            "text": "Each time a model in this unit makes an attack with a gauss destructor that targets a MONSTER or VEHICLE, re-roll a Wound roll of 1."
+          },
+          "target": {
+            "kind": "this_unit",
+            "parameters": [],
+            "source_span": {
+              "end": 189,
+              "start": 180,
+              "text": "this unit"
+            }
+          },
+          "template_id": "phase17c:reroll-permission",
+          "trigger": null,
+          "unsupported_reason": null
+        }
+      ],
+      "diagnostics": [],
+      "ir_hash": "8d0e66f3e925913141f0ddf006e7c7c2f27284e959b6cf95553f16d228ba4130",
+      "normalized_text": "Each time a model in this unit makes an attack with an enmitic exterminator that targets a unit (excluding MONSTERS and VEHICLES ), re-roll a Wound roll of 1. Each time a model in this unit makes an attack with a gauss destructor that targets a MONSTER or VEHICLE, re-roll a Wound roll of 1.",
+      "parser_version": "reviewed-v1008-profile-wounds-v1",
+      "rule_id": "40k-app:v1008:4472f9218386f0e70310f3a2d92929fe591bfccdcf82f1faa64c286cf74c515c",
+      "schema_version": "phase17c-rule-ir-v1",
+      "source_id": "40k-app:v1008:4472f9218386f0e70310f3a2d92929fe591bfccdcf82f1faa64c286cf74c515c"
+    },
+    "source_id": "40k-app:v1008:4472f9218386f0e70310f3a2d92929fe591bfccdcf82f1faa64c286cf74c515c",
+    "source_kind": "datasheet",
+    "source_wargear_id": null,
+    "support": "generic_rule_ir",
+    "timing_tags": []
+  },
+  "gear": {
+    "name": "Enmitic exterminator",
+    "source_ids": [
+      "faction-app:necrons:datasheet:lokhust-heavy-destroyers:app-data-1008"
+    ],
+    "wargear_id": "lokhust-heavy-destroyers:v1008:enmitic-exterminator",
+    "weapon_profiles": [
+      {
+        "abilities": [
+          {
+            "ability_id": "heavy:stationary-or-policy-defined",
+            "ability_kind": "heavy",
+            "condition": "stationary_or_policy_defined",
+            "name": "Heavy",
+            "parameters": [],
+            "target_keywords": [],
+            "timing": "movement_conditioned"
+          },
+          {
+            "ability_id": "rapid-fire:6",
+            "ability_kind": "rapid_fire",
+            "condition": null,
+            "name": "Rapid Fire 6",
+            "parameters": [
+              {
+                "name": "value",
+                "value": 6
+              }
+            ],
+            "target_keywords": [],
+            "timing": "attack_sequence"
+          },
+          {
+            "ability_id": "sustained-hits:1",
+            "ability_kind": "sustained_hits",
+            "condition": null,
+            "name": "Sustained Hits 1",
+            "parameters": [
+              {
+                "name": "value",
+                "value": 1
+              }
+            ],
+            "target_keywords": [],
+            "timing": "attack_sequence"
+          }
+        ],
+        "armor_penetration": {
+          "applied_modifier_ids": [],
+          "base": -1,
+          "characteristic": "armor_penetration",
+          "final": -1,
+          "raw": -1,
+          "value_kind": "numeric"
+        },
+        "attack_profile": {
+          "dice_expression": null,
+          "fixed_attacks": 6
+        },
+        "damage_profile": {
+          "dice_expression": null,
+          "fixed_damage": 1
+        },
+        "keywords": [
+          "Heavy",
+          "Rapid Fire",
+          "Sustained Hits"
+        ],
+        "name": "Enmitic exterminator",
+        "profile_id": "lokhust-heavy-destroyers:v1008:enmitic-exterminator:34",
+        "range_profile": {
+          "distance_inches": 36,
+          "kind": "distance"
+        },
+        "skill": {
+          "applied_modifier_ids": [],
+          "base": 3,
+          "characteristic": "ballistic_skill",
+          "final": 3,
+          "raw": 3,
+          "value_kind": "numeric"
+        },
+        "source_ids": [
+          "faction-app:necrons:datasheet:lokhust-heavy-destroyers:app-data-1008"
+        ],
+        "strength": {
+          "applied_modifier_ids": [],
+          "base": 6,
+          "characteristic": "strength",
+          "final": 6,
+          "raw": 6,
+          "value_kind": "numeric"
+        }
+      }
+    ]
+  },
+  "source": {
+    "base_source": "Event Companion v1.4 page 80",
+    "equipment": [
+      "text Every model is equipped with:"
+    ],
+    "file": "warhammer-v1008-card-batch20-20261222.json",
+    "height_source": {
+      "Lokhust Heavy Destroyer": {
+        "basis": "model",
+        "index": 26,
+        "observation": "necrons/units/lokhust-heavy-destroyers#lokhust-heavy-destroyer",
+        "profile": "fdea9fcc9bbd9537cfd6424be5a7fd02985ed96d62f13020801d0dacca38bcca",
+        "proof": {
+          "rows": 53,
+          "sha256": "f363b834060d97375f3ce992f965f57e0040cd5f6d37ab1127a26df0adef79c8"
+        },
+        "source": "attachment-necrons"
+      }
+    },
+    "index": 47,
+    "path": "necrons/units/lokhust-heavy-destroyers",
+    "sha256": "e421eb5a3c7f0782b09356eb2a934b5c87cf11b33a688c9f1e68a0bb1d691cb1"
+  },
+  "spans": [
+    [
+      34,
+      50,
+      "21fddcecd0e1152232a76630f344fdfd0c3e15df9a6a47782117f47055d23c01"
+    ],
+    [
+      50,
+      63,
+      "306699a7ad3fd34e09f439d18b401a779af991f46bd74803596032cfa07b73e5"
+    ],
+    [
+      108,
+      109,
+      "48830ff99ad6925393df6932f0f9fdf0794cf186ec7475eaf9eaf705970a8772"
+    ],
+    [
+      114,
+      124,
+      "b5f6f5eeca392570a830958cf609d33bd6a99c34877b2f8e4d1c423a984e34f6"
+    ]
+  ]
+}

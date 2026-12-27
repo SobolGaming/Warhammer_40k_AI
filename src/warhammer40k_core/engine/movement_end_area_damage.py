@@ -300,12 +300,18 @@ class MovementEndAreaDamage:
             ModelPlacement,
             geometry_model_for_placement,
         )
+        from warhammer40k_core.engine.objective_control_replacement_history import (
+            catalog_armies_before_event,
+        )
         from warhammer40k_core.engine.primary_mission_boundary_physical_authority import (
             physical_model_authority_before_event,
         )
         from warhammer40k_core.engine.shooting_selection_range import target_in_range_model_ids
         from warhammer40k_core.geometry.volume import Model
 
+        # Match the historical poses to the profiles that owned them when the
+        # table opened, including any models pruned by a later replacement.
+        armies, _ = catalog_armies_before_event(state, decisions.event_log.records, index)
         placed = {
             p.model_instance_id: p
             for p in physical_model_authority_before_event(
@@ -318,10 +324,10 @@ class MovementEndAreaDamage:
         }
         caster = None
         enemy: dict[str, list[Model]] = {}
-        for army in state.army_definitions:
+        for army in armies:
             for unit in army.units:
                 view = rules_unit_view_from_armies(
-                    armies=tuple(state.army_definitions), unit_instance_id=unit.unit_instance_id
+                    armies=armies, unit_instance_id=unit.unit_instance_id
                 )
                 for m in unit.own_models:
                     mid = m.model_instance_id

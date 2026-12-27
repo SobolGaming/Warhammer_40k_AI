@@ -1142,3 +1142,79 @@ def _last_event_payload(decisions: DecisionController, event_type: str) -> dict[
             raise TypeError(f"{event_type} payload is not an object.")
         return payload
     raise AssertionError(f"Missing event {event_type}.")
+
+
+def test_prioritised_efficiency_attached_target_and_component_ids() -> None:
+    from tests.phase11c_command_phase_helpers import center_marker_definition, with_model_offsets
+    from tests.secondary_when_drawn_rules_unit_helpers import attached_when_drawn_state
+
+    setup = battle_state().mission_setup
+    assert setup is not None
+    state = attached_when_drawn_state(
+        setup=setup,
+        card_player_id="player-b",
+        bodyguard_model_count=5,
+        secondary_mission_id="assassination",
+        record_card=False,
+    )
+    _mark_player_as_votann(state, player_id="player-a")
+    owner = state.army_definition_for_player("player-a")
+    opponent = state.army_definition_for_player("player-b")
+    assert owner is not None
+    assert opponent is not None
+    (group,) = owner.attached_units
+    attacker = opponent.units[0]
+    ctx = replace(
+        _wound_context(
+            state=state,
+            attacking_unit_id=attacker.unit_instance_id,
+            target_unit_id=group.attached_unit_instance_id,
+            strength=5,
+            toughness=4,
+        ),
+        attacker_model_instance_id=attacker.own_models[0].model_instance_id,
+    )
+    assert army_rule.prioritised_efficiency_wound_roll_modifier(ctx) == 0
+    _mark_player_as_votann(state, player_id="player-b")
+    shot = replace(
+        _hit_context(
+            state=state,
+            attacking_unit_id=attacker.unit_instance_id,
+            target_unit_id=group.attached_unit_instance_id,
+        ),
+        attacker_model_instance_id=attacker.own_models[0].model_instance_id,
+    )
+    assert army_rule.prioritised_efficiency_hit_roll_modifier(shot) == 0
+    field = state.battlefield_state
+    assert field is not None
+    (leader,) = group.leader_unit_instance_ids
+    placement = field.unit_placement_by_id(leader)
+    state.battlefield_state = field.with_unit_placement(
+        with_model_offsets(placement, center_marker_definition(state), offsets=((0.0, 0.0),))
+    )
+    assert army_rule.prioritised_efficiency_hit_roll_modifier(shot) == 1
+    gain = state.gain_faction_resource(
+        player_id="player-a",
+        resource_kind=army_rule.YIELD_POINT_RESOURCE_KIND,
+        amount=7,
+        source_id="test:attached-votann",
+    )
+    assert gain.status is FactionResourceStatus.APPLIED
+    leader_unit = next(u for u in owner.units if u.unit_instance_id == leader)
+    return_shot = replace(
+        shot,
+        attacking_unit_instance_id=group.attached_unit_instance_id,
+        attacker_model_instance_id=leader_unit.own_models[0].model_instance_id,
+        target_unit_instance_id=attacker.unit_instance_id,
+    )
+    assert army_rule.prioritised_efficiency_hit_roll_modifier(return_shot) == 1
+    for uid in (group.attached_unit_instance_id, *group.component_unit_instance_ids):
+        assert (
+            army_rule.prioritised_efficiency_wound_roll_modifier(
+                replace(ctx, target_unit_instance_id=uid)
+            )
+            == -1
+        )
+    assert army_rule.prioritised_efficiency_wound_roll_modifier(replace(ctx, strength=4)) == 0
+    _add_unit_keyword(state, unit_instance_id=group.bodyguard_unit_instance_id, keyword="Vehicle")
+    assert army_rule.prioritised_efficiency_wound_roll_modifier(ctx) == 0

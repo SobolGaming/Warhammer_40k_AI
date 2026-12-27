@@ -709,6 +709,12 @@ class MovementEnvelope:
         )
 
     def _models_are_coherent_pair(self, first: Model, second: Model) -> bool:
+        if first.measures_every_part or second.measures_every_part:
+            return first.is_within_engagement_range(
+                second,
+                horizontal_inches=self.coherency_horizontal_inches,
+                vertical_inches=self.coherency_vertical_inches,
+            )
         if (
             first.volume.vertical_gap_to(first.pose, second.volume, second.pose)
             > self.coherency_vertical_inches

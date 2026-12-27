@@ -17,14 +17,16 @@ from warhammer40k_core.engine.damage_allocation import model_by_id, unit_owner_p
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
-from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.revival_phase_start import validate_revival_selection_phase_start
 from warhammer40k_core.engine.rules_units import (
+    RulesUnitView,
     rules_unit_view_by_id,
 )
 from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
+from warhammer40k_core.engine.unit_state import StartingStrengthRecord
 
 SELECT_HEALING_MODEL_DECISION_TYPE = "select_healing_model"
 CORE_HEALING_RULE_ID = "gw-11e-core-modifiers:healing"
@@ -290,6 +292,9 @@ class HealingEffect:
                 raise GameLifecycleError(
                     "HealingEffect finish step must be the final resolved step."
                 )
+        hctx.step_healing_scope(
+            self.source_context, steps, HealingStepKind.HEAL_WOUND, HealingStepKind.NO_EFFECT
+        )
         object.__setattr__(self, "resolved_steps", steps)
 
     def is_complete(self) -> bool:
@@ -747,6 +752,8 @@ def invalid_healing_model_decision_status(
     selection = HealingModelSelection.from_result(request=request, result=result)
     stale_field = _healing_selection_stale_field(
         state=state,
+        request=request,
+        candidates=_selection_candidates(state, effect, selection),
         selection=selection,
         effect=effect,
     )
@@ -785,6 +792,15 @@ def healing_step_kind_from_token(token: object) -> HealingStepKind:
         raise GameLifecycleError(f"Unsupported HealingStepKind token: {token}.") from exc
 
 
+def healing_has_revival_capacity(
+    *, rules_unit: RulesUnitView, starting_strength: StartingStrengthRecord
+) -> bool:
+    """Destroyed identities need not imply a vacancy after model materialization."""
+    if rules_unit.unit_instance_id != starting_strength.unit_instance_id:
+        raise GameLifecycleError("Healing starting strength belongs to a different rules unit.")
+    return len(rules_unit.alive_models()) < starting_strength.starting_model_count
+
+
 def _healing_candidates_for_next_step(
     *,
     state: GameState,
@@ -794,8 +810,14 @@ def _healing_candidates_for_next_step(
         state=state,
         unit_instance_id=effect.target_unit_instance_id,
     )
-    wounded_model_ids = hctx.selected_wounded_healing_model_ids(
+    scope = hctx.step_healing_scope(
         effect.source_context,
+        effect.resolved_steps,
+        HealingStepKind.HEAL_WOUND,
+        HealingStepKind.NO_EFFECT,
+    )
+    wounded_model_ids = hctx.selected_wounded_healing_model_ids(
+        scope,
         effect.resolved_steps,
         HealingStepKind.HEAL_WOUND,
         rules_unit.own_models,
@@ -804,11 +826,10 @@ def _healing_candidates_for_next_step(
         return _HealingStepCandidates(
             step_kind=HealingStepKind.HEAL_WOUND, model_ids=wounded_model_ids
         )
-    if hctx.healing_is_model_scoped(effect.source_context):
+    if hctx.healing_is_model_scoped(scope):
         return _HealingStepCandidates(step_kind=HealingStepKind.NO_EFFECT)
     starting_strength = state.starting_strength_record_for_unit(rules_unit.unit_instance_id)
-    alive_count = len(tuple(model for model in rules_unit.own_models if model.is_alive))
-    if alive_count >= starting_strength.starting_model_count:
+    if not healing_has_revival_capacity(rules_unit=rules_unit, starting_strength=starting_strength):
         return _HealingStepCandidates(step_kind=HealingStepKind.NO_EFFECT)
     battlefield = _battlefield_state(state)
     removed_ids = set(battlefield.removed_model_ids)
@@ -875,37 +896,75 @@ def healing_model_request(*, state: GameState, effect: HealingEffect) -> Decisio
         if candidates.step_kind is HealingStepKind.REVIVE_MODEL
         else None
     )
-    if candidates.step_kind is HealingStepKind.NO_EFFECT:
+    return healing_request_for_inventory(
+        effect=effect,
+        target=rules_unit_view_by_id(state=state, unit_instance_id=effect.target_unit_instance_id),
+        step_kind=candidates.step_kind,
+        model_ids=candidates.model_ids,
+        actor_id=healing_selection_actor_player_id(effect, state=state),
+        location=location,
+    )
+
+
+def wounded_healing_model_ids(target: RulesUnitView) -> tuple[str, ...]:
+    return hctx.selected_wounded_healing_model_ids(
+        None, (), HealingStepKind.HEAL_WOUND, target.own_models
+    )
+
+
+def healing_request_for_inventory(
+    *,
+    effect: HealingEffect,
+    target: RulesUnitView,
+    step_kind: HealingStepKind,
+    model_ids: tuple[str, ...],
+    actor_id: str,
+    location: JsonValue,
+) -> DecisionRequest:
+    """Build the same offer from live or independently reconstructed candidates."""
+    if target.unit_instance_id != effect.target_unit_instance_id or not model_ids:
+        raise GameLifecycleError("Healing request target inventory drifted.")
+    if step_kind is HealingStepKind.NO_EFFECT:
         raise GameLifecycleError("No-effect healing must not request a model selection.")
     step_index = effect.next_step_index()
-    options = [
-        DecisionOption(
-            option_id=_healing_option_id(
-                effect_id=effect.effect_id,
-                step_index=step_index,
-                model_instance_id=model_id,
-            ),
-            label=_healing_option_label(
-                state=state,
-                step_kind=candidates.step_kind,
-                model_instance_id=model_id,
-            ),
-            payload=validate_json_value(
-                _healing_selection_payload(
-                    effect=effect,
-                    selection_kind=candidates.step_kind,
-                    step_index=step_index,
-                    model_id=model_id,
-                    legal_model_ids=candidates.model_ids,
+    names = {m.model_instance_id: m.name for m in target.own_models}
+    options: list[DecisionOption] = []
+
+    def offer(kind: HealingStepKind, ids: tuple[str, ...]) -> None:
+        verb = "Heal" if kind is HealingStepKind.HEAL_WOUND else "Revive"
+        for model_id in ids:
+            if model_id not in names:
+                raise GameLifecycleError("Healing selection references a foreign model.")
+            options.append(
+                DecisionOption(
+                    option_id=_healing_option_id(
+                        effect_id=effect.effect_id,
+                        step_index=step_index,
+                        model_instance_id=model_id,
+                    ),
+                    label=f"{verb} {names[model_id]}",
+                    payload=validate_json_value(
+                        _healing_selection_payload(
+                            effect=effect,
+                            selection_kind=kind,
+                            step_index=step_index,
+                            model_id=model_id,
+                            legal_model_ids=ids,
+                        )
+                    ),
                 )
-            ),
-        )
-        for model_id in candidates.model_ids
-    ]
-    if (
-        candidates.step_kind is HealingStepKind.REVIVE_MODEL
-        and _healing_effect_allows_revival_finish(effect)
-    ):
+            )
+
+    offer(step_kind, model_ids)
+    alternatives = hctx.alternative_heal_model_ids(effect.source_context)
+    if alternatives and not effect.resolved_steps:
+        if (
+            step_kind is not HealingStepKind.REVIVE_MODEL
+            or alternatives != wounded_healing_model_ids(target)
+        ):
+            raise GameLifecycleError("Alternative healing model inventory drifted.")
+        offer(HealingStepKind.HEAL_WOUND, alternatives)
+    if step_kind is HealingStepKind.REVIVE_MODEL and _healing_effect_allows_revival_finish(effect):
         options.append(
             DecisionOption(
                 option_id=_healing_finish_option_id(
@@ -919,7 +978,7 @@ def healing_model_request(*, state: GameState, effect: HealingEffect) -> Decisio
                         selection_kind=HealingStepKind.FINISH,
                         step_index=step_index,
                         model_id=None,
-                        legal_model_ids=candidates.model_ids,
+                        legal_model_ids=model_ids,
                     )
                 ),
             )
@@ -927,13 +986,13 @@ def healing_model_request(*, state: GameState, effect: HealingEffect) -> Decisio
     return DecisionRequest(
         request_id=f"{effect.effect_id}:healing-step-{step_index:03d}",
         decision_type=SELECT_HEALING_MODEL_DECISION_TYPE,
-        actor_id=healing_selection_actor_player_id(effect, state=state),
+        actor_id=actor_id,
         payload=validate_json_value(
             {
-                "selection_kind": candidates.step_kind.value,
+                "selection_kind": step_kind.value,
                 "effect": effect.to_payload(),
                 "step_index": step_index,
-                "legal_model_ids": list(candidates.model_ids),
+                "legal_model_ids": list(model_ids),
                 **({"revival_location": location} if location is not None else {}),
             }
         ),
@@ -1067,21 +1126,21 @@ def healing_selection_actor_player_id(effect: HealingEffect, *, state: GameState
     return unit_owner_player_id(state=state, unit_instance_id=effect.target_unit_instance_id)
 
 
-def _validate_selection_matches_effect(
-    *,
-    selection: HealingModelSelection,
-    effect: HealingEffect,
-) -> None:
-    if selection.effect_id != effect.effect_id:
-        raise GameLifecycleError("Healing selection effect_id drift.")
-    if selection.target_unit_instance_id != effect.target_unit_instance_id:
-        raise GameLifecycleError("Healing selection target_unit_instance_id drift.")
-    if selection.step_index != effect.next_step_index():
-        raise GameLifecycleError("Healing selection step_index drift.")
-    if selection.source_rule_id != effect.source_rule_id:
-        raise GameLifecycleError("Healing selection source_rule_id drift.")
-    if selection.source_context != effect.source_context:
-        raise GameLifecycleError("Healing selection source_context drift.")
+def _selection_candidates(
+    state: GameState, effect: HealingEffect, selection: HealingModelSelection
+) -> _HealingStepCandidates:
+    candidates = _healing_candidates_for_next_step(state=state, effect=effect)
+    if (
+        not effect.resolved_steps
+        and candidates.step_kind is HealingStepKind.REVIVE_MODEL
+        and selection.selection_kind is HealingStepKind.HEAL_WOUND
+    ):
+        alternatives = hctx.alternative_heal_model_ids(effect.source_context)
+        if alternatives:
+            return _HealingStepCandidates(
+                step_kind=HealingStepKind.HEAL_WOUND, model_ids=alternatives
+            )
+    return candidates
 
 
 def _validated_healing_selection(
@@ -1096,23 +1155,12 @@ def _validated_healing_selection(
     selection = HealingModelSelection.from_result(request=request, result=result)
     if selection.player_id != healing_selection_actor_player_id(effect, state=state):
         raise GameLifecycleError("Healing selection actor drifted from its source.")
-    _validate_selection_matches_effect(selection=selection, effect=effect)
-    candidates = _healing_candidates_for_next_step(state=state, effect=effect)
-    if selection.selection_kind is HealingStepKind.FINISH:
-        if (
-            candidates.step_kind is not HealingStepKind.REVIVE_MODEL
-            or not _healing_effect_allows_revival_finish(effect)
-        ):
-            raise GameLifecycleError("Healing finish selection is stale.")
-    elif selection.selection_kind is not candidates.step_kind:
-        raise GameLifecycleError("Healing model selection kind is stale.")
-    if selection.legal_model_ids != candidates.model_ids:
-        raise GameLifecycleError("Healing model legal candidates are stale.")
-    if (
-        selection.selection_kind is not HealingStepKind.FINISH
-        and selection.selected_model_id not in candidates.model_ids
-    ):
-        raise GameLifecycleError("Healing model selection is no longer legal.")
+    candidates = _selection_candidates(state, effect, selection)
+    stale = _healing_selection_stale_field(
+        state=state, request=request, candidates=candidates, selection=selection, effect=effect
+    )
+    if stale is not None:
+        raise GameLifecycleError(f"Healing model selection drifted at {stale}.")
     validate_revival_selection_phase_start(
         state=state,
         event_records=decisions.event_log.records,
@@ -1126,6 +1174,8 @@ def _validated_healing_selection(
 
 def _healing_selection_stale_field(
     *,
+    request: DecisionRequest,
+    candidates: _HealingStepCandidates,
     state: GameState,
     selection: HealingModelSelection,
     effect: HealingEffect,
@@ -1138,9 +1188,17 @@ def _healing_selection_stale_field(
         return "step_index"
     if selection.source_rule_id != effect.source_rule_id:
         return "source_rule_id"
-    if selection.source_context != effect.source_context:
+    if canonical_json(selection.source_context) != canonical_json(effect.source_context):
         return "source_context"
-    candidates = _healing_candidates_for_next_step(state=state, effect=effect)
+    alternatives = hctx.alternative_heal_model_ids(effect.source_context)
+    if alternatives and not effect.resolved_steps:
+        target = rules_unit_view_by_id(state=state, unit_instance_id=effect.target_unit_instance_id)
+        if alternatives != wounded_healing_model_ids(target):
+            return "alternative_heal_model_ids"
+        if canonical_json(request.to_payload()) != canonical_json(
+            healing_model_request(state=state, effect=effect).to_payload()
+        ):
+            return "options"
     if selection.selection_kind is HealingStepKind.FINISH:
         if (
             candidates.step_kind is not HealingStepKind.REVIVE_MODEL
@@ -1195,7 +1253,7 @@ def _invalid_finite_healing_decision_status(
         for option in request.options
         if option.option_id == result.selected_option_id
     )
-    if result.payload != selected_payload:
+    if canonical_json(result.payload) != canonical_json(selected_payload):
         return LifecycleStatus.invalid(
             stage=state.stage,
             message="Decision result payload does not match the selected healing option.",
@@ -1267,20 +1325,6 @@ def _healing_finish_option_id(*, effect_id: str, step_index: int) -> str:
 
 def _healing_effect_allows_revival_finish(effect: HealingEffect) -> bool:
     return hctx.healing_source_context_bool(effect.source_context, "allow_revival_finish")
-
-
-def _healing_option_label(
-    *,
-    state: GameState,
-    step_kind: HealingStepKind,
-    model_instance_id: str,
-) -> str:
-    model = model_by_id(state=state, model_instance_id=model_instance_id)
-    if step_kind is HealingStepKind.HEAL_WOUND:
-        return f"Heal {model.name}"
-    if step_kind is HealingStepKind.REVIVE_MODEL:
-        return f"Revive {model.name}"
-    raise GameLifecycleError("No-effect healing must not build an option label.")
 
 
 def _emit_healing_step(

@@ -33,7 +33,7 @@ from warhammer40k_core.engine.roster_points import (
     RosterEnhancementPointValue,
     RosterUnitPointValue,
 )
-from warhammer40k_core.engine.unit_factory import UnitFactoryError, model_wargear_ids_by_model_id
+from warhammer40k_core.engine.unit_factory import UnitFactoryError, profile_wargear_loadouts
 from warhammer40k_core.engine.wargear_selections import (
     ModelProfileSelection,
     WargearSelection,
@@ -145,6 +145,12 @@ class MfmArmyPointCalculation:
     def roster_enhancement_point_values(self) -> tuple[RosterEnhancementPointValue, ...]:
         return tuple(line.roster_enhancement_point_value() for line in self.enhancement_lines)
 
+    def matches_roster_points(self, request: ArmyMusterRequest) -> bool:
+        """Compare complete rows by selection identity, independent of ledger order."""
+        return set(self.roster_unit_point_values()) == set(request.unit_points) and set(
+            self.roster_enhancement_point_values()
+        ) == set(request.enhancement_point_values)
+
 
 def calculate_mfm_army_points(
     *,
@@ -157,6 +163,14 @@ def calculate_mfm_army_points(
     if type(request) is not ArmyMusterRequest:
         raise ArmyPointsError("MFM army points require an ArmyMusterRequest.")
     _validate_request_catalog_identity(catalog=catalog, request=request)
+    if source_package is None:
+        from warhammer40k_core.rules.mfm_validation import MfmSourceError
+        from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+        try:
+            source_package = mfm_2026_12.roster_prices(request.detachment_selection.faction_id)
+        except MfmSourceError as exc:
+            raise ArmyPointsError("MFM faction selection did not resolve to one faction.") from exc
     faction = _mfm_faction_for_request(
         catalog=catalog,
         request=request,
@@ -172,6 +186,7 @@ def calculate_mfm_army_points(
             datasheet=datasheet,
             mfm_unit=mfm_unit,
             unit_number=unit_number,
+            price_between_limits=source_package.source_version == "v1.7",
         )
         for selection, datasheet, mfm_unit, unit_number in priced_units
     )
@@ -185,6 +200,21 @@ def calculate_mfm_army_points(
         for assignment in request.enhancement_assignments
     )
     return MfmArmyPointCalculation(unit_lines=unit_lines, enhancement_lines=enhancement_lines)
+
+
+def validate_current_mfm_points(*, catalog: ArmyCatalog, request: ArmyMusterRequest) -> None:
+    """Authenticate current MFM claims without repricing unrelated historical ledgers."""
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+    package = mfm_2026_12.source_package()
+    if request.points_source_package_id != package.source_package_id:
+        prefix = package.source_package_id + ":"
+        if any(row.source_id.startswith(prefix) for row in request.unit_points):
+            raise ArmyPointsError("Current MFM rows require their points source package.")
+        return
+    pricing = calculate_mfm_army_points(catalog=catalog, request=request)
+    if not pricing.matches_roster_points(request):
+        raise ArmyPointsError("Roster points differ from the selected MFM rows.")
 
 
 def mfm_roster_unit_point_values(
@@ -431,6 +461,7 @@ def _unit_point_line(
     datasheet: DatasheetDefinition,
     mfm_unit: MfmUnitRecord,
     unit_number: int,
+    price_between_limits: bool,
 ) -> MfmUnitPointLine:
     model_selections = _resolved_model_profile_selections(
         datasheet=datasheet,
@@ -447,6 +478,7 @@ def _unit_point_line(
         bracket=bracket,
         datasheet=datasheet,
         model_selections=model_selections,
+        price_between_limits=price_between_limits,
     )
     wargear_points = 0
     wargear_source_ids: tuple[str, ...] = ()
@@ -493,6 +525,7 @@ def _base_and_add_on_rows(
     bracket: MfmUnitCostBracket,
     datasheet: DatasheetDefinition,
     model_selections: tuple[ModelProfileSelection, ...],
+    price_between_limits: bool,
 ) -> tuple[MfmUnitCostRow, tuple[MfmUnitCostRow, ...]]:
     selected_counts = _selected_source_model_counts(
         datasheet=datasheet,
@@ -507,7 +540,9 @@ def _base_and_add_on_rows(
         for model_id, count in selected_counts.items()
         if model_id not in add_on_model_ids
     }
-    base_row = _selected_base_row(bracket=bracket, selected_counts=base_counts)
+    base_row = _selected_base_row(
+        bracket=bracket, selected_counts=base_counts, price_between_limits=price_between_limits
+    )
     return base_row, add_on_rows
 
 
@@ -533,10 +568,22 @@ def _selected_base_row(
     *,
     bracket: MfmUnitCostBracket,
     selected_counts: dict[str, int],
+    price_between_limits: bool,
 ) -> MfmUnitCostRow:
     total_models = sum(selected_counts.values())
     if total_models < 1:
         raise ArmyPointsError("MFM base points require at least one selected model.")
+    # MFM v1.7 Starting Strength charges the upper row for intermediate sizes.
+    # Only two plain limits describe a range. Named and composite rows stay exact.
+    if price_between_limits and len(bracket.rows) == 2:
+        lower, upper = bracket.rows
+        if (
+            lower.model_count is not None
+            and upper.model_count is not None
+            and lower.model_count < total_models < upper.model_count
+            and all(row.model_id is None and not row.model_component_ids for row in bracket.rows)
+        ):
+            return upper
     matches = tuple(
         row
         for row in bracket.rows
@@ -921,21 +968,14 @@ def _resolved_model_loadouts(
     model_selections: tuple[ModelProfileSelection, ...],
     wargear_selections: tuple[WargearSelection, ...],
 ) -> dict[str, tuple[str, ...]]:
-    model_ids_by_profile = {
-        profile.model_profile_id: tuple(
-            f"{profile.model_profile_id}:{ordinal:03d}"
-            for ordinal in range(1, profile.model_count + 1)
-        )
-        for profile in model_selections
-    }
     try:
         mustering_options = resolve_mustering_option_selections(
             datasheet=datasheet,
             requested_selections=selection.mustering_option_selections,
         )
-        return model_wargear_ids_by_model_id(
+        return profile_wargear_loadouts(
             datasheet=datasheet,
-            model_ids_by_profile=model_ids_by_profile,
+            model_selections=model_selections,
             wargear_selections=wargear_selections,
             selected_mustering_options=mustering_options,
         )

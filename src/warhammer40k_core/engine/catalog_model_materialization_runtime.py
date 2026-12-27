@@ -6,13 +6,7 @@ from types import MappingProxyType
 from typing import cast
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
-from warhammer40k_core.core.dice import (
-    DiceExpression,
-    DiceRollSpec,
-    DiceRollSpecError,
-    DiceRollState,
-    DiceRollStatePayload,
-)
+from warhammer40k_core.core.dice import DiceRollSpecError
 from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.abilities import (
@@ -37,6 +31,7 @@ from warhammer40k_core.engine.battlefield_state import (
     PlacementError,
     UnitPlacement,
 )
+from warhammer40k_core.engine.catalog_materialization_dice import validate_materialization_die
 from warhammer40k_core.engine.catalog_model_materialization_support import (
     CATALOG_IR_MODEL_MATERIALIZATION_CONSUMER_ID,
     MaterializeModelsDescriptor,
@@ -796,7 +791,10 @@ def _validate_authoritative_materialization_roll(
         ("result_count", descriptor.result_count),
         ("successful", True),
     )
-    if any(payload.get(key) != expected for key, expected in exact_fields):
+    if any(
+        type(payload.get(key)) is not type(expected) or payload.get(key) != expected
+        for key, expected in exact_fields
+    ):
         raise GameLifecycleError("Model materialization roll context drift.")
     completion_event_id = _payload_string(payload, "attack_sequence_completed_event_id")
     completion_matches = tuple(
@@ -810,12 +808,20 @@ def _validate_authoritative_materialization_roll(
     if completion_payload.get("sequence_id") != attack_sequence_id:
         raise GameLifecycleError("Model materialization completion sequence drift.")
     destroyed_model_instance_id = _payload_string(payload, "destroyed_model_instance_id")
-    if destroyed_model_instance_id not in _destroyed_model_ids_for_sequence_events(
-        decisions=decisions,
+    from warhammer40k_core.engine.catalog_materialization_destruction_history import (
+        validate_materialization_roll_casualty,
+    )
+
+    events = decisions.event_log.records
+    validate_materialization_roll_casualty(
+        records=events,
+        roll_index=events.index(matches[0]),
+        completion_index=events.index(completion_matches[0]),
         attack_sequence_id=attack_sequence_id,
-        descriptor=descriptor,
-    ):
-        raise GameLifecycleError("Model materialization destruction evidence drift.")
+        destroyed_model_id=destroyed_model_instance_id,
+        eligible_sources=descriptor.destruction_source_kinds,
+        payload=payload,
+    )
     if not destroyed_model_matches_source(
         state=state,
         source=source,
@@ -823,20 +829,14 @@ def _validate_authoritative_materialization_roll(
         model_instance_id=destroyed_model_instance_id,
     ):
         raise GameLifecycleError("Model materialization destroyed model source drift.")
-    roll_payload = payload.get("roll")
-    if not isinstance(roll_payload, dict):
-        raise GameLifecycleError("Model materialization roll payload is malformed.")
-    roll = DiceRollState.from_payload(cast(DiceRollStatePayload, roll_payload))
-    expected_spec = DiceRollSpec(
-        expression=DiceExpression(quantity=1, sides=6),
-        reason=f"Model materialization for {destroyed_model_instance_id}",
-        roll_type="catalog.model_materialization.trigger",
-        actor_id=source.player_id,
+    validate_materialization_die(
+        events=events,
+        index=events.index(matches[0]),
+        payload=payload,
+        model_id=destroyed_model_instance_id,
+        player_id=source.player_id,
+        threshold=descriptor.success_threshold,
     )
-    if roll.original_result.spec != expected_spec:
-        raise GameLifecycleError("Model materialization roll specification drift.")
-    if roll.current_total < descriptor.success_threshold:
-        raise GameLifecycleError("Model materialization successful roll result drift.")
 
 
 def datasheet_replacement_is_eligible(
@@ -1130,6 +1130,9 @@ def _destroyed_model_ids_for_sequence_events(
             if not isinstance(source_context, dict):
                 raise GameLifecycleError("Mortal wound Split source context is malformed.")
             if source_context.get("sequence_id") != attack_sequence_id:
+                continue
+            if evidence.destruction_source_kind is DestructionSourceKind.HAZARDOUS:
+                # Only the aggregate below establishes the Hazardous trigger.
                 continue
             if evidence.destruction_source_kind not in descriptor.destruction_source_kinds:
                 continue

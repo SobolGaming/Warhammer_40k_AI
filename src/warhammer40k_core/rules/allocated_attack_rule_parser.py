@@ -11,7 +11,7 @@ from warhammer40k_core.rules.rule_ir import (
 
 _ATTACK_ALLOCATED_TO_MODEL_RE = re.compile(
     r"\beach\s+time\s+an?\s+attack\s+is\s+allocated\s+to\s+"
-    r"(?P<target>(?:the\s+)?bearer|this\s+model)\b",
+    r"(?P<target>(?:the\s+)?bearer|this\s+model|a\s+model\s+in\s+this\s+unit(?=\s*,))\b",
     re.IGNORECASE,
 )
 

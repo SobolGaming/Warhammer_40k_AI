@@ -17,6 +17,7 @@ from warhammer40k_core.engine.catalog_battle_shock_runtime import (
 from warhammer40k_core.engine.catalog_fight_end_triggered_movement_runtime import (
     catalog_fight_end_triggered_movement_hook_bindings,
 )
+from warhammer40k_core.engine.catalog_fight_protection import fight_protection_bindings
 from warhammer40k_core.engine.catalog_model_materialization_runtime import (
     CatalogModelMaterializationRuntime,
 )
@@ -137,7 +138,11 @@ def unit_destroyed_hook_bindings(
     ability_indexes_by_player_id: Mapping[str, AbilityCatalogIndex],
     armies: tuple[ArmyDefinition, ...],
 ) -> tuple[UnitDestroyedHookBinding, ...]:
+    from warhammer40k_core.engine.companion_casualties import companion_bindings
+
     return (
+        *companion_bindings(armies),
+        *fight_protection_bindings(ability_indexes_by_player_id),
         *catalog_return_on_death_unit_destroyed_hook_bindings(
             ability_indexes_by_player_id=ability_indexes_by_player_id,
             armies=armies,

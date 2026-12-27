@@ -97,7 +97,9 @@ def validate_pending_model_destruction_cause_inventory(
         from warhammer40k_core.engine.model_destruction_cause_producers import (
             attack_damage_model_destruction_cause_id_for_context,
         )
+        from warhammer40k_core.engine.retained_attack_mortals import pending as deferred
 
+        expected_cause_ids.update(c.cause_id for c in deferred(state, active_attack_sequence))
         for pending in active_attack_sequence.pending_attack_destructions:
             validate_pending_attack_destruction_boundary(
                 attack_sequence=active_attack_sequence,
@@ -343,7 +345,9 @@ def validate_pending_model_destruction_cause_inventory(
             if battlefield is None
             else battlefield.model_placement_or_none(authority.model_instance_id)
         )
-        source_phase = authority.producer_context.get("source_phase")
+        from warhammer40k_core.engine.retained_attack_mortals import pending_phase
+
+        source_phase = pending_phase(authority)
         if (
             model.is_alive
             or placement is None

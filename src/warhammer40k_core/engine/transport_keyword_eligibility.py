@@ -6,6 +6,9 @@ from typing import TypedDict
 
 from warhammer40k_core.core.model_keywords import ModelKeywordAssignment
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.linked_companions_v1008 import (
+    companion_rule,
+)
 
 
 class ModelCapacityPayload(TypedDict):
@@ -60,6 +63,9 @@ class ModelCapacity:
 
 
 def slots_for_model(policy: ModelCapacity | None, assignment: ModelKeywordAssignment) -> int:
+    linked = companion_rule(assignment.datasheet_id, assignment.source_ids)
+    if linked is not None and assignment.model_profile_id in linked.linked:
+        return 0
     if policy is None:
         return 1
     return (

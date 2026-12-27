@@ -32,6 +32,8 @@ from warhammer40k_core.engine.rule_deadly_demise_continuation import (
 )
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.decision_record import DecisionRecord
+    from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.model_destruction_cause_authority import (
         ModelDestructionCauseAuthority,
     )
@@ -40,6 +42,14 @@ if TYPE_CHECKING:
 def retained_destruction_provenance(record: RetainedModelDestruction) -> DestructionProvenance:
     if record.owner_kind is DestructionOwnerKind.RULE:
         return destruction_provenance_from_rule_context(record.owner_context)
+    if record.owner_kind is DestructionOwnerKind.ATTACK_MORTAL:
+        from warhammer40k_core.engine.model_destruction_cause_payload_validation import (
+            parse_mortal_wound_destruction_evidence,
+        )
+
+        return parse_mortal_wound_destruction_evidence(
+            record.owner_context.get("destruction_evidence")
+        ).destruction_attribution.destruction_provenance
     if record.owner_kind is DestructionOwnerKind.ATTACK_COLLATERAL:
         return DestructionProvenance.for_non_attack(DestructionSourceKind.DEADLY_DEMISE)
     sequence = AttackSequence.from_payload(cast(AttackSequencePayload, record.owner_context))
@@ -54,6 +64,74 @@ def retained_destruction_provenance(record: RetainedModelDestruction) -> Destruc
 
 def validate_retention_trigger_history(
     *,
+    record: RetainedModelDestruction,
+    cause: ModelDestructionCauseAuthority,
+    battle_round: int,
+    active_player_id: str,
+    phase: str,
+    event_records: tuple[EventRecord, ...],
+) -> None:
+    """Validate self-contained triggers. A unit grant needs its bearer history."""
+    from warhammer40k_core.engine.retained_attack_grants import unit_retention_grants
+
+    if unit_retention_grants(record.sources):
+        raise GameLifecycleError("Unit retention requires physical bearer history.")
+    _validate_retention_trigger_evidence(
+        inactive_unit_sources=frozenset(),
+        record=record,
+        cause=cause,
+        battle_round=battle_round,
+        active_player_id=active_player_id,
+        phase=phase,
+        event_records=event_records,
+    )
+
+
+def validate_retention_trigger_history_from_state(
+    *,
+    state: GameState,
+    decision_records: tuple[DecisionRecord, ...],
+    opening_index: int,
+    record: RetainedModelDestruction,
+    cause: ModelDestructionCauseAuthority,
+    battle_round: int,
+    active_player_id: str,
+    phase: str,
+    event_records: tuple[EventRecord, ...],
+) -> None:
+    """Authenticate the registered grants even when none were recorded at this opening."""
+    from warhammer40k_core.engine.retained_attack_grants import inactive_unit_retention_sources
+
+    inactive = inactive_unit_retention_sources(
+        attack=record.owner_context
+        if record.owner_kind in (DestructionOwnerKind.ATTACK, DestructionOwnerKind.ATTACK_MORTAL)
+        else None,
+        opening_index=opening_index,
+        battle_round=battle_round,
+        turn_player_id=active_player_id,
+        phase=phase,
+        state=state,
+        sources=record.sources,
+        victim_id=record.model_instance_id,
+        target_unit_instance_id=cause.rules_unit_instance_id,
+        logical_death_event_id=record.logical_death_event_id,
+        event_records=event_records,
+        decision_records=decision_records,
+    )
+    _validate_retention_trigger_evidence(
+        inactive_unit_sources=inactive,
+        record=record,
+        cause=cause,
+        battle_round=battle_round,
+        active_player_id=active_player_id,
+        phase=phase,
+        event_records=event_records[:opening_index],
+    )
+
+
+def _validate_retention_trigger_evidence(
+    *,
+    inactive_unit_sources: frozenset[str],
     record: RetainedModelDestruction,
     cause: ModelDestructionCauseAuthority,
     battle_round: int,
@@ -123,10 +201,13 @@ def validate_retention_trigger_history(
         ):
             raise GameLifecycleError("Retained source trigger provenance drift.")
         applicable = payload["applicable"]
-        fixed_conditions_met = destruction_reaction_fixed_conditions_met(
-            battle_round=battle_round,
-            destruction_provenance=provenance,
-            descriptor=descriptor,
+        fixed_conditions_met = (
+            source.source_id not in inactive_unit_sources
+            and destruction_reaction_fixed_conditions_met(
+                battle_round=battle_round,
+                destruction_provenance=provenance,
+                descriptor=descriptor,
+            )
         )
         if descriptor.get("requires_not_shot_or_fought_this_phase") is True:
             fixed_conditions_met = (

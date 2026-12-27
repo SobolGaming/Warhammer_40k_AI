@@ -6,6 +6,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Self, TypedDict
 
 from warhammer40k_core.engine.battlefield_state import BattlefieldRemovalKind
+from warhammer40k_core.engine.model_ownership_history import (
+    historical_starting_wounds_by_model_id,
+)
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.primary_battlefield_departure import (
     PrimaryBattlefieldDepartureState,
@@ -69,12 +72,7 @@ def secondary_model_destructions_for_boundary(
     boundary_departure_ids: frozenset[str] | None = None,
 ) -> tuple[SecondaryModelDestructionState, ...]:
     """Preserve occurrence turns and physical ownership without completing a unit."""
-    models = {
-        model.model_instance_id: model
-        for army in state.army_definitions
-        for unit in army.units
-        for model in unit.own_models
-    }
+    starting_wounds = historical_starting_wounds_by_model_id(state=state)
     record_key = _context_key(state, record.battle_round, record.active_player_id, record.phase)
     result: list[SecondaryModelDestructionState] = []
     for departure in state.primary_battlefield_departure_states:
@@ -90,14 +88,16 @@ def secondary_model_destructions_for_boundary(
             > record_key
         ):
             continue
-        if any(model_id not in models for model_id in departure.removed_model_instance_ids):
+        if any(
+            model_id not in starting_wounds for model_id in departure.removed_model_instance_ids
+        ):
             raise GameLifecycleError("Secondary model destruction references an unknown model.")
         result.append(
             SecondaryModelDestructionState(
                 departure=departure,
                 destroyed_models=tuple(
                     SecondaryDestroyedModelState(
-                        model_instance_id=model_id, starting_wounds=models[model_id].initial_wounds
+                        model_instance_id=model_id, starting_wounds=starting_wounds[model_id]
                     )
                     for model_id in departure.removed_model_instance_ids
                 ),

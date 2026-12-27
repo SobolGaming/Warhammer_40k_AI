@@ -1,0 +1,107 @@
+{
+  "schema": "explicit-provisional-model-geometry-v1",
+  "datasheet_id": "000001144",
+  "model_profile_name": "Hellflayer",
+  "sculpt": "Games Workshop Hellflayer, 96-part plastic kit",
+  "configuration": "GW plastic Hellflayer, standard single-kit blade-axle assembly on 120 × 92 mm oval, two mounted Daemonettes with intact hooked whips and one platform Daemonette on the two-Seeker chariot, standard stock pose, no scenic elevation, no conversion. Excludes Seeker, Herald and Exalted variants.",
+  "reference_url": "https://www.40k.app/1008/factions/chaos-daemons/units/hellflayers",
+  "kit_reference": "https://miniset.net/sets/gw-99129915012-3",
+  "height_mm": 89.916,
+  "measurement_origin": "Table plane at underside of standard base",
+  "measurement_endpoint": "Highest point of intact assembled silhouette including riders, whips and spikes",
+  "provider_identity": "Andrew G., Adeptus Ars, Hellflayer, last updated July 3 2023. Details, Height, and description and components.",
+  "image_url": null,
+  "measurement_reference": "https://www.adeptusars.com/miniatures/hellflayer",
+  "method": "Adopt the Hellflayer entry’s stated height as nominal overall height for the specified standard configuration. Convert by 25.4 mm per inch exactly. No model dimensions derived from the base or related kits.",
+  "confidence": "These endpoints are the intended interpretation only. The listing does not specify base inclusion, measurement endpoints, precise pose or head and spike options, method, or quantitative error. Unit conversion does not imply sub-millimetre accuracy. No independent height corroboration.",
+  "replacement_policy": "Replace in a new evidence version upon receiving reviewed table-to-highest-point evidence for this stock assembly; preserve provenance.",
+  "evidence_kind": "unverified_estimate",
+  "reviewer_status": "provisional_estimate",
+  "base_document_sha256": "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c",
+  "geometry": {
+    "evidence": [
+      {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "origin": "footprint_center_table_surface",
+        "source_units": "millimeters",
+        "source_dimensions": {
+          "length": 120.0,
+          "width": 92.0
+        },
+        "canonical_dimensions": {
+          "length": 4.724409448818898,
+          "width": 3.6220472440944884
+        },
+        "measurement_kind": "footprint",
+        "evidence_id": "000001144:hellflayer:footprint",
+        "evidence_kind": "official_base_size",
+        "reviewer_status": "accepted",
+        "source_id": "gw-11e-warhammer-event-companion-2026-12:base-size:page-65-chaos-daemons-hellflayers",
+        "document_reference": "Event Companion, December 2026, page 65",
+        "url": "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf"
+      },
+      {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "origin": "footprint_center_table_surface",
+        "source_units": "millimeters",
+        "source_dimensions": {
+          "height": 89.916
+        },
+        "canonical_dimensions": {
+          "height": 3.54
+        },
+        "measurement_kind": "height",
+        "evidence_id": "000001144:hellflayer:height",
+        "evidence_kind": "unverified_estimate",
+        "reviewer_status": "provisional_estimate",
+        "source_id": "estimate:2026-12:hellflayers:blade-axle:stock",
+        "document_reference": "data/source_audits/hellflayers_2026_12/geometry.json",
+        "url": "https://www.adeptusars.com/miniatures/hellflayer"
+      }
+    ],
+    "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters",
+      "evidence_id": "000001144:hellflayer:footprint",
+      "footprint_kind": "oval",
+      "footprint_id": "000001144:hellflayer:footprint",
+      "parts": [
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "origin": "footprint_center_table_surface",
+          "source_units": "millimeters",
+          "evidence_id": "000001144:hellflayer:footprint",
+          "footprint_kind": "oval",
+          "part_id": "base",
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "radius_x_inches": 2.362204724409449,
+          "radius_y_inches": 1.8110236220472442
+        }
+      ]
+    },
+    "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters",
+      "evidence_id": "000001144:hellflayer:height",
+      "height_inches": 3.54
+    },
+    "model_geometry_id": "000001144:hellflayer",
+    "model_profile_id": "000001144:hellflayer",
+    "rules_footprint_policy": "use_footprint",
+    "source_ids": [
+      "40k-app:v1008:chaos-daemons:hellflayers",
+      "estimate:2026-12:hellflayers:blade-axle:stock",
+      "gw-11e-warhammer-event-companion-2026-12:base-size:page-65-chaos-daemons-hellflayers"
+    ],
+    "support_base": null,
+    "z_offset": null
+  }
+}

@@ -127,7 +127,7 @@ def _is_allocated_attack_damage_modifier_clause(
         }
         or conditions
         or target is None
-        or target.kind is not RuleTargetKind.THIS_MODEL
+        or target.kind not in {RuleTargetKind.THIS_MODEL, RuleTargetKind.THIS_UNIT}
         or target.parameters
         or len(effects) != 1
     ):

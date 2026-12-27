@@ -177,6 +177,7 @@ def validate_faction_source_audit_bytes(raw: bytes) -> FactionSourceAudit:
         "december-v1008-daemons-and-thralls-2026-12-16",
         "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
         "december-v1008-daemons-pink-horrors-2026-12-16",
+        "december-v1008-daemons-hellflayers-2026-12-23",
     }:
         from warhammer40k_core.rules.faction_source_bounds import validate_reviewed_bounds
 
@@ -238,6 +239,7 @@ def authorize_faction_observation(
         "december-v1008-daemons-and-thralls-2026-12-16",
         "december-v1008-daemons-beasts-of-nurgle-2026-12-16",
         "december-v1008-daemons-pink-horrors-2026-12-16",
+        "december-v1008-daemons-hellflayers-2026-12-23",
         "december-v1008-daemons-gnarlmaw-2026-12-15",
         "december-v1008-shadow-legion-csm-2026-12-17",
     }:

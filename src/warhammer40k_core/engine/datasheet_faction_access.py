@@ -127,9 +127,7 @@ class DetachmentAllyAccess:
         except ArmyPointsError:
             yield ("ally_source_invalid", "Unable to authenticate roster points.")
             return
-        if set(pricing.roster_unit_point_values()) != set(request.unit_points) or set(
-            pricing.roster_enhancement_point_values()
-        ) != set(request.enhancement_point_values):
+        if not pricing.matches_roster_points(request):
             yield ("ally_source_invalid", "Points ledger differs from the selected faction.")
             return
         allies = {key for key, sheet in sheets.items() if sheet in self.members}

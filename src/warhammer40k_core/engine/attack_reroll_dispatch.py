@@ -11,6 +11,7 @@ from warhammer40k_core.core.dice import DiceRollResult, DiceRollResultPayload, D
 from warhammer40k_core.engine.attack_sequence_dice_rerolls import (
     _source_backed_attack_context_id_matches_active_pool,
     apply_source_backed_attack_dice_reroll_decision,
+    build_source_backed_hit_reroll_request,
     build_source_backed_wound_reroll_request,
 )
 from warhammer40k_core.engine.attack_sequence_model import (
@@ -156,7 +157,7 @@ def validate_pending_attack_rerolls(lifecycle: GameLifecycle) -> None:
                 ),
             )
         elif _is_attack_reroll(lifecycle, request):
-            validate_wound_reroll_request(lifecycle, request)
+            _validate_source_reroll_request(lifecycle, request)
 
 
 def _validate_reroll_request(
@@ -178,16 +179,18 @@ def _validate_reroll_request(
         offer = paid_hazardous_reroll_authority(state=state, decisions=decisions, request=request)
         validate_pending_paid_reroll(state=state, decisions=decisions, offer=offer, result=result)
     else:
-        validate_wound_reroll_request(lifecycle, request)
+        _validate_source_reroll_request(lifecycle, request)
 
 
 def _is_attack_reroll(lifecycle: GameLifecycle, request: DecisionRequest) -> bool:
     if request.decision_type != DICE_REROLL_DECISION_TYPE:
         return False
+    physical = _physical_roll_before_request(lifecycle, request)
     if (
         is_paid_hit_failure_request(request)
         or is_paid_attack_reroll_request(request)
-        or _issued_after_physical_wound(lifecycle, request)
+        or physical in ("attack_sequence.hit", "attack_sequence.wound")
+        or (isinstance(physical, str) and physical.startswith("random_characteristic.damage."))
     ):
         return True
     # A drifted pending payload cannot reclassify the originally issued choice.
@@ -209,7 +212,7 @@ def _is_attack_reroll(lifecycle: GameLifecycle, request: DecisionRequest) -> boo
     )
 
 
-def _issued_after_physical_wound(lifecycle: GameLifecycle, request: DecisionRequest) -> bool:
+def _physical_roll_before_request(lifecycle: GameLifecycle, request: DecisionRequest) -> JsonValue:
     """The original physical roll also binds routing when both wire copies drift."""
     last_roll_type: JsonValue = None
     for event in lifecycle.decision_controller.event_log.records:
@@ -223,11 +226,11 @@ def _issued_after_physical_wound(lifecycle: GameLifecycle, request: DecisionRequ
             event.event_type == "decision_requested"
             and event.payload.get("request_id") == request.request_id
         ):
-            return last_roll_type == "attack_sequence.wound"
-    return False
+            return last_roll_type
+    return None
 
 
-def validate_wound_reroll_request(lifecycle: GameLifecycle, request: DecisionRequest) -> None:
+def _validate_source_reroll_request(lifecycle: GameLifecycle, request: DecisionRequest) -> None:
     payload = request.payload
     if not isinstance(payload, dict):
         raise GameLifecycleError("Attack reroll requires an object payload.")
@@ -240,9 +243,35 @@ def validate_wound_reroll_request(lifecycle: GameLifecycle, request: DecisionReq
     )
     if len(issued) != 1 or canonical_json(issued[0]) != canonical_json(request.to_payload()):
         raise GameLifecycleError("Wound reroll request differs from its issued authority.")
-    if payload.get("roll_type") != "attack_sequence.wound" and not _issued_after_physical_wound(
-        lifecycle, request
+    physical_type = _physical_roll_before_request(lifecycle, request)
+    if any(
+        isinstance(t, str) and t.startswith("random_characteristic.damage.")
+        for t in (physical_type, payload.get("roll_type"))
     ):
+        sequence = active_attack_sequence_for_state(lifecycle._require_state())
+        if sequence is None:
+            raise GameLifecycleError("Damage reroll requires an active attack host.")
+        if physical_type != payload.get("roll_type"):
+            raise GameLifecycleError("Damage reroll physical roll type drift.")
+        # Devastating Wounds may roll Damage before any model is allocated.
+        # Once a Save is recorded the same attack cannot return to that path.
+        if sequence.pending_grouped_damage is not None or any(
+            event.event_type == "attack_sequence_step"
+            and isinstance(event.payload, dict)
+            and event.payload.get("step") == "save"
+            and event.payload.get("sequence_id") == sequence.sequence_id
+            and physical_type
+            == (
+                f"random_characteristic.damage.per_attack.{event.payload['attack_context_id']}:damage"
+            )
+            for event in lifecycle.decision_controller.event_log.records
+        ):
+            _validate_allocated_damage_reroll(lifecycle, request, sequence)
+        return
+    if "attack_sequence.hit" in (physical_type, payload.get("roll_type")):
+        _validate_hit_reroll_request(lifecycle, request)
+        return
+    if "attack_sequence.wound" not in (physical_type, payload.get("roll_type")):
         return
     state = lifecycle._require_state()
     decisions = lifecycle.decision_controller
@@ -363,3 +392,119 @@ def _unresolved_gathered_wound(
         if pending_context_id is not None and pending_context_id not in completed:
             return physical
     raise GameLifecycleError("Wound reroll has no unresolved gathered physical die.")
+
+
+def _validate_hit_reroll_request(lifecycle: GameLifecycle, request: DecisionRequest) -> None:
+    from warhammer40k_core.engine.gathered_dice_occurrence import unresolved_dice_occurrence
+
+    state = lifecycle._require_state()
+    decisions = lifecycle.decision_controller
+    sequence = active_attack_sequence_for_state(state)
+    if sequence is None:
+        raise GameLifecycleError("Hit reroll requires an active attack host.")
+    occurrence = unresolved_dice_occurrence(sequence=sequence, events=decisions.event_log.records)
+    if occurrence.step != "hit":
+        raise GameLifecycleError("Hit reroll physical occurrence drift.")
+    roll = latest_roll_state(decisions=decisions, roll_id=occurrence.physical.roll_id)
+    if roll != DiceRollState.from_result(occurrence.physical):
+        raise GameLifecycleError("Hit reroll requires an unresolved physical die.")
+    pool = occurrence.sequence.current_pool()
+    expected = build_source_backed_hit_reroll_request(
+        state=state,
+        decisions=decisions,
+        roll_state=roll,
+        attacking_unit_instance_id=sequence.attacking_unit_instance_id,
+        attacker_model_instance_id=pool.attacker_model_instance_id,
+        target_unit_instance_id=pool.target_unit_instance_id,
+        attack_context_id=occurrence.sequence.attack_context_id(),
+        source_phase=sequence.source_phase,
+        weapon_profile_id=pool.weapon_profile_id,
+        weapon_profile=pool.weapon_profile,
+        shooting_type=pool.shooting_type,
+        runtime_modifier_registry=lifecycle._require_runtime_content_bundle().runtime_modifier_registry,
+        request_id=request.request_id,
+    )
+    if expected is None or canonical_json(expected.to_payload()) != canonical_json(
+        request.to_payload()
+    ):
+        raise GameLifecycleError("Hit reroll request differs from current source authority.")
+
+
+def _validate_allocated_damage_reroll(
+    lifecycle: GameLifecycle, request: DecisionRequest, sequence: AttackSequence
+) -> None:
+    """Rebuild the issued choice from the current allocation without rolling or advancing."""
+    from warhammer40k_core.core.dice import DiceRollSpec
+    from warhammer40k_core.engine.attack_allocation_reaction import current_attack_allocation
+    from warhammer40k_core.engine.attack_sequence_damage_rerolls import (
+        build_source_backed_damage_reroll_request,
+    )
+    from warhammer40k_core.engine.attack_sequence_grouped_allocation import (
+        _attack_sequence_for_context,
+    )
+    from warhammer40k_core.engine.native_attack_gathering import native_pool_for_wound_occurrence
+
+    state = lifecycle._require_state()
+    decisions = lifecycle.decision_controller
+    pending = sequence.pending_grouped_damage
+    if pending is None or pending.next_index >= len(pending.sorted_save_dice):
+        raise GameLifecycleError("Damage reroll requires a current save die.")
+    chosen, die = current_attack_allocation(state, decisions)
+    context = die["attack_context"]
+    attack = _attack_sequence_for_context(attack_sequence=sequence, attack_context=context)
+    identity = attack.attack_context_id()
+    pool = attack.current_pool()
+    if (
+        sequence.current_gathered_group is not None
+        and sequence.current_gathered_group.native_snapshots
+    ):
+        pool = native_pool_for_wound_occurrence(sequence, decisions.event_log.records, identity)
+    if (
+        identity != context["attack_context_id"]
+        or pool.weapon_profile_id != context["weapon_profile_id"]
+        or pool.attacker_model_instance_id != context["attacker_model_instance_id"]
+        or pool.target_unit_instance_id != context["target_unit_instance_id"]
+    ):
+        raise GameLifecycleError("Damage reroll physical attack drift.")
+    if chosen not in pending.allocated_model_ids:
+        raise GameLifecycleError("Damage reroll requires an allocated model.")
+    target = rules_unit_view_by_id(state=state, unit_instance_id=pool.target_unit_instance_id)
+    target.model_by_id(chosen)
+    expression = pool.weapon_profile.damage_profile.dice_expression
+    if expression is None:
+        raise GameLifecycleError("Damage reroll requires random damage.")
+    spec = DiceRollSpec(
+        expression=expression,
+        actor_id=sequence.attacker_player_id,
+        reason="Phase 13C random Damage roll",
+        roll_type=f"random_characteristic.damage.per_attack.{identity}:damage",
+    )
+    matches = [
+        DiceRollResult.from_payload(cast(DiceRollResultPayload, event.payload))
+        for event in decisions.event_log.records
+        if event.event_type == "dice_rolled"
+        and isinstance(event.payload, dict)
+        and event.payload.get("spec") == spec.to_payload()
+    ]
+    if len(matches) != 1:
+        raise GameLifecycleError("Damage reroll requires a unique physical roll.")
+    roll = latest_roll_state(decisions=decisions, roll_id=matches[0].roll_id)
+    if roll != DiceRollState.from_result(matches[0]):
+        raise GameLifecycleError("Damage reroll requires an unresolved original roll.")
+    expected = build_source_backed_damage_reroll_request(
+        state=state,
+        decisions=decisions,
+        roll_state=roll,
+        attacking_unit_instance_id=sequence.attacking_unit_instance_id,
+        attacker_model_instance_id=pool.attacker_model_instance_id,
+        target_unit_instance_id=pool.target_unit_instance_id,
+        attack_context_id=identity,
+        source_phase=sequence.source_phase,
+        weapon_profile_id=pool.weapon_profile_id,
+        runtime_modifier_registry=lifecycle._require_runtime_content_bundle().runtime_modifier_registry,
+        request_id=request.request_id,
+    )
+    if expected is None or canonical_json(expected.to_payload()) != canonical_json(
+        request.to_payload()
+    ):
+        raise GameLifecycleError("Damage reroll request differs from current allocation authority.")

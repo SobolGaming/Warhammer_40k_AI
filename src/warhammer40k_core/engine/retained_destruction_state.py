@@ -48,6 +48,7 @@ class RetainedDestructionStage(StrEnum):
 
 class DestructionOwnerKind(StrEnum):
     ATTACK = "attack"
+    ATTACK_MORTAL = "attack_mortal"
     ATTACK_COLLATERAL = "attack_collateral"
     RULE = "rule"
 
@@ -138,7 +139,7 @@ class RetainedModelDestruction:
         elif self.selected_action not in retained_attack_actions(selected_source):
             raise GameLifecycleError("Retained action is not authorized by its selected source.")
         if self.owner_progress is not None and (
-            self.owner_kind is DestructionOwnerKind.RULE
+            self.owner_kind in (DestructionOwnerKind.RULE, DestructionOwnerKind.ATTACK_MORTAL)
             or self.stage
             not in (
                 RetainedDestructionStage.RESOLVING,

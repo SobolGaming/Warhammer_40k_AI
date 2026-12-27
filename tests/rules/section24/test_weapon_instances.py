@@ -165,3 +165,45 @@ def test_torrent_refuses_incompatible_core_keywords_at_profile_boundary(
             keywords=(WeaponKeyword.TORRENT, incompatible),
             ability_sources=(),
         )
+
+
+def test_same_ability_identity_preserves_source_slots_across_label_variants(
+    section24_definitions: Section02Definitions,
+) -> None:
+    from warhammer40k_core.core.ability_sources import AbilitySourceError
+    from warhammer40k_core.core.weapon_ability_sources import replace_weapon_ability_descriptors
+
+    one = AbilityDescriptor.sustained_hits(1)
+    two = AbilityDescriptor.sustained_hits(2)
+    printed = replace(two, name="sustained_hits")
+    keyword = WeaponKeyword.SUSTAINED_HITS
+    carrier = profile_grant(bolt(section24_definitions), keyword, printed)
+    mixed = grant_weapon_ability(
+        carrier, keyword=keyword, ability=one, source_id="other", source_instance_id="grant"
+    )
+    conflict = replace(one, ability_id=two.ability_id, name=printed.name)
+    with pytest.raises(AbilitySourceError, match="conflicting semantics"):
+        replace_weapon_ability_descriptors(mixed, {one.ability_id: conflict})
+    with pytest.raises(AbilitySourceError, match="conflicting semantics"):
+        profile_grant(carrier, keyword, conflict)
+    converged = replace_weapon_ability_descriptors(mixed, {one.ability_id: two})
+    granted = grant_weapon_ability(
+        carrier, keyword=keyword, ability=two, source_id="other", source_instance_id="grant"
+    )
+    reverse = replace_weapon_ability_descriptors(
+        mixed, {two.ability_id: replace(one, name="other label")}
+    )
+    assert reverse.abilities == (*bolt(section24_definitions).abilities, one)
+    assert converged == granted
+    assert granted.abilities == carrier.abilities
+    assert {s.instance_id for s in granted.ability_sources} == {
+        s.instance_id for s in mixed.ability_sources
+    }
+    assert WeaponProfile.from_payload(granted.to_payload()) == granted
+    (request,) = weapon_instance_selection_requests(granted, actor_id="owner", request_id="grant")
+    assert len(request.options) == 2
+    with pytest.raises(GameLifecycleError, match="exactly one"):
+        selected_weapon_profile(granted, ())
+    for option in request.options:
+        chosen = selected_weapon_profile(granted, (option.option_id,))
+        assert sustained_hits_generated_hits(chosen, critical_hit=True) == 3

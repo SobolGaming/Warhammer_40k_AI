@@ -16,7 +16,13 @@ from warhammer40k_core.rules.source_packages.artifact_loader import package_arti
 
 BOUNDED_ID = "december-v1008-daemons-and-thralls-2026-12-16"
 GNARLMAW_ID = "december-v1008-daemons-gnarlmaw-2026-12-15"
+HELLFLAYERS_ID = "december-v1008-daemons-hellflayers-2026-12-23"
 _PINS = {
+    HELLFLAYERS_ID: (
+        "daemons-hellflayers-audit.json",
+        "d3b47f58cbc5800eb74a2d91fcef06b136b4bd79a83b9118e37320e83ffd92a7",
+        "reviewed-december-v1008-daemons-hellflayers",
+    ),
     "december-v1008-shadow-legion-csm-2026-12-17": (
         "shadow-legion-csm-audit.json",
         "e1db58f192a6db5a5827b91c4c1ea4e8f4cc6940f095b5cd300ffadd1edb3a3b",

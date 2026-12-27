@@ -8,6 +8,7 @@ import pytest
 from tests.factions.chaos_daemons.december_formation import formation_model_scene, formation_session
 from tests.factions.chaos_daemons.december_game import events, exact_restore
 from tests.factions.chaos_daemons.december_psychic import epitome_daemonettes_config
+from tests.factions.chaos_daemons.enrapturess import resume
 from tests.support.section02_consumers import payload_object, payload_text
 from tests.support.section04_fixtures import weapon_rows
 from tests.support.section10_fixtures import submit
@@ -27,6 +28,74 @@ MISCHIEF = "40k-app:v1008:chaos-daemons:the-changeling:000001118:mischief-and-co
 FASCINATION = "40k-app:v1008:chaos-daemons:contorted-epitome:000001647:horrible-fascination"
 
 
+def _shooting_positions() -> dict[str, tuple[Pose, ...]]:
+    return {
+        "epitome": (Pose.at(27.8, 55),),
+        "daemonettes": tuple(Pose.at(30 + i * 1.30, y) for y in (55, 56.3) for i in range(5)),
+        "belakor": (Pose.at(40.5, 55),),
+    }
+
+
+def test_unattached_epitome_backlash_never_uses_the_nearby_bodyguard() -> None:
+    from warhammer40k_core.engine.damage_allocation import model_by_id
+
+    config = epitome_daemonettes_config(attached=False)
+    life, units = formation_model_scene(
+        config=replace(config, private_rng_seed="0e" * 32),
+        poses=_shooting_positions(),
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id="player-b",
+    )
+    session = formation_session(life)
+    caster = units["epitome"]
+    (bearer,) = caster.own_model_ids()
+    guards = units["daemonettes"].own_model_ids()
+    target = units["belakor"].unit_instance_id
+    request = begin(session)
+    assert request.actor_id == "player-a"
+    assert request.decision_type == "select_faction_rule_shooting_phase_start_option"
+    (pair,) = (o for o in request.options if o.option_id != "decline")
+    choice = payload_object(pair.payload)
+    assert choice["source_rule_id"] == FASCINATION
+    assert choice["source_rules_unit_instance_id"] == caster.unit_instance_id
+    assert choice["source_model_instance_id"] == bearer
+    assert choice["target_unit_instance_id"] == target
+    assert life.state is not None
+    initial = {
+        mid: model_by_id(state=life.state, model_instance_id=mid).current_wounds
+        for mid in (bearer, *guards)
+    }
+    session = resume(session)
+    pending = choose(session, pair.option_id, result_id="disrupt")
+    assert pending.actor_id == "player-b"
+    assert pending.decision_type == "select_shooting_unit"
+    assert target in {o.option_id for o in pending.options}
+    game = exact_restore(session.lifecycle)
+    (record,) = events(game, "shooting_disruption_resolved")
+    row = payload_object(record.payload)
+    assert (row["d6"], row["mortal_wounds"]) == (1, 2)
+    application = payload_object(row["mortal_wound_application"])
+    assert application["target_unit_instance_id"] == caster.unit_instance_id
+    assert application["spill_over"] is False
+    assert application["ignored_mortal_wounds"] == 0
+    protections = application["feel_no_pain_resolutions"]
+    assert isinstance(protections, list)
+    assert len(protections) == 2
+    for protection in protections:
+        assert payload_object(protection)["source"] is None
+        assert payload_object(protection)["rolls"] == []
+    assert game.state is not None
+    assert not any(e.source_rule_id == FASCINATION for e in game.state.persisting_effects)
+    for mid, wounds in initial.items():
+        model = model_by_id(state=game.state, model_instance_id=mid)
+        assert model.current_wounds == wounds - (2 if mid == bearer else 0)
+    assert (
+        ReplayRunner.from_payload(session.replay_artifact(artifact_id="solo-backlash"))
+        .run()
+        .reproduced_exactly
+    )
+
+
 @pytest.mark.parametrize(
     ("changeling", "seed", "face"),
     [
@@ -40,11 +109,7 @@ FASCINATION = "40k-app:v1008:chaos-daemons:contorted-epitome:000001647:horrible-
 )
 def test_opponent_shooting_disruption(changeling: bool, seed: str, face: int) -> None:
     config = epitome_daemonettes_config(attached=True)
-    poses = {
-        "epitome": (Pose.at(27.8, 55),),
-        "daemonettes": tuple(Pose.at(30 + i * 1.30, y) for y in (55, 56.3) for i in range(5)),
-        "belakor": (Pose.at(40.5, 55),),
-    }
+    poses = _shooting_positions()
     if changeling:
         ours, theirs = config.army_muster_requests
         assert ours.warlord_selection is not None
@@ -103,6 +168,16 @@ def test_opponent_shooting_disruption(changeling: bool, seed: str, face: int) ->
     if pending.decision_type == "select_feel_no_pain":
         assert face == 1
         assert not changeling
+        session = resume(session)
+        life = session.lifecycle
+        assert life.pending_decision_request() == pending
+        changed = deepcopy(life.to_payload())
+        (pair_event,) = (
+            e for e in changed["decisions"]["event_log"] if e["event_type"] == "d3_roll_resolved"
+        )
+        payload_object(pair_event["payload"])["value"] = 2
+        with pytest.raises(GameLifecycleError, match="Shooting disruption D3 drift"):
+            GameLifecycle.from_payload(changed)
         pending = choose(session, swallow_energy.SOURCE, result_id="ignore-backlash")
     (record,) = events(life, "shooting_disruption_resolved")
     resolved = payload_object(record.payload)
@@ -135,8 +210,81 @@ def test_opponent_shooting_disruption(changeling: bool, seed: str, face: int) ->
     if face == 1:
         assert not effects
         if changeling:
+            # A no-effect receipt still belongs to its original physical D6.
+            drifted = deepcopy(life.to_payload())
+            for event in drifted["decisions"]["event_log"]:
+                if event["event_type"] == "shooting_disruption_resolved" or (
+                    event["event_type"] == "dice_rolled"
+                    and payload_object(event["payload"])["roll_id"] == resolved["roll_id"]
+                ):
+                    payload_object(event["payload"])["roll_id"] = "roll-999999"
+            with pytest.raises(GameLifecycleError, match="Shooting disruption physical roll drift"):
+                GameLifecycle.from_payload(drifted)
+        else:
+            drifted = deepcopy(life.to_payload())
+            (derived_event,) = (
+                e
+                for e in drifted["decisions"]["event_log"]
+                if e["event_type"] == "d3_roll_resolved"
+            )
+            payload_object(derived_event["payload"])["value"] = 2
+            with pytest.raises(GameLifecycleError, match="Shooting disruption D3 drift"):
+                GameLifecycle.from_payload(drifted)
+        for owner in (source, "unregistered-source"):
+            changed = deepcopy(life.to_payload())
+            log = changed["decisions"]["event_log"]
+            extra = deepcopy(next(e for e in log if e["event_id"] == record.event_id))
+            extra["event_id"] = f"event-{len(log) + 1:06d}"
+            payload_object(extra["payload"])["source_rule_id"] = owner
+            log.append(extra)
+            with pytest.raises(GameLifecycleError, match="Shooting disruption unexpected"):
+                GameLifecycle.from_payload(changed)
+        if changeling:
             assert "mortal_wounds" not in resolved
         else:
+            # The damage result must be the consequence of this caster's
+            # immediate D3, including through an interrupted Feel No Pain.
+            checkpoint = exact_restore(life).to_payload()
+            for field, replacement in (
+                ("mortal_wounds", 2),
+                ("target_unit_instance_id", target + "-changed"),
+                ("source_model_instance_id", model + "-changed"),
+                ("roll_id", "roll:wrong-source"),
+                ("mortal_wound_application", None),
+            ):
+                broken = deepcopy(checkpoint)
+                (receipt,) = (
+                    e
+                    for e in broken["decisions"]["event_log"]
+                    if e["event_type"] == "shooting_disruption_resolved"
+                )
+                payload_object(receipt["payload"])[field] = replacement
+                with pytest.raises(GameLifecycleError, match="Shooting disruption"):
+                    GameLifecycle.from_payload(broken)
+            # The opponent's Shooting choice follows the caster's damage receipt.
+            delayed = deepcopy(checkpoint)
+            history = delayed["decisions"]["event_log"]
+            idx = next(i for i, e in enumerate(history) if e["event_id"] == record.event_id)
+            receipt = history[idx]
+            issued = next(e for e in history[idx + 1 :] if e["event_type"] == "decision_requested")
+            receipt["event_type"], issued["event_type"] = (
+                issued["event_type"],
+                receipt["event_type"],
+            )
+            receipt["payload"], issued["payload"] = issued["payload"], receipt["payload"]
+            with pytest.raises(
+                GameLifecycleError, match="Shooting disruption self-damage resolution drift"
+            ):
+                GameLifecycle.from_payload(delayed)
+            reused = deepcopy(checkpoint)
+            trail = reused["decisions"]["event_log"]
+            d3 = next(i for i, e in enumerate(trail) if e["event_type"] == "d3_roll_resolved")
+            raw = payload_object(trail[d3 - 1]["payload"])
+            derived = payload_object(trail[d3]["payload"])
+            raw["roll_id"] = resolved["roll_id"]
+            payload_object(derived["source_d6_result"])["roll_id"] = resolved["roll_id"]
+            with pytest.raises(GameLifecycleError, match="Shooting disruption D3"):
+                GameLifecycle.from_payload(reused)
             application = payload_object(resolved["mortal_wound_application"])
             assert application["spill_over"] is False
             assert application["mortal_wounds"] == resolved["mortal_wounds"]

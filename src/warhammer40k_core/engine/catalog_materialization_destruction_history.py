@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from typing import cast
 
-from warhammer40k_core.engine.destruction_provenance import ModelDestructionAttribution
+from warhammer40k_core.engine.destruction_provenance import (
+    DestructionSourceKind,
+    ModelDestructionAttribution,
+)
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
     MORTAL_WOUND_MODEL_DESTRUCTIONS_FINALIZED_EVENT,
@@ -14,12 +17,12 @@ from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
 from warhammer40k_core.engine.phase import GameLifecycleError
 
 
-def validate_materialization_destruction_history(events: tuple[EventRecord, ...]) -> None:
-    """Bind completion summaries to the casualties that actually produced them."""
+def validate_materialization_destruction_history(events: tuple[EventRecord, ...]) -> dict[str, int]:
+    """Bind casualties to completed packets and index Hazardous aggregate positions."""
     by_id = {event.event_id: (index, event) for index, event in enumerate(events)}
     if len(by_id) != len(events):
         raise GameLifecycleError("Catalog materialization event identities are duplicated.")
-    completions: dict[str, dict[str, JsonValue]] = {}
+    completions: dict[str, tuple[int, dict[str, JsonValue], DestructionSourceKind]] = {}
     for index, event in enumerate(events):
         if event.event_type != MORTAL_WOUND_MODEL_DESTRUCTIONS_FINALIZED_EVENT:
             continue
@@ -60,8 +63,9 @@ def validate_materialization_destruction_history(events: tuple[EventRecord, ...]
                 != evidence.destruction_attribution
             ):
                 raise GameLifecycleError("Catalog materialization destruction evidence drift.")
-        completions[application_id] = payload
-    for event in events:
+        completions[application_id] = (index, payload, evidence.destruction_source_kind)
+    aggregated: dict[str, int] = {}
+    for index, event in enumerate(events):
         if event.event_type != "hazardous_mortal_wounds_applied":
             continue
         payload = _object(event.payload)
@@ -79,8 +83,15 @@ def validate_materialization_destruction_history(events: tuple[EventRecord, ...]
                     "Catalog materialization model_instance_id must be a string."
                 )
         sequence_id = _identifier(payload.get("sequence_id"))
-        completion = completions.get(f"{sequence_id}:hazardous:mortal-wounds")
-        if completion is None or completion.get("application") != application:
+        packet = completions.get(f"{sequence_id}:hazardous:mortal-wounds")
+        if packet is None:
+            raise GameLifecycleError("Catalog materialization destruction evidence drift.")
+        finalized, completion, source_kind = packet
+        if (
+            finalized >= index
+            or source_kind is not DestructionSourceKind.HAZARDOUS
+            or completion.get("application") != application
+        ):
             raise GameLifecycleError("Catalog materialization destruction evidence drift.")
         context = _object(completion.get("source_context"))
         if any(
@@ -98,6 +109,11 @@ def validate_materialization_destruction_history(events: tuple[EventRecord, ...]
             )
         ):
             raise GameLifecycleError("Catalog materialization destruction evidence drift.")
+        event_ids = _identifiers(completion.get("model_destroyed_event_ids"))
+        if aggregated.keys() & set(event_ids):
+            raise GameLifecycleError("Catalog materialization duplicate Hazardous casualties.")
+        aggregated.update(dict.fromkeys(event_ids, index))
+    return aggregated
 
 
 def _object(value: JsonValue) -> dict[str, JsonValue]:
@@ -119,3 +135,103 @@ def _identifiers(value: JsonValue) -> tuple[str, ...]:
     if len(set(identifiers)) != len(identifiers):
         raise GameLifecycleError("Catalog materialization destruction evidence drift.")
     return identifiers
+
+
+def catalog_attack_casualties(
+    records: tuple[EventRecord, ...], completion_index: int, sequence: str, *, cutoff: int
+) -> dict[int, dict[str, JsonValue]]:
+    """Attack damage precedes completion. Hazardous is resolved in its aftermath."""
+    # Require uniqueness across the entire log. Only aggregates already
+    # recorded at this boundary can authorize the pending roll or handoff.
+    aggregated = validate_materialization_destruction_history(records)
+    result: dict[int, dict[str, JsonValue]] = {}
+    for index, event in enumerate(records[:cutoff]):
+        if event.event_type != "model_destroyed":
+            continue
+        casualty = _object(event.payload)
+        if casualty.get("sequence_id") != sequence:
+            continue
+        kind = ModelDestructionAttribution.from_model_destroyed_payload(
+            casualty
+        ).destruction_provenance.destruction_source_kind
+        if kind is DestructionSourceKind.HAZARDOUS:
+            if (
+                index <= completion_index
+                or event.event_id not in aggregated
+                or aggregated[event.event_id] >= cutoff
+            ):
+                raise GameLifecycleError("Catalog materialization Hazardous completion drift.")
+        elif kind is not DestructionSourceKind.ATTACK:
+            continue
+        elif index >= completion_index:
+            raise GameLifecycleError("Catalog materialization attack completion drift.")
+        result[index] = casualty
+    return result
+
+
+def casualty_timing_matches(
+    records: tuple[EventRecord, ...], index: int, payload: dict[str, JsonValue]
+) -> bool:
+    """The damage writer owns the action clock. The destruction trigger owns the parent clock."""
+    from warhammer40k_core.engine.rule_trigger_state import (
+        RuleTrigger,
+        RuleTriggerKind,
+        RuleTriggerPayload,
+    )
+
+    death = records[index]
+    data = _object(death.payload)
+    if index + 1 >= len(records) or records[index + 1].event_type != "rule_trigger_observed":
+        return False
+    observed = _object(records[index + 1].payload)
+    trigger = RuleTrigger.from_payload(cast(RuleTriggerPayload, observed))
+    context = trigger.context
+    # Ordinary damage records the attack phase while finalized mortal wounds
+    # record the enclosing battle phase, including during out-of-phase attacks.
+    mortal = "mortal_wound_application_id" in data
+    return (
+        trigger.kind is RuleTriggerKind.MODEL_DESTRUCTION
+        and isinstance(context, dict)
+        and context.get("trigger_event_id") == death.event_id
+        and context.get("turn_player_id") == _identifier(data.get("active_player_id"))
+        and context.get("game_id") == data.get("game_id") == payload["game_id"]
+        and type(context.get("battle_round")) is int
+        and type(data.get("battle_round")) is int
+        and context["battle_round"] == data["battle_round"] == payload["battle_round"]
+        and context.get("phase") == payload["parent_battle_phase"]
+        and data.get("damage_kind") == ("mortal" if mortal else "normal")
+        and data.get("phase") == payload["parent_battle_phase" if mortal else "action_phase"]
+    )
+
+
+def validate_materialization_roll_casualty(
+    *,
+    records: tuple[EventRecord, ...],
+    roll_index: int,
+    completion_index: int,
+    attack_sequence_id: str,
+    destroyed_model_id: str,
+    eligible_sources: tuple[DestructionSourceKind, ...],
+    payload: dict[str, JsonValue],
+) -> None:
+    """Authenticate the same casualty before pending placement and during replay."""
+    from warhammer40k_core.engine.attack_completion_authority import completed_attack_sequence
+
+    earlier = records[:roll_index]
+    attacks = completed_attack_sequence(event_records=earlier, sequence_id=attack_sequence_id)
+    casualties = catalog_attack_casualties(
+        records, completion_index, attack_sequence_id, cutoff=roll_index
+    )
+    matches_by_id = [
+        i for i, data in casualties.items() if data.get("model_instance_id") == destroyed_model_id
+    ]
+    if len(matches_by_id) != 1:
+        raise GameLifecycleError("Catalog materialization destruction evidence drift.")
+    (death_index,) = matches_by_id
+    attribution = ModelDestructionAttribution.from_model_destroyed_payload(casualties[death_index])
+    if attribution.destruction_provenance.destruction_source_kind not in eligible_sources:
+        raise GameLifecycleError("Catalog materialization destruction evidence drift.")
+    if payload["action_phase"] != attacks.source_phase.value or not casualty_timing_matches(
+        earlier, death_index, payload
+    ):
+        raise GameLifecycleError("Catalog materialization roll timing drift.")

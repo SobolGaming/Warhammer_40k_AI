@@ -6,6 +6,7 @@ from typing import NotRequired, Self, TypedDict, cast
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.datasheet import (
     DatasheetDefinition,
+    DatasheetMusteringOption,
     DatasheetMusteringOptionEffectKind,
 )
 from warhammer40k_core.core.detachment import DetachmentDefinition
@@ -72,11 +73,15 @@ from warhammer40k_core.engine.unit_factory import (
     UnitFactoryError,
     UnitInstance,
     UnitInstancePayload,
+    profile_wargear_loadouts,
 )
 from warhammer40k_core.engine.unit_split_records import (
     UnitSplitRecord,
     UnitSplitRecordPayload,
     validate_army_split_lineage,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.linked_companions_v1008 import (
+    companion_rule,
 )
 
 
@@ -1214,7 +1219,14 @@ def muster_army(
     access = list_validation.default_datasheet_faction_access_registry().selected_ally_access(
         faction, selected_detachments
     )
-    if request.roster_legality_required or access:
+    if (
+        request.roster_legality_required
+        or access
+        or any(
+            v.violation_code == "source_backed_points_invalid"
+            for v in roster_legality_report.violations
+        )
+    ):
         roster_legality_report.assert_legal()
     for policy in access:
         resolved_units = policy.apply_validated_conversion(request, resolved_units)
@@ -1312,10 +1324,20 @@ def validate_roster_legality(
                 detachment_selection=request.detachment_selection,
                 battle_size=request.battle_size,
             )
-            datasheets_by_selection_id[selection.unit_selection_id] = datasheet
+            # Validate the loadout before optional formation checks can instantiate this unit.
+            profiles = list_validation.resolve_model_profile_selections(
+                datasheet=datasheet, selections=selection.model_profile_selections
+            )
+            wargear = list_validation.resolve_wargear_selections(
+                catalog=catalog,
+                datasheet=datasheet,
+                requested_selections=selection.wargear_selections,
+                model_profile_selections=profiles,
+            )
             try:
-                effective_keywords_by_selection_id[selection.unit_selection_id] = (
-                    _effective_unit_keywords(datasheet=datasheet, selection=selection)
+                options = resolve_mustering_option_selections(
+                    datasheet=datasheet,
+                    requested_selections=selection.mustering_option_selections,
                 )
             except ListValidationError as exc:
                 violations.append(
@@ -1329,7 +1351,19 @@ def validate_roster_legality(
                 effective_keywords_by_selection_id[selection.unit_selection_id] = (
                     _datasheet_keyword_set(datasheet)
                 )
-        except ListValidationError as exc:
+            else:
+                if wargear or options:
+                    profile_wargear_loadouts(
+                        datasheet=datasheet,
+                        model_selections=profiles,
+                        wargear_selections=wargear,
+                        selected_mustering_options=options,
+                    )
+                effective_keywords_by_selection_id[selection.unit_selection_id] = (
+                    _effective_unit_keywords(datasheet=datasheet, options=options)
+                )
+            datasheets_by_selection_id[selection.unit_selection_id] = datasheet
+        except (ListValidationError, UnitFactoryError) as exc:
             violations.append(
                 RosterLegalityViolation(
                     violation_code="unit_selection_invalid",
@@ -1411,9 +1445,32 @@ def validate_roster_legality(
         enhancement_limit=policy.enhancement_limit,
         violations=violations,
     )
-    for access in list_validation.default_datasheet_faction_access_registry().selected_ally_access(
+    allied = list_validation.default_datasheet_faction_access_registry().selected_ally_access(
         faction, detachments
+    )
+    # Allied admission already verifies the same ledger before applying its combined cap.
+    # Pricing needs resolved equipment. Rejected selections already have a precise diagnostic.
+    if (
+        not allied
+        and request.unit_points
+        and not any(v.violation_code == "unit_selection_invalid" for v in violations)
     ):
+        from warhammer40k_core.engine.army_points import (
+            ArmyPointsError,
+            validate_current_mfm_points,
+        )
+
+        try:
+            validate_current_mfm_points(catalog=catalog, request=request)
+        except ArmyPointsError as exc:
+            violations.append(
+                RosterLegalityViolation(
+                    violation_code="source_backed_points_invalid",
+                    message=str(exc),
+                    source_id=request.points_source_package_id,
+                )
+            )
+    for access in allied:
         violations.extend(
             RosterLegalityViolation(
                 violation_code=code, message=message, source_id=access.source_id
@@ -2428,6 +2485,23 @@ def _datasheet_is_shadow_legion_forbidden_unit(datasheet: DatasheetDefinition) -
     return datasheet_has_keyword(datasheet, "EPIC HERO")
 
 
+def unweighted_passenger_slots(
+    datasheet: DatasheetDefinition, selection: UnitMusterSelection
+) -> int:
+    """Count passenger space only. Roster limits still count every physical model."""
+
+    if datasheet.datasheet_id != selection.datasheet_id:
+        raise ArmyMusteringError("Passenger selection datasheet drift.")
+    rule = companion_rule(datasheet.datasheet_id, datasheet.source_ids)
+    if rule is None:
+        return _unit_selection_model_count(selection)
+    return sum(
+        part.model_count
+        for part in selection.model_profile_selections
+        if part.model_profile_id not in rule.linked
+    )
+
+
 def _append_dedicated_transport_manifest_violations(
     *,
     catalog: ArmyCatalog,
@@ -2548,7 +2622,7 @@ def _append_dedicated_transport_manifest_violations(
             profile = manifest.capacity_profile
             if profile.model_capacity is None:
                 eligible = _transport_capacity_allows_datasheet(profile, cargo_datasheet)
-                embarked_model_count += _unit_selection_model_count(cargo_selection)
+                embarked_model_count += unweighted_passenger_slots(cargo_datasheet, cargo_selection)
             else:
                 from warhammer40k_core.core.model_keywords import model_keyword_assignment
 
@@ -2725,17 +2799,12 @@ def _unit_selection_model_count(selection: UnitMusterSelection) -> int:
 def _effective_unit_keywords(
     *,
     datasheet: DatasheetDefinition,
-    selection: UnitMusterSelection,
+    options: tuple[DatasheetMusteringOption, ...],
 ) -> frozenset[str]:
     if type(datasheet) is not DatasheetDefinition:
         raise ArmyMusteringError("Effective keyword lookup requires DatasheetDefinition.")
-    if type(selection) is not UnitMusterSelection:
-        raise ArmyMusteringError("Effective keyword lookup requires UnitMusterSelection.")
     keywords = set(_datasheet_keyword_set(datasheet))
-    for option in resolve_mustering_option_selections(
-        datasheet=datasheet,
-        requested_selections=selection.mustering_option_selections,
-    ):
+    for option in options:
         for effect in option.effects:
             if effect.kind is DatasheetMusteringOptionEffectKind.ADD_KEYWORD:
                 if effect.keyword is None:

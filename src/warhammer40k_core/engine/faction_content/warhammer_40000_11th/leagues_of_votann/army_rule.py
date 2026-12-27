@@ -29,6 +29,7 @@ from warhammer40k_core.engine.objective_control import (
     resolve_objective_control,
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
     HitRollModifierBinding,
     HitRollModifierContext,
@@ -37,7 +38,6 @@ from warhammer40k_core.engine.runtime_modifiers import (
 )
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
-from warhammer40k_core.engine.unit_factory import UnitInstance
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
@@ -246,12 +246,10 @@ def prioritised_efficiency_hit_roll_modifier(context: HitRollModifierContext) ->
         raise GameLifecycleError("Prioritised Efficiency hit modifier requires context.")
     if context.source_phase not in {BattlePhase.SHOOTING, BattlePhase.FIGHT}:
         return 0
-    owner_id, attacking_unit = _unit_owner_and_instance_by_id(
-        context.state,
-        unit_instance_id=context.attacking_unit_instance_id,
+    attacking_unit = _modifier_unit(
+        context.state, unit_instance_id=context.attacking_unit_instance_id, role="attacking"
     )
-    if owner_id is None or attacking_unit is None:
-        raise GameLifecycleError("Prioritised Efficiency attacking unit is unknown.")
+    owner_id = attacking_unit.owner_player_id
     army = _leagues_of_votann_army_for_player(context.state, player_id=owner_id)
     if army is None:
         return 0
@@ -269,7 +267,7 @@ def prioritised_efficiency_hit_roll_modifier(context: HitRollModifierContext) ->
     if _unit_within_controlled_objective_range(
         state=context.state,
         player_id=army.player_id,
-        unit_instance_id=context.attacking_unit_instance_id,
+        unit=attacking_unit,
         phase=context.source_phase,
     ):
         return 1
@@ -290,12 +288,10 @@ def prioritised_efficiency_wound_gathering_modifier(
 ) -> int:
     if context.source_phase not in {BattlePhase.SHOOTING, BattlePhase.FIGHT}:
         return 0
-    owner_id, target_unit = _unit_owner_and_instance_by_id(
-        context.state,
-        unit_instance_id=context.target_unit_instance_id,
+    target_unit = _modifier_unit(
+        context.state, unit_instance_id=context.target_unit_instance_id, role="target"
     )
-    if owner_id is None or target_unit is None:
-        raise GameLifecycleError("Prioritised Efficiency target unit is unknown.")
+    owner_id = target_unit.owner_player_id
     army = _leagues_of_votann_army_for_player(context.state, player_id=owner_id)
     if army is None:
         return 0
@@ -355,23 +351,19 @@ def _unit_within_any_objective_range(
     unit_instance_id: str,
     phase: BattlePhase,
 ) -> bool:
-    requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
+    unit = _modifier_unit(state, unit_instance_id=unit_instance_id, role="target")
     objective_record = _objective_control_record(state, phase=phase)
-    return any(
-        _objective_result_has_unit(result, unit_instance_id=requested_unit_id)
-        for result in objective_record.results
-    )
+    return any(_objective_result_has_unit(result, unit=unit) for result in objective_record.results)
 
 
 def _unit_within_controlled_objective_range(
     *,
     state: GameState,
     player_id: str,
-    unit_instance_id: str,
+    unit: RulesUnitView,
     phase: BattlePhase,
 ) -> bool:
     requested_player_id = _validate_identifier("player_id", player_id)
-    requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
     objective_record = _objective_control_record(state, phase=phase)
     return any(
         result.status is ObjectiveControlStatus.CONTROLLED
@@ -379,7 +371,7 @@ def _unit_within_controlled_objective_range(
         and _objective_result_has_unit_for_player(
             result,
             player_id=requested_player_id,
-            unit_instance_id=requested_unit_id,
+            unit=unit,
         )
         for result in objective_record.results
     )
@@ -449,13 +441,13 @@ def _opponent_max_controlled_objective_count(
 def _objective_result_has_unit(
     result: ObjectiveControlResult,
     *,
-    unit_instance_id: str,
+    unit: RulesUnitView,
 ) -> bool:
     if type(result) is not ObjectiveControlResult:
         raise GameLifecycleError("Prioritised Efficiency requires objective result.")
-    requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
     return any(
-        contribution.unit_instance_id == requested_unit_id for contribution in result.contributors
+        contribution.unit_instance_id in unit.component_unit_instance_ids
+        for contribution in result.contributors
     )
 
 
@@ -463,15 +455,14 @@ def _objective_result_has_unit_for_player(
     result: ObjectiveControlResult,
     *,
     player_id: str,
-    unit_instance_id: str,
+    unit: RulesUnitView,
 ) -> bool:
     if type(result) is not ObjectiveControlResult:
         raise GameLifecycleError("Prioritised Efficiency requires objective result.")
     requested_player_id = _validate_identifier("player_id", player_id)
-    requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
     return any(
         contribution.player_id == requested_player_id
-        and contribution.unit_instance_id == requested_unit_id
+        and contribution.unit_instance_id in unit.component_unit_instance_ids
         for contribution in result.contributors
     )
 
@@ -516,30 +507,27 @@ def _leagues_of_votann_army_for_player(
     return None
 
 
-def _unit_owner_and_instance_by_id(
-    state: GameState,
-    *,
-    unit_instance_id: str,
-) -> tuple[str | None, UnitInstance | None]:
+def _modifier_unit(state: GameState, *, unit_instance_id: str, role: str) -> RulesUnitView:
     _validate_game_state(state)
-    requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
-    for army in state.army_definitions:
-        for unit in army.units:
-            if unit.unit_instance_id == requested_unit_id:
-                return army.player_id, unit
-    return None, None
+    requested_id = _validate_identifier("unit_instance_id", unit_instance_id)
+    try:
+        return rules_unit_view_by_id(state=state, unit_instance_id=requested_id)
+    except GameLifecycleError as error:
+        raise GameLifecycleError(
+            f"Prioritised Efficiency {role} unit is unknown or invalid: {error}"
+        ) from error
 
 
-def _unit_has_keyword(unit: UnitInstance, keyword: str) -> bool:
-    if type(unit) is not UnitInstance:
-        raise GameLifecycleError("Prioritised Efficiency keyword lookup requires UnitInstance.")
+def _unit_has_keyword(unit: RulesUnitView, keyword: str) -> bool:
+    if type(unit) is not RulesUnitView:
+        raise GameLifecycleError("Prioritised Efficiency keyword lookup requires RulesUnitView.")
     canonical = _canonical_keyword(keyword)
     return canonical in {_canonical_keyword(stored) for stored in unit.keywords}
 
 
-def _unit_has_faction_keyword(unit: UnitInstance, keyword: str) -> bool:
-    if type(unit) is not UnitInstance:
-        raise GameLifecycleError("Prioritised Efficiency keyword lookup requires UnitInstance.")
+def _unit_has_faction_keyword(unit: RulesUnitView, keyword: str) -> bool:
+    if type(unit) is not RulesUnitView:
+        raise GameLifecycleError("Prioritised Efficiency keyword lookup requires RulesUnitView.")
     canonical = _canonical_keyword(keyword)
     return canonical in {_canonical_keyword(stored) for stored in unit.faction_keywords}
 
