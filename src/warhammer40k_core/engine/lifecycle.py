@@ -1191,6 +1191,16 @@ class GameLifecycle:
             decisions=lifecycle.decision_controller,
             bundle=refreshed_bundle,
         )
+        from warhammer40k_core.engine.native_attack_gathering import (
+            validate_pending_attack_weapon_group,
+        )
+
+        validate_pending_attack_weapon_group(
+            state=lifecycle._require_state(),
+            request=lifecycle._pending_decision_request(),
+            registry=lifecycle._shooting_phase_handler.runtime_modifier_registry,
+            events=lifecycle.decision_controller.event_log.records,
+        )
         validate_pending_battlefield_request_consistency(
             state=lifecycle._require_state(),
             pending_request=lifecycle._pending_decision_request(),
@@ -1262,6 +1272,14 @@ class GameLifecycle:
                 )
             if pending.decision_type == SEQUENCING_DECISION_TYPE:
                 lifecycle._validate_sequencing_authority(pending)
+            elif pending.decision_type == SELECT_RESERVE_DECLARATION_DECISION_TYPE:
+                lifecycle._setup_flow.validate_restored_reserve_declaration(
+                    state=lifecycle._require_state(),
+                    decisions=lifecycle.decision_controller,
+                    config=lifecycle._require_config(),
+                    pending_request=pending,
+                    reaction_frame_count=len(lifecycle.reaction_queue.frames),
+                )
             elif is_start_battle_boundary(lifecycle._require_state()):
                 lifecycle._setup_flow.start_battle_hooks.validate_pending_sequence(
                     StartBattleRequestContext(

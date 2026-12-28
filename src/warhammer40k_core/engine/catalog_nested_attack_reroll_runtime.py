@@ -63,7 +63,9 @@ def nested_attack_reroll_handler(
             raise GameLifecycleError("Nested attack reroll requires the actual army catalog.")
         if not target_is_closest_eligible(context, restrictions, army_catalog):
             return None
-        objectives = _opponent_controlled_objectives_in_target_range(context)
+        objectives = objectives_outside_player_control_in_target_range(
+            context, include_uncontrolled=False
+        )
         parameters = parameter_payload(source.clause.effects[0].parameters)
         value = parameters["reroll_unmodified_value"]
         if type(value) is not int:
@@ -87,6 +89,7 @@ def nested_attack_reroll_handler(
                 timing_window=context.timing_window,
                 owning_player_id=context.player_id,
                 eligible_roll_type=context.roll_type,
+                mandatory=parameters.get("base_mandatory") is True and not objectives,
                 component_selection_policy=RerollComponentSelectionPolicy.WHOLE_ROLL,
             ),
             source_payload=payload,
@@ -204,8 +207,10 @@ def target_is_closest_eligible(
     )
 
 
-def _opponent_controlled_objectives_in_target_range(
+def objectives_outside_player_control_in_target_range(
     context: AttackRerollPermissionContext,
+    *,
+    include_uncontrolled: bool,
 ) -> tuple[str, ...]:
     state = context.state
     # Core 14.02 updates control at phase/turn boundaries, not after every casualty.
@@ -221,7 +226,10 @@ def _opponent_controlled_objectives_in_target_range(
         sorted(
             objective.objective_id
             for objective in mission_objective_geometries(state)
-            if owners.get(objective.objective_id) not in {None, context.player_id}
+            # Unknown control is never proof of an uncontrolled marker.
+            if objective.objective_id in owners
+            and owners[objective.objective_id] != context.player_id
+            and (include_uncontrolled or owners[objective.objective_id] is not None)
             and any(
                 measurement.within_control_range
                 for measurement in measure_rules_unit_to_objective(

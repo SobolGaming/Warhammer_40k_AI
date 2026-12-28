@@ -30,12 +30,25 @@ _NESTED_REROLL_RE = re.compile(
 )
 
 
+_MANDATORY_BASE_RE = re.compile(
+    r"Each time a model in (?P<subject>this unit) makes a ranged attack "
+    r"(?P<parent>that targets the closest eligible target), "
+    r"(?P<base>re-roll a Hit roll of (?P<value>1))\. "
+    r"(?P<inner>If the target of that attack is within range of an objective marker "
+    r"your opponent controls), you can (?P<upgrade>re-roll the Hit roll) instead\.",
+    re.IGNORECASE,
+)
+
+
 def compile_nested_attack_reroll_clauses(
     *, source_id: str, normalized_text: str
 ) -> tuple[RuleClause, ...] | None:
     match = _NESTED_REROLL_RE.fullmatch(normalized_text)
+    base_mandatory = match is None
     if match is None:
-        return None
+        match = _MANDATORY_BASE_RE.fullmatch(normalized_text)
+        if match is None:
+            return None
     return (
         RuleClause(
             clause_id=f"{source_id}:clause:1",
@@ -66,6 +79,7 @@ def compile_nested_attack_reroll_clauses(
                     ),
                     parameters=parameters_from_pairs(
                         (
+                            *((("base_mandatory", True),) if base_mandatory else ()),
                             ("attack_kind", "ranged"),
                             ("roll_type", "hit"),
                             ("reroll_unmodified_value", int(match.group("value"))),

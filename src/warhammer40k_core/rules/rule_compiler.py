@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Self, TypedDict
 
 from warhammer40k_core.core.validation import IdentifierValidator
@@ -8,13 +8,22 @@ from warhammer40k_core.rules.leading_attack_reroll_source import (
     bind_unit_attack_rerolls,
 )
 from warhammer40k_core.rules.objective_retention_source import command_end_objective_retention_ir
+from warhammer40k_core.rules.objective_rule_patterns import UNIT_OBJECTIVE_INSTEAD_RE
 from warhammer40k_core.rules.parsed_tokens import (
     ParsedRuleText,
     ParsedRuleTextPayload,
     RuleTokenError,
+    TextSpan,
 )
 from warhammer40k_core.rules.psychic_ability_identity import bind_psychic_level_at_source_boundary
-from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRPayload
+from warhammer40k_core.rules.rule_ir import (
+    RuleEffectKind,
+    RuleIR,
+    RuleIRPayload,
+    RuleTargetKind,
+    parameter_payload,
+    parameters_from_pairs,
+)
 from warhammer40k_core.rules.rule_parser import RULE_PARSER_VERSION, parse_rule_ir
 from warhammer40k_core.rules.source_data import RuleSourceText, RuleSourceTextPayload
 
@@ -123,6 +132,47 @@ def compile_rule_source_texts(
     return tuple(sorted(compiled, key=lambda source: source.source_text.source_id))
 
 
+def _bind_unit_objective_instead(rule: RuleIR) -> RuleIR:
+    match = UNIT_OBJECTIVE_INSTEAD_RE.fullmatch(rule.normalized_text)
+    if match is None:
+        return rule
+    roll = match["roll"].lower()
+    first = rule.clauses[0]
+    if (
+        len(rule.clauses) != 2
+        or first.target is None
+        or first.target.kind is not RuleTargetKind.THIS_UNIT
+        or first.conditions
+        or first.duration is not None
+        or not first.is_supported
+        or len(first.effects) != 1
+        or first.effects[0].kind is not RuleEffectKind.REROLL_PERMISSION
+        or parameter_payload(first.effects[0].parameters)
+        != {"roll_type": roll, "reroll_unmodified_value": 1}
+    ):
+        raise RuleCompilerError("Objective reroll and parsed base permission disagree.")
+    full = TextSpan(text=rule.normalized_text, start=0, end=len(rule.normalized_text))
+    effect = replace(
+        first.effects[0],
+        source_span=full,
+        parameters=parameters_from_pairs(
+            (
+                ("roll_type", roll),
+                ("reroll_unmodified_value", 1),
+                ("mandatory_on_one", True),
+                ("full_reroll_if_target_within_objective_range", True),
+            )
+        ),
+    )
+    template = (
+        "phase17c:conditional-objective-hit-reroll"
+        if roll == "hit"
+        else "phase17n:conditional-objective-wound-reroll"
+    )
+    bound = replace(first, source_span=full, template_id=template, trigger=None, effects=(effect,))
+    return replace(rule, clauses=(bound,), diagnostics=())
+
+
 def compile_normalized_rule_text(
     *,
     source_id: str,
@@ -145,7 +195,7 @@ def compile_normalized_rule_text(
         source_id=parsed_rule.source_id, normalized_text=normalized_text
     )
     return bind_psychic_level_at_source_boundary(
-        objective_retention or bind_unit_attack_rerolls(parsed_rule)
+        objective_retention or bind_unit_attack_rerolls(_bind_unit_objective_instead(parsed_rule))
     )
 
 

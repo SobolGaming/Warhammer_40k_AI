@@ -959,6 +959,11 @@ class CatalogDatasheetRuleRuntime:
                 or context.roll_type != f"attack_sequence.{descriptor.roll_type}"
                 or context.timing_window != f"attack_sequence.{descriptor.roll_type}"
                 or (
+                    descriptor.mandatory_on_one
+                    and context.attacker_model_instance_id
+                    not in _current_effect_target_model_ids(state=context.state, source=source)
+                )
+                or (
                     descriptor.attack_kind == "melee"
                     and context.source_phase is not BattlePhase.FIGHT
                 )
@@ -982,6 +987,7 @@ class CatalogDatasheetRuleRuntime:
                     "source_rule_id": source.rule_ir.source_id,
                     "source_unit_instance_id": source.unit.unit_instance_id,
                     f"conditional_{descriptor.roll_type}_reroll": {
+                        **({"mandatory_on_one": True} if descriptor.mandatory_on_one else {}),
                         "reroll_unmodified_values": [descriptor.reroll_unmodified_value],
                         "full_reroll_if_target_within_objective_range": (
                             descriptor.full_reroll_if_target_within_objective_range

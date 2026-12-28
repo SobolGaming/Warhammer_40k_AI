@@ -52653,6 +52653,7 @@
         "_muster",
         "_unit",
         "assert_replay",
+        "death_hex_config",
         "enrapturess_config",
         "psychic_melee_config",
         "resume"
@@ -52685,6 +52686,8 @@
         "_session",
         "_steps",
         "test_both_lyre_profiles_allow_assault_after_advancing",
+        "test_death_hex_preserves_dash_and_improves_only_numeric_lyre_ap",
+        "test_draught_of_terror_preserves_the_printed_dash_on_an_attached_lyre",
         "test_heartstring_lyre",
         "test_ravaging_claws_fight_first_and_bypass_saves_on_critical_wounds"
       ],
@@ -58227,6 +58230,493 @@
       ],
       "mandatory": true,
       "sensitive": true
+    },
+    "december-receiver-catalog-datasheet-rule-descriptors": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_descriptors.py"
+      ],
+      "owners": [
+        "CatalogPassiveHitRerollDescriptor",
+        "_model_keyword_rerolls",
+        "_uses_model_keyword_rerolls",
+        "passive_hit_reroll_descriptor_for_clause"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-catalog-datasheet-rule-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py"
+      ],
+      "owners": [
+        "CatalogDatasheetRuleRuntime._attack_reroll_permission_handler"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-catalog-scoped-attack-rerolls": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_scoped_attack_rerolls.py"
+      ],
+      "owners": [
+        "ScopedAttackReroll.permits_source",
+        "_target_in_objective_range"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-stratagems": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/daemonic_incursion/stratagems.py"
+      ],
+      "owners": [
+        "_daemonic_invulnerability_record"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-receiver-fight-activation-requests": {
+      "paths": [
+        "src/warhammer40k_core/engine/fight_activation_requests.py"
+      ],
+      "owners": [
+        "validate_pending_fight_activation"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-generic-rule-attack-conditions": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_conditions.py"
+      ],
+      "owners": [
+        "_source_unit_strength_context",
+        "_target_is_not_below_half_strength",
+        "_target_unit_strength_context",
+        "source_unit_strength_context",
+        "target_unit_strength_context"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "strength",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-native-attack-gathering": {
+      "paths": [
+        "src/warhammer40k_core/engine/native_attack_gathering.py"
+      ],
+      "owners": [
+        "validate_pending_attack_weapon_group"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-reserve-declarations": {
+      "paths": [
+        "src/warhammer40k_core/engine/reserve_declarations.py"
+      ],
+      "owners": [
+        "deep_strike_declaration_sources"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-setup-flow": {
+      "paths": [
+        "src/warhammer40k_core/engine/setup_flow.py"
+      ],
+      "owners": [
+        "@module",
+        "SetupFlow.validate_restored_reserve_declaration"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-leading-attack-reroll-source": {
+      "paths": [
+        "src/warhammer40k_core/rules/leading_attack_reroll_source.py"
+      ],
+      "owners": [
+        "_bind_optional_unit_attack",
+        "_bind_strength_attack",
+        "_bind_target_ones",
+        "_bind_upgrade",
+        "_bind_objective_pair",
+        "bind_objective_weapon_reroll",
+        "_bind_objective_weapon_reroll",
+        "_leading_target_thresholds",
+        "bind_catalog_leading_target_rerolls",
+        "bind_catalog_role_rerolls",
+        "bind_catalog_weapon_rerolls"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-objective-rule-patterns": {
+      "paths": [
+        "src/warhammer40k_core/rules/objective_rule_patterns.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-rule-compiler": {
+      "paths": [
+        "src/warhammer40k_core/rules/rule_compiler.py"
+      ],
+      "owners": [
+        "_bind_unit_objective_instead"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "december-receiver-test-daemonic-invulnerability-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_daemonic_invulnerability_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "test_invulnerable_save_one_after_enemy_target_selection"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-receiver-test-december-leader-reserves-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_december_leader_reserves_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_reserve_prices",
+        "test_deep_strike_binds_both_approved_components_and_no_bystander",
+        "test_strategic_reserves_exclude_infiltrating_fortification_but_keep_slimux_group"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-receiver-test-fight-band-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_fight_band_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "test_only_the_engaged_formation_fights_first"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-receiver-test-formation-offer-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_formation_offer_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_formations",
+        "test_hidden_blue_formation_offer_binds_leader_and_bodyguard",
+        "test_second_offer_cannot_restore_the_pre_declaration_price"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-receiver-test-02-03-01-nested": {
+      "paths": [
+        "tests/rules/section02/test_02_03_01_nested.py"
+      ],
+      "owners": [
+        "_check_nested_grant",
+        "test_closest_mandatory_one_upgrades_only_on_opponent_marker",
+        "test_recorded_neutral_marker_differs_from_opponent_control"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-receiver-test-leading-attack-rerolls": {
+      "paths": [
+        "tests/rules/section04/test_leading_attack_rerolls.py"
+      ],
+      "owners": [
+        "test_melee_monster_or_vehicle_wounds",
+        "test_melee_unit_full_rerolls",
+        "test_only_melee_hit_ones_extend_to_equipped_unit_source",
+        "test_optional_melee_hit_one_from_equipment",
+        "test_optional_unit_hit_ones",
+        "test_physical_target_reroll_shapes",
+        "test_strength_gated_attack_rerolls",
+        "test_targeted_paired_ones",
+        "test_upgrade_uses_one_permission",
+        "test_ranged_paired_ones_keep_optional_unit_scope_on_both_rolls",
+        "test_unit_wound_ones_upgrade_at_an_objective_not_controlled_by_attacker",
+        "test_any_objective_improves_unit_wounds_without_control_or_phase_filter",
+        "test_hit_upgrade_requires_the_exact_friendly_keyword_pair_and_distance",
+        "test_unit_hit_ones_add_wound_ones_only_for_targets_in_objective_range",
+        "test_weapon_upgrade_requires_profile_objective_and_friendly_unit",
+        "test_leading_melee_rerolls_split_target_thresholds",
+        "test_melee_rerolls_require_distinct_typed_roles",
+        "test_own_shooting_hit_grant_requires_this_turn_ingress",
+        "test_weapon_bindings_enforce_profile_identity_and_physical_scope"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-receiver-test-faqs": {
+      "paths": [
+        "tests/rules/section14/test_faqs.py"
+      ],
+      "owners": [
+        "test_unit_objective_reroll_instead"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-receiver-deep-strike-receipts": {
+      "paths": [
+        "tests/support/deep_strike_receipts.py"
+      ],
+      "owners": [
+        "@module",
+        "assert_deep_strike_receipt"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-receiver-reserve-offer-authority": {
+      "paths": [
+        "tests/support/reserve_offer_authority.py"
+      ],
+      "owners": [
+        "@module",
+        "assert_reserve_offer_bound"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p11-scribes-lone-operative-overwatch": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_scribes_overwatch_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_opposing_warlords",
+        "test_overwatch_lone_operative_at_flying_base_boundary"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p07-barrage-fascination-handoff": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_barrage_handoff_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_opposing_scribes",
+        "test_barrage_then_fascination"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "december-receiver-keyword-attack-rerolls": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/keyword_attack_rerolls.py"
+      ],
+      "owners": [
+        "@module",
+        "KeywordAttackOnes",
+        "KeywordAttackOnes.binding",
+        "KeywordAttackOnes.permission"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ]
+    },
+    "december-receiver-ordo-malleus-attack-contribution": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/imperial_agents/detachments/ordo_malleus_daemon_hunters/rule.py"
+      ],
+      "owners": [
+        "@module",
+        "runtime_contribution"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ]
+    },
+    "december-receiver-detachment-keyword-control": {
+      "paths": [
+        "tests/rules/section04/test_detachment_keyword_rerolls.py"
+      ],
+      "owners": [
+        "@module",
+        "_check_selected",
+        "test_december_attack_registrations_require_owner_and_selection",
+        "test_hearthguard_loads_only_for_selected_covenant",
+        "test_ordo_malleus_loads_attack_permissions_from_selected_content"
+      ],
+      "mandatory": true,
+      "sensitive": false,
+      "families": []
+    },
+    "december-receiver-covenant-ranged-wound": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/leagues_of_votann/detachments/hearthguard_covenant/rule.py"
+      ],
+      "owners": [
+        "@module",
+        "runtime_contribution"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ]
+    },
+    "december-receiver-attack-reroll-source": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/attack_ones_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "contributions_for_catalog"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ]
+    },
+    "december-receiver-objective-control-reroll": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_nested_attack_reroll_runtime.py"
+      ],
+      "owners": [
+        "objectives_outside_player_control_in_target_range"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ]
+    },
+    "december-receiver-advance-grant": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/keyword_advance.py"
+      ],
+      "owners": [
+        "@module",
+        "KeywordAdvance",
+        "KeywordAdvance.binding",
+        "KeywordAdvance.install"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "dice",
+        "movement",
+        "setup",
+        "reconstruction"
+      ]
+    },
+    "december-receiver-advance-selection": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/advance_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "contributions_for_catalog"
+      ],
+      "mandatory": true,
+      "sensitive": true,
+      "families": [
+        "dice",
+        "movement",
+        "setup",
+        "reconstruction"
+      ]
+    },
+    "december-receiver-advance-control": {
+      "paths": [
+        "tests/rules/section04/test_advance_detachment_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "test_december_advance_registrations_require_owner_and_selection"
+      ],
+      "mandatory": true,
+      "sensitive": false,
+      "families": []
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

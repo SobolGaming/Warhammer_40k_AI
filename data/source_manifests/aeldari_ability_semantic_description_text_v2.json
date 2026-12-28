@@ -177,8 +177,8 @@
     },
     {
       "ability_id": "000000591:swift-demise",
-      "description": "Ranged Hit-roll rerolls of 1 are partly parsed; the closest-eligible-target predicate and upgrade to full Hit rerolls still need a query host.",
-      "evidence_sha256": "92ba5bb94f99c77231766ce07a91f0110c5f34af2ee830cc1b7d9a5abed024de"
+      "description": "Ranged attacks reroll Hit rolls of 1. Against the closest eligible target, the attacker may reroll the Hit roll instead.",
+      "evidence_sha256": "fd93761394e3cd2100742385d9784e5a4513c0cede64c085fe2a12de9d85b8aa"
     },
     {
       "ability_id": "000000592:path-of-the-outcast",
@@ -627,8 +627,8 @@
     },
     {
       "ability_id": "000003914:overlord",
-      "description": "Led-unit Wound rerolls of 1 are partly parsed; the below-Starting-Strength predicate and upgrade to full rerolls still need a query host.",
-      "evidence_sha256": "24da37aad8696ccd5b9ca72a25545988f4dcf9ee047e8afeedd715e1e2a637a6"
+      "description": "While this model leads the unit, its models reroll Wound rolls of 1. Below Starting Strength, they may reroll the Wound roll instead.",
+      "evidence_sha256": "5cf5878e0c403a2d223ddc93ab5b710b8b2a2c383b6077bee0832bf6e1305434"
     },
     {
       "ability_id": "000003914:reborn-mastermind",

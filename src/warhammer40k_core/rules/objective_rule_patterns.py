@@ -26,3 +26,12 @@ DISTANCE_RELATION_RE = re.compile(
     r"(?:\s+with\s+(?P<object_ability_scope>this\s+ability))?)?\b",
     re.IGNORECASE,
 )
+
+# The bare imperative and the optional replacement belong to one permission.
+UNIT_OBJECTIVE_INSTEAD_RE = re.compile(
+    r"Each time a model in this unit makes an attack, re-roll a (?P<roll>Hit|Wound) roll of 1\. "
+    # The v1008 Purifier source prints a lowercase L in its abbreviated conditional.
+    r"(?:If the target of that attack is (?:an enemy unit )?|[Il]f the target is )"
+    r"within range of an objective(?: marker)?, "
+    r"you can re-roll the (?P=roll) roll instead\."
+)

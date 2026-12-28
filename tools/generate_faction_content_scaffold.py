@@ -74,6 +74,12 @@ COURT_OF_THE_PHOENICIAN_MODULE_PATH = (
     f"{BASE_IMPORT_PATH}.emperors_children.detachments.court_of_the_phoenician"
 )
 IMPLEMENTED_CONTRIBUTION_IDS_BY_MODULE_PATH = {
+    f"{BASE_IMPORT_PATH}.imperial_agents.detachments.ordo_malleus_daemon_hunters.rule": (
+        "warhammer_40000_11th:imperial_agents:detachment:ordo_malleus_daemon_hunters:rule:attack-ones"
+    ),
+    f"{BASE_IMPORT_PATH}.leagues_of_votann.detachments.hearthguard_covenant.rule": (
+        "phase17e:leagues-of-votann:hearthguard-covenant:rule:ranged-wound-ones"
+    ),
     f"{BASE_IMPORT_PATH}.aeldari.detachments.twilight_flickers.rule": (
         "warhammer_40000_11th:aeldari:detachment:twilight_flickers:rule"
     ),

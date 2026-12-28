@@ -1080,27 +1080,22 @@
         {
           "ability_id": "000000591:swift-demise",
           "ability_name": "Swift Demise",
-          "catalog_support": "unsupported",
-          "diagnostic_reasons": [
-            "unsupported_language"
-          ],
+          "catalog_support": "generic_rule_ir",
+          "diagnostic_reasons": [],
           "normalized_text_sha256": "764832c925bbb6f4fc37379b62f00ec2b81e6a10ad89cd9ae8a0f711fa56511d",
           "raw_text": "Each time a model in this unit makes a ranged attack, re-roll a Hit roll of 1. If the target of that attack is the closest eligible target, you can re-roll the Hit roll instead.",
           "raw_text_sha256": "764832c925bbb6f4fc37379b62f00ec2b81e6a10ad89cd9ae8a0f711fa56511d",
           "runtime_consumer_ids": [
-            "catalog-ir:hit-roll-reroll"
+            "catalog-ir:hit-roll-reroll",
+            "catalog-ir:passive-hit-reroll"
           ],
           "semantic_consumers": [
             {
               "runtime_consumer_ids": [
-                "catalog-ir:hit-roll-reroll"
+                "catalog-ir:hit-roll-reroll",
+                "catalog-ir:passive-hit-reroll"
               ],
               "semantic_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000591:2:description:clause:001:effect:0",
-              "semantic_kind": "reroll_permission"
-            },
-            {
-              "runtime_consumer_ids": [],
-              "semantic_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000591:2:description:clause:002:effect:0",
               "semantic_kind": "reroll_permission"
             }
           ],
@@ -1109,14 +1104,14 @@
           ],
           "source_kind": "datasheet",
           "source_row_id": "000000591:2",
-          "support_stage": "ir_compiled_unsupported"
+          "support_stage": "engine_consumed"
         }
       ],
       "datasheet_id": "000000591",
       "datasheet_name": "Windriders",
       "group": "Craftworlds / Asuryani",
       "pdf_page_reference": null,
-      "semantic_bucket": "Exact ability IR unsupported",
+      "semantic_bucket": "All exact abilities consumed",
       "treatment": "unchanged_predecessor"
     },
     {
@@ -3858,10 +3853,8 @@
         {
           "ability_id": "000003914:overlord",
           "ability_name": "Overlord",
-          "catalog_support": "unsupported",
-          "diagnostic_reasons": [
-            "unsupported_language"
-          ],
+          "catalog_support": "generic_rule_ir",
+          "diagnostic_reasons": [],
           "normalized_text_sha256": "bda0e2de7ee533e0913968cfa812b487ffc73865e32d1992294570eebefab1ea",
           "raw_text": "While this model is leading a unit, each time a model in that unit makes an attack, re-roll a Wound roll of 1. While that unit is below its Starting Strength, each time a model in that unit makes an attack, you can re-roll the Wound roll instead.",
           "raw_text_sha256": "bda0e2de7ee533e0913968cfa812b487ffc73865e32d1992294570eebefab1ea",
@@ -3875,11 +3868,6 @@
               ],
               "semantic_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003914:4:description:clause:001:effect:0",
               "semantic_kind": "reroll_permission"
-            },
-            {
-              "runtime_consumer_ids": [],
-              "semantic_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003914:4:description:clause:002:effect:0",
-              "semantic_kind": "reroll_permission"
             }
           ],
           "source_ids": [
@@ -3887,7 +3875,7 @@
           ],
           "source_kind": "datasheet",
           "source_row_id": "000003914:4",
-          "support_stage": "ir_compiled_unsupported"
+          "support_stage": "engine_consumed"
         },
         {
           "ability_id": "000003914:reborn-mastermind",
@@ -4485,9 +4473,9 @@
   "release_hash": "72b3d3b2ccaf2dd42ef98a77b5fae256b01551df5e20fe644f78623bed802982",
   "schema_version": "aeldari-datasheet-semantic-coverage-v4",
   "semantic_bucket_counts": {
-    "All exact abilities consumed": 30,
+    "All exact abilities consumed": 31,
     "Exact IR parsed; host needed": 3,
-    "Exact ability IR unsupported": 37
+    "Exact ability IR unsupported": 36
   },
   "source_artifact_hashes": {
     "Abilities": "7bade63473d67cda845e6d94c83fd2fad3710964438fe5593a932542671ab577",

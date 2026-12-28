@@ -71,6 +71,52 @@ def test_02_03_01_improvement_requires_both_real_predicates(
         "your opponent controls, re-roll hit rolls."
     )
     source_id = "rule:02:02.03.01:1:example"
+    _check_nested_grant(
+        section02_definitions,
+        section02_objective_setup,
+        closest,
+        on_objective,
+        text,
+        source_id,
+        base_mandatory=False,
+    )
+
+
+@pytest.mark.parametrize("closest", [False, True])
+@pytest.mark.parametrize("on_objective", [False, True])
+def test_closest_mandatory_one_upgrades_only_on_opponent_marker(
+    section02_definitions: Section02Definitions,
+    section02_objective_setup: MissionSetup,
+    closest: bool,
+    on_objective: bool,
+) -> None:
+    text = (
+        "Each time a model in this unit makes a ranged attack that targets the closest "
+        "eligible target, re-roll a Hit roll of 1. If the target of that attack is within "
+        "range of an objective marker your opponent controls, you can re-roll the Hit roll instead."
+    )
+    source_id = "40k-app:v1008:e43deeddcec09d39058fc7470b7445e3468deee0b92bca1e45e657f3f92c0838"
+    _check_nested_grant(
+        section02_definitions,
+        section02_objective_setup,
+        closest,
+        on_objective,
+        text,
+        source_id,
+        base_mandatory=True,
+    )
+
+
+def _check_nested_grant(
+    section02_definitions: Section02Definitions,
+    section02_objective_setup: MissionSetup,
+    closest: bool,
+    on_objective: bool,
+    text: str,
+    source_id: str,
+    *,
+    base_mandatory: bool,
+) -> None:
     rule = compile_rule_source_text(
         RuleSourceText.from_raw(
             source_id=source_id, raw_text=text, objective_scope=ObjectiveRuleScope.CORE_RULES
@@ -169,3 +215,81 @@ def test_02_03_01_improvement_requires_both_real_predicates(
         assert isinstance(nested, dict)
         assert nested["improved_reroll_applies"] is on_objective
         assert ("conditional_hit_reroll" in result.source_payload) is not on_objective
+        assert result.permission.mandatory is (base_mandatory and not on_objective)
+
+
+@pytest.mark.parametrize("owner", ["owner", "opponent", None])
+def test_recorded_neutral_marker_differs_from_opponent_control(
+    section02_definitions: Section02Definitions,
+    section02_objective_setup: MissionSetup,
+    owner: str | None,
+) -> None:
+    from warhammer40k_core.engine.catalog_nested_attack_reroll_runtime import (
+        objectives_outside_player_control_in_target_range,
+    )
+
+    attacker = section02_definitions.unit(identity="attacker")
+    target = section02_definitions.unit(identity="target", army_id="opponent-army")
+    state = combat_state(section02_definitions, attacker, target)
+    setup = section02_objective_setup
+    for i, army in enumerate(state.army_definitions):
+        state.army_definitions[i] = replace(
+            army, force_disposition_id=setup.force_disposition_id_for_player(army.player_id)
+        )
+    state.record_mission_setup(setup)
+    marker = setup.objective_markers[0]
+    from warhammer40k_core.geometry.pose import Pose
+
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.SHOOTING)
+    # Mirror identical squads around the marker for a real tied control boundary.
+    set_origin(state, target, marker.x_inches + (3.6 if owner == "owner" else 2.5), marker.y_inches)
+    assert state.battlefield_state is not None
+    placement = state.battlefield_state.unit_placement_by_id(attacker.unit_instance_id)
+    origin = placement.model_placements[0].pose.position
+    gap = {"owner": 1.6, "opponent": 6.0, None: 2.5}[owner]
+    state.replace_battlefield_state(
+        state.battlefield_state.with_unit_placement(
+            replace(
+                placement,
+                model_placements=tuple(
+                    replace(
+                        m,
+                        pose=Pose.at(
+                            marker.x_inches - gap - (m.pose.position.x - origin.x),
+                            marker.y_inches + m.pose.position.y - origin.y,
+                        ),
+                    )
+                    for m in placement.model_placements
+                ),
+            )
+        )
+    )
+    request = AttackRerollPermissionContext(
+        state=state,
+        player_id="owner",
+        attacking_unit_instance_id=attacker.unit_instance_id,
+        attacker_model_instance_id=attacker.own_models[0].model_instance_id,
+        target_unit_instance_id=target.unit_instance_id,
+        source_phase=BattlePhase.SHOOTING,
+        roll_type="attack_sequence.wound",
+        timing_window="attack_sequence.wound",
+    )
+    query = objectives_outside_player_control_in_target_range
+    assert query(request, include_uncontrolled=True) == ()
+    boundary = resolve_objective_control(
+        ObjectiveControlContext(
+            game_id=state.game_id,
+            scenario=scenario(state),
+            objective_markers=tuple(m.to_objective_marker() for m in setup.objective_markers),
+            battle_shocked_unit_ids=(),
+            timing=ObjectiveControlTiming.PHASE_END,
+            phase="shooting",
+            battle_round=1,
+            active_player_id="owner",
+        )
+    )
+    mid = marker.objective_marker_id
+    assert boundary.result_by_objective_id(mid).controlled_by_player_id == owner
+    state.record_objective_control_record(boundary)
+    assert (mid in query(request, include_uncontrolled=True)) == (owner != "owner")
+    assert (mid in query(request, include_uncontrolled=False)) == (owner == "opponent")

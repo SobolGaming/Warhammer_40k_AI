@@ -1,5 +1,7 @@
 """Admission through the registered mission, geometry and faction boundaries."""
 
+import hashlib
+import json
 from dataclasses import replace
 from pathlib import Path
 
@@ -108,7 +110,22 @@ def test_december_closed_source_and_scoring() -> None:
                     "Leagues of Votann",
                     "Leagues Of Votann",
                 )
-        assert set(faction.units) == {u for f in originals for u in f.units}
+        expected_units = {u for f in originals for u in f.units}
+        if faction.faction_id == "space-marines":
+            # December MFM v1.7, complete Lieutenant record including all Support links.
+            (lieutenant,) = (u for u in faction.units if u.unit_id == "lieutenant")
+            assert lieutenant.source_id == (
+                "gw-11e-mfm-2026-12:faction:space-marines:unit:units-lieutenant"
+            )
+            assert lieutenant.cost_brackets[0].rows[0].points == 50
+            record = json.dumps(
+                lieutenant.to_payload(), ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            )
+            assert hashlib.sha256(record.encode()).hexdigest() == (
+                "9c4c7ec34ca34f2c8a7edcbc82f25ce640d76e6d300749efa916fb7827e409c0"
+            )
+            expected_units.add(lieutenant)
+        assert set(faction.units) == expected_units
         assert set(faction.detachments) == {d for f in originals for d in f.detachments}
 
     package = prices.faction_package()

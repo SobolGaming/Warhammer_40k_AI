@@ -990,6 +990,22 @@ def _strategic_reserves_option_for_unit(
     )
 
 
+def deep_strike_declaration_sources(
+    unit: RulesUnitView, unit_points: tuple[ReserveUnitPointValue, ...]
+) -> tuple[str, ...] | None:
+    """Return the formation's source IDs only when the whole unit can Deep Strike."""
+    if not rules_unit_has_deep_strike(unit):
+        return None
+    sources = {s for component in unit.components for s in component.unit.datasheet_source_ids}
+    components = set(unit.component_unit_instance_ids)
+    prices = {
+        p.unit_instance_id: p.source_id for p in unit_points if p.unit_instance_id in components
+    }
+    if prices.keys() == components:
+        sources.update(prices.values())
+    return tuple(sorted(sources))
+
+
 def _deep_strike_option_for_unit(
     *,
     state: GameState,
@@ -997,27 +1013,9 @@ def _deep_strike_option_for_unit(
     context: ReserveLegalityContext,
     unit: RulesUnitView,
 ) -> DecisionOption | None:
-    if not rules_unit_has_deep_strike(unit):
+    source_ids = deep_strike_declaration_sources(unit, context.unit_points)
+    if source_ids is None:
         return None
-    component_points = _points_for_rules_unit(context=context, view=unit)
-    source_ids = tuple(
-        sorted(
-            {
-                source_id
-                for component in unit.components
-                for source_id in component.unit.datasheet_source_ids
-            }
-        )
-    )
-    if component_points is not None:
-        source_ids = tuple(
-            sorted(
-                {
-                    *source_ids,
-                    *(point_value.source_id for point_value in component_points),
-                }
-            )
-        )
     payload = _selection_payload(
         state=state,
         config=config,

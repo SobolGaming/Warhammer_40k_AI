@@ -392,6 +392,7 @@ def _daemonic_invulnerability_payload() -> RuleIRPayload:
                 effect_text="re-roll a saving throw of 1",
                 roll_type="attack_sequence.save.invulnerable",
                 extra_parameters=(
+                    _parameter("mandatory", True),
                     _parameter("timing_window", "attack_sequence.save.invulnerable"),
                     _parameter("attack_role", "target"),
                     _parameter("reroll_unmodified_value", 1),

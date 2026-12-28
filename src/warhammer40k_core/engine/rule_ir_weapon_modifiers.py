@@ -6,6 +6,7 @@ from typing import cast
 
 from warhammer40k_core.core.attributes import (
     Characteristic,
+    CharacteristicValueKind,
 )
 from warhammer40k_core.core.modifiers import ModifierOperation, ModifierTerm
 from warhammer40k_core.core.weapon_ability_sources import grant_weapon_ability
@@ -53,9 +54,10 @@ def rule_ir_weapon_characteristic_applies(
         return profile.skill.characteristic is characteristic
     if characteristic is Characteristic.RANGE:
         return profile.range_profile.kind is RangeProfileKind.DISTANCE
+    if characteristic is Characteristic.ARMOR_PENETRATION:
+        return profile.armor_penetration.value_kind is not CharacteristicValueKind.SOURCE_DASH
     return characteristic in {
         Characteristic.STRENGTH,
-        Characteristic.ARMOR_PENETRATION,
         Characteristic.ATTACKS,
         Characteristic.DAMAGE,
     }
@@ -82,6 +84,10 @@ def rule_ir_modified_weapon_profile(
             source_ids=source_ids,
         )
     if characteristic is Characteristic.ARMOR_PENETRATION:
+        if not rule_ir_weapon_characteristic_applies(
+            characteristic=characteristic, profile=profile
+        ):
+            return profile
         return replace(
             profile,
             armor_penetration=profile_with_delta(

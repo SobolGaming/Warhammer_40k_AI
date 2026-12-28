@@ -1,7 +1,7 @@
 {
   "coverage_schema_version": "aeldari-datasheet-semantic-coverage-v4",
-  "coverage_sha256": "5d81dc5efdd394f7ba5f5c423691134998624c5ece3e54029aff6963e7755f29",
-  "description_text_sha256": "67c043fde024d99574a7e3899f4b33b4579b03539fcd595e4708504301755fa9",
+  "coverage_sha256": "33ebcbe69c63172fb801d770cc928c2d6916c32c7f53b368dd24483c93c7733f",
+  "description_text_sha256": "fee04b60438bf15ca120382d0519fdd7ca77be3e04038df914173fd1bfd207af",
   "descriptions": [
     {
       "ability_id": "000000568:diviner-of-futures",
@@ -1060,31 +1060,26 @@
     {
       "ability_id": "000000591:swift-demise",
       "ability_name": "Swift Demise",
-      "catalog_support": "unsupported",
+      "catalog_support": "generic_rule_ir",
       "datasheet_id": "000000591",
       "datasheet_name": "Windriders",
-      "description": "Ranged Hit-roll rerolls of 1 are partly parsed; the closest-eligible-target predicate and upgrade to full Hit rerolls still need a query host.",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "documentation_bucket": "still_needed",
-      "evidence_sha256": "92ba5bb94f99c77231766ce07a91f0110c5f34af2ee830cc1b7d9a5abed024de",
+      "description": "Ranged attacks reroll Hit rolls of 1. Against the closest eligible target, the attacker may reroll the Hit roll instead.",
+      "diagnostic_reasons": [],
+      "documentation_bucket": "supported",
+      "evidence_sha256": "fd93761394e3cd2100742385d9784e5a4513c0cede64c085fe2a12de9d85b8aa",
       "normalized_text_sha256": "764832c925bbb6f4fc37379b62f00ec2b81e6a10ad89cd9ae8a0f711fa56511d",
       "raw_text_sha256": "764832c925bbb6f4fc37379b62f00ec2b81e6a10ad89cd9ae8a0f711fa56511d",
       "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll"
       ],
       "semantic_consumers": [
         {
           "runtime_consumer_ids": [
-            "catalog-ir:hit-roll-reroll"
+            "catalog-ir:hit-roll-reroll",
+            "catalog-ir:passive-hit-reroll"
           ],
           "semantic_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000591:2:description:clause:001:effect:0",
-          "semantic_kind": "reroll_permission"
-        },
-        {
-          "runtime_consumer_ids": [],
-          "semantic_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000591:2:description:clause:002:effect:0",
           "semantic_kind": "reroll_permission"
         }
       ],
@@ -1093,7 +1088,7 @@
       ],
       "source_kind": "datasheet",
       "source_row_id": "000000591:2",
-      "support_stage": "ir_compiled_unsupported"
+      "support_stage": "engine_consumed"
     },
     {
       "ability_id": "000000592:path-of-the-outcast",
@@ -3778,15 +3773,13 @@
     {
       "ability_id": "000003914:overlord",
       "ability_name": "Overlord",
-      "catalog_support": "unsupported",
+      "catalog_support": "generic_rule_ir",
       "datasheet_id": "000003914",
       "datasheet_name": "Ynnari Archon",
-      "description": "Led-unit Wound rerolls of 1 are partly parsed; the below-Starting-Strength predicate and upgrade to full rerolls still need a query host.",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "documentation_bucket": "still_needed",
-      "evidence_sha256": "24da37aad8696ccd5b9ca72a25545988f4dcf9ee047e8afeedd715e1e2a637a6",
+      "description": "While this model leads the unit, its models reroll Wound rolls of 1. Below Starting Strength, they may reroll the Wound roll instead.",
+      "diagnostic_reasons": [],
+      "documentation_bucket": "supported",
+      "evidence_sha256": "5cf5878e0c403a2d223ddc93ab5b710b8b2a2c383b6077bee0832bf6e1305434",
       "normalized_text_sha256": "bda0e2de7ee533e0913968cfa812b487ffc73865e32d1992294570eebefab1ea",
       "raw_text_sha256": "bda0e2de7ee533e0913968cfa812b487ffc73865e32d1992294570eebefab1ea",
       "runtime_consumer_ids": [
@@ -3799,11 +3792,6 @@
           ],
           "semantic_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003914:4:description:clause:001:effect:0",
           "semantic_kind": "reroll_permission"
-        },
-        {
-          "runtime_consumer_ids": [],
-          "semantic_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003914:4:description:clause:002:effect:0",
-          "semantic_kind": "reroll_permission"
         }
       ],
       "source_ids": [
@@ -3811,7 +3799,7 @@
       ],
       "source_kind": "datasheet",
       "source_row_id": "000003914:4",
-      "support_stage": "ir_compiled_unsupported"
+      "support_stage": "engine_consumed"
     },
     {
       "ability_id": "000003914:reborn-mastermind",

@@ -255,7 +255,7 @@ def _daemonic_invulnerability_record() -> StratagemCatalogRecord:
         target_descriptor="One friendly Legiones Daemonica unit selected as a target.",
         effect_descriptor=(
             "Until the end of the phase, invulnerable saving throws of 1 for models "
-            "in your unit can be re-rolled."
+            "in your unit must be re-rolled."
         ),
         timing=StratagemTimingDescriptor(
             trigger_kind=TimingTriggerKind.AFTER_UNIT_SELECTED_AS_TARGET,
