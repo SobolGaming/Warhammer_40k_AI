@@ -310,6 +310,20 @@ def _source_payload_target_matches(
 ) -> bool:
     if not reroll_attack_kind_matches(source_payload, attack_kind):
         return False
+    if "required_unit_keyword" in source_payload:
+        from warhammer40k_core.engine.game_state import GameState
+        from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+        if type(state) is not GameState:
+            raise GameLifecycleError("Keyword rerolls require GameState.")
+        keyword = _validate_identifier(
+            "required_unit_keyword", source_payload["required_unit_keyword"]
+        )
+        if (
+            keyword
+            not in rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id).keywords
+        ):
+            return False
     conditional_target = source_payload.get("target_unit_instance_id")
     if conditional_target is not None:
         if type(conditional_target) is not str or not conditional_target.strip():

@@ -184,3 +184,7 @@ def test_paid_disciple_deep_strike_requires_eligible_bodyguard() -> None:
     saved = game.to_persistence_payload()
     assert isinstance(saved, dict)
     print(catalog.catalog_id, saved["event_log_hash"])
+
+    from tests.support.deep_strike_receipts import assert_deep_strike_receipt
+
+    assert_deep_strike_receipt(game, "attached-unit:player-a:body")

@@ -36,7 +36,7 @@ _ROSTER_DIGESTS = {
     "army-list-monster-mash": "644ebd1c6df29f1d8442a850f7b653f5e9a0a02599932cce74077d08497cafb7",
 }
 _DIGESTS = {
-    "mfm-stock-prices": "b5f277a0b33bbe36d4b55a9cc66faec3e5c2784ba2a7709f7ee88bfa9769d4f9",
+    "mfm-stock-prices": "324f3ee18416752c767fbeeef505a05717529bc73c7324ddfc712ee90f776874",
     "we-cult": "c85a0abf6fb8d6880809062476bf532a45c8fbf4bd681cd77ee2469e280068ab",
     "we-vehicles": "8681231d0f5be43b5dda6d6d8f43a48474d774bc879a0551907c3d42969ba31a",
     "observations": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679",

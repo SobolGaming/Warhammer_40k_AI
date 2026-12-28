@@ -36,7 +36,7 @@ from warhammer40k_core.engine.deployment import (
 from warhammer40k_core.engine.empty_dedicated_transport_destruction import (
     apply_empty_dedicated_transport_destruction,
 )
-from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.game_state import (
     DedicatedTransportSetupConsequence,
     GameConfig,
@@ -210,6 +210,43 @@ class SetupFlow:
                 source_request=issued_request,
             )
         return None
+
+    def validate_restored_reserve_declaration(
+        self,
+        *,
+        state: GameState,
+        decisions: DecisionController,
+        config: GameConfig,
+        pending_request: DecisionRequest,
+        reaction_frame_count: int,
+    ) -> None:
+        """Authenticate the private formation offer before any viewer can see it."""
+        if (
+            state.stage is not GameLifecycleStage.SETUP
+            or state.current_setup_step is not SetupStep.DECLARE_BATTLE_FORMATIONS
+        ):
+            raise GameLifecycleError("Pending reserve declaration outside battle formations.")
+        expected = self._authoritative_pending_request(
+            state=state,
+            decisions=decisions,
+            config=config,
+            pending_request=pending_request,
+            reaction_frame_count=reaction_frame_count,
+        )
+        issued = [e for e in decisions.event_log.records if e.event_type == "decision_requested"]
+        token = pending_request.history_token()
+        if (
+            expected is None
+            or expected.request.history_token() != token
+            or not issued
+            or canonical_json(issued[-1].payload) != token
+            or any(
+                isinstance(e.payload, dict)
+                and e.payload.get("request_id") == pending_request.request_id
+                for e in issued[:-1]
+            )
+        ):
+            raise GameLifecycleError("Pending reserve declaration differs from the issued offer.")
 
     def _authoritative_pending_request(
         self,

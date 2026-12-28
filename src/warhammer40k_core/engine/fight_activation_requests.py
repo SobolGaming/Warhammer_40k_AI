@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from warhammer40k_core.core.ruleset_descriptor import FightPolicyDescriptor
+from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind, FightPolicyDescriptor
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
-from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.fight_order import (
     ELIGIBLE_TO_FIGHT_PASS_OPTION_ID,
     FIGHT_ACTIVATION_DECISION_TYPE,
@@ -14,13 +14,19 @@ from warhammer40k_core.engine.fight_order import (
     FightEligibilityContext,
     FightPhaseState,
     eligible_fight_contexts_for_player,
+    eligible_pass_is_available,
     eligible_pass_option_payload,
     fight_activation_option_id,
     fight_activation_option_payload,
     legal_fight_types_for_context,
 )
 from warhammer40k_core.engine.game_state import GameState
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage, LifecycleStatus
+from warhammer40k_core.engine.phase import (
+    BattlePhase,
+    GameLifecycleError,
+    GameLifecycleStage,
+    LifecycleStatus,
+)
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.stratagems_model import StratagemUseRecord
@@ -194,6 +200,65 @@ def fight_activation_selection_requested_payload(
             **({} if forced_payload is None else {"forced_activation_context": forced_payload}),
         }
     )
+
+
+def validate_pending_fight_activation(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    request: DecisionRequest,
+    policy: FightPolicyDescriptor | None,
+) -> None:
+    """Rebuild regular and forced choices after paid interrupts have been separated."""
+    fight = state.fight_phase_state
+    if (
+        policy is None
+        or fight is None
+        or fight.current_step is not FightPhaseStepKind.FIGHT
+        or fight.active_activation is not None
+        or fight.phase_complete
+        or fight.attack_sequence is not None
+        or fight.pending_completed_attack_sequence is not None
+    ):
+        raise GameLifecycleError("Pending Fight activation lacks a selection window.")
+    player = fight.fight_order_state.next_player_id
+    contexts = eligible_fight_contexts_for_player(
+        state=state, fight_state=fight, player_id=player, policy=policy
+    )
+    if not contexts or player in fight.fight_order_state.passed_player_ids:
+        raise GameLifecycleError("Pending Fight activation lacks an eligible unit.")
+    can_pass = eligible_pass_is_available(
+        state=state, fight_state=fight, player_id=player, policy=policy
+    )
+    expected = build_fight_activation_request(
+        state=state,
+        fight_state=fight,
+        contexts=contexts,
+        pass_available=can_pass,
+        policy=policy,
+        request_id=f"decision-request-{state.decision_request_count:06d}",
+    )
+    if request.history_token() != expected.history_token():
+        raise GameLifecycleError("Pending Fight activation differs from the eligible choices.")
+    selection = fight_activation_selection_requested_payload(
+        state=state,
+        fight_state=fight,
+        contexts=contexts,
+        pass_available=can_pass,
+        request_id=request.request_id,
+    )
+    witnesses = [
+        (event.event_type, canonical_json(event.payload))
+        for event in decisions.event_log.records
+        if event.event_type in {"decision_requested", "fight_activation_selection_requested"}
+        and isinstance(event.payload, dict)
+        and event.payload.get("request_id") == request.request_id
+    ]
+    if witnesses != [
+        ("decision_requested", expected.history_token()),
+        ("fight_activation_selection_requested", canonical_json(selection)),
+    ]:
+        raise GameLifecycleError("Pending Fight activation differs from its issue history.")
 
 
 def _fight_activation_options(

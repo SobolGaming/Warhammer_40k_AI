@@ -26,6 +26,7 @@ from warhammer40k_core.engine.fight_activation_requests import (
     build_fight_activation_request,
     counteroffensive_fight_context,
     counteroffensive_fights_first_effect,
+    validate_pending_fight_activation,
 )
 from warhammer40k_core.engine.fight_activation_units import active_fight_activation_rules_unit
 from warhammer40k_core.engine.fight_order import FIGHT_ACTIVATION_DECISION_TYPE
@@ -153,6 +154,10 @@ def validate_restored_counteroffensive_fight(
             issued=issued,
             frames=frames,
             fight_policy=fight_policy,
+        )
+    elif pending_request.decision_type == FIGHT_ACTIVATION_DECISION_TYPE:
+        validate_pending_fight_activation(
+            state=state, decisions=decisions, request=pending_request, policy=fight_policy
         )
     if _is_counteroffensive_fight_continuation(state, pending_request):
         if not frames or not _is_counteroffensive_frame(frames[-1]):

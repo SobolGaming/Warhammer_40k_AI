@@ -1048,6 +1048,14 @@ def test_retained_catalog_rejects_surplus_disguised_grant_before_attack() -> Non
 
 
 def test_frenzy_after_crushing_impact_keeps_guard_until_charge_end() -> None:
+    _impact_after_shooting(focused=True)
+
+
+def test_crushing_impact_spares_guard_on_one_wound() -> None:
+    _impact_after_shooting(focused=False)
+
+
+def _impact_after_shooting(*, focused: bool) -> None:
     from copy import deepcopy
 
     from tests.support.section10_fixtures import submit
@@ -1102,11 +1110,8 @@ def test_frenzy_after_crushing_impact_keeps_guard_until_charge_end() -> None:
         pytest.fail("No shooting type")
     kind = pending.options[0].option_id
     declaration = choose(session, kind, result_id="normal")
-    (shot,) = (
-        w
-        for w in weapon_rows(declaration)
-        if w["weapon_profile_id"] == "000001148:betraying-shades:witchfire"
-    )
+    profile = "000001148:betraying-shades:" + ("focused-witchfire" if focused else "witchfire")
+    (shot,) = (w for w in weapon_rows(declaration) if w["weapon_profile_id"] == profile)
     fired = submit(session, [shot], [target], kind)
     assert fired.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, fired.message
     for i in range(70):
@@ -1125,6 +1130,16 @@ def test_frenzy_after_crushing_impact_keeps_guard_until_charge_end() -> None:
     guard = model_by_id(state=state, model_instance_id=victim)
     assert 0 < guard.current_wounds < 7, guard.current_wounds
     assert not events(life, "model_destroyed")
+    if focused:
+        assert guard.current_wounds == 3
+        (hazard,) = events(life, "hazardous_test_resolved")
+        check = payload_object(hazard.payload)
+        assert check["hazardous_weapon_profile_ids"] == [profile]
+        assert payload_object(check["roll_state"])["current_values"] == [5]
+        assert check["mortal_wounds"] == 0
+    else:
+        assert guard.current_wounds == 5
+        assert not events(life, "hazardous_test_resolved")
     query = choose(session, source.unit_instance_id, result_id="charge")
     while query.decision_type == "use_stratagem":
         native_choice(session)
@@ -1152,6 +1167,49 @@ def test_frenzy_after_crushing_impact_keeps_guard_until_charge_end() -> None:
     assert len(choices) == 1, [o.option_id for o in offer.options]
     ledger_before = state.command_point_ledger_for_player("player-b")
     choose(session, choices[0].option_id, result_id="impact")
+    assert life.state is not None
+    ledger = life.state.command_point_ledger_for_player("player-b")
+    (debit,) = ledger.transactions[len(ledger_before.transactions) :]
+    (use,) = (
+        item for item in life.state.stratagem_use_records if item.request_id == offer.request_id
+    )
+    assert debit.player_id == use.player_id == "player-b"
+    assert debit.amount == -use.command_point_cost == -1
+    assert debit.source_id == use.use_id
+    assert debit.transaction_id == use.command_point_transaction_id
+    if not focused:
+        request = begin(session)
+        assert request.actor_id == "player-b"
+        assert request.decision_type == "submit_movement_proposal"
+        assert state.current_battle_phase is BattlePhase.FIGHT
+        (movement,) = events(life, "fight_movement_requested")
+        context = payload_object(payload_object(movement.payload)["context"])
+        assert context["fight_movement_step"] == "pile_in"
+        assert context["eligible_unit_ids"] == [source.unit_instance_id]
+        assert context["legal_target_unit_instance_ids"] == [target]
+        (impact,) = events(life, "crushing_impact_resolved")
+        payload = payload_object(impact.payload)
+        assert payload["source_model_instance_id"] == monster
+        assert payload["target_unit_instance_id"] == target
+        assert payload["source_mortal_wounds"] == payload["enemy_mortal_wounds"] == 4
+        losses = payload_object(payload["enemy_mortal_wound_application"])["applications"]
+        assert isinstance(losses, list)
+        assert len(losses) == 4
+        for remaining, item in zip((4, 3, 2, 1), losses, strict=True):
+            damage = payload_object(item)
+            assert damage["model_instance_id"] == victim
+            assert damage["starting_wounds_remaining"] == remaining + 1
+            assert damage["final_wounds_remaining"] == remaining
+            assert damage["destroyed"] is False
+        assert model_by_id(state=state, model_instance_id=victim).current_wounds == 1
+        assert state.battlefield_state is not None
+        assert state.battlefield_state.model_placement_or_none(victim) is not None
+        assert not events(life, "model_destroyed")
+        assert not events(life, "fight_on_death_retention_trigger_resolved")
+        assert not retained_destructions(state=state)
+        resume(session)
+        assert_replay(session)
+        return
     for _ in range(18):
         q = begin(session)
         if q.decision_type == "select_destruction_reaction":
@@ -1168,16 +1226,6 @@ def test_frenzy_after_crushing_impact_keeps_guard_until_charge_end() -> None:
     else:
         pytest.fail("No retention")
     assert q.actor_id == "player-a"
-    assert life.state is not None
-    ledger = life.state.command_point_ledger_for_player("player-b")
-    (debit,) = ledger.transactions[len(ledger_before.transactions) :]
-    (use,) = (
-        item for item in life.state.stratagem_use_records if item.request_id == offer.request_id
-    )
-    assert debit.player_id == use.player_id == "player-b"
-    assert debit.amount == -use.command_point_cost == -1
-    assert debit.source_id == use.use_id
-    assert debit.transaction_id == use.command_point_transaction_id
     data = payload_object(payload_object(q.payload)["destruction_context"])
     assert data["model_instance_id"] == victim
     assert data["context_kind"] == "fight_on_death_retention"
@@ -1213,6 +1261,7 @@ def test_frenzy_after_crushing_impact_keeps_guard_until_charge_end() -> None:
         (impact,) = events(game, "crushing_impact_resolved")
         assert payload_object(impact.payload)["source_model_instance_id"] == monster
         assert payload_object(impact.payload)["target_unit_instance_id"] == target
+        assert payload_object(impact.payload)["enemy_mortal_wounds"] == 5
         assert game.state is not None
         assert game.state.battlefield_state is not None
         (removed,) = events(game, "model_destroyed")

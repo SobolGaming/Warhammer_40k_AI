@@ -530,6 +530,7 @@ def _cached_shooting_target_candidate_for_model(
     )
     if cache_key not in cache:
         candidate = shooting_target_candidate_for_model(
+            eligibility_only=True,
             scenario=scenario,
             ruleset_descriptor=ruleset_descriptor,
             attacker_unit=attacker_unit,

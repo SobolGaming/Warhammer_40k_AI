@@ -4,6 +4,7 @@ from dataclasses import replace
 from typing import cast
 
 from warhammer40k_core.engine import reserve_declarations as rd
+from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.event_log import EventRecord
 from warhammer40k_core.engine.game_state import GameConfig, GameState
@@ -126,6 +127,7 @@ def validate_reserve_state_consistency(*, state: GameState) -> None:
 
 def _validate_declaration_receipt(
     *,
+    formation_armies: tuple[ArmyDefinition, ...],
     state: GameState,
     config: GameConfig,
     record: DecisionRecord,
@@ -218,8 +220,14 @@ def _validate_declaration_receipt(
             embarked_unit_instance_ids=cargo,
         )
     elif choice.reserve_kind is ReserveKind.DEEP_STRIKE:
+        # Restore the original grant and datasheet identities even after casualties or handoffs.
+        group = rules_unit_view_from_armies(armies=formation_armies, unit_instance_id=unit)
         if (
-            choice.source_rule_id != rd.DEEP_STRIKE_SOURCE_RULE_ID
+            group.owner_player_id != player
+            or group.unit_instance_id != unit
+            or choice.source_ids
+            != rd.deep_strike_declaration_sources(group, config.reserve_unit_points)
+            or choice.source_rule_id != rd.DEEP_STRIKE_SOURCE_RULE_ID
             or choice.unit_points
             or choice.embarked_unit_points
             or choice.points_contribution
@@ -261,6 +269,7 @@ def _validate_declaration_receipt(
 
 def validate_initial_reserve_destruction_policy_authority(
     *,
+    formation_armies: tuple[ArmyDefinition, ...],
     config: GameConfig | None,
     decision_records: tuple[DecisionRecord, ...],
     state: GameState,
@@ -325,6 +334,7 @@ def validate_initial_reserve_destruction_policy_authority(
             if record is None:
                 raise GameLifecycleError("Initial reserve declaration evidence drift: no decision.")
             _validate_declaration_receipt(
+                formation_armies=formation_armies,
                 state=state,
                 config=config,
                 record=record,

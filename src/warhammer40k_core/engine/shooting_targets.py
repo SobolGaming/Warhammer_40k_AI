@@ -471,7 +471,11 @@ def shooting_target_candidate_for_model(
     target_unit_ids_with_recent_ranged_attacks: tuple[str, ...] = (),
     target_detection_range_bonus_inches: int = 0,
     disregard_engagement_unit_ids: tuple[str, ...] = (),
+    eligibility_only: bool = False,
 ) -> ShootingTargetCandidate:
+    """The eligibility scan can reject a forbidden shot without a visibility witness."""
+    if type(eligibility_only) is not bool:
+        raise GameLifecycleError("Shooting eligibility_only must be a bool.")
     _validate_target_query_inputs(
         scenario=scenario,
         ruleset_descriptor=ruleset_descriptor,
@@ -490,6 +494,7 @@ def shooting_target_candidate_for_model(
         target_unit_ids_with_recent_ranged_attacks,
     )
     return _target_candidate(
+        eligibility_only=eligibility_only,
         scenario=scenario,
         ruleset_descriptor=ruleset_descriptor,
         attacker_unit=attacker_unit,
@@ -704,6 +709,7 @@ def _target_candidate(
     target_unit_ids_with_recent_ranged_attacks: tuple[str, ...],
     target_detection_range_bonus_inches: int,
     disregard_engagement_unit_ids: tuple[str, ...],
+    eligibility_only: bool = False,
 ) -> ShootingTargetCandidate:
     target_rules_unit = scenario_rules_unit_view(
         scenario=scenario,
@@ -813,6 +819,22 @@ def _target_candidate(
             message="No target model is within the weapon's range profile.",
             visibility_cache_key=visibility_cache_key,
         )
+    # Only a boolean declaration scan can stop here. Detailed candidates keep
+    # their normal visibility, combat checks and violation precedence.
+    if eligibility_only and _outside_lone_operative_range(
+        scenario, attacker_unit, attacker_model_instance_id, target_rules_unit
+    ):
+        return _invalid_candidate(
+            attacker_unit=attacker_unit,
+            weapon_profile=weapon_profile,
+            target_unit_id=target_unit_id,
+            violation_code=ShootingTargetViolationCode.LONE_OPERATIVE,
+            message="Lone Operative target is outside the allowed targeting distance.",
+            visibility_cache_key=visibility_cache_key,
+            target_in_range_model_ids=target_in_range_model_ids,
+            targeting_rule_ids=(LONE_OPERATIVE_RULE_ID,),
+        )
+
     detection_eligible_model_ids = hidden_detection_eligible_target_model_ids(
         scenario=scenario,
         ruleset_descriptor=ruleset_descriptor,
@@ -952,15 +974,8 @@ def _target_candidate(
             observer_model_id=witness.observer_model_id,
         )
 
-    lone_operative_profile = lone_operative_profile_for_rules_unit(target_rules_unit)
-    if lone_operative_profile is not None and not (
-        lone_operative_target_allowed(
-            scenario=scenario,
-            attacker_unit=attacker_unit,
-            attacker_model_instance_id=attacker_model_instance_id,
-            target_rules_unit=target_rules_unit,
-            profile=lone_operative_profile,
-        )
+    if not eligibility_only and _outside_lone_operative_range(
+        scenario, attacker_unit, attacker_model_instance_id, target_rules_unit
     ):
         return _invalid_candidate(
             attacker_unit=attacker_unit,
@@ -1033,6 +1048,22 @@ def _target_candidate(
         ),
         hit_roll_modifier=hit_roll_modifier,
         targeting_rule_ids=tuple(targeting_rule_ids),
+    )
+
+
+def _outside_lone_operative_range(
+    scenario: BattlefieldScenario,
+    attacker_unit: UnitInstance,
+    attacker_model_instance_id: str | None,
+    target_rules_unit: RulesUnitView,
+) -> bool:
+    profile = lone_operative_profile_for_rules_unit(target_rules_unit)
+    return profile is not None and not lone_operative_target_allowed(
+        scenario=scenario,
+        attacker_unit=attacker_unit,
+        attacker_model_instance_id=attacker_model_instance_id,
+        target_rules_unit=target_rules_unit,
+        profile=profile,
     )
 
 

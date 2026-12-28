@@ -11,6 +11,7 @@ from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.phase15c_fight_order_helpers import fight_lifecycle
 from tests.psychic_modifier_helpers import pending_request
 from tests.support.faction_batch01 import events
+from tests.support.reserve_offer_authority import assert_reserve_offer_bound
 from tests.support.section04_fixtures import declare_shooting, weapon_rows
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
@@ -586,6 +587,7 @@ def test_december_terminators_declare_deep_strike_once() -> None:
     assert isinstance(sources, list)
     assert sheet.source_id in sources
     assert "v1008:sha256:" + sheet.capture_sha256 in sources
+    assert_reserve_offer_bound(game, option)
     assert state.reserve_state_for_unit(FRONT) is None
 
     def reject(req: DecisionRequest, selection: str) -> None:

@@ -264,6 +264,69 @@ def native_gathered_attack_groups_for_target(
     )
 
 
+def validate_pending_attack_weapon_group(
+    *,
+    state: GameState,
+    request: DecisionRequest | None,
+    registry: RuntimeModifierRegistry,
+    events: tuple[EventRecord, ...],
+) -> None:
+    """Pending groups still precede resolution. Rebuild from the active physical pools."""
+    from warhammer40k_core.engine.attack_sequence_model import (
+        SELECT_ATTACK_WEAPON_GROUP_DECISION_TYPE,
+    )
+
+    if request is None or request.decision_type != SELECT_ATTACK_WEAPON_GROUP_DECISION_TYPE:
+        return
+    from warhammer40k_core.engine.attack_sequence_selection import (
+        request_for_gathered_attack_groups,
+        target_has_character_for_attack_group,
+    )
+    from warhammer40k_core.engine.lifecycle_state_queries import active_attack_sequence_for_state
+
+    sequence = active_attack_sequence_for_state(state)
+    if (
+        sequence is None
+        or sequence.is_complete
+        or sequence.current_gathered_group is not None
+        or sequence.selected_target_unit_instance_id is None
+    ):
+        raise GameLifecycleError("Pending attack weapon group has no open selection.")
+    target = sequence.selected_target_unit_instance_id
+    groups = native_gathered_attack_groups_for_target(
+        state=state,
+        registry=registry,
+        attack_sequence=sequence,
+        target_unit_instance_id=target,
+        target_has_character=target_has_character_for_attack_group(
+            state=state, target_unit_instance_id=target
+        ),
+        # Native phase dispatch uses the runtime registry without custom roll callbacks.
+        has_custom_callbacks=False,
+    )
+    if len(groups) < 2:
+        raise GameLifecycleError("Pending attack weapon group requires multiple choices.")
+    expected = request_for_gathered_attack_groups(
+        request_id=f"decision-request-{state.decision_request_count:06d}",
+        state=state,
+        attack_sequence=sequence,
+        target_unit_instance_id=target,
+        groups=groups,
+    )
+    token = expected.history_token()
+    if request.history_token() != token:
+        raise GameLifecycleError("Pending attack weapon group differs from physical pools.")
+    issued = [
+        canonical_json(event.payload)
+        for event in events
+        if event.event_type == "decision_requested"
+        and isinstance(event.payload, dict)
+        and event.payload.get("request_id") == expected.request_id
+    ]
+    if issued != [token]:
+        raise GameLifecycleError("Pending attack weapon group differs from its issue history.")
+
+
 def groups_from_native_snapshots(
     *,
     attack_sequence: AttackSequence,

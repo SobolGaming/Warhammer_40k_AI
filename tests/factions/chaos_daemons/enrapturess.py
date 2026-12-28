@@ -120,3 +120,19 @@ def opposed_heralds_config() -> GameConfig:
         ),
         (_unit("caster", 60, herald),),
     )
+
+
+def death_hex_config() -> GameConfig:
+    caster = _unit("caster", 60, ("000001462:changecaster", 1))
+    harp = _unit("harp", 60, (PROFILE, 1))
+    slug = "sorcerer-in-terminator-armour"
+    sheet = "csm-v1008:" + slug
+    sorcerer = PlayerArmyListUnit(
+        declared_points=85,
+        selection=UnitMusterSelection(
+            unit_selection_id=slug,
+            datasheet_id=sheet,
+            model_profile_selections=(ModelProfileSelection(sheet + ":" + slug, 1),),
+        ),
+    )
+    return _muster("c3", (caster,), (sorcerer, harp))

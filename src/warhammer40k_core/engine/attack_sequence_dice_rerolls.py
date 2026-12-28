@@ -802,6 +802,8 @@ def _source_backed_hit_permission_for_attack(
         return None
     return replace(
         permission_context.permission,
+        mandatory=permission_context.permission.mandatory
+        or conditional.get("mandatory_on_one") is True,
         component_selection_policy=RerollComponentSelectionPolicy.COMPONENT_SELECTION,
         allowed_component_selections=selections,
     )
@@ -1330,6 +1332,8 @@ def _source_backed_wound_permission_for_attack(
         return None
     return replace(
         permission_context.permission,
+        mandatory=permission_context.permission.mandatory
+        or conditional.get("mandatory_on_one") is True,
         component_selection_policy=RerollComponentSelectionPolicy.COMPONENT_SELECTION,
         allowed_component_selections=((0,),),
     )

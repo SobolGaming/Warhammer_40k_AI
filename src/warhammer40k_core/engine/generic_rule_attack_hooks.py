@@ -276,7 +276,11 @@ def generic_rule_reroll_permission_contexts_for_unit(
         expected_window = _timing_window_for_roll_type(effect.parameters, requested_roll_type)
         if expected_window != requested_timing_window:
             continue
+        mandatory = effect.parameters.get("mandatory", False)
+        if type(mandatory) is not bool:
+            raise GameLifecycleError("Generic RuleIR reroll mandatory must be a bool.")
         permission = RerollPermission(
+            mandatory=mandatory,
             source_id=generic_rule_modifier_source_id(effect),
             timing_window=requested_timing_window,
             owning_player_id=requested_player_id,

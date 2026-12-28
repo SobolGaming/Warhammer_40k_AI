@@ -259,12 +259,15 @@ def _advance_roll_request_for_action(
             current_roll_modifiers=(),
         )
     )
+    components = rules_unit_placement.component_unit_placements
+    attached = len(components) > 1
     reroll_permissions = tuple(
         permission
-        for component_placement in rules_unit_placement.component_unit_placements
+        for component_placement in components
         for permission in (
             _advance_reroll_permission_for_unit(
                 state=state,
+                include_rules_unit_effects=not attached,
                 unit=_unit_instance_by_id(
                     state=state,
                     unit_instance_id=component_placement.unit_instance_id,
@@ -286,6 +289,12 @@ def _advance_roll_request_for_action(
         )
         if permission is not None
     )
+    # Persisting effects target the whole formation. Keep distinct component
+    # permissions separate, including identical-looking physical sources.
+    if attached:
+        grant = _advance_effect_permission(state, rules_unit_placement.player_id, unit_instance_id)
+        if grant is not None:
+            reroll_permissions = (*reroll_permissions, grant)
     # Check the canonical leader grant once per moving rules unit. The
     # component loop is deliberately still strict about competing sources.
     conditional_leader_permission = conditional_leading_roll_reroll_permission(
@@ -421,6 +430,18 @@ def _dice_roll_manager_for_state(
     return DiceRollManager(state.private_rng_seed, event_log=decisions.event_log)
 
 
+def _advance_effect_permission(
+    state: GameState, player_id: str, unit_instance_id: str
+) -> RerollPermission | None:
+    return source_backed_reroll_permission_for_unit(
+        state=state,
+        player_id=player_id,
+        unit_instance_id=unit_instance_id,
+        roll_type="advance_roll",
+        timing_window="after_advance_roll",
+    )
+
+
 def _advance_reroll_permission_for_unit(
     *,
     state: GameState,
@@ -430,6 +451,7 @@ def _advance_reroll_permission_for_unit(
     keywords: tuple[str, ...],
     ability_index: AbilityCatalogIndex,
     current_model_instance_ids: tuple[str, ...],
+    include_rules_unit_effects: bool = True,
 ) -> RerollPermission | None:
     keyword_set = {_canonical_keyword(keyword) for keyword in keywords}
     if _ADVANCE_REROLL_KEYWORD in keyword_set:
@@ -446,13 +468,9 @@ def _advance_reroll_permission_for_unit(
         current_model_instance_ids=current_model_instance_ids,
         player_id=player_id,
     )
-    source_backed_permission = source_backed_reroll_permission_for_unit(
-        state=state,
-        player_id=player_id,
-        unit_instance_id=unit_instance_id,
-        roll_type="advance_roll",
-        timing_window="after_advance_roll",
-    )
+    if not include_rules_unit_effects:
+        return catalog_permission
+    source_backed_permission = _advance_effect_permission(state, player_id, unit_instance_id)
     permissions = tuple(
         permission
         for permission in (

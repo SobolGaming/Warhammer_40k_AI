@@ -157,12 +157,6 @@ def validate_payload_consistency(
         decision_records=decision_records,
         pending_decision_requests=pending_decision_requests,
     )
-    _rsi.validate_initial_reserve_destruction_policy_authority(
-        config=config,
-        decision_records=decision_records,
-        state=state,
-        event_records=event_records,
-    )
     from warhammer40k_core.engine.movement_setup_failure import validate_failed_setup_history
 
     validate_failed_setup_history(state=state, events=event_records, records=decision_records)
@@ -205,6 +199,13 @@ def validate_payload_consistency(
         config=config,
         event_records=event_records,
         decision_records=decision_records,
+    )
+    _rsi.validate_initial_reserve_destruction_policy_authority(
+        formation_armies=formation_armies,
+        config=config,
+        decision_records=decision_records,
+        state=state,
+        event_records=event_records,
     )
     _phei.validate_primary_historical_event_integrity(
         state=state,

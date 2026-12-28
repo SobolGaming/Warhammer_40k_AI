@@ -29,6 +29,10 @@ def nested_attack_reroll_clause_is_supported(clause: RuleClause) -> bool:
     effect = clause.effects[0]
     parameters = parameter_payload(effect.parameters)
     value = parameters.get("reroll_unmodified_value")
+    if "base_mandatory" in parameters:
+        if parameters["base_mandatory"] is not True or value != 1:
+            return False
+        parameters = {k: v for k, v in parameters.items() if k != "base_mandatory"}
     return (
         parent.kind is RuleConditionKind.TARGET_CONSTRAINT
         and parameter_payload(parent.parameters)

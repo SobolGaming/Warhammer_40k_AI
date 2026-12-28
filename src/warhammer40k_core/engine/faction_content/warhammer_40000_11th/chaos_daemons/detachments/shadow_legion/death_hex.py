@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 
+from warhammer40k_core.core.attributes import Characteristic
 from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
 from warhammer40k_core.core.weapon_profiles import WeaponProfile
 from warhammer40k_core.engine.ability_presence import active_ability_model_ids_for_unit
@@ -29,6 +30,7 @@ from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
 from warhammer40k_core.engine.mortal_wound_model_allocation import resolve_mortal_wound_decision
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.profile_modifiers import profile_with_delta
+from warhammer40k_core.engine.rule_ir_weapon_modifiers import rule_ir_weapon_characteristic_applies
 from warhammer40k_core.engine.rules_unit_geometry import placed_alive_geometry_models_for_rules_unit
 from warhammer40k_core.engine.rules_units import (
     placed_alive_rules_unit_views,
@@ -78,6 +80,10 @@ def _profile(context: WeaponProfileModifierContext) -> WeaponProfile:
         e.source_rule_id == _SOURCE
         and context.target_unit_instance_id in e.target_unit_instance_ids
         for e in context.state.persisting_effects
+    ):
+        return profile
+    if not rule_ir_weapon_characteristic_applies(
+        characteristic=Characteristic.ARMOR_PENETRATION, profile=profile
     ):
         return profile
     return replace(

@@ -97,6 +97,7 @@ class CatalogPassiveHitRerollDescriptor:
     roll_type: str
     reroll_unmodified_value: int
     full_reroll_if_target_within_objective_range: bool
+    mandatory_on_one: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -209,16 +210,16 @@ CatalogDatasheetRuntimeDescriptor = (
 def clause_uses_exact_datasheet_runtime_template(clause: RuleClause) -> bool:
     return (
         clause.template_id in EXACT_DATASHEET_RUNTIME_TEMPLATE_IDS
-        or _uses_model_melee_keyword_rerolls(clause)
+        or _uses_model_keyword_rerolls(clause)
     )
 
 
-def _uses_model_melee_keyword_rerolls(clause: RuleClause) -> bool:
+def _uses_model_keyword_rerolls(clause: RuleClause) -> bool:
     # Keep the phase17c quarry and movement templates outside this exact shape.
     if clause.template_id != REROLL_PERMISSION_TEMPLATE_ID:
         return False
     trigger = parameter_payload(clause.trigger.parameters) if clause.trigger else {}
-    return trigger == _MODEL_MELEE_TRIGGER or (
+    return trigger in (_MODEL_MELEE_TRIGGER, _MODEL_PAIRED_TRIGGER, _MODEL_MELEE_WOUND_TRIGGER) or (
         clause.target is not None
         and clause.target.kind is RuleTargetKind.THIS_MODEL
         and any(
@@ -231,17 +232,23 @@ def _uses_model_melee_keyword_rerolls(clause: RuleClause) -> bool:
     )
 
 
-_MODEL_MELEE_TRIGGER = {
+_MODEL_PAIRED_TRIGGER = {
     "actor": "this_model",
-    "attack_kind": "melee",
     "roll_types": ("hit", "wound"),
     "timing_window": "attack_sequence.roll",
 }
-_MODEL_MELEE_CONSTRAINT = {
-    "relationship": "this_model_makes_attack",
+_MODEL_MELEE_WOUND_TRIGGER = {
+    "actor": "this_model",
     "attack_kind": "melee",
+    "roll_type": "wound",
+    "timing_window": "attack_sequence.wound",
+}
+_MODEL_ATTACK_CONSTRAINT = {
+    "relationship": "this_model_makes_attack",
     "gate_subject": "attack_target",
 }
+_MODEL_MELEE_TRIGGER = {**_MODEL_PAIRED_TRIGGER, "attack_kind": "melee"}
+_MODEL_MELEE_CONSTRAINT = {**_MODEL_ATTACK_CONSTRAINT, "attack_kind": "melee"}
 
 
 def exact_datasheet_runtime_descriptor_for_clause(
@@ -269,7 +276,7 @@ def exact_datasheet_runtime_descriptor_for_clause(
         CONDITIONAL_MELEE_INVULNERABLE_SAVE_TEMPLATE_ID,
     }:
         return conditional_invulnerable_save_descriptor_for_clause(clause)
-    if _uses_model_melee_keyword_rerolls(clause) or clause.template_id in {
+    if _uses_model_keyword_rerolls(clause) or clause.template_id in {
         CONDITIONAL_RANGED_ATTACK_FULL_REROLLS_TEMPLATE_ID,
         CONDITIONAL_TARGET_KEYWORD_ATTACK_REROLLS_TEMPLATE_ID,
     }:
@@ -777,7 +784,7 @@ def conditional_attack_reroll_descriptor_for_clause(
     clause: RuleClause,
 ) -> CatalogConditionalAttackRerollDescriptor | None:
     if clause.template_id == REROLL_PERMISSION_TEMPLATE_ID:
-        return _model_melee_keyword_rerolls(clause)
+        return _model_keyword_rerolls(clause)
     if clause.template_id == CONDITIONAL_TARGET_KEYWORD_ATTACK_REROLLS_TEMPLATE_ID:
         return _conditional_target_keyword_attack_reroll_descriptor_for_clause(clause)
     if (
@@ -833,41 +840,51 @@ def conditional_attack_reroll_descriptor_for_clause(
     )
 
 
-def _model_melee_keyword_rerolls(
+def _model_keyword_rerolls(
     clause: RuleClause,
 ) -> CatalogConditionalAttackRerollDescriptor | None:
     if (
         not clause.is_supported
         or clause.trigger is None
         or clause.trigger.kind is not RuleTriggerKind.DICE_ROLL
-        or parameter_payload(clause.trigger.parameters) != _MODEL_MELEE_TRIGGER
         or clause.target is None
         or clause.target.kind is not RuleTargetKind.THIS_MODEL
         or clause.target.parameters
         or clause.duration is not None
         or len(clause.conditions) != 2
-        or len(clause.effects) != 2
     ):
+        return None
+    trigger = parameter_payload(clause.trigger.parameters)
+    melee = trigger != _MODEL_PAIRED_TRIGGER
+    if trigger == _MODEL_MELEE_WOUND_TRIGGER:
+        keywords: tuple[str, ...] = ("CHARACTER", "MONSTER")
+        rolls: tuple[str, ...] = ("wound",)
+    elif trigger in (_MODEL_MELEE_TRIGGER, _MODEL_PAIRED_TRIGGER):
+        keywords = ("CHARACTER",)
+        rolls = ("hit", "wound")
+    else:
         return None
     keyword, constraint = clause.conditions
     if (
         keyword.kind is not RuleConditionKind.KEYWORD_GATE
         or parameter_payload(keyword.parameters)
-        != {"gate_subject": "attack_target", "required_keyword_any": ("CHARACTER",)}
+        != {"gate_subject": "attack_target", "required_keyword_any": keywords}
         or constraint.kind is not RuleConditionKind.TARGET_CONSTRAINT
-        or parameter_payload(constraint.parameters) != _MODEL_MELEE_CONSTRAINT
+        or parameter_payload(constraint.parameters)
+        != (_MODEL_MELEE_CONSTRAINT if melee else _MODEL_ATTACK_CONSTRAINT)
+        or len(clause.effects) != len(rolls)
         or any(
             effect.kind is not RuleEffectKind.REROLL_PERMISSION
             or parameter_payload(effect.parameters) != {"roll_type": roll}
-            for effect, roll in zip(clause.effects, ("hit", "wound"), strict=True)
+            for effect, roll in zip(clause.effects, rolls, strict=True)
         )
     ):
         return None
     return CatalogConditionalAttackRerollDescriptor(
-        attack_kind="melee",
+        attack_kind="melee" if melee else None,
         phase=None,
-        required_target_keywords=("CHARACTER",),
-        roll_types=("hit_roll", "wound_roll"),
+        required_target_keywords=keywords,
+        roll_types=tuple(f"{roll}_roll" for roll in rolls),
         source_scope="this_model",
     )
 
@@ -1311,7 +1328,12 @@ def passive_hit_reroll_descriptor_for_clause(
         "roll_type",
     }
     attack_kind = parameters.get("attack_kind")
-    if clause.template_id == CONDITIONAL_OBJECTIVE_WOUND_REROLL_TEMPLATE_ID:
+    mandatory_on_one = parameters.get("mandatory_on_one") is True
+    if mandatory_on_one:
+        if objective_upgrade is not True or reroll_value != 1:
+            return None
+        expected_keys.add("mandatory_on_one")
+    elif clause.template_id == CONDITIONAL_OBJECTIVE_WOUND_REROLL_TEMPLATE_ID:
         expected_keys.add("attack_kind")
     if (
         effect.kind is not RuleEffectKind.REROLL_PERMISSION
@@ -1327,6 +1349,7 @@ def passive_hit_reroll_descriptor_for_clause(
         )
         or (
             clause.template_id == CONDITIONAL_OBJECTIVE_WOUND_REROLL_TEMPLATE_ID
+            and not mandatory_on_one
             and attack_kind != "melee"
         )
         or type(reroll_value) is not int
@@ -1339,6 +1362,7 @@ def passive_hit_reroll_descriptor_for_clause(
         roll_type=str(parameters["roll_type"]),
         reroll_unmodified_value=reroll_value,
         full_reroll_if_target_within_objective_range=objective_upgrade,
+        mandatory_on_one=mandatory_on_one,
     )
 
 

@@ -303,7 +303,7 @@ def generic_rule_target_constraints_apply(
         }:
             if target_unit_instance_id is None:
                 return False
-            target_strength = _target_unit_strength_context(
+            target_strength = target_unit_strength_context(
                 state=state,
                 target_unit_instance_id=target_unit_instance_id,
             )
@@ -322,7 +322,7 @@ def generic_rule_target_constraints_apply(
             TARGET_CONSTRAINT_SOURCE_UNIT_BELOW_STARTING_STRENGTH,
             TARGET_CONSTRAINT_SOURCE_UNIT_BELOW_HALF_STRENGTH,
         }:
-            source_strength = _source_unit_strength_context(
+            source_strength = source_unit_strength_context(
                 state=state,
                 attacking_unit_instance_id=attacking_unit_instance_id,
             )
@@ -457,13 +457,13 @@ def _target_is_not_below_half_strength(
     state: object,
     target_unit_instance_id: str,
 ) -> bool:
-    return not _target_unit_strength_context(
+    return not target_unit_strength_context(
         state=state,
         target_unit_instance_id=target_unit_instance_id,
     ).is_below_half_strength
 
 
-def _target_unit_strength_context(
+def target_unit_strength_context(
     *,
     state: object,
     target_unit_instance_id: str,
@@ -489,7 +489,7 @@ def _target_unit_strength_context(
     )
 
 
-def _source_unit_strength_context(
+def source_unit_strength_context(
     *,
     state: object,
     attacking_unit_instance_id: str,

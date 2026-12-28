@@ -1,5 +1,5 @@
 {
-  "cross_faction_group_count": 154,
+  "cross_faction_group_count": 153,
   "equivalence_groups": [
     {
       "content_kind": "datasheet_ability",
@@ -1497,27 +1497,6 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "3c164f8442a37e7294e3fa261336173186cf3feeeffe0d6c1fe9b7220cfb136f",
-      "execution_statuses": [
-        "blocked_structured_semantics"
-      ],
-      "faction_ids": [
-        "thousand-sons"
-      ],
-      "group_id": "semantic-equivalence:3c164f8442a37e7294e3fa261336173186cf3feeeffe0d6c1fe9b7220cfb136f",
-      "member_ids": [
-        "datasheet-ability:000001020:2",
-        "datasheet-ability:000003583:2"
-      ],
-      "rules_surface": "datasheet",
-      "runtime_consumer_ids": [
-        "catalog-ir:wound-roll-reroll"
-      ],
-      "support_transfer": "none"
-    },
-    {
-      "content_kind": "datasheet_ability",
       "equivalence_basis": "structured_rule_ir",
       "equivalence_hash": "3c7834aeee7dc8416a5cfebed7f7c6365b27d38021e91b51c3dfd2d05a80dddf",
       "execution_statuses": [
@@ -2309,28 +2288,6 @@
     {
       "content_kind": "datasheet_ability",
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "56bafb805fec0b1eb0ea78bf15a76e5f8e88003ff0169401884925e4543f48ee",
-      "execution_statuses": [
-        "blocked_structured_semantics"
-      ],
-      "faction_ids": [
-        "astra-militarum",
-        "necrons"
-      ],
-      "group_id": "semantic-equivalence:56bafb805fec0b1eb0ea78bf15a76e5f8e88003ff0169401884925e4543f48ee",
-      "member_ids": [
-        "datasheet-ability:000000535:2",
-        "datasheet-ability:000002746:2"
-      ],
-      "rules_surface": "datasheet",
-      "runtime_consumer_ids": [
-        "catalog-ir:wound-roll-reroll"
-      ],
-      "support_transfer": "none"
-    },
-    {
-      "content_kind": "datasheet_ability",
-      "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "56eeccd4a8ff6ee7c37ebfc532676dcdef30ec66b92b38d080784fb433f88877",
       "execution_statuses": [
         "blocked_structured_semantics"
@@ -2750,6 +2707,31 @@
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [],
       "support_transfer": "none"
+    },
+    {
+      "content_kind": "datasheet_ability",
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "68a3856bf364367632e1b75f81232562364c66a676ecac55a6272057ded7b150",
+      "execution_statuses": [
+        "engine_consumed"
+      ],
+      "faction_ids": [
+        "adepta-sororitas",
+        "aeldari",
+        "chaos-daemons"
+      ],
+      "group_id": "semantic-equivalence:68a3856bf364367632e1b75f81232562364c66a676ecac55a6272057ded7b150",
+      "member_ids": [
+        "datasheet-ability:000001138:5",
+        "datasheet-ability:000002507:3",
+        "datasheet-ability:000004168:3"
+      ],
+      "rules_surface": "datasheet",
+      "runtime_consumer_ids": [
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll"
+      ],
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -4660,28 +4642,6 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "b6397c7362da615cf39d7870b830b5f36913c9f0e2cdc20c34937a8028505077",
-      "execution_statuses": [
-        "blocked_structured_semantics"
-      ],
-      "faction_ids": [
-        "aeldari",
-        "chaos-daemons"
-      ],
-      "group_id": "semantic-equivalence:b6397c7362da615cf39d7870b830b5f36913c9f0e2cdc20c34937a8028505077",
-      "member_ids": [
-        "datasheet-ability:000001138:5",
-        "datasheet-ability:000004168:3"
-      ],
-      "rules_surface": "datasheet",
-      "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
-      ],
-      "support_transfer": "none"
-    },
-    {
-      "content_kind": "datasheet_ability",
       "equivalence_basis": "structured_rule_ir",
       "equivalence_hash": "b6c2886d9892c2b3f8d4af4a6772b176e83d21b672d74fd820e218ba972a00c7",
       "execution_statuses": [
@@ -4925,30 +4885,6 @@
         "catalog-ir:weapon-keyword-grant:sustained-hits"
       ],
       "support_transfer": "content_neutral_generic_ir"
-    },
-    {
-      "content_kind": "datasheet_ability",
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "bf67441b801723673ab5303d0dcdd38f6ba181300896aa63012a0ee4ec3371d3",
-      "execution_statuses": [
-        "blocked_structured_semantics"
-      ],
-      "faction_ids": [
-        "grey-knights",
-        "imperial-agents",
-        "space-wolves"
-      ],
-      "group_id": "semantic-equivalence:bf67441b801723673ab5303d0dcdd38f6ba181300896aa63012a0ee4ec3371d3",
-      "member_ids": [
-        "datasheet-ability:000000305:2",
-        "datasheet-ability:000000383:3",
-        "datasheet-ability:000002587:2"
-      ],
-      "rules_surface": "datasheet",
-      "runtime_consumer_ids": [
-        "catalog-ir:wound-roll-reroll"
-      ],
-      "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
@@ -6744,6 +6680,34 @@
     {
       "content_kind": "datasheet_ability",
       "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "f9492d18f8313cf40930acb8460c9c90f8d5d5f8920008b4a0db076d1b3cf5c1",
+      "execution_statuses": [
+        "engine_consumed"
+      ],
+      "faction_ids": [
+        "astra-militarum",
+        "grey-knights",
+        "imperial-agents",
+        "necrons",
+        "space-wolves"
+      ],
+      "group_id": "semantic-equivalence:f9492d18f8313cf40930acb8460c9c90f8d5d5f8920008b4a0db076d1b3cf5c1",
+      "member_ids": [
+        "datasheet-ability:000000305:2",
+        "datasheet-ability:000000383:3",
+        "datasheet-ability:000000535:2",
+        "datasheet-ability:000002587:2",
+        "datasheet-ability:000002746:2"
+      ],
+      "rules_surface": "datasheet",
+      "runtime_consumer_ids": [
+        "catalog-ir:wound-roll-reroll"
+      ],
+      "support_transfer": "content_neutral_generic_ir"
+    },
+    {
+      "content_kind": "datasheet_ability",
+      "equivalence_basis": "structured_rule_ir",
       "equivalence_hash": "f962b75aadc2261953668c33ec4cda9c0007d12854eaa039fd03d1f3c6668c2e",
       "execution_statuses": [
         "engine_consumed"
@@ -6834,6 +6798,27 @@
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [],
       "support_transfer": "none"
+    },
+    {
+      "content_kind": "datasheet_ability",
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "f9d8b6d9b2c20bde0272838adc60f3a158700c811a998940d79fc0b39f2eb932",
+      "execution_statuses": [
+        "engine_consumed"
+      ],
+      "faction_ids": [
+        "thousand-sons"
+      ],
+      "group_id": "semantic-equivalence:f9d8b6d9b2c20bde0272838adc60f3a158700c811a998940d79fc0b39f2eb932",
+      "member_ids": [
+        "datasheet-ability:000001020:2",
+        "datasheet-ability:000003583:2"
+      ],
+      "rules_surface": "datasheet",
+      "runtime_consumer_ids": [
+        "catalog-ir:wound-roll-reroll"
+      ],
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -6981,8 +6966,8 @@
       "support_transfer": "none"
     }
   ],
-  "equivalent_group_count": 320,
-  "exact_text_only_member_count": 3091,
+  "equivalent_group_count": 319,
+  "exact_text_only_member_count": 3072,
   "generated_by": "uv run python tools/generate_ability_support_matrix.py",
   "member_count": 4099,
   "members": [
@@ -11706,12 +11691,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "bf67441b801723673ab5303d0dcdd38f6ba181300896aa63012a0ee4ec3371d3",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "f9492d18f8313cf40930acb8460c9c90f8d5d5f8920008b4a0db076d1b3cf5c1",
+      "execution_status": "engine_consumed",
       "faction_id": "space-wolves",
       "faction_name": "Space Wolves",
       "member_id": "datasheet-ability:000000305:2",
@@ -11725,14 +11708,14 @@
         "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "8c33129175d4eeff3dc437bd41491133ba7306aaaa6387a3ebb0f4bf3475071a",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000305:2"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000305:2:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -12621,12 +12604,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "bf67441b801723673ab5303d0dcdd38f6ba181300896aa63012a0ee4ec3371d3",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "f9492d18f8313cf40930acb8460c9c90f8d5d5f8920008b4a0db076d1b3cf5c1",
+      "execution_status": "engine_consumed",
       "faction_id": "grey-knights",
       "faction_name": "Grey Knights",
       "member_id": "datasheet-ability:000000383:3",
@@ -12640,14 +12621,14 @@
         "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "8c33129175d4eeff3dc437bd41491133ba7306aaaa6387a3ebb0f4bf3475071a",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000383:3"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000383:3:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -15067,12 +15048,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "6b7cefc54d455a01fb74ce8c88c339a0910211dfbe1656374f9e27a047bc5338",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "feaee537870cffd65a7936a22d17ddd6c240f16cb8ca7240706e43298392dd4d",
+      "execution_status": "engine_consumed",
       "faction_id": "tyranids",
       "faction_name": "Tyranids",
       "member_id": "datasheet-ability:000000467:3",
@@ -15083,17 +15062,19 @@
       "rule_name": "Vanguard Predator",
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll",
+        "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "5aecbb90129a0944148898731663a4b73b32b28f5ac714298f687679c9953217",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000467:3"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000467:3:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -16970,12 +16951,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "56bafb805fec0b1eb0ea78bf15a76e5f8e88003ff0169401884925e4543f48ee",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "f9492d18f8313cf40930acb8460c9c90f8d5d5f8920008b4a0db076d1b3cf5c1",
+      "execution_status": "engine_consumed",
       "faction_id": "necrons",
       "faction_name": "Necrons",
       "member_id": "datasheet-ability:000000535:2",
@@ -16989,14 +16968,14 @@
         "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "8c33129175d4eeff3dc437bd41491133ba7306aaaa6387a3ebb0f4bf3475071a",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000535:2"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000535:2:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -18766,12 +18745,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "515b88d13478cbff51e7b72de69d333b91da31ca1257579ef7a04cc178cda530",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "6f0971a22d226b08ace20c102ce62e70ecd6640c179d043e1b682ba10e0396d2",
+      "execution_status": "engine_consumed",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "datasheet-ability:000000591:2",
@@ -18782,17 +18759,18 @@
       "rule_name": "Swift Demise",
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "2dd83c7c05762f40ff405217cae6548b3cd7fb92a981b001d654401eef92cac2",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000591:2"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000591:2:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -20274,12 +20252,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "8f8c81dac4312b3e4ea6d957ae80f7de873be8767d184e4aeb37df861fe7f731",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "cb166b11705d349c0489966b3fec63a892f70e047450ea5f3812f5a760733f5a",
+      "execution_status": "engine_consumed",
       "faction_id": "drukhari",
       "faction_name": "Drukhari",
       "member_id": "datasheet-ability:000000643:5",
@@ -20290,17 +20266,19 @@
       "rule_name": "Silent Executioner",
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll",
+        "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "5136b8b2e346854410e0160e4f3e05fe38556f83e2bf69c574a16e05021b7ef7",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000643:5"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000643:5:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -21323,12 +21301,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "3f248e38cf4e62db665de6846ef0618c80a9403c9abf05d8ac148b6df85782e1",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "60cbca34728d51c51e4a00e150496867460c5761b83a35619762b62522324174",
+      "execution_status": "engine_consumed",
       "faction_id": "drukhari",
       "faction_name": "Drukhari",
       "member_id": "datasheet-ability:000000665:5",
@@ -21339,17 +21315,18 @@
       "rule_name": "Eradicate the Foe",
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "0dbe3815c167fc2f5c43fd5292eb84e1fa72528452b60da9d15958b421152482",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000665:5"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000665:5:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -26823,12 +26800,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "3c164f8442a37e7294e3fa261336173186cf3feeeffe0d6c1fe9b7220cfb136f",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "f9d8b6d9b2c20bde0272838adc60f3a158700c811a998940d79fc0b39f2eb932",
+      "execution_status": "engine_consumed",
       "faction_id": "thousand-sons",
       "faction_name": "Thousand Sons",
       "member_id": "datasheet-ability:000001020:2",
@@ -26842,14 +26817,14 @@
         "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "6b5c09f131e76de63f96d56ca4a005b4432b7fdb7529afd5e4c5dccad529c9f0",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001020:2"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001020:2:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -29640,12 +29615,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "b6397c7362da615cf39d7870b830b5f36913c9f0e2cdc20c34937a8028505077",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "68a3856bf364367632e1b75f81232562364c66a676ecac55a6272057ded7b150",
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "datasheet-ability:000001138:5",
@@ -29656,17 +29629,18 @@
       "rule_name": "Tranceweaver",
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "7326128129f3e56252e155cacb977cbc60e3cd0bcf51ac14a01260882be54161",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001138:5"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001138:5:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -37016,12 +36990,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "a94b10c251176307db3fb93ec4bce5b79a5910568d4d5bc4feec8750fe1547f4",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "2bca9c3b49c136c8f631dcc9f1f73719e150dec90873d72fbddec3f09d06ce1e",
+      "execution_status": "engine_consumed",
       "faction_id": "necrons",
       "faction_name": "Necrons",
       "member_id": "datasheet-ability:000002110:3",
@@ -37032,17 +37004,18 @@
       "rule_name": "Whirling Onslaught",
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "6bbf02e34dd3826a42ffccb41aedf108fc3d4b1e7e1d115498b7e96a6ca4d2b7",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002110:3"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002110:3:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -37788,12 +37761,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "174ee0cb8d54925e7a72b7af46b27a0dff99bca294845513f2c710534ed111e7",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "d0bd2c997d7c19de052c01017dc523b83036e9cc9bd5f673cef9562dc230fb25",
+      "execution_status": "engine_consumed",
       "faction_id": "necrons",
       "faction_name": "Necrons",
       "member_id": "datasheet-ability:000002351:6",
@@ -37805,17 +37776,18 @@
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [
         "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll",
         "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "a2f03b0f6804062f8beb9f46e04b0ab3c404f88cc14fae3dea45bb1f72b8e6b7",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002351:6"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002351:6:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -39704,12 +39676,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "2a48223c7448e0a2901f2d8d32db1846d31a2496576c68c4e21aef40524484fc",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "68a3856bf364367632e1b75f81232562364c66a676ecac55a6272057ded7b150",
+      "execution_status": "engine_consumed",
       "faction_id": "adepta-sororitas",
       "faction_name": "Adepta Sororitas",
       "member_id": "datasheet-ability:000002507:3",
@@ -39720,17 +39690,18 @@
       "rule_name": "Impetuous Fervour",
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "7326128129f3e56252e155cacb977cbc60e3cd0bcf51ac14a01260882be54161",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002507:3"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002507:3:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -42032,12 +42003,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "bf67441b801723673ab5303d0dcdd38f6ba181300896aa63012a0ee4ec3371d3",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "f9492d18f8313cf40930acb8460c9c90f8d5d5f8920008b4a0db076d1b3cf5c1",
+      "execution_status": "engine_consumed",
       "faction_id": "imperial-agents",
       "faction_name": "Imperial Agents",
       "member_id": "datasheet-ability:000002587:2",
@@ -42051,14 +42020,14 @@
         "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "8c33129175d4eeff3dc437bd41491133ba7306aaaa6387a3ebb0f4bf3475071a",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002587:2"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002587:2:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -46711,12 +46680,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "56bafb805fec0b1eb0ea78bf15a76e5f8e88003ff0169401884925e4543f48ee",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "f9492d18f8313cf40930acb8460c9c90f8d5d5f8920008b4a0db076d1b3cf5c1",
+      "execution_status": "engine_consumed",
       "faction_id": "astra-militarum",
       "faction_name": "Astra Militarum",
       "member_id": "datasheet-ability:000002746:2",
@@ -46730,14 +46697,14 @@
         "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "8c33129175d4eeff3dc437bd41491133ba7306aaaa6387a3ebb0f4bf3475071a",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002746:2"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002746:2:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -48728,12 +48695,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "3c164f8442a37e7294e3fa261336173186cf3feeeffe0d6c1fe9b7220cfb136f",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "f9d8b6d9b2c20bde0272838adc60f3a158700c811a998940d79fc0b39f2eb932",
+      "execution_status": "engine_consumed",
       "faction_id": "thousand-sons",
       "faction_name": "Thousand Sons",
       "member_id": "datasheet-ability:000003583:2",
@@ -48747,14 +48712,14 @@
         "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "6b5c09f131e76de63f96d56ca4a005b4432b7fdb7529afd5e4c5dccad529c9f0",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003583:2"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003583:2:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -49124,12 +49089,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "60d00e3b5d0cdb1998e33904e53800638075acc595a3e565bc77ae5bcaca7812",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "0b1c96300e67c35da031ea6b7dc4064b89ffc424790c5e3094e5710f8ca5003a",
+      "execution_status": "engine_consumed",
       "faction_id": "tau-empire",
       "faction_name": "T'au Empire",
       "member_id": "datasheet-ability:000003700:3",
@@ -49140,17 +49103,18 @@
       "rule_name": "Fireknife",
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "2aabedcbb45f50eeb4b89d0ee20f4547c1a4b9b7b47eb49b35cb59ab4c71ab73",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003700:3"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003700:3:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -49798,12 +49762,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "f9003b87b3e62070963d1a3c2d7590ee4e000c2a0cf3142f46736cb8e784f1c3",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "790a9b27077466a95754c7c6d53ed23dc1d576f3fc65ef29f61959c3b9137160",
+      "execution_status": "engine_consumed",
       "faction_id": "genestealer-cults",
       "faction_name": "Genestealer Cults",
       "member_id": "datasheet-ability:000003716:3",
@@ -49817,14 +49779,14 @@
         "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "1b9150af79e59d89251067757030a19587e2f390453f2ca3a929729fabcbf0ab",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003716:3"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003716:3:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -53071,12 +53033,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "2c980ffb8269826785c2161cdf5857b82c1ef19806c92ee2aba7d9ec9bcb5882",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "20932418ddca1beeca85b901d80b8955caa884ecbf3dbdfbef7ad7b8bbf9ae98",
+      "execution_status": "engine_consumed",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "datasheet-ability:000003914:4",
@@ -53090,14 +53050,14 @@
         "catalog-ir:wound-roll-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "e3bdaa48f01dc683c31fb977867f4d316adabd28c6377a76f30f965302570752",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003914:4"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000003914:4:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -58942,10 +58902,7 @@
       "rule_id": "000004120:4",
       "rule_name": "Hunter of Souls",
       "rules_surface": "datasheet",
-      "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll",
-        "catalog-ir:wound-roll-reroll"
-      ],
+      "runtime_consumer_ids": [],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
       "semantic_hash": null,
       "source_row_ids": [
@@ -61509,12 +61466,10 @@
     },
     {
       "content_kind": "datasheet_ability",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "b6397c7362da615cf39d7870b830b5f36913c9f0e2cdc20c34937a8028505077",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "68a3856bf364367632e1b75f81232562364c66a676ecac55a6272057ded7b150",
+      "execution_status": "engine_consumed",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "datasheet-ability:000004168:3",
@@ -61525,17 +61480,18 @@
       "rule_name": "Reavers of the Void",
       "rules_surface": "datasheet",
       "runtime_consumer_ids": [
-        "catalog-ir:hit-roll-reroll"
+        "catalog-ir:hit-roll-reroll",
+        "catalog-ir:passive-hit-reroll"
       ],
       "semantic_context_hash": "2d2c50d4ff86cbf8bdbd2d67d7691a03dfb0c774cece201e8deb2c77583312e8",
-      "semantic_hash": null,
+      "semantic_hash": "7326128129f3e56252e155cacb977cbc60e3cd0bcf51ac14a01260882be54161",
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000004168:3"
       ],
       "source_text_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000004168:3:description"
       ],
-      "support_transfer": "none"
+      "support_transfer": "content_neutral_generic_ir"
     },
     {
       "content_kind": "datasheet_ability",
@@ -98638,7 +98594,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "5ddf67ace1bc4f5e800b2d5a2973f29f51fc3f25af3cc80cf19d2e96569ea72e",
+      "equivalence_hash": "01c16022843264e8912c82508a4b95fd7cb6379957adc14feb3e4d3ce8100732",
       "execution_status": "generic_ir_executable",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
@@ -98653,7 +98609,7 @@
         "generic:rule-ir"
       ],
       "semantic_context_hash": "bea9904b2ec090422e2119bc34cff770178dc05c5713c6c41c1aefa54d0ef8ef",
-      "semantic_hash": "ed9165f1b484d5a264ba06acea430cc08c8dbf67a596c3c98070042de5268b57",
+      "semantic_hash": "a30e15e09e677786dde957706b8c08c0ea97aee423c259278d7f76b5aabef415",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:chaos-daemons:daemonic-incursion",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000008437007",
@@ -122301,8 +122257,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "9cb2c19e93108c583f983fc5afb0e88b60b67613b01c9ea35866c2b393474c02",
+  "source_payload_checksum_sha256": "60c091444d9c8968d39f72030017d0bfef8b87483038859f353bc0795c1417d1",
   "source_text_unavailable_member_count": 155,
-  "structured_member_count": 853,
-  "upstream_execution_checksum_sha256": "f75b55fd627ea8be710833330972ba93cd3506d0db20d469f1a0dedd86f3112c"
+  "structured_member_count": 872,
+  "upstream_execution_checksum_sha256": "2e6de0ab54b8f51d8a4ef442261f9e582dec4ffdac4e360b12e3dd6fa3afc3be"
 }
