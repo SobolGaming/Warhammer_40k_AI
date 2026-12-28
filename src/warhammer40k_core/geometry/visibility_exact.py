@@ -16,6 +16,16 @@ from itertools import pairwise
 from math import isqrt
 from typing import cast
 
+from warhammer40k_core.geometry.linear_section import LinearSection
+from warhammer40k_core.geometry.visibility_algebra import (
+    Formula,
+    RealTerm,
+    both,
+    decide,
+    term,
+    variable,
+)
+
 type RationalPoint2 = tuple[Fraction, Fraction]
 type RationalPoint3 = tuple[Fraction, Fraction, Fraction]
 type RationalPolygon = tuple[RationalPoint2, ...]
@@ -165,6 +175,7 @@ class VisibilityPrism:
     lower: Fraction
     upper: Fraction
     bounds: tuple[Fraction, Fraction, Fraction, Fraction]
+    section: LinearSection | None = None
 
     def __post_init__(self) -> None:
         _validate_rational_point(self.bounds, 4)
@@ -197,9 +208,42 @@ class VisibilityPrism:
             ):
                 raise ValueError("Visibility prism bounds must enclose its polygon footprint.")
 
+        if self.section is not None:
+            if type(self.section) is not LinearSection or self.upper <= self.lower:
+                raise ValueError("Invalid section interval.")
+            fp = self.footprint
+            if isinstance(fp, RationalEllipse):
+                if self.section.length_ratio != self.section.width_ratio:
+                    raise ValueError("Cone requires a uniform radial scale.")
+            elif len(fp) != 4 or any(fp[0][i] + fp[2][i] != fp[1][i] + fp[3][i] for i in (0, 1)):
+                raise ValueError("Tapered rib requires a parallelogram plan.")
+
+    def section_member(
+        self, point: tuple[RealTerm, RealTerm, RealTerm], scale: RealTerm
+    ) -> Formula:
+        if self.section is None:
+            raise ValueError("Expected a tapered section.")
+        fp = self.footprint
+        if isinstance(fp, RationalEllipse):
+            origin, a, b = fp.center, fp.first_axis, fp.second_axis
+        else:
+            origin = ((fp[0][0] + fp[2][0]) / 2, (fp[0][1] + fp[2][1]) / 2)
+            a = ((fp[1][0] - fp[0][0]) / 2, (fp[1][1] - fp[0][1]) / 2)
+            b = ((fp[3][0] - fp[0][0]) / 2, (fp[3][1] - fp[0][1]) / 2)
+        dx, dy = point[0] - scale * origin[0], point[1] - scale * origin[1]
+        det = a[0] * b[1] - a[1] * b[0]
+        u, v = dx * (b[1] / det) - dy * (b[0] / det), dy * (a[0] / det) - dx * (a[1] / det)
+        return self.section.member(
+            u, v, point[2], self.lower, self.upper, scale, isinstance(fp, RationalEllipse)
+        )
+
     def contains_point(self, point: RationalPoint3) -> bool:
         if point[2] < self.lower or point[2] > self.upper:
             return False
+        if self.section is not None:
+            return decide(
+                self.section_member((term(point[0]), term(point[1]), term(point[2])), term(1))
+            )
         if isinstance(self.footprint, RationalEllipse):
             u, v = self.footprint.local(point[:2])
             return u * u + v * v <= 1
@@ -214,6 +258,24 @@ class VisibilityPrism:
     def intersects_corridor(self, start: RationalPoint3, end: RationalPoint3) -> bool:
         if not self.corridor_bounds_overlap(start, end):
             return False
+        if self.section is not None:
+            t, x, y = variable("t"), variable("dx"), variable("dy")
+            dx, dy, dz = (b - a for a, b in zip(start, end, strict=True))
+            point = (
+                term(start[0]) + t * dx + x,
+                term(start[1]) + t * dy + y,
+                term(start[2]) + t * dz,
+            )
+            return decide(
+                both(
+                    t.ge(0),
+                    t.le(1),
+                    (x * x + y * y).le(CORRIDOR_RADIUS**2),
+                    (x * dx + y * dy).eq(0),
+                    self.section_member(point, term(1)),
+                ),
+                ("t", "dx", "dy"),
+            )
         if isinstance(self.footprint, RationalEllipse):
             return corridor_intersects_ellipse(start, end, self.footprint, (self.lower, self.upper))
         return corridor_intersects_polygon(start, end, self.footprint, (self.lower, self.upper))

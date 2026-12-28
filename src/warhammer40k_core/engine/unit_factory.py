@@ -69,6 +69,7 @@ from warhammer40k_core.engine.list_validation_errors import (
     ListValidationError,
 )
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.registered_assemblies import resolve_assembly
 from warhammer40k_core.engine.structured_wargear_allocation import allocate_structured_wargear
 from warhammer40k_core.engine.unit_ownership import (
     SplitUnitOrigin,
@@ -96,6 +97,8 @@ from warhammer40k_core.geometry.model_geometry import (
     ModelGeometryPayload,
 )
 from warhammer40k_core.geometry.pose import GeometryError
+from warhammer40k_core.geometry.registered_bodies import BODIES, BODY_PROFILES
+from warhammer40k_core.geometry.registered_hulls import RAISED_HULLS, RAISED_PROFILES, hull_digest
 
 
 class UnitFactoryError(ValueError):
@@ -235,6 +238,26 @@ class ModelInstance:
                 min_length=1,
             ),
         )
+        identity = self.geometry.geometry_source_id
+        if identity is not None and (identity in RAISED_HULLS or identity in BODIES):
+            binding = RAISED_HULLS[identity] if identity in RAISED_HULLS else BODIES[identity]
+            if (
+                hull_digest(
+                    [
+                        self.model_profile_id,
+                        self.datasheet_id,
+                        self.base_size.to_payload(),
+                        self.keyword_assignment.to_payload(),
+                        self.source_ids,
+                    ]
+                )
+                != binding.owner
+            ):
+                raise UnitFactoryError("Registered hull model identity drift.")
+        elif self.model_profile_id in BODY_PROFILES:
+            raise UnitFactoryError("Registered body requires its catalog geometry.")
+        elif self.model_profile_id in RAISED_PROFILES:
+            raise UnitFactoryError("Registered hull requires an explicit physical fit.")
         descriptor_id = self.keyword_assignment.materialization_descriptor_id
         if descriptor_id is not None and descriptor_id not in self.source_ids:
             raise UnitFactoryError("Model keyword materialization source identity drift.")
@@ -409,6 +432,21 @@ class UnitInstance:
 
         object.__setattr__(self, "core_keyword_sources", validate_core_keyword_sources(self))
         object.__setattr__(self, "core_ability_selections", validate_unit_core_selections(self))
+        for model in own_models:
+            identity = model.geometry.geometry_source_id
+            if identity is not None and identity in RAISED_HULLS:
+                fit = RAISED_HULLS[identity]
+                if (
+                    len(own_models) != 1
+                    or fit.sheet != self.datasheet_id
+                    or fit.profile != model.model_profile_id
+                    or fit.sources != self.datasheet_source_ids
+                    or hull_digest(
+                        [sorted(model.wargear_ids), [s.to_payload() for s in wargear_selections]]
+                    )
+                    not in fit.loadouts
+                ):
+                    raise UnitFactoryError("Registered hull loadout differs from physical fit.")
 
     @property
     def keywords(self) -> tuple[str, ...]:
@@ -609,7 +647,11 @@ class UnitFactory:
                     model_profile_id=profile.model_profile_id,
                     assignments=self.catalog.model_keyword_assignments,
                 ),
-                geometry_record=self._catalog_model_geometry(profile.model_profile_id),
+                geometry_record=resolve_assembly(
+                    profile_selection,
+                    self._catalog_model_geometry(profile.model_profile_id),
+                    error=UnitFactoryError,
+                ),
             )
             own_models.extend(profile_models)
             model_ids_by_profile[profile.model_profile_id] = tuple(
@@ -759,6 +801,11 @@ def _instantiate_models_for_profile(
         profile=profile,
         geometry_record=geometry_record,
     )
+    # Bind the physical kit selected by this catalog independently of the
+    # serialized body. A valid alternate assembly is not interchangeable.
+    identity = geometry.geometry_source_id
+    if identity is not None and identity in RAISED_HULLS:
+        source_ids = _merge_source_ids(source_ids, (identity,))
     return tuple(
         ModelInstance(
             keyword_assignment=keyword_assignment,

@@ -3,7 +3,7 @@ from __future__ import annotations
 import math
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.pose import (
@@ -18,6 +18,7 @@ from warhammer40k_core.geometry.pose import (
 
 class BaseShapePayload(TypedDict):
     kind: str
+    tip_width: NotRequired[float]
     radius: float | None
     length: float | None
     width: float | None
@@ -151,6 +152,49 @@ class RectangularBase(BaseShape):
         }
 
 
+@dataclass(frozen=True, slots=True)
+class TrapezoidalBase(BaseShape):
+    """Convex body footprint, centered between its wide rear and narrow +X tip."""
+
+    length: float
+    width: float
+    tip_width: float
+
+    def __post_init__(self) -> None:
+        for name, value in (
+            ("length", self.length),
+            ("width", self.width),
+            ("tip_width", self.tip_width),
+        ):
+            object.__setattr__(self, name, _validate_positive_number(name, value))
+        if self.tip_width >= self.width:
+            raise GeometryError("Trapezoid tip must be narrower than its rear.")
+
+    def radius_at_angle(self, angle_degrees: float, facing: Facing) -> float:
+        angle = validate_finite_number("angle_degrees", angle_degrees)
+        validate_facing("facing", facing)
+        t = math.radians(angle - facing.degrees)
+        c, s = math.cos(t), math.sin(t)
+        side = (
+            (abs(s) + c * (self.width - self.tip_width) / (2 * self.length))
+            * 4
+            / (self.width + self.tip_width)
+        )
+        return 1 / max(2 * abs(c) / self.length, side)
+
+    def max_radius(self) -> float:
+        return math.hypot(self.length / 2, self.width / 2)
+
+    def to_payload(self) -> BaseShapePayload:
+        return {
+            "kind": "trapezoidal",
+            "length": self.length,
+            "width": self.width,
+            "tip_width": self.tip_width,
+            "radius": None,
+        }
+
+
 def base_distance(
     first: BaseShape,
     first_pose: Pose,
@@ -243,6 +287,19 @@ def base_shape_from_payload(payload: BaseShapePayload) -> BaseShape:
     kind = payload["kind"]
     if type(kind) is not str:
         raise GeometryError("BaseShape payload kind must be a string.")
+    if kind == "trapezoidal":
+        length, width = payload["length"], payload["width"]
+        if (
+            "tip_width" not in payload
+            or length is None
+            or width is None
+            or payload["radius"] is not None
+            or len(payload) != 5
+        ):
+            raise GeometryError("Trapezoid requires length and both widths.")
+        return TrapezoidalBase(length, width, payload["tip_width"])
+    if "tip_width" in payload:
+        raise GeometryError("Tip width is specific to trapezoids.")
     if kind == "circular":
         radius = payload["radius"]
         if radius is None or payload["length"] is not None or payload["width"] is not None:

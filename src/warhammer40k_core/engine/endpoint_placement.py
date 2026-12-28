@@ -15,6 +15,7 @@ from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.emergency_setup_proof import SetupTerrain
 from warhammer40k_core.geometry.measurement import objective_marker_endpoint_is_clear
+from warhammer40k_core.geometry.physical_model import body_intersects_terrain_endpoint
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.geometry.terrain import TerrainFeatureDefinition, TerrainSupportSurface
 from warhammer40k_core.geometry.terrain_solid import solid_endpoint_intersection
@@ -231,7 +232,19 @@ def terrain_endpoint_placement_violation(
             for surface in support_surfaces
             if _model_endpoint_is_on_support_surface(model, surface)
         )
-        for terrain in feature.terrain_volumes():
+        # A legal support surface for the base never authorizes a body
+        # projection to penetrate a wall, lintel or platform.
+        volumes = feature.terrain_volumes()
+        if model.body_parts:
+            blocker = body_intersects_terrain_endpoint(model, volumes)
+            if blocker is not None:
+                return TerrainEndpointPlacementViolation(
+                    violation_code=code,
+                    message=f"{label} model body intersects terrain.",
+                    model_instance_id=model.model_id,
+                    blocker_id=blocker,
+                )
+        for terrain in volumes:
             if terrain.intersects_model(model) and not touched_surfaces:
                 return TerrainEndpointPlacementViolation(
                     violation_code=code,

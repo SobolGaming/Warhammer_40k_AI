@@ -28,7 +28,7 @@ _EPSILON = 1e-9
 _cached_geometry_module: _GeometryModule | None = None
 _cached_affinity_module: _AffinityModule | None = None
 
-type _BaseFootprintKey = tuple[str, float, float | None, float, float, float]
+type _BaseFootprintKey = tuple[str, float, float | None, float, float, float, float | None]
 type _TerrainFootprintKey = tuple[float, float, float, float, float]
 type _PolygonUnionFootprintKey = tuple[tuple[Point2D, ...], ...]
 
@@ -124,6 +124,7 @@ def _base_footprint_key(base: BaseShape, pose: Pose) -> _BaseFootprintKey:
         CircularBase,
         OvalBase,
         RectangularBase,
+        TrapezoidalBase,
         validate_base_shape,
     )
     from warhammer40k_core.geometry.pose import validate_pose
@@ -139,6 +140,10 @@ def _base_footprint_key(base: BaseShape, pose: Pose) -> _BaseFootprintKey:
         dimensions = (valid_base.length, valid_base.width)
         base_kind = "oval"
         facing_degrees = valid_pose.facing.degrees
+    elif type(valid_base) is TrapezoidalBase:
+        dimensions = (valid_base.length, valid_base.width)
+        base_kind = "trapezoidal"
+        facing_degrees = valid_pose.facing.degrees
     elif type(valid_base) is RectangularBase:
         dimensions = (valid_base.length, valid_base.width)
         base_kind = "rectangular"
@@ -152,6 +157,7 @@ def _base_footprint_key(base: BaseShape, pose: Pose) -> _BaseFootprintKey:
         valid_pose.position.x,
         valid_pose.position.y,
         facing_degrees,
+        valid_base.tip_width if isinstance(valid_base, TrapezoidalBase) else None,
     )
 
 
@@ -232,7 +238,7 @@ def _polygon_union_key(polygons: _PolygonUnionFootprintKey) -> _PolygonUnionFoot
 
 @lru_cache(maxsize=_FOOTPRINT_CACHE_MAXSIZE)
 def _cached_base_footprint(key: _BaseFootprintKey) -> _Geometry:
-    base_kind, first_dimension, second_dimension, x, y, facing_degrees = key
+    base_kind, first_dimension, second_dimension, x, y, facing_degrees, tip = key
     geometry = _geometry_module()
     origin = (x, y)
     if base_kind == "circular":
@@ -255,6 +261,10 @@ def _cached_base_footprint(key: _BaseFootprintKey) -> _Geometry:
             angle=facing_degrees,
             origin=origin,
         )
+    if base_kind == "trapezoidal" and tip is not None:
+        a, b, t = first_dimension / 2, second_dimension / 2, tip / 2
+        body = geometry.Polygon(((x - a, y - b), (x + a, y - t), (x + a, y + t), (x - a, y + b)))
+        return _affinity_module().rotate(body, angle=facing_degrees, origin=origin)
     if base_kind == "rectangular":
         half_length = first_dimension / 2.0
         half_width = second_dimension / 2.0
@@ -618,6 +628,20 @@ def terrain_footprint_intersects_model(terrain: TerrainVolume, model: Model) -> 
         valid_terrain.vertical_interval(), valid_model.volume.vertical_interval(valid_model.pose)
     ):
         return False
+    if valid_model.volume.section is not None:
+        from warhammer40k_core.geometry.base import RectangularBase
+        from warhammer40k_core.geometry.section_contact import section_contact
+        from warhammer40k_core.geometry.volume import Model as Body
+        from warhammer40k_core.geometry.volume import ModelVolume
+
+        at = valid_terrain.bottom_center
+        target = Body(
+            valid_terrain.terrain_id,
+            Pose.at(at.x, at.y, at.z, valid_terrain.rotation_degrees),
+            RectangularBase(valid_terrain.width, valid_terrain.depth),
+            ModelVolume(valid_terrain.height),
+        )
+        return section_contact(valid_model, target, distance=0.0)
     return footprint_for_terrain(valid_terrain).intersects(
         footprint_for_base(valid_model.base, valid_model.pose)
     )

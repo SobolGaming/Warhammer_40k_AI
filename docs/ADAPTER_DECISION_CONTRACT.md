@@ -599,6 +599,51 @@ decision path. Adapters normalize the external roster once into a versioned
 `ArmyMusterRequest` is the only roster input passed to `GameConfig` and the
 ordinary setup lifecycle.
 
+An individually fitted model can carry a pre-session `geometry_variant_id`
+on its model profile selection. The value identifies a registered physical
+layout for exactly one model. Omit it on ordinary profile selections.
+Explicit nulls, unknown layouts and mismatched profiles are invalid.
+The configuration supplies a single reviewed anchor record per profile.
+The engine checks the chosen layout against that family, its source and
+the allocated equipment on muster and replay. Two units can therefore carry
+different layouts with identical weapons. No in-game option is added.
+
+For profiles with a single registered body, omit the variant ID and
+supply the exact support and height record. The engine reconstructs the
+registered parts and rejects mismatched geometry. A serialized body part
+may include a nonzero `yaw_degrees` in the range [−180, 180). Omission means
+zero. This angle rotates the part about its own center. The model’s facing
+rotates both the offset and the local axes. Clients cannot choose the angle.
+
+These profiles use approximate tabletop dimensions. The Land Speeder nose
+uses a `trapezoidal` footprint with `length`, rear `width`, forward
+`tip_width` and a null `radius`. Over the 45 mm nose, width decreases
+linearly from 64 to 48 mm. The other parts retain their individual heights.
+
+A tapered body part carries a `section`. Its `length_ratio` and
+`width_ratio` are reduced positive integer pairs giving the narrow end
+relative to the wide end. The boolean `expands` places the wide end at
+the top when true. Without a section the footprint stays constant.
+Circular sections scale equally in both directions. A radial rib also
+carries `radial_half_width`, its wide-end half-width divided by its
+outer radius. Clients must preserve these fields and the registered body
+identity across saves and replays.
+
+The Sporocyst underside stays open between 3 and 15 mm. Core and rib
+dimensions vary linearly between the 15, 60 and 100 mm stations. At
+each height the flat rib face lies √(*R*² − (*w* / 2)²) from the centre
+along the rib axis, keeping both outer corners on the specified radius.
+At 15 mm the 17 mm wide rib reaches 59.395 mm on-axis and 60 mm at
+the corners. The five outer chimneys taper from 7 to 4.5 mm radius
+between 100 and 140 mm. The centre vent ends at 128 mm.
+The engine uses the selected datasheet’s FRAME keyword for distance.
+
+For the Stormsword, the [December source policy](FACTION_RULES_SOURCE_POLICY.md)
+gives the [v1008 card](https://www.40k.app/1008/factions/astra-militarum/units/stormsword)
+precedence. It omits FRAME, which [page 23 of the Astra Militarum faction pack](https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_astra_militarum-o8vxvu0qv9-wfeykk95wd.pdf#page=23)
+adds. This baseline measures distance from the hull footprint. Front and
+rear sponsons still affect placement, physical clearance and visibility.
+
 `GameConfig.model_geometries` is an optional, sparse tuple of accepted,
 source-attributed `ModelGeometryCatalogRecord` overrides. When present, every
 record must reference a model profile in the accompanying `army_catalog`, but

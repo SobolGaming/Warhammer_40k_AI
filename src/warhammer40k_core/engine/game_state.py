@@ -108,6 +108,7 @@ from warhammer40k_core.engine.final_scoring import FinalScoringResult
 from warhammer40k_core.engine.game_config_geometry import (
     game_config_model_geometries_from_payload,
     validate_optional_game_config_model_geometries,
+    validate_requested_assemblies,
 )
 from warhammer40k_core.engine.game_state_payloads import (
     DedicatedTransportSetupConsequencePayload as DedicatedTransportSetupConsequencePayload,
@@ -696,6 +697,11 @@ class GameConfig:
                 self.model_geometries,
                 catalog=self.army_catalog,
             ),
+        )
+        validate_requested_assemblies(
+            catalog=self.army_catalog,
+            requests=self.army_muster_requests,
+            records=self.model_geometries,
         )
         _validate_lifecycle_sequences(self.ruleset_descriptor)
 

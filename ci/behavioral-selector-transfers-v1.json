@@ -1140,5 +1140,12 @@
     [6, 11, "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_hack_and_slash_later_fight_window_changes_armour_saves_and_expires"],
     [11, 9, "tests/factions/chaos_daemons/integration/test_bane_of_cowards_v1008.py"],
     [9, 11, "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_c.py::test_phase17n_step5g_layout_c_scores_through_lifecycle_views_and_replay[player-a-priority-assets-vs-priority-assets-layout-3]"]
+  ],
+  "1575abcc0baa7cbe8aa5fe6a0d1fea5753f43fd1df2f2b5835ca1d6909fc593d": [
+    [5, 8, "tests/factions/world_eaters/integration/test_december_maulerfiend.py"],
+    [5, 2, "tests/factions/chaos_daemons/integration/test_discordant_disruption_v1008.py"],
+    [6, 11, "tests/factions/chaos_daemons/integration/test_beast_handler_v1008.py"],
+    [10, 12, "tests/factions/chaos_daemons/integration/test_changeling_v1008.py"],
+    [10, 3, "tests/factions/chaos_daemons/integration/test_great_unclean_one_v1008.py"]
   ]
 }

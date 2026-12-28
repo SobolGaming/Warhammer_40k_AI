@@ -1275,7 +1275,7 @@ def geometry_model_at_pose(*, model: ModelInstance, pose: Pose) -> GeometryModel
         model_id=model.model_instance_id,
         pose=pose,
         base=model.geometry.base_shape(),
-        volume=ModelVolume(height=model.geometry.height_inches),
+        volume=ModelVolume(height=model.geometry.root_height_inches),
         body_parts=model.geometry.body_parts,
         measures_every_part=_FRAME_KEYWORD in model.keywords,
     )

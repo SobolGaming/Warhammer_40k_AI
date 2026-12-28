@@ -23,6 +23,7 @@ from warhammer40k_core.geometry.physical_model import (
 from warhammer40k_core.geometry.physical_predicates import nonoverlapping, separated_from_solid
 from warhammer40k_core.geometry.placement_predicates import Footprint, PlacementPredicates
 from warhammer40k_core.geometry.pose import Pose, contact_planes_coincide
+from warhammer40k_core.geometry.section_contact import VerticalBody, section_separated
 from warhammer40k_core.geometry.terrain import TerrainVolume
 from warhammer40k_core.geometry.terrain_classification import TerrainAreaClassification
 from warhammer40k_core.geometry.visibility_algebra import (
@@ -95,6 +96,8 @@ def _volume_ring(volume: TerrainVolume) -> _Ring:
 def _physical_clear(
     ctx: PlacementPredicates, model: Model, shape: Footprint, other: Model, *, multipart: bool
 ) -> Formula:
+    if model.volume.section is not None or other.volume.section is not None:
+        return section_separated(ctx, VerticalBody.at(model, shape), VerticalBody.fixed(other))
     if multipart:
         return nonoverlapping(ctx, shape, Footprint.fixed(other.base, other.pose))
     dx = shape.x - Fraction(other.pose.position.x)
@@ -138,9 +141,11 @@ def _unengaged(
     )
 
 
-def _shape(part: Model, x: RealTerm, y: RealTerm, c: RealTerm, s: RealTerm) -> Footprint:
+def return_prism_footprint(
+    part: Model, x: RealTerm, y: RealTerm, c: RealTerm, s: RealTerm
+) -> Footprint:
     u, v = Fraction(part.pose.position.x), Fraction(part.pose.position.y)
-    return Footprint.moving(part.base, x + c * u - s * v, y + s * u + c * v, c, s)
+    return Footprint.moving_local(part.base, u, v, part.pose.facing.degrees, x, y, c, s)
 
 
 def _terrain(
@@ -220,9 +225,11 @@ def _plane(space: ReturnSpace, distance: Fraction, z: float) -> bool:
     else:
         c, s = ctx.scalar(), ctx.scalar()
         rules.append((c * c + s * s).eq(1))
-    parts = tuple((part, _shape(part, x, y, c, s)) for part in physical_prisms(source))
+    parts = tuple(
+        (part, return_prism_footprint(part, x, y, c, s)) for part in physical_prisms(source)
+    )
     for part in physical_prisms(transit_model(source)):
-        shape = _shape(part, x, y, c, s)
+        shape = return_prism_footprint(part, x, y, c, s)
         if type(part.base) is CircularBase:
             r = Fraction(part.base.radius)
             rules.extend(
@@ -244,6 +251,14 @@ def _plane(space: ReturnSpace, distance: Fraction, z: float) -> bool:
         for part, shape in parts:
             for fixed in physical_prisms(other):
                 if part.volume.vertical_gap_to(part.pose, fixed.volume, fixed.pose) == 0:
+                    # No point in the search ball can bring an unshifted
+                    # round return into a strictly disjoint fixed envelope.
+                    if not source.body_parts and shape.kind == "circle":
+                        x0, y0, x1, y1 = Footprint.fixed(fixed.base, fixed.pose).fixed_bounds()
+                        reach = shape.a + distance
+                        px, py = Fraction(origin.x), Fraction(origin.y)
+                        if x0 > px + reach or y0 > py + reach or x1 < px - reach or y1 < py - reach:
+                            continue
                     rules.append(
                         _physical_clear(
                             ctx,
@@ -261,7 +276,13 @@ def _plane(space: ReturnSpace, distance: Fraction, z: float) -> bool:
                         <= space.vertical
                     ):
                         rules.append(
-                            _unengaged(ctx, part, _shape(part, x, y, c, s), fixed, space.horizontal)
+                            _unengaged(
+                                ctx,
+                                part,
+                                return_prism_footprint(part, x, y, c, s),
+                                fixed,
+                                space.horizontal,
+                            )
                         )
     rules.append(_terrain(ctx, source, parts, space.terrain))
     return decide(both(*rules), tuple(ctx.names))

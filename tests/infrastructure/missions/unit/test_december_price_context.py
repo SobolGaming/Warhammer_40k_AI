@@ -79,6 +79,15 @@ def test_missing_section_record_cannot_borrow_same_named_price() -> None:
         _quoted_source("every-model-has-the-imperium-keyword-callidus-assassin", ledger)
 
 
+def _breachers_control() -> bytes:
+    raw = _INPUTS.with_name("december-breachers-price.json").read_bytes()
+    assert (
+        hashlib.sha256(raw).hexdigest()
+        == "47098efa55d6f97a133a97bb4aaa0f06a8821f5aa3d5c990f9f72c5d9d0257b7"
+    )
+    return raw
+
+
 def test_complete_section_records_and_unaffected_units_keep_their_prices() -> None:
     from warhammer40k_core.rules.mfm_source import MfmUnitRecord
 
@@ -91,6 +100,10 @@ def test_complete_section_records_and_unaffected_units_keep_their_prices() -> No
     primary = prices.roster_prices("imperial-agents").faction_by_id("imperial-agents")
     supplements = tuple(MfmUnitRecord.from_payload(row) for row in controls["records"])
     assert len(supplements) == 23
+    breachers = MfmUnitRecord.from_payload(json.loads(_breachers_control())["alternate"])
+    assert breachers.record_id == "every-model-has-the-imperium-keyword-imperial-navy-breachers"
+    supplements += (breachers,)
+    assert len(supplements) == 24
     assert {row.unit_id for row in supplements} == {row.unit_id for row in primary.units}
     complete = replace(primary, units=primary.units + supplements)
     for row in supplements:
@@ -177,3 +190,41 @@ def test_legal_strength_charges_next_printed_size_within_copy_bracket(route: str
         assert line.base_points == points
         assert line.source_ids[:3] == (case["unit"], bracket, row)
         assert ArmyMusterRequest.from_payload(army.to_payload()) == army
+
+
+def test_breachers_and_navigator_price_section_identity() -> None:
+    from warhammer40k_core.rules.mfm_source import MfmUnitRecord
+
+    data = json.loads(_breachers_control())
+    catalog = ArmyCatalog.from_payload(data["catalog"])
+    request = ArmyMusterRequest.from_payload(data["request"])
+    primary = prices.roster_prices("imperial-agents")
+    faction = primary.faction_by_id("imperial-agents")
+    controls = json.loads(_INPUTS.with_name("december-context-controls.json").read_bytes())
+    extra = tuple(MfmUnitRecord.from_payload(x) for x in (*controls["records"], data["alternate"]))
+    full = replace(primary, factions=(replace(faction, units=(*faction.units, *extra)),))
+    ordinary = calculate_mfm_army_points(catalog=catalog, request=request)
+    assert ordinary.total_points == 140
+    assert sorted(line.total_points for line in ordinary.unit_lines) == [60, 80]
+    for sheet in catalog.datasheets:
+        record = "every-model-has-the-imperium-keyword-" + sheet.datasheet_id.rsplit("/", 1)[1]
+        alternate = full.faction_by_id("imperial-agents").unit_by_record_id(record)
+        (selected,) = (u for u in request.unit_selections if u.datasheet_id == sheet.datasheet_id)
+        changed = replace(
+            catalog, datasheets=(*catalog.datasheets, replace(sheet, datasheet_id=record))
+        )
+        single = replace(
+            request,
+            unit_selections=(replace(selected, datasheet_id=record),),
+            unit_points=(),
+            points_source_package_id=None,
+        )
+        with pytest.raises(ArmyPointsError, match="explicit MFM record"):
+            calculate_mfm_army_points(catalog=changed, request=single)
+        (line,) = calculate_mfm_army_points(
+            catalog=changed, request=single, source_package=full
+        ).unit_lines
+        assert line.source_ids[0] == alternate.source_id
+        assert (
+            line.total_points == {"navigator": 75, "imperial-navy-breachers": 90}[alternate.unit_id]
+        )

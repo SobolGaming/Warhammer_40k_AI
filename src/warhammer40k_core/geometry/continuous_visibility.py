@@ -287,6 +287,7 @@ def prism_fingerprint_payload(prism: VisibilityPrism) -> list[object]:
         [[_rational_text(x), _rational_text(y)] for x, y in points],
         _rational_text(prism.lower),
         _rational_text(prism.upper),
+        *([prism.section.to_payload()] if prism.section is not None else []),
     ]
 
 

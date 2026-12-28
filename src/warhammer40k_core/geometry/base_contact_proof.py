@@ -18,6 +18,7 @@ from warhammer40k_core.geometry.physical_model import physical_prisms
 from warhammer40k_core.geometry.physical_predicates import nonoverlapping
 from warhammer40k_core.geometry.placement_predicates import Footprint, PlacementPredicates, rational
 from warhammer40k_core.geometry.pose import GeometryError
+from warhammer40k_core.geometry.section_contact import endpoint_parts, endpoint_section_clear
 from warhammer40k_core.geometry.visibility_algebra import (
     Formula,
     RealTerm,
@@ -44,7 +45,7 @@ def _rules_moving_parts(
     z: float,
 ) -> tuple[tuple[Footprint, float, float], ...]:
     if source.measures_every_part and source.body_parts:
-        return _moving_parts(source, x, y, c, s, z)
+        return tuple((foot, lo, hi) for foot, lo, hi, _ in endpoint_parts(source, x, y, c, s, z))
     return ((Footprint.moving(source.base, x, y, c, s), z, z + source.volume.height),)
 
 
@@ -97,28 +98,6 @@ def _rules_proximity(
     return either(*rows)
 
 
-def _moving_parts(
-    source: Model, x: RealTerm, y: RealTerm, c: RealTerm, s: RealTerm, z: float
-) -> tuple[tuple[Footprint, float, float], ...]:
-    return (
-        (Footprint.moving(source.base, x, y, c, s), z, z + source.volume.height),
-        *(
-            (
-                Footprint.moving(
-                    part.base,
-                    x + c * rational(part.offset_x_inches) - s * rational(part.offset_y_inches),
-                    y + s * rational(part.offset_x_inches) + c * rational(part.offset_y_inches),
-                    c,
-                    s,
-                ),
-                z + part.bottom_inches,
-                z + part.bottom_inches + part.height_inches,
-            )
-            for part in source.body_parts
-        ),
-    )
-
-
 @lru_cache(maxsize=512)
 def closer_body_endpoint_exists(
     source: Model,
@@ -154,13 +133,15 @@ def closer_body_endpoint_exists(
         if proximity is None:
             continue
         rows = [proximity]
-        for shape, bottom, top in _moving_parts(source, x, y, c, s, z):
+        for shape, bottom, top, section in endpoint_parts(source, x, y, c, s, z):
             for target_part in physical_prisms(enemy):
                 other_bottom, other_top = target_part.volume.vertical_interval(target_part.pose)
                 if top < other_bottom or other_top < bottom:
                     continue
                 rows.append(
-                    nonoverlapping(
+                    endpoint_section_clear(predicates, shape, bottom, top, section, target_part)
+                    if section is not None or target_part.volume.section is not None
+                    else nonoverlapping(
                         predicates, shape, Footprint.fixed(target_part.base, target_part.pose)
                     )
                 )

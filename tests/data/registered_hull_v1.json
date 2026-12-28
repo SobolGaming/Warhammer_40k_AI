@@ -1,0 +1,1674 @@
+{
+  "authority": "Owner estimates in mm, owner-estimated-tabletop-steps-v1 2026-12-28. Use for simulation. Preserve printed measurement rules. +X forward, tabletop Z zero, origin base center.",
+  "catalog": {
+    "army_rules": [],
+    "catalog_id": "private:ce25bddf82b62cf7ed7bcebf6581d520d28241f03338fe2bae7e0033e9a33f27",
+    "datasheets": [
+      {
+        "abilities": [],
+        "attachment_eligibilities": [],
+        "composition": [
+          {
+            "max_models": 1,
+            "min_models": 1,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304"
+          }
+        ],
+        "content_scope": "matched_play",
+        "damaged_effects": [],
+        "datasheet_id": "draft-sheet:40k-app:v1008:astra-militarum/units/stormsword",
+        "keywords": {
+          "faction_keywords": [
+            "ASTRA MILITARUM"
+          ],
+          "keywords": [
+            "IMPERIUM",
+            "SMOKE",
+            "STORMSWORD",
+            "TITANIC",
+            "VEHICLE"
+          ]
+        },
+        "model_profiles": [
+          {
+            "base_size": {
+              "diameter_mm": null,
+              "kind": "rectangular",
+              "length_mm": 225.0,
+              "width_mm": 140.0
+            },
+            "characteristics": [
+              {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "ballistic_skill",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "source_dash"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "invulnerable_save",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "source_dash"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 7,
+                "characteristic": "leadership",
+                "final": 7,
+                "raw": 7,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 12,
+                "characteristic": "movement",
+                "final": 12,
+                "raw": 12,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 8,
+                "characteristic": "objective_control",
+                "final": 8,
+                "raw": 8,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 2,
+                "characteristic": "save",
+                "final": 2,
+                "raw": 2,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 13,
+                "characteristic": "toughness",
+                "final": 13,
+                "raw": 13,
+                "value_kind": "numeric"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 0,
+                "characteristic": "weapon_skill",
+                "final": 0,
+                "raw": 0,
+                "value_kind": "source_dash"
+              },
+              {
+                "applied_modifier_ids": [],
+                "base": 24,
+                "characteristic": "wounds",
+                "final": 24,
+                "raw": 24,
+                "value_kind": "numeric"
+              }
+            ],
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "name": "Stormsword",
+            "requires_geometry_record": true,
+            "source_ids": [
+              "40k-app:v1008:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+              "owner-estimated-stormsword-v1"
+            ]
+          }
+        ],
+        "mustering_options": [],
+        "name": "Stormsword",
+        "source_ids": [
+          "40k-app:v1008:astra-militarum/units/stormsword"
+        ],
+        "wargear_options": [
+          {
+            "allowed_wargear_ids": [
+              "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b",
+              "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "add_wargear",
+                "model_count": 1,
+                "wargear_count": 2,
+                "wargear_id": "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b"
+              },
+              {
+                "kind": "add_wargear",
+                "model_count": 1,
+                "wargear_count": 2,
+                "wargear_id": "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+              }
+            ],
+            "max_selections": 2,
+            "min_selections": 0,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "option_id": "7c03c89c08f3a0359b4e82c95711e7d95cbe2cd90bed968b4893a6e3df8ff660",
+            "selection_limit": {
+              "max_group_selections": 1,
+              "max_group_selections_per_increment": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 1,
+              "selection_group_id": "c7d9afc6d19e2bea02174dc013e6d5a4a34104787d90d09ae8b3c6dc30de555c"
+            },
+            "source_ids": [
+              "40k-app:v1008:7c03c89c08f3a0359b4e82c95711e7d95cbe2cd90bed968b4893a6e3df8ff660",
+              "40k-app:v1008:c7d9afc6d19e2bea02174dc013e6d5a4a34104787d90d09ae8b3c6dc30de555c"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "replace_wargear",
+                "model_count": 1,
+                "replaced_wargear_id": "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4",
+                "wargear_count": 2,
+                "wargear_id": "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b"
+              },
+              {
+                "kind": "remove_wargear_if_selected",
+                "model_count": 1,
+                "replaced_wargear_id": "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4",
+                "wargear_count": 0,
+                "wargear_id": "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b"
+              }
+            ],
+            "max_selections": 1,
+            "min_selections": 0,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "option_id": "92bd1e435271c5a5c1ed4c5f91c910901ef625bb5e790ced3327373ba7cde39f",
+            "source_ids": [
+              "40k-app:v1008:92bd1e435271c5a5c1ed4c5f91c910901ef625bb5e790ced3327373ba7cde39f"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4",
+              "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [],
+            "effects": [
+              {
+                "kind": "add_wargear",
+                "model_count": 1,
+                "wargear_count": 2,
+                "wargear_id": "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4"
+              },
+              {
+                "kind": "add_wargear",
+                "model_count": 1,
+                "wargear_count": 2,
+                "wargear_id": "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+              }
+            ],
+            "max_selections": 2,
+            "min_selections": 0,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "option_id": "997f2029b3942c2ee0064317f5c9a45ae9bfc20fd9a7187fae5ae97d9bc2afa8",
+            "selection_limit": {
+              "max_group_selections": 1,
+              "max_group_selections_per_increment": 1,
+              "max_option_selections_per_increment": 1,
+              "models_per_increment": 1,
+              "selection_group_id": "c7d9afc6d19e2bea02174dc013e6d5a4a34104787d90d09ae8b3c6dc30de555c"
+            },
+            "source_ids": [
+              "40k-app:v1008:997f2029b3942c2ee0064317f5c9a45ae9bfc20fd9a7187fae5ae97d9bc2afa8",
+              "40k-app:v1008:c7d9afc6d19e2bea02174dc013e6d5a4a34104787d90d09ae8b3c6dc30de555c"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "draft-gear:13872c6a0d6645e0145cc3320097e31e43d4a6dfa781adb2746540b989806a25"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [
+              "draft-gear:13872c6a0d6645e0145cc3320097e31e43d4a6dfa781adb2746540b989806a25"
+            ],
+            "effects": [],
+            "max_selections": 1,
+            "min_selections": 1,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "option_id": "draft-option:3836f0304d997cf369b9a5b6d44dffda5196cfd62865f3fa12d99d1e35297659",
+            "source_ids": [
+              "40k-app:v1008:d901f29812f1f03d24d1389b0439758579292adf4be31caec39930029b40ce22"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "draft-gear:2d5ce99b013bfa19c3a21cbb66b8b4b565ce1d51487d9ddaf59da110de82245a"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [
+              "draft-gear:2d5ce99b013bfa19c3a21cbb66b8b4b565ce1d51487d9ddaf59da110de82245a"
+            ],
+            "effects": [],
+            "max_selections": 1,
+            "min_selections": 1,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "option_id": "draft-option:52c704ad370cb539fa7620edeefe31f513c047eff4395149c9159882940f83df",
+            "source_ids": [
+              "40k-app:v1008:d901f29812f1f03d24d1389b0439758579292adf4be31caec39930029b40ce22"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [
+              "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4"
+            ],
+            "effects": [],
+            "max_selections": 1,
+            "min_selections": 1,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "option_id": "draft-option:72ba5fc17cc7f65e1df63b63a03cd3c342263a4143db04614c22707cd86a64db",
+            "source_ids": [
+              "40k-app:v1008:d901f29812f1f03d24d1389b0439758579292adf4be31caec39930029b40ce22"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [
+              "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+            ],
+            "effects": [],
+            "max_selections": 1,
+            "min_selections": 1,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "option_id": "draft-option:85261f9e5a580c225a39fe8c9dfe049df5433ede56ce2c7d734a27a8c8a5ac58",
+            "source_ids": [
+              "40k-app:v1008:d901f29812f1f03d24d1389b0439758579292adf4be31caec39930029b40ce22"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [
+              "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+            ],
+            "effects": [],
+            "max_selections": 1,
+            "min_selections": 1,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "option_id": "draft-option:a59e45d4546dbe9fa978f49b0422078824dc732397fbc500f625f073b2afb02b",
+            "source_ids": [
+              "40k-app:v1008:d901f29812f1f03d24d1389b0439758579292adf4be31caec39930029b40ce22"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [
+              "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4"
+            ],
+            "effects": [],
+            "max_selections": 1,
+            "min_selections": 1,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "option_id": "draft-option:b3fb6ad7e6a1f453162eff1b5d83ffc5322aac8c5e113d898846c67c01b1f8b3",
+            "source_ids": [
+              "40k-app:v1008:d901f29812f1f03d24d1389b0439758579292adf4be31caec39930029b40ce22"
+            ]
+          },
+          {
+            "allowed_wargear_ids": [
+              "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b"
+            ],
+            "conditions": [],
+            "default_wargear_ids": [
+              "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b"
+            ],
+            "effects": [],
+            "max_selections": 1,
+            "min_selections": 1,
+            "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+            "option_id": "draft-option:b52d701869637b5175c8c48606ddfd3339104ba59f79b3ced94e29e94bc20f9b",
+            "source_ids": [
+              "40k-app:v1008:d901f29812f1f03d24d1389b0439758579292adf4be31caec39930029b40ce22"
+            ]
+          }
+        ]
+      }
+    ],
+    "detachments": [],
+    "enhancements": [],
+    "factions": [
+      {
+        "army_rule_ids": [],
+        "content_scope": "matched_play",
+        "faction_id": "astra-militarum",
+        "faction_keywords": [
+          "ASTRA MILITARUM"
+        ],
+        "name": "ASTRA MILITARUM",
+        "source_ids": [
+          "40k-app:v1008:astra-militarum/units/stormsword"
+        ]
+      }
+    ],
+    "ruleset_id": {
+      "edition": "11e",
+      "game": "warhammer_40000",
+      "version": "core-v2-phase9a"
+    },
+    "source_ids": [
+      "40k-app:v1008:astra-militarum/units/stormsword"
+    ],
+    "source_package_id": "private-v1008",
+    "stratagems": [],
+    "wargear": [
+      {
+        "name": "twin heavy bolter",
+        "source_ids": [
+          "40k-app:v1008:9a3448a0d1b76d4fe44f8a12fe34a7e41401cc7a535bfb295e15cdd84caf73f3"
+        ],
+        "wargear_id": "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b",
+        "weapon_profiles": [
+          {
+            "abilities": [
+              {
+                "ability_id": "sustained-hits:1",
+                "ability_kind": "sustained_hits",
+                "condition": null,
+                "name": "sustained_hits",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "value": 1
+                  }
+                ],
+                "target_keywords": [],
+                "timing": "attack_sequence"
+              }
+            ],
+            "armor_penetration": {
+              "applied_modifier_ids": [],
+              "base": -1,
+              "characteristic": "armor_penetration",
+              "final": -1,
+              "raw": -1,
+              "value_kind": "numeric"
+            },
+            "attack_profile": {
+              "dice_expression": null,
+              "fixed_attacks": 3
+            },
+            "damage_profile": {
+              "dice_expression": null,
+              "fixed_damage": 2
+            },
+            "keywords": [
+              "Sustained Hits",
+              "Twin-linked"
+            ],
+            "name": "Twin heavy bolter",
+            "profile_id": "draft-profile:9a3448a0d1b76d4fe44f8a12fe34a7e41401cc7a535bfb295e15cdd84caf73f3",
+            "range_profile": {
+              "distance_inches": 36,
+              "kind": "distance"
+            },
+            "skill": {
+              "applied_modifier_ids": [],
+              "base": 4,
+              "characteristic": "ballistic_skill",
+              "final": 4,
+              "raw": 4,
+              "value_kind": "numeric"
+            },
+            "source_ids": [
+              "40k-app:v1008:9a3448a0d1b76d4fe44f8a12fe34a7e41401cc7a535bfb295e15cdd84caf73f3"
+            ],
+            "strength": {
+              "applied_modifier_ids": [],
+              "base": 5,
+              "characteristic": "strength",
+              "final": 5,
+              "raw": 5,
+              "value_kind": "numeric"
+            }
+          }
+        ]
+      },
+      {
+        "name": "stormsword siege cannon",
+        "source_ids": [
+          "40k-app:v1008:b7e07a33fbc5b8608b22117a07fa4587167a6eed1c10362c4fe2a7d47a798ea5"
+        ],
+        "wargear_id": "draft-gear:13872c6a0d6645e0145cc3320097e31e43d4a6dfa781adb2746540b989806a25",
+        "weapon_profiles": [
+          {
+            "abilities": [],
+            "armor_penetration": {
+              "applied_modifier_ids": [],
+              "base": -4,
+              "characteristic": "armor_penetration",
+              "final": -4,
+              "raw": -4,
+              "value_kind": "numeric"
+            },
+            "attack_profile": {
+              "dice_expression": {
+                "modifier": 6,
+                "quantity": 1,
+                "sides": 6
+              },
+              "fixed_attacks": null
+            },
+            "damage_profile": {
+              "dice_expression": {
+                "modifier": 2,
+                "quantity": 1,
+                "sides": 6
+              },
+              "fixed_damage": null
+            },
+            "keywords": [
+              "Blast",
+              "Ignores Cover"
+            ],
+            "name": "Stormsword siege cannon",
+            "profile_id": "draft-profile:b7e07a33fbc5b8608b22117a07fa4587167a6eed1c10362c4fe2a7d47a798ea5",
+            "range_profile": {
+              "distance_inches": 48,
+              "kind": "distance"
+            },
+            "skill": {
+              "applied_modifier_ids": [],
+              "base": 4,
+              "characteristic": "ballistic_skill",
+              "final": 4,
+              "raw": 4,
+              "value_kind": "numeric"
+            },
+            "source_ids": [
+              "40k-app:v1008:b7e07a33fbc5b8608b22117a07fa4587167a6eed1c10362c4fe2a7d47a798ea5"
+            ],
+            "strength": {
+              "applied_modifier_ids": [],
+              "base": 16,
+              "characteristic": "strength",
+              "final": 16,
+              "raw": 16,
+              "value_kind": "numeric"
+            }
+          }
+        ]
+      },
+      {
+        "name": "twin heavy flamer",
+        "source_ids": [
+          "40k-app:v1008:d52e1b06bbae21b3f47622a1d2da8f38d07374a4b02cfd9471c8baa344f5ca26"
+        ],
+        "wargear_id": "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4",
+        "weapon_profiles": [
+          {
+            "abilities": [],
+            "armor_penetration": {
+              "applied_modifier_ids": [],
+              "base": -1,
+              "characteristic": "armor_penetration",
+              "final": -1,
+              "raw": -1,
+              "value_kind": "numeric"
+            },
+            "attack_profile": {
+              "dice_expression": {
+                "modifier": 0,
+                "quantity": 1,
+                "sides": 6
+              },
+              "fixed_attacks": null
+            },
+            "damage_profile": {
+              "dice_expression": null,
+              "fixed_damage": 1
+            },
+            "keywords": [
+              "Ignores Cover",
+              "Torrent",
+              "Twin-linked"
+            ],
+            "name": "Twin heavy flamer",
+            "profile_id": "draft-profile:d52e1b06bbae21b3f47622a1d2da8f38d07374a4b02cfd9471c8baa344f5ca26",
+            "range_profile": {
+              "distance_inches": 12,
+              "kind": "distance"
+            },
+            "skill": {
+              "applied_modifier_ids": [],
+              "base": 0,
+              "characteristic": "ballistic_skill",
+              "final": 0,
+              "raw": 0,
+              "value_kind": "source_dash"
+            },
+            "source_ids": [
+              "40k-app:v1008:d52e1b06bbae21b3f47622a1d2da8f38d07374a4b02cfd9471c8baa344f5ca26"
+            ],
+            "strength": {
+              "applied_modifier_ids": [],
+              "base": 6,
+              "characteristic": "strength",
+              "final": 6,
+              "raw": 6,
+              "value_kind": "numeric"
+            }
+          }
+        ]
+      },
+      {
+        "name": "armoured tracks",
+        "source_ids": [
+          "40k-app:v1008:62499ef6a8b293c37d1a29a2c2af3f00482ba74b8b5542c52aba95958c7931a9"
+        ],
+        "wargear_id": "draft-gear:2d5ce99b013bfa19c3a21cbb66b8b4b565ce1d51487d9ddaf59da110de82245a",
+        "weapon_profiles": [
+          {
+            "abilities": [],
+            "armor_penetration": {
+              "applied_modifier_ids": [],
+              "base": 0,
+              "characteristic": "armor_penetration",
+              "final": 0,
+              "raw": 0,
+              "value_kind": "numeric"
+            },
+            "attack_profile": {
+              "dice_expression": null,
+              "fixed_attacks": 6
+            },
+            "damage_profile": {
+              "dice_expression": null,
+              "fixed_damage": 1
+            },
+            "keywords": [],
+            "name": "Armoured tracks",
+            "profile_id": "draft-profile:62499ef6a8b293c37d1a29a2c2af3f00482ba74b8b5542c52aba95958c7931a9",
+            "range_profile": {
+              "distance_inches": null,
+              "kind": "melee"
+            },
+            "skill": {
+              "applied_modifier_ids": [],
+              "base": 4,
+              "characteristic": "weapon_skill",
+              "final": 4,
+              "raw": 4,
+              "value_kind": "numeric"
+            },
+            "source_ids": [
+              "40k-app:v1008:62499ef6a8b293c37d1a29a2c2af3f00482ba74b8b5542c52aba95958c7931a9"
+            ],
+            "strength": {
+              "applied_modifier_ids": [],
+              "base": 8,
+              "characteristic": "strength",
+              "final": 8,
+              "raw": 8,
+              "value_kind": "numeric"
+            }
+          }
+        ]
+      },
+      {
+        "name": "lascannon",
+        "source_ids": [
+          "40k-app:v1008:0d0ed4c1edda4d0b1460b0d2bafc74973d9772182ee5c634e7a28f15b17fb4da"
+        ],
+        "wargear_id": "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49",
+        "weapon_profiles": [
+          {
+            "abilities": [],
+            "armor_penetration": {
+              "applied_modifier_ids": [],
+              "base": -3,
+              "characteristic": "armor_penetration",
+              "final": -3,
+              "raw": -3,
+              "value_kind": "numeric"
+            },
+            "attack_profile": {
+              "dice_expression": null,
+              "fixed_attacks": 1
+            },
+            "damage_profile": {
+              "dice_expression": {
+                "modifier": 1,
+                "quantity": 1,
+                "sides": 6
+              },
+              "fixed_damage": null
+            },
+            "keywords": [],
+            "name": "Lascannon",
+            "profile_id": "draft-profile:0d0ed4c1edda4d0b1460b0d2bafc74973d9772182ee5c634e7a28f15b17fb4da",
+            "range_profile": {
+              "distance_inches": 48,
+              "kind": "distance"
+            },
+            "skill": {
+              "applied_modifier_ids": [],
+              "base": 4,
+              "characteristic": "ballistic_skill",
+              "final": 4,
+              "raw": 4,
+              "value_kind": "numeric"
+            },
+            "source_ids": [
+              "40k-app:v1008:0d0ed4c1edda4d0b1460b0d2bafc74973d9772182ee5c634e7a28f15b17fb4da"
+            ],
+            "strength": {
+              "applied_modifier_ids": [],
+              "base": 12,
+              "characteristic": "strength",
+              "final": 12,
+              "raw": 12,
+              "value_kind": "numeric"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "options": [
+    {
+      "bearer_assignments": [
+        {
+          "model_ordinal": 1,
+          "selection_count": 1,
+          "wargear_id": "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b"
+        }
+      ],
+      "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+      "option_id": "92bd1e435271c5a5c1ed4c5f91c910901ef625bb5e790ced3327373ba7cde39f",
+      "wargear_ids": [
+        "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b"
+      ]
+    },
+    {
+      "bearer_assignments": [
+        {
+          "model_ordinal": 1,
+          "selection_count": 1,
+          "wargear_id": "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b"
+        },
+        {
+          "model_ordinal": 1,
+          "selection_count": 1,
+          "wargear_id": "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+        }
+      ],
+      "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+      "option_id": "7c03c89c08f3a0359b4e82c95711e7d95cbe2cd90bed968b4893a6e3df8ff660",
+      "wargear_ids": [
+        "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b",
+        "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+      ]
+    },
+    {
+      "bearer_assignments": [
+        {
+          "model_ordinal": 1,
+          "selection_count": 1,
+          "wargear_id": "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4"
+        },
+        {
+          "model_ordinal": 1,
+          "selection_count": 1,
+          "wargear_id": "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+        }
+      ],
+      "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+      "option_id": "997f2029b3942c2ee0064317f5c9a45ae9bfc20fd9a7187fae5ae97d9bc2afa8",
+      "wargear_ids": [
+        "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4",
+        "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49"
+      ]
+    }
+  ],
+  "records": {
+    "both": {
+      "evidence": [
+        {
+          "canonical_dimensions": {
+            "body_bottom": 2.440944881889764,
+            "body_top": 3.3858267716535435,
+            "length": 3.661417322834646,
+            "width": 1.1023622047244095
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 barrel",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:barrel",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 62.0,
+            "body_top": 86.0,
+            "length": 93.0,
+            "width": 28.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 2.283464566929134,
+            "body_top": 3.6220472440944884,
+            "length": 5.905511811023622,
+            "width": 3.3070866141732287
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 casemate",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:casemate",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 58.0,
+            "body_top": 92.0,
+            "length": 150.0,
+            "width": 84.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 0.8661417322834646,
+            "body_top": 2.677165354330709,
+            "length": 1.968503937007874,
+            "width": 0.6299212598425197
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 front:-1",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:front:-1",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 22.0,
+            "body_top": 68.0,
+            "length": 50.0,
+            "width": 16.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 0.8661417322834646,
+            "body_top": 2.677165354330709,
+            "length": 1.968503937007874,
+            "width": 0.6299212598425197
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 front:1",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:front:1",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 22.0,
+            "body_top": 68.0,
+            "length": 50.0,
+            "width": 16.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "height": 3.937007874015748
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 height",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:height",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "height",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "height": 100.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_top": 2.283464566929134,
+            "length": 8.858267716535433,
+            "width": 5.511811023622047
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 lower",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:lower",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_top": 58.0,
+            "length": 225.0,
+            "width": 140.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 0.8661417322834646,
+            "body_top": 2.677165354330709,
+            "length": 1.968503937007874,
+            "width": 0.6299212598425197
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 rear:-1",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:rear:-1",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 22.0,
+            "body_top": 68.0,
+            "length": 50.0,
+            "width": 16.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 0.8661417322834646,
+            "body_top": 2.677165354330709,
+            "length": 1.968503937007874,
+            "width": 0.6299212598425197
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 rear:1",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:rear:1",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 22.0,
+            "body_top": 68.0,
+            "length": 50.0,
+            "width": 16.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 3.6220472440944884,
+            "body_top": 3.937007874015748,
+            "length": 5.905511811023622,
+            "width": 3.3070866141732287
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 sensor-envelope",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:sensor-envelope",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 92.0,
+            "body_top": 100.0,
+            "length": 150.0,
+            "width": 84.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        }
+      ],
+      "footprint": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:lower",
+        "footprint_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:chassis",
+        "footprint_kind": "rectangular",
+        "origin": "footprint_center_table_surface",
+        "parts": [
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:barrel",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": 3.9960629921259843,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "barrel",
+            "radius_x_inches": 1.830708661417323,
+            "radius_y_inches": 0.5511811023622047,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:casemate",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": -0.7874015748031497,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "casemate",
+            "radius_x_inches": 2.952755905511811,
+            "radius_y_inches": 1.6535433070866143,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:front:-1",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": 1.1811023622047245,
+            "offset_y_inches": -3.070866141732284,
+            "origin": "footprint_center_table_surface",
+            "part_id": "front:-1",
+            "radius_x_inches": 0.984251968503937,
+            "radius_y_inches": 0.31496062992125984,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:front:1",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": 1.1811023622047245,
+            "offset_y_inches": 3.070866141732284,
+            "origin": "footprint_center_table_surface",
+            "part_id": "front:1",
+            "radius_x_inches": 0.984251968503937,
+            "radius_y_inches": 0.31496062992125984,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:lower",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": 0.0,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "lower",
+            "radius_x_inches": 4.429133858267717,
+            "radius_y_inches": 2.7559055118110236,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:rear:-1",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": -1.1811023622047245,
+            "offset_y_inches": -3.070866141732284,
+            "origin": "footprint_center_table_surface",
+            "part_id": "rear:-1",
+            "radius_x_inches": 0.984251968503937,
+            "radius_y_inches": 0.31496062992125984,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:rear:1",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": -1.1811023622047245,
+            "offset_y_inches": 3.070866141732284,
+            "origin": "footprint_center_table_surface",
+            "part_id": "rear:1",
+            "radius_x_inches": 0.984251968503937,
+            "radius_y_inches": 0.31496062992125984,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:sensor-envelope",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": -0.7874015748031497,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "sensor-envelope",
+            "radius_x_inches": 2.952755905511811,
+            "radius_y_inches": 1.6535433070866143,
+            "source_units": "millimeters"
+          }
+        ],
+        "source_units": "millimeters"
+      },
+      "height": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:height",
+        "height_inches": 3.937007874015748,
+        "origin": "footprint_center_table_surface",
+        "source_units": "millimeters"
+      },
+      "model_geometry_id": "raised-hull-v1:c922aaeb005e5d063770b1bb23601deaa1dbc08b8db10cdc9b5e10f304b784f1",
+      "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+      "rules_footprint_policy": "use_hull",
+      "source_ids": [
+        "owner-estimated-stormsword-v1"
+      ],
+      "support_base": null,
+      "z_offset": null
+    },
+    "front": {
+      "evidence": [
+        {
+          "canonical_dimensions": {
+            "body_bottom": 2.440944881889764,
+            "body_top": 3.3858267716535435,
+            "length": 3.661417322834646,
+            "width": 1.1023622047244095
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 barrel",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:barrel",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 62.0,
+            "body_top": 86.0,
+            "length": 93.0,
+            "width": 28.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 2.283464566929134,
+            "body_top": 3.6220472440944884,
+            "length": 5.905511811023622,
+            "width": 3.3070866141732287
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 casemate",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:casemate",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 58.0,
+            "body_top": 92.0,
+            "length": 150.0,
+            "width": 84.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 0.8661417322834646,
+            "body_top": 2.677165354330709,
+            "length": 1.968503937007874,
+            "width": 0.6299212598425197
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 front:-1",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:front:-1",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 22.0,
+            "body_top": 68.0,
+            "length": 50.0,
+            "width": 16.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 0.8661417322834646,
+            "body_top": 2.677165354330709,
+            "length": 1.968503937007874,
+            "width": 0.6299212598425197
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 front:1",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:front:1",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 22.0,
+            "body_top": 68.0,
+            "length": 50.0,
+            "width": 16.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "height": 3.937007874015748
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 height",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:height",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "height",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "height": 100.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_top": 2.283464566929134,
+            "length": 8.858267716535433,
+            "width": 5.511811023622047
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 lower",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:lower",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_top": 58.0,
+            "length": 225.0,
+            "width": 140.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 3.6220472440944884,
+            "body_top": 3.937007874015748,
+            "length": 5.905511811023622,
+            "width": 3.3070866141732287
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 sensor-envelope",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:sensor-envelope",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 92.0,
+            "body_top": 100.0,
+            "length": 150.0,
+            "width": 84.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        }
+      ],
+      "footprint": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:lower",
+        "footprint_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:chassis",
+        "footprint_kind": "rectangular",
+        "origin": "footprint_center_table_surface",
+        "parts": [
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:barrel",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": 3.9960629921259843,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "barrel",
+            "radius_x_inches": 1.830708661417323,
+            "radius_y_inches": 0.5511811023622047,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:casemate",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": -0.7874015748031497,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "casemate",
+            "radius_x_inches": 2.952755905511811,
+            "radius_y_inches": 1.6535433070866143,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:front:-1",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": 1.1811023622047245,
+            "offset_y_inches": -3.070866141732284,
+            "origin": "footprint_center_table_surface",
+            "part_id": "front:-1",
+            "radius_x_inches": 0.984251968503937,
+            "radius_y_inches": 0.31496062992125984,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:front:1",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": 1.1811023622047245,
+            "offset_y_inches": 3.070866141732284,
+            "origin": "footprint_center_table_surface",
+            "part_id": "front:1",
+            "radius_x_inches": 0.984251968503937,
+            "radius_y_inches": 0.31496062992125984,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:lower",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": 0.0,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "lower",
+            "radius_x_inches": 4.429133858267717,
+            "radius_y_inches": 2.7559055118110236,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:sensor-envelope",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": -0.7874015748031497,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "sensor-envelope",
+            "radius_x_inches": 2.952755905511811,
+            "radius_y_inches": 1.6535433070866143,
+            "source_units": "millimeters"
+          }
+        ],
+        "source_units": "millimeters"
+      },
+      "height": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:height",
+        "height_inches": 3.937007874015748,
+        "origin": "footprint_center_table_surface",
+        "source_units": "millimeters"
+      },
+      "model_geometry_id": "raised-hull-v1:1257de5bbddaf40cf211c749f258b61c82f64e9fbf20abb7c9d1079945c28552",
+      "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+      "rules_footprint_policy": "use_hull",
+      "source_ids": [
+        "owner-estimated-stormsword-v1"
+      ],
+      "support_base": null,
+      "z_offset": null
+    },
+    "rear": {
+      "evidence": [
+        {
+          "canonical_dimensions": {
+            "body_bottom": 2.440944881889764,
+            "body_top": 3.3858267716535435,
+            "length": 3.661417322834646,
+            "width": 1.1023622047244095
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 barrel",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:barrel",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 62.0,
+            "body_top": 86.0,
+            "length": 93.0,
+            "width": 28.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 2.283464566929134,
+            "body_top": 3.6220472440944884,
+            "length": 5.905511811023622,
+            "width": 3.3070866141732287
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 casemate",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:casemate",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 58.0,
+            "body_top": 92.0,
+            "length": 150.0,
+            "width": 84.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "height": 3.937007874015748
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 height",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:height",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "height",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "height": 100.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_top": 2.283464566929134,
+            "length": 8.858267716535433,
+            "width": 5.511811023622047
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 lower",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:lower",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_top": 58.0,
+            "length": 225.0,
+            "width": 140.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 0.8661417322834646,
+            "body_top": 2.677165354330709,
+            "length": 1.968503937007874,
+            "width": 0.6299212598425197
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 rear:-1",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:rear:-1",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 22.0,
+            "body_top": 68.0,
+            "length": 50.0,
+            "width": 16.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 0.8661417322834646,
+            "body_top": 2.677165354330709,
+            "length": 1.968503937007874,
+            "width": 0.6299212598425197
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 rear:1",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:rear:1",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 22.0,
+            "body_top": 68.0,
+            "length": 50.0,
+            "width": 16.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        },
+        {
+          "canonical_dimensions": {
+            "body_bottom": 3.6220472440944884,
+            "body_top": 3.937007874015748,
+            "length": 5.905511811023622,
+            "width": 3.3070866141732287
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Owner Stormsword simulation estimate 2026-12-28 sensor-envelope",
+          "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:sensor-envelope",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "body_bottom": 92.0,
+            "body_top": 100.0,
+            "length": 150.0,
+            "width": 84.0
+          },
+          "source_id": "owner-estimated-stormsword-v1",
+          "source_units": "millimeters",
+          "url": null
+        }
+      ],
+      "footprint": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:lower",
+        "footprint_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:chassis",
+        "footprint_kind": "rectangular",
+        "origin": "footprint_center_table_surface",
+        "parts": [
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:barrel",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": 3.9960629921259843,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "barrel",
+            "radius_x_inches": 1.830708661417323,
+            "radius_y_inches": 0.5511811023622047,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:casemate",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": -0.7874015748031497,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "casemate",
+            "radius_x_inches": 2.952755905511811,
+            "radius_y_inches": 1.6535433070866143,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:lower",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": 0.0,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "lower",
+            "radius_x_inches": 4.429133858267717,
+            "radius_y_inches": 2.7559055118110236,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:rear:-1",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": -1.1811023622047245,
+            "offset_y_inches": -3.070866141732284,
+            "origin": "footprint_center_table_surface",
+            "part_id": "rear:-1",
+            "radius_x_inches": 0.984251968503937,
+            "radius_y_inches": 0.31496062992125984,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:rear:1",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": -1.1811023622047245,
+            "offset_y_inches": 3.070866141732284,
+            "origin": "footprint_center_table_surface",
+            "part_id": "rear:1",
+            "radius_x_inches": 0.984251968503937,
+            "radius_y_inches": 0.31496062992125984,
+            "source_units": "millimeters"
+          },
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:sensor-envelope",
+            "footprint_kind": "rectangular",
+            "offset_x_inches": -0.7874015748031497,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "sensor-envelope",
+            "radius_x_inches": 2.952755905511811,
+            "radius_y_inches": 1.6535433070866143,
+            "source_units": "millimeters"
+          }
+        ],
+        "source_units": "millimeters"
+      },
+      "height": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:height",
+        "height_inches": 3.937007874015748,
+        "origin": "footprint_center_table_surface",
+        "source_units": "millimeters"
+      },
+      "model_geometry_id": "raised-hull-v1:9d9d85f3f5cf0c96534e096dd6b44a2495741b537d4295c0f7fe1b0ff545f01e",
+      "model_profile_id": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+      "rules_footprint_policy": "use_hull",
+      "source_ids": [
+        "owner-estimated-stormsword-v1"
+      ],
+      "support_base": null,
+      "z_offset": null
+    }
+  },
+  "source_sha256": "c63a8bdffefcf8d94f6464ddd7ed62c8930af26aff272654bd4a923df2315b41",
+  "stations": {
+    "abs_y": [
+      70,
+      86
+    ],
+    "front_x": [
+      5,
+      55
+    ],
+    "rear_x": [
+      -55,
+      -5
+    ],
+    "single_pair": "Either front or rear is legal; both on double pair. Use distinct layouts. Owner permits front default if needed.",
+    "unoccupied": "blank filler plates"
+  }
+}

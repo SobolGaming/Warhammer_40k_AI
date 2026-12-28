@@ -23,6 +23,9 @@ from warhammer40k_core.geometry.visibility_algebra import (
     term,
     variable,
 )
+from warhammer40k_core.geometry.visibility_certificates import (
+    hull_in_convex_shadow,
+)
 from warhammer40k_core.geometry.visibility_exact import (
     CORRIDOR_RADIUS,
     RationalEllipse,
@@ -64,6 +67,8 @@ def allowed_origin(domain: ModelDomain, point: Point, bounds: Bounds) -> Formula
 
 
 def _blocker_member(prism: VisibilityPrism, point: Point, scale: RealTerm) -> Formula:
+    if prism.section is not None:
+        return prism.section_member(point, scale)
     if isinstance(prism.footprint, RationalEllipse):
         return scaled_domain_membership(ModelDomain.from_prism(prism), point, scale)
     return both(
@@ -97,7 +102,27 @@ def physical_corridor_clear_condition(
 ) -> tuple[Formula, tuple[str, ...]]:
     if not blockers:
         return TRUE, ()
-    regular, auxiliaries = corridor_clear_condition(origin, target, blockers, scale, planar=planar)
+    regular, auxiliaries = corridor_clear_condition(
+        origin, target, tuple(b for b in blockers if b.section is None), scale, planar=planar
+    )
+    tapered = tuple(b for b in blockers if b.section is not None)
+    if tapered:
+        delta = tuple(target[i] - origin[i] for i in range(3))
+        ax, ay, tau = variable("ax"), variable("ay"), variable("tau")
+        ray = (
+            origin[0] + tau * delta[0] + scale * ax,
+            origin[1] + tau * delta[1] + scale * ay,
+            origin[2] + tau * delta[2],
+        )
+        hit = both(
+            tau.ge(0),
+            tau.le(1),
+            (ax * ax + ay * ay).le(CORRIDOR_RADIUS**2),
+            (ax * delta[0] + ay * delta[1]).eq(0),
+            either(*(p.section_member(ray, scale) for p in tapered)),
+        )
+        regular = both(regular, negate(quantified("exists", ("ax", "ay", "tau"), hit)))
+
     if not vertical_possible:
         return regular, auxiliaries
     length = (origin[0] - target[0]) ** 2 + (origin[1] - target[1]) ** 2
@@ -177,12 +202,14 @@ def _self_clear(
             *(
                 scaled_domain_membership(d, (point[0], point[1], point[2]), patch.scale)
                 for j, d in enumerate(targets)
-                if j != index
+                if j != index or d.section is not None
             )
         ),
     )
     return both(
-        target_surface_faces_origin(targets[index], origin, patch),
+        TRUE
+        if targets[index].section is not None
+        else target_surface_faces_origin(targets[index], origin, patch),
         negate(quantified("exists", ("self_t",), earlier_contact)),
     )
 
@@ -241,7 +268,8 @@ def physical_patches(
     # actual allowed origins, including cap eligibility and union self-clearance.
     first = targets[0]
     planar = all(
-        d.lower == first.lower and d.upper == first.upper for d in (*observers, *targets)
+        d.section is None and d.lower == first.lower and d.upper == first.upper
+        for d in (*observers, *targets)
     ) and all(b.lower <= first.lower and b.upper >= first.upper for b in blockers)
     return tuple(
         dict.fromkeys(
@@ -262,7 +290,23 @@ def decide_physical_full(
     if not blockers:
         return True
     observers = tuple(map(ModelDomain.from_prism, origins))
-    if len(targets) > 1:
+    if any(d.tip != 1 or d.section is not None for d in (*observers, *targets)):
+        # A single exposed point in the closed shadow of every possible
+        # observer certifies partial visibility. A miss proves nothing.
+        for index, domain in enumerate(targets):
+            for x, y in domain.vertices():
+                for z in (domain.lower, domain.upper):
+                    point = (x, y, z)
+                    if all(
+                        hull_in_convex_shadow(
+                            tuple((u, v, h) for u, v in o.vertices() for h in (o.lower, o.upper)),
+                            point,
+                            blockers,
+                        )
+                        for o in observers
+                    ) and _point_visible(observers, targets, bounds, index, point, ()):
+                        return False
+    elif len(targets) > 1:
         # A hidden point disproves full visibility only if it was exposed on
         # the actual union. Check every origin prism for obstruction, then
         # prove exposure with bounds and self-occlusion but no external blockers.

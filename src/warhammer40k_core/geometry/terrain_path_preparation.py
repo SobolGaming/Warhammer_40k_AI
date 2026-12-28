@@ -9,7 +9,7 @@ from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.base import BaseShape, RectangularBase
 from warhammer40k_core.geometry.model_body import ModelBodyPart
 from warhammer40k_core.geometry.path_measurement import interpolate_pose
-from warhammer40k_core.geometry.physical_model import physical_prisms
+from warhammer40k_core.geometry.physical_model import physical_prisms, projected_footprint
 from warhammer40k_core.geometry.physical_predicates import hull_contact_fraction
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.geometry.terrain import TerrainVolume
@@ -17,6 +17,69 @@ from warhammer40k_core.geometry.volume import Model, ModelVolume
 
 type Bounds = tuple[float, float, float, float]
 type PreparedSample = tuple[Pose, shapely_backend.FootprintGeometry, Bounds]
+
+
+def _part_contact(
+    model: Model, part: ModelBodyPart | None, start: Pose, end: Pose, piece: Model
+) -> float | None:
+    """Sweep the moving base or hull projection only while heights overlap."""
+    base = model.base if part is None else part.base
+    offset = 0.0 if part is None else part.bottom_inches
+    bottom = start.position.z + offset
+    height = model.volume.height if part is None else part.height_inches
+    low, high = piece.volume.vertical_interval(piece.pose)
+    dz = end.position.z - start.position.z
+    if dz == 0:
+        if bottom > high or bottom + height < low:
+            return None
+        plan, pose = projected_footprint(piece, vertical_interval=(bottom, bottom + height))
+        return hull_contact_fraction(base, start, end, plan, pose, part)
+
+    # Clip before taking a planar witness. The path can enter a blocker's
+    # XY plan before it climbs into the solid, or clear it before descending.
+    def side(t: float) -> int:
+        z = start.position.z + dz * t + offset
+        return -1 if z + height < low else 1 if z > high else 0
+
+    def clip(edge: float, other: float, outside: int) -> float:
+        # Use the same order of floating-point operations as interpolate_pose,
+        # pose_at and vertical_interval. The side is monotone, so bisection to
+        # adjacent representable parameters retains even an isolated contact.
+        if outside == 0:
+            return edge
+        while True:
+            mid = (edge + other) / 2
+            if mid in (edge, other):
+                return other
+            if side(mid) == outside:
+                edge = mid
+            else:
+                other = mid
+
+    first, last = side(0), side(1)
+    if first == last != 0:
+        return None
+    enter, leave = clip(0, 1, first), clip(1, 0, last)
+    if enter > leave:
+        return None
+
+    def parameter(t: float) -> float:
+        return leave if t == 1 else enter + t * (leave - enter)
+
+    def section_at(t: float) -> tuple[BaseShape, Pose]:
+        z = start.position.z + dz * parameter(t) + offset
+        return projected_footprint(piece, vertical_interval=(z, z + height))
+
+    hit = hull_contact_fraction(
+        base,
+        interpolate_pose(start, end, enter),
+        interpolate_pose(start, end, leave),
+        piece.base,
+        piece.pose,
+        part,
+        section_at=section_at if piece.volume.section is not None else None,
+    )
+    return None if hit is None else parameter(hit)
 
 
 def hull_contact_samples(
@@ -29,13 +92,14 @@ def hull_contact_samples(
     engagement_enemies: tuple[Model, ...] = (),
     engagement_range: float = 0,
 ) -> tuple[Pose, ...]:
-    """Insert interior witnesses for horizontal sweeps without changing the authored path."""
+    """Insert interior witnesses for physical sweeps without changing the authored path."""
     if not model.body_parts and not blockers:
         return sampled
     projections = tuple(p for p in model.body_parts if p.is_hull_projection)
     if not projections:
-        # An ordinary mover can sweep across a parked multipart hull too.
-        blockers = tuple(b for b in blockers if any(p.is_hull_projection for p in b.body_parts))
+        # Moving based overhangs are omitted, but all stationary parts
+        # can obstruct the moving base, including raised parts on a base.
+        blockers = tuple(b for b in blockers if b.body_parts)
         if not blockers:
             return sampled
         terrain = ()
@@ -46,9 +110,8 @@ def hull_contact_samples(
             Pose.at(t.bottom_center.x, t.bottom_center.y, facing_degrees=t.rotation_degrees),
         )
         for t in terrain
-    ) + tuple(
-        (piece.base, piece.pose) for blocker in blockers for piece in physical_prisms(blocker)
     )
+    pieces = tuple(piece for blocker in blockers for piece in physical_prisms(blocker))
     edges: tuple[tuple[BaseShape, Pose], ...] = ()
     if battlefield is not None:
         # A translating footprint stays in the convex board if both endpoints do.
@@ -69,8 +132,13 @@ def hull_contact_samples(
     )
     result = [sampled[0]]
     for start, end in pairwise(sampled):
+        times: set[float] = set()
+        for part in (None, *projections):
+            for piece in pieces:
+                contact = _part_contact(model, part, start, end, piece)
+                if contact is not None and 0 < contact < 1:
+                    times.add(contact)
         if start.position.z == end.position.z:
-            times: set[float] = set()
             candidates = obstacles if start.facing == end.facing else obstacles + edges
             for base, pose, clearance in (
                 *((b, p, 0.0) for b, p in candidates),
@@ -88,7 +156,7 @@ def hull_contact_samples(
                     )
                     if t is not None and 0 < t < 1:
                         times.add(t)
-            result.extend(interpolate_pose(start, end, t) for t in sorted(times))
+        result.extend(interpolate_pose(start, end, t) for t in sorted(times))
         result.append(end)
     return tuple(result)
 
@@ -122,6 +190,37 @@ class TerrainPathFootprints:
     _samples: tuple[PreparedSample, ...] | None = field(
         default=None, init=False, repr=False, compare=False
     )
+
+    def transit_poses(
+        self, terrain: TerrainVolume, model: Model, path: tuple[Pose, ...]
+    ) -> tuple[Pose, ...]:
+        """A high lintel may intersect only one raised projection, or pass above a low one."""
+        low, high = terrain.vertical_interval()
+        if any(
+            p.is_hull_projection and (p.bottom_inches or p.height_inches != model.volume.height)
+            for p in self.body_parts
+        ):
+            wall = shapely_backend.footprint_for_terrain(terrain)
+
+            def intersects(base: BaseShape, pose: Pose, height: float) -> bool:
+                return (
+                    pose.position.z + height > low
+                    and pose.position.z < high
+                    and wall.intersects(shapely_backend.footprint_for_base(base, pose))
+                )
+
+            return tuple(
+                pose
+                for pose in self.sampled_path
+                if intersects(model.base, pose, model.volume.height)
+                or any(
+                    p.is_hull_projection and intersects(p.base, p.pose_at(pose), p.height_inches)
+                    for p in self.body_parts
+                )
+            )
+        if all(pose.position.z + model.volume.height <= low for pose in path):
+            return ()
+        return self.touching_poses(terrain)
 
     def touching_poses(self, terrain: TerrainVolume) -> tuple[Pose, ...]:
         samples = self._samples

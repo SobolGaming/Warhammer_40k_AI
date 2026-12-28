@@ -11,7 +11,8 @@ import math
 from fractions import Fraction
 from functools import lru_cache
 
-from warhammer40k_core.geometry.base import CircularBase, OvalBase, RectangularBase
+from warhammer40k_core.geometry.base import CircularBase, OvalBase, RectangularBase, TrapezoidalBase
+from warhammer40k_core.geometry.linear_section import LinearSection
 from warhammer40k_core.geometry.pose import GeometryError, Point3, validate_point3
 from warhammer40k_core.geometry.terrain import TerrainVolume
 from warhammer40k_core.geometry.visibility_exact import (
@@ -49,6 +50,7 @@ def _prism(
     height: Fraction,
     *,
     curved: bool,
+    section: LinearSection | None = None,
 ) -> VisibilityPrism:
     a, b = first_axis, second_axis
     polygon = tuple(
@@ -65,12 +67,26 @@ def _prism(
             max(x for x, _ in polygon),
             max(y for _, y in polygon),
         ),
+        section,
     )
 
 
 @lru_cache(maxsize=4096)
 def model_visibility_prism(model: Model) -> VisibilityPrism:
     base = model.base
+    if isinstance(base, TrapezoidalBase):
+        x, y, z = rational_point(model.pose.position)
+        c, s = rational_rotation(model.pose.facing.degrees)
+        h = Fraction(base.length) / 2
+        rear, front = Fraction(base.width) / 2, Fraction(base.tip_width) / 2
+        vertices = tuple(
+            (x + c * u - s * v, y + s * u + c * v)
+            for u, v in ((-h, -rear), (h, -front), (h, front), (-h, rear))
+        )
+        xx, yy = zip(*vertices, strict=True)
+        return VisibilityPrism(
+            vertices, z, z + Fraction(model.volume.height), (min(xx), min(yy), max(xx), max(yy))
+        )
     if isinstance(base, CircularBase):
         a = b = Fraction(base.radius)
         c, s = Fraction(1), Fraction(0)
@@ -87,6 +103,7 @@ def model_visibility_prism(model: Model) -> VisibilityPrism:
         (-b * s, b * c),
         Fraction(model.volume.height),
         curved=curved,
+        section=model.volume.section,
     )
 
 

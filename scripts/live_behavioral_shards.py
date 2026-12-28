@@ -770,10 +770,13 @@ def _final_assignments(
         # 9,238 cases. Warm and fallback layouts, completed selectors from four runs.
         "eb4f07e658a3601939ecef26f6e694269ed7f7787b2a9131149795aa74157a6e",
         "4cd71739d14caed058e0f576b10875d93c76c1f5419d0266e863b4eb247110ff",
+        # 9,649 cases, cached weights. Whole modules completed in runs
+        # 52338075382, 52359321031 and 52383241641 (shard 5 repeated).
+        "1575abcc0baa7cbe8aa5fe6a0d1fea5753f43fd1df2f2b5835ca1d6909fc593d",
     }:
         raw = (ROOT / "ci/behavioral-selector-transfers-v1.json").read_bytes()
         if hashlib.sha256(raw).hexdigest() != (
-            "133b6bac984b66fade512ca2b09aa375d4b87d01e717883dff954ffb335f9a69"
+            "41a27df12ea6262eed1cac331981929ac48cd7f00ead5e67aa3684bdd2e67e60"
         ):
             raise ValueError("Behavioral selector transfer data changed.")
         moves = cast(list[tuple[int, int, str]], json.loads(raw)[layout])

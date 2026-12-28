@@ -1,0 +1,584 @@
+{
+  "bindings": {
+    "model-geometry:continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3": {
+      "body": [
+        {
+          "base": {
+            "kind": "circular",
+            "length": null,
+            "radius": 1.8897637795275593,
+            "width": null
+          },
+          "bottom_inches": 0.5905511811023623,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:core-0",
+          "height_inches": 1.7716535433070868,
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "part_id": "core-0",
+          "section": {
+            "expands": true,
+            "length_ratio": [
+              23,
+              24
+            ],
+            "width_ratio": [
+              23,
+              24
+            ]
+          }
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 2.362204724409449,
+            "radius": null,
+            "width": 0.6692913385826772
+          },
+          "bottom_inches": 0.5905511811023623,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:rib-0:0",
+          "height_inches": 1.7716535433070868,
+          "offset_x_inches": 1.1811023622047245,
+          "offset_y_inches": 0.0,
+          "part_id": "rib-0:0",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              29,
+              30
+            ],
+            "radial_half_width": [
+              6028440446086491,
+              42553697266492880
+            ],
+            "width_ratio": [
+              14,
+              17
+            ]
+          }
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 2.362204724409449,
+            "radius": null,
+            "width": 0.6692913385826772
+          },
+          "bottom_inches": 0.5905511811023623,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:rib-0:72",
+          "height_inches": 1.7716535433070868,
+          "offset_x_inches": 0.3649807020176545,
+          "offset_y_inches": 1.1232950979864018,
+          "part_id": "rib-0:72",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              29,
+              30
+            ],
+            "radial_half_width": [
+              6028440446086491,
+              42553697266492880
+            ],
+            "width_ratio": [
+              14,
+              17
+            ]
+          },
+          "yaw_degrees": 72.0
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 2.362204724409449,
+            "radius": null,
+            "width": 0.6692913385826772
+          },
+          "bottom_inches": 0.5905511811023623,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:rib-0:144",
+          "height_inches": 1.7716535433070868,
+          "offset_x_inches": -0.9555318831200167,
+          "offset_y_inches": 0.69423454995174,
+          "part_id": "rib-0:144",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              29,
+              30
+            ],
+            "radial_half_width": [
+              6028440446086491,
+              42553697266492880
+            ],
+            "width_ratio": [
+              14,
+              17
+            ]
+          },
+          "yaw_degrees": 144.0
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 2.362204724409449,
+            "radius": null,
+            "width": 0.6692913385826772
+          },
+          "bottom_inches": 0.5905511811023623,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:rib-0:-144",
+          "height_inches": 1.7716535433070868,
+          "offset_x_inches": -0.9555318831200167,
+          "offset_y_inches": -0.69423454995174,
+          "part_id": "rib-0:-144",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              29,
+              30
+            ],
+            "radial_half_width": [
+              6028440446086491,
+              42553697266492880
+            ],
+            "width_ratio": [
+              14,
+              17
+            ]
+          },
+          "yaw_degrees": -144.0
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 2.362204724409449,
+            "radius": null,
+            "width": 0.6692913385826772
+          },
+          "bottom_inches": 0.5905511811023623,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:rib-0:-72",
+          "height_inches": 1.7716535433070868,
+          "offset_x_inches": 0.3649807020176545,
+          "offset_y_inches": -1.1232950979864018,
+          "part_id": "rib-0:-72",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              29,
+              30
+            ],
+            "radial_half_width": [
+              6028440446086491,
+              42553697266492880
+            ],
+            "width_ratio": [
+              14,
+              17
+            ]
+          },
+          "yaw_degrees": -72.0
+        },
+        {
+          "base": {
+            "kind": "circular",
+            "length": null,
+            "radius": 1.8897637795275593,
+            "width": null
+          },
+          "bottom_inches": 2.362204724409449,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:core-1",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "part_id": "core-1",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              3,
+              4
+            ],
+            "width_ratio": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 2.283464566929134,
+            "radius": null,
+            "width": 0.5511811023622047
+          },
+          "bottom_inches": 2.362204724409449,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:rib-1:0",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": 1.141732283464567,
+          "offset_y_inches": 0.0,
+          "part_id": "rib-1:0",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              21,
+              29
+            ],
+            "radial_half_width": [
+              4964598014424169,
+              41135240690943112
+            ],
+            "width_ratio": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 2.283464566929134,
+            "radius": null,
+            "width": 0.5511811023622047
+          },
+          "bottom_inches": 2.362204724409449,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:rib-1:72",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": 0.35281467861706595,
+          "offset_y_inches": 1.0858519280535217,
+          "part_id": "rib-1:72",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              21,
+              29
+            ],
+            "radial_half_width": [
+              4964598014424169,
+              41135240690943112
+            ],
+            "width_ratio": [
+              5,
+              7
+            ]
+          },
+          "yaw_degrees": 72.0
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 2.283464566929134,
+            "radius": null,
+            "width": 0.5511811023622047
+          },
+          "bottom_inches": 2.362204724409449,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:rib-1:144",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": -0.9236808203493493,
+          "offset_y_inches": 0.6710933982866821,
+          "part_id": "rib-1:144",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              21,
+              29
+            ],
+            "radial_half_width": [
+              4964598014424169,
+              41135240690943112
+            ],
+            "width_ratio": [
+              5,
+              7
+            ]
+          },
+          "yaw_degrees": 144.0
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 2.283464566929134,
+            "radius": null,
+            "width": 0.5511811023622047
+          },
+          "bottom_inches": 2.362204724409449,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:rib-1:-144",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": -0.9236808203493493,
+          "offset_y_inches": -0.6710933982866821,
+          "part_id": "rib-1:-144",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              21,
+              29
+            ],
+            "radial_half_width": [
+              4964598014424169,
+              41135240690943112
+            ],
+            "width_ratio": [
+              5,
+              7
+            ]
+          },
+          "yaw_degrees": -144.0
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 2.283464566929134,
+            "radius": null,
+            "width": 0.5511811023622047
+          },
+          "bottom_inches": 2.362204724409449,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:rib-1:-72",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": 0.35281467861706595,
+          "offset_y_inches": -1.0858519280535217,
+          "part_id": "rib-1:-72",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              21,
+              29
+            ],
+            "radial_half_width": [
+              4964598014424169,
+              41135240690943112
+            ],
+            "width_ratio": [
+              5,
+              7
+            ]
+          },
+          "yaw_degrees": -72.0
+        },
+        {
+          "base": {
+            "kind": "circular",
+            "length": null,
+            "radius": 0.2755905511811024,
+            "width": null
+          },
+          "bottom_inches": 3.937007874015748,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:chimney:0",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": 0.8661417322834646,
+          "offset_y_inches": 0.0,
+          "part_id": "chimney:0",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              9,
+              14
+            ],
+            "width_ratio": [
+              9,
+              14
+            ]
+          }
+        },
+        {
+          "base": {
+            "kind": "circular",
+            "length": null,
+            "radius": 0.2755905511811024,
+            "width": null
+          },
+          "bottom_inches": 3.937007874015748,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:chimney:72",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": 0.2676525148129466,
+          "offset_y_inches": 0.8237497385233613,
+          "part_id": "chimney:72",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              9,
+              14
+            ],
+            "width_ratio": [
+              9,
+              14
+            ]
+          }
+        },
+        {
+          "base": {
+            "kind": "circular",
+            "length": null,
+            "radius": 0.2755905511811024,
+            "width": null
+          },
+          "bottom_inches": 3.937007874015748,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:chimney:144",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": -0.7007233809546789,
+          "offset_y_inches": 0.5091053366312761,
+          "part_id": "chimney:144",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              9,
+              14
+            ],
+            "width_ratio": [
+              9,
+              14
+            ]
+          }
+        },
+        {
+          "base": {
+            "kind": "circular",
+            "length": null,
+            "radius": 0.2755905511811024,
+            "width": null
+          },
+          "bottom_inches": 3.937007874015748,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:chimney:-144",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": -0.7007233809546789,
+          "offset_y_inches": -0.5091053366312761,
+          "part_id": "chimney:-144",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              9,
+              14
+            ],
+            "width_ratio": [
+              9,
+              14
+            ]
+          }
+        },
+        {
+          "base": {
+            "kind": "circular",
+            "length": null,
+            "radius": 0.2755905511811024,
+            "width": null
+          },
+          "bottom_inches": 3.937007874015748,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:chimney:-72",
+          "height_inches": 1.574803149606299,
+          "offset_x_inches": 0.2676525148129466,
+          "offset_y_inches": -0.8237497385233613,
+          "part_id": "chimney:-72",
+          "section": {
+            "expands": false,
+            "length_ratio": [
+              9,
+              14
+            ],
+            "width_ratio": [
+              9,
+              14
+            ]
+          }
+        },
+        {
+          "base": {
+            "kind": "circular",
+            "length": null,
+            "radius": 0.2362204724409449,
+            "width": null
+          },
+          "bottom_inches": 3.937007874015748,
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:spire",
+          "height_inches": 1.1023622047244093,
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "part_id": "spire"
+        }
+      ],
+      "height_source": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:max",
+      "owner": "ab9b50da0232ec046154c1c44710f41be4b1ed0279b091a9181bc4a5ed5ee3a5",
+      "profile": "draft-model:780d4988aa1f25adf8050ee38452b271c98c575e048bfc654872fe84016b23a3",
+      "projection": "ca688de8f42d55a08793f260858cfe387c56c7c959cf4cf09f1f6c53cc661f36",
+      "record": "cf2a8233730f98c675a7d50fab66735d42056c4b0b8ca24053bfab28814fea23",
+      "root_height_inches": 0.11811023622047245
+    },
+    "model-geometry:continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd": {
+      "body": [
+        {
+          "base": {
+            "kind": "circular",
+            "length": null,
+            "radius": 0.11811023622047245,
+            "width": null
+          },
+          "bottom_inches": 0.11811023622047245,
+          "evidence_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:stem",
+          "height_inches": 0.984251968503937,
+          "offset_x_inches": -0.7086614173228347,
+          "offset_y_inches": 0.0,
+          "part_id": "stem"
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 1.7716535433070868,
+            "radius": null,
+            "width": 2.5196850393700787
+          },
+          "bottom_inches": 1.1023622047244095,
+          "evidence_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:cockpit_with_cage",
+          "height_inches": 1.7322834645669294,
+          "offset_x_inches": -0.01968503937007874,
+          "offset_y_inches": 0.0,
+          "part_id": "cockpit_with_cage"
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 1.5748031496062993,
+            "radius": null,
+            "width": 3.7007874015748032
+          },
+          "bottom_inches": 1.2598425196850394,
+          "evidence_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:wingpods",
+          "height_inches": 0.4724409448818898,
+          "offset_x_inches": -0.984251968503937,
+          "offset_y_inches": 0.0,
+          "part_id": "wingpods"
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 1.1811023622047245,
+            "radius": null,
+            "width": 2.440944881889764
+          },
+          "bottom_inches": 1.1811023622047245,
+          "evidence_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:thruster_housing",
+          "height_inches": 1.0236220472440944,
+          "offset_x_inches": -1.4960629921259843,
+          "offset_y_inches": 0.0,
+          "part_id": "thruster_housing"
+        },
+        {
+          "base": {
+            "kind": "trapezoidal",
+            "length": 1.7716535433070868,
+            "radius": null,
+            "tip_width": 1.8897637795275593,
+            "width": 2.5196850393700787
+          },
+          "bottom_inches": 1.1023622047244095,
+          "evidence_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:nose",
+          "height_inches": 0.7086614173228347,
+          "offset_x_inches": 1.7519685039370079,
+          "offset_y_inches": 0.0,
+          "part_id": "nose"
+        }
+      ],
+      "height_source": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:max",
+      "owner": "b94123e72e081dcea3efa5e908586bd6269051788d9ced6feff67cb0527a605c",
+      "profile": "draft-model:9a1ec7e5562c5d1639b8cfecb9c1f551658e3e3127085e9dc5c8897e205223ee",
+      "projection": "8f719e4fd29b07a78b66184857841e23e0e357e89b46cce728ba24b340f14963",
+      "record": "41bac5bf54f12cac6040f927937ffebdf4289f53a6b7762a0e422b9b2bedc05e",
+      "root_height_inches": 0.11811023622047245
+    }
+  },
+  "source": "c63a8bdffefcf8d94f6464ddd7ed62c8930af26aff272654bd4a923df2315b41",
+  "version": 1
+}

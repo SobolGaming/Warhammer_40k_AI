@@ -12,6 +12,7 @@ from fractions import Fraction
 from functools import lru_cache
 from itertools import pairwise, product
 
+from warhammer40k_core.geometry.visibility_algebra import both, decide, term, variable
 from warhammer40k_core.geometry.visibility_exact import (
     CORRIDOR_RADIUS,
     RationalEllipse,
@@ -640,10 +641,24 @@ def all_box_corridors_blocked_by_convex_wall(
     If a single wall intersects every box vertex's centerline, its shadow
     therefore contains the box, and the corridor width need not be checked.
     """
-    vertices = _vertices(observer_box)
+    return hull_in_convex_shadow(_vertices(observer_box), target, blockers)
+
+
+def hull_in_convex_shadow(
+    vertices: tuple[RationalPoint3, ...],
+    target: RationalPoint3,
+    blockers: tuple[VisibilityPrism, ...],
+) -> bool:
+    """The convex-shadow argument also holds for rotated hull vertices."""
+    if not vertices:
+        raise ValueError("Observer hull needs vertices.")
     for blocker in blockers:
         footprint = blocker.footprint
-        if isinstance(footprint, RationalEllipse) or len(footprint) != 4:
+        if (
+            blocker.section is not None
+            or isinstance(footprint, RationalEllipse)
+            or len(footprint) != 4
+        ):
             continue
         parts = convex_polygon_parts(footprint)
         if len(parts) != 1:
@@ -682,3 +697,72 @@ def _segment_hits_convex_prism(
         elif end_slack < 0:
             last = min(last, start_slack / (start_slack - end_slack))
     return first <= last
+
+
+def section_avoids_corridors(
+    observer: VisibilityPrism, target: VisibilityPrism, blocker: VisibilityPrism
+) -> bool:
+    """Any obstacle missing the enclosing strip box cannot obscure a ray."""
+    x0 = min(observer.bounds[0], target.bounds[0]) - CORRIDOR_RADIUS
+    x1 = max(observer.bounds[2], target.bounds[2]) + CORRIDOR_RADIUS
+    y0 = min(observer.bounds[1], target.bounds[1]) - CORRIDOR_RADIUS
+    y1 = max(observer.bounds[3], target.bounds[3]) + CORRIDOR_RADIUS
+    z0 = min(observer.lower, target.lower)
+    z1 = max(observer.upper, target.upper)
+    if (
+        z0 > blocker.upper
+        or z1 < blocker.lower
+        or x0 > blocker.bounds[2]
+        or x1 < blocker.bounds[0]
+        or y0 > blocker.bounds[3]
+        or y1 < blocker.bounds[1]
+    ):
+        return True
+    if blocker.section is None:
+        return False
+    names = ("section_x", "section_y", "section_z")
+    x, y, z = map(variable, names)
+    return not decide(
+        both(
+            x.ge(x0),
+            x.le(x1),
+            y.ge(y0),
+            y.le(y1),
+            z.ge(z0),
+            z.le(z1),
+            blocker.section_member((x, y, z), term(1)),
+        ),
+        names,
+    )
+
+
+def section_blocks_corridors(
+    observer: VisibilityPrism, target: VisibilityPrism, blocker: VisibilityPrism
+) -> bool:
+    """A common affine point of every closed strip lies inside one convex blocker.
+
+    Translate the midpoint perpendicular to each ray by a fixed multiple of
+    its XY displacement. Bounding the longest displacement keeps the point
+    within the corridor. The map is affine on the product of endpoint boxes.
+    Containment of all vertex images therefore suffices. No conclusion on miss.
+    """
+    if (
+        blocker.section is None
+        or (observer.lower + target.lower) / 2 < blocker.lower
+        or (observer.upper + target.upper) / 2 > blocker.upper
+    ):
+        return False
+    endpoints = tuple(product(_vertices(_box(observer)), _vertices(_box(target))))
+    maximum = max((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 for a, b in endpoints)
+    shift = CORRIDOR_RADIUS / rational_sqrt_bounds(maximum)[1] if maximum else Fraction(0)
+
+    def hits(a: RationalPoint3, b: RationalPoint3, k: Fraction) -> bool:
+        return blocker.contains_point(
+            (
+                (a[0] + b[0]) / 2 + k * (b[1] - a[1]),
+                (a[1] + b[1]) / 2 - k * (b[0] - a[0]),
+                (a[2] + b[2]) / 2,
+            )
+        )
+
+    return any(all(hits(a, b, k) for a, b in endpoints) for k in (Fraction(0), shift, -shift))

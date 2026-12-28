@@ -875,8 +875,10 @@ def _attachment_eligibility_from_mfm(
     datasheets_by_unit_id: dict[str, tuple[DatasheetDefinition, ...]],
     source_eligibility: AttachmentEligibility | None,
 ) -> AttachmentEligibility:
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
     bodyguard_datasheet_ids: list[str] = []
-    for unit_id in allowance.allowed_bodyguard_unit_ids:
+    for unit_id in mfm_2026_12.matched_play_bodyguard_ids(allowance):
         datasheets = datasheets_by_unit_id.get(unit_id, ())
         if len(datasheets) != 1:
             raise ArmyPointsError(

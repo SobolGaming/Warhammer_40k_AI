@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from fractions import Fraction
 from functools import lru_cache
 from itertools import pairwise
 
-from warhammer40k_core.geometry.base import BaseShape, CircularBase, OvalBase, RectangularBase
+from warhammer40k_core.geometry.base import (
+    BaseShape,
+    CircularBase,
+    OvalBase,
+    RectangularBase,
+    TrapezoidalBase,
+)
 from warhammer40k_core.geometry.exact_contact import ExactDisk
 from warhammer40k_core.geometry.exact_coordinate import rational_coordinate
 from warhammer40k_core.geometry.exact_path import ExactDiskSweep
@@ -18,7 +25,7 @@ from warhammer40k_core.geometry.pose import GeometryError, Pose
 from warhammer40k_core.geometry.visibility_algebra import Formula, both, decide, either, term
 from warhammer40k_core.geometry.visibility_shapes import rational_rotation
 
-_OVERLAP_TOLERANCE = Fraction(1, 1_000_000_000)
+OVERLAP_TOLERANCE = Fraction(1, 1_000_000_000)
 _MOTION_RESOLUTION_INCHES = 1e-10
 _DIRECTION_RESOLUTION_INCHES = 1e-11
 _ROUNDING_PAD_INCHES = 1e-12
@@ -28,14 +35,16 @@ _WAYPOINT_ROUNDING_TOLERANCE = 1e-12
 def nonoverlapping(predicates: PlacementPredicates, first: Footprint, second: Footprint) -> Formula:
     if first.kind == second.kind == "circle":
         return ((first.x - second.x) ** 2 + (first.y - second.y) ** 2).ge(
-            (first.a + second.a - _OVERLAP_TOLERANCE) ** 2
+            (first.a + second.a - OVERLAP_TOLERANCE) ** 2
         )
     nx, ny, a, b = (predicates.scalar() for _ in range(4))
     return both(
         (nx * nx + ny * ny).eq(1),
         first.support_at_most(nx, ny, a),
-        second.support_at_most(nx, ny, b),
-        ((second.x - first.x) * nx + (second.y - first.y) * ny).ge(a + b - _OVERLAP_TOLERANCE),
+        second.support_at_most(-nx, -ny, b)
+        if second.kind == "trapezoid"
+        else second.support_at_most(nx, ny, b),
+        ((second.x - first.x) * nx + (second.y - first.y) * ny).ge(a + b - OVERLAP_TOLERANCE),
     )
 
 
@@ -45,10 +54,10 @@ def separated_from_solid(
     wall: Footprint,
 ) -> Formula:
     """Separate a returning prism from a fixed rectangular Solid wall."""
-    if wall.kind != "rectangle" or part.kind != "circle" or part.a <= _OVERLAP_TOLERANCE:
+    if wall.kind != "rectangle" or part.kind != "circle" or part.a <= OVERLAP_TOLERANCE:
         return nonoverlapping(predicates, part, wall)
     u, v = wall.local(part.x, part.y)
-    radius2 = (part.a - _OVERLAP_TOLERANCE) ** 2
+    radius2 = (part.a - OVERLAP_TOLERANCE) ** 2
     # Closest point on a side or corner, measured in the wall's coordinate frame.
     regions: list[Formula] = []
     for sx in (-1, 1):
@@ -70,13 +79,15 @@ def physical_footprints_overlap(
 ) -> bool:
     if type(first) is CircularBase and type(second) is CircularBase:
         return first_pose.distance_2d_to(second_pose) < first.radius + second.radius - 1e-9
+    a, b = Footprint.fixed(first, first_pose), Footprint.fixed(second, second_pose)
+    # A strict gap between conservative enclosures proves separation on
+    # a world axis. Leave tangency and all potential overlaps to the solver.
+    x0, y0, x1, y1 = a.fixed_bounds()
+    u0, v0, u1, v1 = b.fixed_bounds()
+    if x1 < u0 or u1 < x0 or y1 < v0 or v1 < y0:
+        return False
     predicates = PlacementPredicates(prefix="physical_separation")
-    return not decide(
-        nonoverlapping(
-            predicates, Footprint.fixed(first, first_pose), Footprint.fixed(second, second_pose)
-        ),
-        tuple(predicates.names),
-    )
+    return not decide(nonoverlapping(predicates, a, b), tuple(predicates.names))
 
 
 def planar_motion_segments(poses: tuple[Pose, ...]) -> tuple[tuple[Pose, Pose], ...]:
@@ -144,7 +155,7 @@ def moving_footprint_crosses(
         return False
 
     radius = first.max_radius()
-    limit = rational(radius) + rational(second.max_radius()) - _OVERLAP_TOLERANCE
+    limit = rational(radius) + rational(second.max_radius()) - OVERLAP_TOLERANCE
     if isinstance(first, CircularBase) and isinstance(second, CircularBase):
         return _disk_path_crosses(start, end, obstacle, limit)
 
@@ -164,6 +175,7 @@ def hull_contact_fraction(
     *,
     shortest_turn: bool = False,
     clearance: float = 0.0,
+    section_at: Callable[[float], tuple[BaseShape, Pose]] | None = None,
 ) -> float | None:
     """Witness a terrain crossing under the path validator's linear yaw.
 
@@ -174,10 +186,7 @@ def hull_contact_fraction(
     if projection is not None:
         radius += math.hypot(projection.offset_x_inches, projection.offset_y_inches)
     limit = (
-        rational(radius)
-        + rational(obstacle.max_radius())
-        + rational(clearance)
-        - _OVERLAP_TOLERANCE
+        rational(radius) + rational(obstacle.max_radius()) + rational(clearance) - OVERLAP_TOLERANCE
     )
     return _motion_overlap_fraction(
         base,
@@ -190,6 +199,7 @@ def hull_contact_fraction(
         limit,
         projection,
         clearance,
+        section_at,
     )
 
 
@@ -204,6 +214,7 @@ def _motion_overlap_fraction(
     limit: Fraction,
     projection: ModelBodyPart | None,
     clearance: float = 0.0,
+    section_at: Callable[[float], tuple[BaseShape, Pose]] | None = None,
 ) -> float | None:
     # Circumscribed disks enclose every orientation and provide a planar
     # broad phase even when the model's height changes.
@@ -211,6 +222,8 @@ def _motion_overlap_fraction(
         return None
     blocker = _FootprintSupport.at(second, obstacle)
     if clearance:
+        if section_at is not None:
+            raise GeometryError("Section contact cannot use engagement clearance.")
         # Inflate the obstacle by a disk only to find a candidate witness.
         # The normal engagement predicate still decides legality at that pose.
         blocker = replace(blocker, radius=blocker.radius + clearance, clearance=clearance)
@@ -218,9 +231,14 @@ def _motion_overlap_fraction(
     def support(pose: Pose) -> _FootprintSupport:
         return _FootprintSupport.at(first, projection.pose_at(pose) if projection else pose)
 
-    if _separating_direction(support(start), blocker) is None:
+    def stationary(t: float) -> _FootprintSupport:
+        if section_at is None:
+            return blocker
+        return _FootprintSupport.at(*section_at(t))
+
+    if _separating_direction(support(start), stationary(0.0)) is None:
         return 0.0
-    if _separating_direction(support(end), blocker) is None:
+    if _separating_direction(support(end), stationary(1.0)) is None:
         return 1.0
 
     # Reserve at most the 52 binary64 fractional bits for a segment.
@@ -235,7 +253,9 @@ def _motion_overlap_fraction(
             left.position.y + (right.position.y - left.position.y) / 2,
             facing_degrees=left.facing.degrees + angle / 2,
         )
-        normal = _separating_direction(support(middle), blocker)
+        mid = support(middle)
+        obstacle_mid = stationary(t)
+        normal = _separating_direction(mid, obstacle_mid)
         if normal is None:
             return t
 
@@ -246,14 +266,27 @@ def _motion_overlap_fraction(
         # Accept the small directional uncertainty here as well, so a whole
         # path grazing the tolerance can be excluded without refining it.
         sag = radius * radians**2 / 8
+        obstacle_left, obstacle_right = stationary(low), stationary(high)
+        if section_at is not None:
+            # The stationary solid is convex. Along a linear height change
+            # its support clipped to the moving Z interval is concave. Its
+            # excess over the endpoint chord is nonnegative, so the maximum
+            # excess is at most twice the midpoint excess. Hold the moving
+            # support fixed here to avoid counting rotation a second time.
+            sag += max(
+                0.0,
+                2 * _gap(mid, obstacle_mid, normal)
+                - _gap(mid, obstacle_left, normal)
+                - _gap(mid, obstacle_right, normal),
+            )
         if (
             max(
-                _gap(support(left), blocker, normal),
-                _gap(support(right), blocker, normal),
+                _gap(support(left), obstacle_left, normal),
+                _gap(support(right), obstacle_right, normal),
             )
             + sag
             + _ROUNDING_PAD_INCHES
-            <= float(_OVERLAP_TOLERANCE) + _DIRECTION_RESOLUTION_INCHES
+            <= float(OVERLAP_TOLERANCE) + _DIRECTION_RESOLUTION_INCHES
         ):
             continue
 
@@ -309,6 +342,7 @@ class _FootprintSupport:
     radius: float
     rectangular: bool
     clearance: float = 0.0
+    tip_ratio: float = 1.0
 
     @classmethod
     def at(cls, base: BaseShape, pose: Pose) -> _FootprintSupport:
@@ -316,8 +350,10 @@ class _FootprintSupport:
         if isinstance(base, CircularBase):
             radius = base.radius
             return cls(center, (radius, 0.0), (0.0, radius), radius, False)
-        if not isinstance(base, OvalBase | RectangularBase):
-            raise GeometryError("A projected sweep requires a circle, oval, or rectangle.")
+        if not isinstance(base, OvalBase | RectangularBase | TrapezoidalBase):
+            raise GeometryError(
+                "A projected sweep requires a circle, oval, rectangle or trapezoid."
+            )
         cos_angle, sin_angle = map(float, rational_rotation(pose.facing.degrees))
         a, b = base.length / 2, base.width / 2
         return cls(
@@ -325,12 +361,16 @@ class _FootprintSupport:
             (a * cos_angle, a * sin_angle),
             (-b * sin_angle, b * cos_angle),
             base.max_radius(),
-            isinstance(base, RectangularBase),
+            isinstance(base, RectangularBase | TrapezoidalBase),
+            tip_ratio=base.tip_width / base.width if isinstance(base, TrapezoidalBase) else 1.0,
         )
 
     def extreme(self, normal: _Vector2) -> _Vector2:
         a, b = _dot(self.length_axis, normal), _dot(self.width_axis, normal)
-        if self.rectangular:
+        if self.tip_ratio != 1:
+            u = 1.0 if 2 * a > abs(b) * (1 - self.tip_ratio) else -1.0
+            v = math.copysign(self.tip_ratio if u > 0 else 1.0, b)
+        elif self.rectangular:
             u, v = math.copysign(1.0, a), math.copysign(1.0, b)
         else:
             magnitude = math.hypot(a, b)
@@ -349,6 +389,9 @@ def _minkowski_extreme(
     first: _FootprintSupport, second: _FootprintSupport, normal: _Vector2
 ) -> _Vector2:
     a, b = first.extreme(normal), second.extreme(normal)
+    if second.tip_ratio != 1:
+        reverse = second.extreme((-normal[0], -normal[1]))
+        b = (-reverse[0], -reverse[1])
     return (
         a[0] + b[0] + (first.center[0] - second.center[0]),
         a[1] + b[1] + (first.center[1] - second.center[1]),
@@ -368,7 +411,7 @@ def _separating_direction(first: _FootprintSupport, second: _FootprintSupport) -
     dx, dy = second.center[0] - first.center[0], second.center[1] - first.center[1]
     bearing = math.atan2(dy, dx)
     extent = first.radius + second.radius + math.hypot(dx, dy)
-    cutoff = float(_OVERLAP_TOLERANCE) + _ROUNDING_PAD_INCHES
+    cutoff = float(OVERLAP_TOLERANCE) + _ROUNDING_PAD_INCHES
     direction = _normal(bearing)
     if _gap(first, second, direction) <= cutoff:
         return direction

@@ -712,7 +712,7 @@ def _visible_formation(
                     pose["facing_degrees"],
                 ),
                 base=geometry.base_shape(),
-                volume=ModelVolume(height=geometry.height_inches),
+                volume=ModelVolume(height=geometry.root_height_inches),
                 body_parts=geometry.body_parts,
                 measures_every_part="FRAME" in display["keywords"],
             )

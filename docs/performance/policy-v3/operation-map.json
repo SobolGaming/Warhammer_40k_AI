@@ -47413,6 +47413,7 @@
       ],
       "owners": [
         "@module",
+        "_attachment_eligibility_from_mfm",
         "_current_mfm_faction_by_ids",
         "_mfm_faction_by_catalog_faction_id",
         "_resolved_model_loadouts",
@@ -59103,9 +59104,12 @@
     "december-stock-price-control-inputs": {
       "paths": [
         "tests/data/december-assembled-rosters.json",
+        "tests/data/december-breachers-price.json",
         "tests/data/december-component-prices.json",
         "tests/data/december-context-controls.json",
         "tests/data/december-detachment-prices.json",
+        "tests/data/december-fitted-bases.json",
+        "tests/data/december-kit-price-origins.json",
         "tests/data/december-knight-selection.json",
         "tests/data/december-price-origins.json",
         "tests/data/december-starting-strength.json"
@@ -59148,13 +59152,168 @@
       "sensitive": false,
       "mandatory": true
     },
+    "december-stock-test-fitted-equipment": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_fitted_bases.py"
+      ],
+      "owners": [
+        "@module",
+        "_load",
+        "_config",
+        "_start_fitted",
+        "test_registered_equipment_fits_physical_bearer",
+        "test_fitted_equipment_refuses_illegal_heavy_weapon_combinations",
+        "test_fitted_bases_follow_eligibility_and_physical_quota",
+        "test_ranger_orientation_at_arquebus_limit"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-stock-test-ork-support": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_ork_support.py"
+      ],
+      "owners": [
+        "@module",
+        "_fixture",
+        "test_boyz_require_an_explicit_kit",
+        "test_bigboss_support_keeps_bases_per_physical_role"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-stock-test-role-geometry": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_role_geometry.py"
+      ],
+      "owners": [
+        "@module",
+        "test_talonstrike_physical_group",
+        "test_warboss_kit_does_not_change_other_bosses",
+        "test_role_overlap_and_checkpoint"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-stock-test-deployment": {
+      "paths": [
+        "tests/support/december_deployment.py"
+      ],
+      "owners": [
+        "@module",
+        "mirrored_support_config"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-stock-test-warbuggies": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_warbuggies.py"
+      ],
+      "owners": [
+        "@module",
+        "_load",
+        "_fixture",
+        "_choose",
+        "_request",
+        "test_warbuggy_per_model_replacement",
+        "test_warbuggy_rejects_impossible_bearers_and_sizes",
+        "test_warbuggy_oval_deployment"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-stock-physical-inputs": {
+      "paths": [
+        "tests/data/december-ork-support.json",
+        "tests/data/december-role-controls.json",
+        "tests/data/december-talonstrike.json",
+        "tests/data/december-warbuggies.json",
+        "tests/data/december-watch-master-default.json",
+        "tests/data/december-projected-hulls.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-stock-projected-roster": {
+      "paths": [
+        "tests/support/december_projected_hulls.py"
+      ],
+      "owners": [
+        "@module",
+        "continuous_subject",
+        "projected_roster",
+        "stepped_subject"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-stock-test-projected-roster": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_projected_hulls.py"
+      ],
+      "owners": [
+        "@module",
+        "test_continuous_body_deployment",
+        "test_path_crossing_uses_inset_rib_face",
+        "test_projected_kit_cannot_use_support_as_complete_geometry"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-stock-test-talonstrike": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_talonstrike.py"
+      ],
+      "owners": [
+        "@module",
+        "_load",
+        "_fixture",
+        "test_talonstrike_ten_does_not_allow_role_transfers",
+        "test_talonstrike_default_deployment"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-stock-test-support": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_kaius.py"
+      ],
+      "owners": [
+        "@module",
+        "_request",
+        "test_kaius_joins_exact_physical_squad",
+        "test_kaius_cannot_stand_alone_or_change_source",
+        "test_kaius_preserves_full_price_source_and_matched_play_scope",
+        "test_kaius_support_deploys_and_replays",
+        "test_only_reviewed_recipient_links_are_removed",
+        "test_missing_matched_play_recipient_still_blocks_overlay"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "december-stock-test-price-context": {
       "paths": [
         "tests/infrastructure/missions/unit/test_december_price_context.py"
       ],
       "owners": [
         "@module",
+        "_breachers_control",
         "_quoted_source",
+        "test_breachers_and_navigator_price_section_identity",
         "test_complete_section_records_and_unaffected_units_keep_their_prices",
         "test_detachment_unit_overrides_require_authority",
         "test_legal_strength_charges_next_printed_size_within_copy_bracket",
@@ -59163,6 +59322,225 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "december-raised-hull-admission": {
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "validate_requested_assemblies"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/game_config_geometry.py"
+      ],
+      "sensitive": true
+    },
+    "december-raised-hull-assembly": {
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_load",
+        "resolve_assembly"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/registered_assemblies.py"
+      ],
+      "sensitive": true
+    },
+    "december-raised-hull-assembly-source": {
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/registered_assemblies_v1.json"
+      ],
+      "sensitive": true
+    },
+    "december-raised-hull-config": {
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "GameConfig.__post_init__"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/game_state.py"
+      ],
+      "sensitive": true
+    },
+    "december-raised-hull-physical-owner": {
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "ModelInstance.__post_init__",
+        "UnitInstance.__post_init__",
+        "_instantiate_models_for_profile"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/unit_factory.py"
+      ],
+      "sensitive": true
+    },
+    "december-raised-hull-placement": {
+      "families": [
+        "movement",
+        "visibility",
+        "setup"
+      ],
+      "mandatory": true,
+      "owners": [
+        "geometry_model_at_pose"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/battlefield_state.py"
+      ],
+      "sensitive": true
+    },
+    "december-raised-hull-selection": {
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "ModelProfileSelection",
+        "ModelProfileSelection.__post_init__",
+        "ModelProfileSelection.from_payload",
+        "ModelProfileSelection.to_payload",
+        "ModelProfileSelectionPayload"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/wargear_selections.py"
+      ],
+      "sensitive": true
+    },
+    "december-raised-hull-test-input": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "tests/data/registered_hull_v1.json"
+      ],
+      "sensitive": false
+    },
+    "december-raised-hull-test-physical": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_inputs",
+        "_issue",
+        "test_independent_restore",
+        "test_lintel",
+        "test_one_pair_has_explicit_location",
+        "test_pre_session_shape_is_optional_only_for_ordinary_profiles",
+        "test_registered",
+        "test_registered_hull_placement_and_physical_corridor",
+        "test_same_profile_distinct_fittings",
+        "test_setup_geometry_considers_raised_solids",
+        "test_unmatched_mount"
+      ],
+      "paths": [
+        "tests/rules/section03/test_registered_hull.py"
+      ],
+      "sensitive": false
+    },
+    "december-stock-test-stormsword": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_stormsword.py"
+      ],
+      "owners": [
+        "@module",
+        "test_stormsword_occurrence_and_physical_mounts",
+        "_deploy"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-projected-fixture": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "tests/data/december-continuous-subjects.json",
+        "tests/data/december-stepped-subjects.json"
+      ],
+      "sensitive": false
+    },
+    "december-projected-geometry-tests": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_assert_graze",
+        "_body",
+        "_box",
+        "_placed_body",
+        "_pose",
+        "_proof",
+        "test_climb_past_speeder_underside",
+        "test_continuous_body_is_bound_to_exact_source_and_parts",
+        "test_continuous_nose_covers_tilted_target_only_within_limit",
+        "test_disjoint_frames_preserve_exact_contact",
+        "test_elevated_bay_exclusion",
+        "test_failed_centroid_keeps_rotated_fit_and_independent_base_proof",
+        "test_inset_empty_space",
+        "test_oblique_round_base_needs_the_entire_source_union",
+        "test_opposing_worst_heights_require_continuous_union",
+        "test_ordinary_target_uses_nearest_vertical_gap_and_full_footprint",
+        "test_partial_nose_sight",
+        "test_radial_local_axes_preserve_parent_offset",
+        "test_raised_body_measures_to_round_base_at_tilted_support",
+        "test_recover_round_base_outside_inset",
+        "test_return_prism_uses_local_axes_and_parent_translation",
+        "test_rib_crossing_independent_of_witness_subdivision",
+        "test_section_gap_is_a_real_endpoint",
+        "test_sight_clips_the_live_face",
+        "test_speeder_still_uses_tapered_nose",
+        "test_sporocyst_deployment_requires_a_whole_legal_translated_pose",
+        "test_sporocyst_outer_radius_is_measured_to_rib_corners",
+        "test_support_and_physical_clearance",
+        "test_tapered_footprint_cache_distinguishes_tip_width",
+        "test_tilted_box_extents_are_conservative_not_a_collision_verdict",
+        "test_tilted_oval_at_six_inches",
+        "test_whole_offset_requires_interior_and_preserves_tangency",
+        "test_witness_grazing_speeder_nose",
+        "test_witness_grazing_stationary_rib",
+        "test_yaw_contract_and_solver_fit",
+        "test_yawed_fit_needs_full_proof_on_inconclusive_bounds"
+      ],
+      "paths": [
+        "tests/rules/section03/test_body_profiles.py"
+      ],
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

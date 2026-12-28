@@ -12,6 +12,7 @@ from warhammer40k_core.geometry.base import (
     bases_within_distance,
     validate_base_shape,
 )
+from warhammer40k_core.geometry.linear_section import LinearSection, LinearSectionPayload
 from warhammer40k_core.geometry.model_body import (
     ModelBodyPart,
     ModelBodyPartPayload,
@@ -28,6 +29,7 @@ from warhammer40k_core.geometry.pose import (
 
 class ModelVolumePayload(TypedDict):
     height: float
+    section: NotRequired[LinearSectionPayload]
 
 
 class ModelPayload(TypedDict):
@@ -42,9 +44,12 @@ class ModelPayload(TypedDict):
 @dataclass(frozen=True, slots=True)
 class ModelVolume:
     height: float
+    section: LinearSection | None = None
 
     def __post_init__(self) -> None:
         height = validate_finite_number("ModelVolume height", self.height)
+        if self.section is not None and type(self.section) is not LinearSection:
+            raise GeometryError("Expected typed volume section.")
         if height <= 0.0:
             raise GeometryError("ModelVolume height must be greater than 0.")
         object.__setattr__(self, "height", height)
@@ -65,11 +70,18 @@ class ModelVolume:
         return _vertical_gap(own_interval, other_interval)
 
     def to_payload(self) -> ModelVolumePayload:
+        if self.section is not None:
+            return {"height": self.height, "section": self.section.to_payload()}
         return {"height": self.height}
 
     @classmethod
     def from_payload(cls, payload: ModelVolumePayload) -> Self:
-        return cls(height=payload["height"])
+        return cls(
+            height=payload["height"],
+            section=LinearSection.from_payload(payload["section"])
+            if "section" in payload
+            else None,
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,6 +101,8 @@ class Model:
         validate_pose("Model pose", self.pose)
         validate_base_shape("Model base", self.base)
         _validate_model_volume("Model volume", self.volume)
+        if self.volume.section is not None:
+            self.volume.section.validate_plan(self.base)
 
     def rules_distance_subjects(self) -> tuple[Model, ...]:
         """Parts used when a rule measures to or from this model.

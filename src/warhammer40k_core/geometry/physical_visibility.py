@@ -28,6 +28,8 @@ from warhammer40k_core.geometry.visibility_certificates import (
     all_corridors_blocked_by_circle,
     all_corridors_blocked_by_endpoint_containment,
     all_corridors_blocked_by_plane,
+    section_avoids_corridors,
+    section_blocks_corridors,
 )
 from warhammer40k_core.geometry.visibility_exact import RationalPoint3, VisibilityPrism
 from warhammer40k_core.geometry.visibility_formulas import ModelDomain
@@ -107,11 +109,28 @@ def physical_model_visibility_prisms(model: Model) -> tuple[VisibilityPrism, ...
     return tuple(model_visibility_prism(part) for part in physical_prisms(model))
 
 
+def _scalar_pair(
+    origins: tuple[VisibilityPrism, ...],
+    destinations: tuple[VisibilityPrism, ...],
+    bounds: BattlefieldVisibilityBounds | None,
+) -> bool:
+    return (
+        len(origins) == len(destinations) == 1
+        and (bounds is None or bounds.encloses(origins[0]))
+        and all(
+            item.section is None and ModelDomain.from_prism(item).tip == 1
+            for item in (*origins, *destinations)
+        )
+    )
+
+
 def _reduce(prisms: tuple[VisibilityPrism, ...]) -> tuple[VisibilityPrism, ...]:
     unique = tuple(dict.fromkeys(prisms))
 
     def contained(inner: VisibilityPrism, outer: VisibilityPrism) -> bool:
         if inner.lower < outer.lower or inner.upper > outer.upper:
+            return False
+        if outer.section is not None:
             return False
         if inner.footprint == outer.footprint:
             return True
@@ -231,7 +250,9 @@ def resolve_physical_visibility_uncached(
         observers, targets, any_blockers, full_blockers, bounds
     )
     origins, destinations = _reduce(observers), _reduce(targets)
-    if len(origins) == len(destinations) == 1 and (bounds is None or bounds.encloses(origins[0])):
+    if _scalar_pair(origins, destinations, bounds) and all(
+        b.section is None for b in (*any_blockers, *full_blockers)
+    ):
         return replace(
             resolve_visibility_pair_uncached(
                 origins[0], destinations[0], any_blockers, full_blockers
@@ -250,10 +271,17 @@ def resolve_physical_visibility_uncached(
             "not_visible",
             evidence.checked_witness_count,
         )
+    relevant = full_blockers
+    if any(b.section is not None for b in full_blockers):
+        relevant = tuple(
+            b
+            for b in full_blockers
+            if not all(section_avoids_corridors(o, t, b) for o in origins for t in destinations)
+        )
     full = decide_physical_full(
         origins,
         tuple(map(ModelDomain.from_prism, destinations)),
-        full_blockers,
+        relevant,
         None if bounds is None else bounds.values,
     )
     return ContinuousVisibilityEvidence(
@@ -293,7 +321,9 @@ def resolve_physical_any_visibility_uncached(
         observers, targets, any_blockers, full_blockers, bounds
     )
     origins, destinations = _reduce(observers), _reduce(targets)
-    if len(origins) == len(destinations) == 1 and (bounds is None or bounds.encloses(origins[0])):
+    if _scalar_pair(origins, destinations, bounds) and all(
+        b.section is None for b in (*any_blockers, *full_blockers)
+    ):
         return replace(
             resolve_any_visibility_pair_uncached(
                 origins[0], destinations[0], any_blockers, full_blockers
@@ -301,12 +331,26 @@ def resolve_physical_any_visibility_uncached(
             input_fingerprint=fingerprint,
         )
     boxes = tuple(p for o in origins if (p := _enclosure(o, bounds)) is not None)
-    if not boxes or all(
-        all_corridors_blocked_by_plane(o, t, any_blockers)
-        or all_corridors_blocked_by_circle(o, t, any_blockers)
-        or all_corridors_blocked_by_endpoint_containment(o, t, any_blockers)
-        for o in boxes
-        for t in destinations
+    if (
+        not boxes
+        or (
+            any(b.section is not None for b in any_blockers)
+            and all(
+                any(section_blocks_corridors(o, t, b) for b in any_blockers)
+                for o in boxes
+                for t in destinations
+            )
+        )
+        or (
+            all(b.section is None for b in any_blockers)
+            and all(
+                all_corridors_blocked_by_plane(o, t, any_blockers)
+                or all_corridors_blocked_by_circle(o, t, any_blockers)
+                or all_corridors_blocked_by_endpoint_containment(o, t, any_blockers)
+                for o in boxes
+                for t in destinations
+            )
+        )
     ):
         return AnyPartVisibilityEvidence(fingerprint, False, "blocked_cross_section")
     checked = 0
@@ -357,7 +401,9 @@ def physical_source_group_obscures(
     if not selected:
         return False
     origins, destinations = _reduce(observers), _reduce(targets)
-    if len(origins) == len(destinations) == 1 and (bounds is None or bounds.encloses(origins[0])):
+    if _scalar_pair(origins, destinations, bounds) and all(
+        b.section is None for b in (*selected, *remaining)
+    ):
         return source_group_obscures(origins[0], destinations[0], selected, remaining)
     alone = resolve_physical_visibility(observers, targets, selected, selected, bounds)
     if not alone.model_fully_visible:
