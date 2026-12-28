@@ -20,11 +20,12 @@ from scripts.tacoma_2026_source_audit import (
     TacomaSourceAudit,
     audit_tacoma_2026_sources,
 )
+from tools.performance_tool_inputs import AUDIT_INPUTS
 
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import tacoma_open_2026
 
 _ROOT = Path(__file__).resolve().parents[2]
-_ROWS = Path("data/source_snapshots/wahapedia/10th-edition/2026-06-14/json")
+(_ROWS,) = {Path(name).parent for name in AUDIT_INPUTS if name.startswith("data/")}
 _MANIFEST = "tacoma-open-2026-source-package.json"
 
 
