@@ -325,6 +325,16 @@
         }
       }
     },
+    "tests/rules/section04/coverage.json": {
+      "after_sha256": "7f09dfef4b3b0042ef4745b7fabc6f8ca2df72395dca7f5e9866d346103cb242",
+      "before_sha256": "74afb2e8b57eea25ba255e72d94b621f1cec7c70ed1d3c4b8be2601bf67a20c3",
+      "owners": {
+        "@document": {
+          "after": "7f09dfef4b3b0042ef4745b7fabc6f8ca2df72395dca7f5e9866d346103cb242",
+          "before": "74afb2e8b57eea25ba255e72d94b621f1cec7c70ed1d3c4b8be2601bf67a20c3"
+        }
+      }
+    },
     "tests/rules/section04/test_resolution_order.py": {
       "after_sha256": "27666be6a4ab23ab4251985908c9d1319e76335c17b10b5cad493e56d956bf23",
       "before_sha256": "0806fcb82f995c489371e1979ab5dd86479c8da00a978277fcf7f3cc1baef04f",
@@ -685,6 +695,16 @@
         "p15-votann-test-leagues-of-votann-army-rule"
       ],
       "rationale": "Check the exact replay or control in tests/factions/leagues_of_votann/unit/test_leagues_of_votann_army_rule.py while retaining existing historical tests.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/rules/section04/coverage.json": {
+      "category": "measured_workload",
+      "operations": [
+        "qualification40-exact-2005446e9a4ad78d"
+      ],
+      "rationale": "Bind the six additional native allocation assertions to the existing Section 04 obligation while preserving all original assertions.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
