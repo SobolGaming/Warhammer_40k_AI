@@ -279,6 +279,7 @@ def build_select_tracked_target_request(
     target_scope: str,
     replacement: bool,
     include_resolved: bool = False,
+    optional_reselection: bool = False,
 ) -> DecisionRequest | None:
     from warhammer40k_core.engine.game_state import GameState
 
@@ -344,6 +345,16 @@ def build_select_tracked_target_request(
     )
     if not legal_targets:
         return None
+    if type(optional_reselection) is not bool or (
+        optional_reselection
+        and (
+            not replacement
+            or scope is not TrackedTargetOwnerScope.THIS_MODEL
+            or allegiance != "enemy"
+            or source_model is None
+        )
+    ):
+        raise GameLifecycleError("Optional replacement requires an enemy mark owned by a model.")
     common_payload = validate_json_value(
         {
             "submission_kind": SELECT_TRACKED_TARGET_DECISION_TYPE,
@@ -364,6 +375,18 @@ def build_select_tracked_target_request(
             "source_model_instance_id": source_model,
         }
     )
+    decline: tuple[DecisionOption, ...] = ()
+    if optional_reselection:
+        if not isinstance(common_payload, dict) or "decline_reselection" in legal_targets:
+            raise GameLifecycleError("Invalid optional replacement options.")
+        common_payload["optional_reselection"] = True
+        decline = (
+            DecisionOption(
+                option_id="decline_reselection",
+                label="Do not select another target",
+                payload=validate_json_value({**common_payload, "decline_reselection": True}),
+            ),
+        )
     return DecisionRequest(
         request_id=(state.next_decision_request_id() if request_id is None else request_id),
         decision_type=SELECT_TRACKED_TARGET_DECISION_TYPE,
@@ -381,8 +404,66 @@ def build_select_tracked_target_request(
                 ),
             )
             for unit_id in legal_targets
-        ),
+        )
+        + decline,
     )
+
+
+def _declined_record(
+    state: GameState, request: DecisionRequest, result: DecisionResult
+) -> TrackedTargetRecord | None:
+    payload = _payload_object(request.payload)
+    choice = _payload_object(result.payload)
+    if "optional_reselection" not in payload:
+        if "decline_reselection" in choice:
+            raise GameLifecycleError("Cannot decline a mandatory target.")
+        return None
+    if (
+        payload["optional_reselection"] is not True
+        or payload.get("replacement") is not True
+        or payload.get("owner_scope") != "this_model"
+        or payload.get("target_allegiance") != "enemy"
+    ):
+        raise GameLifecycleError("Invalid optional replacement context.")
+    _payload_string(payload, key="destroyed_trigger_event_id")
+    expired_id = _payload_string(payload, key="expired_tracked_target_record_id")
+    expired = next((r for r in state.tracked_target_records if r.record_id == expired_id), None)
+    if (
+        expired is None
+        or expired.active
+        or expired.owner_player_id != result.actor_id
+        or expired.source_rule_id != payload.get("source_rule_id")
+        or expired.source_ability_id != payload.get("source_ability_id")
+        or expired.source_unit_instance_id != payload.get("source_unit_instance_id")
+        or expired.source_model_instance_id != payload.get("source_model_instance_id")
+        or expired.owner_scope.value != payload.get("owner_scope")
+        or expired.role.value != payload.get("tracked_target_role")
+        or state.active_tracked_target_for(
+            source_rule_id=expired.source_rule_id,
+            source_unit_instance_id=expired.source_unit_instance_id,
+            source_model_instance_id=expired.source_model_instance_id,
+            owner_scope=expired.owner_scope,
+            role=expired.role,
+        )
+        is not None
+    ):
+        raise GameLifecycleError("Optional replacement expired mark drift.")
+    legal = _legal_target_unit_ids(
+        state=state, owner_player_id=expired.owner_player_id, target_allegiance="enemy"
+    )
+    if (
+        not legal
+        or list(legal) != payload.get("legal_target_unit_ids")
+        or tuple(option.option_id for option in request.options) != (*legal, "decline_reselection")
+    ):
+        raise GameLifecycleError("Optional replacement options drift.")
+    if result.selected_option_id == "decline_reselection":
+        if choice != {**payload, "decline_reselection": True}:
+            raise GameLifecycleError("Invalid replacement decline.")
+        return expired
+    if choice != {**payload, "target_unit_instance_id": result.selected_option_id}:
+        raise GameLifecycleError("Optional replacement selection drift.")
+    return None
 
 
 def apply_select_tracked_target_decision(
@@ -409,6 +490,10 @@ def apply_select_tracked_target_decision(
     if result_payload.get("submission_kind") != SELECT_TRACKED_TARGET_DECISION_TYPE:
         raise GameLifecycleError("Tracked target submission_kind drift.")
     _assert_payload_context_matches(request_payload=request_payload, result_payload=result_payload)
+    # A decline acknowledges the existing expiry. The decision record is the receipt.
+    declined = _declined_record(state, request, result)
+    if declined is not None:
+        return declined
     target_unit_id = _validate_identifier(
         "target_unit_instance_id",
         result_payload.get("target_unit_instance_id"),
@@ -536,6 +621,8 @@ def invalid_select_tracked_target_status(
                 request_payload=request_payload,
                 result_payload=result_payload,
             )
+            if _declined_record(state, request, result) is not None:
+                return None
             target_unit_id = _validate_identifier(
                 "target_unit_instance_id",
                 result_payload.get("target_unit_instance_id"),
@@ -744,6 +831,7 @@ def _assert_payload_context_matches(
         "target_allegiance",
         "target_scope",
         "replacement",
+        "optional_reselection",
         "legal_target_unit_ids",
         "source_unit_instance_id",
         "source_model_instance_id",

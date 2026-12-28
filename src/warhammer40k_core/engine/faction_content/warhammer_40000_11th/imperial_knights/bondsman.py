@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.datasheet import DatasheetAbilityDescriptor
@@ -17,6 +17,7 @@ from warhammer40k_core.engine.command_phase_start_candidates import command_army
 from warhammer40k_core.engine.command_phase_start_hooks import (
     SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE,
     CommandPhaseStartEffectContext,
+    CommandPhaseStartHookBinding,
     CommandPhaseStartRequestContext,
     CommandPhaseStartResultContext,
 )
@@ -25,7 +26,12 @@ from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_rule_states import FactionRuleState
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, SetupStep
+from warhammer40k_core.engine.runtime_modifiers import (
+    AttackRerollPermissionBinding,
+    AttackRerollPermissionContext,
+)
 from warhammer40k_core.engine.sequencing import SequencingRequirement
+from warhammer40k_core.engine.source_backed_rerolls import SourceBackedRerollPermissionContext
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 
@@ -464,10 +470,18 @@ def _bondsman_effect(
     application_state: FactionRuleState,
 ) -> PersistingEffect:
     expiration_battle_round = _next_own_turn_battle_round(context.state)
-    expiration = EffectExpiration.start_turn(
-        battle_round=expiration_battle_round,
-        player_id=player_id,
-    )
+    # The December grant lasts through turn-start effects before the Command phase.
+    if application.ability.source_id == _MENTOR_SOURCE:
+        expiration = EffectExpiration.start_phase(
+            battle_round=expiration_battle_round,
+            player_id=player_id,
+            phase=BattlePhaseKind.COMMAND,
+        )
+    else:
+        expiration = EffectExpiration.start_turn(
+            battle_round=expiration_battle_round,
+            player_id=player_id,
+        )
     return PersistingEffect(
         effect_id=(
             f"imperial-knights:bondsman:effect:{context.state.game_id}:"
@@ -832,3 +846,87 @@ def bondsman_sequencing_candidates(
         hook_id=BONDSMAN_HOOK_ID,
         requirement=SequencingRequirement.OPTIONAL,
     )
+
+
+# The recipient borrows only the Wound permission against the granting model's
+# current quarry. Never copy a mark onto another unit at Command selection.
+_MENTOR_ID = "85fc3d32db6ead0ddc15b113ee2b68235a2fe92e807c53eb542fc9d57299e36f"
+_MENTOR_SOURCE = "40k-app:v1008:" + _MENTOR_ID
+_EXEMPLAR_SOURCE = "40k-app:v1008:9388fb06bb6926aa13a420d30b9cea4193d5daf009a0feadef6a1f834f46dccf"
+
+
+def _mentor_permission(
+    context: AttackRerollPermissionContext,
+) -> SourceBackedRerollPermissionContext | None:
+    from warhammer40k_core.engine.tracked_targets import (
+        tracked_target_reroll_permission_contexts_for_unit,
+    )
+
+    model_id = context.attacker_model_instance_id
+    if (
+        model_id is None
+        or context.roll_type != "attack_sequence.wound"
+        or context.timing_window != context.roll_type
+        or context.source_phase not in (BattlePhase.SHOOTING, BattlePhase.FIGHT)
+    ):
+        return None
+    if _imperial_knights_army_for_player(context.state, player_id=context.player_id) is None:
+        return None
+    effect = _active_bondsman_effect_for_model(context.state, model_instance_id=model_id)
+    if effect is None:
+        return None
+    payload = _bondsman_payload_object(effect.effect_payload)
+    if (
+        _bondsman_payload_string(payload, key="bondsman_ability_source_id") != _MENTOR_SOURCE
+        or _bondsman_payload_string(payload, key="bondsman_ability_id") != _MENTOR_ID
+        or _bondsman_payload_string(payload, key="target_armiger_unit_instance_id")
+        != context.attacking_unit_instance_id
+        or _bondsman_payload_string(payload, key="player_id") != context.player_id
+    ):
+        return None
+    grantor = _bondsman_payload_string(payload, key="source_bondsman_model_instance_id")
+    source_unit = _bondsman_payload_string(payload, key="source_bondsman_unit_instance_id")
+    for inherited in tracked_target_reroll_permission_contexts_for_unit(
+        state=context.state,
+        player_id=context.player_id,
+        unit_instance_id=source_unit,
+        model_instance_id=grantor,
+        roll_type=context.roll_type,
+        timing_window=context.timing_window,
+        attack_kind="melee" if context.source_phase is BattlePhase.FIGHT else "ranged",
+        target_unit_instance_id=context.target_unit_instance_id,
+    ):
+        mark = inherited.source_payload
+        if (
+            mark["source_rule_id"] == _EXEMPLAR_SOURCE
+            and mark["source_model_instance_id"] == grantor
+            and mark["source_unit_instance_id"] == source_unit
+            and mark["tracked_target_role"] == "quarry"
+        ):
+            return SourceBackedRerollPermissionContext(
+                permission=replace(inherited.permission, source_id=_MENTOR_SOURCE),
+                source_payload={
+                    "source_rule_id": _MENTOR_SOURCE,
+                    "source_model_instance_id": grantor,
+                    "source_unit_instance_id": source_unit,
+                    "attacker_model_instance_id": model_id,
+                    "bondsman_effect_id": effect.effect_id,
+                    "tracked_target_record_id": mark["tracked_target_record_id"],
+                    "target_unit_instance_id": context.target_unit_instance_id,
+                },
+            )
+    return None
+
+
+BONDSMAN_COMMAND = CommandPhaseStartHookBinding(
+    hook_id=BONDSMAN_HOOK_ID,
+    source_id=BONDSMAN_SOURCE_RULE_ID,
+    request_handler=bondsman_request,
+    candidate_handler=bondsman_sequencing_candidates,
+    result_handler=apply_bondsman_result,
+)
+MENTOR_REROLL = AttackRerollPermissionBinding(
+    modifier_id=BONDSMAN_HOOK_ID + ":quarry-wound",
+    source_id=_MENTOR_SOURCE,
+    handler=_mentor_permission,
+)

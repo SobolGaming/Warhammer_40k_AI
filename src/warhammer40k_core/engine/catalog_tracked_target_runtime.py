@@ -278,6 +278,7 @@ class CatalogTrackedTargetRuntime:
                     not isinstance(option.payload, dict) for option in template.options
                 ):
                     raise GameLifecycleError("Tracked reselection requires object payloads.")
+                optional = template.payload.get("optional_reselection") is True
                 template = replace(
                     template,
                     payload={**template.payload, **source_context},
@@ -297,7 +298,11 @@ class CatalogTrackedTargetRuntime:
                         template=template,
                         participant_id=f"tracked-target-reselection:{context.model_destroyed_event_id}:{record.record_id}",
                         source_rule_id=record.source_rule_id,
-                        requirement=SequencingRequirement.MANDATORY,
+                        requirement=(
+                            SequencingRequirement.OPTIONAL
+                            if optional
+                            else SequencingRequirement.MANDATORY
+                        ),
                         next_request_id=context.state.next_decision_request_id,
                     )
                 )
@@ -436,6 +441,8 @@ def _tracked_target_start_battle_selection_requests(
         for unit in sorted(army.units, key=lambda item: item.unit_instance_id):
             current_model_ids = unit.own_model_ids()
             for record in index.all_records():
+                if record.definition.handler_id != GENERIC_RULE_IR_ABILITY_HANDLER_ID:
+                    continue
                 if not catalog_rule_record_source_matches_unit(
                     record=record,
                     unit=unit,
@@ -539,7 +546,8 @@ def _tracked_target_reselection_request(
             continue
         for record in index.records_for(TimingTriggerKind.AFTER_UNIT_DESTROYED):
             if (
-                record.definition.source_id != expired_record.source_rule_id
+                record.definition.handler_id != GENERIC_RULE_IR_ABILITY_HANDLER_ID
+                or record.definition.source_id != expired_record.source_rule_id
                 or record.definition.ability_id != expired_record.source_ability_id
             ):
                 continue
@@ -636,7 +644,11 @@ def _build_request_from_effect(
     )
     if not supported_attack_roll_pairs:
         return None
+    optional = parameters.get("optional_reselection", False)
+    if type(optional) is not bool:
+        raise GameLifecycleError("Invalid optional tracked-target reselection.")
     return build_select_tracked_target_request(
+        optional_reselection=optional,
         state=context.state,
         include_resolved=(
             isinstance(context, StartBattleRequestContext) and context.include_resolved
@@ -685,7 +697,10 @@ def _supported_attack_roll_pairs_for_selection_effect(
     tracked_role = selection_parameters.get("tracked_target_role")
     supported: set[tuple[str, str]] = set()
     for related_record in related_records:
-        if related_record.definition.source_id != record.definition.source_id:
+        if (
+            related_record.definition.handler_id != GENERIC_RULE_IR_ABILITY_HANDLER_ID
+            or related_record.definition.source_id != record.definition.source_id
+        ):
             continue
         for clause in catalog_rule_clauses_from_record(related_record):
             if not _clause_matches_tracked_target_reference(

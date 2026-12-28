@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:4cf06a0aa748abb56c7b4465422ade4446a21736b3888fa1bb18c7494bacbccd",
-  "fingerprint": "4cf06a0aa748abb56c7b4465422ade4446a21736b3888fa1bb18c7494bacbccd",
-  "resource_count": 3617,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:8d2b570e9367f25c4eadc7d6ae2a27603bacc2787dbb5197432ae44c9c8d6483",
+  "fingerprint": "8d2b570e9367f25c4eadc7d6ae2a27603bacc2787dbb5197432ae44c9c8d6483",
+  "resource_count": 3622,
   "resources": [
     {
       "byte_length": 113,
@@ -1260,9 +1260,9 @@
       "sha256": "d286c4a2c176fbc13b3a184d998a08610dbe37c5ca164f4c748d570fc558fa69"
     },
     {
-      "byte_length": 21235,
+      "byte_length": 21660,
       "path": "warhammer40k_core/engine/attack_sequence_dispatch.py",
-      "sha256": "d5745eab53b78b45b5ada605439668ac486d22e546fa6a026b77629b244fe8ef"
+      "sha256": "0b5e7031fb034bf6fa4fc94d5e73bafd07144f335561b4fc7f54d60c16842c45"
     },
     {
       "byte_length": 25805,
@@ -2100,14 +2100,14 @@
       "sha256": "9b388a1ee65b81b977725d04cf3b84691b8c6db071e0c654d23d0081b7379ebe"
     },
     {
-      "byte_length": 33453,
+      "byte_length": 34225,
       "path": "warhammer40k_core/engine/catalog_tracked_target_runtime.py",
-      "sha256": "2fa3981320ac10b137001763d0a279c46f311974f96aae2e19320ea705ef94bb"
+      "sha256": "24377e5897577568e20dcd4e7a45584e5e1a9a232a8bedd2e9d65642a8ac32ba"
     },
     {
-      "byte_length": 2544,
+      "byte_length": 2818,
       "path": "warhammer40k_core/engine/catalog_tracked_target_selection_descriptors.py",
-      "sha256": "eebb4a60cac1c4d8cde8edf3a4318824f3d438dc54eb39cb651995b963eb561d"
+      "sha256": "8913463a25e5c520eeadf5f70fe089bea20e6820a3de241143512150e1940833"
     },
     {
       "byte_length": 12259,
@@ -7345,6 +7345,11 @@
       "sha256": "ce2421b8151266c44cceb8df8154009eb6d0abc072fe6f6d77056ca2f4784525"
     },
     {
+      "byte_length": 3118,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/fateful_charge_v1008.py",
+      "sha256": "599df0d0149c7d798fe8d7964f1a34d50d7cdb33fbcfab7d96cf2cb2a3675d47"
+    },
+    {
       "byte_length": 15811,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/generated_manifest.py",
       "sha256": "31805f0491fbcba4278345ea57d63e02014a766bb8f74800386d8041e9d06342"
@@ -7995,14 +8000,14 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 58737,
+      "byte_length": 58389,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/imperial_knights/army_rule.py",
-      "sha256": "657385241323bbd26cea1f9a41f9b54bf54a121c96981dd6f9bc09390a950ffe"
+      "sha256": "9515789b800e9cb644b2b4bd3f10870f02610a63e0ea8d763392b2ec1b221e18"
     },
     {
-      "byte_length": 34145,
+      "byte_length": 38461,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/imperial_knights/bondsman.py",
-      "sha256": "0294cf94841fa9e3a03f3ffb1eff1139a00716b41f0b535e9373ee8e66c906cd"
+      "sha256": "225a89e288488261eef76aeab177287b9de4f7f0149640ffedc8cfdbf7485b27"
     },
     {
       "byte_length": 172,
@@ -8220,9 +8225,9 @@
       "sha256": "e10f7e36663e27e11fb2f3fefeaa93324185cb26047adddcc0a428de4c07f63b"
     },
     {
-      "byte_length": 7501,
+      "byte_length": 7622,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/index.py",
-      "sha256": "d332e3cbe39a89fbcf87f9bde425db7d554a0af3ec943d9f00eb3ca90a72b20b"
+      "sha256": "1f8a49f1256d3ef327b524a1387d585ae3834b18b0bf13b812529ff22d7b4824"
     },
     {
       "byte_length": 172,
@@ -8230,9 +8235,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 22328,
+      "byte_length": 22518,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/leagues_of_votann/army_rule.py",
-      "sha256": "3817cd33ee2c9c34ef97f0085ef18542829c68bb1a8d3bdae7bdf0ad8c726247"
+      "sha256": "d3241dcd5fb1d50c1c61c3af237f0af88ec530eab28b9f7cb6b7f9bf114ea6e3"
     },
     {
       "byte_length": 172,
@@ -8488,6 +8493,11 @@
       "byte_length": 898,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/leagues_of_votann/detachments/persecution_prospect/stratagems.py",
       "sha256": "10b267419082e8948544aa1c6251c6496b10c591b199ffdfd86702fc8739004d"
+    },
+    {
+      "byte_length": 4372,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/leagues_of_votann/geomantic_hunters.py",
+      "sha256": "d8054240da11b3f86d015bfd816509252155869fc7f7b5a2f24b6fcd427952a1"
     },
     {
       "byte_length": 677,
@@ -12690,9 +12700,9 @@
       "sha256": "4247533bc629631f9fb1b3ae78aed3136944edb2c8be16e2e0967bc7261fcfd9"
     },
     {
-      "byte_length": 40948,
+      "byte_length": 41078,
       "path": "warhammer40k_core/engine/phases/shooting_unit_selection.py",
-      "sha256": "ab07360e4135bf317679e82489f3e4b59dedcac84645649af15f694a30376322"
+      "sha256": "0c159d3b44a0a3896a8809ed8f0a872a56dbdd019cff433ebe4294df90a32f6b"
     },
     {
       "byte_length": 28302,
@@ -14035,9 +14045,9 @@
       "sha256": "afc81700ddde7a3ecd9cb1e4a75f1f3ef10145ea94bdb45d4f867b1464f717da"
     },
     {
-      "byte_length": 15816,
+      "byte_length": 16946,
       "path": "warhammer40k_core/engine/shooting_unit_selected_hooks.py",
-      "sha256": "869cb407c5004e404985628938b3ff88d14c2f0fe077fc2e888b2e890870491b"
+      "sha256": "202b1075668f3004d2187cb135a70130ee37e72da56eeeffb713e59b735bb321"
     },
     {
       "byte_length": 18348,
@@ -14330,9 +14340,9 @@
       "sha256": "91acd721fbf6277d6f2e16105c114d60dc168c753e7640cd9f40f5fb2d9dffa2"
     },
     {
-      "byte_length": 6449,
+      "byte_length": 6845,
       "path": "warhammer40k_core/engine/target_replacement_dispatch.py",
-      "sha256": "40490044d71caa2ba749feb1f395eae352f467555682391d0c2a501b434add50"
+      "sha256": "790ab5e94f6d30be8de9a6e990611c75641680d6124e319e53c854f65371e8b4"
     },
     {
       "byte_length": 11572,
@@ -14410,9 +14420,9 @@
       "sha256": "f33ee72e718f792b202f4301a8bfc5649febdb6b638d379d0ccb4207075e07ee"
     },
     {
-      "byte_length": 40482,
+      "byte_length": 44524,
       "path": "warhammer40k_core/engine/tracked_targets.py",
-      "sha256": "c2d2f762dc997da1a95951d34067b55a5fbe21241daf43de8580f17a70107081"
+      "sha256": "62cacfef2fb9b75a131ec24f4cd98c2d169e502f630bf09e579bd684e3d2fd7a"
     },
     {
       "byte_length": 2376,
@@ -16635,6 +16645,11 @@
       "sha256": "380214bd63fe7c66d727a399e8864966fcca622fa516d4d337a9fcca4c62f89e"
     },
     {
+      "byte_length": 2772,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/fateful-performance-charge.json",
+      "sha256": "bc8c9056ff7d61739226592d64b032999612f1cb0713973f9821c54fd869b1f0"
+    },
+    {
       "byte_length": 2190,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/foot-warlock-overlay.json",
       "sha256": "b781b6af1633851b4021ef74dfae29b4facb7835490ba961a41694506e2b841a"
@@ -17133,6 +17148,11 @@
       "byte_length": 6492,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_world_eaters_transport_and_possessed_coverage.py",
       "sha256": "31fd14a287edb920855b09e91e471ba8e76f0684b3dc2acd0431f36a0ae779c5"
+    },
+    {
+      "byte_length": 1045,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/fateful_charge.py",
+      "sha256": "f810a50264d42ce7b2bc460caefcbb9a7a8291230e4ec1762a4ff7f05b6164cb"
     },
     {
       "byte_length": 9080,
@@ -17938,6 +17958,11 @@
       "byte_length": 254,
       "path": "warhammer40k_core/rules/timing.py",
       "sha256": "349f6121fe864ccdf639c42358b5761cb1995b926a11ad4b46c2f60ba92e1ecb"
+    },
+    {
+      "byte_length": 9735,
+      "path": "warhammer40k_core/rules/tracked_attack_reroll_source.py",
+      "sha256": "f128022c2c1327a9befaa1d50d48ea3b37ede3ccf494844c96d3a935fc93863c"
     },
     {
       "byte_length": 932,

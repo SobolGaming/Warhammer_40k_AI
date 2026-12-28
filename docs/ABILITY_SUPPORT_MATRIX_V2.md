@@ -360,6 +360,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `40k-app-v1008:emperors-children:peerless-bladesmen:exquisite-swordsmanship:Sustained Hits` | Sustained hits |
 | `40k-app-v1008:emperors-children:peerless-bladesmen:faultless-opportunist` | Faultless Opportunist |
 | `40k-app-v1008:emperors-children:peerless-bladesmen:rise-to-the-challenge` | Rise To The Challenge |
+| `40k-app:v1008:5c012224b6d07c01bda5d9f2b99aa4e72df83c281f557e3d70e8f1159bcb9cc6:select` | Select |
 | `40k.app:1008:world-eaters:cult-of-blood:bloodthirsty-horde` | Bloodthirsty Horde |
 | `40k.app:1008:world-eaters:cult-of-blood:bloody-vengeance` | Bloody Vengeance |
 | `40k.app:1008:world-eaters:cult-of-blood:brazen-form:bearer` | Brazen Form |

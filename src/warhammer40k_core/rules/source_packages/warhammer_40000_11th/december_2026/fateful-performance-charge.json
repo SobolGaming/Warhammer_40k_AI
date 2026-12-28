@@ -1,0 +1,85 @@
+{
+  "detachment_id": "fateful-performance",
+  "enhancement_id": "a-foot-in-the-future",
+  "faction_id": "aeldari",
+  "occurrences": {
+    "1b1f121c5c2474bafd2b0e94bcd14f88847ef182f62fe8db3837fd7c3eef3b1d": [
+      "harlequins/detachments/fateful-performance",
+      35,
+      44,
+      "a06080ef645801ebc900f16a863e2f1d27dc8bad3de3a7af88cdaf47f99d6186",
+      "enhancement_no_effect_reference"
+    ],
+    "372286ccbc9300434d5d0ba29575e59fe2a6e075a613c004ef18cb4a073b5711": [
+      "aeldari/detachments/fateful-performance",
+      35,
+      44,
+      "a06080ef645801ebc900f16a863e2f1d27dc8bad3de3a7af88cdaf47f99d6186",
+      "enhancement_no_effect_reference"
+    ],
+    "db51821f2e5a8f7f097c928f148a68662315d4ae7fbb7c351f46077c9a7587c3": [
+      "ynnari/detachments/fateful-performance",
+      35,
+      44,
+      "a06080ef645801ebc900f16a863e2f1d27dc8bad3de3a7af88cdaf47f99d6186",
+      "enhancement_no_effect_reference"
+    ]
+  },
+  "points": 15,
+  "price": "gw-11e-mfm-2026-12:faction:aeldari:detachment:fateful-performance:enhancement:a-foot-in-the-future",
+  "required_keywords": [
+    "TROUPE MASTER"
+  ],
+  "rule_ir": {
+    "clauses": [
+      {
+        "clause_id": "40k-app:v1008:372286ccbc9300434d5d0ba29575e59fe2a6e075a613c004ef18cb4a073b5711:clause:001",
+        "conditions": [],
+        "diagnostics": [],
+        "duration": null,
+        "effects": [
+          {
+            "kind": "reroll_permission",
+            "parameters": [
+              {
+                "key": "roll_type",
+                "value": "charge"
+              }
+            ],
+            "source_span": {
+              "end": 34,
+              "start": 10,
+              "text": "can re-roll charge rolls"
+            }
+          }
+        ],
+        "source_span": {
+          "end": 35,
+          "start": 0,
+          "text": "This unit can re-roll charge rolls."
+        },
+        "target": {
+          "kind": "this_unit",
+          "parameters": [],
+          "source_span": {
+            "end": 9,
+            "start": 0,
+            "text": "This unit"
+          }
+        },
+        "template_id": "phase17c:reroll-permission",
+        "trigger": null,
+        "unsupported_reason": null
+      }
+    ],
+    "diagnostics": [],
+    "ir_hash": "b0bc8c5ed8134b277d23b3e0b2c4849ca3b0c409e77bcf0698198a191a571567",
+    "normalized_text": "This unit can re-roll charge rolls.",
+    "parser_version": "phase17c-rule-parser-v4",
+    "rule_id": "40k-app:v1008:372286ccbc9300434d5d0ba29575e59fe2a6e075a613c004ef18cb4a073b5711",
+    "schema_version": "phase17c-rule-ir-v1",
+    "source_id": "40k-app:v1008:372286ccbc9300434d5d0ba29575e59fe2a6e075a613c004ef18cb4a073b5711"
+  },
+  "schema": 1,
+  "source": "40k-app:v1008:372286ccbc9300434d5d0ba29575e59fe2a6e075a613c004ef18cb4a073b5711"
+}

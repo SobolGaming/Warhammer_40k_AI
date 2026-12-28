@@ -47,13 +47,19 @@ def tracked_target_selection_descriptor_for_clause(
     ):
         return None
     effect = clause.effects[0]
+    owner = parameter_payload(effect.parameters).get("tracked_target_owner")
+    if owner not in ("this_unit", "this_model"):
+        return None
+    role = parameter_payload(effect.parameters).get("tracked_target_role")
+    if role not in ("prey", "quarry"):
+        return None
     if (
         parameter_payload(clause.trigger.parameters)
         != {
             "edge": "start",
             "owner": "controlling_player",
             "phase": "battle",
-            "subject": "this_unit",
+            "subject": owner,
             "timing_window": "start_battle",
         }
         or effect.kind is not RuleEffectKind.SELECT_TRACKED_TARGET
@@ -64,14 +70,14 @@ def tracked_target_selection_descriptor_for_clause(
             "target_allegiance": "enemy",
             "target_lifecycle": "until_destroyed",
             "target_scope": "enemy_unit",
-            "tracked_target_owner": "this_unit",
-            "tracked_target_role": "prey",
+            "tracked_target_owner": owner,
+            "tracked_target_role": role,
         }
     ):
         return None
     return CatalogTrackedTargetSelectionDescriptor(
-        owner_scope=TrackedTargetOwnerScope.THIS_UNIT,
-        role=TrackedTargetRole.PREY,
+        owner_scope=TrackedTargetOwnerScope(str(owner)),
+        role=TrackedTargetRole(str(role)),
         target_allegiance="enemy",
         target_scope="enemy_unit",
         replacement=False,

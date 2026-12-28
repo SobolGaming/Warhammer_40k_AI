@@ -691,7 +691,11 @@ def _record_shooting_unit_selected_grant_effects(
             target_unit_instance_ids=(selection.unit_instance_id,),
             started_battle_round=state.battle_round,
             started_phase=BattlePhaseKind.SHOOTING,
-            expiration=EffectExpiration.end_battle_round(battle_round=state.battle_round),
+            expiration=(
+                EffectExpiration.end_of_battle()
+                if grant.records_battle_use
+                else EffectExpiration.end_battle_round(battle_round=state.battle_round)
+            ),
             effect_payload=faction_resource_result_enriched_payload(
                 effect_payload=grant.decision_effect_payload,
                 result=resource_spend_result,
