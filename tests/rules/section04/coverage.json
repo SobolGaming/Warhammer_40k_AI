@@ -2455,8 +2455,14 @@
                 "assert request.actor_id == 'owner'",
                 "assert 'target:enemy:other' in {o.option_id for o in request.options}",
                 "assert payload['replacement_target_ids'] == (['enemy:other'] if replace_target else None)",
+                "assert payload['forgone_pool_indices'] == ([] if replace_target else payload['pool_indices'])",
                 "assert state.shooting_phase_state is not None",
-                "assert unit.unit_instance_id in state.shooting_phase_state.shot_unit_ids"
+                "assert state.shooting_phase_state is not None",
+                "assert unit.unit_instance_id in state.shooting_phase_state.shot_unit_ids",
+                "assert isinstance(completion.payload, dict)",
+                "assert completion.payload['model_instance_ids'] == list(unit.own_model_ids())",
+                "assert unit.unit_instance_id not in state.shooting_phase_state.shot_unit_ids",
+                "assert not any((e.event_type == MODELS_ATTACKED_EVENT_TYPE for e in events))"
               ]
             }
           ],
