@@ -1,0 +1,89 @@
+{
+  "artifacts": {
+    "order.csv": {
+      "bytes": 28843,
+      "original_bytes": 28889,
+      "original_sha256": "57e0bc9882108100e28822785fe3ad614dec06491b8fb22319cc04383b7ae698",
+      "sha256": "ea780c3a57865f078f842effb3d821707469b2e3ff75566a39c39fea5f00dd61"
+    },
+    "packages.json": {
+      "bytes": 5974337,
+      "sha256": "2d11173fd18057f01de1a982014468d02f0469ae2d6528787d1a339a09fa3b24"
+    },
+    "views.csv": {
+      "bytes": 14148,
+      "original_bytes": 14190,
+      "original_sha256": "7869c2991e059153294505320936ac6cdd066153b444bb123d4072eb3bbde67e",
+      "sha256": "771587f061538de71b86b2338a4acc801eb972506c07075638acbf8b296c2ebb"
+    }
+  },
+  "counts": {
+    "certified_completions": 0,
+    "held_groups": 4,
+    "held_prerequisite_rows": 2,
+    "hold_categories": 3,
+    "implementation_candidate_rows": 1819,
+    "proposed_packages": 42,
+    "scheduled_groups": 441,
+    "scheduled_owner_rows": 14378,
+    "unranked_rows": 38,
+    "views": 41
+  },
+  "current_schedule": "packages.json",
+  "direct_writer_dependencies": [
+    [
+      "P11",
+      "P13",
+      "src/warhammer40k_core/engine/shooting_targets.py"
+    ],
+    [
+      "P08",
+      "P17",
+      "src/warhammer40k_core/engine/attack_sequence_destruction_boundary.py"
+    ],
+    [
+      "P08",
+      "P27",
+      "src/warhammer40k_core/engine/faction_rule_execution.py"
+    ],
+    [
+      "P27",
+      "P35",
+      "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/orks/army_rule.py"
+    ],
+    [
+      "P35",
+      "P39",
+      "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/orks/army_rule.py"
+    ]
+  ],
+  "export_normalization": "packages.json is byte-identical to the reviewed original. CSVs retain the UTF-8 signature and replace CRLF with LF. The board and private archive remain external.",
+  "history": {
+    "directory": "../roadmap_v1",
+    "git_tree": "f114fcd8ba9963879f316888bf2965489d3d5c4c",
+    "manifest_sha256": "f8e9d99251d0a326685a6bc482b065e866618da77994dd8226053d036361bd4a",
+    "original_ranks": 74
+  },
+  "index": "README.md",
+  "prior_schedule_sha256": "ff61863d06f9a92090a5a36a9a668317e2e0bee61cf3a40ae6ec74c629814c53",
+  "provenance": {
+    "board_sha256": "0c489b8dfb361aa694d36016065a4f19b1f7b56bcdc9861ee7790f66b0d75826",
+    "private_review_archive_sha256": "8f3b5debd9be2212c3f45f43b44ac60db70755400c8912e955c5aa16b3d4674a",
+    "reproduction": "Exact original machine-readable exports. Regeneration requires retained private R3 and R4 inputs and generator scripts. The standalone HTML is retained separately. No regeneration from the repository alone is claimed."
+  },
+  "schema": "december-v1008-scheduling-index-r41",
+  "scope": "R4.1 supersedes the release ordering of roadmap_v1. Preserve its 74 historical batch IDs and all original source and evidence records. Use packages[package].prior for the mapping.",
+  "source": {
+    "combat": "dd2a2ae3be5724a3eeb9789ef63412316d2291558d8b71a24e78ab2620e4301c",
+    "event_companion": "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c",
+    "main_at_inventory": "a42ea580287f99d7bc7d3c6b79f182f63430db23",
+    "operation_map": "cad6d8af835681b91edf09c323c08e028d72fe00c08b3ebba75b00c9bde466e4",
+    "r3": "30f21464a2ee494e2f155f6232db9cc51963d8185adc6bb25e13660c2124dd08",
+    "reference": "ab656b3b319e5ed6bdbf84c2d9b6d3f65a0e2ac8",
+    "source_tree": "a17324c2e96e64a78fee9960e300cc268ba917c2"
+  },
+  "status": "Historical inventory and proposed dependency order. Original release sequencing notes, candidate tests, cost estimates and provider links reflect the inventory date. Recheck actual merged changes and prerequisites before implementation. No support or qualification credit.",
+  "status_policy": "The status file governs delivery. Superseded roadmap_v1 preserves source and evidence history. Historical policy references and release notes in packages.json do not set current gates.",
+  "status_source": "status.json",
+  "supersedes": "../roadmap_v1"
+}

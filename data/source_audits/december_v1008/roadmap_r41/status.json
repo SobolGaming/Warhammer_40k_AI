@@ -1,0 +1,853 @@
+{
+  "as_of_main": "8d5a6121c6cb6ff67b4bc838da7d70504572dd85",
+  "completion_rule": "Every assigned group must have linked merged PR coverage and verified evidence. Record those PRs, the full group set and verification references in completion. Resolve all blockers first.",
+  "context_only": {
+    "900": "Original 74-batch evidence index",
+    "903": "Contract source reuse with no package completion claim"
+  },
+  "packages": {
+    "P01": {
+      "blockers": [
+        "Final integration and independent verification of the complete package remain open."
+      ],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/rules/section15/test_december_target_profile.py"
+          ],
+          "pr": 901,
+          "scope": "December price and profile bindings for the tested stock subset.",
+          "verified_groups": []
+        },
+        {
+          "paths": [
+            "tests/factions/chaos_space_marines/unit/test_command_target_hits.py"
+          ],
+          "pr": 905,
+          "scope": "Cultist Firebrand points and Command target fixtures.",
+          "verified_groups": []
+        },
+        {
+          "projection": {
+            "authority": "Owner ruling of 2026-12-28 applies only to legal intermediate unit sizes within the selected occurrence bracket.",
+            "candidate": "7bf7b1092e99b768b7a1ffa3a4bd02b38950e9b2",
+            "linked_only": 1,
+            "price_origins_sha256": "f48e890b2ab7af84dcce6aa91fe1f9778f175959c4f3e91dbec6c59e899551f4",
+            "primary": 807,
+            "routes_by_group": {
+              "1": 608,
+              "13": 12,
+              "5": 19,
+              "8": 107,
+              "9": 62
+            },
+            "starting_strength_sha256": "ee1eb4e0a0c1afb4ad9282d6074b71416242d57beb0209874e5c392921123807"
+          },
+          "scope": "Private price projection covers 808 routes across groups 1, 5, 8, 9 and 13. Of these, 807 have a direct price record and Sir Hekhtur is linked to Canis Rex. The owner-approved next printed size within each copy bracket passed 50 intermediate cases and 34 rejection controls. Full roster and equipment coverage remains unverified.",
+          "sha256": "497ff73e3b77960d78af55e1deefb15ef1db31c84822a949082f2c4d28770e49",
+          "status": "private-tested"
+        }
+      ],
+      "name": "Roster projection and legal stock controls",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P02": {
+      "blockers": [
+        "Mixed crew geometry and Boyz variant authority remain open."
+      ],
+      "completion": null,
+      "delivery": "private-only",
+      "evidence": [
+        {
+          "scope": "Private Neophyte allocation and deployment replay.",
+          "sha256": "054bfead628a6ffd229e1043ddfcfbaf6fb7b959807190b29784ed5f18ecdbae",
+          "status": "private-tested"
+        }
+      ],
+      "name": "Factory geometry after physical allocation",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "started"
+    },
+    "P03": {
+      "blockers": [
+        "Variant contours and unverified component shapes still need evidence."
+      ],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/rules/test_stock_hull.py",
+            "tests/factions/chaos_daemons/unit/test_december_geometry.py"
+          ],
+          "pr": 901,
+          "scope": "Fitted hull and raised-part geometry checks for selected profiles.",
+          "verified_groups": []
+        }
+      ],
+      "name": "FRAME footprints and fitted kit variants",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P04": {
+      "blockers": [
+        "Independent Guardian crew identity and placement remain open."
+      ],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/rules/section03/test_coherency.py"
+          ],
+          "pr": 901,
+          "scope": "One physical pair must satisfy both FRAME coherency limits.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Multi-body placement and pose authority",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P05": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/rules/test_collective_wargear_v1008.py",
+            "tests/factions/chaos_daemons/unit/test_legionary_specials_v1008.py"
+          ],
+          "pr": 901,
+          "scope": "Collective exchange, special weapon limits and bearer checks.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Loadout quotas and bearer ownership",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P06": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/aeldari/integration/test_storm_support_v1008.py",
+            "tests/factions/chaos_daemons/integration/test_horror_leaders_v1008.py"
+          ],
+          "pr": 901,
+          "scope": "Mandatory Support and optional Leader checks, including duplicate exclusions.",
+          "verified_groups": []
+        },
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_formation_offer_v1008.py"
+          ],
+          "pr": 904,
+          "scope": "Formation offers bind the Leader and bodyguard.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Formation, leader and recipient legality",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P07": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_hellflayers_v1008.py",
+            "tests/factions/chaos_daemons/integration/test_tormentbringer_v1008.py"
+          ],
+          "pr": 901,
+          "scope": "Physical bearer, attack group and Frenzy timing.",
+          "verified_groups": []
+        },
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_barrage_handoff_v1008.py"
+          ],
+          "pr": 904,
+          "scope": "Barrage and Fascination ordering.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Daemon candidate reconciliation and bearer timing",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P08": {
+      "blockers": [
+        "Skull Altar placement remains conditional."
+      ],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_blue_split_fight_v1008.py",
+            "tests/factions/chaos_daemons/integration/test_gnarlmaw_escape_v1008.py"
+          ],
+          "pr": 901,
+          "scope": "Horror split placement and Gnarlmaw crossing.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Daemon shadow, fortification and replacement",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P09": {
+      "blockers": [
+        "Eight unlinked candidates include three FRAME routes, Harpooned, doctrine state, mixed Hidden eligibility and weapon identity."
+      ],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/rules/section04/test_leading_attack_rerolls.py"
+          ],
+          "pr": 901,
+          "scope": "Attached sources and conditional attack rerolls.",
+          "verified_groups": []
+        },
+        {
+          "paths": [
+            "tests/rules/section04/test_detachment_keyword_rerolls.py",
+            "tests/factions/chaos_daemons/integration/test_daemonic_invulnerability_v1008.py"
+          ],
+          "pr": 904,
+          "scope": "Selected detachment predicates and permitted faces.",
+          "verified_groups": []
+        },
+        {
+          "paths": [
+            "tests/data/command-targets-v1008.json",
+            "tests/factions/chaos_space_marines/unit/test_command_target_hits.py"
+          ],
+          "pr": 905,
+          "scope": "Group 185 covers Command target Hit rerolls and physical attacker eligibility for Renegade Warband and Veterans of the Long War. These two owner records leave group coverage open.",
+          "verified_groups": [],
+          "verified_owners": {
+            "3e4d628ecb134fcdb0dfa1757c0690de5f7ed617f5a8e962013f11b7af8c3844": {
+              "group": 185,
+              "route": "chaos-space-marines/detachments/veterans-of-the-long-war",
+              "source_sha256": "be3fc3ad1f96dfb87dc2aacb2b7bf106f74a0e232bfc59568640ae4e4f98f8de"
+            },
+            "7475a7a31272d38af742f353e428ad0b51b1ef70849bb0936434424d4f7e707a": {
+              "group": 185,
+              "route": "chaos-space-marines/detachments/renegade-warband",
+              "source_sha256": "12f637ede2cc2d7d869c75b79c7ee7262417e01acad99b11e5208e6b2222363d"
+            }
+          }
+        },
+        {
+          "paths": [
+            "tests/rules/section04/test_tracked_attack_reroll_source.py"
+          ],
+          "pr": 906,
+          "scope": "Physical prey and quarry identity and optional replacement.",
+          "verified_groups": []
+        },
+        {
+          "scope": "Of 688 owners, 394 are prerequisites, 207 verification and 87 implementation candidates. Private replay evidence links 79 of those 87, including negative controls. No package completion credit.",
+          "sha256": "f5074a9bdd3419abcc40a51e9b5fde5f6b1e302ccd36498f1bdd6e86b0a1fec8",
+          "status": "private-tested"
+        }
+      ],
+      "name": "Attack rerolls and allowed faces",
+      "open_prs": [],
+      "owner_counts": {
+        "implementation candidate": 87,
+        "prerequisite": 394,
+        "verification": 207
+      },
+      "public_status": "started",
+      "status": "started"
+    },
+    "P10": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "private-only",
+      "evidence": [
+        {
+          "scope": "Private Contorted Epitome claws witness exercised Devastating Wounds.",
+          "sha256": "171983adae64803792eb0446b85823da928fd84e08094dec155db725bc3df766",
+          "status": "private-tested"
+        }
+      ],
+      "name": "Critical thresholds and hit generation",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "started"
+    },
+    "P11": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_scribes_overwatch_v1008.py"
+          ],
+          "pr": 904,
+          "scope": "Lone Operative range and flying base boundary.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Target filters, precision and visibility",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P12": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Attack profile and bearer grants",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P13": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "private-only",
+      "evidence": [
+        {
+          "scope": "Private Hellflayer and Tormentbringer pistol group and bearer checks.",
+          "sha256": "171983adae64803792eb0446b85823da928fd84e08094dec155db725bc3df766",
+          "status": "private-tested"
+        }
+      ],
+      "name": "Weapon eligibility and firing modes",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "started"
+    },
+    "P14": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_tormentbringer_v1008.py"
+          ],
+          "pr": 901,
+          "scope": "Primary and Extra Attacks aura scope.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Attack counts and variable characteristics",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P15": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/rules/test_leading_fnp.py"
+          ],
+          "pr": 901,
+          "scope": "Damage scope, surviving recipient and attached source checks.",
+          "verified_groups": []
+        },
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_daemonic_invulnerability_v1008.py"
+          ],
+          "pr": 904,
+          "scope": "Invulnerable save reroll eligibility after target selection.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Saves, allocation and damage prevention",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P16": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/rules/section04/test_physical_component_departure.py"
+          ],
+          "pr": 905,
+          "scope": "Physical casualty completion and starting membership for scoring.",
+          "verified_groups": []
+        },
+        {
+          "scope": "Private DAMAGED 6 boundary checks for Battlewagon, Kill Rig, Hunta Rig and Gunwagon.",
+          "sha256": "60098ec4ff40ab3318085b74cca9d6f1c97813db5920e462987ecf8680de91cb",
+          "status": "private-tested"
+        }
+      ],
+      "name": "Destruction, mortal pools and thresholds",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P17": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_syllesske_v1008.py"
+          ],
+          "pr": 898,
+          "scope": "Earlier phase-end return and placement work. Recheck residual requirements.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Recovery, first death and replacement",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P18": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_chariot_ingress_v1008.py"
+          ],
+          "pr": 901,
+          "scope": "Chariot reserve placement and expiry.",
+          "verified_groups": []
+        },
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_december_leader_reserves_v1008.py"
+          ],
+          "pr": 904,
+          "scope": "Attached Deep Strike and Strategic Reserves restrictions.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Setup, deep strike and reserve returns",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P19": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_attached_movement_v1008.py",
+            "tests/factions/chaos_daemons/integration/test_gnarlmaw_escape_v1008.py"
+          ],
+          "pr": 901,
+          "scope": "Attached moves and path-dependent escape checks.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Movement permissions, paths and escape",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P20": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_scribes_overwatch_v1008.py"
+          ],
+          "pr": 904,
+          "scope": "Reactive shooting range prefilter and declaration controls.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Reactive movement and shooting windows",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P21": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/rules/test_companion_slots.py"
+          ],
+          "pr": 901,
+          "scope": "Source-specific passenger slot accounting.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Transport, firing deck and discharge",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P22": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/aeldari/unit/test_fateful_charge.py"
+          ],
+          "pr": 906,
+          "scope": "Selected detachment, bearer and charge reroll checks.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Charges, rerolls and interrupts",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P23": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/chaos_daemons/integration/test_fight_band_v1008.py"
+          ],
+          "pr": 904,
+          "scope": "Engaged formation and Fights First activation.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Fight order and delayed removal",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P24": {
+      "blockers": [
+        "Strategic Commander authority remains open."
+      ],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/emperors_children/integration/test_pageant_discount_history.py"
+          ],
+          "pr": 898,
+          "scope": "Original discount decision and payment history.",
+          "verified_groups": []
+        }
+      ],
+      "name": "CP economy, command grants and limits",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P25": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/emperors_children/integration/test_unholy_fortune_v1008.py"
+          ],
+          "pr": 898,
+          "scope": "Battle-shock blocks the pledge while its bearer is alive.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Leadership, aura and shock expiry",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P26": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Action eligibility and objective retention",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P27": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/rules/section04/test_tracked_attack_reroll_source.py"
+          ],
+          "pr": 906,
+          "scope": "Tracked enemy choice, replacement and expired mark history.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Tracked states, activation and faction interactions",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    },
+    "P28": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Daemon allied pacts and divergent legions",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P29": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Blessings, Thrill Seekers and attack order",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P30": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Dark Pacts and icon ownership",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P31": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Contagions and Cabal thresholds",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P32": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Aeldari tokens and Drukhari expenditure",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P33": {
+      "blockers": [
+        "Command selection, doctrine precedence and expiry need linked evidence."
+      ],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Marine doctrine and chapter inheritance",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P34": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Divergent chapter eligibility and leaders",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P35": {
+      "blockers": [
+        "Stompa Riled Up source conflict remains open."
+      ],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Ork surge and damage thresholds",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P36": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Shield hosts and teleport permissions",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P37": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Faith and allied army slots",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P38": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Orders and Doctrina recipients",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P39": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Super-heavy walkers and Knight bondsman links",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P40": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Synapse, Ambush and replacement",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P41": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "unmapped",
+      "evidence": [],
+      "name": "Necron restoration and allocation",
+      "open_prs": [],
+      "public_status": "outstanding",
+      "status": "outstanding"
+    },
+    "P42": {
+      "blockers": [],
+      "completion": null,
+      "delivery": "partial-merged",
+      "evidence": [
+        {
+          "paths": [
+            "tests/factions/leagues_of_votann/unit/test_leagues_of_votann_army_rule.py"
+          ],
+          "pr": 906,
+          "scope": "Prioritised Efficiency target identity and Geomantic Hunters use limits.",
+          "verified_groups": []
+        }
+      ],
+      "name": "Guided fire and efficiency",
+      "open_prs": [],
+      "public_status": "started",
+      "status": "started"
+    }
+  },
+  "private_scope": "Private digests identify bounded test receipts and may overlap merged work. They grant no public credit. A missing mapping means unverified progress.",
+  "pull_requests": {
+    "898": {
+      "base": "e56b8498fa4a4aaa7a0da5c488c8656d07dda15b",
+      "head": "c691184ca355c3c23d36244df2b328826293271a",
+      "merge": "8a020094fad3ade1626bac792018a48c40438baf",
+      "merged_at": "2026-12-27T17:04:22Z",
+      "state": "merged",
+      "title": "Fix shared roll ownership, return placement and Stratagem history for December gameplay"
+    },
+    "900": {
+      "base": "a42ea580287f99d7bc7d3c6b79f182f63430db23",
+      "head": "ab656b3b319e5ed6bdbf84c2d9b6d3f65a0e2ac8",
+      "merge": "e56b8498fa4a4aaa7a0da5c488c8656d07dda15b",
+      "merged_at": "2026-12-26T16:05:44Z",
+      "state": "merged",
+      "title": "Index December v1008 datasheet and detachment work by shared mechanic"
+    },
+    "901": {
+      "base": "8a020094fad3ade1626bac792018a48c40438baf",
+      "head": "fe443c0bc21397c518e89e852e95188e8232c23c",
+      "merge": "d9aabc4b0c0a7ad7c8c6686e5acc8ca9e353357f",
+      "merged_at": "2026-12-28T02:47:19Z",
+      "state": "merged",
+      "title": "Preserve roster and model ownership through combat, casualties and replay"
+    },
+    "903": {
+      "base": "d9aabc4b0c0a7ad7c8c6686e5acc8ca9e353357f",
+      "head": "b371abbc786b45e1f334a0706de1bce8800b12d5",
+      "merge": "116aa3de59702819db38375489c2048f1c4425c0",
+      "merged_at": "2026-12-28T05:07:12Z",
+      "state": "merged",
+      "title": "Reuse verified Tacoma source facts within one contract generation"
+    },
+    "904": {
+      "base": "116aa3de59702819db38375489c2048f1c4425c0",
+      "head": "4152552e98dc4878f74399cf05d594e5f079303c",
+      "merge": "58057e67a92ae35313250534c4e951d1dea08a98",
+      "merged_at": "2026-12-28T08:09:06Z",
+      "state": "merged",
+      "title": "Preserve printed AP, physical reroll eligibility and pending decisions through restore"
+    },
+    "905": {
+      "base": "58057e67a92ae35313250534c4e951d1dea08a98",
+      "head": "964decae1f0bd00741a13eb6c643615acd1dd49c",
+      "merge": "275cd2ffc4c140373a54a3c5062a9801fdf471a0",
+      "merged_at": "2026-12-28T11:48:18Z",
+      "state": "merged",
+      "title": "Validate paid rerolls on restore and align Command targets and casualty scoring"
+    },
+    "906": {
+      "base": "275cd2ffc4c140373a54a3c5062a9801fdf471a0",
+      "head": "9d34eb02922fd1e6e99b7e6f8250c5ed4e315759",
+      "merge": "8d5a6121c6cb6ff67b4bc838da7d70504572dd85",
+      "merged_at": "2026-12-28T16:00:36Z",
+      "state": "merged",
+      "title": "Bind tracked targets and reroll grants to their physical owners"
+    }
+  },
+  "schedule_sha256": "2d11173fd18057f01de1a982014468d02f0469ae2d6528787d1a339a09fa3b24",
+  "schema": "december-v1008-package-status-v1"
+}
