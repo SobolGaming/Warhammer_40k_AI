@@ -14,7 +14,14 @@ from tools.generate_ability_support_matrix import (
 from tests.setup_completion_helpers import record_primary_turn_start_evidence_for_fixture
 from tests.support.faction_batch01 import ELDRAD, RANGERS, anchor, locate, scene, selection
 from tests.support.faction_batch01 import faction_definitions as faction_definitions
-from tests.support.fortification_fixtures import GNARLMAW, SKULL_ALTAR, with_fortification
+from tests.support.fortification_fixtures import (
+    AEGIS,
+    GNARLMAW,
+    MALIGNIFIER,
+    SHIELDLINE,
+    SKULL_ALTAR,
+    with_fortification,
+)
 from tests.support.section02_fixtures import INFRACTORS, Section02Definitions
 from tests.support.section03_fixtures import grid, native_state, placement
 from tests.support.section03_session import movement_session
@@ -93,6 +100,9 @@ from warhammer40k_core.geometry.volume import Model, ModelVolume
         (GNARLMAW, True, True, True, False, 2),
         (GNARLMAW, False, True, False, False, 2),
         (SKULL_ALTAR, False, True, True, False, 1),
+        (AEGIS, False, False, True, False, 0),
+        (MALIGNIFIER, False, True, True, False, 1),
+        (SHIELDLINE, True, True, True, False, 2),
         (None, False, True, True, False, 2),
         (GNARLMAW, False, True, True, True, 2),
     ],
@@ -243,6 +253,12 @@ def test_fortification_fall_back_hazards_follow_each_native_path(
         (GNARLMAW, True, "avenger-shuriken-catapult", None),
         (GNARLMAW, True, "shuriken-pistol", None),
         (SKULL_ALTAR, False, "avenger-shuriken-catapult", -1),
+        *(
+            (sheet, False, "avenger-shuriken-catapult", -1)
+            for sheet in (AEGIS, MALIGNIFIER, SHIELDLINE)
+        ),
+        (AEGIS, True, "avenger-shuriken-catapult", None),
+        (MALIGNIFIER, False, "shuriken-pistol", 0),
         (None, False, "avenger-shuriken-catapult", None),
     ],
 )
@@ -254,7 +270,7 @@ def test_fortification_engagement_through_normal_shooting(
     expected_modifier: int | None,
 ) -> None:
     # The descriptor is the source under test. Eldrad supplies known test
-    # geometry and does not represent either sculpt or its datasheet loadout.
+    # geometry independently of the source sculpt and loadout.
     d = with_fortification(faction_definitions, provider_sheet=ELDRAD, fortification_sheet=source)
     shooting_sheet = RANGERS if weapon == "shuriken-pistol" else AVENGERS
     friendly: tuple[UnitMusterSelection, ...] = (
@@ -306,6 +322,12 @@ def test_fortification_engagement_through_normal_shooting(
         assert "mixed_close_quarters_non_close_quarters_declaration" in str(mixed_loadout.payload)
         assert session.lifecycle.to_payload() == before
 
+    # Replay one accepted declaration through the shared consumer from its live checkpoint.
+    retry = (
+        LocalGameSession(GameLifecycle.from_payload(session.lifecycle.to_payload()))
+        if source == AEGIS
+        else None
+    )
     assert_valid(_submit_native_shot(session, request, (row,), "foe:engaged"))
     (pool,) = accepted_pools(session)
     assert pool["hit_roll_modifier"] == expected_modifier
@@ -322,6 +344,12 @@ def test_fortification_engagement_through_normal_shooting(
     assert hit_rolls
     assert all(roll["modifier"] == expected_modifier for roll in hit_rolls)
     assert all(roll["capped_modifier"] == expected_modifier for roll in hit_rolls)
+    if retry is not None:
+        pending = retry.lifecycle.pending_decision_request()
+        assert pending == request
+        assert_valid(_submit_native_shot(retry, request, (row,), "foe:engaged"))
+        finish_attacks(retry)
+        assert retry.lifecycle.to_payload() == session.lifecycle.to_payload()
 
 
 def _submit_native_shot(

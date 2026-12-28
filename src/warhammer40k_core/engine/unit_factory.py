@@ -31,6 +31,7 @@ from warhammer40k_core.core.datasheet import (
     DatasheetWargearOption,
     ModelProfileDefinition,
     WargearOptionConditionKind,
+    WargearOptionEffectKind,
 )
 from warhammer40k_core.core.keyword_membership import exclusive_name_keywords
 from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
@@ -85,6 +86,7 @@ from warhammer40k_core.engine.unit_resources import (
     validate_starting_resource_allocations,
 )
 from warhammer40k_core.engine.wargear_selections import (
+    ModelProfileSelection,
     WargearSelection,
     WargearSelectionPayload,
 )
@@ -631,14 +633,16 @@ class UnitFactory:
             )
             for model in own_models
         ]
-        return UnitInstance(
+        from warhammer40k_core.engine.wargear_wounds import initialize_wargear_wounds
+
+        unit = UnitInstance(
             unit_instance_id=f"{army_id}:{selection.unit_selection_id}",
             datasheet_id=datasheet.datasheet_id,
             name=datasheet.name,
             datasheet_abilities=datasheet.abilities,
             damaged_effects=datasheet.damaged_effects,
             datasheet_source_ids=datasheet.source_ids,
-            own_models=tuple(own_models),
+            own_models=initialize_wargear_wounds(tuple(own_models), datasheet.abilities),
             wargear_selections=wargear_selections,
             mustering_option_selections=tuple(
                 MusteringOptionSelection(option_id=option.option_id)
@@ -646,6 +650,9 @@ class UnitFactory:
             ),
             starting_resources=starting_resources,
         )
+        from warhammer40k_core.engine.fitted_geometry import apply_fit
+
+        return apply_fit(self, unit)
 
     def instantiate_materialized_model(
         self,
@@ -691,7 +698,9 @@ class UnitFactory:
             assignments=self.catalog.model_keyword_assignments,
             materialization_descriptor_id=materialization_descriptor_id,
         )
-        return ModelInstance(
+        from warhammer40k_core.engine.wargear_wounds import initialize_wargear_wounds
+
+        model = ModelInstance(
             keyword_assignment=assignment,
             model_instance_id=model_instance_id,
             datasheet_id=datasheet.datasheet_id,
@@ -709,6 +718,7 @@ class UnitFactory:
             wargear_ids=validated_wargear_ids,
             source_ids=source_ids,
         )
+        return initialize_wargear_wounds((model,), datasheet.abilities)[0]
 
     def _catalog_datasheet(self, datasheet: DatasheetDefinition) -> DatasheetDefinition:
         try:
@@ -770,6 +780,29 @@ def _instantiate_models_for_profile(
     )
 
 
+def profile_wargear_loadouts(
+    *,
+    datasheet: DatasheetDefinition,
+    model_selections: tuple[ModelProfileSelection, ...],
+    wargear_selections: tuple[WargearSelection, ...],
+    selected_mustering_options: tuple[DatasheetMusteringOption, ...],
+) -> dict[str, tuple[str, ...]]:
+    """Use the factory's bearer order before physical units or geometry exist."""
+    model_ids_by_profile = {
+        profile.model_profile_id: tuple(
+            f"{profile.model_profile_id}:{ordinal:03d}"
+            for ordinal in range(1, profile.model_count + 1)
+        )
+        for profile in model_selections
+    }
+    return model_wargear_ids_by_model_id(
+        datasheet=datasheet,
+        model_ids_by_profile=model_ids_by_profile,
+        wargear_selections=wargear_selections,
+        selected_mustering_options=selected_mustering_options,
+    )
+
+
 def model_wargear_ids_by_model_id(
     *,
     datasheet: DatasheetDefinition,
@@ -810,7 +843,9 @@ def model_wargear_ids_by_model_id(
             wargear_by_model_id[model_id].extend(selection.wargear_ids)
 
     allocate_structured_wargear(
-        selections=_ordered_structured_wargear_selections(structured_selections),
+        selections=_ordered_structured_wargear_selections(
+            structured_selections, model_ids_by_profile, wargear_by_model_id
+        ),
         model_ids_by_profile=model_ids_by_profile,
         stocks=wargear_by_model_id,
         error_type=UnitFactoryError,
@@ -835,6 +870,8 @@ def model_wargear_ids_by_model_id(
 
 def _ordered_structured_wargear_selections(
     selections: list[tuple[DatasheetWargearOption, WargearSelection]],
+    model_ids_by_profile: dict[str, tuple[str, ...]],
+    stocks: dict[str, list[str]],
 ) -> tuple[tuple[DatasheetWargearOption, WargearSelection], ...]:
     remaining = sorted(selections, key=lambda item: item[0].option_id)
     ordered: list[tuple[DatasheetWargearOption, WargearSelection]] = []
@@ -854,6 +891,13 @@ def _ordered_structured_wargear_selections(
             )
         )
         if not ready:
+            # Break only false dependencies between explicit, disjoint stock swaps.
+            ready = tuple(
+                item
+                for item in remaining
+                if _independent_stock_swap(item, remaining, model_ids_by_profile, stocks)
+            )
+        if not ready:
             raise UnitFactoryError("Structured wargear option dependencies contain a cycle.")
         explicit_ready = tuple(item for item in ready if item[1].bearer_assignments)
         applied = explicit_ready or ready
@@ -861,6 +905,44 @@ def _ordered_structured_wargear_selections(
         ordered.extend(applied)
         remaining = [item for item in remaining if item[0].option_id not in ready_ids]
     return tuple(ordered)
+
+
+def _independent_stock_swap(
+    item: tuple[DatasheetWargearOption, WargearSelection],
+    remaining: list[tuple[DatasheetWargearOption, WargearSelection]],
+    ids: dict[str, tuple[str, ...]],
+    stocks: dict[str, list[str]],
+) -> bool:
+    option, selection = item
+    if not selection.bearer_assignments or option.conditions or len(option.effects) != 1:
+        return False
+    effect = option.effects[0]
+    target = effect.replaced_wargear_id
+    if (
+        effect.kind is not WargearOptionEffectKind.REPLACE_WARGEAR
+        or target is None
+        or effect.model_count != 1
+    ):
+        return False
+    models = ids.get(option.model_profile_id, ())
+    for mark in selection.bearer_assignments:
+        if (
+            mark.model_ordinal > len(models)
+            or stocks[models[mark.model_ordinal - 1]].count(target) < mark.selection_count
+        ):
+            return False
+        for producer, other in remaining:
+            if (
+                producer == option
+                or producer.model_profile_id != option.model_profile_id
+                or target not in other.wargear_ids
+            ):
+                continue
+            if not other.bearer_assignments or any(
+                a.model_ordinal == mark.model_ordinal for a in other.bearer_assignments
+            ):
+                return False
+    return True
 
 
 def _structured_selection_dependencies(

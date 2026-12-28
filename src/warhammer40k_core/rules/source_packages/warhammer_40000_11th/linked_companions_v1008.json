@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "card": "e6979d9bf062c09bfc2b942c85d580183270efd3db1e33064d9a68495af6561a",
+      "linked": [
+        "draft-model:300383320bb89333218f2c171269fe0196fbed51f11a7b702d30f56268c7e11b"
+      ],
+      "owner": "40k-app:v1008:leagues-of-votann/units/grimnyr",
+      "principal": "draft-model:cea80633252ed83cf13ef41e626f4ff91ed53942387adc66e54294fcb4ddcfe0",
+      "rule": "e0a5f099b47bf80e34e9c89138287ed04aaa14ee96d3035b8cdb9b5077654429",
+      "sheet": "draft-sheet:40k-app:v1008:leagues-of-votann/units/grimnyr",
+      "span": [
+        120,
+        126
+      ]
+    },
+    {
+      "card": "8b039867ec1ead367cc4190e5ac9e71ba4540018bd76c1b6633c6aa937617544",
+      "linked": [
+        "draft-model:2ecc1b1fb3a234f2a812491ab02e2db5a9fe1e8650ac49c4a3c59c9309e6d05e",
+        "draft-model:b6749b566280da2a5b26dfe6912ba7a0479df65fe28934455a87ea0e41562fff",
+        "draft-model:b960649bb5e63ffd34817f0152adae4f59e48999ea299b14d3888b41d514ea96"
+      ],
+      "owner": "40k-app:v1008:leagues-of-votann/units/brokhyr-iron-master",
+      "principal": "draft-model:adb9bed8f66fe6453ee063024c1924342072f6a0a65af3f55d46ecf857d4e835",
+      "rule": "f9b2bcd25903ada21676026516a0ea567bfd82b5d3cbe4e801dc9a85ff35a984",
+      "sheet": "draft-sheet:40k-app:v1008:leagues-of-votann/units/brokhyr-iron-master",
+      "span": [
+        158,
+        164
+      ]
+    }
+  ],
+  "schema": 1
+}

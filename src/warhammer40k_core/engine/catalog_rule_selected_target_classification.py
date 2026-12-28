@@ -19,6 +19,7 @@ from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.rules.rule_ir import (
     RuleClause,
     RuleConditionKind,
+    RuleEffectKind,
     RuleIR,
     RuleParameterValue,
     RuleTargetKind,
@@ -364,9 +365,20 @@ def _valid_weapon_names(value: object) -> bool:
     return all(type(name) is str and bool(name.strip()) for name in cast(tuple[object, ...], value))
 
 
+def requires_allocated_model_for_reroll(clause: RuleClause) -> bool:
+    """Unit lookup and generic roll hooks lack physical allocation authority."""
+    return any(
+        condition.kind is RuleConditionKind.TARGET_CONSTRAINT
+        and parameter_payload(condition.parameters).get("gate_subject") == "allocated_model"
+        for condition in clause.conditions
+    ) and any(effect.kind is RuleEffectKind.REROLL_PERMISSION for effect in clause.effects)
+
+
 def clause_targets_roll_reroll_unit(clause: RuleClause) -> bool:
     if type(clause) is not RuleClause:
         raise GameLifecycleError("Catalog rule consumer requires RuleClause values.")
+    if requires_allocated_model_for_reroll(clause):
+        return False
     if clause.target is None:
         return False
     if clause.target.kind in (RuleTargetKind.THIS_UNIT, RuleTargetKind.THIS_MODEL):

@@ -13,6 +13,7 @@ from warhammer40k_core.engine.catalog_cover_support import (
 )
 from warhammer40k_core.engine.catalog_datasheet_rule_descriptors import (
     allocated_attack_damage_modifier_descriptor_for_clause,
+    catalog_protection_descriptor,
     charged_melee_weapon_characteristic_aura_descriptor_for_clause,
     clause_uses_exact_datasheet_runtime_template,
     conditional_attack_reroll_descriptor_for_clause,
@@ -52,6 +53,9 @@ from warhammer40k_core.engine.catalog_model_materialization_support import (
 from warhammer40k_core.engine.catalog_nested_attack_reroll_support import (
     nested_attack_reroll_clause_has_invalid_shape,
     nested_attack_reroll_clause_is_supported,
+)
+from warhammer40k_core.engine.catalog_rule_selected_target_classification import (
+    requires_allocated_model_for_reroll,
 )
 from warhammer40k_core.engine.catalog_sticky_objective_support import (
     CATALOG_IR_COMMAND_END_STICKY_OBJECTIVE_CONSUMER_ID,
@@ -206,6 +210,7 @@ def clause_has_invalid_exact_datasheet_runtime_shape(clause: RuleClause) -> bool
         or clause_has_invalid_exact_tracked_target_weapon_grant_shape(clause)
         or clause_has_invalid_exact_tracked_target_selection_shape(clause)
         or sticky_objective_clause_has_invalid_exact_shape(clause)
+        or requires_allocated_model_for_reroll(clause)
         or nested_attack_reroll_clause_has_invalid_shape(clause)
         or (clause.template_id == LEADING_COVER_TEMPLATE_ID and not clause_is_leading_cover(clause))
     )
@@ -215,6 +220,8 @@ def consumer_ids_for_clause(clause: RuleClause) -> tuple[str, ...]:
     if type(clause) is not RuleClause:
         raise GameLifecycleError("Datasheet RuleIR support requires RuleClause.")
     consumer_ids: set[str] = set()
+    if catalog_protection_descriptor(clause) is not None:
+        consumer_ids.add("catalog-ir:feel-no-pain-source")
     if clause_is_leading_cover(clause):
         consumer_ids.add(LEADING_COVER_CONSUMER_ID)
     if nested_attack_reroll_clause_is_supported(clause):

@@ -468,6 +468,11 @@ def record_finalized_mortal_wound_progress_destructions(
     evidence = progress.destruction_evidence
     if evidence is None:
         raise GameLifecycleError("Mortal wound destruction evidence is missing.")
+    from warhammer40k_core.engine.retained_attack_mortals import reserve, retained_progress
+
+    if retained_progress(progress):
+        reserve(state, progress)
+        return
     record_finalized_mortal_wound_application_destructions(
         state=state,
         decisions=decisions,

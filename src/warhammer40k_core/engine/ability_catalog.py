@@ -331,8 +331,8 @@ def _catalog_record_from_rule_ir(
     if clause is not None:
         replay_payload["runtime_clause_id"] = clause.clause_id
     return AbilityCatalogRecord(
-        record_id=_catalog_record_id(
-            catalog=catalog,
+        record_id=catalog_record_id(
+            source_package_id=catalog.source_package_id,
             datasheet_id=datasheet_id,
             descriptor=descriptor,
             clause=clause,
@@ -358,14 +358,14 @@ def _catalog_record_from_rule_ir(
     )
 
 
-def _catalog_record_id(
+def catalog_record_id(
     *,
-    catalog: ArmyCatalog,
+    source_package_id: str,
     datasheet_id: str,
     descriptor: DatasheetAbilityDescriptor,
     clause: RuleClause | None,
 ) -> str:
-    base_id = f"{catalog.source_package_id}:catalog-ability:{datasheet_id}:{descriptor.ability_id}"
+    base_id = f"{source_package_id}:catalog-ability:{datasheet_id}:{descriptor.ability_id}"
     if clause is None:
         return base_id
     return f"{base_id}:{clause.clause_id}"

@@ -320,7 +320,7 @@ def test_legendary_killer_requires_melee_rerolls_for_the_bodyguard() -> None:
         origins={},
         poses_by_unit_key={
             "angron": (Pose.at(10, 12),),
-            leader: (Pose.at(16, 12),),
+            leader: (Pose.at(11.1, 15),),
             squad: tuple(Pose.at(x, 12 + 1.5 * i) for x in (12.8, 14.3) for i in range(-2, 3)),
         },
         turn_player_id="player-a",
@@ -332,53 +332,109 @@ def test_legendary_killer_requires_melee_rerolls_for_the_bodyguard() -> None:
         a for a in units[leader].datasheet_abilities if a.ability_id == "000002622:legendary-killer"
     )
     assert ability.source_id == source_id
-    game = session_from_casualty_checkpoint(life)
-    accepted: dict[str, str] = {}
-    for _ in range(40):
-        request = pending_request(game)
-        assert not events(game, "attack_sequence_completed")
-        if request.decision_type != "select_dice_reroll":
-            submit_gameplay_request(game, request)
-            continue
-        assert request.actor_id == "player-a"
-        assert [o.option_id for o in request.options] == ["reroll:0"]
-        payload = payload_object(request.payload)
-        assert payload["current_values"] == [1]
-        assert payload_object(payload["permission"])["mandatory"] is True
-        roll = payload["roll_type"]
-        assert isinstance(roll, str)
-        assert roll in ("attack_sequence.hit", "attack_sequence.wound")
-        context = payload_object(payload["attack_context"])
-        assert context["phase"] == "fight"
-        assert context["unit_instance_id"] == "attached-unit:" + units[squad].unit_instance_id
-        weapon = context["weapon_profile_id"]
-        assert isinstance(weapon, str)
-        assert weapon.startswith("000002627:"), weapon
-        source = payload_object(context["source_payload"])
-        assert source["source_rule_id"] == source_id
-        assert source["source_unit_instance_id"] == units[leader].unit_instance_id
-        assert source[f"conditional_{roll.split('.')[1]}_reroll"] == {
+    # Rule 19.04 retains this grant when the last Bodyguard is removed.
+    from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
+    from tests.support.cavalcade_detachment_fixtures import runtime_content_bundle
+
+    from warhammer40k_core.core.range_profiles import RangeProfileKind
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.runtime_modifiers import AttackRerollPermissionContext
+
+    survivor = GameLifecycle.from_payload(life.to_payload())
+    assert survivor.state is not None
+    group = "attached-unit:" + units[squad].unit_instance_id
+    for index, model in enumerate(units[squad].own_model_ids()):
+        destroy_models_with_recorded_mortal_wounds(
+            state=survivor.state,
+            decisions=survivor.decision_controller,
+            unit_instance_id=group,
+            model_instance_ids=(model,),
+            application_id=f"guard-loss-{index}",
+            destroying_player_id="player-b",
+        )
+    restored = GameLifecycle.from_payload(survivor.to_payload())
+    assert restored.state is not None
+    registry = runtime_content_bundle(restored).runtime_modifier_registry
+    (bearer,) = units[leader].own_models
+    assert cfg.army_catalog is not None
+    melee = next(
+        profile
+        for item in cfg.army_catalog.wargear
+        if item.wargear_id in bearer.wargear_ids
+        for profile in item.weapon_profiles
+        if profile.range_profile.kind is RangeProfileKind.MELEE
+    )
+    for step in ("hit", "wound"):
+        roll_type = f"attack_sequence.{step}"
+        check = AttackRerollPermissionContext(
+            state=restored.state,
+            player_id="player-a",
+            attacking_unit_instance_id=group,
+            attacker_model_instance_id=bearer.model_instance_id,
+            target_unit_instance_id=units["angron"].unit_instance_id,
+            source_phase=BattlePhase.FIGHT,
+            roll_type=roll_type,
+            timing_window=roll_type,
+            weapon_profile=melee,
+        )
+        (grant,) = registry.attack_reroll_permission_contexts(check)
+        assert not registry.attack_reroll_permission_contexts(
+            replace(check, attacker_model_instance_id=units[squad].own_model_ids()[0])
+        )
+        assert grant.permission.mandatory
+        assert grant.source_payload["source_rule_id"] == source_id
+        assert grant.source_payload[f"conditional_{step}_reroll"] == {
             "reroll_unmodified_values": [1]
         }
-        if not accepted:
-            game = LocalGameSession.from_persistence_payload(game.to_persistence_payload())
-            assert pending_request(game) == request
-        result = game.submit_option(
-            request_id=request.request_id,
-            option_id="reroll:0",
-            result_id="required:" + request.request_id,
-        )
-        assert result.status_kind is not LifecycleStatusKind.INVALID, result.to_payload()
-        accepted[request.request_id] = roll
-        if len(set(accepted.values())) == 2:
-            break
-    assert set(accepted.values()) == {"attack_sequence.hit", "attack_sequence.wound"}
-    for row in events(game, "dice_reroll_resolved"):
-        dice = DiceRollState.from_payload(cast(DiceRollStatePayload, row))
-        (reroll,) = dice.rerolls
-        assert accepted.pop(reroll.request_id) == dice.original_result.spec.roll_type
-        assert dice.original_result.values == (1,)
-        assert reroll.selected_indices == (0,)
-        assert dice.current_values == reroll.replacement_result.values
-    assert not accepted
-    assert_exact_replay(game)
+
+    for checkpoint, prefix in ((restored, "000002622:"), (life, "000002627:")):
+        game = session_from_casualty_checkpoint(checkpoint)
+        accepted: dict[str, str] = {}
+        for _ in range(40):
+            request = pending_request(game)
+            assert not events(game, "attack_sequence_completed")
+            if request.decision_type != "select_dice_reroll":
+                submit_gameplay_request(game, request)
+                continue
+            assert request.actor_id == "player-a"
+            assert [o.option_id for o in request.options] == ["reroll:0"]
+            payload = payload_object(request.payload)
+            assert payload["current_values"] == [1]
+            assert payload_object(payload["permission"])["mandatory"] is True
+            roll = payload["roll_type"]
+            assert isinstance(roll, str)
+            assert roll in ("attack_sequence.hit", "attack_sequence.wound")
+            context = payload_object(payload["attack_context"])
+            assert context["phase"] == "fight"
+            assert context["unit_instance_id"] == "attached-unit:" + units[squad].unit_instance_id
+            weapon = context["weapon_profile_id"]
+            assert isinstance(weapon, str)
+            assert weapon.startswith(prefix), weapon
+            source = payload_object(context["source_payload"])
+            assert source["source_rule_id"] == source_id
+            assert source["source_unit_instance_id"] == units[leader].unit_instance_id
+            assert source[f"conditional_{roll.split('.')[1]}_reroll"] == {
+                "reroll_unmodified_values": [1]
+            }
+            if not accepted:
+                game = LocalGameSession.from_persistence_payload(game.to_persistence_payload())
+                assert pending_request(game) == request
+            result = game.submit_option(
+                request_id=request.request_id,
+                option_id="reroll:0",
+                result_id="required:" + request.request_id,
+            )
+            assert result.status_kind is not LifecycleStatusKind.INVALID, result.to_payload()
+            accepted[request.request_id] = roll
+            if len(set(accepted.values())) == 2:
+                break
+        assert set(accepted.values()) == {"attack_sequence.hit", "attack_sequence.wound"}
+        for row in events(game, "dice_reroll_resolved"):
+            dice = DiceRollState.from_payload(cast(DiceRollStatePayload, row))
+            (reroll,) = dice.rerolls
+            assert accepted.pop(reroll.request_id) == dice.original_result.spec.roll_type
+            assert dice.original_result.values == (1,)
+            assert reroll.selected_indices == (0,)
+            assert dice.current_values == reroll.replacement_result.values
+        assert not accepted
+        assert_exact_replay(game)

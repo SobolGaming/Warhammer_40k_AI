@@ -144,7 +144,9 @@ def _validate_mortal_wound_boundary(
     if len(matching) != 1 or transition.damage_application != matching[0]:
         raise GameLifecycleError("Mortal-wound logical-death damage binding drift.")
     if record.placement_retained:
-        raise GameLifecycleError("Finalized mortal-wound logical death cannot retain placement.")
+        from warhammer40k_core.engine.retained_attack_mortals import require_retained_source
+
+        require_retained_source(authority)
     _validate_context_placement(
         authority=authority,
         record=record,

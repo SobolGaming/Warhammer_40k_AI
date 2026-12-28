@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from warhammer40k_core.core.objectives import ObjectiveMarker
 from warhammer40k_core.core.ruleset_descriptor import MovementMode, RulesetDescriptor
 from warhammer40k_core.engine.abilities import AbilityCatalogIndex
+from warhammer40k_core.engine.battlefield_presence import scenario_rules_unit_view
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldScenario,
     ModelDisplacementKind,
@@ -36,7 +37,7 @@ from warhammer40k_core.engine.phases.movement_state import (
     _ResolvedUnitMove,
 )
 from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
-from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_from_armies
+from warhammer40k_core.engine.rules_units import RulesUnitView
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.unit_coherency import (
     UnitCoherencyContext,
@@ -68,16 +69,18 @@ def rules_unit_placement_for_movement(
     scenario: BattlefieldScenario,
     unit_instance_id: str,
 ) -> tuple[RulesUnitView, RulesUnitPlacement]:
-    rules_unit = rules_unit_view_from_armies(
-        armies=tuple(state.army_definitions),
+    rules_unit = scenario_rules_unit_view(
+        scenario=scenario,
         unit_instance_id=unit_instance_id,
     )
     if rules_unit.unit_instance_id != unit_instance_id:
         raise GameLifecycleError("Movement requires canonical rules-unit identity.")
-    placement = RulesUnitPlacement.from_battlefield(
-        view=rules_unit,
-        battlefield_state=scenario.battlefield_state,
-    )
+    # Only living models can move. Retained casualties stay physically present
+    # in the authoritative scenario for collision and reaction resolution.
+    movers = scenario.battlefield_state
+    if rules_unit.retained_model_ids:
+        movers = movers.with_removed_models(rules_unit.retained_model_ids)
+    placement = RulesUnitPlacement.from_battlefield(view=rules_unit, battlefield_state=movers)
     return rules_unit, placement
 
 
@@ -490,6 +493,22 @@ def _component_witness(*, witness: PathWitness, component: UnitPlacement) -> Pat
     )
 
 
+def component_with_retained_models(
+    *, scenario: BattlefieldScenario, component: UnitPlacement
+) -> UnitPlacement:
+    """Overlay a living movement projection without displacing fixed siblings."""
+    retained = scenario.present_destroyed_model_ids
+    if not retained:
+        return component
+    original = scenario.battlefield_state.unit_placement_by_id(component.unit_instance_id)
+    fixed = tuple(p for p in original.model_placements if p.model_instance_id in retained)
+    return (
+        component.with_model_placements((*component.model_placements, *fixed))
+        if fixed
+        else component
+    )
+
+
 def _scenario_with_rules_unit_placement(
     *,
     scenario: BattlefieldScenario,
@@ -497,7 +516,9 @@ def _scenario_with_rules_unit_placement(
 ) -> BattlefieldScenario:
     battlefield = scenario.battlefield_state
     for component in placement.component_unit_placements:
-        battlefield = battlefield.with_unit_placement(component)
+        battlefield = battlefield.with_unit_placement(
+            component_with_retained_models(scenario=scenario, component=component)
+        )
     return BattlefieldScenario(
         armies=scenario.armies,
         battlefield_state=battlefield,
@@ -512,6 +533,8 @@ def _scenario_with_component_placement(
 ) -> BattlefieldScenario:
     return BattlefieldScenario(
         armies=scenario.armies,
-        battlefield_state=scenario.battlefield_state.with_unit_placement(placement),
+        battlefield_state=scenario.battlefield_state.with_unit_placement(
+            component_with_retained_models(scenario=scenario, component=placement)
+        ),
         present_destroyed_model_ids=scenario.present_destroyed_model_ids,
     )

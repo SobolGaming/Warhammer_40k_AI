@@ -1,0 +1,92 @@
+{
+  "schema": "explicit-provisional-model-geometry-v2",
+  "datasheet_id": "000001119",
+  "model_profile_id": "000001119:the-blue-scribes",
+  "model_profile_name": "The Blue Scribes",
+  "profile_key": "25dc2631f36c009c275f55b88f920dcb3a2553720853c3349e5ad81851a1428c",
+  "route": "chaos-daemons/units/the-blue-scribes",
+  "sculpt": "The Blue Scribes riding a Disc of Tzeentch, with both Horrors and scrolls",
+  "configuration": "Disc on a clear flying stem and a circular Large Flying Base. The v1008 model has no FRAME marker.",
+  "base_diameter_mm": 60,
+  "height_mm": 72,
+  "measurement_origin": "Table surface at the centre of the flying base",
+  "measurement_endpoint": "Top of the assembled miniature, including the stand and scrolls. The base diameter is measured rim to rim.",
+  "method": "The centred circular flying base determines distances. The Disc has a roughly circular core with serrated radial horns and scrolls. The two extents along the facing axis give an oval envelope centred 1.5 mm forward of the stem. The nominal clearance of 30 mm and the 42 mm platform top give 12 mm of Disc thickness. The upper assembly extends another 30 mm.",
+  "source_id": "owner:chaos-daemons:the-blue-scribes:flying-base-estimate:v2",
+  "evidence_kind": "user_supplied_estimate",
+  "reviewer_status": "provisional_estimate",
+  "source_records": [
+    "data/source_audits/december_v1008/geometry.json#/estimates/the-blue-scribes",
+    "data/source_audits/december_v1008/heights.json#/profiles/25dc2631f36c009c275f55b88f920dcb3a2553720853c3349e5ad81851a1428c"
+  ],
+  "flying_source_sha256": "c0e2417b09088ee6dc4a9fb97312247cc055dcee4fd65a633083ccd122edf709",
+  "height_source_sha256": "3c5c3a65aa007e77a59c517f9842263d78d0bdb51769d88453ef665370cb758c",
+  "uncertainty": "All dimensions are approximate. The original height and flying-base estimates remain provisional. The owner supplied ranges for overhang, clearance and vertical thickness.",
+  "replacement_policy": "Replace these estimates with reviewed dimensions for the same assembly when available. Regenerate the catalog and runtime identity and retain this version in history.",
+  "limits": "The 65 by 62 mm oval bounds the raised assembly from 30 to 72 mm for sight and physical clearance. The concentric 55 mm core runs from 30 to 42 mm. The envelope approximates individual projections and gaps. It does not resolve the width of the upper riders or the stem. The engine retains its central support-base cylinder. No FRAME measurement applies.",
+  "previous_record": {
+    "path": "data/source_audits/chaos_daemons_2026_12/blue-scribes-geometry.json",
+    "sha256": "770f2bdb93ccab25761de8e143e75bb684f9567ed3e8cdb8748c061366543a7d"
+  },
+  "owner_update": {
+    "record": "Sentinel_1f04207ca3408191b59f3a3fe814e282",
+    "received_utc": "2026-12-26T23:06:31Z",
+    "method": "Owner estimates for the assembled miniature. The table surface at the centre of the flying base is the origin."
+  },
+  "envelope_mm": {
+    "length": 65,
+    "width": 62,
+    "height": 72,
+    "extents_from_stem": {
+      "front": 34,
+      "rear": 31,
+      "left": 31,
+      "right": 31
+    },
+    "overhang": {
+      "front": 4,
+      "rear": 1,
+      "each_side": 1
+    },
+    "overhang_ranges": {
+      "front": [
+        3,
+        5
+      ],
+      "rear": [
+        0,
+        2
+      ],
+      "each_side": [
+        0,
+        2
+      ]
+    },
+    "stem_offset": [
+      0,
+      0
+    ],
+    "core_diameter": 55,
+    "nominal_clearance": 30,
+    "clearance_range": [
+      28,
+      32
+    ],
+    "disc_thickness_range": [
+      12,
+      15
+    ],
+    "riders_books_scrolls_height_range": [
+      25,
+      30
+    ],
+    "approximate_disc_band": [
+      28,
+      42
+    ],
+    "approximate_upper_band": [
+      42,
+      72
+    ]
+  }
+}

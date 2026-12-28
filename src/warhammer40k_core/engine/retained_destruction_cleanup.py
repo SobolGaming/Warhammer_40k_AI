@@ -121,7 +121,16 @@ def continue_retained_destruction_cleanup(
         record = ready[0]
         resolving = replace(record, stage=RetainedDestructionStage.RESOLVING)
         replace_retained_destruction(state=state, original=record, updated=resolving)
-        if resolving.owner_kind is DestructionOwnerKind.RULE:
+        if resolving.owner_kind is DestructionOwnerKind.ATTACK_MORTAL:
+            from warhammer40k_core.engine.retained_attack_mortals import finish
+
+            finish(
+                state,
+                decisions,
+                pending_cause_for_model(state=state, model_instance_id=resolving.model_instance_id),
+            )
+            status: LifecycleStatus | None = None
+        elif resolving.owner_kind is DestructionOwnerKind.RULE:
             from warhammer40k_core.engine.retained_destruction_rule import (
                 resume_retained_rule_destruction,
             )

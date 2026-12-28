@@ -26,7 +26,7 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.physical_engagement import (
     scenario_rules_units_are_physically_engaged,
 )
-from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.unit_factory import UnitInstance
 from warhammer40k_core.rules.rule_ir import (
@@ -97,10 +97,7 @@ def catalog_forced_desperate_escape_sources_for_unit(
                 force_clause = force_desperate_escape_clause(record)
                 if force_clause is None:
                     continue
-                if not all(
-                    falling_back_unit_allowed(clause=force_clause, unit=component.unit)
-                    for component in target_unit.components
-                ):
+                if not falling_back_unit_allowed(clause=force_clause, unit=target_unit):
                     continue
                 if not _target_within_source_engagement(
                     state=state,
@@ -181,7 +178,13 @@ def force_desperate_escape_clause(record: AbilityCatalogRecord) -> RuleClause | 
     return matches[0] if matches else None
 
 
-def falling_back_unit_allowed(*, clause: RuleClause, unit: UnitInstance) -> bool:
+def falling_back_unit_allowed(*, clause: RuleClause, unit: RulesUnitView) -> bool:
+    return all(
+        _component_allowed(clause=clause, unit=component.unit) for component in unit.components
+    )
+
+
+def _component_allowed(*, clause: RuleClause, unit: UnitInstance) -> bool:
     from warhammer40k_core.engine.rule_target_resolution import canonical_keyword
 
     for condition in clause.conditions:

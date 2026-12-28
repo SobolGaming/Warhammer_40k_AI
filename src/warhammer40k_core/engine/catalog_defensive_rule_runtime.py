@@ -7,6 +7,9 @@ from warhammer40k_core.core.weapon_profiles import RangeProfileKind
 from warhammer40k_core.engine.allocated_attack_damage_modifiers import (
     AllocatedAttackDamageModifierContext,
 )
+from warhammer40k_core.engine.catalog_conditional_leader_queries import (
+    conditional_leading_source_unit_applies,
+)
 from warhammer40k_core.engine.catalog_datasheet_rule_descriptors import (
     CatalogAllocatedAttackDamageModifierDescriptor,
     CatalogConditionalInvulnerableSaveDescriptor,
@@ -32,6 +35,7 @@ class AliveRulesUnitModelIds(Protocol):
 def passive_invulnerable_save_handler(
     *,
     descriptor: CatalogInvulnerableSaveDescriptor,
+    source_unit_instance_id: str,
     source_rule_id: str,
     source_applies_to_rules_unit: SourceAppliesToRulesUnit,
     source_model_ids: SourceModelIds,
@@ -49,13 +53,18 @@ def passive_invulnerable_save_handler(
             and allocated_model_id not in source_model_ids(state=context.state)
         ):
             return context.save_options
-        if (
-            descriptor.target_kind is RuleTargetKind.THIS_UNIT
-            and allocated_model_id
-            not in alive_rules_unit_model_ids(
-                state=context.state,
-                unit_instance_id=context.target_unit_instance_id,
-            )
+        if descriptor.requires_source_leading and not conditional_leading_source_unit_applies(
+            state=context.state,
+            rules_unit_instance_id=context.target_unit_instance_id,
+            source_unit_instance_id=source_unit_instance_id,
+        ):
+            return context.save_options
+        if descriptor.target_kind in {
+            RuleTargetKind.THIS_UNIT,
+            RuleTargetKind.SELECTED_UNIT,
+        } and allocated_model_id not in alive_rules_unit_model_ids(
+            state=context.state,
+            unit_instance_id=context.target_unit_instance_id,
         ):
             return context.save_options
         return _save_options_with_invulnerable_grant(
@@ -103,12 +112,22 @@ def allocated_attack_damage_modifier_handler(
     descriptor: CatalogAllocatedAttackDamageModifierDescriptor,
     source_applies_to_rules_unit: SourceAppliesToRulesUnit,
     source_model_ids: SourceModelIds,
+    alive_rules_unit_model_ids: AliveRulesUnitModelIds,
 ) -> Callable[[AllocatedAttackDamageModifierContext], int]:
     def handler(context: AllocatedAttackDamageModifierContext) -> int:
         if not source_applies_to_rules_unit(
             context_unit_id=context.target_unit_instance_id,
             state=context.state,
-        ) or context.allocated_model_instance_id not in source_model_ids(state=context.state):
+        ):
+            return 0
+        recipients = (
+            alive_rules_unit_model_ids(
+                state=context.state, unit_instance_id=context.target_unit_instance_id
+            )
+            if descriptor.target_kind is RuleTargetKind.THIS_UNIT
+            else source_model_ids(state=context.state)
+        )
+        if context.allocated_model_instance_id not in recipients:
             return 0
         return descriptor.delta
 

@@ -176,6 +176,7 @@ def source_backed_reroll_permission_contexts_for_unit(
         model_instance_id=requested_model_id,
         roll_type=requested_roll_type,
         timing_window=requested_timing_window,
+        attack_kind=requested_attack_kind,
         target_unit_instance_id=requested_target_unit_id,
     )
     for generic_context in generic_contexts:
@@ -292,6 +293,13 @@ def _payload_object(payload: JsonValue) -> dict[str, JsonValue]:
     return payload
 
 
+def reroll_attack_kind_matches(parameters: dict[str, JsonValue], attack_kind: str | None) -> bool:
+    """A restricted grant requires a known attack axis, even during the Fight phase."""
+    if "attack_kind" not in parameters:
+        return True
+    return _validate_attack_kind("attack_kind", parameters["attack_kind"]) == attack_kind
+
+
 def _source_payload_target_matches(
     source_payload: dict[str, JsonValue],
     *,
@@ -300,12 +308,8 @@ def _source_payload_target_matches(
     attack_kind: str | None,
     target_unit_instance_id: str | None,
 ) -> bool:
-    conditional_attack_kind = source_payload.get("attack_kind")
-    if conditional_attack_kind is not None:
-        if type(conditional_attack_kind) is not str or not conditional_attack_kind.strip():
-            raise GameLifecycleError("Source-backed reroll attack_kind must be a string.")
-        if attack_kind != _validate_attack_kind("attack_kind", conditional_attack_kind):
-            return False
+    if not reroll_attack_kind_matches(source_payload, attack_kind):
+        return False
     conditional_target = source_payload.get("target_unit_instance_id")
     if conditional_target is not None:
         if type(conditional_target) is not str or not conditional_target.strip():

@@ -11,6 +11,7 @@ from warhammer40k_core.engine.damage_allocation import (
     MortalWoundApplicationPayload,
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult, DecisionResultPayload
 from warhammer40k_core.engine.desperate_escape_mortal_wounds import (
@@ -20,22 +21,31 @@ from warhammer40k_core.engine.desperate_escape_mortal_wounds import (
     pending_escape_movement,
 )
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
-from warhammer40k_core.engine.movement_proposals import MovementProposalRequest
+from warhammer40k_core.engine.movement_proposals import (
+    MovementProposalPayload,
+    MovementProposalPayloadPayload,
+    MovementProposalRequest,
+)
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.phases.movement_model import (
+    SELECT_MOVEMENT_ACTION_DECISION_TYPE,
     DesperateEscapeRequirement,
     DesperateEscapeRoll,
     FallBackActionResultPayload,
     FallBackModeKind,
+    MovementPhaseActionKind,
 )
 from warhammer40k_core.engine.phases.movement_state import FallBackActionResult
 from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
 from warhammer40k_core.geometry.pathing import PathWitness
 
 if TYPE_CHECKING:
+    from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
+    from warhammer40k_core.engine.abilities import AbilityCatalogIndex
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.phases.movement_handler import MovementPhaseHandler
     from warhammer40k_core.engine.reaction_queue import ReactionQueue
+    from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 
 
 def resume_escape_movement(
@@ -149,10 +159,8 @@ def request_escape_survivor_retry(
         raise GameLifecycleError(
             "Hazard survivor retry packet differs from its completion receipt."
         )
-    records = [r for r in decisions.records if r.request.request_id == movement_proposal_request_id]
-    if len(records) != 1:
-        raise GameLifecycleError("Hazard survivor retry lost its accepted proposal.")
-    proposal = MovementProposalRequest.from_decision_request_payload(records[0].request.payload)
+    record = _accepted_proposal(decisions, movement_proposal_request_id)
+    proposal = MovementProposalRequest.from_decision_request_payload(record.request.payload)
     proposal = replace(proposal, context={**(proposal.context or {}), RETRY_PACKET_KEY: packet_id})
     return _request_movement_proposal_retry(
         state=state,
@@ -165,7 +173,7 @@ def request_escape_survivor_retry(
 @dataclass(frozen=True, slots=True)
 class CompletedEscapeRetry:
     packet_id: str
-    application: MortalWoundApplication
+    application: MortalWoundApplication | None
     saved_rolls: tuple[DesperateEscapeRoll, ...]
     start_engaged_enemy_unit_ids: tuple[str, ...] | None
 
@@ -201,11 +209,25 @@ def completed_escape_retry(
     proposal: MovementProposalRequest,
     fall_back_mode: FallBackModeKind,
 ) -> CompletedEscapeRetry | None:
+    forced = forced_survivor_retry(
+        event_records=decisions.event_log.records,
+        decision_records=decisions.records,
+        proposal=proposal,
+    )
     packet_id = (proposal.context or {}).get(RETRY_PACKET_KEY)
     if packet_id is None:
         return None
     if not isinstance(packet_id, str):
         raise GameLifecycleError("Hazard survivor retry requires its completed packet ID.")
+    if forced is not None:
+        if fall_back_mode is not FallBackModeKind.DESPERATE_ESCAPE:
+            raise GameLifecycleError("Forced survivor retry mode drifted.")
+        return CompletedEscapeRetry(
+            packet_id,
+            None,
+            forced.desperate_escape_rolls,
+            recorded_fall_back_start_engagement(forced),
+        )
     chain = completed_escape_hazard_chain(
         application_id=packet_id,
         event_records=decisions.event_log.records,
@@ -380,3 +402,250 @@ def forced_escape_outcome_casualties(
     if len(set(casualty_ids)) != len(casualty_ids):
         raise GameLifecycleError("Forced Fall Back outcome casualty is duplicated.")
     return tuple(sorted(casualty_ids))
+
+
+def _accepted_proposal(decisions: DecisionController, request_id: str) -> DecisionRecord:
+    records = [r for r in decisions.records if r.request.request_id == request_id]
+    if len(records) != 1:
+        raise GameLifecycleError("Fall Back survivor lost its accepted proposal.")
+    return records[0]
+
+
+def retained_escape_path_blocked(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    movement_proposal_request_id: str,
+    ruleset_descriptor: RulesetDescriptor,
+    resolution: FallBackActionResult,
+    casualty_ids: set[str],
+    ability_index: AbilityCatalogIndex,
+    runtime_modifier_registry: RuntimeModifierRegistry,
+) -> bool:
+    """Revalidate full survivor paths when an earlier mover now occupies its start."""
+    from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
+    from warhammer40k_core.engine.phases.movement_action_decisions import (
+        _forced_desperate_escape_source_rule_ids_from_context,
+    )
+    from warhammer40k_core.engine.phases.movement_resolution_flow import resolve_fall_back_witness
+    from warhammer40k_core.engine.phases.movement_rules_units import (
+        rules_unit_placement_for_movement,
+    )
+    from warhammer40k_core.engine.phases.movement_validation import (
+        _movement_mode_from_proposal_submission,
+    )
+
+    record = _accepted_proposal(decisions, movement_proposal_request_id)
+    request = MovementProposalRequest.from_decision_request_payload(record.request.payload)
+    submission = MovementProposalPayload.from_payload(
+        cast(MovementProposalPayloadPayload, record.result.payload)
+    )
+    scenario = battlefield_scenario_for_state(state=state)
+    unit, placement = rules_unit_placement_for_movement(
+        state=state, scenario=scenario, unit_instance_id=resolution.unit_instance_id
+    )
+    paths = tuple(p for p in resolution.witness.model_paths if p[0] not in casualty_ids)
+    check = resolve_fall_back_witness(
+        state=state,
+        scenario=scenario,
+        ruleset_descriptor=ruleset_descriptor,
+        rules_unit=unit,
+        rules_unit_placement=placement,
+        witness=PathWitness.for_paths(paths),
+        proposal_request=request,
+        movement_mode=_movement_mode_from_proposal_submission(
+            submission=submission, action=MovementPhaseActionKind.FALL_BACK
+        ),
+        fall_back_mode=FallBackModeKind.DESPERATE_ESCAPE,
+        start_engaged_enemy_unit_ids=recorded_fall_back_start_engagement(resolution),
+        forced_desperate_escape_source_rule_ids=_forced_desperate_escape_source_rule_ids_from_context(
+            request.context or {}
+        ),
+        runtime_modifier_registry=runtime_modifier_registry,
+        ability_index=ability_index,
+    )
+    return not check.is_valid
+
+
+def reject_forced_survivor_path(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    movement_proposal_request_id: str,
+    resolution: FallBackActionResult,
+    violation_code: str,
+    message: str,
+) -> LifecycleStatus:
+    """No hazard damage occurred. Bind the retry to the actual forced test."""
+    from warhammer40k_core.engine.phases.movement_resolution_flow import (
+        _reject_invalid_movement_resolution,
+    )
+
+    record = _accepted_proposal(decisions, movement_proposal_request_id)
+    request = MovementProposalRequest.from_decision_request_payload(record.request.payload)
+    tests = [
+        e.payload
+        for e in decisions.event_log.records
+        if e.event_type == "forced_desperate_escape_battle_shock_resolved"
+        and isinstance(e.payload, dict)
+        and e.payload.get("movement_proposal_request_id") == movement_proposal_request_id
+    ]
+    if len(tests) != 1 or resolution.failed_desperate_escape_rolls:
+        raise GameLifecycleError("Fall Back survivor retry requires its unique forced test.")
+    test_id = _object(tests[0], "battle_shock_result")["result_id"]
+    return _reject_invalid_movement_resolution(
+        state=state,
+        decisions=decisions,
+        result=record.result,
+        unit_instance_id=resolution.unit_instance_id,
+        action=MovementPhaseActionKind.FALL_BACK,
+        movement_payload=resolution.movement_payload,
+        rollback_record=None,
+        violation_code=violation_code,
+        message=message,
+        proposal_request=replace(
+            request, context={**(request.context or {}), RETRY_PACKET_KEY: test_id}
+        ),
+    )
+
+
+def forced_survivor_retry(
+    *,
+    event_records: tuple[EventRecord, ...],
+    decision_records: tuple[DecisionRecord, ...],
+    proposal: MovementProposalRequest,
+) -> FallBackActionResult | None:
+    """Distinguish a forced casualty with no hazard damage from a hazard packet."""
+    if proposal.movement_phase_action != "fall_back":
+        return None
+    # A retry, its mirror and its link can all name the wrong action. Use the
+    # recorded selection that opened this proposal sequence, before its result.
+    action_id = None
+    for record in decision_records:
+        if record.request.request_id == proposal.request_id:
+            break
+        if record.request.decision_type == SELECT_MOVEMENT_ACTION_DECISION_TYPE:
+            action_id = record.request.request_id
+    matches = [
+        (i, e.payload)
+        for i, e in enumerate(event_records)
+        if e.event_type == "forced_desperate_escape_battle_shock_resolved"
+        and isinstance(e.payload, dict)
+        and _object(e.payload, "action_result").get("request_id") == action_id
+        and e.payload.get("movement_proposal_request_id") != proposal.request_id
+    ]
+    if not matches:
+        return None
+    if len(matches) != 1:
+        raise GameLifecycleError("Forced survivor test identity is ambiguous.")
+    index, source = matches[0]
+    action = _object(source, "action_result")
+    original_id = source.get("movement_proposal_request_id")
+    original = FallBackActionResult.from_payload(
+        cast(FallBackActionResultPayload, _object(source, "fall_back_result")),
+        certified_paths=True,
+    )
+    if original.failed_desperate_escape_rolls:
+        # These retries are bound to a mortal wound application by the hazard chain.
+        return None
+    test_id = _object(source, "battle_shock_result").get("result_id")
+    originals = [
+        MovementProposalRequest.from_decision_request_payload(e.payload["payload"])
+        for e in event_records[:index]
+        if e.event_type == "decision_requested"
+        and isinstance(e.payload, dict)
+        and e.payload.get("request_id") == original_id
+    ]
+    if (
+        len(originals) != 1
+        or not isinstance(test_id, str)
+        or proposal.context != {**(originals[0].context or {}), RETRY_PACKET_KEY: test_id}
+    ):
+        raise GameLifecycleError("Forced survivor retry packet attribution drifted.")
+    rejected = [
+        i
+        for i, e in enumerate(event_records)
+        if e.event_type == "movement_proposal_invalid"
+        and isinstance(e.payload, dict)
+        and e.payload.get("request_id") == original_id
+        and e.payload.get("violation_code")
+        in ("unit_coherency_broken", "retained_model_blocks_path")
+    ]
+    if (
+        len(rejected) != 1
+        or rejected[0] <= index
+        or not isinstance(original_id, str)
+        or action.get("request_id") != proposal.source_decision_request_id
+        or action.get("result_id") != proposal.source_decision_result_id
+        or action.get("actor_id") != proposal.actor_id
+        or original.unit_instance_id != proposal.unit_instance_id
+        or not forced_escape_outcome_casualties(
+            event_records=event_records[: rejected[0]],
+            proposal_request_id=original_id,
+            unit_instance_id=proposal.unit_instance_id,
+            witness=original.witness,
+        )
+    ):
+        raise GameLifecycleError("Forced survivor retry differs from its casualty source.")
+    _verify_forced_retry_links(event_records, decision_records, rejected[0], originals[0], proposal)
+    return original
+
+
+def _verify_forced_retry_links(
+    events: tuple[EventRecord, ...],
+    decisions: tuple[DecisionRecord, ...],
+    first_rejection: int,
+    original: MovementProposalRequest,
+    current: MovementProposalRequest,
+) -> None:
+    """Follow the rejected original and any later rejected replacement witnesses."""
+    from warhammer40k_core.engine.mutation_decision_authority import validate_record_event_closure
+
+    predecessor = original.request_id
+    for index in range(first_rejection, len(events)):
+        rejection = events[index]
+        if (
+            rejection.event_type != "movement_proposal_invalid"
+            or not isinstance(rejection.payload, dict)
+            or rejection.payload.get("request_id") != predecessor
+        ):
+            continue
+        records = [r for r in decisions if r.request.request_id == predecessor]
+        if len(records) != 1 or records[0].result.result_id != rejection.payload.get("result_id"):
+            raise GameLifecycleError("Forced survivor retry rejected decision drifted.")
+        validate_record_event_closure(event_records=events, mutation_index=index, record=records[0])
+        # _request_movement_proposal_retry emits the new decision and then
+        # its source link immediately after recording the rejection.
+        pair = events[index + 1 : index + 3]
+        if (
+            len(pair) != 2
+            or pair[0].event_type != "decision_requested"
+            or pair[1].event_type != "movement_proposal_requested"
+            or not isinstance(pair[0].payload, dict)
+            or not isinstance(pair[1].payload, dict)
+        ):
+            raise GameLifecycleError("Forced survivor retry issuance drifted.")
+        request = MovementProposalRequest.from_decision_request_payload(
+            _object(pair[0].payload, "payload")
+        )
+        link = pair[1].payload
+        if (
+            request
+            != replace(
+                original,
+                request_id=request.request_id,
+                spatial_context_hash=request.spatial_context_hash,
+                context=current.context,
+            )
+            or pair[0].payload != request.to_decision_request().to_payload()
+            or link.get("request_id") != request.request_id
+            or link.get("previous_proposal_request_id") != predecessor
+            or link.get("rejected_result_id") != rejection.payload.get("result_id")
+            or link.get("source_decision_request_id") != original.source_decision_request_id
+            or link.get("source_decision_result_id") != original.source_decision_result_id
+        ):
+            raise GameLifecycleError("Forced survivor retry source link drifted.")
+        if request == current:
+            return
+        predecessor = request.request_id
+    raise GameLifecycleError("Forced survivor retry lacks its rejection chain.")

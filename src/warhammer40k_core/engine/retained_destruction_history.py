@@ -35,6 +35,35 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
 
 
+def _validate_opening_timing(
+    state: GameState,
+    events: tuple[EventRecord, ...],
+    death_index: int,
+    opening_index: int,
+    opening: dict[str, JsonValue],
+) -> None:
+    """A retained casualty must open in its own phase, even after turn rollover."""
+    from warhammer40k_core.engine.objective_control_boundary_history_integrity import (
+        completed_phase_objective_control_context,
+    )
+
+    for index in range(death_index + 1, len(events)):
+        event = events[index]
+        if event.event_type != "battle_phase_completed":
+            continue
+        if index < opening_index:
+            raise GameLifecycleError("Fight On Death opening timing drift.")
+        expected = completed_phase_objective_control_context(state=state, event=event)
+        break
+    else:
+        phase = state.current_battle_phase
+        if phase is None or state.active_player_id is None:
+            raise GameLifecycleError("Fight On Death opening timing drift.")
+        expected = (state.battle_round, state.active_player_id, phase.value)
+    if (opening["battle_round"], opening["active_player_id"], opening["phase"]) != expected:
+        raise GameLifecycleError("Fight On Death opening timing drift.")
+
+
 def validate_retained_destruction_history(
     *,
     state: GameState,
@@ -64,6 +93,8 @@ def validate_retained_destruction_history(
     opening_payloads: dict[str, dict[str, JsonValue]] = {}
     selection_indexes: dict[str, int] = {}
     for index, event in enumerate(event_records):
+        if records and event.event_type == "battle_phase_completed":
+            raise GameLifecycleError("Fight On Death cleanup crossed a completed phase.")
         if event.event_type == "fight_on_death_retention_opened":
             payload = _object(event.payload)
             from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -107,6 +138,7 @@ def validate_retained_destruction_history(
                 or event_records[logical_index] != cause.logical_death_event
             ):
                 raise GameLifecycleError("Fight On Death retention precedes its logical death.")
+            _validate_opening_timing(state, event_records, logical_index, index, payload)
             if record.owner_kind is DestructionOwnerKind.ATTACK:
                 sequence = AttackSequence.from_payload(
                     cast(AttackSequencePayload, record.owner_context)
@@ -127,6 +159,10 @@ def validate_retained_destruction_history(
                     event_records=event_records[:index],
                     pending_decision_requests=(),
                 )
+            elif record.owner_kind is DestructionOwnerKind.ATTACK_MORTAL:
+                from warhammer40k_core.engine.retained_attack_mortals import validate_packet
+
+                validate_packet(state, cause, event_records[:index], record)
             elif record.owner_kind is DestructionOwnerKind.RULE:
                 from warhammer40k_core.engine.model_destruction_cause_producers import (
                     rule_effect_model_destruction_authority_context,
@@ -143,16 +179,19 @@ def validate_retained_destruction_history(
                     raise GameLifecycleError("Fight On Death rule source context drift.")
             opened.add(record.cause_id)
             from warhammer40k_core.engine.retained_destruction_trigger_history import (
-                validate_retention_trigger_history,
+                validate_retention_trigger_history_from_state,
             )
 
-            validate_retention_trigger_history(
+            validate_retention_trigger_history_from_state(
+                state=state,
+                decision_records=decision_records,
+                opening_index=index,
                 record=record,
                 cause=cause,
                 battle_round=payload["battle_round"],
                 active_player_id=_string(payload, "active_player_id"),
                 phase=_string(payload, "phase"),
-                event_records=event_records[:index],
+                event_records=event_records,
             )
             opening_payloads[record.cause_id] = payload
             records[record.cause_id] = record
@@ -211,6 +250,7 @@ def validate_retained_destruction_history(
                     "active_player_id",
                     "phase",
                 }
+                or type(payload["battle_round"]) is not int
                 or payload["battle_round"] != opening["battle_round"]
                 or payload["active_player_id"] != opening["active_player_id"]
                 or payload["phase"] != opening["phase"]
@@ -405,7 +445,7 @@ def validate_retained_destruction_history(
             )
         validate_retained_placement(state=state, record=record)
         if record.stage is RetainedDestructionStage.OFFERED:
-            validate_retention_grants(state=state, record=record)
+            validate_retention_grants(state=state, record=record, event_records=event_records)
             exclusions = (
                 (RetainedAttackAction.SHOOT,)
                 if retained_shooting_action_is_blocked(state=state, placement=record.placement)

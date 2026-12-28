@@ -469,7 +469,7 @@ WS14 step 1 is implemented as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-blocked-row-classification-v1`
 - source-payload SHA-256 checksum:
-  `cadf1e6e0463fc75a1c90004fc5edd0442741138eba3abd918e6c469993bc157`
+  `7e8dc3ebcb88312bde968bf983b59c5c5f990973ff2baeefbc1c61f250dc56a2`
 - upstream Phase 17F checksum:
   `f75b55fd627ea8be710833330972ba93cd3506d0db20d469f1a0dedd86f3112c`
 - bridge source version: `10th-edition-2026-06-14`

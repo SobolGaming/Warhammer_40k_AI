@@ -181,6 +181,9 @@ UNIT_MODULES = (
 
 DIRECT_ENGAGEMENT_RANGE_CALL_ALLOWLIST: Counter[tuple[str, str]] = Counter(
     {
+        # One physical part pair must satisfy both coherency axes for multipart models.
+        ("src/warhammer40k_core/engine/unit_coherency.py", "_models_within_coherency_limits"): 1,
+        ("src/warhammer40k_core/geometry/movement_envelope.py", "_models_are_coherent_pair"): 1,
         # Reconstructed per-model endpoint geometry at the completed event,
         # not a query against current whole-unit battlefield authority.
         (

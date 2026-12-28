@@ -4,6 +4,9 @@ from dataclasses import dataclass
 from typing import Self, TypedDict
 
 from warhammer40k_core.core.validation import IdentifierValidator
+from warhammer40k_core.rules.leading_attack_reroll_source import (
+    bind_unit_attack_rerolls,
+)
 from warhammer40k_core.rules.objective_retention_source import command_end_objective_retention_ir
 from warhammer40k_core.rules.parsed_tokens import (
     ParsedRuleText,
@@ -141,7 +144,9 @@ def compile_normalized_rule_text(
     objective_retention = command_end_objective_retention_ir(
         source_id=parsed_rule.source_id, normalized_text=normalized_text
     )
-    return bind_psychic_level_at_source_boundary(objective_retention or parsed_rule)
+    return bind_psychic_level_at_source_boundary(
+        objective_retention or bind_unit_attack_rerolls(parsed_rule)
+    )
 
 
 def compile_normalized_rule_text_payload(

@@ -30,12 +30,16 @@ from warhammer40k_core.engine.battle_shock_resolution_authority import (
 )
 from warhammer40k_core.engine.decision_record import DecisionRecord, DecisionRecordPayload
 from warhammer40k_core.engine.decision_request import (
-    DecisionOption,
     DecisionRequest,
     DecisionRequestPayload,
     parameterized_decision_option,
 )
-from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import (
+    EventRecord,
+    JsonValue,
+    canonical_json,
+    validate_json_value,
+)
 from warhammer40k_core.engine.healing import (
     SELECT_HEALING_MODEL_DECISION_TYPE,
     HealingEffect,
@@ -43,7 +47,9 @@ from warhammer40k_core.engine.healing import (
     HealingStepKind,
     HealingStepPayload,
     healing_effect_from_request,
+    healing_has_revival_capacity,
     healing_model_request,
+    healing_request_for_inventory,
 )
 from warhammer40k_core.engine.healing_revival import (
     SUBMIT_HEALING_REVIVAL_PLACEMENT_DECISION_TYPE,
@@ -56,7 +62,6 @@ from warhammer40k_core.engine.mortal_wound_application_authority import (
 from warhammer40k_core.engine.mortal_wound_model_allocation import (
     is_mortal_wound_resolution_request,
     mortal_wound_resolution_progress,
-    mortal_wound_resolution_source_context,
 )
 from warhammer40k_core.engine.mutation_decision_authority import (
     decision_event_payload_matches,
@@ -74,9 +79,10 @@ from warhammer40k_core.engine.rules_units import (
     current_rules_unit_views_for_identity,
 )
 
+from . import daemonic_terror
+
 _EFFECT_KIND = "daemonic_manifestation_battleline_revival"
 _PENDING_EVENT_TYPE = "chaos_daemons_daemonic_manifestation_revival_pending"
-_TERROR_PENDING_EVENT_TYPE = "chaos_daemons_daemonic_terror_mortal_wounds_pending"
 _SOURCE_CONTEXT_KEYS = frozenset(
     {
         "hook_id",
@@ -111,7 +117,10 @@ _PENDING_EVENT_KEYS = frozenset(
 
 @cache
 def _pending_outcome_provenance() -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
-    from warhammer40k_core.engine.damage_allocation import SELECT_FEEL_NO_PAIN_DECISION_TYPE
+    from warhammer40k_core.engine.damage_allocation import (
+        SELECT_DESTRUCTION_REACTION_DECISION_TYPE,
+        SELECT_FEEL_NO_PAIN_DECISION_TYPE,
+    )
     from warhammer40k_core.engine.mortal_wound_model_allocation import (
         SELECT_MORTAL_WOUND_MODEL_DECISION_TYPE,
     )
@@ -121,12 +130,13 @@ def _pending_outcome_provenance() -> tuple[frozenset[str], frozenset[str], froze
         frozenset(
             (
                 SELECT_FEEL_NO_PAIN_DECISION_TYPE,
+                SELECT_DESTRUCTION_REACTION_DECISION_TYPE,
                 SELECT_MORTAL_WOUND_MODEL_DECISION_TYPE,
                 SELECT_HEALING_MODEL_DECISION_TYPE,
                 SUBMIT_HEALING_REVIVAL_PLACEMENT_DECISION_TYPE,
             )
         ),
-        frozenset((_PENDING_EVENT_TYPE, _TERROR_PENDING_EVENT_TYPE)),
+        frozenset((_PENDING_EVENT_TYPE, daemonic_terror.PENDING_EVENT_TYPE)),
         frozenset((SELECT_HEALING_MODEL_DECISION_TYPE,)),
     )
 
@@ -162,17 +172,29 @@ def validate_daemonic_terror_pending_outcome(
         raise GameLifecycleError("Daemonic Terror outcome authority requires context.")
     events = context.decisions.event_log.records
     marker_identifies_provider = any(
-        event.event_type == _TERROR_PENDING_EVENT_TYPE
+        event.event_type == daemonic_terror.PENDING_EVENT_TYPE
         and isinstance(event.payload, dict)
         and event.payload.get("decision_request_id") == context.request.request_id
         for event in events
     )
-    if not is_mortal_wound_resolution_request(context.request):
+    from warhammer40k_core.engine.mortal_wound_destruction_routing import (
+        EVIDENCE_KEY,
+        first_rule_damage_request,
+        pending_rule_damage_for_request,
+        validate_rule_mortal_wound_progress,
+    )
+
+    interrupted = pending_rule_damage_for_request(
+        state=context.state, events=events, request=context.request
+    )
+    progress = interrupted
+    if interrupted is None and is_mortal_wound_resolution_request(context.request):
+        progress = mortal_wound_resolution_progress(context.request)
+    if progress is None:
         if marker_identifies_provider:
             raise GameLifecycleError("Daemonic Terror outcome provider identity drifted.")
         return None
-    progress = mortal_wound_resolution_progress(context.request)
-    source_context = mortal_wound_resolution_source_context(context.request)
+    source_context = progress.source_context
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
         army_rule,
     )
@@ -182,7 +204,14 @@ def validate_daemonic_terror_pending_outcome(
         isinstance(source_context, dict)
         and source_context.get("source_kind") == army_rule.DAEMONIC_TERROR_MORTAL_WOUNDS_SOURCE_KIND
     )
-    application_identifies_provider = ":daemonic-terror:" in progress.application_id
+    from warhammer40k_core.engine.rule_deadly_demise_mortal_wound_routing import (
+        is_rule_model_destruction_mortal_wound_request,
+    )
+
+    application_identifies_provider = (
+        ":daemonic-terror:" in progress.application_id
+        and not is_rule_model_destruction_mortal_wound_request(context.request)
+    )
     if not any(
         (
             source_identifies_provider,
@@ -194,9 +223,11 @@ def validate_daemonic_terror_pending_outcome(
         return None
     if not source_identifies_provider or not kind_identifies_provider:
         raise GameLifecycleError("Daemonic Terror outcome provider identity drifted.")
-    if not isinstance(source_context, dict) or frozenset(source_context) != frozenset(
-        ("source_kind", "battle_shock_result", "resolution_payload")
-    ):
+    routed = isinstance(source_context, dict) and EVIDENCE_KEY in source_context
+    keys = {"source_kind", "battle_shock_result", "resolution_payload"}
+    if routed:
+        keys.add(EVIDENCE_KEY)
+    if not isinstance(source_context, dict) or set(source_context) != keys:
         raise GameLifecycleError("Daemonic Terror source context drifted.")
     result_payload = _object(source_context.get("battle_shock_result"), "Battle-shock result")
     result = BattleShockResult.from_payload(cast(BattleShockResultPayload, result_payload))
@@ -205,16 +236,9 @@ def validate_daemonic_terror_pending_outcome(
         "Daemonic Terror resolution",
     )
     request_event_index = _exact_request_event_index(events=events, request=context.request)
-    resolved_matches = tuple(
-        (index, event)
-        for index, event in enumerate(events[:request_event_index])
-        if event.event_type == "battle_shock_test_resolved"
-        and isinstance(event.payload, dict)
-        and event.payload.get("battle_shock_result") == result.to_payload()
+    resolved_index, resolved_event = daemonic_terror.resolved_test(
+        events, request_event_index, result
     )
-    if len(resolved_matches) != 1:
-        raise GameLifecycleError("Daemonic Terror Battle-shock result authority drifted.")
-    resolved_index, resolved_event = resolved_matches[0]
     resolved_payload = _object(resolved_event.payload, "resolved event")
     resolution = parse_battle_shock_resolution_authority(
         event_records=events,
@@ -249,19 +273,8 @@ def validate_daemonic_terror_pending_outcome(
         )
     ):
         raise GameLifecycleError("Daemonic Terror outcome predicate drifted.")
-    activation_index = outcome_activation_index(
-        events=events,
-        result_id=result.result_id,
-        source_rule_id=source_rule_id,
-        owner_player_id=daemon_player_id,
-        resolved_index=resolved_index,
-        boundary_index=request_event_index,
-    )
-    d3_result = _exact_daemonic_terror_d3(
-        events=events,
-        resolved_index=activation_index,
-        request_event_index=request_event_index,
-        unit_instance_id=target.unit_instance_id,
+    d3_result = daemonic_terror.damage_roll(
+        events, resolved_index, request_event_index, result, source_rule_id, daemon_player_id
     )
     expected_resolution = validate_json_value(
         {
@@ -275,7 +288,30 @@ def validate_daemonic_terror_pending_outcome(
             "d3_result": d3_result.to_payload(),
         }
     )
-    if resolution_payload != expected_resolution:
+    from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
+    from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
+        MortalWoundDestructionEvidence,
+    )
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+    if interrupted is None:
+        # Split can replace the tested roster before the damage decision.
+        live = rules_unit_view_by_id(state=context.state, unit_instance_id=target.unit_instance_id)
+        if routed != daemonic_terror.needs_reactions(context.state, live, progress):
+            raise GameLifecycleError("Daemonic Terror reaction routing drifted.")
+    evidence = (
+        validate_rule_mortal_wound_progress(progress) if routed else progress.destruction_evidence
+    )
+    expected_evidence = MortalWoundDestructionEvidence.for_non_attack_state(
+        state=context.state,
+        destroying_player_id=daemon_player_id,
+        source_rules_unit_instance_id=None,
+        source_model_instance_id=None,
+        destruction_source_kind=DestructionSourceKind.ABILITY,
+        action_phase=resolution.phase,
+        source_step="daemonic_terror_mortal_wounds",
+    )
+    if canonical_json(resolution_payload) != canonical_json(expected_resolution):
         raise GameLifecycleError("Daemonic Terror resolution payload drifted.")
     if (
         progress.application_id != f"{result.result_id}:daemonic-terror:{target.unit_instance_id}"
@@ -283,10 +319,8 @@ def validate_daemonic_terror_pending_outcome(
         or progress.defender_player_id != result.request.player_id
         or progress.mortal_wounds != d3_result.value
         or not progress.spill_over
-        or progress.destruction_evidence is None
-        or progress.destruction_evidence.destroying_player_id != daemon_player_id
-        or progress.destruction_evidence.action_phase is not resolution.phase
-        or progress.destruction_evidence.source_step != "daemonic_terror_mortal_wounds"
+        or progress.priority_model_ids
+        or evidence != expected_evidence
     ):
         raise GameLifecycleError("Daemonic Terror mortal wound progress drifted.")
     validate_pending_mortal_wound_application_authority(
@@ -299,26 +333,26 @@ def validate_daemonic_terror_pending_outcome(
             game_id=context.state.game_id,
         ),
     )
-    expected_marker = validate_json_value(
-        {
-            **resolution_payload,
-            "decision_request_id": context.request.request_id,
-            "remaining_mortal_wounds": progress.remaining_mortal_wounds,
-        }
+    marker_index, marker_request_id = (
+        first_rule_damage_request(events, interrupted)
+        if interrupted is not None
+        else (request_event_index, context.request.request_id)
     )
-    markers = tuple(
-        (index, event)
-        for index, event in enumerate(events)
-        if event.event_type == _TERROR_PENDING_EVENT_TYPE
-        and isinstance(event.payload, dict)
-        and event.payload.get("decision_request_id") == context.request.request_id
-    )
-    if (
-        len(markers) != 1
-        or markers[0][0] <= request_event_index
-        or markers[0][1].payload != expected_marker
+    if any(
+        e.event_type == "chaos_daemons_daemonic_terror_mortal_wounds_applied"
+        and isinstance(e.payload, dict)
+        and e.payload.get("battle_shock_result_id") == result.result_id
+        and e.payload.get("player_id") == daemon_player_id
+        for e in events
     ):
-        raise GameLifecycleError("Daemonic Terror pending marker authority drifted.")
+        raise GameLifecycleError("Daemonic Terror cannot be both pending and applied.")
+    daemonic_terror.validate_marker(
+        events,
+        marker_index,
+        marker_request_id,
+        resolution_payload,
+        progress.remaining_mortal_wounds,
+    )
     return BattleShockPendingOutcomeAuthority(
         result=result,
         resolved_event_index=resolved_index,
@@ -412,6 +446,8 @@ def validate_july_daemonic_manifestation_pending_outcome(
         if model_healing
         else _SOURCE_CONTEXT_KEYS
     )
+    if not model_healing and "alternative_heal_model_ids" in source_context:
+        context_keys = context_keys | {"alternative_heal_model_ids"}
     if frozenset(source_context) != context_keys:
         raise GameLifecycleError("Daemonic Manifestation outcome source context drifted.")
 
@@ -465,6 +501,7 @@ def validate_july_daemonic_manifestation_pending_outcome(
     daemon_army = historical.army_for_player(result.request.player_id)
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
         army_rule,
+        manifestation_healing,
     )
     from warhammer40k_core.engine.fight_opening_objective_control import (
         fight_battle_shock_test_history,
@@ -486,7 +523,6 @@ def validate_july_daemonic_manifestation_pending_outcome(
         not result.passed
         or target.owner_player_id != result.request.player_id
         or daemon_army.detachment_selection.faction_id != army_rule.CHAOS_DAEMONS_FACTION_ID
-        or army_rule.rules_unit_has_keyword(target, "BATTLELINE") == model_healing
         or not army_rule.historical_daemonic_manifestation_applies(
             context=tested,
             daemon_army=tested.army_for_player(result.request.player_id),
@@ -495,24 +531,24 @@ def validate_july_daemonic_manifestation_pending_outcome(
     ):
         raise GameLifecycleError("Daemonic Manifestation outcome predicate drifted.")
 
-    target_model_ids = {model.model_instance_id for model in target.own_models}
-    character_model_ids = set(target.character_model_ids(target.own_models))
-    for component in target.components:
-        if army_rule.unit_has_keyword(component.unit, "CHARACTER"):
-            character_model_ids.update(
-                model.model_instance_id for model in component.unit.own_models
-            )
-    destroyed_ids = tuple(
-        sorted(
+    destroyed_ids = manifestation_healing.eligible_destroyed_non_character_model_ids(
+        rules_unit=target,
+        removed_ids={
             row.model_instance_id
             for row in historical.physical_models
-            if row.model_instance_id in target_model_ids
-            and row.presence == "destroyed"
-            and row.model_instance_id not in character_model_ids
+            if row.presence == "destroyed"
+        },
+    )
+    can_revive = (
+        army_rule.rules_unit_has_keyword(target, "BATTLELINE")
+        and bool(destroyed_ids)
+        and healing_has_revival_capacity(
+            rules_unit=target,
+            starting_strength=historical.starting_strength(target.unit_instance_id),
         )
     )
-    if not model_healing and not destroyed_ids:
-        raise GameLifecycleError("Daemonic Manifestation revival lacks destroyed models.")
+    if can_revive == model_healing:
+        raise GameLifecycleError("Daemonic Manifestation outcome predicate drifted.")
     d3_result = _exact_manifestation_d3(
         events=events,
         resolved_index=activation_index,
@@ -577,6 +613,7 @@ def validate_july_daemonic_manifestation_pending_outcome(
                 "player_id": daemon_army.player_id,
                 "unit_instance_id": target.unit_instance_id,
                 "eligible_revival_model_ids": list(destroyed_ids),
+                **manifestation_healing.alternative_healing_context(target),
                 "revive_destroyed_models_only": True,
                 "revive_model_full_health": True,
                 "allow_revival_finish": True,
@@ -595,6 +632,7 @@ def validate_july_daemonic_manifestation_pending_outcome(
     )
     initial_pending_index = _validate_initial_pending_event(
         context=context,
+        target=target,
         result=result,
         phase=resolution.phase.value,
         expected_effect=expected_effect,
@@ -687,10 +725,14 @@ def _placement_producer_identifies_provider(
     """Authenticate a placement from its recorded selection producer, not child routing."""
 
     records = context.decisions.records
+    prefix = f"{hook_id}:daemonic-manifestation-battleline:"
+    unmatched: set[str] = set()
     producers_by_id: dict[str, list[tuple[DecisionRecord, DecisionRecordPayload]]] = {}
     for record in records:
         if record.request.decision_type == SELECT_HEALING_MODEL_DECISION_TYPE:
             producers_by_id.setdefault(record.record_id, []).append((record, record.to_payload()))
+            if record.request.request_id.startswith(prefix):
+                unmatched.add(record.record_id)
     if not producers_by_id:
         return False
 
@@ -714,6 +756,7 @@ def _placement_producer_identifies_provider(
         if len(producer_records) != 1:
             continue
         producer = producer_records[0]
+        unmatched.discard(producer.record_id)
         root_effect = healing_effect_from_request(request=producer.request)
         initial_effect_payload = root_effect.to_payload() | {"resolved_steps": []}
         marker_matches = tuple(
@@ -721,14 +764,26 @@ def _placement_producer_identifies_provider(
             for index, event in enumerate(events[:producer_index])
             if event.event_type == _PENDING_EVENT_TYPE
             and isinstance(event.payload, dict)
-            and event.payload.get("healing_effect") == initial_effect_payload
+            and (
+                event.payload.get("decision_request_id") == producer.request.request_id
+                or _object(event.payload.get("healing_effect"), "pending effect").get("effect_id")
+                == root_effect.effect_id
+            )
         )
-        if not marker_matches:
+        if (
+            not marker_matches
+            and not root_effect.effect_id.startswith(prefix)
+            and not producer.request.request_id.startswith(prefix)
+        ):
             continue
         if len(marker_matches) != 1:
             raise GameLifecycleError("Daemonic Manifestation pending occurrence drifted.")
         marker_index, marker = marker_matches[0]
         marker_payload = _object(marker.payload, "pending event")
+        if canonical_json(marker_payload.get("healing_effect")) != canonical_json(
+            initial_effect_payload
+        ):
+            raise GameLifecycleError("Daemonic Manifestation pending evidence drifted.")
         initial_request_id = _identifier(
             marker_payload.get("decision_request_id"),
             "initial request ID",
@@ -753,14 +808,12 @@ def _placement_producer_identifies_provider(
         )
         if (
             initial_request.request_id != initial_request_id
-            or initial_effect.to_payload() != initial_effect_payload
+            or canonical_json(initial_effect.to_payload()) != canonical_json(initial_effect_payload)
             or initial_effect.source_rule_id != source_rule_id
             or root_context is None
             or root_context.get("effect_kind") != _EFFECT_KIND
             or root_context.get("hook_id") != hook_id
-            or not initial_effect.effect_id.startswith(
-                f"{hook_id}:daemonic-manifestation-battleline:"
-            )
+            or not initial_effect.effect_id.startswith(prefix)
         ):
             raise GameLifecycleError("Daemonic Manifestation outcome provider identity drifted.")
         if marker_payload.get("source_rule_id") != source_rule_id or marker_payload.get(
@@ -776,10 +829,19 @@ def _placement_producer_identifies_provider(
         )
         selected = producer.request.option_by_id(producer.result.selected_option_id)
         selected_payload = _object(selected.payload, "revival selection")
-        if selected_payload.get("selection_kind") != HealingStepKind.REVIVE_MODEL.value:
-            continue
-        model_id = _identifier(selected_payload.get("model_instance_id"), "revival model ID")
-        if producer.result.payload != selected.payload:
+        kind = selected_payload.get("selection_kind")
+        if kind not in (
+            HealingStepKind.REVIVE_MODEL.value,
+            HealingStepKind.FINISH.value,
+            HealingStepKind.HEAL_WOUND.value,
+        ):
+            raise GameLifecycleError("Daemonic Manifestation healing selection drifted.")
+        model_id = (
+            None
+            if kind == HealingStepKind.FINISH.value
+            else _identifier(selected_payload.get("model_instance_id"), "healing model ID")
+        )
+        if canonical_json(producer.result.payload) != canonical_json(selected.payload):
             raise GameLifecycleError("Daemonic Manifestation revival selection drifted.")
         if producer_index + 1 == len(events):
             raise GameLifecycleError("Daemonic Manifestation placement chronology drifted.")
@@ -792,10 +854,13 @@ def _placement_producer_identifies_provider(
                 event=child_event,
                 effect=root_effect,
                 model_id=model_id,
+                selection_kind=_identifier(kind, "selection kind"),
                 request_id=producer.request.request_id,
                 result_id=producer.result.result_id,
             )
             continue
+        if kind != HealingStepKind.REVIVE_MODEL.value or model_id is None:
+            raise GameLifecycleError("Daemonic Manifestation healing step drifted.")
         if child_event.event_type != "decision_requested" or not isinstance(
             child_event.payload, dict
         ):
@@ -830,7 +895,9 @@ def _placement_producer_identifies_provider(
                     before_event_index=producer_index + 1,
                 ),
             )
-            if child_request != expected_request:
+            if canonical_json(child_request.to_payload()) != canonical_json(
+                expected_request.to_payload()
+            ):
                 raise GameLifecycleError(
                     "Daemonic Manifestation outcome provider identity drifted."
                 )
@@ -869,10 +936,16 @@ def _placement_producer_identifies_provider(
                 before_event_index=producer_index + 1,
             ),
         )
-        if child_request != expected_request:
+        if canonical_json(child_request.to_payload()) != canonical_json(
+            expected_request.to_payload()
+        ):
             raise GameLifecycleError("Daemonic Manifestation outcome provider identity drifted.")
         if context.request == child_request:
             claims += 1
+    # An altered result can no longer match its own event. That must not
+    # silently remove a provider-owned selection from the checked history.
+    if unmatched:
+        raise GameLifecycleError("Daemonic Manifestation selection ledger drifted.")
     if claims > 1:
         raise GameLifecycleError("Daemonic Manifestation pending descendant is ambiguous.")
     return claims == 1
@@ -948,19 +1021,24 @@ def _validate_completed_selection_step(
     event_index: int,
     event: EventRecord,
     effect: HealingEffect,
-    model_id: str,
+    model_id: str | None,
+    selection_kind: str,
     request_id: str,
     result_id: str,
 ) -> None:
     step = _healing_step_from_event(event=event, effect=effect)
     if (
         step.step_index != effect.next_step_index()
-        or step.step_kind
-        not in {
-            HealingStepKind.REVIVE_MODEL_EMBARKED,
-            HealingStepKind.REVIVE_MODEL_IN_RESERVES,
-            HealingStepKind.REVIVE_MODEL_DESTROYED_NO_CAPACITY,
-        }
+        or not (
+            step.step_kind
+            in {
+                HealingStepKind.REVIVE_MODEL_EMBARKED,
+                HealingStepKind.REVIVE_MODEL_IN_RESERVES,
+                HealingStepKind.REVIVE_MODEL_DESTROYED_NO_CAPACITY,
+            }
+            if selection_kind == HealingStepKind.REVIVE_MODEL.value
+            else step.step_kind.value == selection_kind
+        )
         or step.model_instance_id != model_id
         or step.request_id != request_id
         or step.result_id != result_id
@@ -1034,7 +1112,7 @@ def _healing_step_from_event(*, event: EventRecord, effect: HealingEffect) -> He
                 target_unit_instance_id=effect.target_unit_instance_id,
             )
         )
-    if event.payload != expected_payload:
+    if canonical_json(event.payload) != canonical_json(expected_payload):
         raise GameLifecycleError("Daemonic Manifestation healing step drifted.")
     return step
 
@@ -1064,32 +1142,9 @@ def _exact_manifestation_d3(
     return D3RollResult.from_source_d6_result(matches[0])
 
 
-def _exact_daemonic_terror_d3(
-    *,
-    events: tuple[EventRecord, ...],
-    resolved_index: int,
-    request_event_index: int,
-    unit_instance_id: str,
-) -> D3RollResult:
-    spec = DiceRollSpec(
-        expression=DiceExpression(quantity=1, sides=6),
-        reason="Daemonic Terror mortal wounds",
-        roll_type="chaos_daemons.daemonic_terror_mortal_wounds_d3",
-        actor_id=unit_instance_id,
-    )
-    matches = tuple(
-        DiceRollResult.from_payload(cast(DiceRollResultPayload, event.payload))
-        for event in events[resolved_index + 1 : request_event_index]
-        if event.event_type == "dice_rolled" and isinstance(event.payload, dict)
-    )
-    exact = tuple(roll for roll in matches if roll.spec == spec)
-    if len(exact) != 1:
-        raise GameLifecycleError("Daemonic Terror D3 authority drifted.")
-    return D3RollResult.from_source_d6_result(exact[0])
-
-
 def _validate_initial_pending_event(
     *,
+    target: RulesUnitView,
     context: BattleShockPendingOutcomeAuthorityContext,
     result: BattleShockResult,
     phase: str,
@@ -1130,7 +1185,9 @@ def _validate_initial_pending_event(
     )
     # The initial event always names the first request, which may differ from the current one.
     expected["decision_request_id"] = payload.get("decision_request_id")
-    if frozenset(payload) != _PENDING_EVENT_KEYS or payload != expected:
+    if frozenset(payload) != _PENDING_EVENT_KEYS or canonical_json(payload) != canonical_json(
+        expected
+    ):
         raise GameLifecycleError("Daemonic Manifestation pending evidence drifted.")
     initial_request_id = _identifier(payload.get("decision_request_id"), "initial request ID")
     initial_request_events = tuple(
@@ -1145,8 +1202,39 @@ def _validate_initial_pending_event(
     initial_request = DecisionRequest.from_payload(
         cast(DecisionRequestPayload, initial_request_events[0].payload)
     )
+    from warhammer40k_core.engine.healing_off_battlefield import revival_location
+
+    location = revival_location(state=context.state, unit_instance_id=target.unit_instance_id)
+    # Embarked occupancy can change with each return. Authenticate the original
+    # location separately from the current request's live transport capacity.
+    if isinstance(location, dict) and location.get("kind") == "embarked":
+        from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+        from warhammer40k_core.engine.transport_keyword_eligibility import slots_for_model
+
+        live = rules_unit_view_by_id(state=context.state, unit_instance_id=target.unit_instance_id)
+        component = next(c for c in live.components if any(m.is_alive for m in c.unit.own_models))
+        cargo = context.state.transport_cargo_state_for_embarked_unit(
+            component.unit.unit_instance_id
+        )
+        occupied = location.get("occupied_model_count")
+        if cargo is None or type(occupied) is not int:
+            raise GameLifecycleError("Daemonic Manifestation initial transport drifted.")
+        location["occupied_model_count"] = occupied - sum(
+            slots_for_model(cargo.capacity_profile.model_capacity, model.keyword_assignment)
+            for model in live.alive_models()
+            if model.model_instance_id in destroyed_ids
+        )
+    expected_initial = healing_request_for_inventory(
+        effect=expected_effect,
+        target=target,
+        step_kind=HealingStepKind.REVIVE_MODEL,
+        model_ids=destroyed_ids,
+        actor_id=target.owner_player_id,
+        location=location,
+    )
     if (
-        _effect_from_supported_request(initial_request) != expected_effect
+        canonical_json(initial_request.to_payload())
+        != canonical_json(expected_initial.to_payload())
         or initial_request.request_id != initial_request_id
     ):
         raise GameLifecycleError("Daemonic Manifestation initial request drifted.")
@@ -1163,7 +1251,9 @@ def _validate_effect_prefix(
     initial_pending_index: int,
     request_event_index: int,
 ) -> None:
-    if effect.to_payload() | {"resolved_steps": []} != expected_effect.to_payload():
+    if canonical_json(effect.to_payload() | {"resolved_steps": []}) != canonical_json(
+        expected_effect.to_payload()
+    ):
         # Dict union intentionally replaces only the authenticated progress field.
         raise GameLifecycleError("Daemonic Manifestation healing effect authority drifted.")
     step_events = tuple(
@@ -1211,69 +1301,21 @@ def _validate_exact_pending_request(
     }
     remaining_ids = tuple(model_id for model_id in destroyed_ids if model_id not in revived_ids)
     if context.request.decision_type == SELECT_HEALING_MODEL_DECISION_TYPE:
-        step_index = effect.next_step_index()
-        options = (
-            *(
-                DecisionOption(
-                    option_id=(
-                        f"{effect.effect_id}:healing-step-{step_index:03d}:model:{model_id}"
-                    ),
-                    label=f"Revive {_model_name(target=target, model_instance_id=model_id)}",
-                    payload=validate_json_value(
-                        {
-                            "submission_kind": SELECT_HEALING_MODEL_DECISION_TYPE,
-                            "selection_kind": HealingStepKind.REVIVE_MODEL.value,
-                            "effect_id": effect.effect_id,
-                            "target_unit_instance_id": effect.target_unit_instance_id,
-                            "step_index": step_index,
-                            "model_instance_id": model_id,
-                            "legal_model_ids": list(remaining_ids),
-                            "source_rule_id": effect.source_rule_id,
-                            "source_context": effect.source_context,
-                        }
-                    ),
-                )
-                for model_id in remaining_ids
-            ),
-            DecisionOption(
-                option_id=f"{effect.effect_id}:healing-step-{step_index:03d}:finish",
-                label="Finish returning models",
-                payload=validate_json_value(
-                    {
-                        "submission_kind": SELECT_HEALING_MODEL_DECISION_TYPE,
-                        "selection_kind": HealingStepKind.FINISH.value,
-                        "effect_id": effect.effect_id,
-                        "target_unit_instance_id": effect.target_unit_instance_id,
-                        "step_index": step_index,
-                        "model_instance_id": None,
-                        "legal_model_ids": list(remaining_ids),
-                        "source_rule_id": effect.source_rule_id,
-                        "source_context": effect.source_context,
-                    }
-                ),
-            ),
-        )
         from warhammer40k_core.engine.healing_off_battlefield import revival_location
 
-        location = revival_location(
-            state=context.state, unit_instance_id=effect.target_unit_instance_id
-        )
-        expected_request = DecisionRequest(
-            request_id=f"{effect.effect_id}:healing-step-{step_index:03d}",
-            decision_type=SELECT_HEALING_MODEL_DECISION_TYPE,
-            actor_id=expected_effect.selection_actor_player_id,
-            payload=validate_json_value(
-                {
-                    "selection_kind": HealingStepKind.REVIVE_MODEL.value,
-                    "effect": effect.to_payload(),
-                    "step_index": step_index,
-                    "legal_model_ids": list(remaining_ids),
-                    **({"revival_location": location} if location is not None else {}),
-                }
+        expected_request = healing_request_for_inventory(
+            effect=effect,
+            target=target,
+            step_kind=HealingStepKind.REVIVE_MODEL,
+            model_ids=remaining_ids,
+            actor_id=target.owner_player_id,
+            location=revival_location(
+                state=context.state, unit_instance_id=effect.target_unit_instance_id
             ),
-            options=options,
         )
-        if context.request != expected_request:
+        if canonical_json(context.request.to_payload()) != canonical_json(
+            expected_request.to_payload()
+        ):
             raise GameLifecycleError("Daemonic Manifestation healing request drifted.")
         return
     payload = _object(context.request.payload, "revival placement request")
@@ -1304,11 +1346,22 @@ def _validate_exact_pending_request(
         request_id=selection_request_id,
         result_id=selection_result_id,
     )
+    parent = healing_request_for_inventory(
+        effect=effect,
+        target=target,
+        step_kind=HealingStepKind.REVIVE_MODEL,
+        model_ids=remaining_ids,
+        actor_id=target.owner_player_id,
+        location=None,
+    )
+    if canonical_json(record.request.to_payload()) != canonical_json(parent.to_payload()):
+        raise GameLifecycleError("Daemonic Manifestation revival selection drifted.")
     selected = record.request.option_by_id(record.result.selected_option_id)
     selected_payload = _object(selected.payload, "revival selection")
     if (
         selected_payload.get("model_instance_id") != model_id
-        or record.result.payload != selected.payload
+        or selected_payload.get("selection_kind") != HealingStepKind.REVIVE_MODEL.value
+        or canonical_json(record.result.payload) != canonical_json(selected.payload)
         or model_id not in remaining_ids
     ):
         raise GameLifecycleError("Daemonic Manifestation revival selection drifted.")
@@ -1339,17 +1392,10 @@ def _validate_exact_pending_request(
         ),
         options=(parameterized_decision_option(),),
     )
-    if context.request != expected_request:
+    if canonical_json(context.request.to_payload()) != canonical_json(
+        expected_request.to_payload()
+    ):
         raise GameLifecycleError("Daemonic Manifestation placement request drifted.")
-
-
-def _model_name(*, target: RulesUnitView, model_instance_id: str) -> str:
-    matches = tuple(
-        model.name for model in target.own_models if model.model_instance_id == model_instance_id
-    )
-    if len(matches) != 1:
-        raise GameLifecycleError("Daemonic Manifestation revival model is ambiguous.")
-    return matches[0]
 
 
 def _exact_request_event_index(
@@ -1360,7 +1406,9 @@ def _exact_request_event_index(
     matches = tuple(
         index
         for index, event in enumerate(events)
-        if event.event_type == "decision_requested" and event.payload == request.to_payload()
+        if event.event_type == "decision_requested"
+        and event.payload == request.to_payload()
+        and canonical_json(event.payload) == canonical_json(request.to_payload())
     )
     if len(matches) != 1:
         raise GameLifecycleError("Daemonic Manifestation pending request authority drifted.")

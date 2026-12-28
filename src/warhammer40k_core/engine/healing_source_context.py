@@ -137,3 +137,42 @@ def validate_healing_source_scope(source_context: JsonValue) -> None:
         raise GameLifecycleError("Model healing cannot also request explicit revival.")
     if healing_source_context_bool(source_context, "revive_model_full_health") and not revive_only:
         raise GameLifecycleError("Full-health revival requires explicit revival scope.")
+
+
+def alternative_heal_model_ids(context: JsonValue) -> tuple[str, ...]:
+    """Optional single-model healing available only before the first return."""
+    if not isinstance(context, dict) or "alternative_heal_model_ids" not in context:
+        return ()
+    ids = healing_source_context_identifier_tuple(context, "alternative_heal_model_ids")
+    returns = healing_source_context_identifier_tuple(context, "eligible_revival_model_ids")
+    if (
+        not ids
+        or ids != tuple(sorted(ids))
+        or not returns
+        or set(ids).intersection(returns)
+        or not healing_source_context_bool(context, "revive_destroyed_models_only")
+        or not healing_source_context_bool(context, "allow_revival_finish")
+    ):
+        raise GameLifecycleError("Invalid alternative model-healing scope.")
+    return ids
+
+
+def step_healing_scope(
+    context: JsonValue, steps: tuple[_HealingStepLike, ...], heal_kind: object, no_effect: object
+) -> JsonValue:
+    """A selected heal consumes the same rolled amount and cannot turn into a return."""
+    ids = alternative_heal_model_ids(context)
+    if not ids or not steps:
+        return context
+    first = steps[0]
+    if first.step_kind != heal_kind:
+        if any(step.step_kind == heal_kind for step in steps):
+            raise GameLifecycleError("Healing cannot follow a model return.")
+        return context
+    if first.model_instance_id not in ids or any(
+        step.step_kind != no_effect
+        and (step.step_kind != heal_kind or step.model_instance_id != first.model_instance_id)
+        for step in steps
+    ):
+        raise GameLifecycleError("Single-model healing choice drifted.")
+    return {"healing_model_instance_id": first.model_instance_id}

@@ -448,20 +448,11 @@ def historical_battle_shock_authority_context(
     )
     if state.mission_setup is None or state.battlefield_state is None:
         raise GameLifecycleError("Historical Battle-shock authority requires battle setup.")
-    armies = tuple(state.army_definitions)
-    pruned: frozenset[str] = frozenset()
-    if state.catalog_materialized_model_ids or state.catalog_unit_predecessors:
-        from warhammer40k_core.engine.model_ownership_history import catalog_ids_before
-        from warhammer40k_core.engine.objective_control_replacement_history import (
-            catalog_armies_for_inventory,
-        )
+    from warhammer40k_core.engine.objective_control_replacement_history import (
+        catalog_armies_before_event,
+    )
 
-        current = frozenset(
-            mid for army in armies for unit in army.units for mid in unit.own_model_ids()
-        )
-        expected = catalog_ids_before(current, event_records, boundary_event_index)
-        armies = catalog_armies_for_inventory(state, expected)
-        pruned = expected - current
+    armies, pruned = catalog_armies_before_event(state, event_records, boundary_event_index)
     return HistoricalBattleShockAuthorityContext(
         game_id=state.game_id,
         player_ids=tuple(state.player_ids),

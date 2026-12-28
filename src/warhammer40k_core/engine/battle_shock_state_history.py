@@ -22,6 +22,7 @@ from warhammer40k_core.engine.primary_mission_boundary_physical_authority import
 from warhammer40k_core.engine.rules_unit_starting_inventory import starting_rules_unit_inventory
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.army_mustering import ArmyDefinition
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.rules_unit_starting_inventory import RulesUnitStartingMembership
 
@@ -139,7 +140,9 @@ def _replay_battle_shock_state_until(
     decision_records: tuple[DecisionRecord, ...],
     stop_index: int,
 ) -> tuple[dict[str, BattleShockedUnitState], set[str]]:
-    owner_by_unit_id, model_ids_by_unit_id = _historical_unit_inventory(state=state)
+    owner_by_unit_id, model_ids_by_unit_id = _unit_inventory_before_event(
+        state=state, event_records=event_records, event_index=stop_index
+    )
     attached_by_identity = _starting_attached_records_by_identity(state=state)
     active_attached_ids = {
         record.rules_unit_instance_id
@@ -154,7 +157,18 @@ def _replay_battle_shock_state_until(
             replay_emergency_disembark_battle_shock,
         )
 
-        if is_emergency_disembark_completion(event):
+        emergency = is_emergency_disembark_completion(event)
+        # A later replacement changes the live roster, never a recorded status.
+        # Include casualties, as the engine does when recording the original failure.
+        if (state.catalog_materialized_model_ids or state.catalog_unit_predecessors) and (
+            emergency
+            or event.event_type
+            in {"combat_disembark_battle_shock_applied", _BATTLE_SHOCK_RESOLVED_EVENT}
+        ):
+            _, model_ids_by_unit_id = _unit_inventory_before_event(
+                state=state, event_records=event_records, event_index=event_index
+            )
+        if emergency:
             replay_emergency_disembark_battle_shock(
                 state=state,
                 event_records=event_records,
@@ -348,18 +362,39 @@ def _apply_resolved_event(
         )
 
 
-def _historical_unit_inventory(
+def _unit_inventory_before_event(
     *,
     state: GameState,
+    event_records: tuple[EventRecord, ...],
+    event_index: int,
+) -> tuple[dict[str, str], dict[str, tuple[str, ...]]]:
+    if not state.catalog_materialized_model_ids and not state.catalog_unit_predecessors:
+        return _historical_unit_inventory(state=state)
+
+    from warhammer40k_core.engine.objective_control_replacement_history import (
+        catalog_armies_before_event,
+    )
+
+    armies, _ = catalog_armies_before_event(state, event_records, event_index)
+    return _unit_inventory_from_armies(state, armies)
+
+
+def _historical_unit_inventory(
+    *, state: GameState
+) -> tuple[dict[str, str], dict[str, tuple[str, ...]]]:
+    """A roster without replacements has the same membership at every boundary."""
+    return _unit_inventory_from_armies(state, tuple(state.army_definitions))
+
+
+def _unit_inventory_from_armies(
+    state: GameState, armies: tuple[ArmyDefinition, ...]
 ) -> tuple[dict[str, str], dict[str, tuple[str, ...]]]:
     owner_by_unit_id = {
-        unit.unit_instance_id: army.player_id
-        for army in state.army_definitions
-        for unit in army.units
+        unit.unit_instance_id: army.player_id for army in armies for unit in army.units
     }
     model_ids_by_unit_id = {
         unit.unit_instance_id: tuple(model.model_instance_id for model in unit.own_models)
-        for army in state.army_definitions
+        for army in armies
         for unit in army.units
     }
     for record in (row for row in starting_rules_unit_inventory(state) if row.is_attached):

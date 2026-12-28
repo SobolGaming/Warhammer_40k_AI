@@ -113,7 +113,17 @@ def _validate_deferred_movement_budgets(decisions: DecisionController) -> None:
     for request in decisions.queue.pending_requests:
         if not isinstance(request.payload, dict):
             continue
-        if request.decision_type == SELECT_EMBARK_TRANSPORT_DECISION_TYPE:
+        if request.decision_type == MOVEMENT_PROPOSAL_DECISION_TYPE:
+            from warhammer40k_core.engine.phases.movement_escape_mortals import (
+                forced_survivor_retry,
+            )
+
+            forced_survivor_retry(
+                decision_records=decisions.records,
+                event_records=decisions.event_log.records,
+                proposal=MovementProposalRequest.from_decision_request_payload(request.payload),
+            )
+        elif request.decision_type == SELECT_EMBARK_TRANSPORT_DECISION_TYPE:
             context = request.payload.get("movement_context")
             if isinstance(context, dict):
                 path_sources.append(context.get("movement_payload"))
@@ -541,6 +551,15 @@ def _completion_witness(
     if application_id is None:
         if proposal.movement_phase_action != "fall_back":
             return proposal.witness
+        from warhammer40k_core.engine.phases.movement_escape_mortals import forced_survivor_retry
+
+        forced_survivor_retry(
+            decision_records=decision_records,
+            event_records=event_records[:mutation_index],
+            proposal=MovementProposalRequest.from_decision_request_payload(
+                proposal_record.request.payload
+            ),
+        )
         casualties = _forced_escape_casualties_for_proposal(
             event_records=event_records[:mutation_index],
             record=proposal_record,
@@ -859,7 +878,8 @@ def _hazard_completion_proposal_records(
                 and e.payload.get("request_id") == request.source_decision_request_id
                 and e.payload.get("result_id") == request.source_decision_result_id
                 and e.payload.get("unit_instance_id") == request.unit_instance_id
-                and e.payload.get("violation_code") == "unit_coherency_broken"
+                and e.payload.get("violation_code")
+                in ("unit_coherency_broken", "retained_model_blocks_path")
                 and e.payload.get("desperate_escape_mortal_application_id") == packet_id
             ]
             if (

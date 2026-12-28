@@ -165,6 +165,7 @@ PRIMARY_BATTLEFIELD_DEPARTURE_OCCURRENCES = {
 }
 DIRECT_BATTLEFIELD_REMOVAL_CALL_COUNTS = {
     "with_removed_models": {
+        "src/warhammer40k_core/engine/phases/movement_rules_units.py": 1,
         "src/warhammer40k_core/engine/destruction_removal.py": 1,
         "src/warhammer40k_core/engine/fight_activation_history_integrity.py": 1,
         "src/warhammer40k_core/engine/reserves.py": 1,
@@ -548,6 +549,19 @@ def test_battlefield_removal_owners_converge_or_are_explicitly_non_authoritative
                 calls_by_method[method_name][relative_path] = count
 
     assert calls_by_method == DIRECT_BATTLEFIELD_REMOVAL_CALL_COUNTS
+    # A temporary projection excludes retained casualties from the movers only.
+    movement = ast_for(SRC_ROOT / "engine/phases/movement_rules_units.py")
+    projection = next(
+        node
+        for node in movement.body
+        if isinstance(node, ast.FunctionDef) and node.name == "rules_unit_placement_for_movement"
+    )
+    source = ast.unparse(projection)
+    assert "movers = movers.with_removed_models(rules_unit.retained_model_ids)" in source
+    assert (
+        "RulesUnitPlacement.from_battlefield(view=rules_unit, battlefield_state=movers)" in source
+    )
+    assert "replace_battlefield_state" not in source
     fall_back_source = source_for(SRC_ROOT / "engine/phases/movement_fall_back_embark.py")
     assert "record_primary_unit_destructions_for_destroyed_models(" in fall_back_source
     assert (

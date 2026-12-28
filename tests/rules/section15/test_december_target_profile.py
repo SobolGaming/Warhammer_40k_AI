@@ -1,10 +1,15 @@
 """December defence on components and strict, independently priced Marine rosters."""
 
+import hashlib
+import json
 from dataclasses import replace
+from functools import cache
+from pathlib import Path
 
 import pytest
 
 from tests.phase15c_fight_order_helpers import fight_lifecycle
+from tests.support import reactive_stock
 from tests.support.cavalcade_detachment_fixtures import grant_cp, runtime_content_bundle
 from tests.support.faction_batch01 import events
 from tests.support.private_randomness import fixture_private_rng_seed
@@ -19,7 +24,22 @@ from tests.support.selected_target_defence import (
     defence_session,
 )
 from warhammer40k_core.adapters.local_session import LocalGameSession
-from warhammer40k_core.core.datasheet import DatasheetKeywordSet
+from warhammer40k_core.core.army_catalog import ArmyCatalog
+from warhammer40k_core.core.datasheet import (
+    DatasheetAbilityDescriptor,
+    DatasheetKeywordSet,
+)
+from warhammer40k_core.core.datasheet import (
+    DatasheetWargearOption as Option,
+)
+from warhammer40k_core.core.datasheet import (
+    DatasheetWargearOptionEffect as Effect,
+)
+from warhammer40k_core.core.datasheet import (
+    WargearOptionEffectKind as Kind,
+)
+from warhammer40k_core.core.wargear import Wargear
+from warhammer40k_core.core.wargear_selection_limits import DatasheetWargearSelectionLimit as Limit
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest, WarlordSelection
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.target_profile_v1008 import (
     contributions_for_catalog,
@@ -46,8 +66,9 @@ from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.stratagems_generic_metadata import stratagem_turn_unavailable_reason
 from warhammer40k_core.engine.stratagems_model import StratagemEligibilityContext
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
-from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
+from warhammer40k_core.engine.wargear_selections import ModelProfileSelection, WargearSelection
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.rules.mfm_source import MfmSourcePackage
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.target_profile_v1008 import (
     TargetProfile,
     profiles,
@@ -309,6 +330,23 @@ def _stock_army(det: str, disp: str, player: str, army_id: str, unit: str) -> Ar
         if det == "terminator-storm-force"
         else _STOCK[owner]
     )
+    return _priced_army(catalog, pkg, stock, det, disp, player, army_id, unit, owner)
+
+
+def _priced_army(
+    catalog: ArmyCatalog,
+    pkg: MfmSourcePackage,
+    stock: tuple[tuple[str, int], ...],
+    det: str,
+    disp: str,
+    player: str,
+    army_id: str,
+    unit: str,
+    owner: str,
+    *,
+    exchange: WargearSelection | None = None,
+    full_first_unit: bool = False,
+) -> ArmyMusterRequest:
     units: list[PlayerArmyListUnit] = []
     for i, (sheet, cost) in enumerate(stock):
         composition = catalog.datasheet_by_id(sheet).composition
@@ -316,9 +354,15 @@ def _stock_army(det: str, disp: str, player: str, army_id: str, unit: str) -> Ar
             "warlord" if i else unit,
             sheet,
             tuple(
-                ModelProfileSelection(row.model_profile_id, row.min_models) for row in composition
+                ModelProfileSelection(
+                    row.model_profile_id,
+                    row.max_models if full_first_unit and i == 0 else row.min_models,
+                )
+                for row in composition
             ),
         )
+        if i == 0 and exchange is not None:
+            selection = replace(selection, wargear_selections=(exchange,))
         units.append(PlayerArmyListUnit(selection, cost))
     leader = units[-1].selection
     al = PlayerArmyList(
@@ -469,7 +513,56 @@ def test_stock_response(p: TargetProfile) -> None:
 
 
 def test_view_bindings_and_prices() -> None:
-    base, _, package = stock_control()
+    from warhammer40k_core.engine.army_mustering import validate_roster_legality
+    from warhammer40k_core.engine.army_points import calculate_mfm_army_points
+    from warhammer40k_core.engine.player_army_list import PlayerArmyListError
+
+    base, geometry, package = stock_control()
+    req = _stock_army("xenocult-masses", "reconnaissance", A, "army-alpha", "target")
+    saved = PlayerArmyList(
+        "xenocult-masses",
+        "xenocult-masses",
+        req.detachment_selection.faction_id,
+        req.detachment_selection,
+        req.force_disposition_id,
+        req.battle_size,
+        145,
+        tuple(
+            PlayerArmyListUnit(u, cost)
+            for u, cost in zip(req.unit_selections, (70, 75), strict=True)
+        ),
+        PlayerArmyListProvenance("stock-control", "40k.app", "1008", package.source_package_id),
+        warlord_selection=req.warlord_selection,
+    )
+    assert (
+        army_muster_request_from_player_army_list(
+            catalog=base, army_list=saved, army_id=req.army_id, player_id=req.player_id
+        )
+        == req
+    )
+    original = package.faction_by_id(saved.faction_id)
+    stale = replace(
+        original, units=tuple(replace(u, source_id=u.source_id + ":stale") for u in original.units)
+    )
+    with pytest.raises(PlayerArmyListError, match="differ from current MFM"):
+        army_muster_request_from_player_army_list(
+            catalog=base,
+            army_list=saved,
+            army_id=req.army_id,
+            player_id=req.player_id,
+            points_source_package=replace(package, factions=(stale,)),
+        )
+    assert calculate_mfm_army_points(catalog=base, request=req).matches_roster_points(req)
+    for index, point in enumerate(req.unit_points):
+        lines = list(req.unit_points)
+        lines[index] = replace(point, points=point.points + 1)
+        report = validate_roster_legality(
+            catalog=base,
+            request=replace(req, unit_points=tuple(lines)),
+            model_geometries=geometry,
+        )
+        assert "source_backed_points_invalid" in {v.violation_code for v in report.violations}
+
     chapters = {
         "space-marines",
         "ultramarines",
@@ -568,3 +661,840 @@ def test_insufficient_points() -> None:
     assert state is not None
     assert state.command_point_total(A) == 1
     assert not events(game, "stratagem_used")
+
+
+DEMAGOGUE = "40k-app:v1008:7291fa506aedd55ddab084be0ae6d23dbed9119933de1046e8e0bb3ab92a6920"
+
+
+@cache
+def _primus_formation(*, attached: bool) -> str:
+    """Share only the immutable formation before CP, prior casualties or shooting."""
+    from warhammer40k_core.core.attachment_eligibility import (
+        AttachmentEligibility,
+        AttachmentRole,
+        AttachmentTargetEligibility,
+    )
+    from warhammer40k_core.engine.event_log import canonical_json
+    from warhammer40k_core.engine.list_validation import AttachmentDeclaration
+
+    catalog, geo, pkg = stock_control()
+    leader = catalog.datasheet_by_id("primus")
+    allowance = pkg.faction_by_id("genestealer-cults").unit_by_id("primus").leader_allowance
+    assert allowance is not None
+    assert "neophyte-hybrids" in allowance.allowed_bodyguard_unit_ids
+    target = AttachmentTargetEligibility("neophyte-hybrids", (allowance.source_id,))
+    assert leader.attachment_eligibilities == (
+        AttachmentEligibility(AttachmentRole.LEADER, (target,)),
+    )
+    demagogue, unresolved = leader.abilities
+    assert demagogue.source_id == DEMAGOGUE
+    assert demagogue.rule_ir_payload is not None
+    assert "Cult Demagogue" not in unresolved.effect_description
+    assert "Decoys and Misdirection" in unresolved.effect_description
+    own = _stock_army("xenocult-masses", "reconnaissance", A, "army-alpha", "target")
+    if attached:
+        own = replace(own, attachment_declarations=(AttachmentDeclaration("warlord", "target"),))
+    enemy = _stock_army("tactical-brethren", "priority-assets", B, "army-beta", "enemy")
+    mission = MissionSetup.from_mission_pack(
+        mission_pack=current_tournament_mission_pack(),
+        mission_pool_entry_id="mission-reconnaissance-vs-priority-assets-layout-3",
+        attacker_player_id=A,
+        defender_player_id=B,
+        attacker_force_disposition_id="reconnaissance",
+        defender_force_disposition_id="priority-assets",
+    )
+    cfg = GameConfig(
+        private_rng_seed=fixture_private_rng_seed("demagogue"),
+        game_id="demagogue",
+        ruleset_descriptor=runtime_ruleset_descriptor_for_mission_setup(
+            mission, rules_overlay_ids=()
+        ),
+        army_catalog=catalog,
+        army_muster_requests=(own, enemy),
+        model_geometries=geo,
+        player_ids=(A, B),
+        turn_order=(A, B),
+        fixed_secondary_mission_ids=("assassination", "bring_it_down", "cleanse"),
+        mission_setup=mission,
+    )
+    pos = _stock_poses(next(p for p in profiles() if p.detachment == "xenocult-masses"), True)
+    pos["warlord"] = (Pose.at(6.25, 16.8),)
+    life, _ = fight_lifecycle(
+        game_id=cfg.game_id,
+        alpha_unit_ids=("target", "warlord"),
+        enemy_unit_ids=("enemy",),
+        origins={k: v[0] for k, v in pos.items()},
+        poses_by_unit_key=pos,
+        config=cfg,
+        battle_phase=BattlePhase.SHOOTING,
+        prepare_formations=True,
+        turn_player_id=A,
+    )
+    assert life.state is not None
+    assert all(a.roster_legality_report.is_legal for a in life.state.army_definitions)
+    return canonical_json(life.to_payload())
+
+
+def _primus_game(*, attached: bool, casualties: bool = False) -> LocalGameSession:
+    import json
+
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+
+    life = GameLifecycle.from_payload(json.loads(_primus_formation(attached=attached)))
+    assert life.state is not None
+    if attached and not casualties:
+        grant_cp(life.state, player_id=A, amount=1)
+    if casualties:
+        from tests.phase11c_command_phase_helpers import (
+            destroy_models_with_recorded_mortal_wounds,
+            unit_by_id,
+        )
+
+        target = unit_by_id(life.state, "army-alpha:target")
+        for i, model in enumerate(target.own_model_ids()):
+            destroy_models_with_recorded_mortal_wounds(
+                state=life.state,
+                decisions=life.decision_controller,
+                unit_instance_id="attached-unit:army-alpha:target",
+                model_instance_ids=(model,),
+                application_id=f"prior-loss-{i}",
+                destroying_player_id=B,
+            )
+    game = LocalGameSession(life)
+    if begin(game).decision_type == "use_stratagem":
+        choose(game, begin(game), "decline_stratagem_window")
+    if begin(game).decision_type == "start_mission_action":
+        choose(game, begin(game), "continue_to_shooting")
+    return game
+
+
+@pytest.mark.parametrize("scenario", ["bodyguard", "leader", "survivor", "solo"])
+def test_primus_reroll(scenario: str) -> None:
+    from copy import deepcopy
+
+    from tests.support.section04_fixtures import body, declare_shooting
+    from warhammer40k_core.adapters.access_control import ViewerContext
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.replay import ReplayArtifact
+
+    game = _primus_game(attached=scenario != "solo", casualties=scenario == "survivor")
+    leader = scenario != "bodyguard"
+    initial = deepcopy(game.lifecycle.to_payload())
+    request = shooting_request(
+        game, "army-alpha:warlord" if scenario == "solo" else "attached-unit:army-alpha:target"
+    )
+    selected = next(
+        r
+        for r in weapon_rows(request)
+        if str(r["weapon_profile_id"]).endswith(
+            "scoped-needle-pistol:26" if leader else "hybrid-firearm:75"
+        )
+    )
+    if scenario in ("leader", "bodyguard"):
+        from warhammer40k_core.engine.attack_gathering_wound_rules import WoundGatheringContext
+        from warhammer40k_core.engine.faction_content.warhammer_40000_11th.space_marines import (
+            army_rule,
+        )
+
+        # Opposing Oath inspects gathered groups before any Wound dice.
+        state = game.lifecycle.state
+        assert state is not None
+        assert game.lifecycle.config is not None
+        model_id = selected["model_instance_id"]
+        assert isinstance(model_id, str)
+        weapon = next(
+            profile
+            for gear in game.lifecycle.config.army_catalog.wargear
+            for profile in gear.weapon_profiles
+            if profile.profile_id == selected["weapon_profile_id"]
+        )
+        gathering = WoundGatheringContext(
+            state,
+            BattlePhase.SHOOTING,
+            "attached-unit:army-alpha:target",
+            model_id,
+            "army-beta:enemy",
+            weapon,
+        )
+        assert army_rule.oath_of_moment_wound_gathering_modifier(gathering) == 0
+        owner = "army-alpha:warlord" if leader else "army-alpha:target"
+        other = "army-alpha:target" if leader else "army-alpha:warlord"
+        assert (
+            army_rule.oath_of_moment_wound_gathering_modifier(
+                replace(gathering, attacking_unit_instance_id=owner)
+            )
+            == 0
+        )
+        with pytest.raises(GameLifecycleError, match="does not own this model"):
+            army_rule.oath_of_moment_wound_gathering_modifier(
+                replace(gathering, attacking_unit_instance_id=other)
+            )
+        with pytest.raises(GameLifecycleError, match="not in the rules unit"):
+            army_rule.oath_of_moment_wound_gathering_modifier(
+                replace(gathering, attacker_model_instance_id="missing")
+            )
+    declare_shooting(game, request, [selected], ["army-beta:enemy"])
+    if scenario != "solo":
+        req = begin(game)
+        assert req.decision_type == "select_dice_reroll"
+        assert req.actor_id == A
+        assert [o.option_id for o in req.options] == ["decline", "reroll:0"]
+        data = body(req)
+
+        assert data["roll_type"] == "attack_sequence.hit"
+        ctx = data["attack_context"]
+        assert isinstance(ctx, dict)
+        assert ctx["weapon_profile_id"] == selected["weapon_profile_id"]
+        source = ctx["source_payload"]
+        assert isinstance(source, dict)
+        assert source["source_unit_instance_id"] == "army-alpha:warlord"
+        assert source["source_rule_id"] == DEMAGOGUE
+        saved = deepcopy(game.lifecycle.to_payload())
+        with pytest.raises(GameLifecycleError, match="does not own"):
+            game.submit_viewer_option(
+                viewer=ViewerContext.for_player(B),
+                request_id=req.request_id,
+                option_id="reroll:0",
+                result_id="wrong",
+            )
+        assert game.lifecycle.to_payload() == saved
+        game = LocalGameSession(GameLifecycle.from_payload(saved))
+        assert begin(game) == req
+        choose(game, req, "reroll:0" if leader else "decline")
+        if scenario in ("bodyguard", "leader"):
+            paid = begin(game)
+            assert paid.decision_type == "use_stratagem"
+            window = body(paid)["opportunity_window"]
+            assert isinstance(window, dict)
+            metadata = window["metadata"]
+            assert isinstance(metadata, dict)
+            # Declining keeps Command Re-roll available. Accepting consumes the die.
+            assert (metadata["roll_id"] == data["roll_id"]) == (not leader)
+        if scenario == "leader":
+            for drift in ("owner", "step"):
+                damaged = deepcopy(saved)
+                pending = damaged["decisions"]["queue"]["pending_requests"][0]
+                issued = next(
+                    event["payload"]
+                    for event in damaged["decisions"]["event_log"]
+                    if event["event_type"] == "decision_requested"
+                    and isinstance(event["payload"], dict)
+                    and event["payload"]["request_id"] == req.request_id
+                )
+                for row in (pending, issued):
+                    assert isinstance(row, dict)
+                    payload = row["payload"]
+                    assert isinstance(payload, dict)
+                    context = payload["attack_context"]
+                    assert isinstance(context, dict)
+                    source_row = context["source_payload"]
+                    assert isinstance(source_row, dict)
+                    if drift == "owner":
+                        source_row["source_unit_instance_id"] = "army-alpha:target"
+                    else:
+                        payload["roll_type"] = "attack_sequence.save.armour"
+                with pytest.raises(GameLifecycleError, match="current source authority"):
+                    GameLifecycle.from_payload(damaged)
+
+    finish_attacks(game)
+    assert not events(game, "command_points_spent")
+    offers = [
+        e for e in events(game, "decision_requested") if e["decision_type"] == "select_dice_reroll"
+    ]
+    assert len(offers) == {"solo": 0, "leader": 1, "survivor": 1, "bodyguard": 2}[scenario]
+    artifact = ReplayArtifact.capture(
+        artifact_id=scenario, initial_lifecycle_payload=initial, final_lifecycle=game.lifecycle
+    )
+    assert ReplayRunner.from_payload(artifact.to_payload()).run().reproduced_exactly
+
+
+def test_primus_dead_source_removes_melee_grant() -> None:
+    from tests.support.faction_batch01 import Scene, casualty_checkpoint
+    from warhammer40k_core.engine.runtime_modifiers import (
+        unified_attack_reroll_permission_contexts_for_unit,
+    )
+
+    game = _primus_game(attached=True)
+    state = game.lifecycle.state
+    assert state is not None
+    units = {u.unit_instance_id: u for army in state.army_definitions for u in army.units}
+    scene = Scene(game, state, units)
+    registry = runtime_content_bundle(game.lifecycle).runtime_modifier_registry
+
+    def grants() -> tuple[object, ...]:
+        return unified_attack_reroll_permission_contexts_for_unit(
+            state=scene.state,
+            player_id=A,
+            attacking_unit_instance_id="attached-unit:army-alpha:target",
+            attacker_model_instance_id=units["army-alpha:target"].own_model_ids()[0],
+            target_unit_instance_id="army-beta:enemy",
+            source_phase=BattlePhase.FIGHT,
+            attack_kind="melee",
+            roll_type="attack_sequence.hit",
+            registry=registry,
+        )
+
+    assert len(grants()) == 1
+    casualty_checkpoint(scene, units["army-alpha:warlord"].own_model_ids())
+    assert not grants()
+
+
+def _lokhust_catalog(catalog: ArmyCatalog) -> ArmyCatalog:
+    raw = (Path(__file__).parents[2] / "data" / "lokhust-wounds-v1008.json").read_bytes()
+    assert (
+        hashlib.sha256(raw).hexdigest()
+        == "a3c6d21f49cf684ca3775412ec9e20c01a5dd2b7412ac582cb09da0eda8c432b"
+    )
+    b = json.loads(raw)
+    ability = DatasheetAbilityDescriptor.from_payload(b["ability"])
+    weapon = Wargear.from_payload(b["gear"])
+    sid = "lokhust-heavy-destroyers"
+    d = catalog.datasheet_by_id(sid)
+    (old,) = d.abilities
+    heading = ability.name + " "
+    assert (
+        old.effect_description.split(heading)[-1].replace("VEHICLE ,", "VEHICLE,")
+        == ability.effect_description
+    )
+    opt = Option(
+        sid + ":enmitic-swap",
+        d.composition[0].model_profile_id,
+        (),
+        (weapon.wargear_id,),
+        source_ids=d.source_ids,
+        effects=(
+            Effect(Kind.REPLACE_WARGEAR, weapon.wargear_id, 1, 1, sid + ":stock:gauss-destructor"),
+        ),
+        selection_limit=Limit(sid + ":replacement", 1, 1, 1),
+    )
+    new = replace(
+        d,
+        abilities=(
+            replace(old, effect_description=old.effect_description.split(" UNIT ABILITIES ")[0]),
+            ability,
+        ),
+        wargear_options=(*d.wargear_options, opt),
+    )
+    return replace(
+        catalog,
+        datasheets=tuple(new if s == d else s for s in catalog.datasheets),
+        wargear=(*catalog.wargear, weapon),
+    )
+
+
+def _lokhust_game(monster: bool, enmitic: bool, seed: str | int) -> LocalGameSession:
+    cfg = replace(
+        reactive_stock.config("skyshroud-spearhead", "lokhust"),
+        private_rng_seed=fixture_private_rng_seed(seed),
+    )
+    catalog = _lokhust_catalog(cfg.army_catalog)
+    other = cfg.army_muster_requests[1]
+    mission = cfg.mission_setup
+    geometry = cfg.model_geometries
+    assert mission is not None
+    if monster:
+        b, geo, prices = stock_control()
+        det = next(d for d in b.detachments if d.detachment_id == "crusher-stampede")
+        tyrant = b.datasheet_by_id("hive-tyrant")
+        records = tuple(w for w in b.wargear if set(w.source_ids).intersection(tyrant.source_ids))
+        a = catalog
+        catalog = replace(
+            a,
+            catalog_id="paired-v1008",
+            source_package_id="paired-v1008",
+            factions=(*a.factions, next(f for f in b.factions if f.faction_id == det.faction_id)),
+            datasheets=(*a.datasheets, tyrant),
+            wargear=(*a.wargear, *records),
+            stratagems=a.stratagems
+            + tuple(s for s in b.stratagems if s.stratagem_id in det.stratagem_ids),
+            detachments=(*a.detachments, det),
+            source_ids=tuple(sorted({*a.source_ids, *tyrant.source_ids, *det.source_ids})),
+        )
+        other = _priced_army(
+            catalog,
+            prices,
+            _STOCK["tyranids"],
+            det.detachment_id,
+            "purge-the-foe",
+            B,
+            "army-beta",
+            "enemy",
+            "tyranids",
+        )
+        mission = MissionSetup.from_mission_pack(
+            mission_pack=current_tournament_mission_pack(),
+            mission_pool_entry_id="mission-purge-the-foe-vs-reconnaissance-layout-3",
+            attacker_player_id=B,
+            defender_player_id=A,
+            attacker_force_disposition_id="purge-the-foe",
+            defender_force_disposition_id="reconnaissance",
+        )
+        assert cfg.model_geometries is not None
+        geometry = cfg.model_geometries + tuple(
+            g for g in geo if g.model_profile_id == tyrant.model_profiles[0].model_profile_id
+        )
+
+    exchange = None
+    if enmitic:
+        (option,) = (
+            o
+            for o in catalog.datasheet_by_id("lokhust-heavy-destroyers").wargear_options
+            if o.option_id == "lokhust-heavy-destroyers:enmitic-swap"
+        )
+        exchange = WargearSelection(
+            option.option_id, option.model_profile_id, option.allowed_wargear_ids
+        )
+    own = _priced_army(
+        catalog,
+        reactive_stock.stock_control()[2],
+        (("lokhust-heavy-destroyers", 50), ("overlord", 90)),
+        "skyshroud-spearhead",
+        "reconnaissance",
+        A,
+        "army-alpha",
+        "target",
+        "necrons",
+        exchange=exchange,
+    )
+    cfg = replace(
+        cfg,
+        army_catalog=catalog,
+        army_muster_requests=(own, other),
+        model_geometries=geometry,
+        mission_setup=mission,
+        ruleset_descriptor=runtime_ruleset_descriptor_for_mission_setup(
+            mission, rules_overlay_ids=()
+        ),
+    )
+    pos = {"target": Pose.at(4, 3), "warlord": Pose.at(39, 4), "enemy": Pose.at(10, 3)}
+    life, _ = fight_lifecycle(
+        game_id=cfg.game_id,
+        alpha_unit_ids=("target", "warlord"),
+        enemy_unit_ids=("enemy",),
+        origins=pos,
+        config=cfg,
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id=A,
+        prepare_formations=True,
+    )
+    assert life.state is not None
+    assert all(a.roster_legality_report.is_legal for a in life.state.army_definitions)
+    (unit,) = [
+        u
+        for army in life.state.army_definitions
+        for u in army.units
+        if u.unit_instance_id == "army-alpha:target"
+    ]
+    assert set(unit.own_models[0].wargear_ids) == {
+        "lokhust-heavy-destroyers:stock:close-combat-weapon",
+        "lokhust-heavy-destroyers:"
+        + ("v1008:enmitic-exterminator" if enmitic else "stock:gauss-destructor"),
+    }
+    g = LocalGameSession(life)
+    if begin(g).decision_type == "start_mission_action":
+        choose(g, begin(g), "continue_to_shooting")
+    return g
+
+
+@pytest.mark.parametrize(
+    ("monster", "enmitic", "seed"),
+    [(True, False, 17), (False, False, 7), (False, True, "lokhust"), (True, True, 17)],
+)
+def test_lokhust_wound_ones(monster: bool, enmitic: bool, seed: str | int) -> None:
+    from copy import deepcopy
+
+    from tests.support.section04_fixtures import declare_shooting
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.replay import ReplayArtifact
+
+    game = _lokhust_game(monster, enmitic, seed)
+    initial = deepcopy(game.lifecycle.to_payload())
+    request = shooting_request(game, "army-alpha:target")
+    (row,) = weapon_rows(request)
+    profile = "lokhust-heavy-destroyers:" + (
+        "v1008:enmitic-exterminator:34" if enmitic else "stock:gauss-destructor:34"
+    )
+    assert row["weapon_profile_id"] == profile
+    declare_shooting(game, request, [row], ["army-beta:enemy"])
+    eligible = monster != enmitic
+    if eligible:
+        pending = begin(game)
+        assert pending.decision_type == "select_dice_reroll"
+        game = LocalGameSession(GameLifecycle.from_payload(game.lifecycle.to_payload()))
+        assert begin(game) == pending
+    finish_attacks(game)
+    source = "40k-app:v1008:4472f9218386f0e70310f3a2d92929fe591bfccdcf82f1faa64c286cf74c515c"
+    clause = "001" if enmitic else "002"
+    _assert_mandatory_ones(
+        game, "attack_sequence.wound", profile, f"{source}:clause:{clause}", eligible=eligible
+    )
+    artifact = ReplayArtifact.capture(
+        artifact_id="lokhust", initial_lifecycle_payload=initial, final_lifecycle=game.lifecycle
+    )
+    assert ReplayRunner.from_payload(artifact.to_payload()).run().reproduced_exactly
+
+
+def _scanner_game() -> tuple[LocalGameSession, str, str]:
+    from warhammer40k_core.engine.list_validation import resolve_wargear_selections
+    from warhammer40k_core.engine.list_validation_errors import ListValidationError
+    from warhammer40k_core.engine.unit_factory import (
+        UnitFactoryError,
+        model_wargear_ids_by_model_id,
+    )
+    from warhammer40k_core.engine.wargear_selections import WargearBearerAssignment
+
+    raw = (Path(__file__).parents[2] / "data" / "hernkyn-scanner-v1008.json").read_bytes()
+    assert (
+        hashlib.sha256(raw).hexdigest()
+        == "4a2b0b28e2d900b9a9695f3085e89984ffbce61ffaddddce0fd0750c19ccd061"
+    )
+    data = json.loads(raw)
+    cfg = replace(
+        reactive_stock.config("farseekers", "scanner"), private_rng_seed=fixture_private_rng_seed(2)
+    )
+    catalog = cfg.army_catalog
+    sheet = catalog.datasheet_by_id("hernkyn-pioneers")
+    gear = Wargear.from_payload(data["gear"])
+    option = replace(
+        Option.from_payload(data["option"]), model_profile_id=sheet.composition[0].model_profile_id
+    )
+    assert option in sheet.wargear_options
+    assert gear in catalog.wargear
+    (ability,) = (a for a in sheet.abilities if a.source_wargear_id == gear.wargear_id)
+    assert (ability.source_id,) == gear.source_ids
+    assert ability.effect_description == data["ability"]
+    assert ability.rule_ir_payload is not None
+    selection = WargearSelection(
+        option.option_id,
+        option.model_profile_id,
+        (gear.wargear_id,),
+        1,
+        (WargearBearerAssignment(gear.wargear_id, 2, 1),),
+    )
+    profile = option.model_profile_id
+    picks = (ModelProfileSelection(profile, 3),)
+
+    def allocate(other: WargearSelection) -> dict[str, tuple[str, ...]]:
+        resolved = resolve_wargear_selections(
+            catalog=catalog,
+            datasheet=sheet,
+            requested_selections=(selection, other),
+            model_profile_selections=picks,
+        )
+        return model_wargear_ids_by_model_id(
+            datasheet=sheet,
+            model_ids_by_profile={profile: ("m1", "m2", "m3")},
+            wargear_selections=resolved,
+            selected_mustering_options=(),
+        )
+
+    (condition,) = option.conditions
+    assert len(condition.wargear_ids) == 4
+    for excluded in condition.wargear_ids:
+        (alternate,) = (o for o in sheet.wargear_options if o.allowed_wargear_ids == (excluded,))
+        other = WargearSelection(
+            alternate.option_id, profile, (excluded,), 1, (WargearBearerAssignment(excluded, 1, 1),)
+        )
+        assigned = allocate(other)
+        assert [excluded in assigned[m] for m in ("m1", "m2", "m3")] == [True, False, False]
+        assert [gear.wargear_id in assigned[m] for m in ("m1", "m2", "m3")] == [
+            False,
+            True,
+            False,
+        ]
+        with pytest.raises(UnitFactoryError, match="ineligible model"):
+            allocate(replace(other, bearer_assignments=(WargearBearerAssignment(excluded, 2, 1),)))
+    with pytest.raises(ListValidationError, match="limit"):
+        resolve_wargear_selections(
+            catalog=catalog,
+            datasheet=sheet,
+            model_profile_selections=picks,
+            requested_selections=(
+                replace(
+                    selection,
+                    selection_count=2,
+                    bearer_assignments=(
+                        WargearBearerAssignment(gear.wargear_id, 1, 1),
+                        WargearBearerAssignment(gear.wargear_id, 2, 1),
+                    ),
+                ),
+            ),
+        )
+    from warhammer40k_core.engine.army_mustering import muster_army
+    from warhammer40k_core.engine.player_army_list import PlayerArmyListError
+
+    def roster(cost: int, *, full: bool) -> ArmyMusterRequest:
+        return _priced_army(
+            catalog,
+            reactive_stock.stock_control()[2],
+            (("hernkyn-pioneers", cost), ("kahl", 75)),
+            "farseekers",
+            "reconnaissance",
+            A,
+            "army-alpha",
+            "target",
+            "leagues-of-votann",
+            exchange=replace(
+                selection,
+                bearer_assignments=(WargearBearerAssignment(gear.wargear_id, 6 if full else 2, 1),),
+            ),
+            full_first_unit=full,
+        )
+
+    assert (sheet.composition[0].min_models, sheet.composition[0].max_models) == (3, 6)
+    with pytest.raises(PlayerArmyListError, match="declared unit points"):
+        roster(85, full=True)
+    large = muster_army(
+        catalog=catalog, request=roster(170, full=True), model_geometries=cfg.model_geometries
+    )
+    assert large.roster_legality_report.is_legal
+    (pioneers,) = (u for u in large.units if u.unit_instance_id == "army-alpha:target")
+    assert [gear.wargear_id in m.wargear_ids for m in pioneers.own_models] == [False] * 5 + [True]
+    own = roster(85, full=False)
+    cfg = replace(cfg, army_muster_requests=(own, cfg.army_muster_requests[1]))
+    positions = reactive_stock.poses("farseekers", 7.0)
+    life, _ = fight_lifecycle(
+        game_id=cfg.game_id,
+        alpha_unit_ids=("target", "warlord"),
+        enemy_unit_ids=("enemy",),
+        origins={k: v[0] for k, v in positions.items()},
+        poses_by_unit_key=positions,
+        config=cfg,
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id=A,
+        prepare_formations=True,
+    )
+    assert life.state is not None
+    assert all(a.roster_legality_report.is_legal for a in life.state.army_definitions)
+    (unit,) = (
+        u
+        for army in life.state.army_definitions
+        for u in army.units
+        if u.unit_instance_id == "army-alpha:target"
+    )
+    assert [gear.wargear_id in m.wargear_ids for m in unit.own_models] == [False, True, False]
+
+    return (
+        LocalGameSession(life),
+        unit.own_models[1].model_instance_id,
+        unit.own_models[0].model_instance_id,
+    )
+
+
+def _assert_mandatory_ones(
+    game: LocalGameSession,
+    roll_type: str,
+    profile: str,
+    clause: str,
+    *,
+    eligible: bool,
+    attacker: str = "army-alpha:target",
+) -> None:
+    ones: list[str] = []
+    for roll in events(game, "dice_rolled"):
+        spec = roll["spec"]
+        assert isinstance(spec, dict)
+        if spec["roll_type"] == roll_type and roll["values"] == [1]:
+            roll_id = roll["roll_id"]
+            assert isinstance(roll_id, str)
+            ones.append(roll_id)
+    assert ones
+    offered: list[str] = []
+    for event in events(game, "decision_requested"):
+        if event["decision_type"] != "select_dice_reroll":
+            continue
+        assert event["actor_id"] == A
+        options = event["options"]
+        assert isinstance(options, list)
+        (option,) = options
+        assert isinstance(option, dict)
+        assert option["option_id"] == "reroll:0"
+        payload = event["payload"]
+        assert isinstance(payload, dict)
+        assert payload["roll_type"] == roll_type
+        assert payload["current_values"] == [1]
+        context = payload["attack_context"]
+        assert isinstance(context, dict)
+        assert context["weapon_profile_id"] == profile
+        assert context["unit_instance_id"] == attacker
+        if roll_type == "attack_sequence.wound":
+            assert context["target_unit_instance_id"] == "army-beta:enemy"
+        assert payload["source_rule_id"] == f"catalog-ir:datasheet:army-alpha:target:{clause}"
+        roll_id = payload["roll_id"]
+        assert isinstance(roll_id, str)
+        offered.append(roll_id)
+    assert offered == (ones if eligible else [])
+
+
+def test_scanner() -> None:
+    from copy import deepcopy
+
+    from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
+    from tests.support.section04_fixtures import declare_shooting
+    from warhammer40k_core.engine.gathered_dice_occurrence import unresolved_dice_occurrence
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.lifecycle_state_queries import active_attack_sequence_for_state
+    from warhammer40k_core.engine.replay import ReplayArtifact
+    from warhammer40k_core.engine.runtime_modifiers import (
+        unified_attack_reroll_permission_contexts_for_unit,
+    )
+
+    game, bearer, shooter = _scanner_game()
+    unit = "army-alpha:target"
+    source = "40k-app:v1008:29cafbddb94aa0338316f795a68cf55c1a345cd5bd5a104666167632cd767148"
+    profile = "hernkyn-pioneers:stock:magna-coil-autocannon:56"
+
+    def grants(session: LocalGameSession, *, melee: bool = False) -> tuple[str, ...]:
+        life = session.lifecycle
+        assert life.state is not None
+        assert life.config is not None
+        gear_id = "hernkyn-pioneers:stock:" + ("plasma-knife" if melee else "magna-coil-autocannon")
+        gear = next(w for w in life.config.army_catalog.wargear if w.wargear_id == gear_id)
+        (weapon,) = gear.weapon_profiles
+        contexts = unified_attack_reroll_permission_contexts_for_unit(
+            state=life.state,
+            player_id=A,
+            attacking_unit_instance_id=unit,
+            attacker_model_instance_id=shooter,
+            target_unit_instance_id="army-beta:enemy",
+            source_phase=BattlePhase.FIGHT if melee else BattlePhase.SHOOTING,
+            attack_kind="melee" if melee else "ranged",
+            roll_type="attack_sequence.hit",
+            weapon_profile=weapon,
+            registry=runtime_content_bundle(life).runtime_modifier_registry,
+        )
+        return tuple(c.permission.source_id for c in contexts)
+
+    assert grants(game) == (f"catalog-ir:datasheet:{unit}:{source}:clause:001",)
+    assert not grants(game, melee=True)
+    lost = GameLifecycle.from_payload(deepcopy(game.lifecycle.to_payload()))
+    assert lost.state is not None
+    destroy_models_with_recorded_mortal_wounds(
+        state=lost.state,
+        decisions=lost.decision_controller,
+        unit_instance_id=unit,
+        model_instance_ids=(bearer,),
+        application_id="scanner-loss",
+        destroying_player_id=B,
+    )
+    assert not grants(LocalGameSession(GameLifecycle.from_payload(lost.to_payload())))
+    if begin(game).decision_type == "start_mission_action":
+        choose(game, begin(game), "continue_to_shooting")
+    initial = deepcopy(game.lifecycle.to_payload())
+    request = shooting_request(game, unit)
+    rows = [
+        r
+        for r in weapon_rows(request)
+        if r["model_instance_id"] != bearer and r["weapon_profile_id"] == profile
+    ]
+    assert len(rows) == 2
+    declare_shooting(game, request, rows, ["army-beta:enemy"] * 2)
+    pending = begin(game)
+    assert pending.decision_type == "select_dice_reroll"
+    game = LocalGameSession(GameLifecycle.from_payload(game.lifecycle.to_payload()))
+    assert begin(game) == pending
+    # The Hit request obtains the physical target from the gathered attack.
+    assert game.lifecycle.state is not None
+    sequence = active_attack_sequence_for_state(game.lifecycle.state)
+    assert sequence is not None
+    occurrence = unresolved_dice_occurrence(
+        sequence=sequence, events=game.lifecycle.decision_controller.event_log.records
+    )
+    pool = occurrence.sequence.current_pool()
+    assert pool.target_unit_instance_id == "army-beta:enemy"
+    assert pool.attacker_model_instance_id in [r["model_instance_id"] for r in rows]
+    finish_attacks(game)
+    _assert_mandatory_ones(
+        game, "attack_sequence.hit", profile, f"{source}:clause:001", eligible=True
+    )
+    artifact = ReplayArtifact.capture(
+        artifact_id="scanner", initial_lifecycle_payload=initial, final_lifecycle=game.lifecycle
+    )
+    assert ReplayRunner.from_payload(artifact.to_payload()).run().reproduced_exactly
+
+
+def test_hearthkyn_unit_grant_follows_attached_kahl_only() -> None:
+    from copy import deepcopy
+
+    from tests.support.section04_fixtures import declare_shooting
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.list_validation import AttachmentDeclaration
+    from warhammer40k_core.engine.replay import ReplayArtifact
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+    cfg = reactive_stock.config("farseekers", "panspectral")
+    catalog, _, prices = reactive_stock.stock_control()
+    roster = _priced_army(
+        catalog,
+        prices,
+        (("hearthkyn-warriors", 90), ("kahl", 75)),
+        "farseekers",
+        "reconnaissance",
+        A,
+        "army-alpha",
+        "target",
+        "leagues-of-votann",
+    )
+    source = "40k-app:v1008:c92b33211e3020f7ad6511f8ac41d49ad5be5d09b1bb1b589d165b40f9d84910"
+    profile = "kahl:stock:autoch-pattern-combi-bolter:26"
+    positions = {
+        "target": tuple(Pose.at(8.4 - i % 5 * 1.3, 2.4 + i // 5 * 1.3) for i in range(10)),
+        "warlord": (Pose.at(10, 2.4),),
+        "enemy": (Pose.at(20, 2.4),),
+    }
+    for attached, seed in ((True, 1), (False, 2)):
+        own = (
+            replace(roster, attachment_declarations=(AttachmentDeclaration("warlord", "target"),))
+            if attached
+            else roster
+        )
+        life, _ = fight_lifecycle(
+            game_id=cfg.game_id,
+            alpha_unit_ids=("target", "warlord"),
+            enemy_unit_ids=("enemy",),
+            origins={k: v[0] for k, v in positions.items()},
+            poses_by_unit_key=positions,
+            config=replace(
+                cfg,
+                private_rng_seed=fixture_private_rng_seed(seed),
+                army_muster_requests=(own, cfg.army_muster_requests[1]),
+            ),
+            battle_phase=BattlePhase.SHOOTING,
+            turn_player_id=A,
+            prepare_formations=True,
+        )
+        assert life.state is not None
+        assert all(a.roster_legality_report.is_legal for a in life.state.army_definitions)
+        leader = "army-alpha:warlord"
+        view = rules_unit_view_by_id(state=life.state, unit_instance_id=leader)
+        assert len(view.alive_models()) == (11 if attached else 1)
+        game = LocalGameSession(life)
+        if begin(game).decision_type == "start_mission_action":
+            choose(game, begin(game), "continue_to_shooting")
+        initial = deepcopy(game.lifecycle.to_payload())
+        request = shooting_request(game, view.unit_instance_id)
+        (row,) = (r for r in weapon_rows(request) if r["weapon_profile_id"] == profile)
+        model = row["model_instance_id"]
+        assert isinstance(model, str)
+        assert view.component_unit_id_for_model(model) == leader
+        declare_shooting(game, request, [row], ["army-beta:enemy"])
+        if attached:
+            pending = begin(game)
+            assert pending.decision_type == "select_dice_reroll"
+            game = LocalGameSession(GameLifecycle.from_payload(game.lifecycle.to_payload()))
+            assert begin(game) == pending
+        finish_attacks(game)
+        _assert_mandatory_ones(
+            game,
+            "attack_sequence.hit",
+            profile,
+            f"{source}:clause:001",
+            eligible=attached,
+            attacker=view.unit_instance_id,
+        )
+        artifact = ReplayArtifact.capture(
+            artifact_id=f"hearthkyn-{seed}",
+            initial_lifecycle_payload=initial,
+            final_lifecycle=game.lifecycle,
+        )
+        assert ReplayRunner.from_payload(artifact.to_payload()).run().reproduced_exactly

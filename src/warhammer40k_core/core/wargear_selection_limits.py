@@ -18,6 +18,8 @@ class DatasheetWargearSelectionLimitPayload(TypedDict):
     unit_resource_kind: NotRequired[str]
     unit_resource_amount_per_selection: NotRequired[int]
     max_group_selections: NotRequired[int]
+    max_option_selections: NotRequired[int]
+    require_all_profile_models: NotRequired[bool]
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,6 +31,8 @@ class DatasheetWargearSelectionLimit:
     unit_resource_kind: str | None = None
     unit_resource_amount_per_selection: int | None = None
     max_group_selections: int | None = None
+    max_option_selections: int | None = None
+    require_all_profile_models: bool = False
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -50,6 +54,18 @@ class DatasheetWargearSelectionLimit:
             )
         if self.max_group_selections is not None:
             _positive_int("max_group_selections", self.max_group_selections)
+        if self.max_option_selections is not None:
+            _positive_int("max_option_selections", self.max_option_selections)
+        if type(self.require_all_profile_models) is not bool:
+            raise WargearSelectionLimitError("require_all_profile_models must be boolean.")
+        if self.require_all_profile_models and (
+            self.models_per_increment != 1
+            or self.max_option_selections_per_increment != 1
+            or self.unit_resource_kind is not None
+        ):
+            raise WargearSelectionLimitError(
+                "Collective equipment requires one physical selection per profile model."
+            )
         resource_kind = self.unit_resource_kind
         resource_amount = self.unit_resource_amount_per_selection
         if (resource_kind is None) != (resource_amount is None):
@@ -77,12 +93,16 @@ class DatasheetWargearSelectionLimit:
         }
         if self.max_group_selections is not None:
             payload["max_group_selections"] = self.max_group_selections
+        if self.max_option_selections is not None:
+            payload["max_option_selections"] = self.max_option_selections
         if self.unit_resource_kind is not None:
             payload["unit_resource_kind"] = self.unit_resource_kind
             resource_amount = self.unit_resource_amount_per_selection
             if resource_amount is None:
                 raise WargearSelectionLimitError("Unit resource amount is missing.")
             payload["unit_resource_amount_per_selection"] = resource_amount
+        if self.require_all_profile_models:
+            payload["require_all_profile_models"] = True
         return payload
 
     @classmethod
@@ -92,9 +112,15 @@ class DatasheetWargearSelectionLimit:
             models_per_increment=payload["models_per_increment"],
             max_group_selections_per_increment=payload["max_group_selections_per_increment"],
             max_option_selections_per_increment=payload["max_option_selections_per_increment"],
+            require_all_profile_models=payload.get("require_all_profile_models", False),
             unit_resource_kind=payload.get("unit_resource_kind"),
             unit_resource_amount_per_selection=payload.get("unit_resource_amount_per_selection"),
             max_group_selections=payload.get("max_group_selections"),
+            max_option_selections=(
+                _positive_int("max_option_selections", payload["max_option_selections"])
+                if "max_option_selections" in payload
+                else None
+            ),
         )
 
 

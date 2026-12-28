@@ -14,9 +14,13 @@ from warhammer40k_core.core.datasheet import (
 )
 from warhammer40k_core.engine.structured_wargear_validation import (
     is_compound_replacement_removal,
+    mandatory_output_bundle,
     replacement_targets,
 )
+from warhammer40k_core.engine.wargear_bearer_assignment_validation import validate_profile_exchange
 from warhammer40k_core.engine.wargear_selections import WargearSelection
+
+_Usage = Counter[tuple[str, str, str]]
 
 
 class _AllocationConflict(ValueError):
@@ -30,7 +34,7 @@ class _Operation:
     effect: DatasheetWargearOptionEffect
     model_ids: tuple[str, ...]
     targets: Counter[str]
-    additions: int
+    additions: tuple[str, ...]
     additive_capacity: int | None
 
     @property
@@ -39,8 +43,32 @@ class _Operation:
             self.effect.wargear_id
         )
 
-    def slots(self, stocks: dict[str, list[str]], error_type: type[ValueError]) -> tuple[str, ...]:
+    def limits(self, model_id: str) -> Iterator[tuple[tuple[str, str, str], int]]:
+        limit = self.option.selection_limit
+        if limit is not None and limit.models_per_increment == 1:
+            yield (
+                ("group", limit.selection_group_id, model_id),
+                limit.max_group_selections_per_increment,
+            )
+            yield (
+                ("option", self.option.option_id, model_id),
+                limit.max_option_selections_per_increment,
+            )
+
+    def slots(
+        self, stocks: dict[str, list[str]], usage: _Usage, error_type: type[ValueError]
+    ) -> tuple[str, ...]:
         capacities = {model_id: self._capacity(stocks[model_id]) for model_id in self.model_ids}
+        constrained = False
+        for model_id, room in capacities.items():
+            if room is None:
+                continue
+            for key, bound in self.limits(model_id):
+                available = bound - usage[key]
+                if available < room:
+                    constrained = True
+                    room = available
+            capacities[model_id] = room
         slots: list[str] = []
         if self.selection.bearer_assignments:
             for assignment in self.selection.bearer_assignments:
@@ -65,6 +93,10 @@ class _Operation:
             for model_id, capacity in capacities.items():
                 slots.extend((model_id,) * (capacity or 0))
         if len(slots) < self.count:
+            if constrained:
+                raise _AllocationConflict(
+                    "Structured wargear exceeds per-model option or group limit."
+                )
             action = {
                 WargearOptionEffectKind.REPLACE_WARGEAR: "replacement",
                 WargearOptionEffectKind.REMOVE_WARGEAR_IF_SELECTED: "removal",
@@ -74,13 +106,15 @@ class _Operation:
             )
         return tuple(slots)
 
-    def apply(self, stocks: dict[str, list[str]], bearers: tuple[str, ...]) -> None:
+    def apply(self, stocks: dict[str, list[str]], bearers: tuple[str, ...], usage: _Usage) -> None:
         for model_id in bearers:
             stock = stocks[model_id]
             for target, count in self.targets.items():
                 for _ in range(count):
                     stock.remove(target)
-            stock.extend((self.effect.wargear_id,) * self.additions)
+            stock.extend(self.additions)
+            for key, _ in self.limits(model_id):
+                usage[key] += 1
 
     def _capacity(self, stock: list[str]) -> int | None:
         equipped = set(stock)
@@ -105,37 +139,51 @@ def allocate_structured_wargear(
     stocks: dict[str, list[str]],
     error_type: type[ValueError],
 ) -> None:
-    operations = tuple(
-        _operation(
-            option,
-            selection,
-            effect,
-            model_ids_by_profile.get(option.model_profile_id, ()),
-            error_type,
-        )
-        for option, selection in selections
-        for effect in option.effects
-        if effect.wargear_id in selection.wargear_ids
-        and not (
-            effect.kind is WargearOptionEffectKind.REMOVE_WARGEAR_IF_SELECTED
-            and is_compound_replacement_removal(effect=effect, option_effects=option.effects)
-        )
-    )
+    planned: list[_Operation] = []
+    for option, selection in selections:
+        ids = model_ids_by_profile.get(option.model_profile_id, ())
+        validate_profile_exchange(selection, option, len(ids), error_type)
+        if not selection.wargear_ids:
+            continue
+        if mandatory_output_bundle(option):
+            targets = Counter(
+                e.replaced_wargear_id for e in option.effects if e.replaced_wargear_id is not None
+            )
+            additions = tuple(e.wargear_id for e in option.effects for _ in range(e.wargear_count))
+            capacity = None if targets else _additive_capacity(option)
+            planned.append(
+                _Operation(option, selection, option.effects[0], ids, targets, additions, capacity)
+            )
+            continue
+        for effect in option.effects:
+            if effect.wargear_id in selection.wargear_ids and not is_compound_replacement_removal(
+                effect=effect, option_effects=option.effects
+            ):
+                planned.append(_operation(option, selection, effect, ids, error_type))
+    operations = tuple(planned)
     if not operations:
         return
 
     # Keep the original canonical assignment whenever it satisfies every effect.
     trial = {model_id: stock.copy() for model_id, stock in stocks.items()}
+    usage: _Usage = Counter()
     try:
         for operation in operations:
-            bearers = operation.slots(trial, error_type)[: operation.count]
-            operation.apply(trial, bearers)
+            bearers = operation.slots(trial, usage, error_type)[: operation.count]
+            operation.apply(trial, bearers, usage)
     except _AllocationConflict as conflict:
         solved = _search(operations, stocks, error_type)
         if solved is None:
             raise error_type(str(conflict)) from None
         trial = solved
     stocks.update(trial)
+
+
+def _additive_capacity(option: DatasheetWargearOption) -> int:
+    limit = option.selection_limit
+    if limit is None or limit.models_per_increment != 1:
+        return 1
+    return limit.max_option_selections_per_increment
 
 
 def _operation(
@@ -152,12 +200,7 @@ def _operation(
         WargearOptionEffectKind.ADD_WARGEAR,
         WargearOptionEffectKind.ADD_WARGEAR_IF_SELECTED,
     ):
-        limit = option.selection_limit
-        capacity = (
-            1
-            if limit is None or limit.models_per_increment != 1
-            else limit.max_option_selections_per_increment
-        )
+        capacity = _additive_capacity(option)
         if capacity > 1 and effect.model_count != 1:
             raise error_type(
                 "Structured multi-copy wargear option requires one model per selection."
@@ -173,7 +216,9 @@ def _operation(
         additions = 0
     else:
         raise error_type("Unsupported structured wargear option effect.")
-    return _Operation(option, selection, effect, model_ids, targets, additions, capacity)
+    return _Operation(
+        option, selection, effect, model_ids, targets, (effect.wargear_id,) * additions, capacity
+    )
 
 
 def _search(
@@ -189,37 +234,44 @@ def _search(
         for assignment in operation.selection.bearer_assignments
         if assignment.model_ordinal <= len(operation.model_ids)
     }
-    exhausted: set[tuple[int, tuple[tuple[str, ...], ...]]] = set()
+    exhausted: set[
+        tuple[int, tuple[tuple[str, ...], ...], frozenset[tuple[tuple[str, str, str], int]]]
+    ] = set()
 
-    def visit(index: int, stocks: dict[str, list[str]]) -> dict[str, list[str]] | None:
+    def visit(
+        index: int, stocks: dict[str, list[str]], usage: _Usage
+    ) -> dict[str, list[str]] | None:
         if index == len(operations):
             return stocks
-        key = index, tuple(tuple(stock) for stock in stocks.values())
+        key = index, tuple(tuple(stock) for stock in stocks.values()), frozenset(usage.items())
         if key in exhausted:
             return None
         operation = operations[index]
         try:
-            slots = operation.slots(stocks, error_type)
+            slots = operation.slots(stocks, usage, error_type)
         except _AllocationConflict:
             exhausted.add(key)
             return None
         choices = (
             (slots[: operation.count],)
             if operation.selection.bearer_assignments
-            else _implicit_choices(slots, stocks, reserved, operation.count)
+            else _implicit_choices(
+                slots, stocks, reserved | {model for _, _, model in usage}, operation.count
+            )
         )
         for bearers in choices:
             next_stocks = stocks.copy()
             for model_id in set(bearers):
                 next_stocks[model_id] = stocks[model_id].copy()
-            operation.apply(next_stocks, bearers)
-            solved = visit(index + 1, next_stocks)
+            next_usage = usage.copy()
+            operation.apply(next_stocks, bearers, next_usage)
+            solved = visit(index + 1, next_stocks, next_usage)
             if solved is not None:
                 return solved
         exhausted.add(key)
         return None
 
-    return visit(0, initial)
+    return visit(0, initial, Counter())
 
 
 def _implicit_choices(

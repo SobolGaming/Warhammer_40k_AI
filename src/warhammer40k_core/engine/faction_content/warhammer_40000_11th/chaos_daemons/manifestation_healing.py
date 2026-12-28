@@ -1,11 +1,15 @@
-"""The existing Manifestation orchestrator's one-model healing sub-effect."""
+"""Shared casualty eligibility and one-model healing for Daemonic Manifestation."""
 
 from __future__ import annotations
 
 from warhammer40k_core.core.dice import D3RollResult
 from warhammer40k_core.engine.battle_shock_hooks import BattleShockOutcomeContext
 from warhammer40k_core.engine.event_log import validate_json_value
-from warhammer40k_core.engine.healing import HealingEffect, resolve_healing_until_blocked
+from warhammer40k_core.engine.healing import (
+    HealingEffect,
+    resolve_healing_until_blocked,
+    wounded_healing_model_ids,
+)
 from warhammer40k_core.engine.healing_geometry import healing_opposing_player_id
 from warhammer40k_core.engine.phase import LifecycleStatus
 from warhammer40k_core.engine.rules_units import RulesUnitView
@@ -66,3 +70,34 @@ def resolve_manifestation_healing(
         decision_request=pending,
         payload={"phase_body_status": "battle_shock_outcome_pending"},
     )
+
+
+def eligible_destroyed_non_character_model_ids(
+    *,
+    removed_ids: set[str],
+    rules_unit: RulesUnitView,
+) -> tuple[str, ...]:
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
+        army_rule,
+    )
+
+    character_model_ids = set(rules_unit.character_model_ids(rules_unit.own_models))
+    for component in rules_unit.components:
+        if army_rule.unit_has_keyword(component.unit, "CHARACTER"):
+            character_model_ids.update(
+                model.model_instance_id for model in component.unit.own_models
+            )
+    return tuple(
+        sorted(
+            model.model_instance_id
+            for model in rules_unit.own_models
+            if not model.is_alive
+            and model.model_instance_id in removed_ids
+            and model.model_instance_id not in character_model_ids
+        )
+    )
+
+
+def alternative_healing_context(target: RulesUnitView) -> dict[str, list[str]]:
+    wounded = wounded_healing_model_ids(target)
+    return {"alternative_heal_model_ids": list(wounded)} if wounded else {}

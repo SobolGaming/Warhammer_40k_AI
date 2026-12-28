@@ -182,6 +182,7 @@ def generic_rule_reroll_permission_context_for_unit(
     player_id: str,
     unit_instance_id: str,
     model_instance_id: str | None = None,
+    attack_kind: str | None = None,
     roll_type: str,
     timing_window: str,
     target_unit_instance_id: str | None,
@@ -191,6 +192,7 @@ def generic_rule_reroll_permission_context_for_unit(
         player_id=player_id,
         unit_instance_id=unit_instance_id,
         model_instance_id=model_instance_id,
+        attack_kind=attack_kind,
         roll_type=roll_type,
         timing_window=timing_window,
         target_unit_instance_id=target_unit_instance_id,
@@ -225,11 +227,13 @@ def generic_rule_reroll_permission_contexts_for_unit(
     player_id: str,
     unit_instance_id: str,
     model_instance_id: str | None = None,
+    attack_kind: str | None = None,
     roll_type: str,
     timing_window: str,
     target_unit_instance_id: str | None,
 ) -> tuple[GenericRuleRerollPermissionContext, ...]:
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.source_backed_rerolls import reroll_attack_kind_matches
 
     if type(state) is not GameState:
         raise GameLifecycleError("Generic RuleIR reroll lookup requires GameState.")
@@ -266,6 +270,8 @@ def generic_rule_reroll_permission_contexts_for_unit(
         ):
             continue
         if not _roll_type_matches(effect.parameters, expected=requested_roll_type):
+            continue
+        if not reroll_attack_kind_matches(effect.parameters, attack_kind):
             continue
         expected_window = _timing_window_for_roll_type(effect.parameters, requested_roll_type)
         if expected_window != requested_timing_window:

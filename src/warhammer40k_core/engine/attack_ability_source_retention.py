@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.decision_controller import DecisionController
     from warhammer40k_core.engine.decision_request import DecisionRequest
     from warhammer40k_core.engine.event_log import EventRecord
+    from warhammer40k_core.engine.fight_model_authority_history import ModelAuthorityTimeline
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
         MortalWoundDestructionEvidence,
@@ -213,6 +214,172 @@ def _attack_source(
     )
 
 
+def retained_for_same_attack(
+    *,
+    state: GameState,
+    timeline: ModelAuthorityTimeline,
+    records: tuple[EventRecord, ...],
+    opening_index: int,
+    victim_index: int,
+    victim_id: str,
+    bearer_id: str,
+    bearer_unit_id: str,
+    group_id: str,
+    attack: dict[str, JsonValue],
+    battle_round: int,
+    turn_player_id: str | None,
+    phase: str | None,
+) -> bool:
+    """Reconstruct the source at the victim's death, not at the later retention prompt."""
+    from warhammer40k_core.engine.model_logical_death import model_logical_death_record_from_event
+
+    sequence = _identifier("Death attack sequence", attack.get("sequence_id"))
+    boundary = _identifier("Death attack boundary", attack.get("attacks_resolved_event_id"))
+    positions = {event.event_id: i for i, event in enumerate(records[:opening_index])}
+    if boundary not in positions or positions[boundary] <= victim_index + 1:
+        raise GameLifecycleError("Retained source attack boundary drift.")
+    end = positions[boundary]
+    resolved = records[end]
+    if (
+        resolved.event_type != "attack_sequence_attacks_resolved"
+        or not isinstance(resolved.payload, dict)
+        or any(
+            resolved.payload.get(key) != attack[key]
+            for key in ("sequence_id", "attacker_player_id", "attacking_unit_instance_id")
+        )
+    ):
+        raise GameLifecycleError("Retained source attack identity drift.")
+    victims = [
+        c
+        for c in state.model_destruction_cause_authorities
+        if c.logical_death_event.event_id == records[victim_index].event_id
+    ]
+    if len(victims) != 1:
+        raise GameLifecycleError("Missing retained recipient death authority.")
+    victim = victims[0]
+    from warhammer40k_core.engine.retained_attack_mortals import attack_origin
+
+    if victim.parent_cause_ids or attack_origin(state, victim, records[:end], sequence) is None:
+        return False
+    if victim.model_instance_id != victim_id or victim.rules_unit_instance_id != group_id:
+        raise GameLifecycleError("Retained recipient ownership drift.")
+    # A sequence label alone cannot bridge a completed attack or a later resurrection.
+    deaths = [
+        c
+        for c in state.model_destruction_cause_authorities
+        if c.model_instance_id == bearer_id
+        and c.logical_death_event.event_id in positions
+        and positions[c.logical_death_event.event_id] < victim_index
+    ]
+    if not deaths:
+        return False
+    bearer = max(deaths, key=lambda c: positions[c.logical_death_event.event_id])
+    start = positions[bearer.logical_death_event.event_id] - 1
+    if bearer.parent_cause_ids or any(
+        e.event_type == "attack_sequence_attacks_resolved"
+        and isinstance(e.payload, dict)
+        and e.payload.get("sequence_id") == sequence
+        for e in records[start + 2 : victim_index]
+    ):
+        return False
+    if attack_origin(state, bearer, records[:end], sequence) is None:
+        return False
+    if (
+        start < 0
+        or bearer.physical_unit_instance_id != bearer_unit_id
+        or bearer.rules_unit_instance_id != group_id
+        or not timeline.has_placed_living_model_before_event(
+            model_instance_id=bearer_id, event_index=start + 1
+        )
+        or phase is None
+        or turn_player_id is None
+        or phase not in {p.value for p in BattlePhase}
+        or turn_player_id not in state.player_ids
+    ):
+        raise GameLifecycleError("Retained bearer ownership or placement drift.")
+    owner = model_logical_death_record_from_event(bearer.logical_death_event)
+    recipient = model_logical_death_record_from_event(victim.logical_death_event)
+    if owner.destroyed_model_placement.player_id != recipient.destroyed_model_placement.player_id:
+        raise GameLifecycleError("Retained bearer and recipient owners disagree.")
+    for death, i in ((bearer, start + 1), (victim, victim_index)):
+        origin = attack_origin(state, death, records[:end], sequence)
+        if (
+            origin is None
+            or records[i] != death.logical_death_event
+            or any(
+                origin.get(key) != attack[key]
+                for key in (
+                    "sequence_id",
+                    "attacker_player_id",
+                    "attacking_unit_instance_id",
+                    "source_phase",
+                )
+            )
+        ):
+            raise GameLifecycleError("Retained source direct attack cause drift.")
+        expected = _attack_source(
+            sequence_id=sequence,
+            model_instance_id=death.model_instance_id,
+            unit_id=death.physical_unit_instance_id,
+            group_id=group_id,
+            owner_id=owner.destroyed_model_placement.player_id,
+            battle_round=battle_round,
+            phase=BattlePhase(phase),
+            player_id=turn_player_id,
+        )
+        if records[i - 1].event_type != ATTACK_ABILITY_SOURCE_RETAINED_EVENT or canonical_json(
+            records[i - 1].payload
+        ) != canonical_json(expected.to_payload()):
+            raise GameLifecycleError("Retained attack source at logical death drift.")
+    # Expiration precedes resolution even when attacks on this group span several pools.
+    expired = records[end - 1]
+    tracked: set[str] = set()
+    for i in range(start - 1, -1, -1):
+        prior = records[i]
+        if (
+            prior.event_type
+            in {
+                "attack_sequence_attacks_resolved",
+                ATTACK_ABILITY_SOURCE_EXPIRED_EVENT,
+            }
+            and isinstance(prior.payload, dict)
+            and prior.payload.get("sequence_id") == sequence
+        ):
+            lower = i + 1
+            break
+    else:
+        lower = 0
+    for event in records[lower : end - 1]:
+        if not isinstance(event.payload, dict):
+            continue
+        if (
+            event.event_type == ATTACK_ABILITY_SOURCE_EXPIRED_EVENT
+            and event.payload.get("sequence_id") == sequence
+        ):
+            raise GameLifecycleError("Retained attack source expired early.")
+        if event.event_type != ATTACK_ABILITY_SOURCE_RETAINED_EVENT:
+            continue
+        data = event.payload.get("effect_payload")
+        if not isinstance(data, dict) or data.get("sequence_id") != sequence:
+            continue
+        model_id = _identifier("Attack source model", data.get("model_instance_id"))
+        identity = f"attack-ability-source:{sequence}:{model_id}"
+        if identity in tracked or event.payload.get("effect_id") != identity:
+            raise GameLifecycleError("Retained attack source identity drift.")
+        tracked.add(identity)
+    if expired.event_type != ATTACK_ABILITY_SOURCE_EXPIRED_EVENT or canonical_json(
+        expired.payload
+    ) != canonical_json(
+        {
+            "sequence_id": sequence,
+            "source_rule_id": ATTACK_ABILITY_SOURCE_RULE_ID,
+            "effect_ids": sorted(tracked),
+        }
+    ):
+        raise GameLifecycleError("Retained attack source expiration drift.")
+    return True
+
+
 def validate_attack_source_inventory(
     *, pending_request: DecisionRequest | None, state: GameState, records: tuple[EventRecord, ...]
 ) -> None:
@@ -367,24 +534,13 @@ def _pending_mortal_source_deaths(
     request: DecisionRequest | None, records: tuple[EventRecord, ...], sequence_id: str
 ) -> set[str]:
     """A paused mortal packet can own logical deaths before final cause registration."""
-    from warhammer40k_core.engine.mortal_wound_model_allocation import (
-        is_mortal_wound_resolution_request,
-        mortal_wound_resolution_progress,
-    )
-    from warhammer40k_core.engine.mortal_wound_stratagems import (
-        mortal_wound_stratagem_cost_parent_request,
-    )
+    from warhammer40k_core.engine.mortal_wound_model_allocation import pending_mortal_wound_progress
 
     if request is None:
         return set()
-    source = (
-        request
-        if is_mortal_wound_resolution_request(request)
-        else mortal_wound_stratagem_cost_parent_request(request=request, event_records=records)
-    )
-    if source is None:
+    progress = pending_mortal_wound_progress(request, event_records=records)
+    if progress is None:
         return set()
-    progress = mortal_wound_resolution_progress(source)
     if (
         progress.destruction_evidence is None
         or progress.destruction_evidence.destruction_source_kind is not DestructionSourceKind.ATTACK

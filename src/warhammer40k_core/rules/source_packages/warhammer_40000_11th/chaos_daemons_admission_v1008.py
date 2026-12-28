@@ -24,11 +24,12 @@ from warhammer40k_core.rules.source_packages.artifact_loader import (
 
 from . import chaos_daemons_december as prince
 from . import chaos_daemons_great_unclean_v1008 as unclean
+from . import chaos_daemons_hellflayers_v1008 as chariots
 from . import chaos_daemons_sources_v1008 as sources
 from . import chaos_daemons_thralls_2026_12 as thralls
 from . import shadow_legion_allies_v1008
 
-_PROFILES = "fc81b65c31b529c897aaa4d58c9d115300a4d392779fd826764bc93e1b52c67a"
+_PROFILES = "c3f856aae4bedf6c9aa3d2ac1a9df9598434a8f628f51b6421d53b0582b70688"
 
 type RosterCatalog = tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]]
 
@@ -45,6 +46,11 @@ DISEASED_COVER_IR_HASH = "6538bc40ea26688aa278ec2fb0177928993bb2f982dd78437e04ac
 def component_package_id(page: str, datasheet_id: str) -> str:
     """Require both the registered page and physical datasheet ID for singleton audits."""
     for expected_page, expected_id, audit_id in (
+        (
+            "faction-app:chaos-daemons:datasheet:hellflayers",
+            "000001144",
+            sources.HELLFLAYERS_ID,
+        ),
         (
             "faction-app:chaos-daemons:datasheet:beasts-of-nurgle",
             "000001134",
@@ -174,6 +180,13 @@ def expanded_catalog() -> RosterCatalog:
     )
     gear.extend(Wargear.from_payload(item) for item in foot["wargear"])
     footprints.append(ModelGeometryCatalogRecord.from_payload(foot["geometry"]))
+
+    pair, equipment, shapes = chariots.linked_components()
+    if component_package_id(chariots.PAGE, pair[1].datasheet_id) != sources.HELLFLAYERS_ID:
+        raise SourcePackageArtifactError("The Hellflayers page requires its own December audit.")
+    sheets.extend(pair)
+    gear.extend(equipment)
+    footprints.extend(shapes)
 
     greater_daemon, arms, shape = unclean.component()
     sheets.append(greater_daemon)

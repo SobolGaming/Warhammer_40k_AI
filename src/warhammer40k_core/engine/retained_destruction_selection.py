@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import replace
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
 from warhammer40k_core.core.validation import IdentifierValidator
@@ -19,7 +19,7 @@ from warhammer40k_core.engine.destruction_reaction_conditions import (
     optional_destruction_reaction_trigger_conditions_for_target,
 )
 from warhammer40k_core.engine.dice import DiceRollManager
-from warhammer40k_core.engine.event_log import JsonValue, canonical_json
+from warhammer40k_core.engine.event_log import EventRecord, JsonValue, canonical_json
 from warhammer40k_core.engine.mission_action_eligibility import (
     action_restriction_prevents_shooting,
 )
@@ -85,6 +85,9 @@ def offer_fight_on_death_retention(
         raise GameLifecycleError("Fight On Death grants require a finite source decision.")
     cause = pending_cause_for_model(state=state, model_instance_id=model_instance_id)
     eligible = _eligible_sources(
+        attack=owner_context
+        if owner_kind in (DestructionOwnerKind.ATTACK, DestructionOwnerKind.ATTACK_MORTAL)
+        else None,
         state=state,
         decisions=decisions,
         cause_id=cause.cause_id,
@@ -175,31 +178,105 @@ def is_retention_request(request: DecisionRequest) -> bool:
     return isinstance(context, dict) and context.get("context_kind") == RETENTION_CONTEXT_KIND
 
 
-def validate_retention_request(
-    *, state: GameState, request: DecisionRequest, result: DecisionResult
+def pending_retention_offer(
+    *, state: GameState, request: DecisionRequest
 ) -> RetainedModelDestruction:
-    result.validate_for_request(request)
+    """Authenticate a live offer by request ID and its full physical casualty context."""
     if not is_retention_request(request):
         raise GameLifecycleError("Fight On Death retention request kind drift.")
-    payload = cast(dict[str, JsonValue], request.payload)
-    context = cast(dict[str, JsonValue], payload["destruction_context"])
-    record = retained_destruction_for_model(
-        state=state,
-        model_instance_id=_identifier("model_instance_id", context.get("model_instance_id")),
+    offers = tuple(
+        record
+        for record in retained_destructions(state=state)
+        if record.stage is RetainedDestructionStage.OFFERED
+        and record.request_id == request.request_id
     )
-    if record is None:
-        raise GameLifecycleError("Fight On Death retention request authority drift.")
+    if len(offers) != 1 or canonical_json(
+        retention_request(offers[0]).to_payload()
+    ) != canonical_json(request.to_payload()):
+        raise GameLifecycleError("Retained destruction offer authority drifted.")
+    return offers[0]
+
+
+def validate_retention_request(
+    *,
+    state: GameState,
+    event_records: tuple[EventRecord, ...],
+    request: DecisionRequest,
+    result: DecisionResult,
+) -> RetainedModelDestruction:
+    result.validate_for_request(request)
+    record = pending_retention_offer(state=state, request=request)
     validate_retained_placement(state=state, record=record)
-    if retention_request(record) != request:
-        raise GameLifecycleError("Fight On Death finite options drift.")
-    validate_retention_grants(state=state, record=record)
+    validate_retention_grants(state=state, record=record, event_records=event_records)
     _source, action = retained_attack_selection(request=request, result=result)
     if action is RetainedAttackAction.SHOOT:
         validate_retained_shooting_activity(state=state, record=record)
     return record
 
 
-def validate_retention_grants(*, state: GameState, record: RetainedModelDestruction) -> None:
+def _validate_unanswered_attack(
+    state: GameState, record: RetainedModelDestruction, event_records: tuple[EventRecord, ...]
+) -> None:
+    """An unanswered attack casualty still belongs to the live executor."""
+    from warhammer40k_core.engine.attack_completion_authority import ATTACK_COMPLETION_STATE_EVENT
+    from warhammer40k_core.engine.lifecycle_state_queries import active_attack_sequence_for_state
+
+    if record.owner_kind not in (DestructionOwnerKind.ATTACK, DestructionOwnerKind.ATTACK_MORTAL):
+        return
+    direct = record.owner_kind is DestructionOwnerKind.ATTACK
+    diagnostic = (
+        "Fight On Death active attack boundary drift."
+        if direct
+        else "Deferred mortal-wound active attack boundary drift."
+    )
+    sequence = active_attack_sequence_for_state(state)
+    context = record.owner_context
+    if (
+        sequence is None
+        or not sequence.is_complete
+        or sequence.deferred_mortal_wounds
+        or sequence.attacks_resolved_event_id is None
+        or sequence.attacks_resolved_event_id != context["attacks_resolved_event_id"]
+        or sequence.sequence_id != context["sequence_id"]
+        or sequence.attacker_player_id != context["attacker_player_id"]
+        or sequence.attacking_unit_instance_id != context["attacking_unit_instance_id"]
+        or any(
+            event.event_type in ("attack_sequence_completed", ATTACK_COMPLETION_STATE_EVENT)
+            and isinstance(event.payload, dict)
+            and event.payload.get("sequence_id") == sequence.sequence_id
+            for event in event_records
+        )
+    ):
+        raise GameLifecycleError(diagnostic)
+    if direct:
+        pending = sequence.current_pending_attack_destruction
+        if (
+            pending is None
+            or pending.damage_application.model_instance_id != record.model_instance_id
+            or canonical_json(sequence.to_payload()) != canonical_json(context)
+        ):
+            raise GameLifecycleError(diagnostic)
+    elif (
+        sequence.pending_attack_destructions
+        or sequence.source_phase.value != context["source_phase"]
+    ):
+        raise GameLifecycleError(diagnostic)
+
+
+def validate_retention_grants(
+    *, state: GameState, record: RetainedModelDestruction, event_records: tuple[EventRecord, ...]
+) -> None:
+    # The decision and its casualty share a phase. Earlier completed phases
+    # in a longer game are unrelated to this offer.
+    cause = pending_cause_for_model(state=state, model_instance_id=record.model_instance_id)
+    for event in reversed(event_records):
+        if event == cause.logical_death_event:
+            break
+        if event.event_type == "battle_phase_completed":
+            raise GameLifecycleError("Fight On Death cleanup crossed a completed phase.")
+    else:
+        raise GameLifecycleError("Fight On Death pending logical death is missing.")
+    _validate_unanswered_attack(state, record, event_records)
     current_sources = state.destruction_reaction_sources_for_model(
         model_instance_id=record.model_instance_id
     )
@@ -209,7 +286,6 @@ def validate_retention_grants(*, state: GameState, record: RetainedModelDestruct
         retained_destruction_provenance,
     )
 
-    cause = pending_cause_for_model(state=state, model_instance_id=record.model_instance_id)
     for source in record.eligible_sources:
         if isinstance(source.payload, dict) and not (
             optional_destruction_reaction_trigger_conditions_for_target(
@@ -223,10 +299,16 @@ def validate_retention_grants(*, state: GameState, record: RetainedModelDestruct
 
 
 def invalid_retention_request_status(
-    *, state: GameState, request: DecisionRequest, result: DecisionResult
+    *,
+    state: GameState,
+    event_records: tuple[EventRecord, ...],
+    request: DecisionRequest,
+    result: DecisionResult,
 ) -> LifecycleStatus | None:
     try:
-        validate_retention_request(state=state, request=request, result=result)
+        validate_retention_request(
+            state=state, event_records=event_records, request=request, result=result
+        )
     except (DecisionError, GameLifecycleError) as exc:
         return LifecycleStatus.invalid(
             stage=state.stage,
@@ -240,7 +322,9 @@ def apply_retention_selection(
     *, state: GameState, decisions: DecisionController, result: DecisionResult
 ) -> RetainedModelDestruction:
     request = decisions.record_for_result(result).request
-    record = validate_retention_request(state=state, request=request, result=result)
+    record = validate_retention_request(
+        state=state, event_records=decisions.event_log.records, request=request, result=result
+    )
     selected, action = retained_attack_selection(request=request, result=result)
     updated = replace(
         record,
@@ -286,6 +370,7 @@ def apply_retention_selection(
 
 def _eligible_sources(
     *,
+    attack: dict[str, JsonValue] | None,
     state: GameState,
     decisions: DecisionController,
     cause_id: str,
@@ -297,6 +382,22 @@ def _eligible_sources(
     provenance: DestructionProvenance,
     manager: DiceRollManager,
 ) -> tuple[DestructionReactionSource, ...]:
+    from warhammer40k_core.engine.retained_attack_grants import inactive_unit_retention_sources
+
+    inactive = inactive_unit_retention_sources(
+        attack=attack,
+        opening_index=len(decisions.event_log.records),
+        battle_round=state.battle_round,
+        turn_player_id=state.active_player_id,
+        phase=None if state.current_battle_phase is None else state.current_battle_phase.value,
+        state=state,
+        sources=sources,
+        victim_id=model_instance_id,
+        target_unit_instance_id=target_unit_instance_id,
+        logical_death_event_id=logical_death_event_id,
+        event_records=decisions.event_log.records,
+        decision_records=decisions.records,
+    )
     active: list[DestructionReactionSource] = []
     for source in sources:
         descriptor = source.payload
@@ -305,11 +406,14 @@ def _eligible_sources(
             continue
         if not isinstance(descriptor, dict):
             raise GameLifecycleError("Fight On Death descriptor must be an object.")
-        applicable = optional_destruction_reaction_trigger_conditions_for_target(
-            state=state,
-            destruction_provenance=provenance,
-            target_unit_instance_id=target_unit_instance_id,
-            descriptor=descriptor,
+        applicable = (
+            source.source_id not in inactive
+            and optional_destruction_reaction_trigger_conditions_for_target(
+                state=state,
+                destruction_provenance=provenance,
+                target_unit_instance_id=target_unit_instance_id,
+                descriptor=descriptor,
+            )
         )
         if descriptor.get("requires_not_shot_or_fought_this_phase") is True:
             if state.current_battle_phase is None or state.active_player_id is None:

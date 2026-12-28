@@ -64,6 +64,8 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     native_nodes = tuple(
         f"{selector}::test_checkpoint" for selector in cohort if selector != SERIAL_BEHAVIORAL_CASE
     )
+    allies = "tests/factions/chaos_daemons/unit/test_shadow_legion_allies.py"
+    allies_nodes = tuple(f"{allies}::test_permission[{i}]" for i in range(3))
     canonical_module = "tests/infrastructure/adapters/test_canonical_deployment_coverage.py"
     geometry_selector = (
         f"{canonical_module}::test_reference_case_ordinary_prefixes_geometry_and_feasible_gaps"
@@ -88,6 +90,7 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
         SERIAL_BEHAVIORAL_CASE,
         *native_nodes,
         *canonical_nodes,
+        *allies_nodes,
         *timed_and_peer_nodes,
         "tests/infrastructure/adapters/test_training_admission.py"
         "::test_target_rejects_unverified_value_evidence_producer_and_horizon[evidence]",
@@ -116,6 +119,8 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     assert sorted(node for _, batch in measured for node in batch) == sorted(nodes)
     assert sum(cohort <= set(selectors) for selectors, _ in measured) == 1
     selectors = tuple(selector for batch, _ in measured for selector in batch)
+    assert allies not in selectors
+    assert all(selectors.count(node) == 1 for node in allies_nodes)
     assert canonical_module not in selectors
     assert all(selectors.count(node) == 1 for node in (*canonical_nodes, *timed_and_peer_nodes))
     assert ISOLATED_TIMED_SMOKE_MODULES.isdisjoint(selectors)
@@ -221,6 +226,9 @@ def _check_completed_transfers() -> None:
         # 9,075 cases. Completed selectors from main run 51876762064.
         "44001bc60478bc1cdabe17e6e02d02156f1f47feb7764f32b882832989dc9603",
         "03e2038cf6249260681ffc985788278c5e33252a7da4ec484dbfb2312d573412",
+        # 9,238 cases. Warm and fallback layouts, completed selectors from four runs.
+        "eb4f07e658a3601939ecef26f6e694269ed7f7787b2a9131149795aa74157a6e",
+        "4cd71739d14caed058e0f576b10875d93c76c1f5419d0266e863b4eb247110ff",
     ):
         plan_moves: list[tuple[int, int, str]] = registered[layout]
         original = [[str(i)] for i in range(12)]

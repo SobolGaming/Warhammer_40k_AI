@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from dataclasses import replace
 from functools import cache
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
@@ -35,6 +36,7 @@ _ROSTER_DIGESTS = {
     "army-list-monster-mash": "644ebd1c6df29f1d8442a850f7b653f5e9a0a02599932cce74077d08497cafb7",
 }
 _DIGESTS = {
+    "mfm-stock-prices": "b5f277a0b33bbe36d4b55a9cc66faec3e5c2784ba2a7709f7ee88bfa9769d4f9",
     "we-cult": "c85a0abf6fb8d6880809062476bf532a45c8fbf4bd681cd77ee2469e280068ab",
     "we-vehicles": "8681231d0f5be43b5dda6d6d8f43a48474d774bc879a0551907c3d42969ba31a",
     "observations": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679",
@@ -62,6 +64,28 @@ def _read(key: str) -> bytes:
 @cache
 def source_package() -> MfmSourcePackage:
     return MfmSourcePackage.from_payload(json.loads(_read("mfm")))
+
+
+@cache
+def _stock_prices() -> MfmSourcePackage:
+    """Only the reviewed stock price rows, separate from tournament admission."""
+    stock = MfmSourcePackage.from_payload(json.loads(_read("mfm-stock-prices")))
+    primary = source_package()
+    if replace(stock, factions=primary.factions) != primary or {
+        f.faction_id for f in primary.factions
+    }.intersection(f.faction_id for f in stock.factions):
+        raise SourcePackageArtifactError("Stock price authority differs or overlaps.")
+    return stock
+
+
+def roster_prices(faction_id: str) -> MfmSourcePackage:
+    """Resolve a December ledger by stable faction ID, never by its display label."""
+    primary = source_package()
+    if any(f.faction_id == faction_id for f in primary.factions):
+        return primary
+    stock = _stock_prices()
+    stock.faction_by_id(faction_id)
+    return stock
 
 
 @cache

@@ -622,6 +622,24 @@ def is_mortal_wound_resolution_request(request: object) -> bool:
     )
 
 
+def pending_mortal_wound_progress(
+    request: DecisionRequest, *, event_records: tuple[EventRecord, ...]
+) -> MortalWoundApplicationProgress | None:
+    """Identify a paused packet, including a price choice on its defensive Stratagem."""
+    from warhammer40k_core.engine.mortal_wound_stratagems import (
+        mortal_wound_stratagem_cost_parent_request,
+    )
+
+    source = (
+        request
+        if is_mortal_wound_resolution_request(request)
+        else (
+            mortal_wound_stratagem_cost_parent_request(request=request, event_records=event_records)
+        )
+    )
+    return None if source is None else mortal_wound_resolution_progress(source)
+
+
 def mortal_wound_resolution_source_context(request: DecisionRequest) -> JsonValue:
     return mortal_wound_resolution_progress(request).source_context
 

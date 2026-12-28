@@ -1,7 +1,7 @@
 """Exact December reference assemblies for the non-Sorcerer CSM Thralls.
 
 The audit authenticates the source paragraphs for the timed stock abilities.
-Stock gear assignments are fixed and do not expose unsupported substitutions.
+Optional gear includes combi-weapons, paired accursed weapons, fists and Legionary exchanges.
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ from warhammer40k_core.rules.source_packages.artifact_loader import (
 from . import chaos_daemons_sources_v1008 as sources
 
 AUDIT_ID = "december-v1008-shadow-legion-csm-2026-12-17"
-_DIGEST = "6a318a1921cbabfd20752df14de10361c66ee537a08107746044ba64fed20c53"
+_DIGEST = "262ba59668baf9f47a8e541ea44cf7dfb6d10889a545ac4a0390f73a726261b7"
 
 
 @dataclass(frozen=True, slots=True)

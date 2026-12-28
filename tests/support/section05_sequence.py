@@ -103,18 +103,61 @@ def resolve(
     *,
     registry: RuntimeModifierRegistry | None = None,
 ) -> tuple[DecisionController, AttackSequence | None, LifecycleStatus | None]:
-    decisions = DecisionController()
-    remaining, _, status = resolve_attack_sequence_until_blocked(
+    return resolve_with_history(
+        state, sequence, results, decisions=DecisionController(), seed="s05", registry=registry
+    )
+
+
+def resolve_with_history(
+    state: GameState,
+    sequence: AttackSequence,
+    results: tuple[DiceRollResult, ...],
+    *,
+    decisions: DecisionController,
+    seed: str,
+    registry: RuntimeModifierRegistry | None = None,
+) -> tuple[DecisionController, AttackSequence | None, LifecycleStatus | None]:
+    remaining, allocated, status = resolve_attack_sequence_until_blocked(
         state=state,
         decisions=decisions,
         ruleset_descriptor=state.runtime_ruleset_descriptor(),
         attack_sequence=sequence,
         already_allocated_model_ids=(),
         runtime_modifier_registry=registry,
-        dice_manager=DiceRollManager(
-            "s05", event_log=decisions.event_log, injected_results=results
-        ),
+        dice_manager=DiceRollManager(seed, event_log=decisions.event_log, injected_results=results),
     )
+    from warhammer40k_core.engine.retained_destruction_selection import is_retention_request
+
+    if (
+        status is not None
+        and status.decision_request is not None
+        and is_retention_request(status.decision_request)
+    ):
+        # The native executor returns its continuation to the phase owner.
+        assert remaining is not None
+        assert state.current_battle_phase is remaining.source_phase
+        if remaining.source_phase is BattlePhase.FIGHT:
+            fight = state.fight_phase_state
+            assert fight is not None
+            state.replace_fight_phase_state(
+                fight.with_attack_sequence_update(
+                    attack_sequence=remaining, allocated_model_ids_this_phase=allocated
+                )
+            )
+        else:
+            from warhammer40k_core.engine.phases.shooting_model import ShootingPhaseState
+
+            assert remaining.source_phase is BattlePhase.SHOOTING
+            assert state.shooting_phase_state is None
+            state.replace_shooting_phase_state(
+                ShootingPhaseState(
+                    battle_round=state.battle_round,
+                    active_player_id=remaining.attacker_player_id,
+                    selected_unit_ids=(remaining.attacking_unit_instance_id,),
+                    attack_sequence=remaining,
+                    allocated_model_ids_this_phase=allocated,
+                )
+            )
     return decisions, remaining, status
 
 

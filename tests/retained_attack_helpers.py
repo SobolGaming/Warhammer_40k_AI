@@ -292,3 +292,171 @@ def pending_retained_attack(
             return session, model_id
         submit_fixture_request(session, request)
     raise AssertionError("Fight On Death choice was not reached.")
+
+
+def assert_unanswered_retention_owns_attack(
+    session: LocalGameSession, *, victim: str, deferred: bool
+) -> None:
+    """A pending casualty must still own the live attack before either response."""
+    from copy import deepcopy
+
+    import pytest
+
+    from warhammer40k_core.engine.attack_completion_authority import ATTACK_COMPLETION_STATE_EVENT
+    from warhammer40k_core.engine.damage_allocation import DECLINE_DESTRUCTION_REACTION_OPTION_ID
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    request = session.lifecycle.pending_decision_request()
+    assert request is not None
+    assert request.decision_type == "select_destruction_reaction"
+    assert isinstance(request.payload, dict)
+    context = request.payload["destruction_context"]
+    assert isinstance(context, dict)
+    assert context["model_instance_id"] == victim
+    assert context["context_kind"] == "fight_on_death_retention"
+    assert len(request.options) == 2
+    assert DECLINE_DESTRUCTION_REACTION_OPTION_ID in {o.option_id for o in request.options}
+    clean = session.to_persistence_payload()
+    changes = (
+        ("spent-packet", "attack_sequence_completed", ATTACK_COMPLETION_STATE_EVENT)
+        if deferred
+        else ("missing-direct-casualty", "attack_sequence_completed")
+    )
+    for change in changes:
+        branch = session.fork()
+        life = branch.lifecycle
+        state = life.state
+        assert state is not None
+        fight = state.fight_phase_state
+        assert fight is not None
+        host = fight.attack_sequence
+        assert host is not None
+        assert host.is_complete
+        assert host.attacks_resolved_event_id is not None
+        pending = host.current_pending_attack_destruction
+        if deferred:
+            assert pending is None
+        else:
+            assert pending is not None
+            assert pending.damage_application.model_instance_id == victim
+        if change == "missing-direct-casualty":
+            state.replace_fight_phase_state(
+                replace(fight, attack_sequence=host.without_current_pending_attack_destruction())
+            )
+        elif change == "spent-packet":
+            from warhammer40k_core.engine.deferred_mortal_wounds import (
+                DeferredMortalWounds,
+                DeferredMortalWoundsPayload,
+            )
+
+            assert not host.deferred_mortal_wounds
+            (cause,) = (
+                entry
+                for entry in state.model_destruction_cause_authorities
+                if entry.model_instance_id == victim
+            )
+            source = cause.producer_context["source_context"]
+            assert isinstance(source, dict)
+            (packet,) = (
+                details["deferred_mortal_wounds"]
+                for step in life.decision_controller.event_log.records
+                if step.event_type == "attack_sequence_step"
+                and isinstance(row := step.payload, dict)
+                and row["sequence_id"] == host.sequence_id
+                and row["step"] == "damage"
+                and [row["attack_context_id"]] == source["attack_context_ids"]
+                and isinstance(details := row["payload"], dict)
+            )
+            assert isinstance(packet, dict)
+            spent = DeferredMortalWounds.from_payload(cast(DeferredMortalWoundsPayload, packet))
+            state.replace_fight_phase_state(
+                replace(fight, attack_sequence=host.with_pending_deferred_mortal_wounds((spent,)))
+            )
+        elif change == ATTACK_COMPLETION_STATE_EVENT:
+            life.decision_controller.event_log.append(change, host.to_payload())
+        else:
+            life.decision_controller.event_log.append(
+                change,
+                {
+                    "sequence_id": host.sequence_id,
+                    "attacker_player_id": host.attacker_player_id,
+                    "attacking_unit_instance_id": host.attacking_unit_instance_id,
+                },
+            )
+        before = deepcopy(life.to_payload())
+        reason = (
+            "Deferred mortal-wound active attack boundary drift."
+            if deferred
+            else "Fight On Death active attack boundary drift."
+        )
+        with pytest.raises(GameLifecycleError) as error:
+            GameLifecycle.from_payload(deepcopy(before))
+        _assert_offer_refused(branch, reason)
+        assert life.to_payload() == before
+        assert str(error.value) == reason, (change, str(error.value))
+        assert session.to_persistence_payload() == clean
+
+
+def _assert_offer_refused(branch: LocalGameSession, diagnostic: str) -> None:
+    from copy import deepcopy
+
+    from warhammer40k_core.engine.phase import LifecycleStatusKind
+
+    life = branch.lifecycle
+    request = life.pending_decision_request()
+    assert request is not None
+    assert request.decision_type == "select_destruction_reaction"
+    assert len(request.options) == 2
+    before = deepcopy(life.to_payload())
+    for index, option in enumerate(request.options):
+        rejected = branch.submit_option(
+            request_id=request.request_id,
+            option_id=option.option_id,
+            result_id=f"stale-offer-{index}",
+        )
+        assert rejected.status_kind is LifecycleStatusKind.INVALID, rejected.status_kind
+        assert rejected.payload == {
+            "invalid_reason": "fight_on_death_retention_drift",
+            "diagnostic": diagnostic,
+        }
+        assert life.pending_decision_request() == request
+        assert life.to_payload() == before
+
+
+def assert_retention_ended_in_phase(
+    game: GameLifecycle, phase: BattlePhase, pending: LocalGameSession
+) -> None:
+    """A successful retention cannot be closed after its recorded phase boundary."""
+    from copy import deepcopy
+
+    import pytest
+
+    from tests.support.section02_consumers import payload_object
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    late = deepcopy(game.to_payload())
+    log = late["decisions"]["event_log"]
+    (completion,) = [
+        event for event in log if event["event_type"] == "fight_on_death_destruction_completed"
+    ]
+    (boundary,) = [
+        event
+        for event in log
+        if event["event_type"] == "battle_phase_completed"
+        and payload_object(event["payload"])["completed_phase"] == phase.value
+    ]
+    assert log.index(completion) < log.index(boundary)
+    stale = pending.fork()
+    stale.lifecycle.decision_controller.event_log.append(
+        boundary["event_type"], boundary["payload"]
+    )
+    _assert_offer_refused(stale, "Fight On Death cleanup crossed a completed phase.")
+    # Keep the phase-end timing and objective-control events in their original order.
+    segment = log[log.index(completion) : log.index(boundary) + 1]
+    later = [(row["event_type"], row["payload"]) for row in segment]
+    for row, values in zip(segment, later[1:] + later[:1], strict=True):
+        row["event_type"], row["payload"] = values
+    with pytest.raises(
+        GameLifecycleError, match="Fight On Death cleanup crossed a completed phase"
+    ):
+        GameLifecycle.from_payload(late)

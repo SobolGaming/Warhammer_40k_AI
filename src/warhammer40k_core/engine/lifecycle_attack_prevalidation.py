@@ -134,7 +134,9 @@ def pre_validate_attack_sequence_decision(
                 },
             )
     if is_retention_request(request):
-        return invalid_retention_request_status(state=state, request=request, result=result)
+        return invalid_retention_request_status(
+            state=state, event_records=decisions.event_log.records, request=request, result=result
+        )
     if request.decision_type == DECISION_TYPE:
         return invalid_psychic_modifier_status(
             state=state,

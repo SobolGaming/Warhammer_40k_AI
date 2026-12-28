@@ -275,6 +275,7 @@ class ModelGeometry:
                 physical_parts = tuple(p for p in footprint.parts if p != primary)
             elif record.rules_footprint_policy is GeometryRulesFootprintPolicy.USE_SUPPORT_BASE:
                 physical_parts = record.footprint.parts
+            heights = _physical_part_heights(record, physical_parts)
             parts = tuple(
                 FootprintPart(
                     part_id=part.part_id,
@@ -307,11 +308,11 @@ class ModelGeometry:
                         bottom_inches=0.0
                         if record.z_offset is None
                         else record.z_offset.z_offset_inches,
-                        height_inches=record.height.height_inches,
+                        height_inches=height,
                         evidence_id=part.evidence_id,
                         is_hull_projection=hull,
                     )
-                    for part in physical_parts
+                    for part, height in zip(physical_parts, heights, strict=True)
                 ),
             )
         except ModelGeometryCatalogError as exc:
@@ -358,6 +359,30 @@ class ModelGeometry:
             if "body_parts" in payload
             else (),
         )
+
+
+def _physical_part_heights(
+    record: ModelGeometryCatalogRecord, parts: tuple[ModelFootprintPartDefinition, ...]
+) -> tuple[float, ...]:
+    """A raised assembly can specify absolute part tops above the support surface."""
+    tops = {
+        row.evidence_id: value
+        for row in record.evidence
+        for key, value in row.canonical_dimensions
+        if key == "body_top"
+    }
+    if not tops:
+        return (record.height.height_inches,) * len(parts)
+    if (
+        record.rules_footprint_policy is not GeometryRulesFootprintPolicy.USE_SUPPORT_BASE
+        or record.z_offset is None
+        or tops.keys() != {part.evidence_id for part in parts}
+    ):
+        raise GeometryError("Raised body tops require a support base, clearance and every part.")
+    bottom = record.z_offset.z_offset_inches
+    if any(top <= bottom or top > record.height.height_inches for top in tops.values()):
+        raise GeometryError("Raised body tops must exceed clearance and fit within model height.")
+    return tuple(tops[part.evidence_id] - bottom for part in parts)
 
 
 def _part_base_shape(kind: BaseFootprintKind, radius_x: float, radius_y: float) -> BaseShape:

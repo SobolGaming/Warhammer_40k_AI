@@ -1,4 +1,4 @@
-"""Borrow known fixture geometry to exercise the two bridged Fortification rows."""
+"""Borrow known fixture geometry to exercise source-specific bridged Fortification rows."""
 
 from dataclasses import replace
 from functools import cache
@@ -18,18 +18,28 @@ from warhammer40k_core.rules.wahapedia_datasheet_ability_bridge import bridge_da
 
 GNARLMAW = "000001470"
 SKULL_ALTAR = "000001588"
+AEGIS = "000002619"
+MALIGNIFIER = "000002462"
+SHIELDLINE = "000000436"
+FORTIFICATION_ROWS = {
+    GNARLMAW: "000001470:5",
+    SKULL_ALTAR: "000001588:5",
+    AEGIS: "000002619:4",
+    MALIGNIFIER: "000002462:5",
+    SHIELDLINE: "000000436:3",
+}
 
 
 @cache
 def fortification_ability(datasheet_id: str) -> DatasheetAbilityDescriptor:
-    # The September official pack confirms this shared bridged clause.
+    # Keep source rows distinct even where both effects share consumers.
     (row,) = (
         row
         for row in bridge_datasheet_abilities(
             source_artifacts=wahapedia_source_artifacts(),
             datasheet_ids=(datasheet_id,),
         )
-        if row.source_row_id == f"{datasheet_id}:5"
+        if row.source_row_id == FORTIFICATION_ROWS[datasheet_id]
     )
     descriptor = row.descriptor
     assert descriptor.support is CatalogAbilitySupport.GENERIC_RULE_IR

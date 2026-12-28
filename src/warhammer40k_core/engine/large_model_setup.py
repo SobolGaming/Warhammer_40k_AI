@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.deployment_zones import (
@@ -13,6 +14,7 @@ from warhammer40k_core.core.deployment_zones import (
 )
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.geometry.base import BaseShape, CircularBase, OvalBase, RectangularBase
+from warhammer40k_core.geometry.pose import Facing
 from warhammer40k_core.geometry.setup_fit import (
     Region,
     base_fits_region,
@@ -147,6 +149,14 @@ def deployment_body_containment(
     in_field = model_wholly_within_regions(model, field)
     if in_zone and in_field:
         return True, True
+    # A single fully contained pose disproves a size exception. Keep the submitted
+    # pose for legality and leave every inconclusive case to the exact search.
+    if model.pose.facing.degrees != 0:
+        aligned = replace(model, pose=replace(model.pose, facing=Facing.from_degrees(0)))
+        if model_wholly_within_regions(aligned, regions) and model_wholly_within_regions(
+            aligned, field
+        ):
+            return in_zone, in_field
     try:
         impossible = not model_fits_regions(model, regions) if not in_zone else False
         field_impossible = (

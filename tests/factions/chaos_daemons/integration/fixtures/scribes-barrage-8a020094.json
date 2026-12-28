@@ -1,0 +1,85 @@
+{
+  "evidence": [
+    {
+      "canonical_dimensions": {
+        "diameter": 2.362204724409449
+      },
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "document_reference": "tests/factions/chaos_daemons/integration/fixtures/the-blue-scribes.json",
+      "evidence_id": "000001119:the-blue-scribes:footprint",
+      "evidence_kind": "unverified_estimate",
+      "measurement_kind": "footprint",
+      "origin": "footprint_center_table_surface",
+      "reviewer_status": "provisional_estimate",
+      "source_dimensions": {
+        "diameter": 60.0
+      },
+      "source_id": "fixture:the-blue-scribes:base-estimate",
+      "source_units": "millimeters",
+      "url": null
+    },
+    {
+      "canonical_dimensions": {
+        "height": 2.7559055118110236
+      },
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "document_reference": "tests/factions/chaos_daemons/integration/fixtures/the-blue-scribes.json",
+      "evidence_id": "000001119:the-blue-scribes:height",
+      "evidence_kind": "unverified_estimate",
+      "measurement_kind": "height",
+      "origin": "footprint_center_table_surface",
+      "reviewer_status": "provisional_estimate",
+      "source_dimensions": {
+        "height": 70.0
+      },
+      "source_id": "fixture:the-blue-scribes:height-estimate",
+      "source_units": "millimeters",
+      "url": null
+    }
+  ],
+  "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "000001119:the-blue-scribes:footprint",
+    "footprint_id": "000001119:the-blue-scribes:footprint",
+    "footprint_kind": "circular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+      {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "000001119:the-blue-scribes:footprint",
+        "footprint_kind": "circular",
+        "offset_x_inches": 0.0,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "base",
+        "radius_x_inches": 1.1811023622047245,
+        "radius_y_inches": 1.1811023622047245,
+        "source_units": "millimeters"
+      }
+    ],
+    "source_units": "millimeters"
+  },
+  "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "000001119:the-blue-scribes:height",
+    "height_inches": 2.7559055118110236,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+  },
+  "model_geometry_id": "000001119:the-blue-scribes",
+  "model_profile_id": "000001119:the-blue-scribes",
+  "rules_footprint_policy": "use_footprint",
+  "source_ids": [
+    "40k-app:v1008:chaos-daemons:the-blue-scribes",
+    "fixture:the-blue-scribes:base-estimate",
+    "fixture:the-blue-scribes:height-estimate",
+    "gw-11e-warhammer-event-companion-2026-12:base-size:page-66-chaos-daemons-the-blue-scribes"
+  ],
+  "support_base": null,
+  "z_offset": null
+}

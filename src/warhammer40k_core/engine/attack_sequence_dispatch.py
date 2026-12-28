@@ -195,7 +195,11 @@ def resolve_attack_sequence_until_blocked(
     )
 
     expire_attack_ability_sources(state=state, decisions=decisions, sequence_id=current.sequence_id)
-    if current.pending_attack_destructions and current.attacks_resolved_event_id is None:
+    from warhammer40k_core.engine import retained_attack_mortals
+
+    if current.attacks_resolved_event_id is None and (
+        current.pending_attack_destructions or retained_attack_mortals.pending(state, current)
+    ):
         from warhammer40k_core.engine.attack_sequence_destruction_boundary import (
             CORE_DESTROYED_TIMING_RULE_ID,
         )
@@ -249,6 +253,9 @@ def resolve_attack_sequence_until_blocked(
         )
         if status is not None:
             return current, allocated_model_ids, status
+    status = retained_attack_mortals.resolve(state, decisions, manager, current)
+    if status is not None:
+        return current, allocated_model_ids, status
     from warhammer40k_core.engine.model_attack_history import record_attack_sequence_completed
 
     record_attack_sequence_completed(state=state, decisions=decisions, sequence=current)

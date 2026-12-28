@@ -944,3 +944,261 @@ def test_barrage_first_death_at_movement_end() -> None:
         .run()
         .reproduced_exactly
     )
+
+
+def test_barrage_and_failed_shock_keep_their_original_roster_after_split() -> None:
+    _barrage_split(historical=True)
+
+
+def test_barrage_and_passed_shock_with_raised_disc_after_split() -> None:
+    _barrage_split(historical=False)
+
+
+def _barrage_split(*, historical: bool) -> None:
+    """The same roster under the original and current Scribes visibility inputs."""
+    from tests.factions.chaos_daemons.enrapturess import assert_replay, psychic_melee_config, resume
+    from tests.factions.chaos_daemons.horror_leaders import BLUE, CASTER, PINK, horror_roster
+    from tests.order130_helpers import session_from_casualty_checkpoint
+    from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
+    from tests.support.section02_consumers import payload_text
+    from tests.support.section04_fixtures import declare_shooting, shooting_request
+    from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind, UnitPlacement
+    from warhammer40k_core.engine.catalog_selected_target_effects import (
+        SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_DECISION_TYPE,
+    )
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.movement_proposals import PlacementProposalPayload, ProposalKind
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+    config = horror_roster(CASTER, PINK, attached=True, seed="06")
+    if historical:
+        import hashlib
+        import json
+        from pathlib import Path
+
+        from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
+
+        # 8a020094, daemons-reviewed-profiles.json /components/0/geometry.
+        # Preserve this regression's original visibility and deterministic dice history.
+        data = (
+            Path(__file__)
+            .with_name("fixtures")
+            .joinpath("scribes-barrage-8a020094.json")
+            .read_bytes()
+        )
+        assert (
+            hashlib.sha256(data).hexdigest()
+            == "a7146ce3792e427bf39af359a08dc0b531212b75c29aa7e3398969eef145e69b"
+        )
+        archived = ModelGeometryCatalogRecord.from_payload(json.loads(data))
+        assert archived.model_geometry_id == sorcerous_syphon.MODEL_PROFILE
+        assert config.model_geometries is not None
+        geometry_ids = tuple(r.model_geometry_id for r in config.model_geometries)
+        assert geometry_ids.count(archived.model_geometry_id) == 1
+        config = replace(
+            config,
+            model_geometries=tuple(
+                archived if r.model_geometry_id == archived.model_geometry_id else r
+                for r in config.model_geometries
+            ),
+        )
+    assert config.army_catalog is not None
+    ours, opp = config.army_muster_requests
+    extra = UnitMusterSelection(
+        unit_selection_id="scribes",
+        datasheet_id=sorcerous_syphon.DATASHEET,
+        model_profile_selections=(ModelProfileSelection(sorcerous_syphon.MODEL_PROFILE, 1),),
+    )
+    enemy = replace(
+        ours,
+        player_id=opp.player_id,
+        army_id=opp.army_id,
+        force_disposition_id=opp.force_disposition_id,
+        detachment_selection=opp.detachment_selection,
+    )
+    attacker = psychic_melee_config(friendly=False).army_muster_requests[0]
+    shooting = replace(
+        attacker,
+        points_source_package_id=None,
+        unit_points=(),
+        unit_selections=(*attacker.unit_selections, extra),
+    )
+    shooting = replace(
+        shooting,
+        points_source_package_id=attacker.points_source_package_id,
+        unit_points=calculate_mfm_army_points(
+            catalog=config.army_catalog, request=shooting
+        ).roster_unit_point_values(),
+    )
+    life, units = formation_model_scene(
+        config=replace(config, army_muster_requests=(shooting, enemy)),
+        poses={
+            "leader": (Pose.at(26.9, 55.7),),
+            "guard": tuple(Pose.at(29 + i * 1.4, y) for y in (55, 56.4) for i in range(5)),
+            "caster": (Pose.at(40.5, 55),),
+            "scribes": (Pose.at(35.9, 52.2),),
+        },
+        battle_phase=BattlePhase.MOVEMENT,
+        turn_player_id="player-a",
+    )
+    state = life.state
+    assert state is not None
+    assert state.battlefield_state is not None
+    guard = units["guard"]
+    first, *others = guard.own_model_ids()
+    slot = state.battlefield_state.model_placement_by_id(first)
+    uid = rules_unit_view_by_id(
+        state=state, unit_instance_id=guard.unit_instance_id
+    ).unit_instance_id
+    destroy_models_with_recorded_mortal_wounds(
+        state=state,
+        decisions=life.decision_controller,
+        unit_instance_id=uid,
+        model_instance_ids=tuple(others),
+        application_id="prior-attrition",
+        destroying_player_id="player-a",
+    )
+    s = session_from_casualty_checkpoint(exact_restore(life))
+    q = begin(s)
+    for i, name in enumerate(("scribes", "caster")):
+        assert q.decision_type == "select_movement_unit"
+        action = choose(s, units[name].unit_instance_id, result_id=f"unit-{i}")
+        assert action.decision_type == "select_movement_action"
+        q = choose(s, "remain_stationary", result_id=f"stay-{i}")
+    assert q.decision_type == "select_shooting_unit"
+    (barrage,) = events(s.lifecycle, "movement_area_damage_rolled")
+    row = payload_object(barrage.payload)
+    assert row["targets"] == [uid]
+    assert (row["d6"], row["mortal_wounds"]) == (1, 0)
+    q = shooting_request(s, units["caster"].unit_instance_id)
+    (weapon,) = [
+        w for w in weapon_rows(q) if w["weapon_profile_id"] == "000001462:arcane-fireball:1"
+    ]
+    declare_shooting(s, q, [weapon], [uid])
+    q = begin(s)
+    assert q.decision_type == SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_DECISION_TYPE
+    (storm,) = q.options
+    q = choose(s, storm.option_id, result_id="storm")
+    assert q.decision_type == "submit_catalog_model_materialization_placement"
+    assert q.actor_id == "player-b"
+    ids = payload_object(q.payload)["model_instance_ids"]
+    assert isinstance(ids, list)
+    blues = tuple(payload_text(mid) for mid in ids)
+    assert len(blues) == 2
+    proposal = PlacementProposalPayload(
+        proposal_request_id=q.request_id,
+        proposal_kind=ProposalKind.MODEL_MATERIALIZATION,
+        unit_instance_id=guard.unit_instance_id,
+        placement_kind=BattlefieldPlacementKind.SPLIT_UNIT,
+        attempted_placement=UnitPlacement(
+            army_id=slot.army_id,
+            player_id=slot.player_id,
+            unit_instance_id=guard.unit_instance_id,
+            model_placements=tuple(
+                replace(slot, model_instance_id=mid, pose=Pose.at(29 + 1.4 * j, 55))
+                for j, mid in enumerate(blues)
+            ),
+        ),
+    )
+    status = s.submit_parameterized_payload(
+        request_id=q.request_id,
+        result_id="split-0",
+        payload=validate_json_value(proposal.to_payload()),
+    )
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+    (handoff,) = events(s.lifecycle, "catalog_unit_datasheet_replaced")
+    change = payload_object(handoff.payload)
+    assert change["replacement_datasheet_id"] == BLUE
+    assert change["retained_model_instance_ids"] == list(blues)
+    current = s.lifecycle.state
+    assert current is not None
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    if historical:
+        (shock,) = current.battle_shocked_unit_states
+        assert shock.unit_instance_id == uid
+        assert shock.model_instance_ids == (
+            *guard.own_model_ids(),
+            *units["leader"].own_model_ids(),
+        )
+        q = begin(s)
+        assert q.decision_type == "select_mortal_wound_model"
+        assert q.actor_id == "player-b"
+        assert {o.option_id for o in q.options} == set(blues)
+        from warhammer40k_core.engine.lifecycle import GameLifecycle
+
+        # Substituting the new roster into an older status loses its ownership proof.
+        exact_restore(s.lifecycle)
+        changed = s.lifecycle.to_payload()
+        changed["state"]["battle_shocked_unit_states"][0]["model_instance_ids"] = [
+            *blues,
+            *units["leader"].own_model_ids(),
+        ]
+        with pytest.raises(GameLifecycleError, match="Battle-shock state rows lack exact event"):
+            GameLifecycle.from_payload(changed)
+        s = resume(s)
+        assert choose(s, blues[0], result_id="terror").decision_type == "select_shooting_unit"
+        current = s.lifecycle.state
+        assert current is not None
+        assert current.battle_shocked_unit_states == [shock]
+        survivor = rules_unit_view_by_id(state=current, unit_instance_id=uid)
+        assert {m.model_instance_id for m in survivor.alive_models()} == {
+            blues[1],
+            *units["leader"].own_model_ids(),
+        }
+    else:
+        (result,) = events(s.lifecycle, "battle_shock_test_resolved")
+        resolved = payload_object(payload_object(result.payload)["battle_shock_result"])
+        assert (resolved["total"], resolved["leadership_target"], resolved["passed"]) == (
+            7,
+            7,
+            True,
+        )
+        assert not current.battle_shocked_unit_states
+        assert not events(s.lifecycle, "chaos_daemons_daemonic_terror_mortal_wounds_pending")
+        assert begin(s).decision_type == "select_shooting_unit"
+        survivor = rules_unit_view_by_id(state=current, unit_instance_id=uid)
+        assert {m.model_instance_id for m in survivor.alive_models()} == {
+            *blues,
+            *units["leader"].own_model_ids(),
+        }
+        exact_restore(s.lifecycle)
+    assert len(events(s.lifecycle, "catalog_model_materialization_roll_resolved")) == 1
+    assert_replay(s)
+
+    # Surviving replacements do not erase the paid Pink casualties.
+    from warhammer40k_core.engine.secondary_model_destruction_history import (
+        secondary_model_destructions_for_boundary,
+        validate_secondary_model_destruction_boundary_history,
+    )
+
+    assert choose(s, "complete_shooting_phase", result_id="close").decision_type == (
+        "select_charging_unit"
+    )
+    for game in (s.lifecycle, exact_restore(s.lifecycle)):
+        boundary = game.state
+        assert boundary is not None
+        movement, shooting_record = boundary.objective_control_records
+        assert (movement.phase, shooting_record.phase) == ("movement", "shooting")
+        paid = {m.model_instance_id: m.initial_wounds for m in guard.own_models}
+        assert len(paid) == 10
+        for record, expected in (
+            (movement, {mid: paid[mid] for mid in others}),
+            (shooting_record, {**paid, blues[0]: 1} if historical else paid),
+        ):
+            history = secondary_model_destructions_for_boundary(state=boundary, record=record)
+            losses = [m for row in history for m in row.destroyed_models]
+            assert len(losses) == len(expected)
+            assert {m.model_instance_id: m.starting_wounds for m in losses} == expected
+            assert all(
+                row.departure.affected_component_unit_instance_ids == (guard.unit_instance_id,)
+                for row in history
+            )
+            validate_secondary_model_destruction_boundary_history(
+                state=boundary, record=record, history=history
+            )
+            with pytest.raises(GameLifecycleError, match="duplicates an occurrence"):
+                validate_secondary_model_destruction_boundary_history(
+                    state=boundary, record=record, history=(*history, history[0])
+                )
+    assert_replay(s)

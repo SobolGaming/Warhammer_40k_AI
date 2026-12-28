@@ -695,13 +695,18 @@ def unit_coherency_status_from_token(token: object) -> UnitCoherencyStatus:
         raise UnitCoherencyError(f"Unsupported UnitCoherencyStatus token: {token}.") from exc
 
 
-def _models_are_neighbor_coherent(
+def _models_within_coherency_limits(
     *,
     first: Model,
     second: Model,
     max_horizontal_inches: float,
     max_vertical_inches: float,
 ) -> bool:
+    if first.measures_every_part or second.measures_every_part:
+        # One pair of rules-distance subjects must satisfy both axes (17.02).
+        return first.is_within_engagement_range(
+            second, horizontal_inches=max_horizontal_inches, vertical_inches=max_vertical_inches
+        )
     return (
         first.base_distance_to(second) <= max_horizontal_inches
         and first.volume.vertical_gap_to(first.pose, second.volume, second.pose)
@@ -718,7 +723,7 @@ def _coherency_adjacency(
     adjacency = {model.model_id: set[str]() for model in models}
     for index, first in enumerate(models):
         for second in models[index + 1 :]:
-            if _models_are_neighbor_coherent(
+            if _models_within_coherency_limits(
                 first=first,
                 second=second,
                 max_horizontal_inches=max_horizontal_inches,
@@ -765,10 +770,11 @@ def _unit_span_violations(
             other.model_id
             for other in models
             if other.model_id != model.model_id
-            and (
-                model.base_distance_to(other) > max_unit_span_inches
-                or model.volume.vertical_gap_to(model.pose, other.volume, other.pose)
-                > max_vertical_inches
+            and not _models_within_coherency_limits(
+                first=model,
+                second=other,
+                max_horizontal_inches=max_unit_span_inches,
+                max_vertical_inches=max_vertical_inches,
             )
         )
         if not distant_model_ids:

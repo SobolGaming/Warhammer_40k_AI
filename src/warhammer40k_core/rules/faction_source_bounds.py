@@ -41,6 +41,10 @@ class _Review(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
 
 
 _BOUNDS_BY_AUDIT_SHA256 = {
+    "d3b47f58cbc5800eb74a2d91fcef06b136b4bd79a83b9118e37320e83ffd92a7": (
+        "daemons-hellflayers-bounds.json",
+        "75d03e49859335b64c3c09ac1391409c1cc4b48ab0eeaadeb8924afcd946de02",
+    ),
     "e1db58f192a6db5a5827b91c4c1ea4e8f4cc6940f095b5cd300ffadd1edb3a3b": (
         "shadow-legion-csm-bounds.json",
         "9f35b8819f0a0c3acb51fdee8ea20bdead9aa6373c534b8f3f2f7addd2400e08",

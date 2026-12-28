@@ -1074,6 +1074,7 @@ class GameLifecycle:
         )
         lifecycle._refresh_runtime_content_bundle_if_armies_mustered(
             preserve_existing_bundle=runtime_content_bundle is not None,
+            restoring=True,
         )
         from warhammer40k_core.engine.additional_model_fight import validate_additional_fights
         from warhammer40k_core.engine.melee_commitment_history import (
@@ -3068,6 +3069,7 @@ class GameLifecycle:
         self,
         *,
         preserve_existing_bundle: bool = False,
+        restoring: bool = False,
     ) -> None:
         if self._config is None:
             return
@@ -3116,7 +3118,7 @@ class GameLifecycle:
             state, self.decision_controller
         )
         catalog_rules = CatalogDatasheetRuleRuntime(ability_indexes, armies)
-        catalog_rules.record_static_sources(state=state)
+        catalog_rules.record_static_sources(state=state, restoring=restoring)
         from warhammer40k_core.engine.mortal_wound_stratagems import MortalWoundStratagemRuntime
 
         self._runtime_content_bundle = bundle

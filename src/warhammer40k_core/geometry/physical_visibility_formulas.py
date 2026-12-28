@@ -39,7 +39,10 @@ from warhammer40k_core.geometry.visibility_formulas import (
     target_surface_faces_origin,
     target_visibility_patches,
 )
-from warhammer40k_core.geometry.visibility_witnesses import target_part_candidates
+from warhammer40k_core.geometry.visibility_witnesses import (
+    self_visible_corridors_blocked,
+    target_part_candidates,
+)
 
 type Bounds = tuple[Fraction, Fraction, Fraction, Fraction] | None
 
@@ -251,13 +254,26 @@ def physical_patches(
 
 
 def decide_physical_full(
-    observers: tuple[ModelDomain, ...],
+    origins: tuple[VisibilityPrism, ...],
     targets: tuple[ModelDomain, ...],
     blockers: tuple[VisibilityPrism, ...],
     bounds: Bounds,
 ) -> bool:
     if not blockers:
         return True
+    observers = tuple(map(ModelDomain.from_prism, origins))
+    if len(targets) > 1:
+        # A hidden point disproves full visibility only if it was exposed on
+        # the actual union. Check every origin prism for obstruction, then
+        # prove exposure with bounds and self-occlusion but no external blockers.
+        for index, target in enumerate(targets):
+            for observer in observers:
+                for point in target_part_candidates(observer, target, blockers):
+                    if all(
+                        self_visible_corridors_blocked(origin, target, point, blockers)
+                        for origin in origins
+                    ) and _point_visible(observers, targets, bounds, index, point, ()):
+                        return False
     if prove_full_by_fixed_origins(observers, targets, blockers, bounds):
         return True
     return all(

@@ -47344,7 +47344,8 @@
         "src/warhammer40k_core/engine/army_mustering.py"
       ],
       "owners": [
-        "_append_dedicated_transport_manifest_violations"
+        "_append_dedicated_transport_manifest_violations",
+        "unweighted_passenger_slots"
       ],
       "families": [
         "roster",
@@ -47364,7 +47365,9 @@
         "_resolved_model_loadouts",
         "_resolved_wargear_selections",
         "_unit_point_line",
-        "_wargear_points"
+        "_wargear_points",
+        "_base_and_add_on_rows",
+        "_selected_base_row"
       ],
       "families": [
         "roster"
@@ -51030,7 +51033,8 @@
       ],
       "owners": [
         "clause_has_leading_unit_relationship",
-        "clause_targets_roll_reroll_unit"
+        "clause_targets_roll_reroll_unit",
+        "requires_allocated_model_for_reroll"
       ],
       "families": [
         "setup"
@@ -52157,7 +52161,9 @@
         "test_storm_checks_the_hit_rules_unit_infantry_keyword",
         "test_storm_outside_sullen_range_uses_unmodified_leadership",
         "test_storm_requires_the_bearer_to_hit_infantry",
-        "test_unled_blue_horrors_have_no_changecaster_grant"
+        "test_unled_blue_horrors_have_no_changecaster_grant",
+        "_assert_manifestation_alternatives",
+        "test_storm_rechecks_manifestation_capacity_after_split"
       ],
       "families": [],
       "sensitive": false,
@@ -52524,6 +52530,101 @@
       "families": [
         "revival",
         "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "p08-manifestation-healing": {
+      "paths": [
+        "src/warhammer40k_core/engine/healing.py"
+      ],
+      "owners": [
+        "@module",
+        "HealingEffect.__post_init__",
+        "_healing_candidates_for_next_step",
+        "_healing_option_label",
+        "_healing_selection_stale_field",
+        "_invalid_finite_healing_decision_status",
+        "_selection_candidates",
+        "_validate_selection_matches_effect",
+        "_validated_healing_selection",
+        "healing_has_revival_capacity",
+        "healing_model_request",
+        "healing_request_for_inventory",
+        "invalid_healing_model_decision_status",
+        "wounded_healing_model_ids"
+      ],
+      "families": [
+        "revival",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "p08-manifestation-healing-source-context": {
+      "paths": [
+        "src/warhammer40k_core/engine/healing_source_context.py"
+      ],
+      "owners": [
+        "alternative_heal_model_ids",
+        "step_healing_scope"
+      ],
+      "families": [
+        "revival",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "p08-manifestation-manifestation-healing": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/manifestation_healing.py"
+      ],
+      "owners": [
+        "@module",
+        "alternative_healing_context",
+        "eligible_destroyed_non_character_model_ids"
+      ],
+      "families": [
+        "revival",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "p08-manifestation-army-rule": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py"
+      ],
+      "owners": [
+        "_eligible_destroyed_non_character_model_ids",
+        "_resolve_july_battleline_daemonic_manifestation"
+      ],
+      "families": [
+        "revival",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "p08-manifestation-battle-shock-outcome-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_outcome_authority.py"
+      ],
+      "owners": [
+        "_exact_request_event_index",
+        "_healing_step_from_event",
+        "_model_name",
+        "_validate_completed_selection_step",
+        "_validate_effect_prefix",
+        "_validate_exact_pending_request"
+      ],
+      "families": [
+        "revival",
+        "reconstruction",
+        "shock_reconstruction"
       ],
       "sensitive": true,
       "mandatory": true
@@ -53806,7 +53907,10 @@
         "test_sorcerous_syphon_ends_between_enemy_psychic_volleys_on_bearer_death",
         "test_barrage_trigger",
         "test_barrage_multi",
-        "test_barrage_first_death_at_movement_end"
+        "test_barrage_first_death_at_movement_end",
+        "test_barrage_and_failed_shock_keep_their_original_roster_after_split",
+        "_barrage_split",
+        "test_barrage_and_passed_shock_with_raised_disc_after_split"
       ],
       "families": [],
       "sensitive": false,
@@ -53886,7 +53990,9 @@
         "tests/factions/chaos_daemons/unit/test_december_geometry.py"
       ],
       "owners": [
-        "test_tormentbringer_stock_estimate_stays_provisional"
+        "test_tormentbringer_stock_estimate_stays_provisional",
+        "_check_flying_envelope",
+        "test_scribes_estimates_match_the_same_non_frame_model_in_both_catalogs"
       ],
       "families": [],
       "sensitive": false,
@@ -54018,6 +54124,46 @@
       "mandatory": true,
       "sensitive": true
     },
+    "p08-split-catalog-materialization-destruction-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_materialization_destruction_history.py"
+      ],
+      "owners": [
+        "@module",
+        "casualty_timing_matches",
+        "catalog_attack_casualties",
+        "validate_materialization_destruction_history",
+        "validate_materialization_roll_casualty"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction",
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p08-split-catalog-materialization-dice": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_materialization_dice.py"
+      ],
+      "owners": [
+        "@module",
+        "_valid_source",
+        "is_materialization_die",
+        "materialization_spec",
+        "validate_materialization_die"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction",
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
     "split-geometry-catalog-materialization-integrity": {
       "paths": [
         "src/warhammer40k_core/engine/catalog_materialization_integrity.py"
@@ -54027,7 +54173,9 @@
         "_expected_models",
         "_materialization_runtime",
         "_validated_materialization_event",
-        "authenticated_catalog_materialized_model_payloads_by_unit_id"
+        "authenticated_catalog_materialized_model_payloads_by_unit_id",
+        "_destroyed_model_ids_for_sequence",
+        "_validate_roll"
       ],
       "families": [
         "reconstruction",
@@ -54041,7 +54189,8 @@
         "src/warhammer40k_core/engine/catalog_materialization_sequencing.py"
       ],
       "owners": [
-        "_activate"
+        "_activate",
+        "@module"
       ],
       "families": [
         "dice",
@@ -54080,7 +54229,9 @@
         "apply_available_datasheet_replacements",
         "apply_recorded_catalog_model_materialization_placement",
         "invalid_catalog_model_materialization_placement_status",
-        "materialization_request"
+        "materialization_request",
+        "_destroyed_model_ids_for_sequence_events",
+        "_validate_authoritative_materialization_roll"
       ],
       "families": [
         "dice",
@@ -54116,7 +54267,8 @@
         "_scene",
         "_split_placement",
         "test_failed_split_after_hellblades_leaves_no_brimstone_at_fight_selection",
-        "test_successful_split_uses_configured_geometry_for_placement_restore_and_replay"
+        "test_successful_split_uses_configured_geometry_for_placement_restore_and_replay",
+        "_assert_split_die_binding"
       ],
       "families": [],
       "mandatory": true,
@@ -54181,7 +54333,9 @@
         "_complete",
         "Disruption.effect",
         "Disruption.roll_spec",
-        "Disruption.validate_history"
+        "Disruption.validate_history",
+        "_backlash_context",
+        "_validate_backlash"
       ],
       "families": [
         "visibility",
@@ -54213,7 +54367,9 @@
       "owners": [
         "@module",
         "test_opponent_shooting_disruption",
-        "test_only_eligible_psykers_share_one_optional_fascination"
+        "test_only_eligible_psykers_share_one_optional_fascination",
+        "_shooting_positions",
+        "test_unattached_epitome_backlash_never_uses_the_nearby_bodyguard"
       ],
       "families": [],
       "sensitive": false,
@@ -54909,6 +55065,7 @@
         "_model_ids",
         "catalog_ids_before",
         "component_model_history",
+        "historical_starting_wounds_by_model_id",
         "predecessor_template",
         "pruned_ids",
         "validated_birth_ids",
@@ -54961,7 +55118,8 @@
         "src/warhammer40k_core/engine/unit_destroyed_hooks.py"
       ],
       "owners": [
-        "_validate_model_destroyed_event_interval"
+        "_validate_model_destroyed_event_interval",
+        "_destruction_completion_records_by_identity"
       ],
       "families": [
         "fight",
@@ -55005,7 +55163,8 @@
         "_catalog_roster",
         "_paid_roster",
         "catalog_armies_for_inventory",
-        "catalog_starting_armies"
+        "catalog_starting_armies",
+        "catalog_armies_before_event"
       ],
       "families": [
         "objective_control",
@@ -55949,7 +56108,8 @@
         "_attack",
         "_defend",
         "test_horror_leader_window",
-        "test_reject_wrong_or_duplicate_horror_leader"
+        "test_reject_wrong_or_duplicate_horror_leader",
+        "test_hazardous_split_after_herald_finishes_shooting"
       ],
       "families": [],
       "mandatory": true,
@@ -56059,6 +56219,1991 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "december-daemons-checks-chariot-ingress-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_chariot_ingress_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_advance",
+        "_arrive",
+        "_mirrored_chariots",
+        "_profiles",
+        "_replay",
+        "_submit",
+        "test_attached_chariot_lashes_require_an_engaged_target",
+        "test_chariot_deep_strike_keeps_both_guard_models_and_one_aura_bearer",
+        "test_mirrored_aura_rebind",
+        "test_sharp_quills_apply_anti_to_the_target_unit_before_allocation",
+        "test_unarrived_chariots_expire_together_without_destruction_reactions"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-daemons-hellflayers-geometry": {
+      "paths": [
+        "data/source_audits/hellflayers_2026_12/geometry.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-daemons-checks-hellflayers-helper": {
+      "paths": [
+        "tests/factions/chaos_daemons/hellflayers.py"
+      ],
+      "owners": [
+        "@module",
+        "assert_lash_distances",
+        "assert_lash_turn_end",
+        "attached_hellflayers_config",
+        "lash_config",
+        "leave_one_wound"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "p07-reaction-attack-ability-source-retention": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_ability_source_retention.py"
+      ],
+      "owners": [
+        "retained_for_same_attack"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-catalog-datasheet-rule-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py"
+      ],
+      "owners": [
+        "CatalogDatasheetRuleRuntime.record_static_destruction_reaction_sources",
+        "CatalogDatasheetRuleRuntime.record_static_sources"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-model-destruction-cause-producers": {
+      "paths": [
+        "src/warhammer40k_core/engine/model_destruction_cause_producers.py"
+      ],
+      "owners": [
+        "_validate_mortal_wound_cause_restore",
+        "record_mortal_wound_model_destruction_cause",
+        "_validate_rule_effect_cause_restore"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-model-destruction-logical-death-restore": {
+      "paths": [
+        "src/warhammer40k_core/engine/model_destruction_logical_death_restore.py"
+      ],
+      "owners": [
+        "_validate_mortal_wound_boundary"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "shock_reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-mortal-wound-application-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_application_authority.py"
+      ],
+      "owners": [
+        "_active_self_mortal_wound_continuation_count"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-mortal-wound-destruction-evidence": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_destruction_evidence.py"
+      ],
+      "owners": [
+        "record_finalized_mortal_wound_progress_destructions"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-mortal-wound-model-allocation": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_model_allocation.py"
+      ],
+      "owners": [
+        "pending_mortal_wound_progress"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-retained-attack-grants": {
+      "paths": [
+        "src/warhammer40k_core/engine/retained_attack_grants.py"
+      ],
+      "owners": [
+        "catalog_retained_sources",
+        "inactive_unit_retention_sources",
+        "static_retained_attack_source",
+        "unit_retention_grants"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-retained-attack-mortals": {
+      "paths": [
+        "src/warhammer40k_core/engine/retained_attack_mortals.py"
+      ],
+      "owners": [
+        "@module",
+        "attack_origin",
+        "finish",
+        "owner",
+        "packet",
+        "pending",
+        "pending_phase",
+        "require_retained_source",
+        "reserve",
+        "resolve",
+        "retained_progress",
+        "should_retain",
+        "validate_if_retained",
+        "validate_packet",
+        "validated_deaths"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-retained-destruction-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/retained_destruction_history.py"
+      ],
+      "owners": [
+        "_validate_opening_timing"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-retained-destruction-selection": {
+      "paths": [
+        "src/warhammer40k_core/engine/retained_destruction_selection.py"
+      ],
+      "owners": [
+        "_validate_unanswered_attack",
+        "apply_retention_selection",
+        "invalid_retention_request_status",
+        "offer_fight_on_death_retention",
+        "validate_retention_grants",
+        "validate_retention_request",
+        "pending_retention_offer"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-retained-destruction-state": {
+      "paths": [
+        "src/warhammer40k_core/engine/retained_destruction_state.py"
+      ],
+      "owners": [
+        "DestructionOwnerKind",
+        "RetainedModelDestruction.__post_init__"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-retained-destruction-trigger-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/retained_destruction_trigger_history.py"
+      ],
+      "owners": [
+        "_validate_retention_trigger_evidence",
+        "retained_destruction_provenance",
+        "validate_retention_trigger_history_from_state"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p07-reaction-enrapturess": {
+      "paths": [
+        "tests/factions/chaos_daemons/enrapturess.py"
+      ],
+      "owners": [
+        "opposed_heralds_config"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p07-reaction-test-hellflayers-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_hellflayers_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_both_retained",
+        "_assert_same_attack_lease",
+        "_check_mortal_removed",
+        "check_deferred_bearer",
+        "check_deferred_packet",
+        "test_attached_frenzy_uses_the_original_attack_group",
+        "test_hellflayers_source_and_equipment",
+        "test_retained_catalog_rejects_surplus_disguised_grant_before_attack"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p07-reaction-retained-attack-helpers": {
+      "paths": [
+        "tests/retained_attack_helpers.py"
+      ],
+      "owners": [
+        "_assert_offer_refused",
+        "assert_unanswered_retention_owns_attack"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p07-reaction-section05-sequence": {
+      "paths": [
+        "tests/support/section05_sequence.py"
+      ],
+      "owners": [
+        "resolve_with_history"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p07-reaction-solo-frenzy": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_tormentbringer_v1008.py"
+      ],
+      "owners": [
+        "test_solo_frenzy_fights_from_original_base_after_attack_or_declines"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p08-terror-dice-roll-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/dice_roll_history.py"
+      ],
+      "owners": [
+        "@module",
+        "recorded_rng_d6",
+        "recorded_rng_d3"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "shock_reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p08-terror-army-rule": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py"
+      ],
+      "owners": [
+        "_resolve_routed_daemonic_terror_mortal_wounds",
+        "apply_daemonic_terror_mortal_wound_decision"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p08-terror-battle-shock-outcome-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_outcome_authority.py"
+      ],
+      "owners": [
+        "_exact_daemonic_terror_d3"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p08-terror-daemonic-terror": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/daemonic_terror.py"
+      ],
+      "owners": [
+        "@module",
+        "_source",
+        "_validate_handoff",
+        "apply_daemonic_terror_mortal_wound_decision",
+        "complete_terror",
+        "damage_roll",
+        "needs_reactions",
+        "resolve_routed",
+        "resolved_test",
+        "validate_completed_terror",
+        "validate_marker"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "shock_reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p08-terror-mortal-wound-destruction-routing": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_destruction_routing.py"
+      ],
+      "owners": [
+        "_packet_causes",
+        "_rule_damage_root",
+        "first_rule_damage_request",
+        "pending_rule_damage_for_request",
+        "pending_rule_mortal_wound_logical_deaths"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p08-terror-test-tormentbringer-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_tormentbringer_v1008.py"
+      ],
+      "owners": [
+        "test_terror_after_horrifying_beauty_links_both_frenzy_offers_to_one_roll",
+        "test_terror_in_command_preserves_frenzy_until_its_owner_answers"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p08-escape-test-gnarlmaw-escape-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_gnarlmaw_escape_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_config",
+        "_fallback",
+        "_position",
+        "_submit",
+        "test_desperate_escape_retains_destroyed_hellflayer_at_the_start_of_its_path",
+        "test_gnarlmaw_escape_requires_the_actual_crossing"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p08-escape-test-hellflayers-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_hellflayers_v1008.py"
+      ],
+      "owners": [
+        "test_frenzy_after_crushing_impact_keeps_guard_until_charge_end"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p08-escape-retained-attack-helpers": {
+      "paths": [
+        "tests/retained_attack_helpers.py"
+      ],
+      "owners": [
+        "assert_retention_ended_in_phase"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p08-forced-survivor-catalog-desperate-escape": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_desperate_escape.py"
+      ],
+      "owners": [
+        "_component_allowed",
+        "catalog_forced_desperate_escape_sources_for_unit"
+      ],
+      "families": [
+        "movement",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p08-forced-survivor-forced-desperate-escape-history-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/forced_desperate_escape_history_authority.py"
+      ],
+      "owners": [
+        "_historical_catalog_sources"
+      ],
+      "families": [
+        "movement",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p08-forced-survivor-test-gnarlmaw-escape-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_gnarlmaw_escape_v1008.py"
+      ],
+      "owners": [
+        "_check_forced_retry",
+        "_forced_retreat_config",
+        "test_forced_escape_only_moves_models_alive_at_displacement"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "reroll-attack-axis-target-status": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/attack_target_status.py"
+      ],
+      "owners": [
+        "@module",
+        "attack_target_is_spotted"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "reroll-attack-axis-oath-component": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/space_marines/army_rule.py"
+      ],
+      "owners": [
+        "@module",
+        "_unit_owner_and_instance_by_id",
+        "oath_of_moment_wound_gathering_modifier"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "leading-attack-rerolls-source": {
+      "paths": [
+        "src/warhammer40k_core/rules/leading_attack_reroll_source.py"
+      ],
+      "owners": [
+        "@module",
+        "bind_leading_attack_rerolls",
+        "bind_self_hit_rerolls",
+        "bind_unit_attack_rerolls"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "leading-attack-rerolls-clauses": {
+      "paths": [
+        "tests/rules/section04/test_leading_attack_rerolls.py"
+      ],
+      "owners": [
+        "@module",
+        "_compile",
+        "test_full_attacks",
+        "test_melee_below_strength_must_not_grant_unconditional_rerolls",
+        "test_persisted_rerolls_require_the_declared_attack_kind",
+        "test_monster_or_vehicle_unit_rerolls_preserve_both_roll_and_attack_axes",
+        "test_model_hit_rerolls_require_the_printed_target_and_weapon_kind"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "leading-attack-rerolls-native": {
+      "paths": [
+        "tests/rules/section15/test_december_target_profile.py"
+      ],
+      "owners": [
+        "_primus_formation",
+        "_primus_game",
+        "test_primus_dead_source_removes_melee_grant",
+        "test_primus_reroll"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "reroll-attack-axis-generic-rule-attack-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_hooks.py"
+      ],
+      "owners": [
+        "generic_rule_reroll_permission_context_for_unit",
+        "generic_rule_reroll_permission_contexts_for_unit"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "reroll-attack-axis-source-backed-rerolls": {
+      "paths": [
+        "src/warhammer40k_core/engine/source_backed_rerolls.py"
+      ],
+      "owners": [
+        "_source_payload_target_matches",
+        "reroll_attack_kind_matches",
+        "source_backed_reroll_permission_contexts_for_unit"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "leading-attack-rerolls-profile-data": {
+      "paths": [
+        "tests/data/lokhust-wounds-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "leading-attack-rerolls-profile-native": {
+      "paths": [
+        "tests/rules/section15/test_december_target_profile.py"
+      ],
+      "owners": [
+        "_lokhust_catalog",
+        "_lokhust_game",
+        "_priced_army",
+        "test_lokhust_wound_ones"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "leading-attack-rerolls-scanner-data": {
+      "paths": [
+        "tests/data/hernkyn-scanner-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "leading-attack-rerolls-scanner-native": {
+      "paths": [
+        "tests/rules/section15/test_december_target_profile.py"
+      ],
+      "owners": [
+        "_scanner_game",
+        "_assert_mandatory_ones",
+        "test_scanner",
+        "test_hearthkyn_unit_grant_follows_attached_kahl_only"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemon-attached-movement-fixture": {
+      "paths": [
+        "tests/data/daemon-attachments-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemon-attached-movement-test": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_attached_movement_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_check_manifestation",
+        "_check_tier_prices",
+        "_pair",
+        "_with_competing_leader",
+        "test_attached_normal_move",
+        "_check_hound_prices"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "physical-bearer-list-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/list_validation.py"
+      ],
+      "owners": [
+        "_validate_add_wargear_effect_count",
+        "_validate_conditional_add_wargear_effect_count",
+        "_validate_wargear_option_semantics",
+        "_validate_wargear_selection_against_option",
+        "resolve_wargear_selections"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "physical-bearer-structured-wargear-allocation": {
+      "paths": [
+        "src/warhammer40k_core/engine/structured_wargear_allocation.py"
+      ],
+      "owners": [
+        "_Operation.limits",
+        "_additive_capacity"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "physical-bearer-structured-wargear-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/structured_wargear_validation.py"
+      ],
+      "owners": [
+        "mandatory_output_bundle",
+        "paired_replacement"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "physical-bearer-unit-factory": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_factory.py"
+      ],
+      "owners": [
+        "_independent_stock_swap",
+        "profile_wargear_loadouts"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "physical-bearer-wargear-bearer-assignment-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/wargear_bearer_assignment_validation.py"
+      ],
+      "owners": [
+        "@module",
+        "option_selection_count"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "physical-bearer-wargear-selections": {
+      "paths": [
+        "src/warhammer40k_core/engine/wargear_selections.py"
+      ],
+      "owners": [
+        "WargearSelection.__post_init__",
+        "WargearSelection.shared_bearer_count"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "physical-bearer-test-structured-bearer-groups": {
+      "paths": [
+        "tests/rules/test_structured_bearer_groups.py"
+      ],
+      "owners": [
+        "@module",
+        "_apply",
+        "_bundle",
+        "_pick",
+        "test_broadside_optional_swap_retains_unselected_rail_rifles",
+        "test_conditional_counted_grants_are_independent",
+        "test_counted_additions_consume_one_selection_per_bearer",
+        "test_double_exchange_requires_both_copies_on_one_bearer",
+        "test_equal_bundle_totals_still_require_matching_bearers",
+        "test_exchange_with_removal_and_bonus_spends_one_slot",
+        "test_group_limit_includes_automatic_choices",
+        "test_group_uses_actual_bearers_and_backtracks_for_later_repeated_choice",
+        "test_holy_fire_requires_plasma_on_the_selected_missionary",
+        "test_independent_choices_cannot_claim_a_compound_discount",
+        "test_macrocyte_pair_consumes_one_choice",
+        "test_opposite_swaps_on_distinct_original_stock",
+        "test_required_outputs_share_one_bearer",
+        "test_sanctifier_compound_swaps_keep_distinct_bearers",
+        "test_two_for_one_consumes_both_items_on_one_bearer"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "roster-preliminary-equipment-validation-tests": {
+      "paths": [
+        "tests/factions/aeldari/unit/test_wraithblades_roster_validation.py"
+      ],
+      "owners": [
+        "@module",
+        "test_wraithblade_equipment_is_a_unit_selection"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "physical-bearer-muster-keywords": {
+      "paths": [
+        "src/warhammer40k_core/engine/army_mustering.py"
+      ],
+      "owners": [
+        "_effective_unit_keywords"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "roster-role-partition": {
+      "paths": [
+        "src/warhammer40k_core/engine/fit_partition.py"
+      ],
+      "owners": [
+        "@module",
+        "RolePartition",
+        "RolePartition.validate"
+      ],
+      "families": [
+        "roster",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "roster-equipment-records": {
+      "paths": [
+        "src/warhammer40k_core/engine/fit_witness_v1.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "roster",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "roster-post-allocation-geometry": {
+      "paths": [
+        "src/warhammer40k_core/engine/fitted_geometry.py"
+      ],
+      "owners": [
+        "@module",
+        "BindingPayload",
+        "Fit",
+        "Fit.payload",
+        "FitError",
+        "GeometryBinding",
+        "GeometryFactory",
+        "GeometryFactory.__post_init__",
+        "GeometryFactory.finalize",
+        "PartitionPayload",
+        "apply_fit",
+        "digest",
+        "encode",
+        "read_registry",
+        "_StockHull",
+        "_StockHull.validate",
+        "_HullTable",
+        "_stock_hulls"
+      ],
+      "families": [
+        "roster",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "current-mfm-roster-ledger": {
+      "paths": [
+        "src/warhammer40k_core/engine/army_points.py"
+      ],
+      "owners": [
+        "MfmArmyPointCalculation.matches_roster_points",
+        "validate_current_mfm_points"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "whole-model-deployment-fit-controls": {
+      "paths": [
+        "tests/rules/section03/test_overhang.py"
+      ],
+      "owners": [
+        "test_failed_aligned_fit_still_requires_whole_model_search",
+        "test_field_overhang_search_keeps_support_inside_deployment_zone",
+        "test_rotated_overhang_with_a_whole_fit_at_the_same_center"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "frame-reserve-enemy-clearance": {
+      "paths": [
+        "src/warhammer40k_core/engine/reserves.py"
+      ],
+      "owners": [
+        "append_common_reserve_placement_violations"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "frame-coherency-distance": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_coherency.py"
+      ],
+      "owners": [
+        "_coherency_adjacency",
+        "_models_are_neighbor_coherent",
+        "_models_within_coherency_limits",
+        "_unit_span_violations"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction",
+        "fight",
+        "setup",
+        "movement"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "frame-coherency-native-controls": {
+      "paths": [
+        "tests/rules/section03/test_coherency.py"
+      ],
+      "owners": [
+        "test_frame_neighbor_requires_one_part_pair_within_both_limits",
+        "test_frame_span_uses_closest_part_even_with_connected_neighbors"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "frame-ingress-native-controls": {
+      "paths": [
+        "tests/rules/section20/test_facade.py"
+      ],
+      "owners": [
+        "_raised_enemy_session",
+        "test_ingress_enemy_projection_requires_horizontal_clearance",
+        "test_rapid_passengers_inherit_horizontal_enemy_projection"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "roster-legionary-special-exchange-tests": {
+      "paths": [
+        "tests/factions/chaos_daemons/unit/test_legionary_specials_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "test_absolute_choice_limit_round_trip",
+        "test_legionary_special_profiles_have_distinct_physical_owners",
+        "test_legionary_tome_and_distinct_special_exchanges"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-shadow-thrall-combi-muster-tests": {
+      "paths": [
+        "tests/factions/chaos_daemons/unit/test_thrall_combi_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "test_thrall_combi_replacement"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-shadow-thrall-combi-fire-tests": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_thrall_combi_fire_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_offer",
+        "_scene",
+        "_take",
+        "test_owner_bound_thrall_shooting"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-shadow-thrall-paired-melee-test": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_thrall_combi_fire_v1008.py"
+      ],
+      "owners": [
+        "test_thrall_paired_melee"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-shadow-thrall-fist-melee-test": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_thrall_combi_fire_v1008.py"
+      ],
+      "owners": [
+        "_fight_thralls",
+        "test_thrall_fist_melee"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "storm-guardians-support-fixture": {
+      "paths": [
+        "tests/data/storm-support-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "storm-guardians-support-native": {
+      "paths": [
+        "tests/factions/aeldari/integration/test_storm_support_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_support_config",
+        "_with_formation",
+        "_skyrunners",
+        "test_support_is_mandatory_and_distinct_from_optional_leader"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "source-backed-damage-request": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_damage_rerolls.py"
+      ],
+      "owners": [
+        "_request_source_backed_damage_reroll_if_available",
+        "build_source_backed_damage_reroll_request"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "p10-grant-weapon-ability-sources": {
+      "paths": [
+        "src/warhammer40k_core/core/weapon_ability_sources.py"
+      ],
+      "owners": [
+        "_same_ability_semantics",
+        "grant_weapon_ability",
+        "replace_weapon_ability_descriptors"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p10-grant-test-attached-movement-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_attached_movement_v1008.py"
+      ],
+      "owners": [
+        "_check_weapon_grant"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p10-grant-test-weapon-instances": {
+      "paths": [
+        "tests/rules/section24/test_weapon_instances.py"
+      ],
+      "owners": [
+        "test_same_ability_identity_preserves_source_slots_across_label_variants"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p11-mark-catalog-tracked-target-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_tracked_target_runtime.py"
+      ],
+      "owners": [
+        "@module",
+        "_reselection_request_for_clause",
+        "_tracked_target_reselection_request",
+        "model_mark_allows_attacker"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p11-mark-tracked-targets": {
+      "paths": [
+        "src/warhammer40k_core/engine/tracked_targets.py"
+      ],
+      "owners": [
+        "tracked_target_reroll_permission_contexts_for_unit"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p11-mark-test-attached-movement-v1008": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_attached_movement_v1008.py"
+      ],
+      "owners": [
+        "_can_reroll",
+        "_check_prey",
+        "_check_reselection"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-allocation-catalog-datasheet-rule-descriptors": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_descriptors.py"
+      ],
+      "owners": [
+        "CatalogAllocatedAttackDamageModifierDescriptor",
+        "allocated_attack_damage_modifier_descriptor_for_clause"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-allocation-catalog-datasheet-rule-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py"
+      ],
+      "owners": [
+        "CatalogDatasheetRuleRuntime._allocated_attack_damage_modifier_handler"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-allocation-catalog-defensive-rule-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_defensive_rule_runtime.py"
+      ],
+      "owners": [
+        "allocated_attack_damage_modifier_handler"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-allocation-unit-factory": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_factory.py"
+      ],
+      "owners": [
+        "UnitFactory.instantiate_materialized_model",
+        "UnitFactory.instantiate_unit"
+      ],
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-allocation-wargear-wounds": {
+      "paths": [
+        "src/warhammer40k_core/engine/wargear_wounds.py"
+      ],
+      "owners": [
+        "@module",
+        "_initialize",
+        "_wounds_modifier",
+        "initialize_wargear_wounds"
+      ],
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-allocation-allocated-attack-rule-parser": {
+      "paths": [
+        "src/warhammer40k_core/rules/allocated_attack_rule_parser.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-allocation-rule-template-classifier": {
+      "paths": [
+        "src/warhammer40k_core/rules/rule_template_classifier.py"
+      ],
+      "owners": [
+        "_is_allocated_attack_damage_modifier_clause"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-allocation-bullgryn-allocation-v1008": {
+      "paths": [
+        "tests/data/bullgryn-allocation-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-allocation-test-bullgryn-allocation-v1008": {
+      "paths": [
+        "tests/rules/test_bullgryn_allocation_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_session",
+        "test_bearer_health_and_unit_allocation"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-votann-army-rule": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/leagues_of_votann/army_rule.py"
+      ],
+      "owners": [
+        "@module",
+        "_modifier_unit",
+        "_objective_result_has_unit",
+        "_objective_result_has_unit_for_player",
+        "_unit_has_faction_keyword",
+        "_unit_has_keyword",
+        "_unit_owner_and_instance_by_id",
+        "_unit_within_any_objective_range",
+        "_unit_within_controlled_objective_range",
+        "prioritised_efficiency_hit_roll_modifier",
+        "prioritised_efficiency_wound_gathering_modifier"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-votann-test-leagues-of-votann-army-rule": {
+      "paths": [
+        "tests/factions/leagues_of_votann/unit/test_leagues_of_votann_army_rule.py"
+      ],
+      "owners": [
+        "test_prioritised_efficiency_attached_target_and_component_ids"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-drone-rule-characteristic-parser": {
+      "paths": [
+        "src/warhammer40k_core/rules/rule_characteristic_parser.py"
+      ],
+      "owners": [
+        "@module",
+        "parse_characteristic_effects"
+      ],
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-drone-drone-wounds-v1008": {
+      "paths": [
+        "tests/data/drone-wounds-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-drone-test-drone-wounds-v1008": {
+      "paths": [
+        "tests/rules/test_drone_wounds_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_health",
+        "test_equipped_wounds_in_strict_muster_and_replay"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "profile-exchange-wargear-bearer-assignment-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/wargear_bearer_assignment_validation.py"
+      ],
+      "owners": [
+        "validate_profile_exchange"
+      ],
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "profile-exchange-collective-wargear-v1008": {
+      "paths": [
+        "tests/data/collective-wargear-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "profile-exchange-test-collective-wargear-v1008": {
+      "paths": [
+        "tests/rules/test_collective_wargear_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_check_limit",
+        "test_necron_whole_profile_exchange"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "profile-exchange-collective-muster": {
+      "paths": [
+        "tests/support/collective_muster.py"
+      ],
+      "owners": [
+        "@module",
+        "replay_muster"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-rampart-catalog-conditional-leader-queries": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_conditional_leader_queries.py"
+      ],
+      "owners": [
+        "conditional_leading_source_unit_applies"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-rampart-catalog-datasheet-rule-descriptors": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_descriptors.py"
+      ],
+      "owners": [
+        "CatalogInvulnerableSaveDescriptor.requires_source_leading",
+        "invulnerable_save_descriptor_for_clause"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-rampart-catalog-datasheet-rule-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py"
+      ],
+      "owners": [
+        "CatalogDatasheetRuleRuntime._save_option_handler"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-rampart-catalog-defensive-rule-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_defensive_rule_runtime.py"
+      ],
+      "owners": [
+        "@module",
+        "passive_invulnerable_save_handler"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-rampart-test-leading-save": {
+      "paths": [
+        "tests/rules/test_leading_save.py"
+      ],
+      "owners": [
+        "@module",
+        "parse",
+        "test_leading_save_is_bound_to_its_current_bearer",
+        "test_leading_save_requires_exact_relationship",
+        "test_other_scopes_do_not_bind"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-bearer-catalog-datasheet-rule-descriptors": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_descriptors.py"
+      ],
+      "owners": [
+        "CatalogInvulnerableSaveDescriptor"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-bearer-catalog-datasheet-rule-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py"
+      ],
+      "owners": [
+        "CatalogDatasheetRuleRuntime.save_option_modifier_bindings"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-bearer-rule-characteristic-parser": {
+      "paths": [
+        "src/warhammer40k_core/rules/rule_characteristic_parser.py"
+      ],
+      "owners": [
+        "leading_bearer_save_match",
+        "parse_leading_unit_conditions"
+      ],
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-bearer-rule-parser": {
+      "paths": [
+        "src/warhammer40k_core/rules/rule_parser.py"
+      ],
+      "owners": [
+        "@module",
+        "_compile_clause",
+        "_parse_leading_unit_conditions",
+        "_parse_target"
+      ],
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-leading-fnp-catalog-datasheet-rule-descriptors": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_descriptors.py"
+      ],
+      "owners": [
+        "leading_feel_no_pain_threshold"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-leading-fnp-feel-no-pain-sources": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/feel_no_pain_sources.py"
+      ],
+      "owners": [
+        "_leading_sources"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-leading-fnp-test-leading-fnp": {
+      "paths": [
+        "tests/rules/test_leading_fnp.py"
+      ],
+      "owners": [
+        "@module",
+        "grant",
+        "test_consumer_requires_unconditional_damage_scope",
+        "test_damage_grant_tracks_the_attached_source"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-psychic-fnp-catalog-datasheet-rule-descriptors": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_descriptors.py"
+      ],
+      "owners": [
+        "LeadingFeelNoPainDescriptor",
+        "leading_feel_no_pain_descriptor"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-psychic-fnp-test-leading-fnp": {
+      "paths": [
+        "tests/rules/test_leading_fnp.py"
+      ],
+      "owners": [
+        "test_consumer_requires_known_damage_scope"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-peer-fnp-ability-catalog": {
+      "paths": [
+        "src/warhammer40k_core/engine/ability_catalog.py"
+      ],
+      "owners": [
+        "_catalog_record_from_rule_ir",
+        "_catalog_record_id",
+        "catalog_record_id"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-peer-fnp-catalog-datasheet-rule-descriptors": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_descriptors.py"
+      ],
+      "owners": [
+        "CatalogProtectionDescriptor",
+        "catalog_protection_descriptor"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-peer-fnp-feel-no-pain-sources": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/feel_no_pain_sources.py"
+      ],
+      "owners": [
+        "_catalog_sources"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-peer-fnp-test-catalog-protection": {
+      "paths": [
+        "tests/rules/test_catalog_protection.py"
+      ],
+      "owners": [
+        "@module",
+        "protection",
+        "test_protection_keeps_source_and_damage_scope",
+        "test_model_psychic_only_protection_is_not_an_attached_unit_grant",
+        "test_equipped_model_psychic_grant_matches_materialized_source",
+        "test_leading_protection_requires_enemy_unit_destruction_before_replacement"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-rod-mortal-damage-allocation": {
+      "paths": [
+        "src/warhammer40k_core/engine/damage_allocation.py"
+      ],
+      "owners": [
+        "FeelNoPainAttackCondition",
+        "FeelNoPainSource.__post_init__"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-rod-mortal-feel-no-pain-conditions": {
+      "paths": [
+        "src/warhammer40k_core/engine/feel_no_pain_conditions.py"
+      ],
+      "owners": [
+        "feel_no_pain_source_applies_to_attack"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-rod-mortal-rule-parser": {
+      "paths": [
+        "src/warhammer40k_core/rules/rule_parser.py"
+      ],
+      "owners": [
+        "_feel_no_pain_qualifier_parameter_pairs",
+        "_parse_grant_ability_effects"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-rod-mortal-test-catalog-protection": {
+      "paths": [
+        "tests/rules/test_catalog_protection.py"
+      ],
+      "owners": [
+        "protection_state",
+        "test_incomplete_mortal_qualifiers_fail_closed",
+        "test_restricted_protection"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-fight-protection-parser": {
+      "paths": [
+        "src/warhammer40k_core/rules/leading_protection_parser.py"
+      ],
+      "owners": [
+        "@module",
+        "compile_leading_protection"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-fight-protection-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/catalog_runtime_hooks.py"
+      ],
+      "owners": [
+        "unit_destroyed_hook_bindings"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p15-companion-slots": {
+      "paths": [
+        "tests/rules/test_companion_slots.py"
+      ],
+      "owners": [
+        "@module",
+        "test_dependent_passenger_cost_keeps_profile_and_source_scope"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p15-linked-companion-casualties": {
+      "paths": [
+        "src/warhammer40k_core/engine/companion_casualties.py"
+      ],
+      "owners": [
+        "@module",
+        "_Link",
+        "_Link.candidates",
+        "_Link.remaining",
+        "_Link.resolve",
+        "_result",
+        "companion_bindings",
+        "validate_companion_origin"
+      ],
+      "families": [
+        "fight",
+        "reconstruction",
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "roster-stock-hull-table": {
+      "paths": [
+        "src/warhammer40k_core/engine/stock_hull_v1.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "roster",
+        "setup"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "roster-stock-hull-control": {
+      "paths": [
+        "tests/rules/test_stock_hull.py"
+      ],
+      "owners": [
+        "@module",
+        "HullCase",
+        "test_stock_hull_requires_exact_source_and_equipment"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "roster-stock-hull-fixture": {
+      "paths": [
+        "tests/data/stock-hull-v1.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "sharp-quills-preservation-runner": {
+      "paths": [
+        "scripts/verify_sharp_quills_v1.py"
+      ],
+      "owners": [
+        "@module",
+        "inputs",
+        "main",
+        "receive",
+        "sha",
+        "validate",
+        "verify_passes"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-blue-scribes-geometry-source": {
+      "paths": [
+        "data/source_audits/chaos_daemons_2026_12/blue-scribes-geometry-v2.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "setup",
+        "visibility"
+      ],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "december-blue-scribes-ingress": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_scribes_ingress_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "_allocate",
+        "_config",
+        "_ranges",
+        "test_scribes_ingress_then_barrages"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "historical-scribes-barrage-8a020094": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/fixtures/scribes-barrage-8a020094.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "mandatory": true,
+      "sensitive": false,
+      "families": []
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

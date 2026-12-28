@@ -55,7 +55,7 @@ def stock_control() -> tuple[ArmyCatalog, tuple[ModelGeometryCatalogRecord, ...]
     raw = (Path(__file__).parents[1] / "data" / "reactive-move-stock-v1008.json").read_bytes()
     assert (
         sha256(raw).hexdigest()
-        == "b56137ef6be2b0efa0e2543a20bccca21debafe48f85ca44e4a7c2d8e34b9b54"
+        == "af17534b29c4849b7ce94d006b75b413abfd04fcc1945b4cebbd787438b5a161"
     )
     data = json.loads(raw)
     catalog = ArmyCatalog.from_payload(data["stock_catalog"])

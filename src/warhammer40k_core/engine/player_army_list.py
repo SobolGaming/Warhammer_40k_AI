@@ -413,12 +413,23 @@ def army_muster_request_from_player_army_list(
         raise PlayerArmyListError("Player army-list mustering requires an ArmyCatalog.")
     if type(army_list) is not PlayerArmyList:
         raise PlayerArmyListError("army_list must be a PlayerArmyList.")
-    if points_source_package is None:
-        from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+    from warhammer40k_core.rules.mfm_validation import MfmSourceError
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
 
-        points_source_package = mfm_2026_12.source_package()
-    if type(points_source_package) is not MfmSourcePackage:
+    if points_source_package is not None and type(points_source_package) is not MfmSourcePackage:
         raise PlayerArmyListError("Player army-list mustering requires an MfmSourcePackage.")
+    current: MfmSourcePackage | None = None
+    if points_source_package is None or (
+        points_source_package.source_package_id == mfm_2026_12.source_package().source_package_id
+    ):
+        try:
+            current = mfm_2026_12.roster_prices(army_list.faction_id)
+        except MfmSourceError as exc:
+            raise PlayerArmyListError(
+                "Player army-list faction has no current MFM prices."
+            ) from exc
+        if points_source_package is None:
+            points_source_package = current
     if army_list.provenance.points_source_package_id != points_source_package.source_package_id:
         raise PlayerArmyListError("Player army-list MFM source package identity drifted.")
     request = ArmyMusterRequest(
@@ -447,6 +458,17 @@ def army_muster_request_from_player_army_list(
         raise PlayerArmyListError(
             "Player army-list points could not be resolved from the selected MFM package."
         ) from exc
+    if current is not None and points_source_package is not current:
+        try:
+            canonical = calculate_mfm_army_points(
+                catalog=catalog, request=request, source_package=current
+            )
+        except ArmyPointsError as exc:
+            raise PlayerArmyListError(
+                "Player army-list has no matching current price rows."
+            ) from exc
+        if calculation != canonical:
+            raise PlayerArmyListError("Player army-list prices differ from current MFM rows.")
     _validate_declared_points(army_list=army_list, calculation=calculation)
     _validate_enhancement_point_authority(
         catalog=catalog,

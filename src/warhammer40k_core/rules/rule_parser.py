@@ -43,6 +43,10 @@ from warhammer40k_core.rules.objective_rule_patterns import (
 )
 from warhammer40k_core.rules.parsed_tokens import DistancePredicateToken, ParsedRuleText, TextSpan
 from warhammer40k_core.rules.rule_characteristic_parser import (
+    leading_bearer_save_match,
+    parse_leading_unit_conditions,
+)
+from warhammer40k_core.rules.rule_characteristic_parser import (
     parse_characteristic_effects as _parse_characteristic_effects,
 )
 from warhammer40k_core.rules.rule_clause_merging import merge_rule_clause_spans
@@ -268,10 +272,6 @@ _SETUP_RE = re.compile(r"\b(?:deployment|before\s+the\s+battle|set\s+up)\b", re.
 _DICE_TRIGGER_RE = re.compile(
     rf"\b(?:after|when|each\s+time)\s+.*\b(?P<roll>{_ROLL_TYPES})\s+roll", re.IGNORECASE
 )
-_LEADING_UNIT_RE = re.compile(
-    r"\bwhile\s+this\s+model\s+is\s+leading\s+a\s+unit\b",
-    re.IGNORECASE,
-)
 _THIS_UNIT_RE = re.compile(r"\bthis\s+unit\b", re.IGNORECASE)
 _THIS_MODEL_RE = re.compile(r"\bthis\s+model\b", re.IGNORECASE)
 _THIS_MODEL_UNIT_RE = re.compile(
@@ -367,11 +367,17 @@ _SHOOT_ELIGIBILITY_AFTER_FALL_BACK_RE = re.compile(
     r"in\s+which\s+(?:it|this\s+unit|that\s+unit|the\s+unit)\s+Fell\s+Back\b",
     re.IGNORECASE,
 )
+_MORTAL_FIRST_RECIPIENT_RE = re.compile(
+    rf"(?:this\s+model|models\s+in\s+this\s+unit|"
+    rf"(?P<equipment>(?:models\s+in\s+)?the\s+bearer{_BEARER_APOSTROPHE_RE}s\s+unit))\s+",
+    re.IGNORECASE,
+)
 _FEEL_NO_PAIN_ABILITY_RE = re.compile(
     r"\b(?:gains?|have|has)\s+(?:the\s+)?Feel\s+No\s+Pain\s+"
     r"(?P<threshold>[2-6])\+\s+ability"
     r"(?:\s+against\s+(?P<qualifier>"
     r"Psychic\s+Attacks?(?:\s+and\s+mortal\s+wounds)?"
+    r"|(?P<mortal_first>mortal\s+wounds(?:\s+and\s+Psychic\s+Attacks?)?)"
     r"))?\b",
     re.IGNORECASE,
 )
@@ -815,7 +821,7 @@ def _compile_clause(
     conditions = _dedupe_conditions(
         (
             *parse_aura_conditions(clause_text.span),
-            *_parse_leading_unit_conditions(clause_text),
+            *parse_leading_unit_conditions(clause_text.span),
             *_parse_tracked_target_conditions(clause_text),
             *_selected_target_extensions.parse_selected_target_attack_conditions(
                 text=clause_text.text,
@@ -1222,19 +1228,6 @@ def _parse_trigger(clause_text: _ClauseText) -> RuleTrigger | None:
     return None
 
 
-def _parse_leading_unit_conditions(clause_text: _ClauseText) -> tuple[RuleCondition, ...]:
-    match = _LEADING_UNIT_RE.search(clause_text.text)
-    if match is None:
-        return ()
-    return (
-        RuleCondition(
-            kind=RuleConditionKind.TARGET_CONSTRAINT,
-            source_span=_span_from_match(clause_text, match),
-            parameters=parameters_from_pairs((("relationship", "this_model_leading_unit"),)),
-        ),
-    )
-
-
 def _parse_tracked_target_conditions(clause_text: _ClauseText) -> tuple[RuleCondition, ...]:
     conditions: list[RuleCondition] = []
     for match in _TRACKED_TARGET_ATTACK_RE.finditer(clause_text.text):
@@ -1630,6 +1623,12 @@ def _parse_target(
     if match is not None:
         return RuleTargetSpec(
             kind=RuleTargetKind.THIS_UNIT, source_span=_span_from_match(clause_text, match)
+        )
+    grant = leading_bearer_save_match(clause_text.text)
+    if grant is not None:
+        return RuleTargetSpec(
+            kind=RuleTargetKind.SELECTED_UNIT,
+            source_span=_span_from_bounds(clause_text, *grant.span("recipient")),
         )
     match = _BEARER_MODEL_RE.search(clause_text.text)
     if match is not None:
@@ -2048,6 +2047,12 @@ def _parse_grant_ability_effects(clause_text: _ClauseText) -> tuple[RuleEffectSp
             ("threshold", int(match.group("threshold"))),
         ]
         qualifier = match.group("qualifier")
+        if match.group("mortal_first"):
+            recipient = _MORTAL_FIRST_RECIPIENT_RE.fullmatch(clause_text.text[: match.start()])
+            if recipient is None:
+                continue
+            if recipient.group("equipment"):
+                parameter_pairs.append(("requires_bearer", True))
         if qualifier is not None:
             parameter_pairs.extend(_feel_no_pain_qualifier_parameter_pairs(qualifier))
         effects.append(
@@ -2802,7 +2807,7 @@ def _feel_no_pain_qualifier_parameter_pairs(
         elif normalized:
             raise RuleIRError(f"Unsupported Feel No Pain attack qualifier: {value}.")
     if has_mortal_wound_scope and not has_attack_condition:
-        raise RuleIRError(f"Unsupported Feel No Pain attack qualifier: {value}.")
+        parameter_pairs.append(("attack_condition", "mortal_only"))
     return tuple(parameter_pairs)
 
 

@@ -12,6 +12,7 @@ class ScaledWargearSelection:
     max_option_selections_per_increment: int
     selected_count: int
     max_group_selections: int | None = None
+    max_option_selections: int | None = None
 
 
 def validate_scaled_wargear_selections(
@@ -43,6 +44,11 @@ def validate_scaled_wargear_selections(
         increments = unit_model_count // selection.models_per_increment
         if selection.selected_count > increments * selection.max_option_selections_per_increment:
             raise error_type("WargearSelection exceeds its model-count-scaled option limit.")
+        if (
+            selection.max_option_selections is not None
+            and selection.selected_count > selection.max_option_selections
+        ):
+            raise error_type("WargearSelection exceeds its absolute option limit.")
         group_selection_counts[selection.selection_group_id] = (
             group_selection_counts.get(selection.selection_group_id, 0) + selection.selected_count
         )
@@ -80,6 +86,10 @@ def _validate_scaled_wargear_selection(
     if selection.max_group_selections is not None:
         _validate_positive_int(
             "max_group_selections", selection.max_group_selections, error_type=error_type
+        )
+    if selection.max_option_selections is not None:
+        _validate_positive_int(
+            "max_option_selections", selection.max_option_selections, error_type=error_type
         )
     if type(selection.selected_count) is not int or selection.selected_count < 0:
         raise error_type("Scaled wargear selected_count must be a non-negative integer.")

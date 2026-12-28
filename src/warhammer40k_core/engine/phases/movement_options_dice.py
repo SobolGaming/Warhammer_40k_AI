@@ -15,21 +15,17 @@ from warhammer40k_core.engine.phases.movement_placement_proposals import *
 from warhammer40k_core.engine.phases.movement_action_decisions import *
 from warhammer40k_core.engine.phases.movement_resolution_flow import *
 from warhammer40k_core.engine.phases.movement_fall_back_embark import *
-from warhammer40k_core.engine.battle_shock import (
-    BattleShockTestReason,
-    BattleShockTestRequest,
-    battle_shock_leadership_target_for_unit,
-)
-from warhammer40k_core.engine.battle_shock_hooks import (
-    BattleShockDiceExpressionContext,
-    BattleShockHookRegistry,
+from warhammer40k_core.engine.battle_shock import BattleShockTestReason
+from warhammer40k_core.engine.battle_shock_hooks import BattleShockHookRegistry
+from warhammer40k_core.engine.battle_shock_test_service import (
+    BattleShockTestRuntime,
+    materialize_battle_shock_test_request,
 )
 from warhammer40k_core.engine.battle_shock_resolution import (
     BattleShockPassedStatePolicy,
     resolve_battle_shock_test_with_optional_reroll,
 )
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
-from warhammer40k_core.engine.unit_state import BelowHalfStrengthContext
 
 # fmt: off
 if TYPE_CHECKING:
@@ -576,17 +572,8 @@ def _resolve_forced_desperate_escape_battle_shock(
         ):
             return None
 
-    unit = _unit_instance_by_id(
-        state=state,
-        unit_instance_id=resolution.unit_instance_id,
-    )
     player_id = resolution.attempted_placement.player_id
-    current_model_ids = tuple(
-        model.model_instance_id for model in unit.own_models if model.is_alive
-    )
-    if not current_model_ids:
-        raise GameLifecycleError("Forced Desperate Escape battle-shock found no living models.")
-    phase_start_battle_shocked_unit_ids = tuple(state.battle_shocked_unit_ids)
+    phase_start_battle_shocked_unit_ids = tuple(sorted(state.battle_shocked_unit_ids))
     reason = (
         BattleShockTestReason.FORCED_BY_STRATAGEM
         if any(
@@ -595,63 +582,27 @@ def _resolve_forced_desperate_escape_battle_shock(
         )
         else BattleShockTestReason.FORCED_BY_ARMY_RULE
     )
-    dice_expression = battle_shock_hooks.dice_expression_for(
-        BattleShockDiceExpressionContext(
-            state=state,
-            player_id=player_id,
-            unit_instance_id=unit.unit_instance_id,
-            reason=reason,
-            active_player_id=_active_player_id(state),
-            phase=BattlePhase.MOVEMENT,
-            default_expression=DiceExpression(quantity=2, sides=6),
-            phase_start_battle_shocked_unit_ids=phase_start_battle_shocked_unit_ids,
-        )
-    )
-    from warhammer40k_core.core.attributes import Characteristic
-    from warhammer40k_core.engine.random_profile_evaluation import (
-        evaluate_unit_profile_characteristics,
-    )
-
-    random_profile_scope = (
-        f"forced-desperate-escape:{state.battle_round:02d}:{unit.unit_instance_id}"
-    )
-    evaluate_unit_profile_characteristics(
+    request = materialize_battle_shock_test_request(
+        runtime=BattleShockTestRuntime(
+            ability_indexes_by_player_id={player_id: ability_index},
+            runtime_modifier_registry=runtime_modifier_registry,
+            battle_shock_hook_registry=battle_shock_hooks,
+        ),
         state=state,
         decisions=decisions,
-        unit_instance_id=unit.unit_instance_id,
-        scope_id=random_profile_scope,
-        characteristics=(Characteristic.LEADERSHIP,),
-        model_instance_ids=current_model_ids,
-    )
-    unit = _unit_instance_by_id(state=state, unit_instance_id=unit.unit_instance_id)
-    request = BattleShockTestRequest.for_unit(
-        request_id=(f"forced-desperate-escape:{state.battle_round:02d}:{unit.unit_instance_id}"),
-        game_id=state.game_id,
-        battle_round=state.battle_round,
-        player_id=player_id,
-        unit_instance_id=unit.unit_instance_id,
+        request_id=f"forced-desperate-escape:{state.battle_round:02d}:{resolution.unit_instance_id}",
+        target_unit_instance_id=resolution.unit_instance_id,
         reason=reason,
-        leadership_target=battle_shock_leadership_target_for_unit(
-            unit,
-            current_model_ids=current_model_ids,
-            ability_index=ability_index,
-            state=state,
-            runtime_modifier_registry=runtime_modifier_registry,
-        ),
-        below_half_strength_context=BelowHalfStrengthContext.from_unit(
-            player_id=player_id,
-            unit=unit,
-            starting_strength=state.starting_strength_record_for_unit(unit.unit_instance_id),
-            current_model_ids=current_model_ids,
-        ),
-        dice_expression=dice_expression,
+        active_player_id=_active_player_id(state),
+        phase=BattlePhase.MOVEMENT,
+        phase_start_battle_shocked_unit_ids=phase_start_battle_shocked_unit_ids,
     )
     base_payload: dict[str, JsonValue] = {
         "game_id": state.game_id,
         "battle_round": state.battle_round,
         "active_player_id": _active_player_id(state),
         "phase": BattlePhase.MOVEMENT.value,
-        "unit_instance_id": unit.unit_instance_id,
+        "unit_instance_id": request.unit_instance_id,
         "source_kind": FORCED_DESPERATE_ESCAPE_BATTLE_SHOCK_SOURCE_KIND,
         "source_rule_ids": list(source_rule_ids),
         "source_rule_id": FORCED_DESPERATE_ESCAPE_BATTLE_SHOCK_SOURCE_RULE_ID,

@@ -164,10 +164,10 @@ def _historical_catalog_sources(
     fall_back_unit_instance_id: str,
     runtime_content_bundle: RuntimeContentBundle,
 ) -> tuple[dict[str, JsonValue], ...]:
-    target_unit, target_army = historical.unit_and_army(fall_back_unit_instance_id)
+    target_unit = historical.rules_unit(fall_back_unit_instance_id)
     sources: list[dict[str, JsonValue]] = []
     for army in sorted(historical.armies, key=lambda value: value.player_id):
-        if army.player_id == target_army.player_id:
+        if army.player_id == target_unit.owner_player_id:
             continue
         index = runtime_content_bundle.ability_indexes_by_player_id.get(army.player_id)
         if index is None:

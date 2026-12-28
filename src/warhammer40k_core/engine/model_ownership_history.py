@@ -88,6 +88,26 @@ def component_model_history(state: GameState, unit: UnitInstance) -> tuple[Model
     )
 
 
+def historical_starting_wounds_by_model_id(*, state: GameState) -> dict[str, int]:
+    """Include pruned identities exactly once without restoring them to the live roster."""
+    values = {
+        model.model_instance_id: model.initial_wounds
+        for army in state.army_definitions
+        for unit in army.units
+        for model in unit.own_models
+    }
+    if len(values) != sum(
+        len(unit.own_models) for army in state.army_definitions for unit in army.units
+    ):
+        raise GameLifecycleError("Primary mission physical model inventory is duplicated.")
+    for _, model in state.catalog_predecessors:
+        mid, wounds = model.model_instance_id, model.initial_wounds
+        if mid in values:
+            raise GameLifecycleError("Pruned physical identity still present.")
+        values[mid] = wounds
+    return values
+
+
 def validated_birth_ids(payload: GameStatePayload) -> frozenset[str]:
     ids = payload.get("catalog_materialized_model_ids", [])
     if (

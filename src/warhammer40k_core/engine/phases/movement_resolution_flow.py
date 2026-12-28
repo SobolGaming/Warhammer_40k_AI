@@ -7,6 +7,7 @@ from warhammer40k_core.engine.physical_proposal_validation import (
 )
 
 
+from warhammer40k_core.engine.rules_units import RulesUnitView
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.engine.battle_shock_resolution import (
@@ -81,6 +82,59 @@ __all__ = (
 )
 
 
+def resolve_fall_back_witness(
+    *,
+    state: GameState,
+    scenario: BattlefieldScenario,
+    ruleset_descriptor: RulesetDescriptor,
+    rules_unit: RulesUnitView,
+    rules_unit_placement: RulesUnitPlacement,
+    witness: PathWitness,
+    proposal_request: MovementProposalRequest,
+    movement_mode: MovementMode,
+    fall_back_mode: FallBackModeKind,
+    start_engaged_enemy_unit_ids: tuple[str, ...] | None,
+    forced_desperate_escape_source_rule_ids: tuple[str, ...],
+    runtime_modifier_registry: RuntimeModifierRegistry,
+    ability_index: AbilityCatalogIndex,
+) -> FallBackActionResult:
+    from warhammer40k_core.engine.move_ability_choices import chosen_move_keywords
+    from warhammer40k_core.engine.phases.movement_rules_units import (
+        resolve_rules_unit_fall_back_move,
+    )
+
+    return resolve_rules_unit_fall_back_move(
+        state=state,
+        scenario=scenario,
+        ruleset_descriptor=ruleset_descriptor,
+        rules_unit=rules_unit,
+        before=rules_unit_placement,
+        witness=witness,
+        fall_back_mode=fall_back_mode,
+        movement_mode=movement_mode,
+        battle_round=state.battle_round,
+        battle_shocked_unit_ids=tuple(state.battle_shocked_unit_ids),
+        start_engaged_enemy_unit_ids=start_engaged_enemy_unit_ids,
+        forced_desperate_escape_source_rule_ids=forced_desperate_escape_source_rule_ids,
+        objective_markers=_objective_markers_for_state(state),
+        movement_bonus_inches=_movement_bonus_inches_for_unit(
+            state=state,
+            player_id=proposal_request.actor_id,
+            unit_instance_id=proposal_request.unit_instance_id,
+        ),
+        runtime_modifier_registry=runtime_modifier_registry,
+        ability_index=ability_index,
+        temporary_movement_keywords=(
+            *chosen_move_keywords(proposal_request.context),
+            *_temporary_movement_keywords_for_unit(
+                state=state,
+                player_id=proposal_request.actor_id,
+                unit_instance_id=proposal_request.unit_instance_id,
+            ),
+        ),
+    )
+
+
 def _apply_movement_proposal_decision(
     *,
     state: GameState,
@@ -130,7 +184,6 @@ def _apply_movement_proposal_decision(
         replace_rules_unit_placement,
         representative_movement_placement,
         resolve_rules_unit_advance_move,
-        resolve_rules_unit_fall_back_move,
         resolve_rules_unit_normal_move,
         rules_unit_placement_for_movement,
     )
@@ -409,37 +462,22 @@ def _apply_movement_proposal_decision(
             proposal=proposal_request,
             fall_back_mode=fall_back_mode,
         )
-        fall_back_resolution = resolve_rules_unit_fall_back_move(
+        fall_back_resolution = resolve_fall_back_witness(
             state=state,
             scenario=scenario,
             ruleset_descriptor=ruleset_descriptor,
             rules_unit=rules_unit,
-            before=rules_unit_placement,
+            rules_unit_placement=rules_unit_placement,
             witness=submission.witness,
-            fall_back_mode=fall_back_mode,
+            proposal_request=proposal_request,
             movement_mode=movement_mode,
-            battle_round=state.battle_round,
-            battle_shocked_unit_ids=tuple(state.battle_shocked_unit_ids),
+            fall_back_mode=fall_back_mode,
             start_engaged_enemy_unit_ids=None
             if retry is None
             else retry.start_engaged_enemy_unit_ids,
             forced_desperate_escape_source_rule_ids=forced_desperate_escape_source_rule_ids,
-            objective_markers=_objective_markers_for_state(state),
-            movement_bonus_inches=_movement_bonus_inches_for_unit(
-                state=state,
-                player_id=active_player_id,
-                unit_instance_id=proposal_request.unit_instance_id,
-            ),
             runtime_modifier_registry=runtime_modifier_registry,
             ability_index=ability_index,
-            temporary_movement_keywords=(
-                *proposal_keywords,
-                *_temporary_movement_keywords_for_unit(
-                    state=state,
-                    player_id=active_player_id,
-                    unit_instance_id=proposal_request.unit_instance_id,
-                ),
-            ),
         )
         fall_back_resolution = _fall_back_result_with_mode(
             resolution=fall_back_resolution,
@@ -560,12 +598,16 @@ def _apply_movement_proposal_decision(
                     movement_proposal_request_id=proposal_request.request_id,
                     newly_failed_model_ids=newly_failed,
                 )
-            retry_resolution = replace(
-                fall_back_result,
-                movement_payload={
-                    **fall_back_result.movement_payload,
-                    "desperate_escape_mortal_application_id": retry.packet_id,
-                },
+            retry_resolution = (
+                fall_back_result
+                if retry.application is None
+                else replace(
+                    fall_back_result,
+                    movement_payload={
+                        **fall_back_result.movement_payload,
+                        "desperate_escape_mortal_application_id": retry.packet_id,
+                    },
+                )
             )
             return _apply_fall_back_result(
                 state=state,
@@ -584,7 +626,9 @@ def _apply_movement_proposal_decision(
                 destruction_source_result_id=None,
                 unit_placement=rules_unit_placement,
                 fall_back_result=retry_resolution,
-                destroyed_model_ids=tuple(
+                destroyed_model_ids=()
+                if retry.application is None
+                else tuple(
                     row.model_instance_id for row in retry.application.applications if row.destroyed
                 ),
                 mortal_wound_application=retry.application,

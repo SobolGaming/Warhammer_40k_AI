@@ -1,0 +1,74 @@
+{
+  "app_version": "1008",
+  "audit_id": "december-v1008-daemons-hellflayers-2026-12-23",
+  "audit_schema": "core-v2-faction-source-audit-v3",
+  "edition": "warhammer_40000_11th",
+  "geometry_authority": {
+    "base_authority": "explicit_maintained_app_or_official_model_evidence",
+    "missing_data": "blocks_fieldability",
+    "variants": "exact_model_profile_and_variant_required",
+    "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+  },
+  "locale": "en",
+  "observations": [
+    {
+      "app_version": "1008",
+      "capture_method": "main.innerText",
+      "capture_sha256": "7493b9628c9e06f00906de4ede27a7c7cb93bacd209c02831df4747d63489f7c",
+      "captured_text": "40K.APP\nFACTIONS\nCHAOS DAEMONS\nHellflayers\nDATASHEET\nUPDATES\nMODELS\nM\nT\nSV\nW\nLD\nOC\nHellflayer 120 x 92mm Oval Base\n\nInvulnerable save: 5+\n\n14\"\n6\n5+\n7\n7+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nLashes of torment (ranged)\nANTI-INFANTRY 3+\nASSAULT\nPISTOL\n12\"\n3\n3+\n4\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nLashes of torment (melee)\nANTI-INFANTRY 3+\nEXTRA ATTACKS\n3\n3+\n4\n-1\n2\nSeeker tongues\nEXTRA ATTACKS\nLETHAL HITS\n4\n4+\n4\n0\n1\nSlashing claws\nDEVASTATING WOUNDS\n8\n3+\n4\n-1\n1\nKEYWORDS\nCHAOS\nDAEMON\nHELLFLAYERS\nMOUNTED\nSLAANESH\nCOSTS\n1 model\n80 pts\n2 models\n160 pts\nUNIT COMPOSITION\n1-2 Hellflayers\n\nEvery model is equipped with: lashes of torment; Seeker tongues; slashing claws.\n\nLed by\nTORMENTBRINGER\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nCutting Down the Foe\n\nEach time a model in this unit makes a melee attack, if this unit made a Charge move this turn, improve the Strength and Damage characteristics of that attack by 1.\n\nSTATS\n3%\nof Chaos Daemons lists, 1.4 per list\n#50\nmost-taken in faction\n3%\nfrom 5% since last update\nIN ARMY LISTS\nPopular detachments\nLEGION OF EXCESS\nWARPTIDE\nCAVALCADE OF CHAOS\nMost often led by\nTORMENTBRINGER\nOften taken with\nDAEMONETTES\nSEEKERS\nTORMENTBRINGER\nKEEPER OF SECRETS\nINFERNAL ENRAPTURESS",
+      "completeness": "complete_page",
+      "content_kind": "datasheet",
+      "geometry": [
+        {
+          "base_statement": "Hellflayer 120 x 92mm Oval Base",
+          "base_status": "observed",
+          "fieldability_certified": false,
+          "height_status": "not_observed",
+          "model_role": "Hellflayer",
+          "volume_authority": "accepted_model_geometry_catalog_evidence_required"
+        }
+      ],
+      "identity_status": "resolved",
+      "locale": "en",
+      "objective_scope": "non_core_rules",
+      "observation_id": "faction-app:chaos-daemons:datasheet:hellflayers:app-data-1008",
+      "observed_at": "2026-12-23T17:39:15.809Z",
+      "official_source_ids": [
+        "gw-11e-chaos-daemons-faction-pack-2026-07"
+      ],
+      "operative_start": "MODELS",
+      "operative_text": "MODELS\nM\nT\nSV\nW\nLD\nOC\nHellflayer 120 x 92mm Oval Base\n\nInvulnerable save: 5+\n\n14\"\n6\n5+\n7\n7+\n3\nRANGED WEAPONS\nRNG\nA\nBS\nS\nAP\nD\nLashes of torment (ranged)\nANTI-INFANTRY 3+\nASSAULT\nPISTOL\n12\"\n3\n3+\n4\n-1\n2\nMELEE WEAPONS\nA\nWS\nS\nAP\nD\nLashes of torment (melee)\nANTI-INFANTRY 3+\nEXTRA ATTACKS\n3\n3+\n4\n-1\n2\nSeeker tongues\nEXTRA ATTACKS\nLETHAL HITS\n4\n4+\n4\n0\n1\nSlashing claws\nDEVASTATING WOUNDS\n8\n3+\n4\n-1\n1\nKEYWORDS\nCHAOS\nDAEMON\nHELLFLAYERS\nMOUNTED\nSLAANESH\nCOSTS\n1 model\n80 pts\n2 models\n160 pts\nUNIT COMPOSITION\n1-2 Hellflayers\n\nEvery model is equipped with: lashes of torment; Seeker tongues; slashing claws.\n\nLed by\nTORMENTBRINGER\nCORE ABILITIES\nDEEP STRIKE\nFACTION ABILITIES\nTHE SHADOW OF CHAOS\nUNIT ABILITIES\nCutting Down the Foe\n\nEach time a model in this unit makes a melee attack, if this unit made a Charge move this turn, improve the Strength and Damage characteristics of that attack by 1.\n",
+      "owning_faction_source_id": "faction-app:chaos-daemons",
+      "provider_name": "40k.app",
+      "provider_non_affiliation_recorded": true,
+      "scope_classification": "matched_play",
+      "scope_review": "Matched-play Hellflayers datasheet. List analytics excluded. The observed base does not certify height or rules execution.",
+      "source_id": "faction-app:chaos-daemons:datasheet:hellflayers",
+      "source_observation_sha256": "26ec7655514bd0139875a57501ca80c015aa606de6fef313a12b79838d754382",
+      "source_title": "Hellflayers",
+      "source_url": "https://www.40k.app/1008/factions/chaos-daemons/units/hellflayers",
+      "transcription_sha256": "7ebd133b06a2c72c675a6ac57e3f706925cd9a958c1d6577ec089bead08a4e45"
+    }
+  ],
+  "official_sources": [
+    {
+      "artifact_path": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf",
+      "provider_name": "Games Workshop",
+      "relationship": "historical_primary_not_current_corroboration",
+      "sha256": "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c",
+      "source_date": "2026-07-22",
+      "source_id": "gw-11e-chaos-daemons-faction-pack-2026-07",
+      "source_url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf"
+    }
+  ],
+  "policy_id": "faction-source-policy:maintained-direct-app-data-mirror:2026-09-05",
+  "selected_source_ids": [
+    "faction-app:chaos-daemons:datasheet:hellflayers"
+  ],
+  "version_evidence": {
+    "observed_at": "2026-12-16T16:41:02.427Z",
+    "source_url": "https://www.40k.app/1008/factions/updates",
+    "statement": "Version 1008\nReleased 2026-12-10.\n30 factions changed.",
+    "transcription_sha256": "ae3b92a3ce1b20ceb8828ae366788f2ca53629a6ebe78441a849d35377f4852a"
+  }
+}

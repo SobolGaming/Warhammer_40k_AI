@@ -251,7 +251,7 @@ def resolve_physical_visibility_uncached(
             evidence.checked_witness_count,
         )
     full = decide_physical_full(
-        tuple(map(ModelDomain.from_prism, origins)),
+        origins,
         tuple(map(ModelDomain.from_prism, destinations)),
         full_blockers,
         None if bounds is None else bounds.values,

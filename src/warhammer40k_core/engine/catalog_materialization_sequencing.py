@@ -2,10 +2,6 @@ from __future__ import annotations
 
 from functools import partial
 
-from warhammer40k_core.core.dice import (
-    DiceExpression,
-    DiceRollSpec,
-)
 from warhammer40k_core.engine import catalog_model_materialization_runtime as _materialization
 from warhammer40k_core.engine.attack_completion_sequencing import (
     resolve_attack_completion_candidates,
@@ -13,6 +9,7 @@ from warhammer40k_core.engine.attack_completion_sequencing import (
 from warhammer40k_core.engine.attack_sequence_completion_hooks import (
     AttackSequenceCompletedContext,
 )
+from warhammer40k_core.engine.catalog_materialization_dice import materialization_spec
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.phase import (
     GameLifecycleError,
@@ -156,14 +153,7 @@ def _activate(
                 destroyed_model_instance_id=model_id,
             )
             if roll_event is None:
-                roll = context.dice_manager.roll(
-                    DiceRollSpec(
-                        expression=DiceExpression(quantity=1, sides=6),
-                        reason=f"Model materialization for {model_id}",
-                        roll_type="catalog.model_materialization.trigger",
-                        actor_id=source.player_id,
-                    )
-                )
+                roll = context.dice_manager.roll(materialization_spec(model_id, source.player_id))
                 roll_event = context.decisions.event_log.append(
                     _materialization.CATALOG_MODEL_MATERIALIZATION_ROLL_EVENT,
                     validate_json_value(

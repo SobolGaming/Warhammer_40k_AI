@@ -94,7 +94,6 @@ from warhammer40k_core.engine.mortal_wound_logical_death import (
     MortalWoundLogicalDeathCauseBinding,
     MortalWoundLogicalDeathRecorder,
     fixed_mortal_wound_logical_death_recorder,
-    validate_mortal_wound_logical_death_progress,
 )
 from warhammer40k_core.engine.mortal_wound_target_lineage import (
     MortalWoundTargetLineage,
@@ -123,6 +122,7 @@ SELECT_DESTRUCTION_REACTION_DECISION_TYPE = "select_destruction_reaction"
 
 
 class FeelNoPainAttackCondition(StrEnum):
+    MORTAL_ONLY = "mortal_only"
     PSYCHIC_ATTACK = "psychic_attack"
 
 
@@ -1320,30 +1320,9 @@ class MortalWoundApplicationProgress:
             raise GameLifecycleError(
                 "MortalWoundApplicationProgress logical-death binding is invalid."
             )
-        if self.target_lineage is not None and self.target_lineage.is_unplaced:
-            if self.destruction_evidence is not None:
-                raise GameLifecycleError(
-                    "Unplaced mortal-wound progress cannot use battlefield destruction evidence."
-                )
-            if self.destroyed_model_placements or self.logical_death_events:
-                raise GameLifecycleError(
-                    "Unplaced mortal-wound progress cannot contain placed-model death evidence."
-                )
-        else:
-            object.__setattr__(
-                self,
-                "logical_death_events",
-                validate_mortal_wound_logical_death_progress(
-                    binding=self.logical_death_cause_binding,
-                    logical_death_events=self.logical_death_events,
-                    destroyed_damage_application_payloads=tuple(
-                        cast(JsonValue, application.to_payload())
-                        for application in self.applications
-                        if application.destroyed
-                    ),
-                    placement_retained=self.destruction_evidence is None,
-                ),
-            )
+        from warhammer40k_core.engine.retained_attack_mortals import validated_deaths
+
+        object.__setattr__(self, "logical_death_events", validated_deaths(self))
         accounted = (
             sum(application.wounds_lost for application in self.applications)
             + self.ignored_mortal_wounds
@@ -1575,13 +1554,18 @@ class MortalWoundApplicationProgress:
                     model_instance_id=model_instance_id,
                 )
             )
+            from warhammer40k_core.engine.retained_attack_mortals import should_retain
+
+            remove_now = remove_destroyed_model and not should_retain(
+                state, self, model_instance_id
+            )
             application = apply_damage_to_model(
                 state=state,
                 target_unit_instance_id=self.target_unit_instance_id,
                 model_instance_id=model_instance_id,
                 damage=1,
                 damage_kind=DamageKind.MORTAL,
-                remove_destroyed_model=remove_destroyed_model,
+                remove_destroyed_model=remove_now,
             )
             applications.append(application)
             if application.destroyed:
@@ -1618,7 +1602,7 @@ class MortalWoundApplicationProgress:
                     logical_death_event = recorder(
                         damage_application=application,
                         destroyed_model_placement=pre_removal_placement,
-                        placement_retained=not remove_destroyed_model,
+                        placement_retained=not remove_now,
                     )
                     binding = binding.with_logical_death_event(logical_death_event)
                     logical_death_events.append(logical_death_event)
@@ -1703,6 +1687,11 @@ class FeelNoPainSource:
         )
         if type(self.mortal_wounds) is not bool:
             raise GameLifecycleError("FeelNoPainSource mortal_wounds must be a bool.")
+        if (
+            self.attack_condition is FeelNoPainAttackCondition.MORTAL_ONLY
+            and not self.mortal_wounds
+        ):
+            raise GameLifecycleError("Mortal-only protection requires mortal wounds scope.")
         if self.mortal_wounds and self.attack_condition is None:
             raise GameLifecycleError(
                 "FeelNoPainSource mortal_wounds scope requires an attack condition."

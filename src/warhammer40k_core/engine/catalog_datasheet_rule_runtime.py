@@ -269,6 +269,7 @@ class CatalogDatasheetRuleRuntime:
         self,
         *,
         state: object,
+        restoring: bool = False,
     ) -> tuple[tuple[str, DestructionReactionSource], ...]:
         from warhammer40k_core.engine.game_state import GameState
 
@@ -278,19 +279,22 @@ class CatalogDatasheetRuleRuntime:
             )
         recorded: list[tuple[str, DestructionReactionSource]] = []
         from warhammer40k_core.engine.retained_attack_grants import (
+            catalog_retained_sources,
             retained_attack_descriptor_for_clause,
-            static_retained_attack_source,
         )
 
-        for source, grant in self._described_sources(retained_attack_descriptor_for_clause):
-            for model_id in _static_source_model_ids(source):
-                reaction = static_retained_attack_source(
-                    source=source, descriptor=grant, model_instance_id=model_id
-                )
-                _record_destruction_reaction_source(
-                    state=state, model_instance_id=model_id, source=reaction
-                )
-                recorded.append((model_id, reaction))
+        for model_id, reaction in catalog_retained_sources(
+            state=state,
+            grants=tuple(
+                (s, grant, _static_source_model_ids(s))
+                for s, grant in self._described_sources(retained_attack_descriptor_for_clause)
+            ),
+            restoring=restoring,
+        ):
+            _record_destruction_reaction_source(
+                state=state, model_instance_id=model_id, source=reaction
+            )
+            recorded.append((model_id, reaction))
         for source, descriptor in self._described_sources(fight_on_death_descriptor_for_clause):
             for model_id in _static_source_model_ids(source):
                 reaction = _catalog_fight_on_death_source(
@@ -306,12 +310,12 @@ class CatalogDatasheetRuleRuntime:
                 recorded.append((model_id, reaction))
         return tuple(sorted(recorded, key=lambda item: (item[0], item[1].source_id)))
 
-    def record_static_sources(self, *, state: GameState) -> None:
+    def record_static_sources(self, *, state: GameState, restoring: bool = False) -> None:
         from warhammer40k_core.engine.catalog_static_attack_modifier_runtime import (
             record_catalog_static_rule_effects,
         )
 
-        self.record_static_destruction_reaction_sources(state=state)
+        self.record_static_destruction_reaction_sources(state=state, restoring=restoring)
         record_catalog_static_rule_effects(
             state=state,
             ability_indexes_by_player_id=self.ability_indexes_by_player_id,
@@ -398,6 +402,8 @@ class CatalogDatasheetRuleRuntime:
             for source, descriptor in self._described_sources(
                 invulnerable_save_descriptor_for_clause
             )
+            if not descriptor.requires_equipped_bearer
+            or source.record.source_kind is AbilitySourceKind.WARGEAR
         )
         conditional = tuple(
             SaveOptionModifierBinding(
@@ -794,6 +800,7 @@ class CatalogDatasheetRuleRuntime:
         descriptor: CatalogInvulnerableSaveDescriptor,
     ) -> Callable[[SaveOptionModifierContext], tuple[SaveOption, ...]]:
         return passive_invulnerable_save_handler(
+            source_unit_instance_id=source.unit.unit_instance_id,
             descriptor=descriptor,
             source_rule_id=source.rule_ir.source_id,
             source_applies_to_rules_unit=partial(_source_applies_to_rules_unit, source=source),
@@ -822,6 +829,7 @@ class CatalogDatasheetRuleRuntime:
             descriptor=descriptor,
             source_applies_to_rules_unit=partial(_source_applies_to_rules_unit, source=source),
             source_model_ids=partial(_current_source_model_ids, source=source),
+            alive_rules_unit_model_ids=_alive_rules_unit_model_ids,
         )
 
     def _conditional_proximity_characteristic_handler(

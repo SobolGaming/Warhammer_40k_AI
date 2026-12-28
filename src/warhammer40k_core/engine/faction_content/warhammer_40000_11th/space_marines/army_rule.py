@@ -21,6 +21,7 @@ from warhammer40k_core.engine.faction_content.common import (
     payload_object,
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
     WoundRollModifierBinding,
     WoundRollModifierContext,
@@ -179,12 +180,21 @@ def oath_of_moment_wound_gathering_modifier(
 ) -> int:
     if context.source_phase not in {BattlePhase.SHOOTING, BattlePhase.FIGHT}:
         return 0
-    owner_id, attacking_unit = _unit_owner_and_instance_by_id(
-        context.state,
-        unit_instance_id=context.attacking_unit_instance_id,
-    )
-    if owner_id is None or attacking_unit is None:
-        raise GameLifecycleError("Oath of Moment attacking unit is unknown.")
+    attacker_id = context.attacking_unit_instance_id
+    try:
+        view = rules_unit_view_by_id(state=context.state, unit_instance_id=attacker_id)
+    except GameLifecycleError as exc:
+        raise GameLifecycleError("Oath of Moment attacking unit is unknown or invalid.") from exc
+    owner_id = view.owner_player_id
+    # Gathering supplies the formation ID. Faction eligibility belongs to the
+    # component that actually made the attack, not the union of its keywords.
+    if view.is_attached_rules_unit or view.split_record is not None:
+        attacking_unit = view.component_unit_for_model(context.attacker_model_instance_id)
+        if attacker_id not in (view.unit_instance_id, attacking_unit.unit_instance_id):
+            raise GameLifecycleError("Oath of Moment attacking component does not own this model.")
+    else:
+        (component,) = view.components
+        attacking_unit = component.unit
     army = space_marines_army_for_player(context.state, player_id=owner_id)
     if army is None:
         return 0
@@ -364,23 +374,6 @@ def space_marines_army_for_player(
     if any(_unit_has_faction_keyword(unit, ADEPTUS_ASTARTES_KEYWORD) for unit in army.units):
         return army
     return None
-
-
-def _unit_owner_and_instance_by_id(
-    state: object,
-    *,
-    unit_instance_id: str,
-) -> tuple[str | None, UnitInstance | None]:
-    from warhammer40k_core.engine.game_state import GameState
-
-    if type(state) is not GameState:
-        raise GameLifecycleError("Oath of Moment unit lookup requires GameState.")
-    requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
-    for army in state.army_definitions:
-        for unit in army.units:
-            if unit.unit_instance_id == requested_unit_id:
-                return army.player_id, unit
-    return None, None
 
 
 def _unit_has_faction_keyword(unit: UnitInstance, keyword: str) -> bool:
