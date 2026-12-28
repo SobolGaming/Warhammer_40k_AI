@@ -1,0 +1,12 @@
+{
+  "archived": [
+    "roadmap_v1"
+  ],
+  "current": "roadmap_r41",
+  "development_policy": "The historical #900 and #898 sequence is superseded. Development may proceed while main CI is pending. All applicable review, qualification and merge requirements remain in force.",
+  "index": "roadmap_r41/README.md",
+  "order": "roadmap_r41/packages.json",
+  "policy": "R4.1 supersedes previous scheduling. Retain the 74 original ranks and identifiers for traceability.",
+  "schema": "december-v1008-current-schedule-v1",
+  "status": "roadmap_r41/status.json"
+}

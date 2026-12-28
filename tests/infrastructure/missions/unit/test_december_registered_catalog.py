@@ -94,14 +94,81 @@ def test_december_closed_source_and_scoring() -> None:
     )
     for source in reviewed:
         assert replace(source, factions=primary.factions) == primary
+    # Additional native-faction price rows from the December v1.7 MFM.
+    # Keep the existing control union exact, including earlier named exceptions.
+    raw = (Path(__file__).parents[3] / "data/december-price-origins.json").read_bytes()
+    assert (
+        hashlib.sha256(raw).hexdigest()
+        == "f48e890b2ab7af84dcce6aa91fe1f9778f175959c4f3e91dbec6c59e899551f4"
+    )
+    origins = json.loads(raw)
+    assert origins["version"] == supplemental.source_version
+    additions = {row[0]: row[1] for row in origins["rows"].values()}
+    assert len(additions) == len(origins["rows"]) == 596
+    assert len(origins["individually_reviewed"]) == 211
+    assert not set(origins["individually_reviewed"]).intersection(origins["rows"])
+    principal = origins["individually_reviewed"] | origins["rows"]
+    assert len({row[0] for row in principal.values()}) == 807
+    assert set(origins["pages"]) == {
+        "https://mfm.warhammer-community.com/en/" + sid.split(":")[2]
+        for sid, _, _ in principal.values()
+    }
+    root = Path(__file__).parents[4] / "data/source_audits/december_v1008"
+    routes = json.loads((root / "routes.json").read_bytes())
+    schedule = json.loads((root / "roadmap_r41/packages.json").read_bytes())
+    assert {k for k, group in schedule["sheets"].items() if group[1] == "P01"} == (
+        set(principal) | set(origins["linked_only"])
+    )
+    # The pilot disembarks from Canis Rex without a separate roster charge.
+    pilot = "imperial-knights/units/sir-hekhtur"
+    carrier = "imperial-knights/units/canis-rex"
+    assert origins["linked_only"] == {
+        pilot: [carrier, routes[pilot]["raw_main_sha256"], routes[carrier]["raw_main_sha256"]]
+    }
+    knights = supplemental.faction_by_id("imperial-knights")
+    assert not any(unit.unit_id == "sir-hekhtur" for unit in knights.units)
+    available = {
+        unit.source_id: unit
+        for bundle in (primary, supplemental)
+        for group in bundle.factions
+        for unit in group.units
+        if unit.source_id.startswith(group.source_id + ":unit:")
+    }
+    for route, (source_id, expected_hash, card) in principal.items():
+        assert routes[route]["raw_main_sha256"] == card
+        payload = json.dumps(
+            available[source_id].to_payload(),
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        assert hashlib.sha256(payload.encode()).hexdigest() == expected_hash
+    seen: set[str] = set()
     assert {f.faction_id for f in supplemental.factions} == {
         f.faction_id for source in reviewed for f in source.factions
-    }
+    } | {sid.split(":")[2] for sid in additions}
     for faction in supplemental.factions:
         originals = [
             f for source in reviewed for f in source.factions if f.faction_id == faction.faction_id
         ]
-        assert faction.raw_name == originals[0].raw_name
+        if originals:
+            assert faction.raw_name == originals[0].raw_name
+        else:
+            assert (
+                faction.raw_name
+                == {
+                    "adepta-sororitas": "Adepta Sororitas",
+                    "death-guard": "Death Guard",
+                    "deathwatch": "Deathwatch",
+                    "imperial-agents": "Imperial Agents",
+                    "imperial-knights": "Imperial Knights",
+                }[faction.faction_id]
+            )
+            assert faction.url_path == "/en/" + faction.faction_id
+            assert (
+                faction.source_id
+                == f"{supplemental.source_package_id}:faction:{faction.faction_id}"
+            )
         for original in originals:
             assert (original.source_id, original.url_path) == (faction.source_id, faction.url_path)
             if original.raw_name != faction.raw_name:
@@ -155,9 +222,66 @@ def test_december_closed_source_and_scoring() -> None:
                 "28fb9227fbbecd872f0cb87208f49a0b32da40ab970ba7a7fbf1e7389b19cc33"
             )
             expected_units.add(firebrand)
+        if faction.faction_id == "space-wolves":
+            # December MFM v1.7, source page pinned in weapon-grant-stock-v1008.json.
+            (logan,) = (u for u in faction.units if u.unit_id == "logan-grimnar")
+            (bracket,) = logan.cost_brackets
+            (cost,) = bracket.rows
+            assert (cost.model_count, cost.points) == (1, 170)
+            assert logan.leader_allowance is not None
+            assert logan.leader_allowance.allowed_bodyguard_unit_ids == (
+                "terminator-assault-squad",
+                "terminator-squad",
+                "wolf-guard-terminators",
+            )
+            record = json.dumps(
+                logan.to_payload(), ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            )
+            assert hashlib.sha256(record.encode()).hexdigest() == (
+                "a5f8a3b8ba6f54bb5bd0cd3787e78aaee36bdd184f8efcef08baab30c764163e"
+            )
+            expected_units.add(logan)
+        expected_detachments = {d for f in originals for d in f.detachments}
+        if faction.faction_id == "space-marines":
+            (captain,) = (u for u in faction.units if u.unit_id == "captain-in-phobos-armour")
+            (bracket,) = captain.cost_brackets
+            (cost,) = bracket.rows
+            assert (cost.model_count, cost.points) == (1, 75)
+            assert captain.leader_allowance is not None
+            assert len(captain.leader_allowance.allowed_bodyguard_unit_ids) == 7
+            record = json.dumps(
+                captain.to_payload(), ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            )
+            assert hashlib.sha256(record.encode()).hexdigest() == (
+                "b13a127f3805dbe9de0b6ce377bd645cc40fd0e2cbd2fd4089246bae52c955e0"
+            )
+            (shock,) = (d for d in faction.detachments if d.detachment_id == "phobos-shock-force")
+            assert shock.detachment_point_cost == 1
+            assert shock.force_disposition_ids == ("disruption",)
+            assert not shock.enhancements
+            entry = json.dumps(
+                shock.to_payload(), ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            )
+            assert hashlib.sha256(entry.encode()).hexdigest() == (
+                "ea4b60553f91068368a780cbfaa4698bf377d64105661579669b48587bbd2d00"
+            )
+            expected_units.add(captain)
+            expected_detachments.add(shock)
+        for unit in faction.units:
+            if unit.source_id in additions:
+                assert unit not in expected_units
+                assert unit.source_id not in seen
+                assert unit.source_id.startswith(faction.source_id + ":unit:")
+                encoded = json.dumps(
+                    unit.to_payload(), ensure_ascii=False, sort_keys=True, separators=(",", ":")
+                ).encode()
+                assert hashlib.sha256(encoded).hexdigest() == additions[unit.source_id]
+                seen.add(unit.source_id)
+                expected_units.add(unit)
         assert set(faction.units) == expected_units
-        assert set(faction.detachments) == {d for f in originals for d in f.detachments}
+        assert set(faction.detachments) == expected_detachments
 
+    assert seen == set(additions)
     package = prices.faction_package()
     assert len(package.source_evidence_catalog.records) == 112
     assert (

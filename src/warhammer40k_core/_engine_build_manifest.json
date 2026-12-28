@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:8d2b570e9367f25c4eadc7d6ae2a27603bacc2787dbb5197432ae44c9c8d6483",
-  "fingerprint": "8d2b570e9367f25c4eadc7d6ae2a27603bacc2787dbb5197432ae44c9c8d6483",
-  "resource_count": 3622,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:69a1b9303dfa7c2e335b3bc71a5a1f63accef8d8715766433762dcc81c7a1d5c",
+  "fingerprint": "69a1b9303dfa7c2e335b3bc71a5a1f63accef8d8715766433762dcc81c7a1d5c",
+  "resource_count": 3623,
   "resources": [
     {
       "byte_length": 113,
@@ -1075,9 +1075,9 @@
       "sha256": "26a2ddac07ea27440a53625747a875e7a04e43813c844e44d32545e34957ae88"
     },
     {
-      "byte_length": 41644,
+      "byte_length": 42526,
       "path": "warhammer40k_core/engine/army_points.py",
-      "sha256": "9db51bd624a218096007dfa1424b548b529c831771c6cd588aa3a931fc35a665"
+      "sha256": "18a827ad2f6731a7abe43b3e38ab93ee3a38649f29eeff83c799cb5857122de0"
     },
     {
       "byte_length": 7270,
@@ -16665,9 +16665,14 @@
       "sha256": "8b185e4f233c17853ab85a865c10f72e397b664540467b6e4218da9b6249823d"
     },
     {
-      "byte_length": 101727,
+      "byte_length": 5240,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/mfm-price-exclusions.json",
+      "sha256": "4cec03235e3c76d62dd1e0163a1ad8050af3d75fc70769ae31f51af4d837e76a"
+    },
+    {
+      "byte_length": 989972,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/mfm-stock-prices.json",
-      "sha256": "9b82a4212aa576c7a579a19cfbfec86d090810c060c0aff40fe4f809eff87130"
+      "sha256": "d2a8e52401fc04962a4a03c3eb3b1657a3e577ebd85c7478809b4c19ef11de95"
     },
     {
       "byte_length": 282816,
@@ -17755,9 +17760,9 @@
       "sha256": "e2952240e5b8889844fb18409f2b9e75a37d95e5ca206ed96423e85e92cc6362"
     },
     {
-      "byte_length": 8870,
+      "byte_length": 11019,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py",
-      "sha256": "206e73085ed4bce8fdcb261dcb3e628ab7653e5d9caf097d1f1839722003958f"
+      "sha256": "b95df30fbbb9da98c5485353358493147d289b67c0b3875e47aae027d9669049"
     },
     {
       "byte_length": 4509,

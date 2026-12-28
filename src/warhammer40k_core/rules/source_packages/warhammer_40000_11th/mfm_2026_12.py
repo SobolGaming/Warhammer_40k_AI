@@ -36,7 +36,8 @@ _ROSTER_DIGESTS = {
     "army-list-monster-mash": "644ebd1c6df29f1d8442a850f7b653f5e9a0a02599932cce74077d08497cafb7",
 }
 _DIGESTS = {
-    "mfm-stock-prices": "9b82a4212aa576c7a579a19cfbfec86d090810c060c0aff40fe4f809eff87130",
+    "mfm-price-exclusions": "4cec03235e3c76d62dd1e0163a1ad8050af3d75fc70769ae31f51af4d837e76a",
+    "mfm-stock-prices": "d2a8e52401fc04962a4a03c3eb3b1657a3e577ebd85c7478809b4c19ef11de95",
     "we-cult": "c85a0abf6fb8d6880809062476bf532a45c8fbf4bd681cd77ee2469e280068ab",
     "we-vehicles": "8681231d0f5be43b5dda6d6d8f43a48474d774bc879a0551907c3d42969ba31a",
     "observations": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679",
@@ -209,3 +210,43 @@ def roster_bytes(name: str) -> bytes:
     if hashlib.sha256(raw).hexdigest() != _ROSTER_DIGESTS[key]:
         raise SourcePackageArtifactError("December player list drift.")
     return raw
+
+
+@cache
+def _price_exclusions() -> tuple[frozenset[str], frozenset[tuple[str, str]]]:
+    """Explicit December price sections and overrides missing from the primary grids."""
+    data: dict[str, list[list[str]]] = json.loads(_read("mfm-price-exclusions"))
+    if type(data) is not dict or set(data) != {"records", "detachments"}:
+        raise SourcePackageArtifactError("Invalid December price exclusions.")
+    registered = {
+        unit.source_id: faction.source_id
+        for faction in _stock_prices().factions
+        for unit in faction.units
+    }
+    records: set[str] = set()
+    overrides: set[tuple[str, str]] = set()
+    for key, marker in (("records", ":unit:"), ("detachments", ":detachment:")):
+        if type(data[key]) is not list or not data[key]:
+            raise SourcePackageArtifactError("Missing December price exclusions.")
+        for row in data[key]:
+            if type(row) is not list or len(row) != 2 or not all(type(item) is str for item in row):
+                raise SourcePackageArtifactError("Invalid December price exclusion row.")
+            primary, other = row
+            if primary not in registered or not other.startswith(registered[primary] + marker):
+                raise SourcePackageArtifactError("December price exclusion source mismatch.")
+            if key == "records":
+                records.add(other)
+            else:
+                overrides.add((primary, other.rsplit(":", 1)[1]))
+    if len(records) != len(data["records"]) or len(overrides) != len(data["detachments"]):
+        raise SourcePackageArtifactError("Duplicate December price exclusion.")
+    return frozenset(records), frozenset(overrides)
+
+
+def requires_explicit_price_record(faction_source_id: str, record_id: str) -> bool:
+    return f"{faction_source_id}:unit:{record_id}" in _price_exclusions()[0]
+
+
+def requires_detachment_price(unit_source_id: str, detachment_ids: tuple[str, ...]) -> bool:
+    overrides = _price_exclusions()[1]
+    return any((unit_source_id, choice) in overrides for choice in detachment_ids)
