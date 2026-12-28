@@ -91,6 +91,116 @@
         }
       }
     },
+    "docs/performance/ap-reroll-b371abbc-external-contract.sha256": {
+      "after_sha256": "04929aead867b3d7f7598947424cd752a6e6607285929d582985c3ed059d7faf",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "04929aead867b3d7f7598947424cd752a6e6607285929d582985c3ed059d7faf",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ap-reroll-b371abbc-dice.json": {
+      "after_sha256": "212236e21fac37b18391628a4da3b9bd3f1125e7371439294c6184bdca262dd2",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "212236e21fac37b18391628a4da3b9bd3f1125e7371439294c6184bdca262dd2",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ap-reroll-b371abbc-dice_sustained.json": {
+      "after_sha256": "eb4ca0aa50ade23dd1795e019e87beb41eab2aa5df2f00a26dc8860a9a4a50c7",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "eb4ca0aa50ade23dd1795e019e87beb41eab2aa5df2f00a26dc8860a9a4a50c7",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ap-reroll-b371abbc-external_contract_source_reuse.json": {
+      "after_sha256": "56a72b379613e8752f08049ed9c2b75aaad8fd2619b97a2f19c3c71c1ed3ce14",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "56a72b379613e8752f08049ed9c2b75aaad8fd2619b97a2f19c3c71c1ed3ce14",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ap-reroll-b371abbc-fight.json": {
+      "after_sha256": "8d8771ccf3a739f34f9f74c7832b59aa7a08163662fa15c6c40d0e331591bffc",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "8d8771ccf3a739f34f9f74c7832b59aa7a08163662fa15c6c40d0e331591bffc",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ap-reroll-b371abbc-movement.json": {
+      "after_sha256": "c30d5c221da0c31f6b7723a04ae2c6a80798f2e28907d7ebfeb2efbcfae49b3e",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "c30d5c221da0c31f6b7723a04ae2c6a80798f2e28907d7ebfeb2efbcfae49b3e",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ap-reroll-b371abbc-reconstruction.json": {
+      "after_sha256": "47c83ce14deb3b5aeaa13858ce216dac7d8e3204734afa4f3829e0f72ab74a77",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "47c83ce14deb3b5aeaa13858ce216dac7d8e3204734afa4f3829e0f72ab74a77",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ap-reroll-b371abbc-setup.json": {
+      "after_sha256": "430487cebd4374426eaa9f257599098eeb663fb30103242bf148531ae397cad2",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "430487cebd4374426eaa9f257599098eeb663fb30103242bf148531ae397cad2",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ap-reroll-b371abbc-shock_reconstruction.json": {
+      "after_sha256": "3b2c794b31b065c9a60e35b2939ee9be35845016ee73c37848f7ef828141ed69",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "3b2c794b31b065c9a60e35b2939ee9be35845016ee73c37848f7ef828141ed69",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ap-reroll-b371abbc-strength.json": {
+      "after_sha256": "aa4dfcb865dc6d00d3b025a29615ad1abcd28f1250620dacb758634ed950681e",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "aa4dfcb865dc6d00d3b025a29615ad1abcd28f1250620dacb758634ed950681e",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ap-reroll-b371abbc-visibility.json": {
+      "after_sha256": "7d3905552b0bc16b9ceb9e9d6656588b71058667e1e2659f9f64cbd1ce770435",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "7d3905552b0bc16b9ceb9e9d6656588b71058667e1e2659f9f64cbd1ce770435",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "2844749cfefe8355369e337bdd2978449e80c292b476a2e5c2c5f1f6d4ce03ca",
       "before_sha256": "ecae74f0de56caacd79e52b533bc058f1b9fe8c9dabe1a1256eb016df14c9469",
@@ -1167,16 +1277,16 @@
     }
   },
   "comparisons": {
-    "dice": "pending/dice",
-    "dice_sustained": "pending/dice_sustained",
-    "external_contract_source_reuse": "pending/external_contract_source_reuse",
-    "fight": "pending/fight",
-    "movement": "pending/movement",
-    "reconstruction": "pending/reconstruction",
-    "setup": "pending/setup",
-    "shock_reconstruction": "pending/shock_reconstruction",
-    "strength": "pending/strength",
-    "visibility": "pending/visibility"
+    "dice": "docs/performance/current/ap-reroll-b371abbc-dice.json",
+    "dice_sustained": "docs/performance/current/ap-reroll-b371abbc-dice_sustained.json",
+    "external_contract_source_reuse": "docs/performance/current/ap-reroll-b371abbc-external_contract_source_reuse.json",
+    "fight": "docs/performance/current/ap-reroll-b371abbc-fight.json",
+    "movement": "docs/performance/current/ap-reroll-b371abbc-movement.json",
+    "reconstruction": "docs/performance/current/ap-reroll-b371abbc-reconstruction.json",
+    "setup": "docs/performance/current/ap-reroll-b371abbc-setup.json",
+    "shock_reconstruction": "docs/performance/current/ap-reroll-b371abbc-shock_reconstruction.json",
+    "strength": "docs/performance/current/ap-reroll-b371abbc-strength.json",
+    "visibility": "docs/performance/current/ap-reroll-b371abbc-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
@@ -1274,6 +1384,94 @@
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
+    },
+    "docs/performance/ap-reroll-b371abbc-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+      "selected_families": [],
+      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
+      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
+    },
+    "docs/performance/current/ap-reroll-b371abbc-dice.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/ap-reroll-b371abbc-dice_sustained.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice_sustained evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/ap-reroll-b371abbc-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/ap-reroll-b371abbc-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/ap-reroll-b371abbc-movement.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched movement evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/ap-reroll-b371abbc-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/ap-reroll-b371abbc-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/ap-reroll-b371abbc-shock_reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched shock_reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/ap-reroll-b371abbc-strength.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched strength evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/ap-reroll-b371abbc-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched visibility evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
