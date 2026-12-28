@@ -31,6 +31,16 @@
         }
       }
     },
+    "docs/performance/current/tacoma-d9aabc4b-external_contract_source_reuse.json": {
+      "after_sha256": "d37306cf0f57fef18e112cbb43ecb2b2892ae7df1241f67213948da573dbab2b",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "d37306cf0f57fef18e112cbb43ecb2b2892ae7df1241f67213948da573dbab2b",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "ecae74f0de56caacd79e52b533bc058f1b9fe8c9dabe1a1256eb016df14c9469",
       "before_sha256": "1bd264d95b01ef4f9afadae765d869e8da2610b7ac266c70f78a2571df0e17ba",
@@ -38,6 +48,16 @@
         "@document": {
           "after": "ecae74f0de56caacd79e52b533bc058f1b9fe8c9dabe1a1256eb016df14c9469",
           "before": "1bd264d95b01ef4f9afadae765d869e8da2610b7ac266c70f78a2571df0e17ba"
+        }
+      }
+    },
+    "docs/performance/tacoma-d9aabc4b-external-contract.sha256": {
+      "after_sha256": "e1e92bbc4a9bc1b17452c0563465e506f2443a2ba8c8194d05a1dfcffa790645",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "e1e92bbc4a9bc1b17452c0563465e506f2443a2ba8c8194d05a1dfcffa790645",
+          "before": null
         }
       }
     },
@@ -155,7 +175,7 @@
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "pending/external_contract_source_reuse"
+    "external_contract_source_reuse": "docs/performance/current/tacoma-d9aabc4b-external_contract_source_reuse.json"
   },
   "full_game": null,
   "milestone": "ordinary",
@@ -186,6 +206,14 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "docs/performance/current/tacoma-d9aabc4b-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
       "operations": [
@@ -202,6 +230,14 @@
       ],
       "source_obligation": null,
       "unchanged_work": null
+    },
+    "docs/performance/tacoma-d9aabc4b-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+      "selected_families": [],
+      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
+      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
     },
     "scripts/build_external_contract.py": {
       "category": "cache_policy",
