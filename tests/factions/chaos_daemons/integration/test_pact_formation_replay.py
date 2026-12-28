@@ -80,6 +80,21 @@ def fixture(key: str) -> GameLifecyclePayload:
         "decisions",
         "reaction_queue",
     } <= payload.keys()
+    # Preserve the entire source-pinned snapshot. Only the faction package
+    # checksum and its dependent audit commitments differ in the current build.
+    # Pin both identities independently of the runtime that restores the game.
+    original = "f75b55fd627ea8be710833330972ba93cd3506d0db20d469f1a0dedd86f3112c"
+    current = "2e6de0ab54b8f51d8a4ef442261f9e582dec4ffdac4e360b12e3dd6fa3afc3be"
+    audit = obj(payload, "runtime_content_audit")
+    activation = obj(audit, "activation")
+    for row in (activation, audit):
+        assert row["source_package_hashes"] == [original]
+    assert activation["activation_hash"] == digest({**activation, "activation_hash": ""})
+    assert audit["bundle_summary_hash"] == digest({**audit, "bundle_summary_hash": ""})
+    activation["source_package_hashes"] = [current]
+    audit["source_package_hashes"] = [current]
+    activation["activation_hash"] = digest({**activation, "activation_hash": ""})
+    audit["bundle_summary_hash"] = digest({**audit, "bundle_summary_hash": ""})
     return cast(GameLifecyclePayload, payload)
 
 

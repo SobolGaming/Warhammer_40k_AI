@@ -724,15 +724,43 @@ def _pink_volleys(*, prior_scoring: bool) -> None:
         }
 
         if prior_scoring:
-            assert shooter == "harp"
-            assert [payload_object(r["roll"])["current_total"] for r in rolls] == [3, 2, 6]
-            assert len(created) == 2
-            assert len(live) == 9
+            if shooter == "harp":
+                # The corrected mandatory reroll offer enters the roll history even
+                # on decline. All four saves succeed before Be'lakor shoots.
+                assert begin(session).decision_type == "select_shooting_unit"
+                assert any(
+                    payload_object(event.payload)["result_id"] == "harp-skip-0"
+                    for event in events(life, "stratagem_window_declined")
+                )
+                saves = [
+                    payload_object(event.payload)
+                    for event in events(life, "dice_rolled")
+                    if payload_object(payload_object(event.payload)["spec"])["roll_type"]
+                    == "attack_sequence.save.invulnerable"
+                ]
+                assert [save["total"] for save in saves] == [4, 5, 5, 4]
+                assert not rolls
+                assert not created
+                assert {m.model_instance_id for m in live} == set(target.own_model_ids())
+                assert not events(life, "catalog_models_materialized")
+                exact_restore(life)
+                continue
+            assert shooter == "belakor"
+            assert [payload_object(r["roll"])["current_total"] for r in rolls] == [4, 3, 4, 6]
+            assert len(created) == 6
+            assert len(live) == 12
             assert set(created) <= {m.model_instance_id for m in live}
             assert not events(life, "catalog_unit_datasheet_replaced")
-            (birth,) = events(life, "catalog_models_materialized")
+            births = events(life, "catalog_models_materialized")
             records = life.decision_controller.event_log.records
-            assert records.index(birth) > early_index
+            assert len(births) == 3
+            assert all(records.index(birth) > early_index for birth in births)
+            for pair, event in enumerate(births):
+                assert (
+                    payload_object(event.payload)["model_instance_ids"]
+                    == created[2 * pair : 2 * pair + 2]
+                )
+            birth = births[0]
             from warhammer40k_core.engine.objective_control_replacement_history import (
                 boundary_roster,
             )
