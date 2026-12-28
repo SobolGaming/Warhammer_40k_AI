@@ -64,6 +64,7 @@ def candidate_runtime_content(
     from . import (
         advance_v1008,
         attack_ones_v1008,
+        command_targets_v1008,
         reactive_move_v1008,
         sticky_v1008,
         weapon_grants_v1008,
@@ -79,6 +80,7 @@ def candidate_runtime_content(
         *contributions_for_catalog(catalog, selected_detachment_ids),
         *advance_v1008.contributions_for_catalog(catalog, selected_detachment_ids),
         *attack_ones_v1008.contributions_for_catalog(catalog, selected_detachment_ids),
+        *command_targets_v1008.contributions_for_catalog(catalog, selected_detachment_ids),
         *reactive_move_v1008.contributions_for_catalog(catalog, selected_detachment_ids),
         *weapon_grants_v1008.contributions_for_catalog(catalog, selected_detachment_ids),
         *sticky_v1008.contributions_for_catalog(catalog, selected_detachment_ids),

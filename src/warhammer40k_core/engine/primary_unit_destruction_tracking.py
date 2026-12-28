@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.descriptor_hash import canonical_payload_sha256
@@ -497,8 +498,8 @@ def record_primary_unit_destruction_for_logical_completion(
     source_departures = (
         ()
         if unattributed_cause is PrimaryUnattributedDestructionCause.RESERVE_DEADLINE
-        else _unconsumed_destroyed_departures_for_components(
-            state=state,
+        else unconsumed_destroyed_departures_for_components(
+            departures=state.primary_battlefield_departure_states,
             component_unit_instance_ids=component_ids,
             starting_model_instance_ids=starting_model_ids,
             used_departure_ids=used_departure_ids,
@@ -661,20 +662,25 @@ def _scoring_identity_for_component(
     )
 
 
-def _unconsumed_destroyed_departures_for_components(
+def unconsumed_destroyed_departures_for_components(
     *,
-    state: GameState,
+    departures: Sequence[PrimaryBattlefieldDepartureState],
     component_unit_instance_ids: tuple[str, ...],
     starting_model_instance_ids: tuple[str, ...],
     used_departure_ids: set[str],
 ) -> tuple[PrimaryBattlefieldDepartureState, ...]:
+    """Select logical destruction links for both live scoring and restore.
+
+    Later additions have their own physical departure evidence. Only losses
+    intersecting the starting membership count toward unit destruction (19.02).
+    """
     requested_components = set(component_unit_instance_ids)
     requested_starting_models = set(starting_model_instance_ids)
     return tuple(
         sorted(
             (
                 departure
-                for departure in state.primary_battlefield_departure_states
+                for departure in departures
                 if departure.removal_kind is BattlefieldRemovalKind.DESTROYED
                 and departure.departure_id not in used_departure_ids
                 and set(departure.affected_component_unit_instance_ids) <= requested_components
@@ -873,6 +879,7 @@ __all__ = (
     "record_primary_destroyed_model_departures",
     "record_primary_unit_destructions_for_destroyed_models",
     "record_primary_unit_destructions_for_end_turn_cleanup",
+    "unconsumed_destroyed_departures_for_components",
     "validate_primary_unit_destruction_source_witness_identity",
     "validate_primary_unit_destruction_states",
 )

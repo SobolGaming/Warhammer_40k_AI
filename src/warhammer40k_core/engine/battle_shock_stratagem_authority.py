@@ -145,12 +145,12 @@ def _generic_effect_payloads(
     ).effect_payloads
 
 
-def historical_stratagem_generic_rule_execution_result(
+def historical_stratagem_rule_context(
     *,
     state: GameState,
     history: StratagemUseHistoryAuthority | FiniteStratagemUseHistoryAuthority,
-) -> RuleExecutionResult:
-    """Re-execute one authenticated loaded generic Stratagem in producer mode."""
+) -> RuleExecutionContext:
+    """Build an authenticated replay context without recording a second effect."""
 
     use = history.use_record
     context = _history_context(history)
@@ -168,30 +168,40 @@ def historical_stratagem_generic_rule_execution_result(
             "stratagem_context": validate_json_value(context.to_payload()),
         }
     )
-    result = execute_rule_ir(
-        rule_ir=scoped_rule_ir_from_execution_payload(definition.effect_payload),
-        context=RuleExecutionContext(
-            game_id=context.game_id,
-            player_id=context.player_id,
-            battle_round=context.battle_round,
-            phase=context.phase,
-            active_player_id=context.active_player_id,
-            timing_window_id=context.timing_window_id,
-            source_unit_instance_id=(
-                use.targeted_unit_instance_ids[0]
-                if len(use.targeted_unit_instance_ids) == 1
-                else None
-            ),
-            target_unit_instance_ids=generic_rule_ir_execution_target_unit_ids(
-                state=state,
-                use_record=use,
-            ),
-            target_player_id=(_history_target_binding(history).target_player_id),
-            trigger_payload=validate_json_value(trigger_payload),
-            state=state,
-            event_log=None,
-            record_persisting_effects=False,
+    return RuleExecutionContext(
+        game_id=context.game_id,
+        player_id=context.player_id,
+        battle_round=context.battle_round,
+        phase=context.phase,
+        active_player_id=context.active_player_id,
+        timing_window_id=context.timing_window_id,
+        source_unit_instance_id=(
+            use.targeted_unit_instance_ids[0] if len(use.targeted_unit_instance_ids) == 1 else None
         ),
+        target_unit_instance_ids=generic_rule_ir_execution_target_unit_ids(
+            state=state,
+            use_record=use,
+        ),
+        target_player_id=(_history_target_binding(history).target_player_id),
+        trigger_payload=validate_json_value(trigger_payload),
+        state=state,
+        event_log=None,
+        record_persisting_effects=False,
+    )
+
+
+def historical_stratagem_generic_rule_execution_result(
+    *,
+    state: GameState,
+    history: StratagemUseHistoryAuthority | FiniteStratagemUseHistoryAuthority,
+) -> RuleExecutionResult:
+    """Re-execute one authenticated loaded generic Stratagem in producer mode."""
+
+    result = execute_rule_ir(
+        rule_ir=scoped_rule_ir_from_execution_payload(
+            history.catalog_record.definition.effect_payload
+        ),
+        context=historical_stratagem_rule_context(state=state, history=history),
     )
     if result.status is not RuleExecutionStatus.APPLIED:
         raise GameLifecycleError("Stratagem Battle-shock RuleIR no longer applies.")
@@ -323,5 +333,6 @@ def _object(value: JsonValue, context: str) -> dict[str, JsonValue]:
 __all__ = (
     "StratagemBattleShockSourceAuthority",
     "historical_stratagem_generic_rule_execution_result",
+    "historical_stratagem_rule_context",
     "validate_stratagem_battle_shock_source_authority",
 )

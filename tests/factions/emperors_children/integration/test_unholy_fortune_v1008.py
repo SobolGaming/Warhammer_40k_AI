@@ -229,3 +229,65 @@ def test_battle_shock_blocks_the_pledge_for_a_living_bearers_unit() -> None:
         session.replay_artifact(artifact_id="ec-fortune-shocked")
     ).run()
     assert replay.reproduced_exactly, replay.diagnostics
+
+
+def test_declining_one_bodyguard_hit_preserves_the_pledge_for_the_next_hit() -> None:
+    from copy import deepcopy
+
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+
+    session = _shooting(shocked=False)
+    assert begin(session).decision_type == "select_shooting_unit"
+    shooter = _fire(session, GROUP, PRINCE, "000004088:sonic-blaster:standard")
+    first = begin(session)
+    assert first.decision_type == "select_dice_result_override"
+    assert first.actor_id == "player-a"
+    left = payload_object(first.payload)
+    assert (left["roll_type"], left["model_id"], left["unit_id"]) == ("hit", shooter, GROUP)
+    native_choice(session, option_id="decline")
+    second = begin(session)
+    assert second.decision_type == first.decision_type
+    assert second.request_id != first.request_id
+    right = payload_object(second.payload)
+    assert right["roll_id"] != left["roll_id"]
+    assert right["enhancement_override"] == left["enhancement_override"]
+    (declined,) = events(session, "dice_result_override_declined")
+    assert declined["request_id"] == first.request_id
+    assert declined["roll_id"] == left["roll_id"]
+    assert not events(session, "dice_result_overridden")
+
+    saved = session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(saved)
+    assert session.to_persistence_payload() == saved
+    assert begin(session) == second
+    _use(session, turn="player-a", die="hit", model=shooter)
+    (spent,) = events(session, "dice_result_overridden")
+    assert spent["request_id"] == second.request_id
+    assert spent["roll_id"] == right["roll_id"]
+    assert begin(session).decision_type == "select_catalog_post_shoot_hit_target_effect"
+    assert [
+        record.result.selected_option_id
+        for record in session.lifecycle.decision_controller.records
+        if record.request.decision_type == first.decision_type
+    ] == ["decline", "use"]
+
+    original = session.lifecycle.to_payload()
+    assert GameLifecycle.from_payload(original).to_payload() == original
+    changed = deepcopy(original)
+    (row,) = [
+        e["payload"]
+        for e in changed["decisions"]["event_log"]
+        if e["event_type"] == "dice_result_override_declined"
+    ]
+    assert isinstance(row, dict)
+    row["roll_id"] = right["roll_id"]
+    with pytest.raises(GameLifecycleError, match="override event order drifted"):
+        GameLifecycle.from_payload(changed)
+    assert session.lifecycle.to_payload() == original
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="decline-then-pledge")
+    ).run()
+    assert replay.reproduced_exactly, replay.diagnostics
+    final = session.to_persistence_payload()
+    assert isinstance(final, dict)
+    assert replay.final_event_log_hash == final["event_log_hash"]

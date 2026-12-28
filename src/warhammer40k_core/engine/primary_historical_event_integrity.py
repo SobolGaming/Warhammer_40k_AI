@@ -40,6 +40,9 @@ from warhammer40k_core.engine.primary_historical_events import (
 from warhammer40k_core.engine.primary_turn_start_event_integrity import (
     validate_turn_start_recorded_events,
 )
+from warhammer40k_core.engine.primary_unit_destruction_tracking import (
+    unconsumed_destroyed_departures_for_components,
+)
 from warhammer40k_core.engine.rules_unit_starting_inventory import starting_rules_unit_inventory
 from warhammer40k_core.engine.scoring import PrimaryUnitDestructionState
 from warhammer40k_core.engine.transports import (
@@ -1216,12 +1219,13 @@ def _validate_no_omitted_event_backed_departures(
     }
     expected_ids = {
         departure.departure_id
-        for departure in all_departures
-        if departure.removal_kind is BattlefieldRemovalKind.DESTROYED
-        and set(departure.affected_component_unit_instance_ids)
-        <= set(identity.component_unit_instance_ids)
-        and departure.departure_id not in prior_consumed_ids
-        and (event_id := _event_id_from_departure_source(departure)) is not None
+        for departure in unconsumed_destroyed_departures_for_components(
+            departures=all_departures,
+            component_unit_instance_ids=identity.component_unit_instance_ids,
+            starting_model_instance_ids=identity.starting_model_instance_ids,
+            used_departure_ids=prior_consumed_ids,
+        )
+        if (event_id := _event_id_from_departure_source(departure)) is not None
         and event_id in event_index_by_id
         and event_index_by_id[event_id] <= final_index
     }

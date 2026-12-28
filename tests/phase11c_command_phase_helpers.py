@@ -322,7 +322,23 @@ def destroy_models_with_recorded_mortal_wounds(
     from warhammer40k_core.engine.primary_unit_destruction_tracking import (
         record_primary_destroyed_model_departures,
     )
+    from warhammer40k_core.engine.unit_destroyed_hooks import (
+        physical_component_destruction_completion_events_for_phase,
+    )
 
+    # The final board state cannot identify which casualty emptied a component.
+    completions = {
+        event_id
+        for event_id, _ in physical_component_destruction_completion_events_for_phase(
+            state=state, event_log=decisions.event_log, completed_phase=phase
+        )
+    }
+    component_by_model = {
+        model.model_instance_id: unit.unit_instance_id
+        for army in state.army_definitions
+        for unit in army.units
+        for model in unit.own_models
+    }
     for event in decisions.event_log.records[first_event:]:
         if event.event_type != "model_destroyed":
             continue
@@ -335,6 +351,9 @@ def destroy_models_with_recorded_mortal_wounds(
             destroyed_model_instance_ids=(identifier,),
             source_id=f"core-rules:primary-unit-destruction-tracking:{event.event_id}",
             occurrence_id=event.event_id,
+            fully_departed_component_unit_instance_ids=(
+                (component_by_model[identifier],) if event.event_id in completions else ()
+            ),
         ):
             record_primary_battlefield_departure_event(
                 event_log=decisions.event_log, departure=departure
