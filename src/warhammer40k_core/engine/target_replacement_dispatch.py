@@ -125,6 +125,15 @@ def decision_dispatch_handlers(host: GameLifecycle) -> tuple[DecisionDispatchHan
                 "forgone_pool_indices": list(forgone),
             },
         )
+        if forgone:
+            # A destroyed-target reaction can interrupt before the next attack dispatch.
+            from warhammer40k_core.engine.attack_sequence_dispatch import (
+                record_interrupted_attack_progress,
+            )
+
+            record_interrupted_attack_progress(
+                state=state, decisions=host.decision_controller, sequence=updated
+            )
         return host.advance_until_decision_or_terminal()
 
     return (

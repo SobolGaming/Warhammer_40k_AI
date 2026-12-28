@@ -4257,8 +4257,16 @@ The engine emits this request for supported prey/quarry target-selection clauses
 at the final start-battle setup boundary for start-of-battle clauses, at
 battle-round start for round-start clauses, and for supported destroyed-target
 replacement clauses when the active tracked target is destroyed. Adapters answer
-only by selecting one pending option ID; the option ID is exactly the target unit
-instance ID.
+only by selecting one pending option ID; each target option uses its exact unit instance ID.
+
+For a model-owned enemy mark whose rule expressly allows optional replacement,
+the replacement request and each option include `optional_reselection: true`.
+The engine appends `decline_reselection` after the legal unit IDs. That option
+contains `decline_reselection: true` and no target ID. The destruction event and
+expired record IDs remain bound to the request and options. The recorded decline
+leaves the old mark inactive and creates no replacement. Initial choices and
+compulsory replacements contain only target options. Without an eligible enemy,
+the engine issues no replacement request.
 
 The request and option payloads include `submission_kind: "select_tracked_target"`,
 source rule/ability/clause/effect identity, `owner_scope` (`this_model` or

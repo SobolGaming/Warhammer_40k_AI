@@ -24,9 +24,6 @@ from warhammer40k_core.engine.battle_formation_hooks import (
 from warhammer40k_core.engine.battle_shock_historical_authority import (
     HistoricalBattleShockAuthorityContext,
 )
-from warhammer40k_core.engine.command_phase_start_hooks import (
-    CommandPhaseStartHookBinding,
-)
 from warhammer40k_core.engine.command_points import (
     CommandPointGainStatus,
     CommandPointSourceKind,
@@ -101,6 +98,10 @@ from .bondsman import (
     BONDSMAN_APPLIED_STATE_KIND as BONDSMAN_APPLIED_STATE_KIND,
 )
 from .bondsman import (
+    BONDSMAN_COMMAND,
+    MENTOR_REROLL,
+)
+from .bondsman import (
     BONDSMAN_DONE_EVENT as BONDSMAN_DONE_EVENT,
 )
 from .bondsman import (
@@ -132,9 +133,6 @@ from .bondsman import (
 )
 from .bondsman import (
     bondsman_request as bondsman_request,
-)
-from .bondsman import (
-    bondsman_sequencing_candidates,
 )
 from .bondsman import (
     model_is_affected_by_bondsman as model_is_affected_by_bondsman,
@@ -262,15 +260,8 @@ def runtime_contribution() -> RuntimeContentContribution:
                 result_handler=apply_code_chivalric_oath_result,
             ),
         ),
-        command_phase_start_hook_bindings=(
-            CommandPhaseStartHookBinding(
-                hook_id=BONDSMAN_HOOK_ID,
-                source_id=BONDSMAN_SOURCE_RULE_ID,
-                request_handler=bondsman_request,
-                candidate_handler=bondsman_sequencing_candidates,
-                result_handler=apply_bondsman_result,
-            ),
-        ),
+        command_phase_start_hook_bindings=(BONDSMAN_COMMAND,),
+        attack_reroll_permission_bindings=(MENTOR_REROLL,),
         unit_destroyed_hook_bindings=(
             UnitDestroyedHookBinding(
                 hook_id=UNIT_DESTROYED_HOOK_ID,

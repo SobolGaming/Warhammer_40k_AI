@@ -57667,6 +57667,7 @@
         "tests/factions/leagues_of_votann/unit/test_leagues_of_votann_army_rule.py"
       ],
       "owners": [
+        "test_geomantic_hunters_spends_only_accepted_uses_across_phase_returns",
         "test_prioritised_efficiency_attached_target_and_component_ids"
       ],
       "families": [],
@@ -58863,6 +58864,223 @@
       ],
       "mandatory": true,
       "sensitive": true
+    },
+    "tracked-marks-allocation-attack-sequence-dispatch": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_dispatch.py"
+      ],
+      "owners": [
+        "record_interrupted_attack_progress"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-catalog-tracked-target-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_tracked_target_runtime.py"
+      ],
+      "owners": [
+        "CatalogTrackedTargetRuntime.unit_destroyed_candidates",
+        "_supported_attack_roll_pairs_for_selection_effect",
+        "_tracked_target_start_battle_selection_requests"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-catalog-tracked-target-selection-descriptors": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_tracked_target_selection_descriptors.py"
+      ],
+      "owners": [
+        "tracked_target_selection_descriptor_for_clause"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-fateful-charge-v1008": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/fateful_charge_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "contributions_for_catalog"
+      ],
+      "families": [
+        "native_charge_rerolls",
+        "setup"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-army-rule": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/imperial_knights/army_rule.py"
+      ],
+      "owners": [
+        "@module",
+        "runtime_contribution"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-bondsman": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/imperial_knights/bondsman.py"
+      ],
+      "owners": [
+        "@module",
+        "_bondsman_effect",
+        "_mentor_permission"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-geomantic-hunters": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/leagues_of_votann/geomantic_hunters.py"
+      ],
+      "owners": [
+        "@module",
+        "_select",
+        "_wound"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction",
+        "visibility"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-shooting-unit-selection": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_unit_selection.py"
+      ],
+      "owners": [
+        "_record_shooting_unit_selected_grant_effects"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction",
+        "visibility"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-shooting-unit-selected-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/shooting_unit_selected_hooks.py"
+      ],
+      "owners": [
+        "ShootingUnitSelectedGrant.records_battle_use",
+        "next_shooting_battle_use"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction",
+        "visibility"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-tracked-targets": {
+      "paths": [
+        "src/warhammer40k_core/engine/tracked_targets.py"
+      ],
+      "owners": [
+        "_assert_payload_context_matches",
+        "_declined_record",
+        "apply_select_tracked_target_decision",
+        "invalid_select_tracked_target_status"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-tracked-attack-reroll-source": {
+      "paths": [
+        "src/warhammer40k_core/rules/tracked_attack_reroll_source.py"
+      ],
+      "owners": [
+        "@module",
+        "_attack",
+        "_params",
+        "_quarry_precision",
+        "_selection",
+        "bind_tracked_attack_rerolls"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "tracked-marks-allocation-test-fateful-charge": {
+      "paths": [
+        "tests/factions/aeldari/unit/test_fateful_charge.py"
+      ],
+      "owners": [
+        "@module",
+        "charge_catalog",
+        "test_charge_refuses_wrong_cost_source_and_bearer",
+        "test_charge_requires_selected_detachment_and_charge_roll"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "tracked-marks-allocation-test-tracked-attack-reroll-source": {
+      "paths": [
+        "tests/rules/section04/test_tracked_attack_reroll_source.py"
+      ],
+      "owners": [
+        "@module",
+        "test_optional_reselection_is_bound_to_destroyed_model_mark",
+        "test_start_battle_marks_ignore_non_ir_abilities_on_same_datasheet",
+        "test_tracked_attack_references",
+        "test_unit_quarry_keeps_precision_and_both_attack_kinds"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

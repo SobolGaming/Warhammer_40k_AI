@@ -136,6 +136,21 @@ def test_ineligible_native_target_offers_optional_replacement(
     event = next(e for e in events if e.event_type == "target_replacement_resolved")
     payload = cast(dict[str, JsonValue], event.payload)
     assert payload["replacement_target_ids"] == (["enemy:other"] if replace_target else None)
+    from warhammer40k_core.engine.model_attack_completion import validate_shot_unit_inventory
+    from warhammer40k_core.engine.model_attack_history import MODELS_ATTACKED_EVENT_TYPE
+
+    assert payload["forgone_pool_indices"] == ([] if replace_target else payload["pool_indices"])
+    validate_shot_unit_inventory(state=state, events=events)
+    assert state.shooting_phase_state is not None
+    remaining = state.shooting_phase_state.attack_sequence
+    if remaining is not None and not remaining.is_complete:
+        assert unit.unit_instance_id not in state.shooting_phase_state.shot_unit_ids
+        assert not any(e.event_type == MODELS_ATTACKED_EVENT_TYPE for e in events)
     finish_attacks(session)
     assert state.shooting_phase_state is not None
     assert unit.unit_instance_id in state.shooting_phase_state.shot_unit_ids
+    final = session.lifecycle.decision_controller.event_log.records
+    validate_shot_unit_inventory(state=state, events=final)
+    (completion,) = (e for e in final if e.event_type == MODELS_ATTACKED_EVENT_TYPE)
+    assert isinstance(completion.payload, dict)
+    assert completion.payload["model_instance_ids"] == list(unit.own_model_ids())

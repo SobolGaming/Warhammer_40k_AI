@@ -142,6 +142,31 @@ class ShootingUnitSelectedEffectGrant:
         }
 
 
+_BATTLE_USE = "shooting_selection_battle_use"
+
+
+def next_shooting_battle_use(
+    context: ShootingUnitSelectedContext, *, source_id: str, limit: int
+) -> dict[str, JsonValue] | None:
+    """One spend per accepted grant, separate from the temporary unit effect."""
+    _validate_positive_int("shooting battle limit", limit)
+    uses = 0
+    for effect in context.state.persisting_effects_for_unit(context.unit_instance_id):
+        payload = effect.effect_payload
+        if (
+            effect.owner_player_id == context.player_id
+            and effect.source_rule_id == source_id
+            and isinstance(payload, dict)
+            and payload.get("effect_kind") == _BATTLE_USE
+        ):
+            uses += 1
+    if uses > limit:
+        raise GameLifecycleError("Shooting grant exceeds its battle limit.")
+    if uses == limit:
+        return None
+    return {"effect_kind": _BATTLE_USE, "use_number": uses + 1, "limit": limit}
+
+
 @dataclass(frozen=True, slots=True)
 class ShootingUnitSelectedGrant:
     hook_id: str
@@ -179,6 +204,11 @@ class ShootingUnitSelectedGrant:
             raise GameLifecycleError("Shooting-unit-selected grant expiration requires an effect.")
         if self.unit_effect_payload is not None and self.unit_effect_expiration is None:
             raise GameLifecycleError("Shooting-unit-selected grant effect requires expiration.")
+
+    @property
+    def records_battle_use(self) -> bool:
+        payload = self.decision_effect_payload
+        return isinstance(payload, dict) and payload.get("effect_kind") == _BATTLE_USE
 
     def to_payload(self) -> ShootingUnitSelectedGrantPayload:
         payload: ShootingUnitSelectedGrantPayload = {

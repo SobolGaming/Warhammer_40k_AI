@@ -70,8 +70,12 @@ class PrioritisedEfficiencyObjectiveSummary:
 
 
 def runtime_contribution() -> RuntimeContentContribution:
+    from . import geomantic_hunters
+
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
+        shooting_unit_selected_grant_hook_bindings=(geomantic_hunters.SELECTION,),
+        attack_reroll_permission_bindings=(geomantic_hunters.WOUND,),
         command_phase_start_hook_bindings=(
             CommandPhaseStartHookBinding(
                 hook_id=COMMAND_PHASE_START_HOOK_ID,

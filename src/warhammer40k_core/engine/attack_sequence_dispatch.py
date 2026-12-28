@@ -60,6 +60,16 @@ def apply_attack_weapon_group_decision(
     )
 
 
+def record_interrupted_attack_progress(
+    *, state: GameState, decisions: DecisionController, sequence: AttackSequence | None
+) -> None:
+    """Commit resolved models before another decision can suspend attack dispatch."""
+    from warhammer40k_core.engine.model_attack_history import record_models_attacked
+
+    if sequence is not None:
+        record_models_attacked(state=state, decisions=decisions, sequence=sequence)
+
+
 def resolve_attack_sequence_until_blocked(
     *,
     state: GameState,
@@ -99,8 +109,9 @@ def resolve_attack_sequence_until_blocked(
                 )
             )
             if status is not None:
-                if next_current is not None:
-                    record_models_attacked(state=state, decisions=decisions, sequence=next_current)
+                record_interrupted_attack_progress(
+                    state=state, decisions=decisions, sequence=next_current
+                )
                 return next_current, allocated_model_ids, status
             if next_current is None:
                 return None, allocated_model_ids, None
@@ -119,8 +130,9 @@ def resolve_attack_sequence_until_blocked(
                 runtime_modifier_registry=runtime_modifiers,
             )
             if status is not None:
-                if next_current is not None:
-                    record_models_attacked(state=state, decisions=decisions, sequence=next_current)
+                record_interrupted_attack_progress(
+                    state=state, decisions=decisions, sequence=next_current
+                )
                 return next_current, allocated_model_ids, status
             if next_current is None:
                 return None, allocated_model_ids, None
@@ -174,8 +186,9 @@ def resolve_attack_sequence_until_blocked(
             runtime_modifier_registry=runtime_modifiers,
         )
         if status is not None:
-            if next_current is not None:
-                record_models_attacked(state=state, decisions=decisions, sequence=next_current)
+            record_interrupted_attack_progress(
+                state=state, decisions=decisions, sequence=next_current
+            )
             return next_current, allocated_model_ids, status
         if next_current is None:
             return None, allocated_model_ids, None

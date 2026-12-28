@@ -1218,3 +1218,142 @@ def test_prioritised_efficiency_attached_target_and_component_ids() -> None:
     assert army_rule.prioritised_efficiency_wound_roll_modifier(replace(ctx, strength=4)) == 0
     _add_unit_keyword(state, unit_instance_id=group.bodyguard_unit_instance_id, keyword="Vehicle")
     assert army_rule.prioritised_efficiency_wound_roll_modifier(ctx) == 0
+
+
+def test_geomantic_hunters_spends_only_accepted_uses_across_phase_returns() -> None:
+    from tests.d06_embark_helpers import default_choice
+    from tests.phase15c_fight_order_helpers import fight_lifecycle, mission_setup
+    from tests.support.section04_fixtures import choose, declare_shooting, pending, weapon_rows
+    from warhammer40k_core.adapters.local_session import LocalGameSession
+    from warhammer40k_core.core.datasheet import CatalogAbilitySourceKind, CatalogAbilitySupport
+    from warhammer40k_core.core.datasheet_ability import DatasheetAbilityDescriptor
+    from warhammer40k_core.core.deployment_zones import DeploymentZone
+    from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
+    from warhammer40k_core.engine.effects import EffectExpiration
+    from warhammer40k_core.engine.replay import ReplayRunner
+    from warhammer40k_core.geometry.pose import Pose
+
+    source = "40k-app:v1008:5c012224b6d07c01bda5d9f2b99aa4e72df83c281f557e3d70e8f1159bcb9cc6"
+    weapon = "40k-app:v1008:ab56f2bbbbd8a8dae2b0e50b60ec1fd183cb3f3c28505a8dec019d7d3f1bdc05"
+
+    config = _votann_runtime_config()
+    board = replace(
+        mission_setup(),
+        deployment_zones=(
+            DeploymentZone.rectangle("A", "player-a", min_x=0, min_y=0, max_x=20, max_y=100),
+            DeploymentZone.rectangle("B", "player-b", min_x=80, min_y=0, max_x=100, max_y=100),
+        ),
+    )
+    catalog = config.army_catalog
+    assert catalog is not None
+    sheet = catalog.datasheet_by_id(VOTANN_DATASHEET_ID)
+    ability = DatasheetAbilityDescriptor(
+        "test-geomantic",
+        "Geomantic Hunters",
+        source,
+        CatalogAbilitySupport.DESCRIPTOR_ONLY,
+        CatalogAbilitySourceKind.DATASHEET,
+        "Shooting selection test",
+    )
+    sheet = replace(sheet, name="CORE selection fixture", abilities=(*sheet.abilities, ability))
+    config = replace(
+        config,
+        mission_setup=board,
+        army_muster_requests=tuple(
+            replace(req, force_disposition_id="purge-the-foe")
+            for req in config.army_muster_requests
+        ),
+        army_catalog=replace(
+            catalog,
+            detachments=tuple(
+                replace(d, force_disposition_ids=("purge-the-foe",))
+                if d.detachment_id == VOTANN_DETACHMENT_ID
+                else d
+                for d in catalog.detachments
+            ),
+            datasheets=tuple(
+                sheet if d.datasheet_id == VOTANN_DATASHEET_ID else d for d in catalog.datasheets
+            ),
+        ),
+    )
+    life, units = fight_lifecycle(
+        alpha_unit_ids=("hearthkyn",),
+        enemy_unit_ids=("intercessors",),
+        origins={"hearthkyn": Pose.at(16, 16), "intercessors": Pose.at(26, 16)},
+        config=config,
+        game_id=config.game_id,
+        battle_phase=BattlePhase.SHOOTING,
+        record_deployment=True,
+    )
+    session = LocalGameSession(life)
+    actor = units["hearthkyn"].unit_instance_id
+    q = session.advance_until_decision_or_terminal().decision_request
+    assert q is not None
+    assert q.decision_type == "select_shooting_unit"
+    choose(session, q, actor)
+    assert pending(session).decision_type == "select_shooting_unit_grant"
+    spent = 0
+    for accept in (False, True, True):
+        request = pending(session)
+        assert request.decision_type == "select_shooting_unit_grant"
+        assert [o.option_id for o in request.options] == [
+            source + ":select",
+            "decline_shooting_unit_grant",
+        ]
+        choose(session, request, source + ":select" if accept else "decline_shooting_unit_grant")
+        spent += int(accept)
+        state = session.lifecycle.state
+        assert state is not None
+        effects = [
+            e for e in state.persisting_effects_for_unit(actor) if e.source_rule_id == source
+        ]
+        assert len(effects) == spent + int(accept)
+        if accept:
+            (phase_grant,) = [
+                e
+                for e in effects
+                if e.expiration
+                == EffectExpiration.end_phase(
+                    battle_round=state.battle_round,
+                    phase=BattlePhaseKind.SHOOTING,
+                    player_id="player-a",
+                )
+            ]
+            assert phase_grant.effect_payload == {
+                "effect_kind": "weapon_wound_reroll",
+                "weapon_source_id": weapon,
+            }
+        choose(session, pending(session), "normal")
+        declaration = pending(session)
+        rows = weapon_rows(declaration)
+        assert rows
+        declare_shooting(session, declaration, rows, [None] * len(rows))
+        for _ in range(80):
+            request = pending(session)
+            if request.decision_type == "select_shooting_unit" and actor in {
+                o.option_id for o in request.options
+            }:
+                break
+            default_choice(session, request)
+        else:
+            pytest.fail("No next Shooting selection for the original unit")
+        session = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
+        state = session.lifecycle.state
+        assert state is not None
+        assert [
+            e.effect_payload
+            for e in state.persisting_effects_for_unit(actor)
+            if e.source_rule_id == source
+        ] == [
+            {"effect_kind": "shooting_selection_battle_use", "use_number": i + 1, "limit": 2}
+            for i in range(spent)
+        ]
+        choose(session, pending(session), actor)
+    assert pending(session).decision_type == "select_shooting_type"
+    payload = session.to_persistence_payload()
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="shooting-selection-limit")
+    ).run()
+    assert replay.reproduced_exactly
+    assert isinstance(payload, dict)
+    assert replay.final_event_log_hash == payload["event_log_hash"]
