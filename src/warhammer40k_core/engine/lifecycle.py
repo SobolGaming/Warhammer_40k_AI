@@ -1183,10 +1183,10 @@ class GameLifecycle:
                 state=lifecycle._require_state(), decisions=lifecycle.decision_controller
             )
         from warhammer40k_core.engine.stratagems_generic_persisted import (
-            validate_restored_mortal_feel_no_pain_effects,
+            validate_restored_stratagem_effects,
         )
 
-        validate_restored_mortal_feel_no_pain_effects(
+        validate_restored_stratagem_effects(
             state=lifecycle._require_state(),
             decisions=lifecycle.decision_controller,
             bundle=refreshed_bundle,

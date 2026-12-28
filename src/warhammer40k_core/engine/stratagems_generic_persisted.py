@@ -22,6 +22,10 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.rule_execution import RuleExecutionResult
+    from warhammer40k_core.engine.stratagem_use_history_authority import (
+        FiniteStratagemUseHistoryAuthority,
+    )
+    from warhammer40k_core.rules.rule_ir import RuleIR
 
 _validate_identifier = IdentifierValidator(GameLifecycleError)
 
@@ -29,7 +33,7 @@ _validate_identifier = IdentifierValidator(GameLifecycleError)
 MORTAL_FEEL_NO_PAIN_REGISTERED_EVENT = "generic_stratagem_mortal_feel_no_pain_registered"
 
 
-def validate_restored_mortal_feel_no_pain_effects(
+def validate_restored_stratagem_effects(
     *,
     state: GameState,
     decisions: DecisionController,
@@ -40,7 +44,11 @@ def validate_restored_mortal_feel_no_pain_effects(
         historical_stratagem_generic_rule_execution_result,
     )
     from warhammer40k_core.engine.boundary_sequencing import boundary_context
-    from warhammer40k_core.engine.effects import EffectError, PersistingEffectPayload
+    from warhammer40k_core.engine.effects import (
+        GENERIC_RULE_EFFECT_KIND,
+        EffectError,
+        PersistingEffectPayload,
+    )
     from warhammer40k_core.engine.fight_model_authority_history import (
         battle_rules_unit_model_ids_before_event,
     )
@@ -48,12 +56,14 @@ def validate_restored_mortal_feel_no_pain_effects(
         MORTAL_WOUND_ALLOCATION_PERMISSION_KIND,
         validate_mortal_wound_allocation_permission,
     )
+    from warhammer40k_core.engine.rule_execution import scoped_rule_ir_from_execution_payload
     from warhammer40k_core.engine.stratagem_use_history_authority import (
         validate_finite_stratagem_use_history,
         validate_loaded_stratagem_use_provider,
     )
     from warhammer40k_core.engine.stratagems_model import GENERIC_RULE_IR_STRATAGEM_HANDLER_ID
     from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+    from warhammer40k_core.rules.rule_ir import RuleEffectKind
 
     if bundle is None:
         return
@@ -68,6 +78,18 @@ def validate_restored_mortal_feel_no_pain_effects(
         for record in index.records_for(trigger)
         if record.definition.handler_id == GENERIC_RULE_IR_STRATAGEM_HANDLER_ID
     }
+
+    reroll_rules: dict[tuple[str, str], RuleIR] = {}
+    for player_id, index in bundle.stratagem_indexes_by_player_id.items():
+        for candidate in index.records_for(TimingTriggerKind.AFTER_UNIT_SELECTED_AS_TARGET):
+            definition = candidate.definition
+            if candidate.disabled or definition.handler_id != GENERIC_RULE_IR_STRATAGEM_HANDLER_ID:
+                continue
+            rule = scoped_rule_ir_from_execution_payload(definition.effect_payload)
+            if _phase_reroll_slots(rule):
+                key = (player_id, definition.stratagem_id)
+                records[key] = candidate
+                reroll_rules[key] = rule
     if not records:
         return
     source_ids = {record.definition.source_id for record in records.values()}
@@ -87,7 +109,7 @@ def validate_restored_mortal_feel_no_pain_effects(
             default=-1,
         )
     active_journal_uses = {
-        use_id
+        use_id: source_id
         for event in events[resolved_phase_index + 1 :]
         if event.event_type == "stratagem_used"
         and isinstance(payload := event.payload, dict)
@@ -99,6 +121,8 @@ def validate_restored_mortal_feel_no_pain_effects(
         and payload.get("phase") == phase
         and payload.get("active_player_id") == state.active_player_id
     }
+    reroll_sources = {rule.source_id for rule in reroll_rules.values()}
+    expected_rerolls: list[PersistingEffect] = []
     expected: list[PersistingEffect] = []
     for use in state.stratagem_use_records:
         if (
@@ -123,7 +147,17 @@ def validate_restored_mortal_feel_no_pain_effects(
         )
         if history.used_event_index < resolved_phase_index:
             continue
-        active_journal_uses.discard(use.use_id)
+        active_journal_uses.pop(use.use_id, None)
+        if (use.player_id, use.stratagem_id) in reroll_rules:
+            expected_rerolls.extend(
+                _expected_stratagem_rerolls(
+                    state=state,
+                    decisions=decisions,
+                    history=history,
+                    rule=reroll_rules[(use.player_id, use.stratagem_id)],
+                )
+            )
+            continue
         grants = tuple(
             effect
             for effect in historical_stratagem_generic_rule_execution_result(
@@ -182,7 +216,27 @@ def validate_restored_mortal_feel_no_pain_effects(
             raise GameLifecycleError("Mortal-wound Feel No Pain grant source authority drift.")
         expected.append(permission)
     if active_journal_uses:
+        if any(
+            records[key].definition.source_id in active_journal_uses.values()
+            for key in reroll_rules
+        ):
+            raise GameLifecycleError("Stratagem reroll use history is missing.")
         raise GameLifecycleError("Active mortal-wound Feel No Pain use history is missing.")
+    # Select by source and effect kind. A restored grant cannot establish
+    # its own authority by supplying a clause or index outside the loaded rule.
+    actual_rerolls = [
+        effect
+        for effect in state.persisting_effects
+        if effect.source_rule_id in reroll_sources
+        and isinstance(payload := effect.effect_payload, dict)
+        and payload.get("effect_kind") == GENERIC_RULE_EFFECT_KIND
+        and isinstance(descriptor := payload.get("effect"), dict)
+        and descriptor.get("kind") == RuleEffectKind.REROLL_PERMISSION.value
+    ]
+    if sorted(actual_rerolls, key=lambda e: e.effect_id) != sorted(
+        expected_rerolls, key=lambda e: e.effect_id
+    ):
+        raise GameLifecycleError("Stratagem reroll grants lack exact active use authority.")
     stored = tuple(
         effect
         for effect in state.persisting_effects
@@ -194,6 +248,69 @@ def validate_restored_mortal_feel_no_pain_effects(
         expected, key=lambda effect: effect.effect_id
     ):
         raise GameLifecycleError("Active mortal-wound Feel No Pain grants drifted.")
+
+
+def _phase_reroll_slots(rule: RuleIR) -> set[tuple[str, int]]:
+    from warhammer40k_core.rules.rule_ir import RuleDurationKind, RuleEffectKind
+
+    return {
+        (clause.clause_id, index)
+        for clause in rule.clauses
+        if clause.duration is not None
+        and clause.duration.kind == RuleDurationKind.UNTIL_TIMING_ENDPOINT
+        and any(p.key == "endpoint" and p.value == "phase" for p in clause.duration.parameters)
+        for index, effect in enumerate(clause.effects)
+        if effect.kind == RuleEffectKind.REROLL_PERMISSION
+    }
+
+
+def _expected_stratagem_rerolls(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    history: FiniteStratagemUseHistoryAuthority,
+    rule: RuleIR,
+) -> list[PersistingEffect]:
+    from warhammer40k_core.engine.battle_shock_stratagem_authority import (
+        historical_stratagem_generic_rule_execution_result,
+        historical_stratagem_rule_context,
+    )
+    from warhammer40k_core.engine.generic_effect_history import historical_generic_persisting_effect
+
+    slots = _phase_reroll_slots(rule)
+    context = historical_stratagem_rule_context(state=state, history=history)
+    produced = historical_stratagem_generic_rule_execution_result(state=state, history=history)
+    expected: list[PersistingEffect] = []
+    for grant in produced.effect_payloads:
+        clause_id = grant["clause_id"]
+        index = grant["effect_index"]
+        if type(clause_id) is not str or type(index) is not int:
+            raise GameLifecycleError("Stratagem reroll effect slot is invalid.")
+        if (clause_id, index) not in slots:
+            continue
+        if (
+            sum(
+                event.event_type == "rule_execution_effect_applied" and event.payload == grant
+                for event in decisions.event_log.records[history.used_event_index + 1 :]
+            )
+            != 1
+        ):
+            raise GameLifecycleError("Stratagem reroll activation event drifted.")
+        clause = next(item for item in rule.clauses if item.clause_id == clause_id)
+        expected.append(
+            historical_generic_persisting_effect(
+                rule_ir=rule,
+                clause=clause,
+                index=index,
+                context=context,
+                target_ids=context.target_unit_instance_ids,
+                expiration=_expiration_for_rule_effect_payload(
+                    effect_payload=grant, context=history.context, use_record=history.use_record
+                ),
+                payload=grant,
+            )
+        )
+    return expected
 
 
 def _mortal_feel_no_pain_effect_id(use: StratagemUseRecord, unit_id: str) -> str:

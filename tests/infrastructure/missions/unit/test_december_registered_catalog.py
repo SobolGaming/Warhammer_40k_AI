@@ -125,6 +125,36 @@ def test_december_closed_source_and_scoring() -> None:
                 "9c4c7ec34ca34f2c8a7edcbc82f25ce640d76e6d300749efa916fb7827e409c0"
             )
             expected_units.add(lieutenant)
+        if faction.faction_id == "chaos-space-marines":
+            # December MFM v1.7, source page pinned in reactive-move-stock-v1008.json.
+            from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+                shadow_legion_allies_v1008,
+            )
+
+            (firebrand,) = (
+                a.cost
+                for a in shadow_legion_allies_v1008.assemblies().allies
+                if a.cost.unit_id == "cultist-firebrand"
+            )
+            assert firebrand.source_id == (
+                "gw-11e-mfm-2026-12:faction:chaos-space-marines:unit:units-cultist-firebrand"
+            )
+            assert [
+                (b.unit_number_min, b.unit_number_max, [(r.model_count, r.points) for r in b.rows])
+                for b in firebrand.cost_brackets
+            ] == [(1, 2, [(1, 45)]), (3, None, [(1, 50)])]
+            assert firebrand.leader_allowance is not None
+            assert firebrand.leader_allowance.allowed_bodyguard_unit_ids == (
+                "accursed-cultists",
+                "cultist-mob",
+            )
+            record = json.dumps(
+                firebrand.to_payload(), ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            )
+            assert hashlib.sha256(record.encode()).hexdigest() == (
+                "28fb9227fbbecd872f0cb87208f49a0b32da40ab970ba7a7fbf1e7389b19cc33"
+            )
+            expected_units.add(firebrand)
         assert set(faction.units) == expected_units
         assert set(faction.detachments) == {d for f in originals for d in f.detachments}
 

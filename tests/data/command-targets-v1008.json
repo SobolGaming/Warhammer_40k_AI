@@ -1,0 +1,126 @@
+{
+  "mfm_source": "e32f132d0bc81076d5136fcee9e12beef7102b0cc6ab724688a5d423b88ddf23",
+  "rows": [
+    {
+      "card": "f46893713e601e79fd5dacf9b92d1fa68e1ff947c2c4f1313293950e6d36e52c",
+      "mfm": {
+        "detachment_id": "renegade-warband",
+        "detachment_point_cost": 2,
+        "enhancements": [
+          {
+            "enhancement_id": "empyric-symbiote",
+            "is_upgrade": false,
+            "leader_allowance": null,
+            "name": "Empyric Symbiote",
+            "points": 15,
+            "raw_name": "Empyric Symbiote",
+            "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:detachment:renegade-warband:enhancement:empyric-symbiote"
+          },
+          {
+            "enhancement_id": "eyes-of-the-hunter",
+            "is_upgrade": false,
+            "leader_allowance": null,
+            "name": "Eyes of the Hunter",
+            "points": 15,
+            "raw_name": "Eyes of the Hunter",
+            "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:detachment:renegade-warband:enhancement:eyes-of-the-hunter"
+          },
+          {
+            "enhancement_id": "fratricidal-trophies",
+            "is_upgrade": false,
+            "leader_allowance": null,
+            "name": "Fratricidal Trophies",
+            "points": 5,
+            "raw_name": "Fratricidal Trophies",
+            "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:detachment:renegade-warband:enhancement:fratricidal-trophies"
+          },
+          {
+            "enhancement_id": "weaponised-hatred",
+            "is_upgrade": false,
+            "leader_allowance": null,
+            "name": "Weaponised Hatred",
+            "points": 35,
+            "raw_name": "Weaponised Hatred",
+            "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:detachment:renegade-warband:enhancement:weaponised-hatred"
+          }
+        ],
+        "force_disposition_id": "priority-assets",
+        "force_disposition_ids": [
+          "priority-assets"
+        ],
+        "name": "RENEGADE WARBAND",
+        "raw_name": "RENEGADE WARBAND",
+        "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:detachment:renegade-warband"
+      },
+      "owner": "7475a7a31272d38af742f353e428ad0b51b1ef70849bb0936434424d4f7e707a",
+      "span": [
+        "chaos-space-marines/detachments/renegade-warband",
+        27,
+        33,
+        "12f637ede2cc2d7d869c75b79c7ee7262417e01acad99b11e5208e6b2222363d",
+        "owner_rule_partial_or_unsupported_effect"
+      ]
+    },
+    {
+      "card": "4b9712fbff4409a9c189a51fdaaa9f290d3a8bb143bbcda6def80af215f5f6dc",
+      "mfm": {
+        "detachment_id": "veterans-of-the-long-war",
+        "detachment_point_cost": 2,
+        "enhancements": [
+          {
+            "enhancement_id": "eager-for-vengeance",
+            "is_upgrade": false,
+            "leader_allowance": null,
+            "name": "Eager for Vengeance",
+            "points": 20,
+            "raw_name": "Eager for Vengeance",
+            "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:detachment:veterans-of-the-long-war:enhancement:eager-for-vengeance"
+          },
+          {
+            "enhancement_id": "eye-of-abaddon",
+            "is_upgrade": false,
+            "leader_allowance": null,
+            "name": "Eye of Abaddon",
+            "points": 15,
+            "raw_name": "Eye of Abaddon",
+            "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:detachment:veterans-of-the-long-war:enhancement:eye-of-abaddon"
+          },
+          {
+            "enhancement_id": "mark-of-legend",
+            "is_upgrade": false,
+            "leader_allowance": null,
+            "name": "Mark of Legend",
+            "points": 10,
+            "raw_name": "Mark of Legend",
+            "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:detachment:veterans-of-the-long-war:enhancement:mark-of-legend"
+          },
+          {
+            "enhancement_id": "warmasters-gift",
+            "is_upgrade": false,
+            "leader_allowance": null,
+            "name": "Warmaster's Gift",
+            "points": 15,
+            "raw_name": "Warmaster's Gift",
+            "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:detachment:veterans-of-the-long-war:enhancement:warmasters-gift"
+          }
+        ],
+        "force_disposition_id": "take-and-hold",
+        "force_disposition_ids": [
+          "take-and-hold"
+        ],
+        "name": "VETERANS OF THE LONG WAR",
+        "raw_name": "VETERANS OF THE LONG WAR",
+        "source_id": "gw-11e-mfm-2026-12:faction:chaos-space-marines:detachment:veterans-of-the-long-war"
+      },
+      "owner": "3e4d628ecb134fcdb0dfa1757c0690de5f7ed617f5a8e962013f11b7af8c3844",
+      "span": [
+        "chaos-space-marines/detachments/veterans-of-the-long-war",
+        18,
+        24,
+        "be3fc3ad1f96dfb87dc2aacb2b7bf106f74a0e232bfc59568640ae4e4f98f8de",
+        "owner_rule_partial_or_unsupported_effect"
+      ]
+    }
+  ],
+  "version": "v1.7"
+}

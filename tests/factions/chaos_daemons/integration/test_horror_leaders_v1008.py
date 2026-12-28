@@ -435,3 +435,70 @@ def test_hazardous_split_after_herald_finishes_shooting(
     else:
         assert not replacements
     assert_replay(s)
+
+    if body == BLUE:
+        # A later physical loss belongs in the battlefield history. Only models
+        # present at muster contribute to the attached unit destruction.
+        from tests.destruction_occurrence_fixture_helpers import destroy_rule_model_for_fixture
+        from warhammer40k_core.engine.model_destruction_triggers import (
+            record_model_destruction_occurrences,
+        )
+        from warhammer40k_core.engine.primary_historical_event_integrity import (
+            validate_primary_historical_event_integrity,
+        )
+
+        branch = exact_restore(s.lifecycle)
+        branch_state = branch.state
+        assert branch_state is not None
+        (created,) = events(s, "catalog_models_materialized")
+        created_ids = created["model_instance_ids"]
+        assert isinstance(created_ids, list)
+        (replacement,) = map(payload_text, created_ids)
+        (leader,) = units["leader"].own_model_ids()
+        for mid in (replacement, *others, leader):
+            destroy_rule_model_for_fixture(
+                state=branch_state,
+                decisions=branch.decision_controller,
+                model_id=mid,
+                destroying_player_id="player-b",
+                source_unit_id=None,
+                source_model_id=None,
+            )
+        record_model_destruction_occurrences(
+            state=branch_state,
+            decisions=branch.decision_controller,
+            registry=runtime_content_bundle(branch).unit_destroyed_hook_registry,
+        )
+        (completion,) = branch_state.primary_unit_destruction_states
+        assert completion.destroyed_unit_instance_id == uid
+        links = set(completion.source_battlefield_departure_ids)
+        departures = {
+            d.removed_model_instance_ids[0]: d.departure_id
+            for d in branch_state.primary_battlefield_departure_states
+        }
+        assert set(departures) == {first, *others, replacement, leader}
+        assert links == {departures[mid] for mid in (first, *others, leader)}
+        validate_primary_historical_event_integrity(
+            state=branch_state,
+            event_records=branch.decision_controller.event_log.records,
+            decision_records=branch.decision_controller.records,
+            require_muster_event_provenance=True,
+        )
+        # Every physical loss still requires its own recorded departure.
+        log = branch.decision_controller.event_log.records
+        (mirror,) = [
+            event
+            for event in log
+            if event.event_type == "primary_battlefield_departure_recorded"
+            and payload_object(
+                payload_object(event.payload)["primary_battlefield_departure_state"]
+            )["departure_id"]
+            == departures[replacement]
+        ]
+        with pytest.raises(GameLifecycleError, match="one authoritative recorded event"):
+            validate_primary_historical_event_integrity(
+                state=branch_state,
+                event_records=tuple(event for event in log if event != mirror),
+                decision_records=branch.decision_controller.records,
+                require_muster_event_provenance=True,
+            )

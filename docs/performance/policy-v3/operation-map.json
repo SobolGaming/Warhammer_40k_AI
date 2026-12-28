@@ -1005,6 +1005,24 @@
       "mandatory": true,
       "sensitive": true
     },
+    "starting-membership-primary-destruction-links": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_unit_destruction_tracking.py"
+      ],
+      "owners": [
+        "@module",
+        "_unconsumed_destroyed_departures_for_components",
+        "record_primary_unit_destruction_for_logical_completion",
+        "unconsumed_destroyed_departures_for_components"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
     "queue8-primary-casualty-history-integrity": {
       "paths": [
         "src/warhammer40k_core/engine/primary_historical_event_integrity.py"
@@ -4784,6 +4802,20 @@
       ],
       "owners": [
         "*"
+      ],
+      "families": [
+        "objective_control"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "physical-component-departure-regressions": {
+      "paths": [
+        "tests/rules/section04/test_physical_component_departure.py"
+      ],
+      "owners": [
+        "@module",
+        "test_only_the_last_casualty_empties_the_physical_component"
       ],
       "families": [
         "objective_control"
@@ -44050,6 +44082,27 @@
       "sensitive": false,
       "mandatory": true
     },
+    "targeted-stratagem-reroll-restore": {
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_stratagem_authority.py",
+        "src/warhammer40k_core/engine/generic_effect_history.py",
+        "src/warhammer40k_core/engine/stratagems_generic_persisted.py"
+      ],
+      "owners": [
+        "@module",
+        "_expected_stratagem_rerolls",
+        "_phase_reroll_slots",
+        "historical_generic_persisting_effect",
+        "historical_stratagem_generic_rule_execution_result",
+        "historical_stratagem_rule_context",
+        "validate_restored_stratagem_effects"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
     "scorn-the-witch-grant-history": {
       "paths": [
         "src/warhammer40k_core/engine/stratagem_use_history_authority.py",
@@ -56084,6 +56137,7 @@
         "_shooting",
         "_use",
         "test_battle_shock_blocks_the_pledge_for_a_living_bearers_unit",
+        "test_declining_one_bodyguard_hit_preserves_the_pledge_for_the_next_hit",
         "test_pledge_reopens_for_a_bodyguard_save_in_the_same_round"
       ],
       "families": [],
@@ -58427,6 +58481,7 @@
       ],
       "owners": [
         "@module",
+        "_check_paid_save_history",
         "test_invulnerable_save_one_after_enemy_target_selection"
       ],
       "families": [],
@@ -58735,6 +58790,79 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "command-target-hit-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/command_target_hits.py"
+      ],
+      "owners": [
+        "@module",
+        "CommandTargetHits",
+        "CommandTargetHits.apply",
+        "CommandTargetHits.candidates",
+        "CommandTargetHits.contribution",
+        "CommandTargetHits.hook",
+        "CommandTargetHits.permission",
+        "CommandTargetHits.request"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "command-target-hit-registry": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/command_targets_v1008.py"
+      ],
+      "owners": [
+        "@module",
+        "contributions_for_catalog"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "command-target-hit-controls": {
+      "paths": [
+        "tests/factions/chaos_space_marines/unit/test_command_target_hits.py"
+      ],
+      "owners": [
+        "@module",
+        "_fire",
+        "_scenario",
+        "_start",
+        "_until",
+        "test_command_target_hit_rerolls",
+        "test_damned_model_cannot_use_command_hit_reroll"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "command-target-hit-witness": {
+      "paths": [
+        "tests/data/command-targets-v1008.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
