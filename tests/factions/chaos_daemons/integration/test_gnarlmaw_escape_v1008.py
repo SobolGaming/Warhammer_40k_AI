@@ -214,6 +214,7 @@ def test_gnarlmaw_escape_requires_the_actual_crossing(mixed: bool) -> None:
     wounds = 6 - damage
     req = begin(s)
     assert _position(s, uid, mid) == (START, wounds)
+    original = s.to_persistence_payload()
     # A straight crossing ending inside engagement is rejected before any hazard.
     before = events(s, "dice_rolled")
     bad = _submit(s, uid, PathWitness.for_paths(((mid, (START, Pose.at(40, 55))),)), "path")
@@ -227,18 +228,27 @@ def test_gnarlmaw_escape_requires_the_actual_crossing(mixed: bool) -> None:
     assert not events(s, "movement_activation_completed")
     assert not events(s, STARTED)
     assert _position(s, uid, mid) == (START, wounds)
-    checkpoint = s.to_persistence_payload()
+    rejected = s.to_persistence_payload()
     # Both paths to CLEAR have the same endpoints. Only the detour enters the hull.
-    paths: tuple[tuple[tuple[Pose, ...], int | None], ...] = (
-        (((START, THROUGH), 3),)
+    paths: tuple[tuple[tuple[Pose, ...], int | None, bool], ...] = (
+        (((START, THROUGH), 6, True),)
         if mixed
-        else (((START, CLEAR), None), ((START, Pose.at(31, 55), CLEAR), 2), ((START, THROUGH), 3))
+        else (
+            ((START, CLEAR), None, True),
+            ((START, Pose.at(31, 55), CLEAR), 5, True),
+            ((START, THROUGH), 4, True),
+            # A legal first submission exercises failed escape without a prior rejection.
+            ((START, THROUGH), 1, False),
+        )
     )
-    for poses, expected in paths:
+    for poses, expected, after_rejection in paths:
+        checkpoint = rejected if after_rejection else original
+        request = retry if after_rejection else req
         live = LocalGameSession.from_persistence_payload(checkpoint)
         assert live.to_persistence_payload() == checkpoint
+        assert begin(live).request_id == request.request_id
         path = PathWitness.for_paths(((mid, poses),))
-        status = _submit(live, uid, path, "retry")
+        status = _submit(live, uid, path, "retry" if after_rejection else "path")
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
         (completed,) = events(live, "movement_activation_completed")
         assert completed["unit_instance_id"] == uid
@@ -269,10 +279,13 @@ def test_gnarlmaw_escape_requires_the_actual_crossing(mixed: bool) -> None:
             assert roll.requirement.player_id == "player-b"
             assert completed["desperate_escape_rolls"] == [row["desperate_escape_roll"]]
             failed = roll.value <= 2
+            if not after_rejection:
+                assert roll.value == 1
+                assert failed
         assert len(events(live, STARTED)) == len(events(live, RESOLVED)) == int(failed)
         if failed:
             (receipt,) = events(live, RESOLVED)
-            assert receipt["movement_proposal_request_id"] == retry.request_id
+            assert receipt["movement_proposal_request_id"] == request.request_id
             assert receipt["application_id"] == completed["desperate_escape_mortal_application_id"]
             allocation = payload_object(receipt["mortal_application"])
             assert allocation["target_unit_instance_id"] == uid
