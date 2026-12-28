@@ -1,6 +1,86 @@
 {
   "base": "58057e67a92ae35313250534c4e951d1dea08a98",
   "changes": {
+    "docs/performance/current/paid-authority-58057e67-dice.json": {
+      "after_sha256": "7f628fb2311537e291ebf115f5e2e7ca43e7b4e32c6985588b6b9495bb016510",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "7f628fb2311537e291ebf115f5e2e7ca43e7b4e32c6985588b6b9495bb016510",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/paid-authority-58057e67-dice_sustained.json": {
+      "after_sha256": "710ae4af8cb98661f7f72060764b5b77c43695ca10cc372bf63bf0efcba0ba93",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "710ae4af8cb98661f7f72060764b5b77c43695ca10cc372bf63bf0efcba0ba93",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/paid-authority-58057e67-external_contract_source_reuse.json": {
+      "after_sha256": "64e876ab191a3824e685e3f8ccaa946b6f7da0bcfe4e0ac43a868eb07191271c",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "64e876ab191a3824e685e3f8ccaa946b6f7da0bcfe4e0ac43a868eb07191271c",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/paid-authority-58057e67-fight.json": {
+      "after_sha256": "699439c86cc00ae1aae32019223a44e61013d10bd103c268d285b0098c4ffec7",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "699439c86cc00ae1aae32019223a44e61013d10bd103c268d285b0098c4ffec7",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/paid-authority-58057e67-objective_control.json": {
+      "after_sha256": "80cb47545d23f54204dc7cc89475e1d996a0b703c714123107a6325cfa5767f5",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "80cb47545d23f54204dc7cc89475e1d996a0b703c714123107a6325cfa5767f5",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/paid-authority-58057e67-reconstruction.json": {
+      "after_sha256": "47bdfe9c31dc40465b95cfff5971e742fbdd23fb98ad7de899e27ef4463dfb16",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "47bdfe9c31dc40465b95cfff5971e742fbdd23fb98ad7de899e27ef4463dfb16",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/paid-authority-58057e67-setup.json": {
+      "after_sha256": "98665f951cc9dc509507bd8dc8176e5767d0783d06ed2d31735b836c6f4880c8",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "98665f951cc9dc509507bd8dc8176e5767d0783d06ed2d31735b836c6f4880c8",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/paid-authority-58057e67-external-contract.sha256": {
+      "after_sha256": "acbb1dd092b947c09db44bceff7f5954f6561816f5eab61bc8514ec6c90ec6b2",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "acbb1dd092b947c09db44bceff7f5954f6561816f5eab61bc8514ec6c90ec6b2",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "50312036df22a544648ce0cf60067deb056761cbc4f67e636239bbe51b2d042c",
       "before_sha256": "2844749cfefe8355369e337bdd2978449e80c292b476a2e5c2c5f1f6d4ce03ca",
@@ -317,19 +397,83 @@
     }
   },
   "comparisons": {
-    "dice": "pending/dice",
-    "dice_sustained": "pending/dice_sustained",
-    "external_contract_source_reuse": "pending/external_contract_source_reuse",
-    "fight": "pending/fight",
-    "objective_control": "pending/objective_control",
-    "reconstruction": "pending/reconstruction",
-    "setup": "pending/setup"
+    "dice": "docs/performance/current/paid-authority-58057e67-dice.json",
+    "dice_sustained": "docs/performance/current/paid-authority-58057e67-dice_sustained.json",
+    "external_contract_source_reuse": "docs/performance/current/paid-authority-58057e67-external_contract_source_reuse.json",
+    "fight": "docs/performance/current/paid-authority-58057e67-fight.json",
+    "objective_control": "docs/performance/current/paid-authority-58057e67-objective_control.json",
+    "reconstruction": "docs/performance/current/paid-authority-58057e67-reconstruction.json",
+    "setup": "docs/performance/current/paid-authority-58057e67-setup.json"
   },
   "full_game": null,
   "milestone": "ordinary",
   "operation_map_sha256": "46a7c7700f4f3c9df60a4c513df32e9cd8e7df37b89a128076ea2c556df4e15d",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "docs/performance/current/paid-authority-58057e67-dice.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/paid-authority-58057e67-dice_sustained.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice_sustained evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/paid-authority-58057e67-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/paid-authority-58057e67-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/paid-authority-58057e67-objective_control.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched objective_control evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/paid-authority-58057e67-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/paid-authority-58057e67-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/paid-authority-58057e67-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+      "selected_families": [],
+      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
+      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
       "operations": [
