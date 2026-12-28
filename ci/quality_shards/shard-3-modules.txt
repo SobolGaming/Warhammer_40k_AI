@@ -31,6 +31,7 @@ tests/code_quality/test_order89_healing_authority.py
 tests/code_quality/test_performance_category_migration.py
 tests/code_quality/test_sequencing_invariants.py
 tests/code_quality/test_proposal_source_index.py
+tests/code_quality/test_tacoma_audit_reuse.py
 tests/code_quality/test_order72_consolidation.py
 tests/code_quality/test_order48_crushing_impact.py
 tests/code_quality/test_order68_roster_models.py
