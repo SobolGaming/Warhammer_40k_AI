@@ -431,6 +431,7 @@ def _priced_unit_records(
     source_package: MfmSourcePackage | None,
 ) -> tuple[tuple[UnitMusterSelection, DatasheetDefinition, MfmUnitRecord, int], ...]:
     from warhammer40k_core.engine.faction_content.allied_pricing import allied_unit_price
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
 
     ordered: list[tuple[UnitMusterSelection, DatasheetDefinition, MfmUnitRecord]] = []
     for selection in request.unit_selections:
@@ -444,6 +445,10 @@ def _priced_unit_records(
         )
         if price is None:
             price = _mfm_unit_for_datasheet(faction=faction, datasheet=datasheet)
+        if mfm_2026_12.requires_detachment_price(
+            price.source_id, request.detachment_selection.detachment_ids
+        ):
+            raise ArmyPointsError("MFM detachment-specific cost requires a verified price record.")
         ordered.append((selection, datasheet, price))
     unit_counts: dict[str, int] = {}
     priced: list[tuple[UnitMusterSelection, DatasheetDefinition, MfmUnitRecord, int]] = []
@@ -573,17 +578,24 @@ def _selected_base_row(
     total_models = sum(selected_counts.values())
     if total_models < 1:
         raise ArmyPointsError("MFM base points require at least one selected model.")
-    # MFM v1.7 Starting Strength charges the upper row for intermediate sizes.
-    # Only two plain limits describe a range. Named and composite rows stay exact.
-    if price_between_limits and len(bracket.rows) == 2:
-        lower, upper = bracket.rows
-        if (
-            lower.model_count is not None
-            and upper.model_count is not None
-            and lower.model_count < total_models < upper.model_count
-            and all(row.model_id is None and not row.model_component_ids for row in bracket.rows)
-        ):
-            return upper
+    # December ruling: within this copy bracket, charge the next printed size.
+    # Rows are sorted by count. Named, composite and add-on prices stay exact.
+    minimum = bracket.rows[0].model_count
+    if (
+        price_between_limits
+        and minimum is not None
+        and total_models >= minimum
+        and all(
+            row.model_count is not None
+            and row.model_id is None
+            and not row.model_component_ids
+            and row.additional_model_count is None
+            for row in bracket.rows
+        )
+    ):
+        for row in bracket.rows:
+            if row.model_count is not None and row.model_count >= total_models:
+                return row
     matches = tuple(
         row
         for row in bracket.rows
@@ -793,6 +805,13 @@ def _mfm_unit_for_datasheet(
     faction: MfmFactionRecord,
     datasheet: DatasheetDefinition,
 ) -> MfmUnitRecord:
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+    if mfm_2026_12.requires_explicit_price_record(faction.source_id, datasheet.datasheet_id):
+        matches = tuple(unit for unit in faction.units if unit.record_id == datasheet.datasheet_id)
+        if len(matches) != 1:
+            raise ArmyPointsError("The explicit MFM record is absent from this ledger.")
+        return matches[0]
     requested_ids = (datasheet.datasheet_id, source_label_slug(datasheet.name))
     record_matches = tuple(unit for unit in faction.units if unit.record_id in requested_ids)
     if len(record_matches) == 1:
