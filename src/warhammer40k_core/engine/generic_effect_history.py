@@ -49,6 +49,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.faction_rule_execution import FactionRuleExecutionRegistry
     from warhammer40k_core.engine.rules_units import RulesUnitView
     from warhammer40k_core.engine.stratagems_model import StratagemCatalogIndex
+    from warhammer40k_core.rules.rule_ir import RuleClause, RuleIR
 
 
 @dataclass(frozen=True, slots=True)
@@ -300,7 +301,32 @@ def _effect_from_execution(
     )
     if expiration is None:
         return None
-    effect = generic_rule_persisting_effect(
+    effect = historical_generic_persisting_effect(
+        rule_ir=rule_ir,
+        clause=clause,
+        index=index,
+        context=context,
+        target_ids=target_ids,
+        expiration=expiration,
+        payload=payload,
+    )
+    validated_generic_execution_effect_payload(effect=effect, authority_index=authority)
+    _validate_recorded_effect_copies(effect, historical, creation_index)
+    return effect
+
+
+def historical_generic_persisting_effect(
+    *,
+    rule_ir: RuleIR,
+    clause: RuleClause,
+    index: int,
+    context: RuleExecutionContext,
+    target_ids: tuple[str, ...],
+    expiration: EffectExpiration,
+    payload: JsonValue,
+) -> PersistingEffect:
+    """Rebuild an authenticated slot without installing it in live state."""
+    return generic_rule_persisting_effect(
         effect_id=generic_rule_persisting_effect_id(
             rule_ir=rule_ir,
             clause=clause,
@@ -308,7 +334,7 @@ def _effect_from_execution(
             context=context,
             target_unit_instance_ids=target_ids,
         ),
-        source_rule_id=source_id,
+        source_rule_id=rule_ir.source_id,
         owner_player_id=context.player_id,
         target_unit_instance_ids=target_ids,
         started_battle_round=context.battle_round,
@@ -316,9 +342,6 @@ def _effect_from_execution(
         expiration=expiration,
         effect_payload=payload,
     )
-    validated_generic_execution_effect_payload(effect=effect, authority_index=authority)
-    _validate_recorded_effect_copies(effect, historical, creation_index)
-    return effect
 
 
 def _validate_source_unit(

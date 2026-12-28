@@ -44085,12 +44085,14 @@
     "targeted-stratagem-reroll-restore": {
       "paths": [
         "src/warhammer40k_core/engine/battle_shock_stratagem_authority.py",
+        "src/warhammer40k_core/engine/generic_effect_history.py",
         "src/warhammer40k_core/engine/stratagems_generic_persisted.py"
       ],
       "owners": [
         "@module",
         "_expected_stratagem_rerolls",
         "_phase_reroll_slots",
+        "historical_generic_persisting_effect",
         "historical_stratagem_generic_rule_execution_result",
         "historical_stratagem_rule_context",
         "validate_restored_stratagem_effects"

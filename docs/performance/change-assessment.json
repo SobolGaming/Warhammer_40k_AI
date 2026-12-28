@@ -1,102 +1,22 @@
 {
   "base": "58057e67a92ae35313250534c4e951d1dea08a98",
   "changes": {
-    "docs/performance/current/paid-authority-58057e67-dice.json": {
-      "after_sha256": "7f628fb2311537e291ebf115f5e2e7ca43e7b4e32c6985588b6b9495bb016510",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "7f628fb2311537e291ebf115f5e2e7ca43e7b4e32c6985588b6b9495bb016510",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paid-authority-58057e67-dice_sustained.json": {
-      "after_sha256": "710ae4af8cb98661f7f72060764b5b77c43695ca10cc372bf63bf0efcba0ba93",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "710ae4af8cb98661f7f72060764b5b77c43695ca10cc372bf63bf0efcba0ba93",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paid-authority-58057e67-external_contract_source_reuse.json": {
-      "after_sha256": "64e876ab191a3824e685e3f8ccaa946b6f7da0bcfe4e0ac43a868eb07191271c",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "64e876ab191a3824e685e3f8ccaa946b6f7da0bcfe4e0ac43a868eb07191271c",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paid-authority-58057e67-fight.json": {
-      "after_sha256": "699439c86cc00ae1aae32019223a44e61013d10bd103c268d285b0098c4ffec7",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "699439c86cc00ae1aae32019223a44e61013d10bd103c268d285b0098c4ffec7",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paid-authority-58057e67-objective_control.json": {
-      "after_sha256": "80cb47545d23f54204dc7cc89475e1d996a0b703c714123107a6325cfa5767f5",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "80cb47545d23f54204dc7cc89475e1d996a0b703c714123107a6325cfa5767f5",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paid-authority-58057e67-reconstruction.json": {
-      "after_sha256": "47bdfe9c31dc40465b95cfff5971e742fbdd23fb98ad7de899e27ef4463dfb16",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "47bdfe9c31dc40465b95cfff5971e742fbdd23fb98ad7de899e27ef4463dfb16",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/paid-authority-58057e67-setup.json": {
-      "after_sha256": "98665f951cc9dc509507bd8dc8176e5767d0783d06ed2d31735b836c6f4880c8",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "98665f951cc9dc509507bd8dc8176e5767d0783d06ed2d31735b836c6f4880c8",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/paid-authority-58057e67-external-contract.sha256": {
-      "after_sha256": "acbb1dd092b947c09db44bceff7f5954f6561816f5eab61bc8514ec6c90ec6b2",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "acbb1dd092b947c09db44bceff7f5954f6561816f5eab61bc8514ec6c90ec6b2",
-          "before": null
-        }
-      }
-    },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "50312036df22a544648ce0cf60067deb056761cbc4f67e636239bbe51b2d042c",
+      "after_sha256": "c61c7fb0e1c34fbff142a8a9b45a3c300c5ac794209662cabe487488b39afb02",
       "before_sha256": "2844749cfefe8355369e337bdd2978449e80c292b476a2e5c2c5f1f6d4ce03ca",
       "owners": {
         "@document": {
-          "after": "50312036df22a544648ce0cf60067deb056761cbc4f67e636239bbe51b2d042c",
+          "after": "c61c7fb0e1c34fbff142a8a9b45a3c300c5ac794209662cabe487488b39afb02",
           "before": "2844749cfefe8355369e337bdd2978449e80c292b476a2e5c2c5f1f6d4ce03ca"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "f392be2c30e10375f34c410d10435ea8cba290c7241eb196b1f24fe35fe2e3fd",
+      "after_sha256": "6ff165956858cf4196b350f5f83a7f664f26f5e19f6d2c55713fd21817df7f5e",
       "before_sha256": "e4d608c80411eda60336dcd6d02867115c8dad1a1bb306fb884fd43342cd45d2",
       "owners": {
         "@document": {
-          "after": "f392be2c30e10375f34c410d10435ea8cba290c7241eb196b1f24fe35fe2e3fd",
+          "after": "6ff165956858cf4196b350f5f83a7f664f26f5e19f6d2c55713fd21817df7f5e",
           "before": "e4d608c80411eda60336dcd6d02867115c8dad1a1bb306fb884fd43342cd45d2"
         }
       }
@@ -181,6 +101,24 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/generic_effect_history.py": {
+      "after_sha256": "433d239a6ef0d767ab823d2e2c78c42f9ee9ac1bdda62bee3ed7052d3b3b36d3",
+      "before_sha256": "7820884ede8265f530da88eb8f3e7dc704cb621becaf55ed44c5f6c843143524",
+      "owners": {
+        "@module": {
+          "after": "398b776b80e20868a1d5d9b5a3563c366b2ea4686a555551807bc30a52280a93",
+          "before": "3976eefb884dfc2cae5d48c119538fe9e010acc67ecfc237b6258aa36989569e"
+        },
+        "_effect_from_execution": {
+          "after": "88786a36f40e6eff74fb7dbbfdc8ff2353f166894c19cb2c8d82ac0a3db4bc89",
+          "before": "dbd2b8c1ebea15cf1911717c3d1daec3452e3ebf6990dea08f43f3056daac17e"
+        },
+        "historical_generic_persisting_effect": {
+          "after": "a57fe063dc3d29bd64c2b219744b25ef42adc471b02939e4e265b37350c2a740",
+          "before": null
+        }
+      }
+    },
     "src/warhammer40k_core/engine/lifecycle.py": {
       "after_sha256": "85ffc7f918708c65377a8390b025c750991e6432d1232b33a838763523b18b40",
       "before_sha256": "9d7f8a40f364f35201cd96287edc3ea71eeef208a4c68571437c1bf6b942876a",
@@ -228,7 +166,7 @@
       }
     },
     "src/warhammer40k_core/engine/stratagems_generic_persisted.py": {
-      "after_sha256": "5835c49613e091a8107139a6a0d67991af3d82526f27c1c71388c9001b804ed8",
+      "after_sha256": "2d1db5c64980a6d46fe46f6956787ad3cb5d330c23af1a3a576718941d6cc0b5",
       "before_sha256": "3d78c0be05d9c32567c5169b8a683ea3f7dd833c01e2bf33e29a67bcff031d33",
       "owners": {
         "@module": {
@@ -236,7 +174,7 @@
           "before": "1ddae0aadd23a8832ca0a1739e72aaa05820ed49aa00de4def32de57f78b1b5f"
         },
         "_expected_stratagem_rerolls": {
-          "after": "f660bef8aa2132e37bac77c7eafc697cfe1a6d68ef242452f82984b4bc2f6fa9",
+          "after": "960d19c48dff02b130915a15c7e0987d5e055fd76d9a7510836e1895f87d4241",
           "before": null
         },
         "_phase_reroll_slots": {
@@ -397,83 +335,19 @@
     }
   },
   "comparisons": {
-    "dice": "docs/performance/current/paid-authority-58057e67-dice.json",
-    "dice_sustained": "docs/performance/current/paid-authority-58057e67-dice_sustained.json",
-    "external_contract_source_reuse": "docs/performance/current/paid-authority-58057e67-external_contract_source_reuse.json",
-    "fight": "docs/performance/current/paid-authority-58057e67-fight.json",
-    "objective_control": "docs/performance/current/paid-authority-58057e67-objective_control.json",
-    "reconstruction": "docs/performance/current/paid-authority-58057e67-reconstruction.json",
-    "setup": "docs/performance/current/paid-authority-58057e67-setup.json"
+    "dice": "pending/dice",
+    "dice_sustained": "pending/dice_sustained",
+    "external_contract_source_reuse": "pending/external_contract_source_reuse",
+    "fight": "pending/fight",
+    "objective_control": "pending/objective_control",
+    "reconstruction": "pending/reconstruction",
+    "setup": "pending/setup"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "46a7c7700f4f3c9df60a4c513df32e9cd8e7df37b89a128076ea2c556df4e15d",
+  "operation_map_sha256": "fff97594cc8c80924933e17bf3b6226fa6bff09cc0de67001a528a8a6f3054b3",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "docs/performance/current/paid-authority-58057e67-dice.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched dice evidence against the exact merged base and frozen candidate.",
-      "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
-    },
-    "docs/performance/current/paid-authority-58057e67-dice_sustained.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched dice_sustained evidence against the exact merged base and frozen candidate.",
-      "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
-    },
-    "docs/performance/current/paid-authority-58057e67-external_contract_source_reuse.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
-      "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
-    },
-    "docs/performance/current/paid-authority-58057e67-fight.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
-      "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
-    },
-    "docs/performance/current/paid-authority-58057e67-objective_control.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched objective_control evidence against the exact merged base and frozen candidate.",
-      "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
-    },
-    "docs/performance/current/paid-authority-58057e67-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
-      "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
-    },
-    "docs/performance/current/paid-authority-58057e67-setup.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
-      "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
-    },
-    "docs/performance/paid-authority-58057e67-external-contract.sha256": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
-      "selected_families": [],
-      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
-      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
-    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
       "operations": [
@@ -560,6 +434,21 @@
       ],
       "source_obligation": "Validate exact December detachment sources, active owner, physical attacker and selected enemy.",
       "unchanged_work": "Retain existing mandatory Command sequencing, optional Hit reroll choices and native replay."
+    },
+    "src/warhammer40k_core/engine/generic_effect_history.py": {
+      "category": "serialization_or_replay_work",
+      "operations": [
+        "daemonic-terror-ordered-retreat",
+        "order122-default-effect-lifetimes",
+        "round4-battle-shock-event-wounds",
+        "targeted-stratagem-reroll-restore"
+      ],
+      "rationale": "Reconstruct authenticated generic and paid effects with one historical constructor, retaining each provider, expiration, clause and activation slot check.",
+      "selected_families": [
+        "reconstruction"
+      ],
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "src/warhammer40k_core/engine/lifecycle.py": {
       "category": "serialization_or_replay_work",
@@ -750,5 +639,5 @@
       "unchanged_work": null
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d0f08e3d9bc4d599d190227d6668d09a2ad4b0e1c5ea885a4eb3e11563460cf0"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:4cf06a0aa748abb56c7b4465422ade4446a21736b3888fa1bb18c7494bacbccd"
 }

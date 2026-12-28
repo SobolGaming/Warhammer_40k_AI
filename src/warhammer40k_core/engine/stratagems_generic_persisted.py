@@ -275,10 +275,7 @@ def _expected_stratagem_rerolls(
         historical_stratagem_generic_rule_execution_result,
         historical_stratagem_rule_context,
     )
-    from warhammer40k_core.engine.effects import generic_rule_persisting_effect
-    from warhammer40k_core.engine.generic_rule_effect_identity import (
-        generic_rule_persisting_effect_id,
-    )
+    from warhammer40k_core.engine.generic_effect_history import historical_generic_persisting_effect
 
     slots = _phase_reroll_slots(rule)
     context = historical_stratagem_rule_context(state=state, history=history)
@@ -300,25 +297,17 @@ def _expected_stratagem_rerolls(
         ):
             raise GameLifecycleError("Stratagem reroll activation event drifted.")
         clause = next(item for item in rule.clauses if item.clause_id == clause_id)
-        targets = context.target_unit_instance_ids
         expected.append(
-            generic_rule_persisting_effect(
-                effect_id=generic_rule_persisting_effect_id(
-                    rule_ir=rule,
-                    clause=clause,
-                    effect_index=index,
-                    context=context,
-                    target_unit_instance_ids=targets,
-                ),
-                source_rule_id=rule.source_id,
-                owner_player_id=context.player_id,
-                target_unit_instance_ids=targets,
-                started_battle_round=context.battle_round,
-                started_phase=context.phase,
+            historical_generic_persisting_effect(
+                rule_ir=rule,
+                clause=clause,
+                index=index,
+                context=context,
+                target_ids=context.target_unit_instance_ids,
                 expiration=_expiration_for_rule_effect_payload(
                     effect_payload=grant, context=history.context, use_record=history.use_record
                 ),
-                effect_payload=grant,
+                payload=grant,
             )
         )
     return expected
