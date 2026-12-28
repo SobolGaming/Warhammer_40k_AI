@@ -1,5 +1,5 @@
 {
-  "as_of_main": "8d5a6121c6cb6ff67b4bc838da7d70504572dd85",
+  "as_of_main": "8834d83c665ba8acaa4485b904aa0359a45f4d6b",
   "completion_rule": "Every assigned group must have linked merged PR coverage and verified evidence. Record those PRs, the full group set and verification references in completion. Resolve all blockers first.",
   "context_only": {
     "900": "Original 74-batch evidence index",
@@ -7,11 +7,22 @@
   },
   "packages": {
     "P01": {
-      "blockers": [
-        "Final integration and independent verification of the complete package remain open."
-      ],
-      "completion": null,
-      "delivery": "partial-merged",
+      "blockers": [],
+      "completion": {
+        "groups": [
+          1,
+          5,
+          8,
+          9,
+          13
+        ],
+        "prs": [
+          907
+        ],
+        "verification": "Merged 8834d83c665ba8acaa4485b904aa0359a45f4d6b. Check packages.json sheets by rank against december-price-origins.json. Under tests/infrastructure/missions/unit use test_december_registered_catalog.py for source and price identity, test_december_component_prices.py for role, gear, price and linked pilot, test_december_assembled_rosters.py for strict roster legality and test_december_price_context.py for section, occurrence and legal intermediate strength.",
+        "verified": true
+      },
+      "delivery": "completed",
       "evidence": [
         {
           "paths": [
@@ -48,12 +59,40 @@
           "scope": "Private price projection covers 808 routes across groups 1, 5, 8, 9 and 13. Of these, 807 have a direct price record and Sir Hekhtur is linked to Canis Rex. The owner-approved next printed size within each copy bracket passed 50 intermediate cases and 34 rejection controls. Full roster and equipment coverage remains unverified.",
           "sha256": "497ff73e3b77960d78af55e1deefb15ef1db31c84822a949082f2c4d28770e49",
           "status": "private-tested"
+        },
+        {
+          "paths": [
+            "src/warhammer40k_core/engine/army_points.py",
+            "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/mfm-price-exclusions.json",
+            "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/mfm-stock-prices.json",
+            "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py",
+            "tests/data/december-assembled-rosters.json",
+            "tests/data/december-component-prices.json",
+            "tests/data/december-context-controls.json",
+            "tests/data/december-detachment-prices.json",
+            "tests/data/december-knight-selection.json",
+            "tests/data/december-price-origins.json",
+            "tests/data/december-starting-strength.json",
+            "tests/infrastructure/missions/unit/test_december_assembled_rosters.py",
+            "tests/infrastructure/missions/unit/test_december_component_prices.py",
+            "tests/infrastructure/missions/unit/test_december_price_context.py",
+            "tests/infrastructure/missions/unit/test_december_registered_catalog.py"
+          ],
+          "pr": 907,
+          "scope": "G1, G9 and G13 cover 608 projections, 62 drafts and 12 conditional price reviews. Across all five groups, 807 direct price and card links plus one linked pilot cover 808 routes. G5 verifies 19 physical component cases with 136 valid and 13 invalid selections. G8 verifies 107 sheets in 56 legal rosters. This closes the roster prerequisites only. Playable kits, equipment effects and combat remain with their owning packages.",
+          "verified_groups": [
+            1,
+            5,
+            8,
+            9,
+            13
+          ]
         }
       ],
       "name": "Roster projection and legal stock controls",
       "open_prs": [],
-      "public_status": "started",
-      "status": "started"
+      "public_status": "completed",
+      "status": "completed"
     },
     "P02": {
       "blockers": [
@@ -846,6 +885,14 @@
       "merged_at": "2026-12-28T16:00:36Z",
       "state": "merged",
       "title": "Bind tracked targets and reroll grants to their physical owners"
+    },
+    "907": {
+      "base": "8d5a6121c6cb6ff67b4bc838da7d70504572dd85",
+      "head": "7b53d2cfadb8c5bd0d30ca21dc446c3279a90b7e",
+      "merge": "8834d83c665ba8acaa4485b904aa0359a45f4d6b",
+      "merged_at": "2026-12-28T18:34:29Z",
+      "state": "merged",
+      "title": "Track R4.1 package delivery and bind December roster prices to legal unit sizes"
     }
   },
   "schedule_sha256": "2d11173fd18057f01de1a982014468d02f0469ae2d6528787d1a339a09fa3b24",

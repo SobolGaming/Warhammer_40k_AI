@@ -1,8 +1,8 @@
 # December v1008 implementation schedule
 
-**Linked pull requests**  0 completed · 23 started · 19 outstanding
+**Linked pull requests**  1 completed · 22 started · 19 outstanding
 
-**Including private work**  0 completed · 26 started · 16 outstanding
+**Including private work**  1 completed · 25 started · 16 outstanding
 
 **R4.1 governs package order.** Use [status.json](status.json) for delivery status and [packages.json](packages.json) for package membership, owners and dependencies. The [prior index](../roadmap_v1/manifest.json) retains the original 74 batch IDs for source and test traceability.
 
@@ -12,7 +12,7 @@ The schedule assigns 441 groups to 42 packages. The four groups in H1, H2 and H3
 
 | ID | Package | Public | Overall | Merged work | Open work | Depends on | Evidence and limits |
 |---|---|---|---|---|---|---|---|
-| P01 | Roster projection and legal stock controls | started | started | #901, #905 | — | — | #901 December price and profile bindings for the tested stock subset. #905 Cultist Firebrand points and Command target fixtures. Private price projection covers 808 routes across groups 1, 5, 8, 9 and 13. Of these, 807 have a direct price record and Sir Hekhtur is linked to Canis Rex. The owner-approved next printed size within each copy bracket passed 50 intermediate cases and 34 rejection controls. Full roster and equipment coverage remains unverified. Final integration and independent verification of the complete package remain open. |
+| P01 | Roster projection and legal stock controls | completed | completed | #901, #905, #907 | — | — | #901 December price and profile bindings for the tested stock subset. #905 Cultist Firebrand points and Command target fixtures. #907 G1, G9 and G13 cover 608 projections, 62 drafts and 12 conditional price reviews. Across all five groups, 807 direct price and card links plus one linked pilot cover 808 routes. G5 verifies 19 physical component cases with 136 valid and 13 invalid selections. G8 verifies 107 sheets in 56 legal rosters. This closes the roster prerequisites only. Playable kits, equipment effects and combat remain with their owning packages. Private price projection covers 808 routes across groups 1, 5, 8, 9 and 13. Of these, 807 have a direct price record and Sir Hekhtur is linked to Canis Rex. The owner-approved next printed size within each copy bracket passed 50 intermediate cases and 34 rejection controls. Full roster and equipment coverage remains unverified. |
 | P02 | Factory geometry after physical allocation | outstanding | started | — | — | — | Private Neophyte allocation and deployment replay. Mixed crew geometry and Boyz variant authority remain open. |
 | P03 | FRAME footprints and fitted kit variants | started | started | #901 | — | P02 | #901 Fitted hull and raised-part geometry checks for selected profiles. Variant contours and unverified component shapes still need evidence. |
 | P04 | Multi-body placement and pose authority | started | started | #901 | — | P03 | #901 One physical pair must satisfy both FRAME coherency limits. Independent Guardian crew identity and placement remain open. |
@@ -64,6 +64,7 @@ The schedule assigns 441 groups to 42 packages. The four groups in H1, H2 and H3
 - [#904](https://github.com/SobolGaming/Warhammer_40k_AI/pull/904) Preserve printed AP, physical reroll eligibility and pending decisions through restore (merged, [58057e67a92a](https://github.com/SobolGaming/Warhammer_40k_AI/commit/58057e67a92ae35313250534c4e951d1dea08a98))
 - [#905](https://github.com/SobolGaming/Warhammer_40k_AI/pull/905) Validate paid rerolls on restore and align Command targets and casualty scoring (merged, [275cd2ffc4c1](https://github.com/SobolGaming/Warhammer_40k_AI/commit/275cd2ffc4c140373a54a3c5062a9801fdf471a0))
 - [#906](https://github.com/SobolGaming/Warhammer_40k_AI/pull/906) Bind tracked targets and reroll grants to their physical owners (merged, [8d5a6121c6cb](https://github.com/SobolGaming/Warhammer_40k_AI/commit/8d5a6121c6cb6ff67b4bc838da7d70504572dd85))
+- [#907](https://github.com/SobolGaming/Warhammer_40k_AI/pull/907) Track R4.1 package delivery and bind December roster prices to legal unit sizes (merged, [8834d83c665b](https://github.com/SobolGaming/Warhammer_40k_AI/commit/8834d83c665ba8acaa4485b904aa0359a45f4d6b))
 
 ## Keeping status current
 
