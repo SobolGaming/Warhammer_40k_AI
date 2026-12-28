@@ -23,9 +23,69 @@ class Tacoma2026SourceAuditResult:
 
 
 def audit_tacoma_2026_sources(repository_root: Path) -> Tacoma2026SourceAuditResult:
-    root = repository_root.resolve()
+    return TacomaSourceAudit().check(repository_root)
+
+
+_ARTIFACTS = (
+    "Datasheets.json",
+    "Abilities.json",
+    "Datasheets_abilities.json",
+    "Datasheets_leader.json",
+    "Datasheets_keywords.json",
+)
+
+
+@dataclass(frozen=True, slots=True)
+class _VerifiedSnapshot:
+    root: Path
+    hashes: tuple[str, ...]
+    result: Tacoma2026SourceAuditResult
+
+
+class TacomaSourceAudit:
+    """Only reuse the last immutable finding within a single generator invocation."""
+
+    def __init__(self) -> None:
+        self._last: _VerifiedSnapshot | None = None
+
+    def check(self, repository_root: Path) -> Tacoma2026SourceAuditResult:
+        root = repository_root.resolve()
+        manifest_path = root / "docs/source_rules/tacoma-open-2026-source-package.json"
+        manifest_bytes = _read_bytes(manifest_path)
+        pdf_hash = _verify_source(root, manifest_path, manifest_bytes)
+        snapshot_root = root / _WAHAPEDIA_SNAPSHOT
+        last = self._last
+        manifest_hash = hashlib.sha256(manifest_bytes).hexdigest()
+        hashes = [manifest_hash, pdf_hash]
+        reusable = last is not None and last.root == root and last.hashes[:2] == tuple(hashes)
+        rows: list[tuple[dict[str, object], ...]] = []
+        pending: list[tuple[Path, bytes]] = []
+        for index, name in enumerate(_ARTIFACTS, start=2):
+            path = snapshot_root / name
+            data = _read_bytes(path)
+            digest = hashlib.sha256(data).hexdigest()
+            hashes.append(digest)
+            if reusable and last is not None and last.hashes[index] == digest:
+                pending.append((path, data))
+                continue
+            # Each pending prefix was already structurally valid. The first change
+            # requires all five decoded tables. Never read a later file before
+            # validating an earlier one that differs from its verified snapshot.
+            if pending:
+                rows.extend(_artifact_rows(p, raw) for p, raw in pending)
+                pending.clear()
+            reusable = False
+            rows.append(_artifact_rows(path, data))
+        if reusable and last is not None:
+            return last.result
+        result = _verify_attachments(pdf_hash, tuple(rows))
+        self._last = _VerifiedSnapshot(root, tuple(hashes), result)
+        return result
+
+
+def _verify_source(root: Path, manifest_path: Path, content: bytes) -> str:
     manifest = _json_object(
-        _read_json(root / "docs/source_rules/tacoma-open-2026-source-package.json"),
+        _read_json(manifest_path, content),
         "Tacoma source-package manifest",
     )
     _verify_manifest_identity(manifest)
@@ -37,12 +97,13 @@ def audit_tacoma_2026_sources(repository_root: Path) -> Tacoma2026SourceAuditRes
             "Tacoma source PDF SHA-256 drifted from the committed source-package manifest."
         )
 
-    snapshot_root = root / _WAHAPEDIA_SNAPSHOT
-    datasheets = _artifact_rows(snapshot_root / "Datasheets.json")
-    abilities = _artifact_rows(snapshot_root / "Abilities.json")
-    datasheet_abilities = _artifact_rows(snapshot_root / "Datasheets_abilities.json")
-    leader_rows = _artifact_rows(snapshot_root / "Datasheets_leader.json")
-    keyword_rows = _artifact_rows(snapshot_root / "Datasheets_keywords.json")
+    return actual_pdf_hash
+
+
+def _verify_attachments(
+    actual_pdf_hash: str, rows: tuple[tuple[dict[str, object], ...], ...]
+) -> Tacoma2026SourceAuditResult:
+    datasheets, abilities, datasheet_abilities, leader_rows, keyword_rows = rows
 
     cult_ambush_ability_ids = {
         _required_string(fields, "id")
@@ -122,8 +183,8 @@ def _verify_manifest_identity(manifest: dict[str, object]) -> None:
             )
 
 
-def _artifact_rows(path: Path) -> tuple[dict[str, object], ...]:
-    artifact = _json_object(_read_json(path), str(path))
+def _artifact_rows(path: Path, content: bytes) -> tuple[dict[str, object], ...]:
+    artifact = _json_object(_read_json(path, content), str(path))
     rows = artifact.get("rows")
     if type(rows) is not list:
         raise Tacoma2026SourceAuditError(f"{path} rows must be a list.")
@@ -134,12 +195,17 @@ def _artifact_rows(path: Path) -> tuple[dict[str, object], ...]:
     return tuple(fields)
 
 
-def _read_json(path: Path) -> object:
+def _read_bytes(path: Path) -> bytes:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return path.read_bytes()
     except FileNotFoundError as exc:
         message = f"Required Tacoma audit source is missing: {path}"
         raise Tacoma2026SourceAuditError(message) from exc
+
+
+def _read_json(path: Path, content: bytes) -> object:
+    try:
+        return json.loads(content.decode("utf-8"))
     except json.JSONDecodeError as exc:
         raise Tacoma2026SourceAuditError(f"Tacoma audit source is malformed JSON: {path}") from exc
 

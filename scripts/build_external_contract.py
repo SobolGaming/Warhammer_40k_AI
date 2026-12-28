@@ -26,7 +26,7 @@ from jsonschema import Draft202012Validator
 from proposal_source_index import ProposalSourceIndex
 from referencing import Resource
 from referencing.jsonschema import DRAFT202012, EMPTY_REGISTRY, Schema, SchemaRegistry
-from tacoma_2026_source_audit import audit_tacoma_2026_sources
+from tacoma_2026_source_audit import TacomaSourceAudit
 
 from warhammer40k_core.adapters import capability_manifest, session_protocol, session_recovery
 from warhammer40k_core.adapters.access_control import (
@@ -262,24 +262,27 @@ def main() -> int:
     args = parser.parse_args()
     if args.check and args.write_baseline:
         raise ExternalContractError("--check and --write-baseline are mutually exclusive.")
+    source_audit = TacomaSourceAudit()
     if args.check:
         _verify_regenerated_contract_bundle()
-        verify_contract_bundle(base_ref=args.base_ref)
+        verify_contract_bundle(base_ref=args.base_ref, source_audit=source_audit)
         return 0
     if args.write_baseline:
         _new_compatibility_baseline_target(base_ref=args.base_ref)
     _clean_generated_contract_outputs(contract_root=CONTRACT_ROOT)
     with _example_build_identity():
-        write_contract_examples()
+        write_contract_examples(source_audit=source_audit)
     if args.write_baseline:
         _write_new_compatibility_baseline(base_ref=args.base_ref)
     _write_json(MANIFEST_PATH, _contract_manifest())
-    verify_contract_bundle(base_ref=args.base_ref)
+    verify_contract_bundle(base_ref=args.base_ref, source_audit=source_audit)
     return 0
 
 
-def write_contract_examples() -> None:
-    audit_tacoma_2026_sources(ROOT)
+def write_contract_examples(*, source_audit: TacomaSourceAudit | None = None) -> None:
+    if source_audit is None:
+        source_audit = TacomaSourceAudit()
+    source_audit.check(ROOT)
     export_ui_contract_files(output_root=GENERATED_OUTPUT_ROOT)
     _write_missing_proposal_examples()
 
@@ -412,8 +415,12 @@ def _phase18l_persistence_example() -> JsonValue:
     return server.persistence_payload()
 
 
-def verify_contract_bundle(*, base_ref: str | None = None) -> None:
-    audit_tacoma_2026_sources(ROOT)
+def verify_contract_bundle(
+    *, base_ref: str | None = None, source_audit: TacomaSourceAudit | None = None
+) -> None:
+    if source_audit is None:
+        source_audit = TacomaSourceAudit()
+    source_audit.check(ROOT)
     schemas = _schema_payloads()
     if set(schemas) != set(_schema_file_names()):
         raise ExternalContractError("External contract schema discovery drifted.")
