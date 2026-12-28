@@ -1,4 +1,4 @@
-"""Verify the original Pink and Pact regressions against immutable #903 inputs."""
+"""Verify the original Pink, Pact and Hellflayer regressions against immutable #903 inputs."""
 
 from __future__ import annotations
 
@@ -23,6 +23,8 @@ NODE = TEST + "::test_pink_split_preserves_prior_scoring_checkpoint"
 TEST_SHA = "0b038d5c11b8c822562add736110ab8d91286e0935cbb7a4ac30e624f5f59a47"
 PACT = "tests/factions/chaos_daemons/integration/test_pact_formation_replay.py"
 PACT_SHA = "b2693d7a4f9514e06ed50c5aa3b39f25a2c4df9b7cde4045b81d3ac4ca400d96"
+HELL = "tests/factions/chaos_daemons/integration/test_hellflayers_v1008.py"
+HELL_SHA = "6fd0e74c1c5a86df5468fec19d544a7e5eb273144e28b29c40426730ceb7f04a"
 IDS = (
     NODE,
     *(
@@ -37,6 +39,7 @@ IDS = (
             "test_unrelated_and_terminal",
         )
     ),
+    HELL + "::test_frenzy_after_crushing_impact_keeps_guard_until_charge_end",
 )
 GIT = ("git", "--no-replace-objects")
 type Rows = dict[str, tuple[str, str, str]]
@@ -118,8 +121,8 @@ def receive(root: Path, rows: Rows) -> None:
 def verify_pass(xml: bytes) -> None:
     report = ET.fromstring(xml)
     (suite,) = report.findall("testsuite")
-    if [suite.get(x) for x in ("tests", "failures", "errors", "skipped")] != ["8", "0", "0", "0"]:
-        raise ValueError("Eight passing regressions required")
+    if [suite.get(x) for x in ("tests", "failures", "errors", "skipped")] != ["9", "0", "0", "0"]:
+        raise ValueError("Nine passing regressions required")
     cases = report.findall(".//testcase")
     actual = [f"{c.attrib['classname'].replace('.', '/')}.py::{c.attrib['name']}" for c in cases]
     if sorted(actual) != sorted(IDS) or any(len(case) for case in cases):
@@ -158,6 +161,7 @@ def main() -> None:
         if (
             digest((root / TEST).read_bytes()) != TEST_SHA
             or digest((root / PACT).read_bytes()) != PACT_SHA
+            or digest((root / HELL).read_bytes()) != HELL_SHA
             or digest((root / "uv.lock").read_bytes()) != LOCK
         ):
             raise ValueError("Incorrect original test or lock")
@@ -185,7 +189,7 @@ def main() -> None:
         verify_pass(result)
         receipt = {
             "selectors": IDS,
-            "test_sha256": {TEST: TEST_SHA, PACT: PACT_SHA},
+            "test_sha256": {TEST: TEST_SHA, PACT: PACT_SHA, HELL: HELL_SHA},
             "base": BASE,
             "tree": TREE,
             "build": BUILD,

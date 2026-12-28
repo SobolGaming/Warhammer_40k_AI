@@ -756,7 +756,7 @@ jobs:
           path: ${{ runner.temp }}/v1-${{ github.run_id }}-${{ github.run_attempt }}/results/
           if-no-files-found: error
 
-      - name: Require the original Pink and Pact regressions
+      - name: Require the original Pink, Pact and Hellflayer regressions
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
           PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -765,7 +765,7 @@ jobs:
           uv run --no-sync python -I -B scripts/verify_pink_pact_903.py \
             "$RUNNER_TEMP/pink-pact-903-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
 
-      - name: Preserve separate Pink and Pact historical results
+      - name: Preserve separate Pink, Pact and Hellflayer historical results
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: pink-pact-903-${{ github.run_id }}-${{ github.run_attempt }}

@@ -56693,6 +56693,8 @@
         "tests/factions/chaos_daemons/integration/test_hellflayers_v1008.py"
       ],
       "owners": [
+        "_impact_after_shooting",
+        "test_crushing_impact_spares_guard_on_one_wound",
         "test_frenzy_after_crushing_impact_keeps_guard_until_charge_end"
       ],
       "families": [],

@@ -2,11 +2,11 @@
   "base": "116aa3de59702819db38375489c2048f1c4425c0",
   "changes": {
     ".github/workflows/ci.yml": {
-      "after_sha256": "8d106238d7917866d683ea29f513ff73257b3f1842dec068f97d8e5901bee5af",
+      "after_sha256": "568d1bf2599a8005ae6788cbc80f096ad6b2aded9ea2cedd89f0e9f04be70dfd",
       "before_sha256": "033fa34ebc86472f22eeb63784931b6520fb0f3e80fdb9c9d1f01cf2f81d349e",
       "owners": {
         "@document": {
-          "after": "8d106238d7917866d683ea29f513ff73257b3f1842dec068f97d8e5901bee5af",
+          "after": "568d1bf2599a8005ae6788cbc80f096ad6b2aded9ea2cedd89f0e9f04be70dfd",
           "before": "033fa34ebc86472f22eeb63784931b6520fb0f3e80fdb9c9d1f01cf2f81d349e"
         }
       }
@@ -92,21 +92,21 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "9a44c2b955d2df1d1553603ddec442f9fe620b151bd4fe296a6f846b7a31d09d",
+      "after_sha256": "2844749cfefe8355369e337bdd2978449e80c292b476a2e5c2c5f1f6d4ce03ca",
       "before_sha256": "ecae74f0de56caacd79e52b533bc058f1b9fe8c9dabe1a1256eb016df14c9469",
       "owners": {
         "@document": {
-          "after": "9a44c2b955d2df1d1553603ddec442f9fe620b151bd4fe296a6f846b7a31d09d",
+          "after": "2844749cfefe8355369e337bdd2978449e80c292b476a2e5c2c5f1f6d4ce03ca",
           "before": "ecae74f0de56caacd79e52b533bc058f1b9fe8c9dabe1a1256eb016df14c9469"
         }
       }
     },
     "scripts/verify_pink_pact_903.py": {
-      "after_sha256": "b4fbed9a84289ba940eecb753cba1a28fec145680cdf0ce5e2b817ce89500126",
+      "after_sha256": "c6d9cecfd6c894dd78d82e318d3d64fbca397711669e8c29e36a987a4eecaa4f",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "e21e09ef0c22a2716cdaa291e8deceb7f8abbc2314f5d1bd0fd64446bfbc11ab",
+          "after": "3b28513b5cba86496846c39e9f3925415c4845abbe728f8a2e7f88e9ead448e0",
           "before": null
         },
         "digest": {
@@ -118,7 +118,7 @@
           "before": null
         },
         "main": {
-          "after": "826ca4d1133a5562d5614cbe70c0f08e69b52218a7bee801c2f36eb5f12cacac",
+          "after": "aaba3bc010bb672e364e2721538c37e233958f17fda6eed485b66779341fddb8",
           "before": null
         },
         "receive": {
@@ -126,7 +126,7 @@
           "before": null
         },
         "verify_pass": {
-          "after": "509227bcc0f4c29909c3afd33065375672132f4613aaf2c293f5cf9fcd93ad4b",
+          "after": "821952f91f369d31cbd311ed4e17ec64bbdba3f273645a18e629c34c898c8049",
           "before": null
         }
       }
@@ -869,6 +869,24 @@
         }
       }
     },
+    "tests/factions/chaos_daemons/integration/test_hellflayers_v1008.py": {
+      "after_sha256": "106e4cb8ea6d089266f0338c333f80f3cffd212134c0a19a0f5dd1bb3edf02f7",
+      "before_sha256": "6fd0e74c1c5a86df5468fec19d544a7e5eb273144e28b29c40426730ceb7f04a",
+      "owners": {
+        "_impact_after_shooting": {
+          "after": "e407438cdc0eea804a8bbef47352747b70be1fff33fe1e049a801a7d9cd284dd",
+          "before": null
+        },
+        "test_crushing_impact_spares_guard_on_one_wound": {
+          "after": "0b92d63ccaef217fbf6e5f0485f1cef556a2ae65c9a0481de201bba51f28976b",
+          "before": null
+        },
+        "test_frenzy_after_crushing_impact_keeps_guard_until_charge_end": {
+          "after": "1c61ae7123fd9fb8f74c7930cfc7d6d2b4aa432ecc1285d6b686511b6c2f2015",
+          "before": "52e4b37411cc2b6e2cc881d49939e47dd7701382c3143b16c7fc7a2f345cc6f3"
+        }
+      }
+    },
     "tests/factions/chaos_daemons/integration/test_pact_formation_replay.py": {
       "after_sha256": "2d716f0981516e557fa003e78ebb1c3a3519d8f87ede62b11cb97ba23cbab939",
       "before_sha256": "b2693d7a4f9514e06ed50c5aa3b39f25a2c4df9b7cde4045b81d3ac4ca400d96",
@@ -1162,7 +1180,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "a6bdef123b64fb33b78e3d24ad8d93f7e85b1155b3f16ccc11a8e7c96ae864b5",
+  "operation_map_sha256": "cc89c61cbd0eaec7fa09b66b8927c9f39a97f915b0b25cb5354264737688ede1",
   "policy": "rules-engine-performance-v3",
   "rows": {
     ".github/workflows/ci.yml": {
@@ -1171,7 +1189,7 @@
         "behavioral-worker-progress",
         "covered-shard-workload"
       ],
-      "rationale": "Execute the original Pink and Pact checks separately after coverage with no change to active sharding, historical Quills or branch coverage.",
+      "rationale": "Execute the original Pink, Pact and Hellflayer checks separately after coverage with no change to active sharding, historical Quills or branch coverage.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1279,7 +1297,7 @@
       "operations": [
         "pink-pact-903-preservation-runner"
       ],
-      "rationale": "Verify the eight original Pink and Pact selectors against the immutable pre-change source, dependency, build and test inputs.",
+      "rationale": "Verify the nine original Pink, Pact and Hellflayer selectors against the immutable pre-change source, dependency, build and test inputs.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1863,6 +1881,16 @@
         "december-receiver-test-formation-offer-v1008"
       ],
       "rationale": "Exercise the registered source and legal decision path in test_formation_offer_v1008 without removing existing cases.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/factions/chaos_daemons/integration/test_hellflayers_v1008.py": {
+      "category": "measured_workload",
+      "operations": [
+        "p08-escape-test-hellflayers-v1008"
+      ],
+      "rationale": "Check the original survival and focused lethal paths on the same charge, protecting the original ordinary lethal capture separately.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
