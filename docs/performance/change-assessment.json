@@ -21,6 +21,16 @@
         }
       }
     },
+    "ci/behavioral-selector-transfers-v1.json": {
+      "after_sha256": "133b6bac984b66fade512ca2b09aa375d4b87d01e717883dff954ffb335f9a69",
+      "before_sha256": "8b6f06e27a55b378f62348fb610477517ffefef49a2d7b17b054ae371c92d385",
+      "owners": {
+        "@document": {
+          "after": "133b6bac984b66fade512ca2b09aa375d4b87d01e717883dff954ffb335f9a69",
+          "before": "8b6f06e27a55b378f62348fb610477517ffefef49a2d7b17b054ae371c92d385"
+        }
+      }
+    },
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
       "after_sha256": "c10814c9f5df3ebd8df2141ee6b49f1bbc58ada176d8c16ca19b75d14f3fcc10",
       "before_sha256": "e87cebbf1f2bd884e1f6acf1e5aa5ac895284625b675366604ee683ab0d2e793",
@@ -228,6 +238,20 @@
         "@document": {
           "after": "1bd264d95b01ef4f9afadae765d869e8da2610b7ac266c70f78a2571df0e17ba",
           "before": "421caa5f3c5e99727465fbabb868285d7ef9a629dde15b3c6f1e8bffdb131f78"
+        }
+      }
+    },
+    "scripts/live_behavioral_shards.py": {
+      "after_sha256": "4bac63cbb8f6de53774621c7f293d343be4ecbcc1609574f4ce654a4e05f5c3e",
+      "before_sha256": "7c5c9e6f80677a6cf1247eb05c9b8884ff3b7e3e0f68098ec55f3bb39b85b14e",
+      "owners": {
+        "@module": {
+          "after": "c8b2cb857f1a30ae29f84ebf9798e7d5e1daf1c518a8e706557f2b0eeca99d00",
+          "before": "572efe9291025a6731b99d4e4dbb4b600898dc47cf894522da2a4bfb59b6a59d"
+        },
+        "_final_assignments": {
+          "after": "f913ac3d6495c607e67cfea5a46f88f25d66a7eead7c2ff0c688720daca6422f",
+          "before": "d49eeefe48650c964bb8416bd6018c7230c7bb43a771326ba7fd984496ee8425"
         }
       }
     },
@@ -2835,6 +2859,20 @@
         }
       }
     },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "after_sha256": "a67fe8d36c0b822daf85ce43acca60b052ab2deb00c4aabe54dac7486fc0dc8f",
+      "before_sha256": "9294a89d6681e913e38600ee1d4bb1f82934c1c446cb99ea924150eb6e586bc0",
+      "owners": {
+        "_check_completed_transfers": {
+          "after": "76e838c26c89f5fd91e4c833a4ae9ff075cb27ffa70f0168ad66566574b1c056",
+          "before": "4eecd85d0f835c049ec43bccae3a662dc51a3d5987975b1ea87fc4027042a518"
+        },
+        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
+          "after": "5f1f672b39518a5c41f354f48b9a668df1d940c137428c7de6405212c6e32842",
+          "before": "56c9445f9e0c602acbf5856e6b2d8ea6363cf4612b590d8e946715d4199a9351"
+        }
+      }
+    },
     "tests/code_quality/test_phase14h_attack_resolution_convergence.py": {
       "after_sha256": "f524b74e47bdfeade17a96dbd40f7c141dcbd064d27c05264128fceb6aad8948",
       "before_sha256": "051e2b2d157f9e4138b295f0363d07104b06a13237f1ed9948adadc5f039674c",
@@ -4163,6 +4201,16 @@
       "source_obligation": "Preserve the original source identities and distinguish catalog descriptors from operational support.",
       "unchanged_work": "Keep the same comparison workloads, historical records, sample counts and serial approval limits."
     },
+    "ci/behavioral-selector-transfers-v1.json": {
+      "category": "measured_workload",
+      "operations": [
+        "behavioral-selector-transfers"
+      ],
+      "rationale": "Split Shadow Legion for independent placement and bind completed transfers to the exact cached and fallback 9,238-case layouts. Preserve roster, coverage, timing limits and every prior schedule.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
       "category": "rule_semantics",
       "operations": [
@@ -4352,6 +4400,16 @@
       ],
       "source_obligation": "Tormentbringer 000004100 Hysterical Frenzy on its own attached formation with Hellflayers 000001144. Verify physical source through attack completion. Horrifying Beauty in Shadow triggers one D3 and Hysterical Frenzy on distinct physical victims. Section 09.07 Desperate Escape and December Hysterical Frenzy. Section 15.05 Crushing Impact is a separate Charge control. Section 09.07, December Bane of Cowards and Hysterical Frenzy retain the physical obstacle until reaction completion. December card grants on four physical Leader sources and the core duplicate ability rule govern selection and allocation. Karanak December prey permits melee wound rerolls by models in its unit against the selected enemy and mandates selection after destruction. December Batch 15 card 27 supplies the physical shield and unit allocation clauses. Prioritised Efficiency uses the current unit for objective and Fortify Takeover effects. December Batch 21 cards 60 and 61, printed Shield Drone +1 per copy, up to two. December Batch 20 cards 56 and 59, all-model exchanges. Core 19.04 and v1008 Rampart Crest, Orikan and Exalted Sorcerer exact leading scopes. Core 19.04 and v1008 Rampart Crest, Blessed Wardings, Orikan and Exalted Sorcerer exact leading scopes. Technomancer Support leading Immortals grants unrestricted 5+ Feel No Pain to its unit. Primaris Psyker 98160406 and Brotherhood Librarian 3450d983 grant 4+ against Psychic Attacks to the led unit. Preserve exact bearer and printed psychic or mortal context for the catalog protection, with independent unconditional leading grant. Canoness Null Rod leading grant and Broadside unit, Krieg bearer unit and Norn model exact mortal-only sources.",
       "unchanged_work": "Preserve optional decisions, per-model rolled reactions, mortal and normal damage provenance, cleanup timing and exact replay. Preserve actor, physical source, original dice provenance, reaction eligibility and replay. Preserve original movement proposal, model poses through expiry, voluntary hazard evidence, legal decisions and replay. Preserve completed hazard rolls, damage, rejection provenance, source selection, movement path and decision history. Original typed properties, target scopes and attack decisions are retained. A single matching rule descriptor is backed by each distinct source. The existing selection request, result, record and replay payloads remain intact. The live source and supplied attack axes must agree. Preserve all physical selections, existing bearer-only effects, damage rolls, limitations and combat decision authority. Retain the separate Shield Generator save, physical option caps, fixed Wounds replacements and all native replay controls. Keep unflagged choices, per-bearer limits, printed counts and native replay controls. Keep bearer-specific sources, independent saves, Shield Drone additions and attack-scoped presence. Preserve physical damage source, recorded attacks, typed conditional exclusions, grant expiry and replay. Keep physical bearer, active attachment, classified damage context, prior unconditional consumers, mortal provenance and expiry. Retain damage timing, active ownership, choice ordering and conflict checks, existing collars and removal semantics. Retain real source ownership, conditional protections, recorded choices, damage attribution and expiry."
+    },
+    "scripts/live_behavioral_shards.py": {
+      "category": "measured_workload",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "rationale": "Split Shadow Legion for independent placement and bind completed transfers to the exact cached and fallback 9,238-case layouts. Preserve roster, coverage, timing limits and every prior schedule.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "scripts/verify_sharp_quills_v1.py": {
       "category": "measured_workload",
@@ -6182,6 +6240,16 @@
       "selected_families": [],
       "source_obligation": "Upgrade leading protection only after credited Fight destruction, preserving eligibility and expiry through replay.",
       "unchanged_work": "Preserve physical ownership, exact decisions, restore and replay without changing support for missing stock."
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "category": "measured_workload",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "rationale": "Split Shadow Legion for independent placement and bind completed transfers to the exact cached and fallback 9,238-case layouts. Preserve roster, coverage, timing limits and every prior schedule.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "tests/code_quality/test_phase14h_attack_resolution_convergence.py": {
       "category": "governance",

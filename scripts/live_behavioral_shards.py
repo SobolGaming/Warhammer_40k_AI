@@ -229,6 +229,7 @@ EXPENSIVE_SELECTOR_PAIRS = (
 # budget when LPT leaves the blob on one runner with other heavy selectors.
 SPLIT_MODULES = frozenset(
     {
+        "tests/factions/chaos_daemons/unit/test_shadow_legion_allies.py",
         "tests/factions/aeldari/integration/test_anvanth_two_rounds.py",
         "tests/factions/aeldari/unit/test_battle_focus_consumers.py",
         "tests/factions/aeldari/unit/test_lhykhis.py",
@@ -766,10 +767,13 @@ def _final_assignments(
         # both main run 51972634153 and PR run 52076867411.
         "44001bc60478bc1cdabe17e6e02d02156f1f47feb7764f32b882832989dc9603",
         "03e2038cf6249260681ffc985788278c5e33252a7da4ec484dbfb2312d573412",
+        # 9,238 cases. Warm and fallback layouts, completed selectors from four runs.
+        "eb4f07e658a3601939ecef26f6e694269ed7f7787b2a9131149795aa74157a6e",
+        "4cd71739d14caed058e0f576b10875d93c76c1f5419d0266e863b4eb247110ff",
     }:
         raw = (ROOT / "ci/behavioral-selector-transfers-v1.json").read_bytes()
         if hashlib.sha256(raw).hexdigest() != (
-            "8b6f06e27a55b378f62348fb610477517ffefef49a2d7b17b054ae371c92d385"
+            "133b6bac984b66fade512ca2b09aa375d4b87d01e717883dff954ffb335f9a69"
         ):
             raise ValueError("Behavioral selector transfer data changed.")
         moves = cast(list[tuple[int, int, str]], json.loads(raw)[layout])
