@@ -21,6 +21,96 @@
         }
       }
     },
+    "docs/performance/current/marks-275cd2ff-dice.json": {
+      "after_sha256": "db55725f38db66ecf17be5a0de930eedcb5fd4aaddcf770a312a3d6cea9fee24",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "db55725f38db66ecf17be5a0de930eedcb5fd4aaddcf770a312a3d6cea9fee24",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/marks-275cd2ff-dice_sustained.json": {
+      "after_sha256": "585449e268e1f9497ef0cce8f4ce5b082331faf588d361500dd16f45e78ff783",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "585449e268e1f9497ef0cce8f4ce5b082331faf588d361500dd16f45e78ff783",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/marks-275cd2ff-external_contract_source_reuse.json": {
+      "after_sha256": "25a3dc70adb005fdb59e608a5203de338f900487eef6511304f8513754b04b38",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "25a3dc70adb005fdb59e608a5203de338f900487eef6511304f8513754b04b38",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/marks-275cd2ff-fight.json": {
+      "after_sha256": "8a8a5d525e6ea2cc65e180e84d2f3844a57eeb8c48f2399223d97847b010b058",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "8a8a5d525e6ea2cc65e180e84d2f3844a57eeb8c48f2399223d97847b010b058",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/marks-275cd2ff-native_charge_rerolls.json": {
+      "after_sha256": "fd6f20bf555e6fc5ac44cb31882ec4915c0f235b8dcc17e117f9fb279ef7849e",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "fd6f20bf555e6fc5ac44cb31882ec4915c0f235b8dcc17e117f9fb279ef7849e",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/marks-275cd2ff-reconstruction.json": {
+      "after_sha256": "89ac4c040d25305786ed44dee0e54dc73c4f9cbe1923282254e6c7cb66641fc3",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "89ac4c040d25305786ed44dee0e54dc73c4f9cbe1923282254e6c7cb66641fc3",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/marks-275cd2ff-setup.json": {
+      "after_sha256": "a4ecf0e6b446f2362017ae7317ee5d203b7177c7c6bc0c20f44279e40819e530",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "a4ecf0e6b446f2362017ae7317ee5d203b7177c7c6bc0c20f44279e40819e530",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/marks-275cd2ff-visibility.json": {
+      "after_sha256": "2df7178b01ee338b563f4f0adea17d68f4d1deb39d798edd78049429759961ed",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "2df7178b01ee338b563f4f0adea17d68f4d1deb39d798edd78049429759961ed",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/marks-275cd2ff-external-contract.sha256": {
+      "after_sha256": "dc3ca8346e221f71125c6ce3042e14f425c5dc3894f60b9b6635b6cf4c3b80ff",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "dc3ca8346e221f71125c6ce3042e14f425c5dc3894f60b9b6635b6cf4c3b80ff",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "973af826478b7151421667ebd3777bb24ceb130693f50343c7cec474e95be699",
       "before_sha256": "c61c7fb0e1c34fbff142a8a9b45a3c300c5ac794209662cabe487488b39afb02",
@@ -373,14 +463,14 @@
     }
   },
   "comparisons": {
-    "dice": "pending/dice",
-    "dice_sustained": "pending/dice_sustained",
-    "external_contract_source_reuse": "pending/external_contract_source_reuse",
-    "fight": "pending/fight",
-    "native_charge_rerolls": "pending/native_charge_rerolls",
-    "reconstruction": "pending/reconstruction",
-    "setup": "pending/setup",
-    "visibility": "pending/visibility"
+    "dice": "docs/performance/current/marks-275cd2ff-dice.json",
+    "dice_sustained": "docs/performance/current/marks-275cd2ff-dice_sustained.json",
+    "external_contract_source_reuse": "docs/performance/current/marks-275cd2ff-external_contract_source_reuse.json",
+    "fight": "docs/performance/current/marks-275cd2ff-fight.json",
+    "native_charge_rerolls": "docs/performance/current/marks-275cd2ff-native_charge_rerolls.json",
+    "reconstruction": "docs/performance/current/marks-275cd2ff-reconstruction.json",
+    "setup": "docs/performance/current/marks-275cd2ff-setup.json",
+    "visibility": "docs/performance/current/marks-275cd2ff-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
@@ -407,6 +497,78 @@
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
+    },
+    "docs/performance/current/marks-275cd2ff-dice.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/marks-275cd2ff-dice_sustained.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice_sustained evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/marks-275cd2ff-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/marks-275cd2ff-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/marks-275cd2ff-native_charge_rerolls.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched native_charge_rerolls evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/marks-275cd2ff-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/marks-275cd2ff-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/marks-275cd2ff-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched visibility evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/marks-275cd2ff-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+      "selected_families": [],
+      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
+      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
