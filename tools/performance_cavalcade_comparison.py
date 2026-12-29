@@ -255,7 +255,7 @@ def _full_run(path: str, token: str, run_id: int, attempt: int, head: str) -> bo
     evidence = {
         k: v for k, v in results.items() if k == "coverage-gate" or k.startswith("behavior-shard-")
     }
-    expected = {f"behavior-shard-{n}": "success" for n in range(1, 13)}
+    expected = {f"behavior-shard-{n}": "success" for n in range(1, 17)}
     if evidence == {**expected, "coverage-gate": "success"}:
         return True
     if evidence == {"behavior-shard-${{ matrix.shard_id }}": "skipped", "coverage-gate": "skipped"}:

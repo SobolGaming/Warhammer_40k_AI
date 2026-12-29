@@ -1,103 +1,131 @@
 {
   "base": "f0af84b8856d7aac7b4fa8324d088081a23e3d77",
   "changes": {
-    "docs/performance/current/replay-f0af84b8-dice.json": {
-      "after_sha256": "b25da1a48aab6353050343f7e41a96d632615d4b46c6931956b9f1cd54f7f81d",
+    ".github/pull_request_template.md": {
+      "after_sha256": "c5f327414c0b7ff928dab0d8068ca32db13236d50881c875da8c1cde431622fa",
+      "before_sha256": "89b02ca9f8b57ccb6885d0f5a0d2bc9a1c0db906c8ea5b4cf97bad91267322e1",
+      "owners": {
+        "@document": {
+          "after": "c5f327414c0b7ff928dab0d8068ca32db13236d50881c875da8c1cde431622fa",
+          "before": "89b02ca9f8b57ccb6885d0f5a0d2bc9a1c0db906c8ea5b4cf97bad91267322e1"
+        }
+      }
+    },
+    ".github/workflows/ci.yml": {
+      "after_sha256": "535ff26ad89033b8fa2b953372b4faafedce9460ce19f5ee315dff8615e95f0c",
+      "before_sha256": "568d1bf2599a8005ae6788cbc80f096ad6b2aded9ea2cedd89f0e9f04be70dfd",
+      "owners": {
+        "@document": {
+          "after": "535ff26ad89033b8fa2b953372b4faafedce9460ce19f5ee315dff8615e95f0c",
+          "before": "568d1bf2599a8005ae6788cbc80f096ad6b2aded9ea2cedd89f0e9f04be70dfd"
+        }
+      }
+    },
+    "AGENTS.md": {
+      "after_sha256": "ed6ccabd9e047a84f6e362d8eb491b53b4154e45b7676ccbbe2d02bada9390ae",
+      "before_sha256": "a8bbc2a24ffe6afb39000d8ed05dd0789a087ea16d54769b421e03ea4e988070",
+      "owners": {
+        "@document": {
+          "after": "ed6ccabd9e047a84f6e362d8eb491b53b4154e45b7676ccbbe2d02bada9390ae",
+          "before": "a8bbc2a24ffe6afb39000d8ed05dd0789a087ea16d54769b421e03ea4e988070"
+        }
+      }
+    },
+    "README.md": {
+      "after_sha256": "05f4bc1753994970d853f44656f23af671199600a6bcd971744ef6b0cd861e58",
+      "before_sha256": "f20f0970c853424a0e31ad6e2b4aba37b2161e1df6f5477a16104941eea95e7d",
+      "owners": {
+        "@document": {
+          "after": "05f4bc1753994970d853f44656f23af671199600a6bcd971744ef6b0cd861e58",
+          "before": "f20f0970c853424a0e31ad6e2b4aba37b2161e1df6f5477a16104941eea95e7d"
+        }
+      }
+    },
+    "ci/behavioral-capacity-v1.json": {
+      "after_sha256": "da119a226c790381757d8f2dfe88a63ce5e24f8ab5764233f367f690a4412747",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b25da1a48aab6353050343f7e41a96d632615d4b46c6931956b9f1cd54f7f81d",
+          "after": "da119a226c790381757d8f2dfe88a63ce5e24f8ab5764233f367f690a4412747",
           "before": null
         }
       }
     },
-    "docs/performance/current/replay-f0af84b8-dice_sustained.json": {
-      "after_sha256": "315b55b295107d0b0580a458f5873016d7735fb951a2c45b49202852dd817e86",
-      "before_sha256": null,
+    "ci/quality_shards/all.txt": {
+      "after_sha256": "cfcd4e8d54f1421cbc10d76e551243a8ab4842f85f651d0bf05cadc17ba4dc54",
+      "before_sha256": "3811c4743b29eed6280f336593f81e3b963f24eac7d920a7844047d92b22a38c",
       "owners": {
         "@document": {
-          "after": "315b55b295107d0b0580a458f5873016d7735fb951a2c45b49202852dd817e86",
-          "before": null
+          "after": "cfcd4e8d54f1421cbc10d76e551243a8ab4842f85f651d0bf05cadc17ba4dc54",
+          "before": "3811c4743b29eed6280f336593f81e3b963f24eac7d920a7844047d92b22a38c"
         }
       }
     },
-    "docs/performance/current/replay-f0af84b8-external_contract_source_reuse.json": {
-      "after_sha256": "4226e57d726d4f19976d3994022152ac4bad536127d1fdbcde5b752f8270acfa",
-      "before_sha256": null,
+    "ci/quality_shards/shard-2.txt": {
+      "after_sha256": "505621135328f3aee373f7261dbca567fdb9581077d681d5c847c6b32e5f8891",
+      "before_sha256": "eacc228bfa99ca68345736ade8806b8eae7367d21292c87c94ec674ffca0d1b7",
       "owners": {
         "@document": {
-          "after": "4226e57d726d4f19976d3994022152ac4bad536127d1fdbcde5b752f8270acfa",
-          "before": null
+          "after": "505621135328f3aee373f7261dbca567fdb9581077d681d5c847c6b32e5f8891",
+          "before": "eacc228bfa99ca68345736ade8806b8eae7367d21292c87c94ec674ffca0d1b7"
         }
       }
     },
-    "docs/performance/current/replay-f0af84b8-fight.json": {
-      "after_sha256": "74bb176528caba1f3adf0e15499538b80093b3714e7fa6e3b1d4aff083edd120",
-      "before_sha256": null,
+    "ci/quality_shards/shard-4.txt": {
+      "after_sha256": "2e9fef78e812b0d53367a3060c5813fbda8b6b0a2438d760a5ca1f83ac3873ae",
+      "before_sha256": "f293e1ae92fd8dda6c8102e74098dff0be9bf3d27de70cabff06a5655b511665",
       "owners": {
         "@document": {
-          "after": "74bb176528caba1f3adf0e15499538b80093b3714e7fa6e3b1d4aff083edd120",
-          "before": null
+          "after": "2e9fef78e812b0d53367a3060c5813fbda8b6b0a2438d760a5ca1f83ac3873ae",
+          "before": "f293e1ae92fd8dda6c8102e74098dff0be9bf3d27de70cabff06a5655b511665"
         }
       }
     },
-    "docs/performance/current/replay-f0af84b8-reconstruction.json": {
-      "after_sha256": "58e39252dbebfd2dd16a9aedd8573b3db3cc3e716f7a01731a29a989de7ce3fd",
-      "before_sha256": null,
+    "docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md": {
+      "after_sha256": "6b9923940b4387911a1021bf724d3c5583c8cda78aa2d8e39729e445a6c71c7f",
+      "before_sha256": "990c06fcc822ec6f0191191bcc5ef8a29220e968fae9d61375fff0f77da77d2a",
       "owners": {
         "@document": {
-          "after": "58e39252dbebfd2dd16a9aedd8573b3db3cc3e716f7a01731a29a989de7ce3fd",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/replay-f0af84b8-setup.json": {
-      "after_sha256": "2e0a7fa238d2529c1e5aa64542b7af9e2c53c74cb595f6b06b61de51a1036a09",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "2e0a7fa238d2529c1e5aa64542b7af9e2c53c74cb595f6b06b61de51a1036a09",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/replay-f0af84b8-shock_reconstruction.json": {
-      "after_sha256": "25ce0069e558889bc5da329d2ebac19649599c6f8e9c68f5de0319594e219b8b",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "25ce0069e558889bc5da329d2ebac19649599c6f8e9c68f5de0319594e219b8b",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/replay-f0af84b8-visibility.json": {
-      "after_sha256": "807c5f676b90da5923404a7d1d1cb0ba11c6bee0b1b4b5fd6e7f6de82496ce16",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "807c5f676b90da5923404a7d1d1cb0ba11c6bee0b1b4b5fd6e7f6de82496ce16",
-          "before": null
+          "after": "6b9923940b4387911a1021bf724d3c5583c8cda78aa2d8e39729e445a6c71c7f",
+          "before": "990c06fcc822ec6f0191191bcc5ef8a29220e968fae9d61375fff0f77da77d2a"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "526ee4237630e57fea5513530c75b32d1018e2dd856d0036f7b1bf6fdd7b039c",
+      "after_sha256": "344c5d03b419ccb0dddd2f43a881ee0397a95d947068f434428bd53f588afd35",
       "before_sha256": "6145f36aeba6743832bf9414ae3d58dd7ba22fa14c327089c5e69c7cc6ccf15b",
       "owners": {
         "@document": {
-          "after": "526ee4237630e57fea5513530c75b32d1018e2dd856d0036f7b1bf6fdd7b039c",
+          "after": "344c5d03b419ccb0dddd2f43a881ee0397a95d947068f434428bd53f588afd35",
           "before": "6145f36aeba6743832bf9414ae3d58dd7ba22fa14c327089c5e69c7cc6ccf15b"
         }
       }
     },
-    "docs/performance/replay-f0af84b8-external-contract.sha256": {
-      "after_sha256": "13ba54c49fa786a89d920ac1ac5c7e72216493705a07eaf607ebb752a20ec16b",
-      "before_sha256": null,
+    "scripts/build_test_shards.py": {
+      "after_sha256": "05d9867a061a0cfee064983d6e64c53912afc76827a315b0941b2fd2bfd987a1",
+      "before_sha256": "6d522677f154c188ca97554d053591bf2dd61c60748c7a5a545f1b370d9b0656",
       "owners": {
-        "@document": {
-          "after": "13ba54c49fa786a89d920ac1ac5c7e72216493705a07eaf607ebb752a20ec16b",
+        "main": {
+          "after": "7310946008a170df0631c48379721f5505fb665552e1efaed9ed399285ad743d",
+          "before": "15aa9364632772eed0762dba891e56466bcdb9fb1f771adcd5127fc03c66cb46"
+        }
+      }
+    },
+    "scripts/live_behavioral_shards.py": {
+      "after_sha256": "0a7e0e10953fa1b62abed29b901bd65767627b46d0c01f39f0328c8207c10215",
+      "before_sha256": "7637c1afd6b98072f8e66275daae7ffd5f3c3b7ae009ac3863ad43a10c9701c6",
+      "owners": {
+        "_capacity_assignments": {
+          "after": "a657f9d82b2f2fa7127ec97b0fe13e51ba889b47800d0f794bc686aac9d0cc67",
           "before": null
+        },
+        "assign_nodes": {
+          "after": "49ed6eeb9480f01f354ca6e2cf28762ed6c63c4e1e7e5544b1e92dbfc000c8a3",
+          "before": "cb6be3f64a4d0d2f41060924855141f466cfd4e979df9ab89a5d22479831599e"
+        },
+        "refresh_hints": {
+          "after": "9d135b19cc127af9c5d916a2a9d664da29598263a71233f36b634ced996f52d4",
+          "before": "9bea7b1def6f40fc2be1c3616be2be9ee5319452eccc3ea8b82e170edee1ceaa"
         }
       }
     },
@@ -199,6 +227,66 @@
         }
       }
     },
+    "tests/code_quality/test_behavioral_deadline.py": {
+      "after_sha256": "c0e1716daf77219b34f1ccb5978de5b505454e9e148f155d113e7d71fac0b044",
+      "before_sha256": "5d0fac917f98f947e2ead0210fa3de37d69a10afde2ae47d968114578d0f5b44",
+      "owners": {
+        "test_hosted_workload_uses_supervisor_and_preserves_diagnostics": {
+          "after": "f9cca55c7ad719d224aca604929d4377da709d289039e0b33ea7d246efb82146",
+          "before": "348e83d7d45177baddd146428a0707835a4042f3328d456b6ad345801f0fcf05"
+        }
+      }
+    },
+    "tests/code_quality/test_ci_performance_gates.py": {
+      "after_sha256": "b49f3689c3bb793531102524bf629ca0ce1ea4360cf2efb45a5402c089ce5417",
+      "before_sha256": "0949573fee8d488f6bdb128724352c21ca411760317c74e5bb2accea41b05c61",
+      "owners": {
+        "test_coverage_gate_is_a_fail_closed_behavior_aggregate": {
+          "after": "7e8f84d995b4848f70a48850ed553e65349fec1c7ab466bd4b97568c5015f2b6",
+          "before": "0d467e206960ae0941f56de77f88b3a269cb52ab2746ced3083f9763b6c5f2b9"
+        },
+        "test_quality_gate_requires_every_independent_lane_even_when_skipped": {
+          "after": "02cb498a01a368b67c217c02285822c38ba773d66116202beb4845914c904f64",
+          "before": "b523a0187eca39baeb89fe4debc076ac6195b90479de9be25ced47f00d4a2382"
+        }
+      }
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "after_sha256": "d6cb917dbe0f4a78ed732c91b708093644f16a7f9f044075c1f5b7a7c00dc948",
+      "before_sha256": "0a5411b7352be25003225abd1327f446c75dae217ce67971079f9eee6c732de4",
+      "owners": {
+        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
+          "after": "559b297351f4f7f778d3c6e389dcb6c4dc5aceff4c198f0c1f7eec4a93b5bfb4",
+          "before": "5f1f672b39518a5c41f354f48b9a668df1d940c137428c7de6405212c6e32842"
+        },
+        "test_weekly_timing_refresh_includes_all_sixteen_shards_and_isolated_reports": {
+          "after": "869560897daf2bbc1064299e280325a1bc7d424a2aee9ff66031ef59c6b0e354",
+          "before": null
+        },
+        "test_weekly_timing_refresh_preserves_cache_on_invalid_sixteen_shard_run": {
+          "after": "251a2f761d5d946e4fdbbd7c4214bcf4b2985996d1b335f21ef26973d35b51ed",
+          "before": null
+        },
+        "test_weekly_timing_refresh_requires_the_complete_collected_nodes": {
+          "after": "cc2f6bb0d9e1fc7a40367ad7aeac2c7213b28944bb2748a4698462e9a37e5a97",
+          "before": "73b8be6c375edd61a69430d8bd55a3d156f9bc64c441047048ab37ec2b0d8502"
+        },
+        "weekly_16_nodes": {
+          "after": "675b502d27412aa3d360a52599a12da59619b359f185cbf0b87270b952fd3442",
+          "before": null
+        }
+      }
+    },
+    "tests/code_quality/test_performance_policy.py": {
+      "after_sha256": "6810a6d45d6821a0c4451aedb8bf2673256d6fe1482fe7ce7518786232ab97cd",
+      "before_sha256": "cab928453a9e6346cb8e81a9d94af7cbc50e2d18b97c51542d5e4058527a9a0c",
+      "owners": {
+        "test_policy_requires_authenticated_exact_squash_handoff": {
+          "after": "ae36b1024d56e87919e092ad5592c22028dc33b51f1bb665d34989719b906ea2",
+          "before": "36b26dd8007743d61fa408d19408ce055399ca93c66392e86c7c579fb772fc11"
+        }
+      }
+    },
     "tests/factions/chaos_daemons/integration/test_fight_shock_casualty.py": {
       "after_sha256": "7ab1d3f4ff72debea4ddb3b354afb7dcefce3b82125c449b808e921e507a9b5f",
       "before_sha256": null,
@@ -259,95 +347,118 @@
         }
       }
     },
+    "tools/performance_cavalcade_comparison.py": {
+      "after_sha256": "3c14c53f362b32ef9a6350c6843888812b4dcdfe8bc76fc9396b5cd0c7d0a561",
+      "before_sha256": "e040040d44faf0dc3cc511740bfa756408476ebb59fbf72197d193b789b108cd",
+      "owners": {
+        "_full_run": {
+          "after": "b548941c15a6aff8d1a767921fc18a5e251cbc1bdddc090d7634585a81541bd6",
+          "before": "1db9f322e4f38e7ea9e1a1ad213fb4f3d61a889c81df03ff68aa12bafd8c48b3"
+        }
+      }
+    },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "d3004cbe3087f59fbea0c564638810ab38efde795da1e36f7c6e57f474591001",
+      "after_sha256": "54acf58d6b69a012dda8bc43827e04213df8ab6348546643df265050dd5804b3",
       "before_sha256": "ae567ee3386584087182a162bf1044e5bbe5332831c3b9118185ef546ef33f7e",
       "owners": {
         "registered_provenance_text": {
-          "after": "c6c56a84147413da397a4f16ad1f6c0685aeec2b4a5dc41efc7dc666f775815e",
+          "after": "4f913bcc87f79b559dcd209c050fd4c405a7112bb783648100affe78cf1f1429",
           "before": "0076c57c7efe3967eafc38cc9d07182bc00ae6e67e2f346428d31f06a00ebce3"
         }
       }
     }
   },
   "comparisons": {
-    "dice": "docs/performance/current/replay-f0af84b8-dice.json",
-    "dice_sustained": "docs/performance/current/replay-f0af84b8-dice_sustained.json",
-    "external_contract_source_reuse": "docs/performance/current/replay-f0af84b8-external_contract_source_reuse.json",
-    "fight": "docs/performance/current/replay-f0af84b8-fight.json",
-    "reconstruction": "docs/performance/current/replay-f0af84b8-reconstruction.json",
-    "setup": "docs/performance/current/replay-f0af84b8-setup.json",
-    "shock_reconstruction": "docs/performance/current/replay-f0af84b8-shock_reconstruction.json",
-    "visibility": "docs/performance/current/replay-f0af84b8-visibility.json"
+    "dice": "pending/dice",
+    "dice_sustained": "pending/dice_sustained",
+    "external_contract_source_reuse": "pending/external_contract_source_reuse",
+    "fight": "pending/fight",
+    "reconstruction": "pending/reconstruction",
+    "setup": "pending/setup",
+    "shock_reconstruction": "pending/shock_reconstruction",
+    "visibility": "pending/visibility"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "f019ddc41a1d51cd85eb701ea4bc23390230cf8fd7dd046ae6a9e1ae9be399bc",
+  "operation_map_sha256": "25a544df9d2b0430cafa1cd06d02c4c5473a231e0599a781c2a3dc71655c47b9",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "docs/performance/current/replay-f0af84b8-dice.json": {
+    ".github/pull_request_template.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched dice evidence against the exact merged base and frozen candidate.",
+      "rationale": "Record the authorized sixteen-job scope and retain all prior validation and timing limits.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/performance/current/replay-f0af84b8-dice_sustained.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched dice_sustained evidence against the exact merged base and frozen candidate.",
+    ".github/workflows/ci.yml": {
+      "category": "measured_workload",
+      "operations": [
+        "behavioral-worker-progress",
+        "covered-shard-workload"
+      ],
+      "rationale": "Require sixteen successful jobs and exact coverage, timing and lineage evidence while retaining prior validation.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/performance/current/replay-f0af84b8-external_contract_source_reuse.json": {
+    "AGENTS.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "rationale": "Record the authorized sixteen-job scope and retain all prior validation and timing limits.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/performance/current/replay-f0af84b8-fight.json": {
+    "README.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
+      "rationale": "Record the authorized sixteen-job scope and retain all prior validation and timing limits.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/performance/current/replay-f0af84b8-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+    "ci/behavioral-capacity-v1.json": {
+      "category": "measured_workload",
+      "operations": [
+        "behavioral-capacity-inventory"
+      ],
+      "rationale": "Place completed selector groups on four additional jobs while retaining every node, isolated smoke and mirror dependency.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/performance/current/replay-f0af84b8-setup.json": {
+    "ci/quality_shards/all.txt": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "rationale": "Include every additional lineage and timing refresh regression in the exact quality inventory.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/performance/current/replay-f0af84b8-shock_reconstruction.json": {
+    "ci/quality_shards/shard-2.txt": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched shock_reconstruction evidence against the exact merged base and frozen candidate.",
+      "rationale": "Include every additional lineage and timing refresh regression in the exact quality inventory.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/performance/current/replay-f0af84b8-visibility.json": {
+    "ci/quality_shards/shard-4.txt": {
       "category": "governance",
       "operations": [],
-      "rationale": "Enroll the reviewed matched visibility evidence against the exact merged base and frozen candidate.",
+      "rationale": "Include every additional lineage and timing refresh regression in the exact quality inventory.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the authorized sixteen-job scope and retain all prior validation and timing limits.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
@@ -359,20 +470,37 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Preserve all existing mappings and add only the six affected operation entries.",
+      "rationale": "Preserve all landed operations and add six replay operations and three scheduling and verification operations.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/replay-f0af84b8-external-contract.sha256": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+    "scripts/build_test_shards.py": {
+      "category": "measured_workload",
+      "operations": [
+        "ci78-cutover-owners-83cd0803bcde80cbfc805d2a110f3274d501da3bc2230de8cc7f95cc0cbd608f",
+        "focused-shard-observation"
+      ],
+      "rationale": "Place completed selector groups on four additional jobs while retaining every node, isolated smoke and mirror dependency.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "scripts/live_behavioral_shards.py": {
+      "category": "measured_workload",
+      "operations": [
+        "behavioral-capacity-placement",
+        "canonical-deployment-behavioral-shard-selectors",
+        "queue6-live-behavioral-shards"
+      ],
+      "rationale": "Place completed selector groups on four additional jobs while retaining every node, isolated smoke and mirror dependency.",
       "selected_families": [],
-      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
-      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "measured_workload",
@@ -471,6 +599,51 @@
       "source_obligation": "Preserve the issuing actor, phase, eligible targets and physical source through interrupted play and restoration.",
       "unchanged_work": "Retain the decision protocol, dice, timing windows, casualties and existing gameplay validation."
     },
+    "tests/code_quality/test_behavioral_deadline.py": {
+      "category": "measured_workload",
+      "operations": [
+        "covered-shard-deadline-regression"
+      ],
+      "rationale": "Require sixteen successful jobs and exact coverage, timing and lineage evidence while retaining prior validation.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/code_quality/test_ci_performance_gates.py": {
+      "category": "measured_workload",
+      "operations": [
+        "ci78-cutover-owners-2bec45eb6ecc7574f5395711c9381e101ae612cb57b1a0e433c8a508aa991453",
+        "milli-inch-test-admission"
+      ],
+      "rationale": "Require sixteen successful jobs and exact coverage, timing and lineage evidence while retaining prior validation.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "category": "measured_workload",
+      "operations": [
+        "behavioral-capacity-refresh-controls",
+        "canonical-deployment-behavioral-shard-selectors",
+        "queue6-live-behavioral-shards"
+      ],
+      "rationale": "Require sixteen successful jobs and exact coverage, timing and lineage evidence while retaining prior validation.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/code_quality/test_performance_policy.py": {
+      "category": "measured_workload",
+      "operations": [
+        "speedup-test-admission"
+      ],
+      "rationale": "Require sixteen successful jobs and exact coverage, timing and lineage evidence while retaining prior validation.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "tests/factions/chaos_daemons/integration/test_fight_shock_casualty.py": {
       "category": "measured_workload",
       "operations": [
@@ -507,6 +680,16 @@
         "shooting-start-observer-restore-test"
       ],
       "rationale": "Exercise native requests and replay with valid state and rejected changes to recorded authority.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tools/performance_cavalcade_comparison.py": {
+      "category": "measured_workload",
+      "operations": [
+        "cavalcade-exact-revision-comparison"
+      ],
+      "rationale": "Require sixteen successful jobs and exact coverage, timing and lineage evidence while retaining prior validation.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null

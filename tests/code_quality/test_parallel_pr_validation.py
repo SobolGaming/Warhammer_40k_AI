@@ -110,6 +110,13 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     hint = tmp_path / "durations.json"
     assert timing_hints(hint) == {}
     assert set(case_weights(nodes, {}).values()) == {2.5}
+    # Unseen inventories still use fresh packing, including on the expanded matrix.
+    expanded = assign_nodes(nodes, {}, 16)
+    assert len(expanded) == 16
+    assert expanded == assign_nodes(tuple(reversed(nodes)), {}, 16)
+    assert sorted(n for _, members in expanded for n in members) == sorted(nodes)
+    with pytest.raises(ValueError, match="grouping changed"):
+        planner._capacity_assignments({"wrong": list(nodes)}, {}, {})
     missing = assign_nodes(nodes, {}, 12)
     assert missing == assign_nodes(tuple(reversed(nodes)), {"absent.py::test_old": 999.0}, 12)
     hint.write_text(json.dumps({"case_seconds": {nodes[1]: 0.0}}), encoding="utf-8")
@@ -898,7 +905,9 @@ def test_weekly_timing_refresh_requires_the_complete_collected_nodes(tmp_path: P
             )
         _write(tmp_path, f"plan/shard-{index}.json", json.dumps(planned))
     output = tmp_path / "durations.json"
-    refresh_hints(tmp_path / "reports", tmp_path / "plan", output, "trusted scheduled fixture")
+    refresh_hints(
+        tmp_path / "reports", tmp_path / "plan", output, "trusted scheduled fixture", shard_count=12
+    )
     assert timing_hints(output) == nodes
     report = tmp_path / "reports/behavior-shard-12.xml"
     report.write_text(
@@ -906,5 +915,116 @@ def test_weekly_timing_refresh_requires_the_complete_collected_nodes(tmp_path: P
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="differ in behavioral node membership"):
-        refresh_hints(tmp_path / "reports", tmp_path / "plan", output, "trusted scheduled fixture")
+        refresh_hints(
+            tmp_path / "reports",
+            tmp_path / "plan",
+            output,
+            "trusted scheduled fixture",
+            shard_count=12,
+        )
     assert timing_hints(output) == nodes
+
+
+@pytest.fixture
+def weekly_16_nodes(tmp_path: Path) -> dict[str, float]:
+    isolated = dict(enumerate(sorted(ISOLATED_TIMED_SMOKE_CASES), 1))
+    assert len(isolated) == 7
+    isolated[16] = SERIAL_BEHAVIORAL_CASE
+    nodes: dict[str, float] = {}
+    for index in range(1, 17):
+        ordinary = f"tests/factions/test_rule_{index}.py::test_current"
+        reports = {"": ordinary}
+        if index in isolated:
+            lane = "mirror" if index == 16 else "smokes"
+            reports[f"-isolated-{lane}"] = isolated[index]
+        _write(tmp_path, f"plan/shard-{index}.json", json.dumps(list(reports.values())))
+        for suffix, node in reports.items():
+            module, _, name = node.partition("::")
+            namespace = module.removesuffix(".py").replace("/", ".")
+            seconds = float(index + (20 if suffix else 0))
+            nodes[node] = seconds
+            _write(
+                tmp_path,
+                f"reports/behavior-shard-{index}{suffix}.xml",
+                f'<testsuite tests="1"><testcase classname="{namespace}" '
+                f'name="{name}" time="{seconds}"/></testsuite>',
+            )
+    return nodes
+
+
+def test_weekly_timing_refresh_includes_all_sixteen_shards_and_isolated_reports(
+    tmp_path: Path, weekly_16_nodes: dict[str, float]
+) -> None:
+    reports = tmp_path / "reports"
+    hashes = sorted(hashlib.sha256(path.read_bytes()).hexdigest() for path in reports.glob("*.xml"))
+    assert len(hashes) == len(weekly_16_nodes) == 24
+    output = tmp_path / "durations.json"
+    refresh_hints(reports, tmp_path / "plan", output, "scheduled run", shard_count=16)
+    assert json.loads(output.read_bytes()) == {
+        "source": "scheduled run",
+        "junit_sha256": hashes,
+        "case_seconds": weekly_16_nodes,
+    }
+    assert timing_hints(output) == weekly_16_nodes
+
+
+@pytest.mark.parametrize(
+    ("defect", "error", "message"),
+    [
+        ("missing-manifest", ValueError, "complete"),
+        ("extra-manifest", ValueError, "complete"),
+        ("empty-manifest", ValueError, "disjoint nonempty"),
+        ("duplicate-node", ValueError, "disjoint nonempty"),
+        ("shared-node", ValueError, "disjoint nonempty"),
+        ("missing-parallel", SystemExit, "Missing test files"),
+        ("missing-smoke", SystemExit, "Missing test files"),
+        ("missing-mirror", SystemExit, "Missing test files"),
+        ("extra-report", ValueError, "unexpected"),
+        ("duplicate-report", ValueError, "duplicated"),
+        ("drift", ValueError, "differ in behavioral node membership"),
+        ("failure", SystemExit, "unsuccessful cases"),
+        ("error", SystemExit, "unsuccessful cases"),
+        ("skipped", SystemExit, "unsuccessful cases"),
+    ],
+)
+@pytest.mark.usefixtures("weekly_16_nodes")
+def test_weekly_timing_refresh_preserves_cache_on_invalid_sixteen_shard_run(
+    tmp_path: Path, defect: str, error: type[ValueError] | type[SystemExit], message: str
+) -> None:
+    reports = tmp_path / "reports"
+    plan = tmp_path / "plan"
+    manifest = plan / "shard-16.json"
+    mirror = reports / "behavior-shard-16-isolated-mirror.xml"
+    output = tmp_path / "durations.json"
+    prior = b'{"source":"previous run","case_seconds":{"tests/old.py::test_old":5.0}}\n'
+    output.write_bytes(prior)
+    if defect == "missing-manifest":
+        manifest.unlink()
+    elif defect == "extra-manifest":
+        (plan / "shard-17.json").write_bytes(manifest.read_bytes())
+    elif defect == "empty-manifest":
+        manifest.write_bytes(b"[]")
+    elif defect == "duplicate-node":
+        nodes = json.loads(manifest.read_bytes())
+        manifest.write_text(json.dumps([*nodes, nodes[0]]), encoding="utf-8")
+    elif defect == "shared-node":
+        manifest.write_bytes((plan / "shard-15.json").read_bytes())
+    elif defect == "missing-parallel":
+        (reports / "behavior-shard-16.xml").unlink()
+    elif defect == "missing-smoke":
+        (reports / "behavior-shard-7-isolated-smokes.xml").unlink()
+    elif defect == "missing-mirror":
+        mirror.unlink()
+    elif defect == "extra-report":
+        (reports / "behavior-shard-17.xml").write_bytes(mirror.read_bytes())
+    elif defect == "duplicate-report":
+        _write(reports, f"duplicate/{mirror.name}", mirror.read_text(encoding="utf-8"))
+    elif defect == "drift":
+        mirror.write_bytes(mirror.read_bytes().replace(b'name="test_', b'name="test_drift_'))
+    else:
+        assert defect in {"failure", "error", "skipped"}
+        xml = mirror.read_text(encoding="utf-8")
+        mirror.write_text(xml.replace("/>", f"><{defect}/></testcase>"), encoding="utf-8")
+    with pytest.raises(error, match=message):
+        refresh_hints(reports, plan, output, "invalid run", shard_count=16)
+    assert output.read_bytes() == prior

@@ -279,7 +279,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv run mypy src tests
 uv run pyright
-uv run --no-sync python scripts/build_test_shards.py --check --shard-count 12
+uv run --no-sync python scripts/build_test_shards.py --check --shard-count 16
 uv run lint-imports
 uv run pre-commit run --all-files
 ```
@@ -459,7 +459,7 @@ files. Missing complete coverage and any late/failed shard keep the combined gat
 failed. No complete result is fabricated for a terminated process.
 
 The isolated mirror's existing 120-second bound, separate 180-second performance
-command, 600-second quality limits, twelve shards, and 72% branch floor remain
+command, 600-second quality limits, sixteen shards, and 72% branch floor remain
 in force. Record actual observed completion times separately from configured
 limits. Historical fifteen-minute timeout receipts remain historical failures;
 their configured limit is not an unobserved test completion duration.
@@ -471,17 +471,17 @@ all required tests and other gates must still succeed. See the
 [active review policy](docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md).
 
 CI preflight collects behavioral pytest nodes on the tested checkout and uploads
-the twelve deterministic shard assignments. Each covered job verifies its
+the sixteen deterministic shard assignments. Each covered job verifies its
 collection against that plan. Test changes under the approved roots need no
 shard or timing edit. The optional `ci/test_shards/durations.json` seed and
 weekly timing cache provide scheduling hints. Unknown nodes receive 2.5
 seconds, and stale hints for absent nodes are ignored.
 
 ```bash
-uv run --no-sync python scripts/build_test_shards.py --check --shard-count 12
+uv run --no-sync python scripts/build_test_shards.py --check --shard-count 16
 ```
 
-The Monday 05:24 UTC CI schedule measures the default branch with twelve
+The Monday 05:24 UTC CI schedule measures the default branch with sixteen
 covered shards and the normal coverage gate. After a passing run, the refresh
 job reconciles the JUnit reports against the complete collected node inventory
 and uploads `behavioral-timing-hints/durations.json` for 30 days. The job also
@@ -492,7 +492,14 @@ hint seeds runs without a matching cache. For local replay, download the
 `--hint-path`. The job has read-only repository access and creates no branch,
 commit, or PR.
 
-Grouped LPT keeps the isolated mirror and both native checkpoint consumers in
+For the 9,654-node inventory from run 52517138675, the planner reads
+`ci/behavioral-capacity-v1.json`. Its original shard numbers follow sorted
+selector names. Only completed groups move to shards 13–16. The planner checks
+the group digest and validates the partition before and after the moves.
+Cached and cold timing hints still order work within each job. A different
+node inventory uses live grouped LPT placement.
+
+Both plans keep the isolated mirror and both native checkpoint consumers in
 one shard. The mirror runs first under the original 42-decision and 120-second
 limits, and the consumers require its source-bound checkpoint. Covered shards
 use the temporary 2,700-second approval and 3,000-second execution limits.
@@ -508,7 +515,7 @@ The historical calibration and committed manifests below document prior
 qualification and can be reproduced from their recorded inputs.
 Every exact-head shard and combined coverage gate must pass in GitHub.
 
-Download the `behavior-report-*` artifacts from each chosen complete behavioral
+For historical twelve-shard reproduction, download the `behavior-report-*` artifacts from each chosen complete behavioral
 run into a separate directory outside the checkout, then regenerate (repeat both
 options for additional runs). Each profile must contain every selected case with
 passed setup, call and teardown, including the isolated mirror. A complete
@@ -1160,7 +1167,7 @@ Four-worker behavioral CI reads the current run's timing hints to distribute
 collected cases across xdist's initial worker chunks. Invalid supplied weights
 fail validation. Missing weights use the 2.5-second default. Shard allocation
 charges the isolated mirror separately and the temporary 45-minute approval
-deadline applies to all twelve jobs.
+deadline applies to all sixteen jobs.
 
 Behavioral lanes log keyed cold-index start/completion and elapsed construction time.
 A case exceeding three minutes emits thread stacks and continues under the existing
@@ -1238,7 +1245,7 @@ CI uploads each shard's JUnit report for future median-duration profiles. Full b
 run for ready pull requests, merge candidates, and pushes to `main`; draft pull requests keep the
 faster quality and parallel type-check feedback without repeatedly running the complete suite.
 The stable `coverage-gate` aggregate fails closed when any behavioral shard does not succeed, then
-combines all twelve coverage artifacts and enforces the branch-coverage threshold. Repositories that
+combines all sixteen coverage artifacts and enforces the branch-coverage threshold. Repositories that
 enable branch protection can require `quality-fast`, `mypy`, `pyright`, and `coverage-gate` without
 encoding matrix shard names in the protection rule.
 

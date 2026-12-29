@@ -179,7 +179,7 @@ def test_hosted_workload_uses_supervisor_and_preserves_diagnostics() -> None:
     assert "timeout-minutes: 52" in step
     behavior = workflow.split("  behavior-tests:\n", 1)[1].split("  coverage-gate:\n", 1)[0]
     assert "    timeout-minutes: 55" in behavior
-    assert 'shard_id: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]' in behavior
+    assert "shard_id: [" + ", ".join(f'"{n}"' for n in range(1, 17)) + "]" in behavior
     assert "scripts.behavioral_deadline" in step
     assert "--approval-seconds 2700 --execution-seconds 3000" in step
     assert "-- bash scripts/run_behavioral_coverage.sh" in step

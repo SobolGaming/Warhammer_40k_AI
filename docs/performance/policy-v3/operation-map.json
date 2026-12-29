@@ -59662,6 +59662,41 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "behavioral-capacity-inventory": {
+      "paths": [
+        "ci/behavioral-capacity-v1.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "behavioral-capacity-placement": {
+      "paths": [
+        "scripts/live_behavioral_shards.py"
+      ],
+      "owners": [
+        "_capacity_assignments"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "behavioral-capacity-refresh-controls": {
+      "paths": [
+        "tests/code_quality/test_parallel_pr_validation.py"
+      ],
+      "owners": [
+        "test_weekly_timing_refresh_includes_all_sixteen_shards_and_isolated_reports",
+        "test_weekly_timing_refresh_preserves_cache_on_invalid_sixteen_shard_run",
+        "weekly_16_nodes"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

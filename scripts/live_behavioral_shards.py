@@ -557,6 +557,32 @@ def reassign_completed_selectors(
     return result
 
 
+def _capacity_assignments(
+    groups: dict[str, list[str]], seconds: dict[str, float], peaks: dict[str, float]
+) -> list[list[str]]:
+    """Replay the measured cohort partition, moving only completed selectors."""
+    raw = (ROOT / "ci/behavioral-capacity-v1.json").read_bytes()
+    if (
+        hashlib.sha256(raw).hexdigest()
+        != "da119a226c790381757d8f2dfe88a63ce5e24f8ab5764233f367f690a4412747"
+    ):
+        raise ValueError("Behavioral capacity data changed.")
+    data = cast(dict[str, object], json.loads(raw))
+    if _layout_digest(groups) != data["groups_sha256"]:
+        raise ValueError("Behavioral selector grouping changed.")
+    origins = cast(list[int], data["original_shard_by_sorted_selector"])
+    original: list[list[str]] = [[] for _ in range(12)]
+    for name, shard in zip(sorted(groups), origins, strict=True):
+        if type(shard) is not int or not 1 <= shard <= 12:
+            raise ValueError("Invalid original behavioral shard.")
+        original[shard - 1].append(name)
+    _validate_assignments(original, set(groups))
+    moves = cast(list[tuple[int, int, str]], data["completed_transfers"])
+    if any(not 13 <= receiver <= 16 for _, receiver, _ in moves):
+        raise ValueError("Invalid capacity transfer receiver.")
+    return reassign_completed_selectors([*original, [], [], [], []], moves, seconds, peaks)
+
+
 def _final_assignments(
     groups: dict[str, list[str]],
     seconds: dict[str, float],
@@ -815,7 +841,17 @@ def assign_nodes(
     peaks = {
         selector: max(weights[node] for node in members) for selector, members in groups.items()
     }
-    assignments, moved = _final_assignments(groups, seconds, peaks, shard_count, hints)
+    # Pin membership only for the measured collection. A changed node inventory
+    # uses live packing. Timing hints still drive dispatch within each job.
+    if (
+        shard_count == 16
+        and _layout_digest(sorted(nodes))
+        == "afbff8903f7d8d58c53f61a9877b6a35e01d7d8f03dc76df8c2a89c17a553cca"
+    ):
+        assignments = _capacity_assignments(groups, seconds, peaks)
+        moved = False
+    else:
+        assignments, moved = _final_assignments(groups, seconds, peaks, shard_count, hints)
     _validate_assignments(assignments, set(groups))
     plan: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
     for assignment in assignments:
@@ -894,10 +930,12 @@ def build_plan(hint_path: Path, shard_count: int, output: Path | None) -> None:
     )
 
 
-def refresh_hints(junit: Path, plan: Path, output: Path, source: str) -> None:
-    members = [plan / f"shard-{index}.json" for index in range(1, 13)]
+def refresh_hints(junit: Path, plan: Path, output: Path, source: str, *, shard_count: int) -> None:
+    if shard_count < 1:
+        raise ValueError("Weekly refresh requires a positive shard count.")
+    members = [plan / f"shard-{index}.json" for index in range(1, shard_count + 1)]
     if set(members) != set(plan.glob("shard-*.json")):
-        raise ValueError("Weekly refresh requires the complete twelve-shard collection plan.")
+        raise ValueError("Weekly refresh requires the complete collection plan.")
     reports = sorted(junit.rglob("behavior-shard-*.xml"))
     reports_by_name = {path.name: path for path in reports}
     case_seconds: dict[str, float] = {}

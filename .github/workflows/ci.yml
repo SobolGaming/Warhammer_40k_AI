@@ -100,7 +100,7 @@ jobs:
           )
           PYTHON
           fi
-          uv run --no-sync python -B scripts/build_test_shards.py --check --shard-count 12 \
+          uv run --no-sync python -B scripts/build_test_shards.py --check --shard-count 16 \
             --hint-path "$hints" --write-live-plan "$RUNNER_TEMP/behavioral-plan"
 
       - name: Upload current behavioral plan
@@ -586,7 +586,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard_id: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+        shard_id: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
@@ -726,7 +726,7 @@ jobs:
 
       - name: Combine coverage and enforce branch threshold
         run: |
-          uv run --no-sync python scripts/check_shard_coverage.py coverage-data --shard-count 12
+          uv run --no-sync python scripts/check_shard_coverage.py coverage-data --shard-count 16
           uv run --no-sync coverage combine coverage-data/behavior-coverage-*
           uv run --no-sync coverage report --fail-under=72
 
@@ -810,7 +810,7 @@ jobs:
       - name: Refresh timing hints from the complete run
         run: >-
           uv run --no-sync python -B scripts/build_test_shards.py
-          --junit timing-reports --verify-hints-inventory timing-plan
+          --shard-count 16 --junit timing-reports --verify-hints-inventory timing-plan
           --profile-source "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT ($GITHUB_SHA)"
           --refresh-hints "${{ runner.temp }}/behavioral-timing-hints/durations.json"
 
