@@ -91,6 +91,86 @@
         }
       }
     },
+    "docs/performance/current/replay16-f0af84b8-dice.json": {
+      "after_sha256": "563b21c50e3fbe03905afd690e69ac73f49aba12935b7a14bff92c2849b8c6ae",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "563b21c50e3fbe03905afd690e69ac73f49aba12935b7a14bff92c2849b8c6ae",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/replay16-f0af84b8-dice_sustained.json": {
+      "after_sha256": "596edd8cb6a246249d69187afaa133e69282b54b57e4c837177170212b8382d6",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "596edd8cb6a246249d69187afaa133e69282b54b57e4c837177170212b8382d6",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/replay16-f0af84b8-external_contract_source_reuse.json": {
+      "after_sha256": "dfba61d761a1c694d141ee6f5125bdf236d11e7e8bb95276315d18d13be028c9",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "dfba61d761a1c694d141ee6f5125bdf236d11e7e8bb95276315d18d13be028c9",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/replay16-f0af84b8-fight.json": {
+      "after_sha256": "c6bdbdfc281b49a06cba7324f10deffc4eac9b18535748cc00fe5025e5caf866",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "c6bdbdfc281b49a06cba7324f10deffc4eac9b18535748cc00fe5025e5caf866",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/replay16-f0af84b8-reconstruction.json": {
+      "after_sha256": "2f5568cc89d04a0942c260fca5ca202c78c4182f74b71f90a199d892452cda56",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "2f5568cc89d04a0942c260fca5ca202c78c4182f74b71f90a199d892452cda56",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/replay16-f0af84b8-setup.json": {
+      "after_sha256": "1d935391a91310b156c51d11b21014dcd3c9dce5dbe01fccd20f383dba70b8bc",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "1d935391a91310b156c51d11b21014dcd3c9dce5dbe01fccd20f383dba70b8bc",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/replay16-f0af84b8-shock_reconstruction.json": {
+      "after_sha256": "11d187a356ff2e3c3d7c7c0a0f78c763e28b97510d40ea032462a0a9f9dd4127",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "11d187a356ff2e3c3d7c7c0a0f78c763e28b97510d40ea032462a0a9f9dd4127",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/replay16-f0af84b8-visibility.json": {
+      "after_sha256": "770e2cbfd1cb2d7c55a23fb29d8eb222de1b1acd83724e85c007fda932b5b187",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "770e2cbfd1cb2d7c55a23fb29d8eb222de1b1acd83724e85c007fda932b5b187",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "e535c62d6fa04f06c5be3f4cbf92b795cae5248bfbeab9b698c6b75d2450cd02",
       "before_sha256": "6145f36aeba6743832bf9414ae3d58dd7ba22fa14c327089c5e69c7cc6ccf15b",
@@ -98,6 +178,16 @@
         "@document": {
           "after": "e535c62d6fa04f06c5be3f4cbf92b795cae5248bfbeab9b698c6b75d2450cd02",
           "before": "6145f36aeba6743832bf9414ae3d58dd7ba22fa14c327089c5e69c7cc6ccf15b"
+        }
+      }
+    },
+    "docs/performance/replay16-f0af84b8-external-contract.sha256": {
+      "after_sha256": "393197be8e4c1e297157cc58c809a0f2fd498c9fae1db6e1d28d176468cadab4",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "393197be8e4c1e297157cc58c809a0f2fd498c9fae1db6e1d28d176468cadab4",
+          "before": null
         }
       }
     },
@@ -369,14 +459,14 @@
     }
   },
   "comparisons": {
-    "dice": "pending/dice",
-    "dice_sustained": "pending/dice_sustained",
-    "external_contract_source_reuse": "pending/external_contract_source_reuse",
-    "fight": "pending/fight",
-    "reconstruction": "pending/reconstruction",
-    "setup": "pending/setup",
-    "shock_reconstruction": "pending/shock_reconstruction",
-    "visibility": "pending/visibility"
+    "dice": "docs/performance/current/replay16-f0af84b8-dice.json",
+    "dice_sustained": "docs/performance/current/replay16-f0af84b8-dice_sustained.json",
+    "external_contract_source_reuse": "docs/performance/current/replay16-f0af84b8-external_contract_source_reuse.json",
+    "fight": "docs/performance/current/replay16-f0af84b8-fight.json",
+    "reconstruction": "docs/performance/current/replay16-f0af84b8-reconstruction.json",
+    "setup": "docs/performance/current/replay16-f0af84b8-setup.json",
+    "shock_reconstruction": "docs/performance/current/replay16-f0af84b8-shock_reconstruction.json",
+    "visibility": "docs/performance/current/replay16-f0af84b8-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
@@ -460,6 +550,70 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "docs/performance/current/replay16-f0af84b8-dice.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/replay16-f0af84b8-dice_sustained.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice_sustained evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/replay16-f0af84b8-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/replay16-f0af84b8-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/replay16-f0af84b8-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/replay16-f0af84b8-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/replay16-f0af84b8-shock_reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched shock_reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/replay16-f0af84b8-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched visibility evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
       "operations": [
@@ -476,6 +630,14 @@
       ],
       "source_obligation": null,
       "unchanged_work": null
+    },
+    "docs/performance/replay16-f0af84b8-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+      "selected_families": [],
+      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
+      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
     },
     "scripts/build_test_shards.py": {
       "category": "measured_workload",
