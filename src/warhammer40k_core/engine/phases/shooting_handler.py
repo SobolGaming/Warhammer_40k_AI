@@ -903,6 +903,59 @@ class ShootingPhaseHandler:
             invalid_reason="attack_group_payload_drift",
         )
 
+    def validate_restored_shooting_start(
+        self, *, state: GameState, decisions: DecisionController
+    ) -> None:
+        for request in decisions.queue.pending_requests:
+            if (
+                request.decision_type
+                != SELECT_FACTION_RULE_SHOOTING_PHASE_START_OPTION_DECISION_TYPE
+            ):
+                continue
+            _validate_shooting_start_issue(state=state, decisions=decisions, request=request)
+            if not self._shooting_start_is_current(
+                state=state, decisions=decisions, request=request
+            ):
+                raise GameLifecycleError(
+                    "Pending Shooting phase start request differs from current authority."
+                )
+
+    def _shooting_start_is_current(
+        self, *, state: GameState, decisions: DecisionController, request: DecisionRequest
+    ) -> bool:
+        from warhammer40k_core.engine.phase_start_sequencing import phase_start_context
+        from warhammer40k_core.engine.timing_request_candidates import selected_timing_request
+        from warhammer40k_core.engine.timing_window_events import timing_window_boundary_state
+
+        if (
+            state.current_battle_phase is not BattlePhase.SHOOTING
+            or state.shooting_phase_state is not None
+        ):
+            return False
+        context = phase_start_context(state)
+        if timing_window_boundary_state(decisions=decisions, window=context.timing_window) != (
+            True,
+            False,
+        ):
+            return False
+        expected = selected_timing_request(
+            context=context,
+            validate_participant=True,
+            decisions=decisions,
+            request=request,
+            candidates=self.shooting_phase_start_hooks.candidates_for(
+                ShootingPhaseStartRequestContext(
+                    state=state,
+                    decisions=decisions,
+                    ruleset_descriptor=_ruleset_descriptor_for_handler(self),
+                    army_catalog=_army_catalog_for_handler(self),
+                    shooting_target_restriction_hooks=self.shooting_target_restriction_hooks,
+                    runtime_modifier_registry=self.runtime_modifier_registry,
+                )
+            ),
+        )
+        return expected is not None and expected.history_token() == request.history_token()
+
     def invalid_shooting_phase_start_faction_rule_status(
         self,
         *,
@@ -918,23 +971,7 @@ class ShootingPhaseHandler:
         )
         if invalid_status is not None:
             return invalid_status
-        from warhammer40k_core.engine.phase_start_sequencing import selected_request_is_current
-
-        if selected_request_is_current(
-            state=state,
-            decisions=decisions,
-            request=request,
-            candidates=self.shooting_phase_start_hooks.candidates_for(
-                ShootingPhaseStartRequestContext(
-                    state=state,
-                    decisions=decisions,
-                    ruleset_descriptor=_ruleset_descriptor_for_handler(self),
-                    army_catalog=_army_catalog_for_handler(self),
-                    shooting_target_restriction_hooks=self.shooting_target_restriction_hooks,
-                    runtime_modifier_registry=self.runtime_modifier_registry,
-                )
-            ),
-        ):
+        if self._shooting_start_is_current(state=state, decisions=decisions, request=request):
             return None
         return LifecycleStatus.invalid(
             stage=state.stage,
@@ -1290,17 +1327,7 @@ def _request_shooting_phase_start_rule_if_available(
     decisions.request_decision(request)
     decisions.event_log.append(
         "shooting_phase_start_faction_rule_requested",
-        validate_json_value(
-            {
-                "game_id": state.game_id,
-                "battle_round": state.battle_round,
-                "active_player_id": _active_player_id(state),
-                "phase": BattlePhase.SHOOTING.value,
-                "decision_type": request.decision_type,
-                "request_id": request.request_id,
-                "actor_id": request.actor_id,
-            }
-        ),
+        _shooting_start_issue_payload(state=state, request=request),
     )
     return LifecycleStatus.waiting_for_decision(
         stage=GameLifecycleStage.BATTLE,
@@ -1314,3 +1341,43 @@ def _request_shooting_phase_start_rule_if_available(
             }
         ),
     )
+
+
+def _shooting_start_issue_payload(*, state: GameState, request: DecisionRequest) -> JsonValue:
+    return validate_json_value(
+        {
+            "game_id": state.game_id,
+            "battle_round": state.battle_round,
+            "active_player_id": _active_player_id(state),
+            "phase": BattlePhase.SHOOTING.value,
+            "decision_type": request.decision_type,
+            "request_id": request.request_id,
+            "actor_id": request.actor_id,
+        }
+    )
+
+
+def _validate_shooting_start_issue(
+    *, state: GameState, decisions: DecisionController, request: DecisionRequest
+) -> None:
+    from warhammer40k_core.engine.event_log import canonical_json
+
+    events = decisions.event_log.records
+    issued = [
+        index
+        for index, event in enumerate(events)
+        if event.event_type in ("decision_requested", "shooting_phase_start_faction_rule_requested")
+        and isinstance(event.payload, dict)
+        and event.payload.get("request_id") == request.request_id
+    ]
+    if len(issued) != 2 or issued[1] != issued[0] + 1:
+        raise GameLifecycleError("Pending Shooting phase start lacks its unique issuance.")
+    queued, announced = (events[index] for index in issued)
+    if (
+        queued.event_type != "decision_requested"
+        or canonical_json(queued.payload) != request.history_token()
+        or announced.event_type != "shooting_phase_start_faction_rule_requested"
+        or canonical_json(announced.payload)
+        != canonical_json(_shooting_start_issue_payload(state=state, request=request))
+    ):
+        raise GameLifecycleError("Pending Shooting phase start issuance drifted.")

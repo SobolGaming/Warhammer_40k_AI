@@ -25,14 +25,15 @@ The covered step has a 52-minute cleanup/reporting guard; the 55-minute job guar
 also leaves setup and upload time. Neither is an approval allowance.
 
 Raise the combined full-package branch coverage floor from 69% to 72% using the
-same calculation and precision. Keep all selected cases, twelve shards,
+same calculation and precision. Keep all selected cases,
 fixture/trust checks, subprocess cleanup, CPU/wall telemetry, the 120-second mirror,
 180-second serial performance smoke and 600-second quality limits unchanged.
 Historical observations, receipts and their original budgets remain unchanged;
 this amendment does not turn an earlier failed run into a pass.
 
+The owner approved sixteen behavioral jobs on 29 December 2026.
 CI discovers behavioral tests from the current checkout and assigns each
-collected node exactly once to twelve jobs. Weekly successful default-branch
+collected node exactly once to sixteen jobs. Weekly successful default-branch
 runs publish timing hints. New nodes can merge using the default weight, and
 faction and AI test additions can run independently from the same base. Review
 the actual merged checkout for behavior, typing, imports and contract
@@ -93,7 +94,7 @@ Promote one PR at a time to ready for review for the full hosted run. Before doi
 so, bring the PR onto current main and verify the committed behavioral selectors
 and measured scheduling inventory. Merge requires all applicable independent
 reviews and GitHub checks for the final head and actual base, including the
-complete twelve-shard behavioral suite and combined full-package branch coverage
+complete sixteen-shard behavioral suite and combined full-package branch coverage
 of at least 72%.
 The complete local covered profile is available for scheduling evidence and
 diagnosis. Local focused results and scheduling evidence are recorded separately

@@ -485,50 +485,54 @@ def test_coverage_gate_is_a_fail_closed_behavior_aggregate(tmp_path: Path) -> No
     assert 'echo "One or more behavioral shards did not succeed."' in coverage_gate
     assert "exit 1" in coverage_gate
     assert "merge-multiple: true" not in coverage_gate
-    validator = "python scripts/check_shard_coverage.py coverage-data --shard-count 12"
+    assert "continue-on-error" not in workflow.split("\n  behavior-tests:\n")[1].split(separator)[0]
+    assert "--shard-count 16 --junit timing-reports" in workflow
+    validator = "python scripts/check_shard_coverage.py coverage-data --shard-count 16"
     combine = "coverage combine coverage-data/behavior-coverage-*"
     assert coverage_gate.index(validator) < coverage_gate.index(combine)
 
-    for invalid in (
-        None,
-        "missing",
-        "extra",
-        "wrong-name",
-        "empty",
-        "extra-file",
-        "directory",
-        "partial",
-    ):
-        root = tmp_path / str(invalid)
-        expected = tuple(
-            root / f"behavior-coverage-{shard}" / f".coverage.{shard}" for shard in range(1, 13)
-        )
-        for path in expected:
-            path.parent.mkdir(parents=True)
-            path.write_bytes(b"coverage input admission fixture")
-        if invalid is None:
-            assert check_shard_coverage(root, shard_count=12) == expected
-            continue
-        if invalid == "missing":
-            expected[-1].unlink()
-            expected[-1].parent.rmdir()
-        elif invalid == "extra":
-            (root / "behavior-coverage-13").mkdir()
-        elif invalid == "wrong-name":
-            expected[0].rename(expected[0].with_name(".coverage.2"))
-        elif invalid == "empty":
-            expected[0].write_bytes(b"")
-        elif invalid == "extra-file":
-            expected[0].with_name(".coverage.extra").write_bytes(b"unexpected input")
-        elif invalid == "partial":
-            partial = expected[0].parent / "partial-coverage"
-            partial.mkdir()
-            expected[0].rename(partial / expected[0].name)
-        elif invalid == "directory":
-            expected[0].unlink()
-            expected[0].mkdir()
-        with pytest.raises(SystemExit):
-            check_shard_coverage(root, shard_count=12)
+    for count in (12, 16):
+        for invalid in (
+            None,
+            "missing",
+            "extra",
+            "wrong-name",
+            "empty",
+            "extra-file",
+            "directory",
+            "partial",
+        ):
+            root = tmp_path / str(count) / str(invalid)
+            expected = tuple(
+                root / f"behavior-coverage-{shard}" / f".coverage.{shard}"
+                for shard in range(1, count + 1)
+            )
+            for path in expected:
+                path.parent.mkdir(parents=True)
+                path.write_bytes(b"coverage input admission fixture")
+            if invalid is None:
+                assert check_shard_coverage(root, shard_count=count) == expected
+                continue
+            if invalid == "missing":
+                expected[-1].unlink()
+                expected[-1].parent.rmdir()
+            elif invalid == "extra":
+                (root / f"behavior-coverage-{count + 1}").mkdir()
+            elif invalid == "wrong-name":
+                expected[0].rename(expected[0].with_name(".coverage.2"))
+            elif invalid == "empty":
+                expected[0].write_bytes(b"")
+            elif invalid == "extra-file":
+                expected[0].with_name(".coverage.extra").write_bytes(b"unexpected input")
+            elif invalid == "partial":
+                partial = expected[0].parent / "partial-coverage"
+                partial.mkdir()
+                expected[0].rename(partial / expected[0].name)
+            elif invalid == "directory":
+                expected[0].unlink()
+                expected[0].mkdir()
+            with pytest.raises(SystemExit):
+                check_shard_coverage(root, shard_count=count)
 
 
 def test_junit_file_attribute_wins_over_classname() -> None:
@@ -736,13 +740,13 @@ def test_quality_gate_requires_every_independent_lane_even_when_skipped(
     assert "fail-fast: false" in behavior
     matrix = behavior.partition("      matrix:\n")[2].partition("    steps:\n")[0]
     assert (
-        matrix == "        shard_id: [" + ", ".join(f'"{shard}"' for shard in range(1, 13)) + "]\n"
+        matrix == "        shard_id: [" + ", ".join(f'"{shard}"' for shard in range(1, 17)) + "]\n"
     )
     assert "ci/test_shards/shard-" not in behavior
     assert "name: behavioral-plan" in behavior
     assert "BEHAVIORAL_EXPECTED_NODES:" in behavior
     coverage = workflow.partition("\n  coverage-gate:\n")[2]
-    assert "scripts/check_shard_coverage.py coverage-data --shard-count 12" in coverage
+    assert "scripts/check_shard_coverage.py coverage-data --shard-count 16" in coverage
     assert "uv run --no-sync coverage report --fail-under=72" in coverage
     configuration = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     coverage_config = configuration["tool"]["coverage"]
@@ -753,7 +757,7 @@ def test_quality_gate_requires_every_independent_lane_even_when_skipped(
         "fail_under": 72,
         "precision": 2,
     }
-    assert "scripts/build_test_shards.py --check --shard-count 12" in workflow
+    assert "scripts/build_test_shards.py --check --shard-count 16" in workflow
 
     # The cutover is immutable historical authority, independent of today's gate.
     cutover = json.loads((ROOT / sharding.CUTOVER_PATH).read_text(encoding="utf-8"))

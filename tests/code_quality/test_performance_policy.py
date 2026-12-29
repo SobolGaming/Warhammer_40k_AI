@@ -1957,6 +1957,9 @@ def test_policy_reuses_legacy_budget_only_after_registered_proof(
         ("wrong_draft_head", "authenticate the exact PR head"),
         ("wrong_draft_checkout", "different quality checkouts"),
         ("missing_shard", "behavioral evidence"),
+        ("extra_shard", "behavioral evidence"),
+        ("old_count", "behavioral evidence"),
+        ("failed_added", "behavioral evidence"),
         ("failed_shard", "behavioral evidence"),
         ("missing_gate", "behavioral evidence"),
         ("failed_gate", "behavioral evidence"),
@@ -2142,8 +2145,12 @@ def test_policy_requires_authenticated_exact_squash_handoff(
         names = (
             ["behavior-shard-${{ matrix.shard_id }}"]
             if draft
-            else [f"behavior-shard-{index}" for index in range(1, 13)]
+            else [f"behavior-shard-{index}" for index in range(1, 17)]
         )
+        if variant == "extra_shard":
+            names.append("behavior-shard-17")
+        if variant == "old_count":
+            names = names[:12]
         if variant == "missing_shard" or (draft and variant == "unknown_draft"):
             names.pop()
         if variant != "missing_gate":
@@ -2162,6 +2169,8 @@ def test_policy_requires_authenticated_exact_squash_handoff(
             }
             for i, name in enumerate(names)
         ]
+        if variant == "failed_added" and not draft:
+            jobs[15]["conclusion"] = "failure"
         if variant in {"failed_shard", "failed_gate"}:
             jobs[0 if variant == "failed_shard" else -1]["conclusion"] = "failure"
         routes[f"{prefix}/actions/runs/{run_id}/jobs?per_page=100"] = {

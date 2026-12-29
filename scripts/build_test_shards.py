@@ -108,7 +108,11 @@ def main() -> int:
         if args.profile_source is None or len(args.profile_source) != 1:
             parser.error("--refresh-hints requires one --profile-source")
         refresh_hints(
-            args.junit[0], args.verify_hints_inventory, args.refresh_hints, args.profile_source[0]
+            args.junit[0],
+            args.verify_hints_inventory,
+            args.refresh_hints,
+            args.profile_source[0],
+            shard_count=args.shard_count,
         )
         return 0
     if args.junit is None:

@@ -35,13 +35,13 @@ uv run ruff format --check .
 uv run mypy src tests
 uv run pyright
 uv run --no-sync python -m scripts.check_performance_policy --base-ref <exact-PR-base-SHA>
-uv run --no-sync python scripts/build_test_shards.py --check --shard-count 12
+uv run --no-sync python scripts/build_test_shards.py --check --shard-count 16
 uv run lint-imports
 uv run pre-commit run --all-files
 ```
 
 Once ready, link the required GitHub run and both independent exact-head reviews.
-Report the twelve shard outcomes, combined full-package branch coverage (72%
+Report the sixteen shard outcomes, combined full-package branch coverage (72%
 floor), and required quality checks for the exact head and base.
 
 ## Stub usage
