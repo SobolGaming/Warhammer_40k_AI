@@ -1,6 +1,36 @@
 {
   "base": "8e2299dbc53f673f41c9c59b799b35263b3a5cfd",
   "changes": {
+    "docs/performance/ci-index-8e2299db-external-contract.sha256": {
+      "after_sha256": "9dadebb98a0ebe86c3ef2b7cef23c57ee7e1cddbd678ceea25c4cf075c6aac9f",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "9dadebb98a0ebe86c3ef2b7cef23c57ee7e1cddbd678ceea25c4cf075c6aac9f",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ci-index-8e2299db-external_contract_source_reuse.json": {
+      "after_sha256": "4404b3cef77ceeb1df859d318f363e891ff49a1ea99d0a1ddd8729fa77d6f02a",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "4404b3cef77ceeb1df859d318f363e891ff49a1ea99d0a1ddd8729fa77d6f02a",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/ci-index-8e2299db-setup.json": {
+      "after_sha256": "084cb7fa1ea351966640aba10628febad16209cdb12955f2f7c4e436e88ee1c6",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "084cb7fa1ea351966640aba10628febad16209cdb12955f2f7c4e436e88ee1c6",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "fb6f51d8c8991ab45ea9302240d3bada507e4b3f92c9b849e4418a1e7fb5b98c",
       "before_sha256": "15b12d8ad7ca38efa3c103e0068afdc15ab670a669a92e77957d1e50d4cc76c8",
@@ -153,14 +183,38 @@
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "pending/external_contract_source_reuse",
-    "setup": "pending/setup"
+    "external_contract_source_reuse": "docs/performance/current/ci-index-8e2299db-external_contract_source_reuse.json",
+    "setup": "docs/performance/current/ci-index-8e2299db-setup.json"
   },
   "full_game": null,
   "milestone": "ordinary",
   "operation_map_sha256": "26bae0305a11c937eee687d75d6db499f03b14179e65483b743b05a67b57f4fd",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "docs/performance/ci-index-8e2299db-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+      "selected_families": [],
+      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
+      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
+    },
+    "docs/performance/current/ci-index-8e2299db-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/ci-index-8e2299db-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
       "operations": [
