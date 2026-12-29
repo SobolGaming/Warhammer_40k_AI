@@ -29156,8 +29156,7 @@
         "SmallSourceIndex.load",
         "real_selected_source_index",
         "selected_units",
-        "small_selected_source_index",
-        "catalog_and_ability_sources"
+        "small_selected_source_index"
       ],
       "families": [],
       "sensitive": false,
@@ -43466,8 +43465,7 @@
       "owners": [
         "@module",
         "_bridge_ability",
-        "_mustering_warlord_value",
-        "bridge_datasheet_abilities"
+        "_mustering_warlord_value"
       ],
       "paths": [
         "src/warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py"
@@ -59555,6 +59553,28 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "indexed-ability-fixture-sources": {
+      "paths": [
+        "tests/support/selected_source_index_fixtures.py"
+      ],
+      "owners": [
+        "catalog_and_ability_sources"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "indexed-ability-datasheet-bridge": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "bridge_datasheet_abilities"
+      ],
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py"
+      ],
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
