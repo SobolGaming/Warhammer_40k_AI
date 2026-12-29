@@ -116,7 +116,7 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     assert expanded == assign_nodes(tuple(reversed(nodes)), {}, 16)
     assert sorted(n for _, members in expanded for n in members) == sorted(nodes)
     with pytest.raises(ValueError, match="grouping changed"):
-        planner._capacity_assignments({"wrong": list(nodes)}, {}, {})
+        planner.capacity_assignments({"wrong": list(nodes)}, {}, {})
     missing = assign_nodes(nodes, {}, 12)
     assert missing == assign_nodes(tuple(reversed(nodes)), {"absent.py::test_old": 999.0}, 12)
     hint.write_text(json.dumps({"case_seconds": {nodes[1]: 0.0}}), encoding="utf-8")

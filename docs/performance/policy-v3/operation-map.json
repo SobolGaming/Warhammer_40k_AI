@@ -59679,7 +59679,7 @@
         "scripts/live_behavioral_shards.py"
       ],
       "owners": [
-        "_capacity_assignments"
+        "capacity_assignments"
       ],
       "families": [],
       "mandatory": true,

@@ -557,7 +557,7 @@ def reassign_completed_selectors(
     return result
 
 
-def _capacity_assignments(
+def capacity_assignments(
     groups: dict[str, list[str]], seconds: dict[str, float], peaks: dict[str, float]
 ) -> list[list[str]]:
     """Replay the measured cohort partition, moving only completed selectors."""
@@ -848,7 +848,7 @@ def assign_nodes(
         and _layout_digest(sorted(nodes))
         == "afbff8903f7d8d58c53f61a9877b6a35e01d7d8f03dc76df8c2a89c17a553cca"
     ):
-        assignments = _capacity_assignments(groups, seconds, peaks)
+        assignments = capacity_assignments(groups, seconds, peaks)
         moved = False
     else:
         assignments, moved = _final_assignments(groups, seconds, peaks, shard_count, hints)

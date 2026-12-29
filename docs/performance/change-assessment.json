@@ -92,11 +92,11 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "344c5d03b419ccb0dddd2f43a881ee0397a95d947068f434428bd53f588afd35",
+      "after_sha256": "e535c62d6fa04f06c5be3f4cbf92b795cae5248bfbeab9b698c6b75d2450cd02",
       "before_sha256": "6145f36aeba6743832bf9414ae3d58dd7ba22fa14c327089c5e69c7cc6ccf15b",
       "owners": {
         "@document": {
-          "after": "344c5d03b419ccb0dddd2f43a881ee0397a95d947068f434428bd53f588afd35",
+          "after": "e535c62d6fa04f06c5be3f4cbf92b795cae5248bfbeab9b698c6b75d2450cd02",
           "before": "6145f36aeba6743832bf9414ae3d58dd7ba22fa14c327089c5e69c7cc6ccf15b"
         }
       }
@@ -112,16 +112,16 @@
       }
     },
     "scripts/live_behavioral_shards.py": {
-      "after_sha256": "0a7e0e10953fa1b62abed29b901bd65767627b46d0c01f39f0328c8207c10215",
+      "after_sha256": "22a188b9d2e993a1dbbe284b076e911c6179cb096fb52c245117e9eec1ab18d0",
       "before_sha256": "7637c1afd6b98072f8e66275daae7ffd5f3c3b7ae009ac3863ad43a10c9701c6",
       "owners": {
-        "_capacity_assignments": {
-          "after": "a657f9d82b2f2fa7127ec97b0fe13e51ba889b47800d0f794bc686aac9d0cc67",
-          "before": null
-        },
         "assign_nodes": {
-          "after": "49ed6eeb9480f01f354ca6e2cf28762ed6c63c4e1e7e5544b1e92dbfc000c8a3",
+          "after": "bd4abac768c12540377440c181bb7599bb52818425b9ef17b6d12b4152b6a441",
           "before": "cb6be3f64a4d0d2f41060924855141f466cfd4e979df9ab89a5d22479831599e"
+        },
+        "capacity_assignments": {
+          "after": "fe2666c3287afaac08ddce17f58a3e5b7ed8bcb1af8e966ef9c45754437f1d4b",
+          "before": null
         },
         "refresh_hints": {
           "after": "9d135b19cc127af9c5d916a2a9d664da29598263a71233f36b634ced996f52d4",
@@ -252,11 +252,11 @@
       }
     },
     "tests/code_quality/test_parallel_pr_validation.py": {
-      "after_sha256": "d6cb917dbe0f4a78ed732c91b708093644f16a7f9f044075c1f5b7a7c00dc948",
+      "after_sha256": "891fdfa74a1d9ddd391e5566d2ab931851a9b2ff52857a41cb23dbc810a95d1c",
       "before_sha256": "0a5411b7352be25003225abd1327f446c75dae217ce67971079f9eee6c732de4",
       "owners": {
         "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
-          "after": "559b297351f4f7f778d3c6e389dcb6c4dc5aceff4c198f0c1f7eec4a93b5bfb4",
+          "after": "b6b5f28cf96a72ac467f12418b59963094423ab366db9e903ef8cf5f231a8721",
           "before": "5f1f672b39518a5c41f354f48b9a668df1d940c137428c7de6405212c6e32842"
         },
         "test_weekly_timing_refresh_includes_all_sixteen_shards_and_isolated_reports": {
@@ -380,7 +380,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "25a544df9d2b0430cafa1cd06d02c4c5473a231e0599a781c2a3dc71655c47b9",
+  "operation_map_sha256": "e4322aa92212cd1e2488a82ba36ff38d82ad71bcdedc5755da9462cd496707ab",
   "policy": "rules-engine-performance-v3",
   "rows": {
     ".github/pull_request_template.md": {
