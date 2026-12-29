@@ -1,16 +1,16 @@
 """Exercise enemy Dark Master Shadow through the native Battle-shock window."""
 
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
-from tools.ability_support_sources import load_ability_support_sources
-from tools.generate_ability_support_matrix import DEFAULT_SOURCE_JSON_DIR
 
 from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.support.battle_shock_batch04 import health
 from tests.support.faction_batch01 import anchor, events, locate, scene, selection
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section11_fixtures import begin, choose
+from tests.support.selected_source_index_fixtures import catalog_and_ability_sources
 from tests.support.wahapedia_source_fixtures import (
     bridge_package_id,
     catalog_package_id,
@@ -55,9 +55,11 @@ BLOODLETTERS = "000001114"
 
 
 @pytest.fixture(scope="module")
-def dark_master_definitions() -> Section02Definitions:
+def dark_master_definitions(selected_army_source_index: Path | None) -> Section02Definitions:
     names = {BILEPIPER: ("Sloppity Bilepiper",), BLOODLETTERS: ("Bloodletters", "Bloodreaper")}
-    artifacts = load_ability_support_sources(DEFAULT_SOURCE_JSON_DIR)
+    artifacts, ability_sources = catalog_and_ability_sources(
+        selected_army_source_index, catalog_ids=tuple(names), ability_ids=(BILEPIPER,)
+    )
     tables = build_wahapedia_canonical_bridge_artifacts(
         source_artifacts=artifacts,
         bridge_package_id=bridge_package_id(),
@@ -85,7 +87,7 @@ def dark_master_definitions() -> Section02Definitions:
     (source_row,) = (
         row
         for row in bridge_datasheet_abilities(
-            source_artifacts=artifacts, datasheet_ids=(BILEPIPER,)
+            source_artifacts=ability_sources, datasheet_ids=(BILEPIPER,)
         )
         if row.source_row_id == "000001468:5"
     )

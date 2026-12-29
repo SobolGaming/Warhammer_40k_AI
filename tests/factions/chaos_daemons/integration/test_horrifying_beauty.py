@@ -1,11 +1,10 @@
 """Horrifying Beauty through a real Charge-to-Fight session boundary."""
 
 from dataclasses import replace
+from pathlib import Path
 from typing import cast
 
 import pytest
-from tools.ability_support_sources import load_ability_support_sources
-from tools.generate_ability_support_matrix import DEFAULT_SOURCE_JSON_DIR
 
 from tests.order130_helpers import session_from_casualty_checkpoint
 from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
@@ -19,6 +18,7 @@ from tests.support.faction_batch01 import (
 )
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section11_fixtures import begin
+from tests.support.selected_source_index_fixtures import catalog_and_ability_sources
 from tests.support.wahapedia_source_fixtures import (
     bridge_package_id,
     catalog_package_id,
@@ -65,7 +65,7 @@ BLOODLETTERS = "000001114"
 
 
 @pytest.fixture(scope="module")
-def horrifying_beauty_definitions() -> Section02Definitions:
+def horrifying_beauty_definitions(selected_army_source_index: Path | None) -> Section02Definitions:
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th.july_faction_packs_2026_07 import (  # noqa: E501
         daemonettes_horrifying_beauty,
     )
@@ -87,7 +87,11 @@ def horrifying_beauty_definitions() -> Section02Definitions:
         )
         for name in names
     )
-    source_artifacts = load_ability_support_sources(DEFAULT_SOURCE_JSON_DIR)
+    source_artifacts, ability_sources = catalog_and_ability_sources(
+        selected_army_source_index,
+        catalog_ids=(DAEMONETTES, BLOODLETTERS),
+        ability_ids=(DAEMONETTES,),
+    )
     tables = build_wahapedia_canonical_bridge_artifacts(
         source_artifacts=source_artifacts,
         bridge_package_id=bridge_package_id(),
@@ -100,7 +104,7 @@ def horrifying_beauty_definitions() -> Section02Definitions:
     catalog = package.army_catalog
     stock = catalog.datasheet_by_id(DAEMONETTES)
     source_rows = bridge_datasheet_abilities(
-        source_artifacts=source_artifacts, datasheet_ids=(DAEMONETTES,)
+        source_artifacts=ability_sources, datasheet_ids=(DAEMONETTES,)
     )
     predecessor = next(row.descriptor for row in source_rows if row.source_row_id == "000001142:4")
     ability = daemonettes_horrifying_beauty.reviewed_ability(predecessor)

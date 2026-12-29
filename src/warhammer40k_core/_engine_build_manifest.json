@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:3826393e7c6cc4894f2cce95a327d0a6667550aa7456a1af76053a46601ad0d8",
-  "fingerprint": "3826393e7c6cc4894f2cce95a327d0a6667550aa7456a1af76053a46601ad0d8",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a3edc92b643d6c5db9d7993383e8f1056ab50178b0684eed43f27612e47baa7a",
+  "fingerprint": "a3edc92b643d6c5db9d7993383e8f1056ab50178b0684eed43f27612e47baa7a",
   "resource_count": 3634,
   "resources": [
     {
@@ -18075,9 +18075,9 @@
       "sha256": "86894d60575321464951e4e4175cae147c962480ff50331182eba13ad6b168b5"
     },
     {
-      "byte_length": 12686,
+      "byte_length": 12852,
       "path": "warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py",
-      "sha256": "8ccdd41332c7fcab1c9c3c83c53d497eadbad4dbaf9c3c86333415fc95f67fdf"
+      "sha256": "744adc3a86e51941caab1e60107e6852b80744d275c59c405f4c20628df9af18"
     },
     {
       "byte_length": 8635,
