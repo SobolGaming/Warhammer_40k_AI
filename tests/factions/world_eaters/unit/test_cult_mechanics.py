@@ -1,12 +1,15 @@
 """Focused native Cult choices using the engine's finite options and paid handlers."""
 
+import json
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 from tests.factions.world_eaters.cult_of_blood_battle_smoke import (
     config_for_cult,
     play_cult,
 )
+from tests.support.cross_worker_fixture_cache import load_or_build_json_fixture
 
 from warhammer40k_core.core.detachment import StratagemDefinition as Card
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
@@ -15,7 +18,7 @@ from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.effects import EffectExpirationBoundary
-from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json
 from warhammer40k_core.engine.faction_content.stratagem_handlers import StratagemHandlerRegistry
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.cult_of_blood import (  # noqa: E501
     reactions,
@@ -48,18 +51,41 @@ P = "cult-a:angron"
 ENEMY = "cult-b:angron"
 
 
-@pytest.fixture(scope="module")
-def opening() -> GameState:
-    session = play_cult(stop_after_first_choice=True)
-    state = session.lifecycle.state
-    assert state is not None
-    assert state.current_battle_phase is BattlePhase.COMMAND
-    return state
+@pytest.fixture(scope="session")
+def opening(tmp_path_factory: pytest.TempPathFactory, pytestconfig: pytest.Config) -> str:
+    """Share only the default first-choice snapshot within this test run."""
+
+    def build() -> str:
+        session = play_cult(stop_after_first_choice=True)
+        state = session.lifecycle.state
+        assert state is not None
+        assert state.current_battle_phase is BattlePhase.COMMAND
+        return canonical_json(state.to_payload())
+
+    def restore(raw: JsonValue) -> str:
+        assert isinstance(raw, str)
+        return raw
+
+    source = Path(__file__)
+    return load_or_build_json_fixture(
+        key="cult-of-blood-default-first-choice-v1",
+        source_files=(
+            source,
+            source.parents[1] / "cult_of_blood_battle_smoke.py",
+            source.parents[1] / "berzerkers_battle_smoke.py",
+            source.parents[3] / "deployment_submission_helpers.py",
+        ),
+        tmp_path_factory=tmp_path_factory,
+        pytestconfig=pytestconfig,
+        build_payload=build,
+        restore_value=restore,
+    )
 
 
 @pytest.fixture
-def state(opening: GameState) -> GameState:
-    copy = GameState.from_payload(opening.to_payload())
+def state(opening: str) -> GameState:
+    copy = GameState.from_payload(json.loads(opening))
+    assert copy.current_battle_phase is BattlePhase.COMMAND
     copy.gain_command_points(
         player_id=A,
         amount=5,

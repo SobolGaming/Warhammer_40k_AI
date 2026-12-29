@@ -44,7 +44,7 @@ def test_bearer_owned_item_survives_other_casualty_but_stops_after_bearer_loss(
 DEFILER_IDS = ("000000969", "000004209", "000004208", "000001030", "000004207")
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="session")
 def replacement_package(selected_army_source_index: Path | None) -> CanonicalCatalogPackage:
     return _ability_support_catalog_package(
         datasheet_ids=(*DEFILER_IDS, "000000968", "000000612", "000000613"),
@@ -246,7 +246,7 @@ def test_plural_source_boundary_requires_and_preserves_explicit_removal_count(
 TERMINATORS = "000004081"
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="session")
 def terminator_package(selected_army_source_index: Path | None) -> CanonicalCatalogPackage:
     return _ability_support_catalog_package(
         datasheet_ids=(TERMINATORS, "000004090", "000004083"),
