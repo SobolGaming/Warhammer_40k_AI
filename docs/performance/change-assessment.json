@@ -640,6 +640,16 @@
           "before": null
         }
       }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "86cf9fb6a21ae73e1d8a6052aebca3af3df078039d9994cb736494732a0c18b5",
+      "before_sha256": "54acf58d6b69a012dda8bc43827e04213df8ab6348546643df265050dd5804b3",
+      "owners": {
+        "registered_provenance_text": {
+          "after": "8da87f11a7d124292d84f625068e32ad82e16adcb33829a62f8744649c11c48d",
+          "before": "4f913bcc87f79b559dcd209c050fd4c405a7112bb783648100affe78cf1f1429"
+        }
+      }
     }
   },
   "comparisons": {
@@ -1073,6 +1083,18 @@
       ],
       "rationale": "Exercise native choices, physical participants and saved decisions for action coherency wait.",
       "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "measured_workload",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Register the pending external contract report and its separate digest without touching prior pins.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
       "source_obligation": null,
       "unchanged_work": null
     }
