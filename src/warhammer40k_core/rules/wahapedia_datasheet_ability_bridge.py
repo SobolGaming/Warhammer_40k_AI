@@ -25,8 +25,9 @@ from warhammer40k_core.rules.wahapedia_ability_source import (
 )
 from warhammer40k_core.rules.wahapedia_bridge_rows import (
     BridgeSourceArtifact,
-    bridge_rows_by_table,
+    SelectedSourceRows,
     resolve_bridge_ability_source_row,
+    selected_or_full_bridge_rows,
 )
 from warhammer40k_core.rules.wahapedia_rule_source import historical_rule_source_text_from_row_field
 from warhammer40k_core.rules.wahapedia_schema import NormalizedSourceRow
@@ -55,10 +56,12 @@ _SOURCE_KEYWORD_SEQUENCE_PARTS = (
 
 def bridge_datasheet_abilities(
     *,
-    source_artifacts: tuple[BridgeSourceArtifact, ...],
+    source_artifacts: tuple[BridgeSourceArtifact, ...] | SelectedSourceRows,
     datasheet_ids: tuple[str, ...],
 ) -> tuple[BridgedDatasheetAbility, ...]:
-    if type(source_artifacts) is not tuple or not source_artifacts:
+    if type(source_artifacts) is not SelectedSourceRows and (
+        type(source_artifacts) is not tuple or not source_artifacts
+    ):
         raise WahapediaDatasheetAbilityBridgeError(
             "Datasheet ability bridge requires source artifacts."
         )
@@ -67,8 +70,9 @@ def bridge_datasheet_abilities(
         raise WahapediaDatasheetAbilityBridgeError(
             "Datasheet ability bridge requires datasheet IDs."
         )
-    rows_by_table = bridge_rows_by_table(
+    rows_by_table = selected_or_full_bridge_rows(
         source_artifacts,
+        datasheet_ids=selected_ids,
         error_type=WahapediaDatasheetAbilityBridgeError,
     )
     datasheet_rows_by_id = {

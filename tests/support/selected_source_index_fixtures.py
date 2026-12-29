@@ -29,11 +29,28 @@ from warhammer40k_core.rules.selected_source_index import (
     build_selected_source_index,
     load_selected_source_rows,
 )
-from warhammer40k_core.rules.wahapedia_bridge_rows import SelectedSourceRows
+from warhammer40k_core.rules.wahapedia_bridge_rows import BridgeSourceArtifact, SelectedSourceRows
 from warhammer40k_core.rules.wahapedia_schema import (
     WahapediaJsonArtifact,
     WahapediaJsonArtifactPayload,
 )
+
+type _SourceRows = tuple[BridgeSourceArtifact, ...] | SelectedSourceRows
+
+
+def catalog_and_ability_sources(
+    index: Path | None, *, catalog_ids: tuple[str, ...], ability_ids: tuple[str, ...]
+) -> tuple[_SourceRows, _SourceRows]:
+    """Load each reader's exact selection, retaining original ability source identities."""
+    if index is None:
+        sources = load_ability_support_sources(DEFAULT_SOURCE_JSON_DIR)
+        return sources, sources
+    inputs = ability_support_index_inputs(DEFAULT_SOURCE_JSON_DIR)
+    return (
+        load_selected_source_rows(index, input_files=inputs, datasheet_ids=catalog_ids),
+        load_selected_source_rows(index, input_files=inputs, datasheet_ids=ability_ids),
+    )
+
 
 # Representative selections, not certified legal 2000-point rosters.
 SELECTED_ARMIES = (

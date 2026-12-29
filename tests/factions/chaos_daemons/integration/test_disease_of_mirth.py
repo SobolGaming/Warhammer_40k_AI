@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import cast
 
 import pytest
-from tools.ability_support_sources import ability_support_index_inputs, load_ability_support_sources
+from tools.ability_support_sources import ability_support_index_inputs
 from tools.generate_ability_support_matrix import DEFAULT_SOURCE_JSON_DIR
 
 from tests.factions.chaos_daemons.movement import move_formation
@@ -18,6 +18,7 @@ from tests.support.cross_worker_fixture_cache import load_or_build_json_fixture
 from tests.support.faction_batch01 import Scene, anchor, events, locate, scene, selection, translate
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section11_fixtures import begin, choose
+from tests.support.selected_source_index_fixtures import catalog_and_ability_sources
 from tests.support.wahapedia_source_fixtures import (
     bridge_package_id,
     catalog_package_id,
@@ -130,22 +131,34 @@ VEHICLE = "000001151"
 
 @pytest.fixture(scope="module")
 def disease_definitions(
-    tmp_path_factory: pytest.TempPathFactory, pytestconfig: pytest.Config
+    tmp_path_factory: pytest.TempPathFactory,
+    pytestconfig: pytest.Config,
+    selected_army_source_index: Path | None,
 ) -> Section02Definitions:
     # Workers share only this run's catalog bytes. Each restores its own typed definitions.
     artifacts = Path(mirth.__file__).parent / "artifacts"
+    index_files = (
+        ()
+        if selected_army_source_index is None
+        else (
+            selected_army_source_index / "manifest.json",
+            selected_army_source_index / "rows.jsonl",
+        )
+    )
     return load_or_build_json_fixture(
         key="disease-of-mirth-catalog-v1",
         source_files=(
             Path(__file__),
             Path(__file__).resolve().parents[3] / "support" / "wahapedia_source_fixtures.py",
+            Path(__file__).resolve().parents[3] / "support" / "selected_source_index_fixtures.py",
+            *index_files,
             artifacts / "sloppity-bilepiper-disease-of-mirth.json",
             artifacts / "daemonettes-horrifying-beauty.json",
             *ability_support_index_inputs(DEFAULT_SOURCE_JSON_DIR),
         ),
         tmp_path_factory=tmp_path_factory,
         pytestconfig=pytestconfig,
-        build_payload=_build_disease_catalog,
+        build_payload=lambda: _build_disease_catalog(selected_army_source_index),
         restore_value=_restore_disease_catalog,
     )
 
@@ -160,7 +173,7 @@ def _restore_disease_catalog(raw: JsonValue) -> Section02Definitions:
     return Section02Definitions(package, 0.0)
 
 
-def _build_disease_catalog() -> JsonValue:
+def _build_disease_catalog(selected_army_source_index: Path | None) -> JsonValue:
     model_names = {
         BILEPIPER: ("Sloppity Bilepiper",),
         PLAGUEBEARERS: ("Plaguebearers", "Plagueridden"),
@@ -190,7 +203,11 @@ def _build_disease_catalog() -> JsonValue:
                 reviewer_status=GeometryReviewStatus.PROVISIONAL_ESTIMATE,
                 evidence_kind=GeometryEvidenceKind.UNVERIFIED_ESTIMATE,
             )
-    artifacts = load_ability_support_sources(DEFAULT_SOURCE_JSON_DIR)
+    artifacts, ability_sources = catalog_and_ability_sources(
+        selected_army_source_index,
+        catalog_ids=tuple(model_names),
+        ability_ids=(BILEPIPER, DAEMONETTES),
+    )
     tables = build_wahapedia_canonical_bridge_artifacts(
         source_artifacts=artifacts,
         bridge_package_id=bridge_package_id(),
@@ -204,7 +221,7 @@ def _build_disease_catalog() -> JsonValue:
     package = built.require_success()
     catalog = package.army_catalog
     source_rows = bridge_datasheet_abilities(
-        source_artifacts=artifacts, datasheet_ids=(BILEPIPER, DAEMONETTES)
+        source_artifacts=ability_sources, datasheet_ids=(BILEPIPER, DAEMONETTES)
     )
     by_sheet = {
         BILEPIPER: mirth.reviewed_ability(
