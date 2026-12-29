@@ -57,6 +57,26 @@ def selected_timing_request_is_current(
     request: DecisionRequest,
     candidates: tuple[TimingRuleCandidate, ...],
 ) -> bool:
+    return (
+        selected_timing_request(
+            decisions=decisions,
+            context=context,
+            request=request,
+            candidates=candidates,
+            validate_participant=False,
+        )
+        == request
+    )
+
+
+def selected_timing_request(
+    *,
+    decisions: DecisionController,
+    context: SequencingConflictContext,
+    request: DecisionRequest,
+    candidates: tuple[TimingRuleCandidate, ...],
+    validate_participant: bool,
+) -> DecisionRequest | None:
     batches = timing_batches_for_context(decisions, context)
     if not batches or batches[-1].selected_participant_id is None:
         raise GameLifecycleError("Timing request lacks selected timing authority.")
@@ -65,10 +85,12 @@ def selected_timing_request_is_current(
         candidate for candidate in candidates if candidate.participant.participant_id == selected
     )
     if not current:
-        return False
+        return None
     if len(current) != 1:
         raise GameLifecycleError("Timing request has ambiguous timing authority.")
+    if validate_participant and current[0].participant not in batches[-1].participants:
+        raise GameLifecycleError("Timing participant source or owner authority drifted.")
     template = current[0].request_template
     if template is None:
         raise GameLifecycleError("Timing finite request lacks a source template.")
-    return replace(template, request_id=request.request_id) == request
+    return replace(template, request_id=request.request_id)

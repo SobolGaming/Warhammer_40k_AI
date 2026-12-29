@@ -441,6 +441,28 @@ def test_only_eligible_psykers_share_one_optional_fascination(near: bool) -> Non
     assert {payload_text(c["source_model_instance_id"]) for c in choices} == set(casters)
     assert all(c["target_unit_instance_id"] == units["belakor"].unit_instance_id for c in choices)
     assert exact_restore(life).pending_decision_request() == request
+    # A nearby bodyguard cannot manifest the ability. A valid sibling offer
+    # cannot disappear just because the saved history agrees with the queue.
+    broken = deepcopy(life.to_payload())
+    history = broken["decisions"]["event_log"]
+    (issued,) = [
+        payload_object(event["payload"])
+        for event in history
+        if event["event_type"] == "decision_requested"
+        and payload_object(event["payload"])["request_id"] == request.request_id
+    ]
+    (queued,) = broken["decisions"]["queue"]["pending_requests"]
+    for options in (queued["options"], issued["options"]):
+        assert isinstance(options, list)
+        offers = [row for row in options if isinstance(row, dict) and row["option_id"] != "decline"]
+        if near:
+            del options[next(i for i, row in enumerate(options) if row is offers[0])]
+        else:
+            payload_object(offers[0]["payload"])["source_model_instance_id"] = units[
+                "daemonettes"
+            ].own_model_ids()[0]
+    with pytest.raises(GameLifecycleError, match="Pending Shooting phase start request differs"):
+        GameLifecycle.from_payload(broken)
     pending = choose(session, "decline", result_id="decline-fascination")
     assert pending.actor_id == "player-b"
     assert pending.decision_type == "select_shooting_unit"

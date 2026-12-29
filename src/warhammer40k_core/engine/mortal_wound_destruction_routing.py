@@ -425,10 +425,13 @@ def advance_rule_mortal_wound_destructions(
     if not pending:
         return None
     progress = pending[0]
+    # A lazy registry refresh validates completed damage against its source report.
+    # Resolve it before destruction completion and the report are emitted together.
+    registry = registry_provider()
     status = _resume_destructions(state=state, decisions=decisions, progress=progress)
     if status is not None:
         return status
-    return registry_provider().complete_application(
+    return registry.complete_application(
         MortalWoundApplicationCompletionContext(
             state=state,
             decisions=decisions,

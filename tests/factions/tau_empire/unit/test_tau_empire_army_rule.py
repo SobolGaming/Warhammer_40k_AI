@@ -218,6 +218,120 @@ def test_lifecycle_requests_for_the_greater_good_and_guided_markerlight_modifier
     assert restored.to_payload() == state.to_payload()
 
 
+def test_restored_observer_options_require_the_current_shooting_choice() -> None:
+    lifecycle = _battle_ready_lifecycle()
+    request = _next_for_the_greater_good_request(lifecycle)
+    selected = _mark_option(
+        request, observer_rules_unit_id=MARKER_OBSERVER_ID, spotted_unit_id=ENEMY_UNIT_ID
+    )
+    assert isinstance(selected.payload, dict)
+    assert selected.payload["observer_has_markerlight"] is True
+    saved = json.dumps(lifecycle.to_payload(), sort_keys=True)
+    reordered = json.loads(saved)
+    (recorded,) = (
+        event["payload"]
+        for event in reordered["decisions"]["event_log"]
+        if event["event_type"] == "decision_requested"
+        and event["payload"]["request_id"] == request.request_id
+    )
+    reordered["decisions"]["queue"]["pending_requests"][0]["options"].reverse()
+    restored = GameLifecycle.from_payload(reordered)
+    pending = restored.pending_decision_request()
+    assert pending is not None
+    assert pending.history_token() == request.history_token()
+
+    assert json.dumps(restored.to_payload(), sort_keys=True) == saved
+
+    # The event records the original option order as part of the replay history.
+    recorded["options"].reverse()
+    with pytest.raises(GameLifecycleError):
+        GameLifecycle.from_payload(reordered)
+
+    # Both copies agree here. Rediscovery must still reject a changed option.
+    for field, value in (
+        ("observer_rules_unit_instance_id", OBSERVER_ID),
+        ("spotted_unit_instance_id", ENEMY_OTHER_ID),
+        ("observer_has_markerlight", False),
+        ("observer_has_markerlight", 1),
+        (None, None),
+    ):
+        changed = json.loads(saved)
+        controller = changed["decisions"]
+        (issued,) = (
+            event["payload"]
+            for event in controller["event_log"]
+            if event["event_type"] == "decision_requested"
+            and event["payload"]["request_id"] == request.request_id
+        )
+        (queued,) = controller["queue"]["pending_requests"]
+        for entry in (issued, queued):
+            (option,) = (o for o in entry["options"] if o["option_id"] == selected.option_id)
+            if field is None:
+                entry["options"].remove(option)
+            else:
+                option["payload"][field] = value
+        with pytest.raises(GameLifecycleError):
+            GameLifecycle.from_payload(changed)
+    assert json.dumps(lifecycle.to_payload(), sort_keys=True) == saved
+
+
+def test_restored_observer_choice_requires_an_open_window_and_selected_owner() -> None:
+    from warhammer40k_core.engine.event_log import EventLog
+    from warhammer40k_core.engine.phase_start_sequencing import phase_start_context
+
+    lifecycle = _battle_ready_lifecycle()
+    request = _next_for_the_greater_good_request(lifecycle)
+    window = phase_start_context(_require_state(lifecycle)).timing_window
+    saved = json.dumps(lifecycle.to_payload(), sort_keys=True)
+    for field, value in (("source_rule_id", "other-rule"), ("player_id", "player-b")):
+        changed = json.loads(saved)
+        transitions = [
+            event["payload"]
+            for event in changed["decisions"]["event_log"]
+            if event["event_type"] == "timing_batch_transition"
+            and event["payload"]["batch"]["context"]["conflict_id"] == window.window_id
+        ]
+        assert [step["transition"] for step in transitions] == ["opened", "selected"]
+        for step in transitions:
+            (participant,) = step["batch"]["participants"]
+            assert participant[field] != value
+            participant[field] = value
+        with pytest.raises(GameLifecycleError):
+            GameLifecycle.from_payload(changed)
+
+    for field, value in (("actor_id", "player-b"), ("request_id", "other-request")):
+        changed = json.loads(saved)
+        (issued,) = (
+            event["payload"]
+            for event in changed["decisions"]["event_log"]
+            if event["event_type"] == "shooting_phase_start_faction_rule_requested"
+            and event["payload"]["request_id"] == request.request_id
+        )
+        assert issued[field] != value
+        issued[field] = value
+        with pytest.raises(GameLifecycleError):
+            GameLifecycle.from_payload(changed)
+
+    for completed in (False, True):
+        changed = json.loads(saved)
+        events = changed["decisions"]["event_log"]
+        (opening,) = (
+            event
+            for event in events
+            if event["event_type"] == "timing_window_opened"
+            and event["payload"]["timing_window"] == window.to_payload()
+        )
+        if completed:
+            log = EventLog.from_payload(events)
+            log.append("timing_window_resolved", opening["payload"])
+            changed["decisions"]["event_log"] = log.to_payload()
+        else:
+            opening["payload"]["timing_window"]["window_id"] += ":other"
+        with pytest.raises(GameLifecycleError):
+            GameLifecycle.from_payload(changed)
+    assert GameLifecycle.from_payload(json.loads(saved)).pending_decision_request() == request
+
+
 def test_done_option_opens_normal_shooting_without_spotted_effect() -> None:
     lifecycle = _battle_ready_lifecycle()
     request = _next_for_the_greater_good_request(lifecycle)

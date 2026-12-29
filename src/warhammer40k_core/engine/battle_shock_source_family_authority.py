@@ -635,7 +635,7 @@ def _validate_fight_start_source(
     )
     window_id = batch.get("timing_window_id")
     if type(window_id) is not str or phase_start_ids != phase_start_shock_ids(
-        state, prior_events[:batch_index], decision_records, window_id
+        state, event_records, decision_records, window_id, opening_before=batch_index
     ):
         raise GameLifecycleError("Fight-start Battle-shock phase-start inventory drifted.")
     historical = historical_battle_shock_authority_context(

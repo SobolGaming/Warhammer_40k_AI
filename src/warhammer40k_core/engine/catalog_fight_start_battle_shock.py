@@ -271,7 +271,11 @@ def _resolve(
         "targets": list(targets),
     }
     phase_start_ids = phase_start_shock_ids(
-        state, decisions.event_log.records, decisions.records, window_id
+        state,
+        decisions.event_log.records,
+        decisions.records,
+        window_id,
+        opening_before=len(decisions.event_log.records),
     )
     if _batch_event(decisions.event_log.records, key) is None:
         decisions.event_log.append(TARGETS_EVENT, validate_json_value(evidence))
@@ -320,15 +324,19 @@ def phase_start_shock_ids(
     events: tuple[EventRecord, ...],
     decisions: tuple[DecisionRecord, ...],
     window_id: str,
+    *,
+    opening_before: int,
 ) -> tuple[str, ...]:
     """Recover the same shock inventory when Fight-start sequencing resumes."""
     from warhammer40k_core.engine.battle_shock_state_history import (
         battle_shock_state_authority_before_event,
     )
 
+    # Only an earlier opening can authorize this batch. Physical reconstruction
+    # must also see subsequent events to check the current model state.
     openings = tuple(
         index
-        for index, event in enumerate(events)
+        for index, event in enumerate(events[:opening_before])
         if event.event_type == "timing_window_opened"
         and isinstance(event.payload, dict)
         and isinstance(window := event.payload.get("timing_window"), dict)

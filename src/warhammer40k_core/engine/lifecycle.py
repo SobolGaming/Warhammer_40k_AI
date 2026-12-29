@@ -1182,6 +1182,9 @@ class GameLifecycle:
             refreshed_bundle.turn_end_hook_registry.validate_history(
                 state=lifecycle._require_state(), decisions=lifecycle.decision_controller
             )
+        lifecycle._shooting_phase_handler.validate_restored_shooting_start(
+            state=lifecycle._require_state(), decisions=lifecycle.decision_controller
+        )
         from warhammer40k_core.engine.stratagems_generic_persisted import (
             validate_restored_stratagem_effects,
         )
