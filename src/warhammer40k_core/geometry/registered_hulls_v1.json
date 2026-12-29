@@ -1,0 +1,127 @@
+{
+  "bindings": {
+    "model-geometry:raised-hull-v1:1257de5bbddaf40cf211c749f258b61c82f64e9fbf20abb7c9d1079945c28552": {
+      "anchor": "model-geometry:raised-hull-v1:c922aaeb005e5d063770b1bb23601deaa1dbc08b8db10cdc9b5e10f304b784f1",
+      "height_source": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:height",
+      "loadouts": [
+        "17f6f0371770d550c702870abfde5f374d76ccff59404cb31a0279ef7d58b9c8",
+        "3886bc955712a1c99f5af74270325b23be21bf67937ceb109ae33b1d5e349093"
+      ],
+      "owner": "d5d8aa37b82156d04a764ba2e1f81291ee39e63f3c39663436b91b7a4bfaf89c",
+      "profile": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+      "projection": "1f5f81106c866a4f50a76d580d91e477c20cdc606aefe6d15893efb0a3e964bb",
+      "record": "f0bde16cd5e8b8fc9305cc38fbf3816ce9b18cee31a61c4c57a56d6155a074b8",
+      "root_height_inches": 2.283464566929134,
+      "sheet": "draft-sheet:40k-app:v1008:astra-militarum/units/stormsword",
+      "sheet_digest": "6be25c3f941a6355eb974d3bc1f73ff0d70ac5d12eeca98fd8a819b135851e1d",
+      "sources": [
+        "40k-app:v1008:astra-militarum/units/stormsword"
+      ],
+      "weapons": [
+        [
+          "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b",
+          "ba134b37ad8c00f0ef053e61a0f6a368aaa367db4be81059b66e1fd20e9090c2"
+        ],
+        [
+          "draft-gear:13872c6a0d6645e0145cc3320097e31e43d4a6dfa781adb2746540b989806a25",
+          "3cbf9610111b00d860352c36e059db285dbf58695b5b2d2316300a397f1133d1"
+        ],
+        [
+          "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4",
+          "bcb0010df57904f14fdfa5922f00456a88ebb7ca0a79ff88b52e453efe64dd8e"
+        ],
+        [
+          "draft-gear:2d5ce99b013bfa19c3a21cbb66b8b4b565ce1d51487d9ddaf59da110de82245a",
+          "2dad5361b90ede7c84a04b1de71bc8fea623083e7416f5d8f6b428d55079ede9"
+        ],
+        [
+          "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49",
+          "671ce56c07ad958301306568c3fa1ef5b6529a7f555f91fcf651c240e4bd17c6"
+        ]
+      ]
+    },
+    "model-geometry:raised-hull-v1:9d9d85f3f5cf0c96534e096dd6b44a2495741b537d4295c0f7fe1b0ff545f01e": {
+      "anchor": "model-geometry:raised-hull-v1:c922aaeb005e5d063770b1bb23601deaa1dbc08b8db10cdc9b5e10f304b784f1",
+      "height_source": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:height",
+      "loadouts": [
+        "17f6f0371770d550c702870abfde5f374d76ccff59404cb31a0279ef7d58b9c8",
+        "3886bc955712a1c99f5af74270325b23be21bf67937ceb109ae33b1d5e349093"
+      ],
+      "owner": "4cf5c6ea0538f6b4444cd9ad5715eb4e27228673dcc5aaaade03ca6b44ccb64a",
+      "profile": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+      "projection": "8cd2f58c4ed8fcd6ddcb8335d77150d3f3be267db6a501d3973f408dd4dd3cbe",
+      "record": "27229822df16c0af9f01691d7bb82774d375fff2f863cc902b77ce5ccfffa21d",
+      "root_height_inches": 2.283464566929134,
+      "sheet": "draft-sheet:40k-app:v1008:astra-militarum/units/stormsword",
+      "sheet_digest": "6be25c3f941a6355eb974d3bc1f73ff0d70ac5d12eeca98fd8a819b135851e1d",
+      "sources": [
+        "40k-app:v1008:astra-militarum/units/stormsword"
+      ],
+      "weapons": [
+        [
+          "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b",
+          "ba134b37ad8c00f0ef053e61a0f6a368aaa367db4be81059b66e1fd20e9090c2"
+        ],
+        [
+          "draft-gear:13872c6a0d6645e0145cc3320097e31e43d4a6dfa781adb2746540b989806a25",
+          "3cbf9610111b00d860352c36e059db285dbf58695b5b2d2316300a397f1133d1"
+        ],
+        [
+          "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4",
+          "bcb0010df57904f14fdfa5922f00456a88ebb7ca0a79ff88b52e453efe64dd8e"
+        ],
+        [
+          "draft-gear:2d5ce99b013bfa19c3a21cbb66b8b4b565ce1d51487d9ddaf59da110de82245a",
+          "2dad5361b90ede7c84a04b1de71bc8fea623083e7416f5d8f6b428d55079ede9"
+        ],
+        [
+          "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49",
+          "671ce56c07ad958301306568c3fa1ef5b6529a7f555f91fcf651c240e4bd17c6"
+        ]
+      ]
+    },
+    "model-geometry:raised-hull-v1:c922aaeb005e5d063770b1bb23601deaa1dbc08b8db10cdc9b5e10f304b784f1": {
+      "anchor": "model-geometry:raised-hull-v1:c922aaeb005e5d063770b1bb23601deaa1dbc08b8db10cdc9b5e10f304b784f1",
+      "height_source": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:height",
+      "loadouts": [
+        "40a205501b521b4ee04d14fffe59a425e75689a33211a51c1562980fcfd8536e",
+        "d8c7f19b45588faedcc6fc48534f1f574276e3966e12d32a2357d97fde7410b1",
+        "f43957ccbbfaf93c00a3d30008b3d855df3d80286596465a119112a542c46bad",
+        "f8b87d5e4cafc5461bc9dc893544576ea4db195d3400b7f2434ed09b07bfd070"
+      ],
+      "owner": "9741e541bacd54abe870f97614073de1d6bbc2748a36d6fd90b5c5eb82209567",
+      "profile": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304",
+      "projection": "7449199f75995fd2d089c00cdb03488a5c78b5ca08e411d11786dfd1b8d39107",
+      "record": "ce8252469ac74d59fb7ba177a6d0d18c19731409d19a2d87c2f5f51688b33dfb",
+      "root_height_inches": 2.283464566929134,
+      "sheet": "draft-sheet:40k-app:v1008:astra-militarum/units/stormsword",
+      "sheet_digest": "6be25c3f941a6355eb974d3bc1f73ff0d70ac5d12eeca98fd8a819b135851e1d",
+      "sources": [
+        "40k-app:v1008:astra-militarum/units/stormsword"
+      ],
+      "weapons": [
+        [
+          "draft-gear:0d10d6614d3bb8e36cd282ea34d8abbacdbc495c5b54d8547ba153e2422bff0b",
+          "ba134b37ad8c00f0ef053e61a0f6a368aaa367db4be81059b66e1fd20e9090c2"
+        ],
+        [
+          "draft-gear:13872c6a0d6645e0145cc3320097e31e43d4a6dfa781adb2746540b989806a25",
+          "3cbf9610111b00d860352c36e059db285dbf58695b5b2d2316300a397f1133d1"
+        ],
+        [
+          "draft-gear:14cdb0449b06140c748572e782dc9a1daaf5e64a4a8d597e2cdbea49414395a4",
+          "bcb0010df57904f14fdfa5922f00456a88ebb7ca0a79ff88b52e453efe64dd8e"
+        ],
+        [
+          "draft-gear:2d5ce99b013bfa19c3a21cbb66b8b4b565ce1d51487d9ddaf59da110de82245a",
+          "2dad5361b90ede7c84a04b1de71bc8fea623083e7416f5d8f6b428d55079ede9"
+        ],
+        [
+          "draft-gear:48af31055819f056ecfda8aab382cf5a5d2eff49ca948c130c80c0abb7978d49",
+          "671ce56c07ad958301306568c3fa1ef5b6529a7f555f91fcf651c240e4bd17c6"
+        ]
+      ]
+    }
+  },
+  "version": 1
+}

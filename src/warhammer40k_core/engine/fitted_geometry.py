@@ -22,6 +22,7 @@ from warhammer40k_core.engine.unit_factory import (
     UnitInstance,
 )
 from warhammer40k_core.geometry.model_geometry import ModelGeometry
+from warhammer40k_core.geometry.registered_hulls import RAISED_HULLS
 
 
 def encode(x: object) -> bytes:
@@ -303,6 +304,24 @@ _HULLS = _stock_hulls()
 
 
 def apply_fit(factory: UnitFactory, unit: UnitInstance) -> UnitInstance:
+    if (
+        len(unit.own_models) == 1
+        and (identity := unit.own_models[0].geometry.geometry_source_id) is not None
+        and identity in RAISED_HULLS
+    ):
+        fit = RAISED_HULLS[identity]
+        weapons = dict(fit.weapons)
+        sheet = factory.catalog.datasheet_by_id(unit.datasheet_id)
+        if (
+            digest(sheet.to_payload()) != fit.sheet_digest
+            or {
+                w.wargear_id: digest(w.to_payload())
+                for w in factory.catalog.wargear
+                if w.wargear_id in weapons
+            }
+            != weapons
+        ):
+            raise FitError("Raised hull source drift.")
     if unit.datasheet_id in _HULLS:
         _HULLS[unit.datasheet_id].validate(factory, unit)
     if unit.datasheet_id not in _REGISTRY:

@@ -16,6 +16,7 @@ from fractions import Fraction
 from itertools import combinations
 
 from warhammer40k_core.geometry.disembark_fit import base_fits_disembark_distance
+from warhammer40k_core.geometry.linear_section import LinearSection
 from warhammer40k_core.geometry.physical_model import physical_prisms
 from warhammer40k_core.geometry.placement_predicates import Footprint, PlacementPredicates, rational
 from warhammer40k_core.geometry.pose import GeometryError
@@ -105,23 +106,32 @@ class _Prism:
     footprint: Footprint
     bottom: RealTerm
     top: RealTerm
+    section: LinearSection | None
+
+    def scaled_radius(self, z: RealTerm) -> RealTerm:
+        """Circular section radius times height, without symbolic division."""
+        if self.section is None:
+            return (self.top - self.bottom) * self.footprint.a
+        lower = self.section.length_ratio if self.section.expands else Fraction(1)
+        upper = Fraction(1) if self.section.expands else self.section.length_ratio
+        return ((self.top - z) * lower + (z - self.bottom) * upper) * self.footprint.a
 
 
 def _moving_parts(model: Model, names: tuple[str, ...]) -> tuple[_Prism, ...]:
     x, y, z, c, s = (variable(name) for name in names)
     return (
-        _Prism(Footprint.moving(model.base, x, y, c, s), z, z + rational(model.volume.height)),
+        _Prism(
+            Footprint.moving(model.base, x, y, c, s),
+            z,
+            z + rational(model.volume.height),
+            model.volume.section,
+        ),
         *(
             _Prism(
-                Footprint.moving(
-                    part.base,
-                    x + c * rational(part.offset_x_inches) - s * rational(part.offset_y_inches),
-                    y + s * rational(part.offset_x_inches) + c * rational(part.offset_y_inches),
-                    c,
-                    s,
-                ),
+                Footprint.moving_part(part, x, y, c, s),
                 z + rational(part.bottom_inches),
                 z + rational(part.bottom_inches + part.height_inches),
+                part.section,
             )
             for part in model.body_parts
         ),
@@ -135,6 +145,7 @@ def _fixed_parts(model: Model, *, measuring: bool) -> tuple[_Prism, ...]:
             Footprint.fixed(part.base, part.pose),
             term(rational(part.pose.position.z)),
             term(rational(part.pose.position.z + part.volume.height)),
+            part.volume.section,
         )
         for part in models
     )
@@ -183,6 +194,29 @@ def _not_overlapping(first: _Prism, second: _Prism) -> Formula:
         # restriction includes both domains without assuming their equivalence.
         return TRUE
     a, b = first.footprint, second.footprint
+    if first.section is not None or second.section is not None:
+        # The sum of two circular radii is affine on their common Z
+        # interval. Its maximum is at one of the two clipped endpoints.
+        h = first.top - first.bottom
+        k = second.top - second.bottom
+        separation2 = ((a.x - b.x) ** 2 + (a.y - b.y) ** 2) * (h * k) ** 2
+
+        def clear(z: RealTerm) -> Formula:
+            total = first.scaled_radius(z) * k + second.scaled_radius(z) * h - (h * k) * _SLACK
+            return either(
+                z.lt(first.bottom),
+                z.lt(second.bottom),
+                z.gt(first.top),
+                z.gt(second.top),
+                total.le(0),
+                separation2.ge(total**2),
+            )
+
+        return either(
+            first.top.le(second.bottom + _SLACK),
+            second.top.le(first.bottom + _SLACK),
+            both(*(clear(z) for z in (first.bottom, first.top, second.bottom, second.top))),
+        )
     radius = max(Fraction(0), a.a + b.a - _SLACK)
     return either(
         first.top.le(second.bottom + _SLACK),

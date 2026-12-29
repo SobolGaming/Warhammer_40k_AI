@@ -18,9 +18,9 @@ from warhammer40k_core.geometry.physical_model import physical_prisms
 from warhammer40k_core.geometry.physical_predicates import nonoverlapping
 from warhammer40k_core.geometry.placement_predicates import Footprint, PlacementPredicates, rational
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.geometry.section_contact import endpoint_parts, endpoint_section_clear
 from warhammer40k_core.geometry.visibility_algebra import (
     Formula,
-    RealTerm,
     both,
     decide,
     either,
@@ -28,34 +28,12 @@ from warhammer40k_core.geometry.visibility_algebra import (
     term,
     variable,
 )
-from warhammer40k_core.geometry.volume import Model
+from warhammer40k_core.geometry.volume import Model, ModelVolume
 
 if TYPE_CHECKING:
     from warhammer40k_core.geometry.movement_reachability import MovementReachabilityQuery
 
 _SLACK = Fraction(1, 1_000_000_000)
-
-
-def _parts(
-    source: Model, x: RealTerm, y: RealTerm, c: RealTerm, s: RealTerm, z: float
-) -> tuple[tuple[Footprint, float, float], ...]:
-    return (
-        (Footprint.moving(source.base, x, y, c, s), z, z + source.volume.height),
-        *(
-            (
-                Footprint.moving(
-                    part.base,
-                    x + c * rational(part.offset_x_inches) - s * rational(part.offset_y_inches),
-                    y + s * rational(part.offset_x_inches) + c * rational(part.offset_y_inches),
-                    c,
-                    s,
-                ),
-                z + part.bottom_inches,
-                z + part.bottom_inches + part.height_inches,
-            )
-            for part in source.body_parts
-        ),
-    )
 
 
 def _gap(bottom: float, top: float, other_bottom: float, other_top: float) -> float:
@@ -99,10 +77,10 @@ def objective_endpoint_excluded(query: MovementReachabilityQuery) -> bool:
     for z in endpoint_support_elevations(
         terrain=terrain.terrain, features=terrain.terrain_features
     ):
-        parts = _parts(source, x, y, c, s, z)
+        parts = endpoint_parts(source, x, y, c, s, z)
         measuring_parts = parts if source.measures_every_part else parts[:1]
         targets: list[Formula] = []
-        for shape, bottom, top in measuring_parts:
+        for shape, bottom, top, _ in measuring_parts:
             vertical = _gap(bottom, top, marker_pose.position.z, marker_pose.position.z)
             spatial = query.goal.spatial_region_range_inches
             if spatial is not None:
@@ -129,9 +107,31 @@ def objective_endpoint_excluded(query: MovementReachabilityQuery) -> bool:
             either(*targets),
             objective_path_bounds(query, x, y, z),
         ]
-        for shape, bottom, top in parts:
+        for shape, bottom, top, section in parts:
             for wall in walls:
                 if top <= wall.bottom_center.z + 1e-9 or bottom >= wall.top_z_inches() - 1e-9:
+                    continue
+                if section is not None:
+                    constraints.append(
+                        endpoint_section_clear(
+                            predicates,
+                            shape,
+                            bottom,
+                            top,
+                            section,
+                            Model(
+                                wall.terrain_id,
+                                Pose.at(
+                                    wall.bottom_center.x,
+                                    wall.bottom_center.y,
+                                    wall.bottom_center.z,
+                                    wall.rotation_degrees,
+                                ),
+                                RectangularBase(wall.width, wall.depth),
+                                ModelVolume(wall.top_z_inches() - wall.bottom_center.z),
+                            ),
+                        )
+                    )
                     continue
                 constraints.append(
                     _clear(
@@ -161,11 +161,13 @@ def objective_endpoint_excluded(query: MovementReachabilityQuery) -> bool:
         for blocker in blockers.values():
             for other in physical_prisms(blocker):
                 other_bottom, other_top = other.volume.vertical_interval(other.pose)
-                for shape, bottom, top in parts:
+                for shape, bottom, top, section in parts:
                     if top < other_bottom or other_top < bottom:
                         continue
                     constraints.append(
-                        _clear(predicates, shape, Footprint.fixed(other.base, other.pose))
+                        endpoint_section_clear(predicates, shape, bottom, top, section, other)
+                        if section is not None or other.volume.section is not None
+                        else _clear(predicates, shape, Footprint.fixed(other.base, other.pose))
                     )
         if query.coherent_models:
             neighbors: list[Formula] = []
@@ -176,7 +178,7 @@ def objective_endpoint_excluded(query: MovementReachabilityQuery) -> bool:
                     else (peer,)
                 )
                 near: list[Formula] = []
-                for shape, bottom, top in measuring_parts:
+                for shape, bottom, top, _ in measuring_parts:
                     for other in peer_parts:
                         ob, ot = other.volume.vertical_interval(other.pose)
                         if _gap(bottom, top, ob, ot) <= query.coherency_vertical_inches + 1e-9:

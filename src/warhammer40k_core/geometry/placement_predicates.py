@@ -7,11 +7,18 @@ separating support line proves clearance; containment uses every footprint point
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from typing import Literal
 
-from warhammer40k_core.geometry.base import BaseShape, CircularBase, OvalBase, RectangularBase
+from warhammer40k_core.geometry.base import (
+    BaseShape,
+    CircularBase,
+    OvalBase,
+    RectangularBase,
+    TrapezoidalBase,
+)
+from warhammer40k_core.geometry.model_body import ModelBodyPart
 from warhammer40k_core.geometry.pose import GeometryError, Pose
 from warhammer40k_core.geometry.visibility_algebra import (
     Formula,
@@ -33,9 +40,28 @@ def rational(value: float) -> Fraction:
     return Fraction(str(value))
 
 
+def body_frame(
+    part: ModelBodyPart, x: RealTerm, y: RealTerm, c: RealTerm, s: RealTerm
+) -> tuple[RealTerm, RealTerm, RealTerm, RealTerm]:
+    """Translate in the parent frame before composing the local part axes."""
+    return _local_frame(
+        rational(part.offset_x_inches), rational(part.offset_y_inches), part.yaw_degrees, x, y, c, s
+    )
+
+
+def _local_frame(
+    ox: Fraction, oy: Fraction, yaw: float, x: RealTerm, y: RealTerm, c: RealTerm, s: RealTerm
+) -> tuple[RealTerm, RealTerm, RealTerm, RealTerm]:
+    px, py = x + c * ox - s * oy, y + s * ox + c * oy
+    if not yaw:
+        return px, py, c, s
+    u, v = rational_rotation(yaw)
+    return px, py, c * u - s * v, s * u + c * v
+
+
 @dataclass(frozen=True, slots=True)
 class Footprint:
-    kind: Literal["circle", "ellipse", "rectangle"]
+    kind: Literal["circle", "ellipse", "rectangle", "trapezoid"]
     x: RealTerm
     y: RealTerm
     a: Fraction
@@ -43,6 +69,7 @@ class Footprint:
     c: RealTerm
     s: RealTerm
     determinant: Fraction = Fraction(1)
+    tip: Fraction = Fraction(0)
 
     @classmethod
     def moving(
@@ -51,6 +78,17 @@ class Footprint:
         if type(base) is CircularBase:
             return cls(
                 "circle", x, y, rational(base.radius), rational(base.radius), term(1), term(0)
+            )
+        if type(base) is TrapezoidalBase:
+            return cls(
+                "trapezoid",
+                x,
+                y,
+                rational(base.length) / 2,
+                rational(base.width) / 2,
+                c,
+                s,
+                tip=rational(base.tip_width) / 2,
             )
         if isinstance(base, OvalBase | RectangularBase):
             return cls(
@@ -65,20 +103,46 @@ class Footprint:
         raise GeometryError("Placement requires an analytic circle, ellipse, or rectangle.")
 
     @classmethod
+    def moving_part(
+        cls, part: ModelBodyPart, x: RealTerm, y: RealTerm, c: RealTerm, s: RealTerm
+    ) -> Footprint:
+        return cls.moving_local(
+            part.base,
+            rational(part.offset_x_inches),
+            rational(part.offset_y_inches),
+            part.yaw_degrees,
+            x,
+            y,
+            c,
+            s,
+        )
+
+    @classmethod
+    def moving_local(
+        cls,
+        base: BaseShape,
+        ox: Fraction,
+        oy: Fraction,
+        yaw: float,
+        x: RealTerm,
+        y: RealTerm,
+        c: RealTerm,
+        s: RealTerm,
+    ) -> Footprint:
+        shape = cls.moving(base, *_local_frame(ox, oy, yaw, x, y, c, s))
+        if not yaw or shape.kind == "circle":
+            return shape
+        u, v = rational_rotation(yaw)
+        return replace(shape, determinant=u * u + v * v)
+
+    @classmethod
     def fixed(cls, base: BaseShape, pose: Pose) -> Footprint:
         c, s = rational_rotation(pose.facing.degrees)
         result = cls.moving(
             base, term(rational(pose.position.x)), term(rational(pose.position.y)), term(c), term(s)
         )
-        return cls(
-            result.kind,
-            result.x,
-            result.y,
-            result.a,
-            result.b,
-            result.c,
-            result.s,
-            Fraction(1) if result.kind == "circle" else c * c + s * s,
+        return replace(
+            result, determinant=Fraction(1) if result.kind == "circle" else c * c + s * s
         )
 
     def local(self, x: RealTerm, y: RealTerm) -> tuple[RealTerm, RealTerm]:
@@ -93,13 +157,27 @@ class Footprint:
 
     def member(self, x: RealTerm, y: RealTerm) -> Formula:
         u, v = self.local(x, y)
+        if self.kind == "trapezoid":
+            half = term(self.b) + (u + self.a) * ((self.tip - self.b) / (2 * self.a))
+            return both(u.ge(-self.a), u.le(self.a), v.ge(-half), v.le(half))
         if self.kind == "rectangle":
             return both(u.ge(-self.a), u.le(self.a), v.ge(-self.b), v.le(self.b))
         return ((u * self.b) ** 2 + (v * self.a) ** 2).le((self.a * self.b) ** 2)
 
+    def fixed_bounds(self) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+        """Enclose a fixed footprint by its rotated local rectangle, using solver rationals."""
+        x, y, c, s = self.x.constant, self.y.constant, self.c.constant, self.s.constant
+        if x is None or y is None or c is None or s is None:
+            raise GeometryError("Footprint bounds require a fixed pose.")
+        dx, dy = abs(c) * self.a + abs(s) * self.b, abs(s) * self.a + abs(c) * self.b
+        return x - dx, y - dy, x + dx, y + dy
+
     def vertices(self) -> tuple[tuple[RealTerm, RealTerm], ...]:
         return tuple(
-            self.world(term(i * self.a), term(j * self.b))
+            self.world(
+                term(i * self.a),
+                term(j * (self.tip if i == 1 and self.kind == "trapezoid" else self.b)),
+            )
             for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))
         )
 
@@ -107,6 +185,10 @@ class Footprint:
         """Centered support <= bound, without introducing a square root."""
         a = (self.c * nx + self.s * ny) * self.a
         b = (self.c * ny - self.s * nx) * self.b
+        if self.kind == "trapezoid":
+            return both(
+                *(((x - self.x) * nx + (y - self.y) * ny).le(bound) for x, y in self.vertices())
+            )
         if self.kind == "rectangle":
             return both(*((a * i + b * j).le(bound) for i in (-1, 1) for j in (-1, 1)))
         return both(bound.ge(0), (a * a + b * b).le(bound * bound))
@@ -135,7 +217,9 @@ class PlacementPredicates:
         px, py = shape.world(u, v)
         return both(
             distance.ge(0),
-            ((u * shape.b) ** 2 + (v * shape.a) ** 2).le((shape.a * shape.b) ** 2),
+            shape.member(px, py)
+            if shape.kind == "trapezoid"
+            else ((u * shape.b) ** 2 + (v * shape.a) ** 2).le((shape.a * shape.b) ** 2),
             ((x - px) ** 2 + (y - py) ** 2).le(distance**2),
         )
 
@@ -203,7 +287,9 @@ class PlacementPredicates:
         return both(
             (nx * nx + ny * ny).eq(1),
             first.support_at_most(nx, ny, a),
-            second.support_at_most(nx, ny, b),
+            second.support_at_most(-nx, -ny, b)
+            if second.kind == "trapezoid"
+            else second.support_at_most(nx, ny, b),
             ((second.x - first.x) * nx + (second.y - first.y) * ny).gt(a + b + distance),
         )
 
@@ -258,7 +344,7 @@ class PlacementPredicates:
                     limit.ge(0),
                     ((first.x - second.x) ** 2 + (first.y - second.y) ** 2).le(limit**2),
                 )
-        if first.kind == "rectangle":
+        if first.kind in {"rectangle", "trapezoid"}:
             return both(*(self.point_near(x, y, second, distance) for x, y in first.vertices()))
         if second.kind == "circle":
             return self._ellipse_in_disk(first, second, distance + second.a)

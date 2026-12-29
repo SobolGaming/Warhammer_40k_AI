@@ -53,7 +53,11 @@ def point_in_model(domain: ModelDomain, point: RationalPoint3) -> bool:
     if not domain.lower <= point[2] <= domain.upper:
         return False
     u, v = local_point(domain, point)
-    return u * u + v * v <= 1 if domain.curved else abs(u) <= 1 and abs(v) <= 1
+    return (
+        u * u + v * v <= 1
+        if domain.curved
+        else abs(u) <= 1 and abs(v) <= 1 + (u + 1) * (domain.tip - 1) / 2
+    )
 
 
 def _support_faces(

@@ -5,11 +5,13 @@ from typing import NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.list_validation_errors import ListValidationError
+from warhammer40k_core.geometry.registered_hulls import RAISED_HULLS
 
 
 class ModelProfileSelectionPayload(TypedDict):
     model_profile_id: str
     model_count: int
+    geometry_variant_id: NotRequired[str]
 
 
 class WargearSelectionPayload(TypedDict):
@@ -30,6 +32,7 @@ class WargearBearerAssignmentPayload(TypedDict):
 class ModelProfileSelection:
     model_profile_id: str
     model_count: int
+    geometry_variant_id: str | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -43,15 +46,34 @@ class ModelProfileSelection:
             _validate_positive_int("ModelProfileSelection model_count", self.model_count),
         )
 
+        if self.geometry_variant_id is not None:
+            key = self.geometry_variant_id
+            if (
+                type(key) is not str
+                or key not in RAISED_HULLS
+                or RAISED_HULLS[key].profile != self.model_profile_id
+                or self.model_count != 1
+            ):
+                raise ListValidationError("Invalid physical model geometry variant.")
+
     def to_payload(self) -> ModelProfileSelectionPayload:
-        return {
+        result: ModelProfileSelectionPayload = {
             "model_profile_id": self.model_profile_id,
             "model_count": self.model_count,
         }
+        if self.geometry_variant_id is not None:
+            result["geometry_variant_id"] = self.geometry_variant_id
+        return result
 
     @classmethod
     def from_payload(cls, payload: ModelProfileSelectionPayload) -> Self:
+        if (
+            "geometry_variant_id" in payload
+            and type(cast(object, payload["geometry_variant_id"])) is not str
+        ):
+            raise ListValidationError("Supplied geometry variant must be a string.")
         return cls(
+            geometry_variant_id=payload.get("geometry_variant_id"),
             model_profile_id=payload["model_profile_id"],
             model_count=payload["model_count"],
         )

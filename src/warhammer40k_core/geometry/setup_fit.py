@@ -7,12 +7,22 @@ sampling, terrain congestion and the proposed orientation are never such proof.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from fractions import Fraction
 from functools import lru_cache
+from math import isqrt
 
-from warhammer40k_core.geometry.base import BaseShape, CircularBase, OvalBase, RectangularBase
+from warhammer40k_core.geometry.base import (
+    BaseShape,
+    CircularBase,
+    OvalBase,
+    RectangularBase,
+    TrapezoidalBase,
+)
 from warhammer40k_core.geometry.model_body import ModelBodyPart
+from warhammer40k_core.geometry.placement_predicates import Footprint, body_frame
 from warhammer40k_core.geometry.pose import GeometryError
+from warhammer40k_core.geometry.section_contact import VerticalBody
 from warhammer40k_core.geometry.setup_circle_fit import circle_containment
 from warhammer40k_core.geometry.visibility_algebra import (
     Formula,
@@ -119,6 +129,8 @@ def base_fits_regions(base: BaseShape, setup_regions: tuple[Region, ...]) -> boo
     polygons, polygon_cutouts, circle_cutouts = setup_regions[0]
     if not polygons:
         raise GeometryError("Setup fit requires at least one polygon.")
+    if isinstance(base, TrapezoidalBase):
+        return _fit(base, (), setup_regions, setup_regions, None)
     if type(base) is CircularBase:
         a = b = Fraction(str(base.radius))
     elif isinstance(base, OvalBase | RectangularBase):
@@ -180,6 +192,26 @@ def _shape_containment(
     s: RealTerm,
     regions: tuple[Region, ...],
 ) -> Formula:
+    if isinstance(base, TrapezoidalBase):
+        shape = Footprint.moving(base, x, y, c, s)
+        polygons, holes, circles = regions[0]
+        if (
+            len(regions) == 1
+            and len(polygons) == 1
+            and not holes
+            and not circles
+            and len(convex_polygon_parts(_rational_polygon(polygons[0]))) == 1
+        ):
+            return both(*(_region_membership(px, py, regions[0]) for px, py in shape.vertices()))
+        u, v = variable("u"), variable("v")
+        return quantified(
+            "forall",
+            ("u", "v"),
+            implies(
+                shape.member(u, v),
+                either(*(_region_membership(u, v, region) for region in regions)),
+            ),
+        )
     if isinstance(base, CircularBase):
         a = b = Fraction(str(base.radius))
         c, s = term(1), term(0)
@@ -226,6 +258,102 @@ def _shape_containment(
     )
 
 
+def _part_containment(
+    part: ModelBodyPart,
+    x: RealTerm,
+    y: RealTerm,
+    c: RealTerm,
+    s: RealTerm,
+    regions: tuple[Region, ...],
+) -> Formula:
+    """Test the occupied projection, preserving local yaw and the empty tip corners."""
+    frame = body_frame(part, x, y, c, s)
+    section = part.section
+    if section is None or section.radial_half_width is None:
+        return _shape_containment(part.base, *frame, regions)
+    if not isinstance(part.base, RectangularBase):
+        raise GeometryError("Radial section requires rectangular limits.")
+    a, b = Fraction(part.base.length) / 2, Fraction(part.base.width) / 2
+    px, py, cosine, sine = frame
+    plan = Footprint("rectangle", px, py, a, b, cosine, sine)
+    polygons, holes, circles = regions[0]
+    if len(regions) == len(polygons) == 1 and not holes and not circles:
+        pieces = convex_polygon_parts(_rational_polygon(polygons[0]))
+        if len(pieces) == 1:
+            # The whole projection lies in each closed half-plane.
+            body = VerticalBody(plan, term(0), term(1), section)
+            constraints: list[Formula] = []
+            for start, end in zip(pieces[0], (*pieces[0][1:], pieces[0][0]), strict=True):
+                nx, ny = end[1] - start[1], start[0] - end[0]
+                bound = start[0] * nx + start[1] * ny
+                constraints.append(body.bounded(term(nx), term(ny), term(0), term(bound)))
+            return both(*constraints)
+    # Every intermediate slice is nested in this end. Test its actual
+    # projected points against the union, including closed cutout boundaries.
+    u, v = variable("u"), variable("v")
+    widest = term(1 if section.expands else 0)
+    member = section.member(u, v, widest, Fraction(0), Fraction(1), term(1), False)
+    wx, wy = plan.world(u * a, v * b)
+    return quantified(
+        "forall",
+        ("u", "v"),
+        implies(member, either(*(_region_membership(wx, wy, r) for r in regions))),
+    )
+
+
+def _fixed_certificate(
+    base: BaseShape,
+    body: tuple[ModelBodyPart, ...],
+    regions: tuple[Region, ...],
+    x: RealTerm,
+    y: RealTerm,
+    c: RealTerm,
+    s: RealTerm,
+) -> bool | None:
+    """Prove containment by enclosure, or disprove it with a real corner.
+
+    The local rectangular frame encloses its oval. Its corners cannot by
+    themselves reject a pose. Inconclusive poses retain the full proof.
+    """
+    frames = [Footprint.moving(base, x, y, c, s)]
+    for part in body:
+        plan = Footprint.moving_part(part, x, y, c, s)
+        if part.section is not None and part.section.radial_half_width is not None:
+            if not isinstance(part.base, RectangularBase):
+                raise GeometryError("Expected a rectangular rib envelope.")
+            plan = replace(plan, a=Fraction(part.base.length) / 2, b=Fraction(part.base.width) / 2)
+        frames.append(plan)
+    left, bottom, right, top = zip(*(frame.fixed_bounds() for frame in frames), strict=True)
+    a, b = variable("a"), variable("b")
+    inside = both(a.ge(min(left)), a.le(max(right)), b.ge(min(bottom)), b.le(max(top)))
+    if decide(
+        quantified(
+            "forall",
+            ("a", "b"),
+            implies(inside, either(*(_region_membership(a, b, r) for r in regions))),
+        )
+    ):
+        return True
+    for i, frame in enumerate(frames):
+        if frame.kind in ("rectangle", "trapezoid"):
+            section = body[i - 1].section if i else None
+            vertices = frame.vertices()
+            if section is not None and section.radial_half_width is not None:
+                # A corner of the enclosing rectangle beyond the curved tip
+                # cannot disprove containment. Use a rational point inside it.
+                square = (frame.a * 2) ** 2 - frame.b**2
+                reach = Fraction(isqrt(square.numerator * square.denominator), square.denominator)
+                vertices = tuple(
+                    frame.world(term(dx), term(dy))
+                    for dx in (-frame.a, reach - frame.a)
+                    for dy in (-frame.b, frame.b)
+                )
+            for u, v in vertices:
+                if not decide(either(*(_region_membership(u, v, r) for r in regions))):
+                    return False
+    return None
+
+
 @lru_cache(maxsize=512)
 def _fit(
     base: BaseShape,
@@ -234,10 +362,35 @@ def _fit(
     base_regions: tuple[Region, ...],
     base_contact: tuple[float, float, float] | None,
 ) -> bool:
-    if not body and regions == base_regions and base_contact is None:
+    if (
+        not body
+        and regions == base_regions
+        and base_contact is None
+        and not isinstance(base, TrapezoidalBase)
+    ):
         return base_fits_regions(base, regions)
     regions = _irredundant_regions(regions)
     base_regions = _irredundant_regions(base_regions)
+    if (
+        any(part.yaw_degrees or isinstance(part.base, TrapezoidalBase) for part in body)
+        and base_contact is None
+    ):
+        # A legal translated pose disproves the size exception. A missed
+        # witness leaves all translations and rotations to the solver below.
+        for polygons, _, _ in base_regions:
+            for polygon in polygons:
+                for cell in convex_polygon_parts(_rational_polygon(polygon)):
+                    xs, ys = zip(*cell, strict=True)
+                    cx, cy = (
+                        term(sum(xs, Fraction(0)) / len(xs)),
+                        term(sum(ys, Fraction(0)) / len(ys)),
+                    )
+                    if base_regions != regions and not decide(
+                        _shape_containment(base, cx, cy, term(1), term(0), base_regions)
+                    ):
+                        continue
+                    if _fixed_certificate(base, body, regions, cx, cy, term(1), term(0)):
+                        return True
     x, y, c, s = (variable(name) for name in ("x", "y", "c", "s"))
     names: tuple[str, ...] = ("x", "y", "c", "s")
     orientation = (c * c + s * s).eq(1)
@@ -267,17 +420,7 @@ def _fit(
         else:
             raise GeometryError("Unsupported whole-model setup contact shape.")
     for part in body:
-        ox, oy = Fraction(str(part.offset_x_inches)), Fraction(str(part.offset_y_inches))
-        constraints.append(
-            _shape_containment(
-                part.base,
-                x + c * ox - s * oy,
-                y + s * ox + c * oy,
-                c,
-                s,
-                regions,
-            )
-        )
+        constraints.append(_part_containment(part, x, y, c, s, regions))
     return decide(both(*constraints), names)
 
 
@@ -313,17 +456,11 @@ def model_wholly_within_regions(model: Model, regions: tuple[Region, ...]) -> bo
     else:
         angle = math.radians(degrees)
         c, s = term(Fraction(str(math.cos(angle)))), term(Fraction(str(math.sin(angle))))
+    if any(part.yaw_degrees or isinstance(part.base, TrapezoidalBase) for part in model.body_parts):
+        result = _fixed_certificate(model.base, model.body_parts, regions, x, y, c, s)
+        if result is not None:
+            return result
     constraints = [_shape_containment(model.base, x, y, c, s, regions)]
     for part in model.body_parts:
-        ox, oy = Fraction(str(part.offset_x_inches)), Fraction(str(part.offset_y_inches))
-        constraints.append(
-            _shape_containment(
-                part.base,
-                x + c * ox - s * oy,
-                y + s * ox + c * oy,
-                c,
-                s,
-                regions,
-            )
-        )
+        constraints.append(_part_containment(part, x, y, c, s, regions))
     return decide(both(*constraints), ())

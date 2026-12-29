@@ -12,7 +12,13 @@ from warhammer40k_core.core.model_geometry_catalog import (
     ModelGeometryCatalogError,
     ModelGeometryCatalogRecord,
 )
-from warhammer40k_core.geometry.base import BaseShape, CircularBase, OvalBase, RectangularBase
+from warhammer40k_core.geometry.base import (
+    BaseShape,
+    CircularBase,
+    OvalBase,
+    RectangularBase,
+    TrapezoidalBase,
+)
 from warhammer40k_core.geometry.measurement import millimeters_to_inches
 from warhammer40k_core.geometry.model_body import (
     ModelBodyPart,
@@ -20,6 +26,12 @@ from warhammer40k_core.geometry.model_body import (
     validate_body_parts,
 )
 from warhammer40k_core.geometry.pose import GeometryError, validate_finite_number
+from warhammer40k_core.geometry.registered_bodies import BODIES, BODY_HEIGHT_SOURCES, BODY_PROFILES
+from warhammer40k_core.geometry.registered_hulls import (
+    RAISED_HEIGHT_SOURCES,
+    RAISED_HULLS,
+    hull_digest,
+)
 
 
 class BaseFootprintKind(StrEnum):
@@ -201,7 +213,22 @@ class ModelGeometry:
             height_source_kind,
         )
         object.__setattr__(self, "height_source_id", height_source_id)
-        if len(parts) > 1 or any(part.is_hull_projection for part in self.body_parts):
+        # The independent registry binds the entire expected projection, including
+        # the pivot, bounds, source links and projection flags, on every restore.
+        if self.geometry_source_id is not None and self.geometry_source_id in RAISED_HULLS:
+            if hull_digest(self.to_payload()) != RAISED_HULLS[self.geometry_source_id].projection:
+                raise GeometryError("Registered hull projection drift.")
+        elif self.geometry_source_id is not None and self.geometry_source_id in BODIES:
+            if hull_digest(self.to_payload()) != BODIES[self.geometry_source_id].projection:
+                raise GeometryError("Registered body projection drift.")
+        elif self.height_source_id in BODY_HEIGHT_SOURCES or any(
+            p.section is not None or p.yaw_degrees or isinstance(p.base, TrapezoidalBase)
+            for p in self.body_parts
+        ):
+            raise GeometryError("Profiled geometry requires its registered source.")
+        elif self.height_source_id in RAISED_HEIGHT_SOURCES:
+            raise GeometryError("Registered hull identity drift.")
+        elif len(parts) > 1 or any(part.is_hull_projection for part in self.body_parts):
             self._validate_hull_projections()
 
     def _validate_hull_projections(self) -> None:
@@ -275,7 +302,34 @@ class ModelGeometry:
                 physical_parts = tuple(p for p in footprint.parts if p != primary)
             elif record.rules_footprint_policy is GeometryRulesFootprintPolicy.USE_SUPPORT_BASE:
                 physical_parts = record.footprint.parts
-            heights = _physical_part_heights(record, physical_parts)
+            identity = record.stable_identity()
+            registered = BODIES.get(identity)
+            if registered is not None:
+                if (
+                    registered.profile != record.model_profile_id
+                    or hull_digest(record.to_payload()) != registered.record
+                ):
+                    raise GeometryError("Registered body catalog drift.")
+            elif record.model_profile_id in BODY_PROFILES:
+                raise GeometryError("Missing registered body.")
+            if identity in RAISED_HULLS:
+                binding = RAISED_HULLS[identity]
+                if (
+                    not hull
+                    or not physical_parts
+                    or hull_digest(record.to_payload()) != binding.record
+                ):
+                    raise GeometryError("Registered hull catalog drift.")
+                bounds = {e.evidence_id: dict(e.canonical_dimensions) for e in record.evidence}
+                bottoms = tuple(bounds[p.evidence_id]["body_bottom"] for p in physical_parts)
+                heights = tuple(
+                    bounds[p.evidence_id]["body_top"] - z
+                    for p, z in zip(physical_parts, bottoms, strict=True)
+                )
+            else:
+                heights = _physical_part_heights(record, physical_parts)
+                bottom = 0.0 if record.z_offset is None else record.z_offset.z_offset_inches
+                bottoms = (bottom,) * len(physical_parts)
             parts = tuple(
                 FootprintPart(
                     part_id=part.part_id,
@@ -295,7 +349,9 @@ class ModelGeometry:
                 geometry_source_id=record.stable_identity(),
                 height_source_kind=HeightSourceKind.CATALOG_GEOMETRY_RECORD,
                 height_source_id=record.height.evidence_id,
-                body_parts=tuple(
+                body_parts=registered.body
+                if registered is not None
+                else tuple(
                     ModelBodyPart(
                         part_id=part.part_id,
                         base=_part_base_shape(
@@ -305,18 +361,25 @@ class ModelGeometry:
                         ),
                         offset_x_inches=part.offset_x_inches,
                         offset_y_inches=part.offset_y_inches,
-                        bottom_inches=0.0
-                        if record.z_offset is None
-                        else record.z_offset.z_offset_inches,
+                        bottom_inches=bottom,
                         height_inches=height,
                         evidence_id=part.evidence_id,
                         is_hull_projection=hull,
                     )
-                    for part, height in zip(physical_parts, heights, strict=True)
+                    for part, height, bottom in zip(physical_parts, heights, bottoms, strict=True)
                 ),
             )
         except ModelGeometryCatalogError as exc:
             raise GeometryError("catalog model geometry record is invalid.") from exc
+
+    @property
+    def root_height_inches(self) -> float:
+        """Height of the central solid, independent of the overall maximum."""
+        if self.geometry_source_id is not None and self.geometry_source_id in RAISED_HULLS:
+            return RAISED_HULLS[self.geometry_source_id].root_height_inches
+        if self.geometry_source_id is not None and self.geometry_source_id in BODIES:
+            return BODIES[self.geometry_source_id].root_height_inches
+        return self.height_inches
 
     def primary_part(self) -> FootprintPart:
         return self.parts[0]

@@ -1,0 +1,937 @@
+{
+  "default_options": [
+    {
+      "allowed_wargear_ids": [
+        "draft-gear:08ba04167e1550035ed89b54dfe23d987b01f067b14722983610e30ed198d494"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+        "draft-gear:08ba04167e1550035ed89b54dfe23d987b01f067b14722983610e30ed198d494"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e",
+      "option_id": "draft-option:1ef49e7a43e05cd6724eae9ff156147c29636559d81b4ed6d4a25a542ba7a597",
+      "source_ids": [
+        "40k-app:v1008:a26097b5731872fcce22fa774ba9c40b690049c2da78c55d63c13b00f36da5b3"
+      ]
+    },
+    {
+      "allowed_wargear_ids": [
+        "draft-gear:b03a1bc64f2bec68041ba55d340b1b8b083d946daaad6ceb72449a4af94c43ff"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+        "draft-gear:b03a1bc64f2bec68041ba55d340b1b8b083d946daaad6ceb72449a4af94c43ff"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373",
+      "option_id": "draft-option:22cc8314941e8b8a15bfe9cd496b22a0116420cc998a15e5c2d670ac9134eb1b",
+      "source_ids": [
+        "40k-app:v1008:a26097b5731872fcce22fa774ba9c40b690049c2da78c55d63c13b00f36da5b3"
+      ]
+    },
+    {
+      "allowed_wargear_ids": [
+        "draft-gear:b909e4bfc2a89f99c380b5980747e263955c800bbe58ea3c498827e11e48e92a"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+        "draft-gear:b909e4bfc2a89f99c380b5980747e263955c800bbe58ea3c498827e11e48e92a"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855",
+      "option_id": "draft-option:72f5e18385b714a73f611f7844e1d053a4fe92ef7a2d6084f7ca275ccce094f2",
+      "source_ids": [
+        "40k-app:v1008:a26097b5731872fcce22fa774ba9c40b690049c2da78c55d63c13b00f36da5b3"
+      ]
+    },
+    {
+      "allowed_wargear_ids": [
+        "draft-gear:b03a1bc64f2bec68041ba55d340b1b8b083d946daaad6ceb72449a4af94c43ff"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+        "draft-gear:b03a1bc64f2bec68041ba55d340b1b8b083d946daaad6ceb72449a4af94c43ff"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e",
+      "option_id": "draft-option:79a012ed13f05d04850251d2020000e60ec699493991f90c8db1c6de7c422569",
+      "source_ids": [
+        "40k-app:v1008:a26097b5731872fcce22fa774ba9c40b690049c2da78c55d63c13b00f36da5b3"
+      ]
+    },
+    {
+      "allowed_wargear_ids": [
+        "draft-gear:08ba04167e1550035ed89b54dfe23d987b01f067b14722983610e30ed198d494"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+        "draft-gear:08ba04167e1550035ed89b54dfe23d987b01f067b14722983610e30ed198d494"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373",
+      "option_id": "draft-option:8246224cf3f257c1f20ceaf36306fb0aec2acebd6f8d07fbafee041c9777fff8",
+      "source_ids": [
+        "40k-app:v1008:a26097b5731872fcce22fa774ba9c40b690049c2da78c55d63c13b00f36da5b3"
+      ]
+    },
+    {
+      "allowed_wargear_ids": [
+        "draft-gear:70b7655dd9e1856591243ef28860f0080a4ad221665686c6e2564462f0d6b4b7"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+        "draft-gear:70b7655dd9e1856591243ef28860f0080a4ad221665686c6e2564462f0d6b4b7"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855",
+      "option_id": "draft-option:9b885cb16ad08d664d5d5caddd4a0a7a9f111a364aa7106e1b3098b5bc5a67a0",
+      "source_ids": [
+        "40k-app:v1008:a26097b5731872fcce22fa774ba9c40b690049c2da78c55d63c13b00f36da5b3"
+      ]
+    }
+  ],
+  "geometry": [
+    {
+      "evidence": [
+        {
+          "canonical_dimensions": {
+            "diameter": 1.2598425196850394
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Event Companion December 2026 p72 Talonstrike Kill Team",
+          "evidence_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373:footprint",
+          "evidence_kind": "official_base_size",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "accepted",
+          "source_dimensions": {
+            "diameter": 32.0
+          },
+          "source_id": "event-companion:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c:page-72-deathwatch-talonstrike-kill-team",
+          "source_units": "millimeters",
+          "url": "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf#page=72"
+        },
+        {
+          "canonical_dimensions": {
+            "height": 2.125984251968504
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "data/source_audits/december_v1008/heights.json",
+          "evidence_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373:height",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "height",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "height": 54.0
+          },
+          "source_id": "owner-estimate:c19c3345809c26d088679dfc014e761f152a57664d4f3ea57f23b57a677f0f4e",
+          "source_units": "millimeters",
+          "url": null
+        }
+      ],
+      "footprint": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373:footprint",
+        "footprint_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373:footprint",
+        "footprint_kind": "circular",
+        "origin": "footprint_center_table_surface",
+        "parts": [
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373:footprint",
+            "footprint_kind": "circular",
+            "offset_x_inches": 0.0,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "base",
+            "radius_x_inches": 0.6299212598425197,
+            "radius_y_inches": 0.6299212598425197,
+            "source_units": "millimeters"
+          }
+        ],
+        "source_units": "millimeters"
+      },
+      "height": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373:height",
+        "height_inches": 2.125984251968504,
+        "origin": "footprint_center_table_surface",
+        "source_units": "millimeters"
+      },
+      "model_geometry_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373",
+      "model_profile_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373",
+      "rules_footprint_policy": "use_footprint",
+      "source_ids": [
+        "event-companion:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c:page-72-deathwatch-talonstrike-kill-team",
+        "owner-estimate:c19c3345809c26d088679dfc014e761f152a57664d4f3ea57f23b57a677f0f4e"
+      ],
+      "support_base": null,
+      "z_offset": null
+    },
+    {
+      "evidence": [
+        {
+          "canonical_dimensions": {
+            "diameter": 1.2598425196850394
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Event Companion December 2026 p72 Talonstrike Kill Team",
+          "evidence_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e:footprint",
+          "evidence_kind": "official_base_size",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "accepted",
+          "source_dimensions": {
+            "diameter": 32.0
+          },
+          "source_id": "event-companion:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c:page-72-deathwatch-talonstrike-kill-team",
+          "source_units": "millimeters",
+          "url": "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf#page=72"
+        },
+        {
+          "canonical_dimensions": {
+            "height": 2.125984251968504
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "data/source_audits/december_v1008/heights.json",
+          "evidence_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e:height",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "height",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "height": 54.0
+          },
+          "source_id": "owner-estimate:53e06498d8f6ad7ef39298060a1221e80a9228b380c93557ca0cb34560c5a118",
+          "source_units": "millimeters",
+          "url": null
+        }
+      ],
+      "footprint": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e:footprint",
+        "footprint_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e:footprint",
+        "footprint_kind": "circular",
+        "origin": "footprint_center_table_surface",
+        "parts": [
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e:footprint",
+            "footprint_kind": "circular",
+            "offset_x_inches": 0.0,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "base",
+            "radius_x_inches": 0.6299212598425197,
+            "radius_y_inches": 0.6299212598425197,
+            "source_units": "millimeters"
+          }
+        ],
+        "source_units": "millimeters"
+      },
+      "height": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e:height",
+        "height_inches": 2.125984251968504,
+        "origin": "footprint_center_table_surface",
+        "source_units": "millimeters"
+      },
+      "model_geometry_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e",
+      "model_profile_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e",
+      "rules_footprint_policy": "use_footprint",
+      "source_ids": [
+        "event-companion:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c:page-72-deathwatch-talonstrike-kill-team",
+        "owner-estimate:53e06498d8f6ad7ef39298060a1221e80a9228b380c93557ca0cb34560c5a118"
+      ],
+      "support_base": null,
+      "z_offset": null
+    },
+    {
+      "evidence": [
+        {
+          "canonical_dimensions": {
+            "diameter": 1.5748031496062993
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "Event Companion December 2026 p72 Talonstrike Kill Team: Kill Team Heavy Intercessors with Jump Packs",
+          "evidence_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855:footprint",
+          "evidence_kind": "official_base_size",
+          "measurement_kind": "footprint",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "accepted",
+          "source_dimensions": {
+            "diameter": 40.0
+          },
+          "source_id": "event-companion:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c:page-72-deathwatch-talonstrike-kill-team-kill-team-heavy-intercessors-with-jump-packs",
+          "source_units": "millimeters",
+          "url": "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf#page=72"
+        },
+        {
+          "canonical_dimensions": {
+            "height": 2.677165354330709
+          },
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "document_reference": "data/source_audits/december_v1008/heights.json",
+          "evidence_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855:height",
+          "evidence_kind": "user_supplied_estimate",
+          "measurement_kind": "height",
+          "origin": "footprint_center_table_surface",
+          "reviewer_status": "provisional_estimate",
+          "source_dimensions": {
+            "height": 68.0
+          },
+          "source_id": "owner-estimate:9ddb4348f5bd825b5c989dec1dd570c17447f71487ea0635107dc8a3f94f20b7",
+          "source_units": "millimeters",
+          "url": null
+        }
+      ],
+      "footprint": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855:footprint",
+        "footprint_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855:footprint",
+        "footprint_kind": "circular",
+        "origin": "footprint_center_table_surface",
+        "parts": [
+          {
+            "canonical_units": "inches",
+            "coordinate_frame": "model_centered_z_up",
+            "evidence_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855:footprint",
+            "footprint_kind": "circular",
+            "offset_x_inches": 0.0,
+            "offset_y_inches": 0.0,
+            "origin": "footprint_center_table_surface",
+            "part_id": "base",
+            "radius_x_inches": 0.7874015748031497,
+            "radius_y_inches": 0.7874015748031497,
+            "source_units": "millimeters"
+          }
+        ],
+        "source_units": "millimeters"
+      },
+      "height": {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855:height",
+        "height_inches": 2.677165354330709,
+        "origin": "footprint_center_table_surface",
+        "source_units": "millimeters"
+      },
+      "model_geometry_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855",
+      "model_profile_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855",
+      "rules_footprint_policy": "use_footprint",
+      "source_ids": [
+        "event-companion:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c:page-72-deathwatch-talonstrike-kill-team-kill-team-heavy-intercessors-with-jump-packs",
+        "owner-estimate:9ddb4348f5bd825b5c989dec1dd570c17447f71487ea0635107dc8a3f94f20b7"
+      ],
+      "support_base": null,
+      "z_offset": null
+    }
+  ],
+  "profiles": [
+    {
+      "base_size": {
+        "diameter_mm": 32.0,
+        "kind": "circular",
+        "length_mm": null,
+        "width_mm": null
+      },
+      "characteristics": [
+        {
+          "applied_modifier_ids": [],
+          "base": 0,
+          "characteristic": "ballistic_skill",
+          "final": 0,
+          "raw": 0,
+          "value_kind": "source_dash"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 0,
+          "characteristic": "invulnerable_save",
+          "final": 0,
+          "raw": 0,
+          "value_kind": "source_dash"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 6,
+          "characteristic": "leadership",
+          "final": 6,
+          "raw": 6,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 12,
+          "characteristic": "movement",
+          "final": 12,
+          "raw": 12,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 1,
+          "characteristic": "objective_control",
+          "final": 1,
+          "raw": 1,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 3,
+          "characteristic": "save",
+          "final": 3,
+          "raw": 3,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 5,
+          "characteristic": "toughness",
+          "final": 5,
+          "raw": 5,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 0,
+          "characteristic": "weapon_skill",
+          "final": 0,
+          "raw": 0,
+          "value_kind": "source_dash"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 2,
+          "characteristic": "wounds",
+          "final": 2,
+          "raw": 2,
+          "value_kind": "numeric"
+        }
+      ],
+      "model_profile_id": "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373",
+      "name": "Kill Team Sergeant with Jump Pack",
+      "requires_geometry_record": true,
+      "source_ids": [
+        "40k-app:v1008:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373",
+        "event-companion:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c:page-72-deathwatch-talonstrike-kill-team"
+      ]
+    },
+    {
+      "base_size": {
+        "diameter_mm": 32.0,
+        "kind": "circular",
+        "length_mm": null,
+        "width_mm": null
+      },
+      "characteristics": [
+        {
+          "applied_modifier_ids": [],
+          "base": 0,
+          "characteristic": "ballistic_skill",
+          "final": 0,
+          "raw": 0,
+          "value_kind": "source_dash"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 0,
+          "characteristic": "invulnerable_save",
+          "final": 0,
+          "raw": 0,
+          "value_kind": "source_dash"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 6,
+          "characteristic": "leadership",
+          "final": 6,
+          "raw": 6,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 12,
+          "characteristic": "movement",
+          "final": 12,
+          "raw": 12,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 1,
+          "characteristic": "objective_control",
+          "final": 1,
+          "raw": 1,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 3,
+          "characteristic": "save",
+          "final": 3,
+          "raw": 3,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 5,
+          "characteristic": "toughness",
+          "final": 5,
+          "raw": 5,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 0,
+          "characteristic": "weapon_skill",
+          "final": 0,
+          "raw": 0,
+          "value_kind": "source_dash"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 2,
+          "characteristic": "wounds",
+          "final": 2,
+          "raw": 2,
+          "value_kind": "numeric"
+        }
+      ],
+      "model_profile_id": "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e",
+      "name": "Kill Team Intercessor with Jump Pack",
+      "requires_geometry_record": true,
+      "source_ids": [
+        "40k-app:v1008:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e",
+        "event-companion:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c:page-72-deathwatch-talonstrike-kill-team"
+      ]
+    },
+    {
+      "base_size": {
+        "diameter_mm": 40.0,
+        "kind": "circular",
+        "length_mm": null,
+        "width_mm": null
+      },
+      "characteristics": [
+        {
+          "applied_modifier_ids": [],
+          "base": 0,
+          "characteristic": "ballistic_skill",
+          "final": 0,
+          "raw": 0,
+          "value_kind": "source_dash"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 0,
+          "characteristic": "invulnerable_save",
+          "final": 0,
+          "raw": 0,
+          "value_kind": "source_dash"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 6,
+          "characteristic": "leadership",
+          "final": 6,
+          "raw": 6,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 10,
+          "characteristic": "movement",
+          "final": 10,
+          "raw": 10,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 1,
+          "characteristic": "objective_control",
+          "final": 1,
+          "raw": 1,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 3,
+          "characteristic": "save",
+          "final": 3,
+          "raw": 3,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 6,
+          "characteristic": "toughness",
+          "final": 6,
+          "raw": 6,
+          "value_kind": "numeric"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 0,
+          "characteristic": "weapon_skill",
+          "final": 0,
+          "raw": 0,
+          "value_kind": "source_dash"
+        },
+        {
+          "applied_modifier_ids": [],
+          "base": 3,
+          "characteristic": "wounds",
+          "final": 3,
+          "raw": 3,
+          "value_kind": "numeric"
+        }
+      ],
+      "model_profile_id": "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855",
+      "name": "Kill Team Heavy Intercessor with Jump Pack",
+      "requires_geometry_record": true,
+      "source_ids": [
+        "40k-app:v1008:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855",
+        "event-companion:a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c:page-72-deathwatch-talonstrike-kill-team-kill-team-heavy-intercessors-with-jump-packs"
+      ]
+    }
+  ],
+  "sources": {
+    "draft-model:50f138ec03b012867599d6116a236bbcf939a522372fd688fe864efe06404373": {
+      "basis": "kit_variant_candidate",
+      "card": {
+        "card_index": 54,
+        "end_node_exclusive": 27,
+        "file": "warhammer-v1008-card-batch17-20261222.json",
+        "file_sha256": "012bb8f599d7222857fd96fcd3b4315853cfc9ed42f049f66fc2d5970055dba2",
+        "span_sha256": "bfc838beedc00b720bb9ff32636a655ea729605d38fe925e8d34260d4f51bcb4",
+        "start_node": 17
+      },
+      "card_sha": "ac58905dcb3e06aa8b24b2eef6280611cf62b53adeb5fa6acf57ab6d417b3d24",
+      "estimate": {
+        "deathwatch/units/talonstrike-kill-team#jump-pack-intercessor": 54
+      },
+      "label": "32mm, 40mm",
+      "official_base": {
+        "diameter_mm": 32.0,
+        "kind": "circular",
+        "length_mm": null,
+        "width_mm": null
+      },
+      "reference": "page-72-deathwatch-talonstrike-kill-team"
+    },
+    "draft-model:b935fd6d9f4289c471b33fc0da3709b77f9dc94d90d066a6432cacc7eddd926e": {
+      "basis": "kit_variant_candidate",
+      "card": {
+        "card_index": 54,
+        "end_node_exclusive": 37,
+        "file": "warhammer-v1008-card-batch17-20261222.json",
+        "file_sha256": "012bb8f599d7222857fd96fcd3b4315853cfc9ed42f049f66fc2d5970055dba2",
+        "span_sha256": "af16e0b4275df885e3e1e4e102ec5693e0b11a4e97773cfa4a72e83965d5dd20",
+        "start_node": 27
+      },
+      "card_sha": "ac58905dcb3e06aa8b24b2eef6280611cf62b53adeb5fa6acf57ab6d417b3d24",
+      "estimate": {
+        "deathwatch/units/talonstrike-kill-team#jump-pack-intercessor": 54
+      },
+      "label": "32mm, 40mm",
+      "official_base": {
+        "diameter_mm": 32.0,
+        "kind": "circular",
+        "length_mm": null,
+        "width_mm": null
+      },
+      "reference": "page-72-deathwatch-talonstrike-kill-team"
+    },
+    "draft-model:e436737a6ab1da65efd97421a9b203d160f5bbb62ec29023b0420d1a21d88855": {
+      "basis": "kit_variant_candidate",
+      "card": {
+        "card_index": 54,
+        "end_node_exclusive": 47,
+        "file": "warhammer-v1008-card-batch17-20261222.json",
+        "file_sha256": "012bb8f599d7222857fd96fcd3b4315853cfc9ed42f049f66fc2d5970055dba2",
+        "span_sha256": "07ef3cf8090b155b5c62f889eebaf4c0fbaf9bb25dc647b4a00fd6bcd20faebf",
+        "start_node": 37
+      },
+      "card_sha": "ac58905dcb3e06aa8b24b2eef6280611cf62b53adeb5fa6acf57ab6d417b3d24",
+      "estimate": {
+        "deathwatch/units/talonstrike-kill-team#inceptor": 68
+      },
+      "label": "32mm, 40mm",
+      "official_base": {
+        "diameter_mm": 40.0,
+        "kind": "circular",
+        "length_mm": null,
+        "width_mm": null
+      },
+      "reference": "page-72-deathwatch-talonstrike-kill-team-kill-team-heavy-intercessors-with-jump-packs"
+    }
+  },
+  "wargear": [
+    {
+      "name": "heavy bolt pistol",
+      "source_ids": [
+        "40k-app:v1008:fc3c5f8b09735c98076cf49697f310f0e1bcda785961096bdc6ca672bd65f5c2"
+      ],
+      "wargear_id": "draft-gear:08ba04167e1550035ed89b54dfe23d987b01f067b14722983610e30ed198d494",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 1
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [
+            "Close-quarters"
+          ],
+          "name": "Heavy Bolt Pistol",
+          "profile_id": "draft-profile:fc3c5f8b09735c98076cf49697f310f0e1bcda785961096bdc6ca672bd65f5c2",
+          "range_profile": {
+            "distance_inches": 18,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "ballistic_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "40k-app:v1008:fc3c5f8b09735c98076cf49697f310f0e1bcda785961096bdc6ca672bd65f5c2"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "assault bolters",
+      "source_ids": [
+        "40k-app:v1008:6d8f040e2384b72c648384d37de803b25b1e3727ed6868ee385bb48fc57a03da"
+      ],
+      "wargear_id": "draft-gear:70b7655dd9e1856591243ef28860f0080a4ad221665686c6e2564462f0d6b4b7",
+      "weapon_profiles": [
+        {
+          "abilities": [
+            {
+              "ability_id": "sustained-hits:2",
+              "ability_kind": "sustained_hits",
+              "condition": null,
+              "name": "sustained_hits",
+              "parameters": [
+                {
+                  "name": "value",
+                  "value": 2
+                }
+              ],
+              "target_keywords": [],
+              "timing": "attack_sequence"
+            }
+          ],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 3
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 2
+          },
+          "keywords": [
+            "Assault",
+            "Close-quarters",
+            "Sustained Hits",
+            "Twin-linked"
+          ],
+          "name": "Assault Bolters",
+          "profile_id": "draft-profile:6d8f040e2384b72c648384d37de803b25b1e3727ed6868ee385bb48fc57a03da",
+          "range_profile": {
+            "distance_inches": 18,
+            "kind": "distance"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "ballistic_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "40k-app:v1008:6d8f040e2384b72c648384d37de803b25b1e3727ed6868ee385bb48fc57a03da"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "chainsword",
+      "source_ids": [
+        "40k-app:v1008:81abae198b02e014cf4904cf260124f3fa2b8650428e3b36bd3381857a261898"
+      ],
+      "wargear_id": "draft-gear:b03a1bc64f2bec68041ba55d340b1b8b083d946daaad6ceb72449a4af94c43ff",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": -1,
+            "characteristic": "armor_penetration",
+            "final": -1,
+            "raw": -1,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 4
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [],
+          "name": "Chainsword",
+          "profile_id": "draft-profile:81abae198b02e014cf4904cf260124f3fa2b8650428e3b36bd3381857a261898",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "weapon_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "40k-app:v1008:81abae198b02e014cf4904cf260124f3fa2b8650428e3b36bd3381857a261898"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ceramite fists",
+      "source_ids": [
+        "40k-app:v1008:810bcc2423494ecd703fad62b952ae16d6638ccfabb3eeb0d5cbf8b152e4aad9"
+      ],
+      "wargear_id": "draft-gear:b909e4bfc2a89f99c380b5980747e263955c800bbe58ea3c498827e11e48e92a",
+      "weapon_profiles": [
+        {
+          "abilities": [],
+          "armor_penetration": {
+            "applied_modifier_ids": [],
+            "base": 0,
+            "characteristic": "armor_penetration",
+            "final": 0,
+            "raw": 0,
+            "value_kind": "numeric"
+          },
+          "attack_profile": {
+            "dice_expression": null,
+            "fixed_attacks": 3
+          },
+          "damage_profile": {
+            "dice_expression": null,
+            "fixed_damage": 1
+          },
+          "keywords": [],
+          "name": "Ceramite Fists",
+          "profile_id": "draft-profile:810bcc2423494ecd703fad62b952ae16d6638ccfabb3eeb0d5cbf8b152e4aad9",
+          "range_profile": {
+            "distance_inches": null,
+            "kind": "melee"
+          },
+          "skill": {
+            "applied_modifier_ids": [],
+            "base": 3,
+            "characteristic": "weapon_skill",
+            "final": 3,
+            "raw": 3,
+            "value_kind": "numeric"
+          },
+          "source_ids": [
+            "40k-app:v1008:810bcc2423494ecd703fad62b952ae16d6638ccfabb3eeb0d5cbf8b152e4aad9"
+          ],
+          "strength": {
+            "applied_modifier_ids": [],
+            "base": 5,
+            "characteristic": "strength",
+            "final": 5,
+            "raw": 5,
+            "value_kind": "numeric"
+          }
+        }
+      ]
+    }
+  ]
+}

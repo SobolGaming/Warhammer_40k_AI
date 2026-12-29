@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     )
 
 from warhammer40k_core.geometry.base import CircularBase, OvalBase, RectangularBase
-from warhammer40k_core.geometry.pose import Point3, Pose
+from warhammer40k_core.geometry.pose import Point3
 from warhammer40k_core.geometry.terrain_classification import TerrainAreaClassification
 from warhammer40k_core.geometry.volume import Model
 
@@ -162,8 +162,7 @@ def _floor_strip(
 
 def solid_endpoint_intersection(model: Model, feature: TerrainFeatureDefinition) -> str | None:
     """All model parts obey Solid even when their support base sits on a floor."""
-    from warhammer40k_core.geometry.physical_model import physical_prisms
-    from warhammer40k_core.geometry.physical_predicates import physical_footprints_overlap
+    from warhammer40k_core.geometry.physical_model import body_hits_wall, physical_prisms
     from warhammer40k_core.geometry.placement_predicates import rational
 
     if feature.classification not in {
@@ -198,16 +197,7 @@ def solid_endpoint_intersection(model: Model, feature: TerrainFeatureDefinition)
                     or abs(rational(position.y) - rational(volume.bottom_center.y)) > bound
                 ):
                     continue
-            if physical_footprints_overlap(
-                part.base,
-                part.pose,
-                RectangularBase(volume.width, volume.depth),
-                Pose.at(
-                    volume.bottom_center.x,
-                    volume.bottom_center.y,
-                    facing_degrees=volume.rotation_degrees,
-                ),
-            ):
+            if body_hits_wall(part, volume, top=top):
                 return volume.terrain_id
     return None
 

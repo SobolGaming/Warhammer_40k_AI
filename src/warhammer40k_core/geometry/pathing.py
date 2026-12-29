@@ -1183,14 +1183,7 @@ class TerrainPathLegalityContext:
         footprints: TerrainPathFootprints,
         segments: list[TerrainPathSegment],
     ) -> TerrainTraversalViolation | None:
-        if all(
-            pose.position.z + self.moving_model.volume.height <= terrain.bottom_center.z
-            for pose in path
-        ):
-            # A physically empty doorway beneath a lintel is not transit
-            # through the lintel, even when Solid closes it for sight/endpoints.
-            return None
-        touching_poses = footprints.touching_poses(terrain)
+        touching_poses = footprints.transit_poses(terrain, self.moving_model, path)
         if not touching_poses:
             return None
         traversal_mode = self._traversal_mode_for_terrain(

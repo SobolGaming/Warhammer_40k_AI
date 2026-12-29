@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from typing import cast
+from typing import TYPE_CHECKING, cast
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.model_geometry_catalog import (
@@ -63,3 +66,32 @@ __all__ = (
     "game_config_model_geometries_from_payload",
     "validate_optional_game_config_model_geometries",
 )
+
+
+def validate_requested_assemblies(
+    *,
+    catalog: ArmyCatalog,
+    requests: tuple[ArmyMusterRequest, ...],
+    records: tuple[ModelGeometryCatalogRecord, ...] | None,
+) -> None:
+    """Validate every selected assembly against its actual catalog and loadout on restore."""
+    from warhammer40k_core.engine.unit_factory import UnitFactory, UnitFactoryError
+    from warhammer40k_core.geometry.registered_bodies import BODY_PROFILES
+    from warhammer40k_core.geometry.registered_hulls import RAISED_PROFILES
+
+    for request in requests:
+        for unit in request.unit_selections:
+            if any(
+                item.geometry_variant_id is not None
+                or item.model_profile_id in RAISED_PROFILES
+                or item.model_profile_id in BODY_PROFILES
+                for item in unit.model_profile_selections
+            ):
+                try:
+                    UnitFactory(catalog, records or ()).instantiate_unit(
+                        army_id=request.army_id,
+                        selection=unit,
+                        datasheet=catalog.datasheet_by_id(unit.datasheet_id),
+                    )
+                except UnitFactoryError as exc:
+                    raise GameLifecycleError("Invalid pre-session physical assembly.") from exc

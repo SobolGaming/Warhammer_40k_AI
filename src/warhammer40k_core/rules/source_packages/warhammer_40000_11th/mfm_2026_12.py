@@ -15,7 +15,7 @@ from warhammer40k_core.rules.faction_source_governance import (
     validate_faction_source_audit_bytes,
 )
 from warhammer40k_core.rules.faction_source_package import faction_source_package_from_audit
-from warhammer40k_core.rules.mfm_source import MfmSourcePackage
+from warhammer40k_core.rules.mfm_source import MfmLeaderAllowance, MfmSourcePackage
 from warhammer40k_core.rules.source_evidence import RuleSourcePackage
 from warhammer40k_core.rules.source_packages.artifact_loader import (
     SourcePackageArtifactError,
@@ -36,8 +36,9 @@ _ROSTER_DIGESTS = {
     "army-list-monster-mash": "644ebd1c6df29f1d8442a850f7b653f5e9a0a02599932cce74077d08497cafb7",
 }
 _DIGESTS = {
-    "mfm-price-exclusions": "4cec03235e3c76d62dd1e0163a1ad8050af3d75fc70769ae31f51af4d837e76a",
-    "mfm-stock-prices": "d2a8e52401fc04962a4a03c3eb3b1657a3e577ebd85c7478809b4c19ef11de95",
+    "mfm-excluded-links": "2d7dbfe764c0d625148ee688d784f01da596d801cdffb521e498a8d81fb46f5e",
+    "mfm-price-exclusions": "3f19f12285a964fdf9339763e5f43cb7a7550674f32e7bd7f28854a331287ce6",
+    "mfm-stock-prices": "8754281353a592daa8bc95ddd0150cbdf80d9e059af4c0c593937e93e2a6c25b",
     "we-cult": "c85a0abf6fb8d6880809062476bf532a45c8fbf4bd681cd77ee2469e280068ab",
     "we-vehicles": "8681231d0f5be43b5dda6d6d8f43a48474d774bc879a0551907c3d42969ba31a",
     "observations": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679",
@@ -250,3 +251,28 @@ def requires_explicit_price_record(faction_source_id: str, record_id: str) -> bo
 def requires_detachment_price(unit_source_id: str, detachment_ids: tuple[str, ...]) -> bool:
     overrides = _price_exclusions()[1]
     return any((unit_source_id, choice) in overrides for choice in detachment_ids)
+
+
+@cache
+def _excluded_links() -> dict[str, tuple[tuple[str, ...], str]]:
+    """Bind reviewed out-of-scope edges to the original ordered MFM recipient IDs."""
+    rows = json.loads(_read("mfm-excluded-links"))
+    result: dict[str, tuple[tuple[str, ...], str]] = {}
+    for source_id, row in rows.items():
+        ids = tuple(row["ids"])
+        excluded = row["excluded"]
+        if ids.count(excluded) != 1 or len(ids) < 2:
+            raise SourcePackageArtifactError("Invalid December attachment exclusion.")
+        result[source_id] = (ids, excluded)
+    return result
+
+
+def matched_play_bodyguard_ids(allowance: MfmLeaderAllowance) -> tuple[str, ...]:
+    """Keep the complete pricing record while projecting its matched-play links."""
+    review = _excluded_links().get(allowance.source_id)
+    if review is None:
+        return allowance.allowed_bodyguard_unit_ids
+    expected, excluded = review
+    if allowance.allowed_bodyguard_unit_ids != expected:
+        raise SourcePackageArtifactError("Reviewed December attachment targets changed.")
+    return tuple(unit_id for unit_id in expected if unit_id != excluded)

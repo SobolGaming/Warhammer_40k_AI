@@ -200,6 +200,36 @@ def _check_completed_transfers() -> None:
     registered = json.loads(
         (planner.ROOT / "ci/behavioral-selector-transfers-v1.json").read_bytes()
     )
+    # The cached 9,649-case plan moves whole completed modules only.
+    measured: list[tuple[int, int, str]] = [
+        (donor, receiver, name)
+        for donor, receiver, name in registered[
+            "1575abcc0baa7cbe8aa5fe6a0d1fea5753f43fd1df2f2b5835ca1d6909fc593d"
+        ]
+    ]
+    assert measured == [
+        (5, 8, "tests/factions/world_eaters/integration/test_december_maulerfiend.py"),
+        (5, 2, "tests/factions/chaos_daemons/integration/test_discordant_disruption_v1008.py"),
+        (6, 10, "tests/factions/chaos_daemons/integration/test_beast_handler_v1008.py"),
+        (10, 12, "tests/factions/chaos_daemons/integration/test_changeling_v1008.py"),
+        (10, 3, "tests/factions/chaos_daemons/integration/test_great_unclean_one_v1008.py"),
+        (8, 6, "tests/factions/chaos_daemons/integration/test_epidemius_v1008.py"),
+        (8, 9, "tests/factions/emperors_children/integration/test_december_court.py"),
+        (3, 2, "tests/factions/chaos_daemons/integration/test_hellflayers_v1008.py"),
+        (5, 9, "tests/factions/chaos_daemons/integration/test_attached_movement_v1008.py"),
+        (7, 12, "tests/factions/chaos_daemons/integration/test_chariot_ingress_v1008.py"),
+    ]
+    lanes = [[str(i)] for i in range(1, 13)]
+    for donor, _, selector in measured:
+        lanes[donor - 1].append(selector)
+    costs = {name: 1.0 for batch in lanes for name in batch}
+    balanced = planner.reassign_completed_selectors(lanes, measured, costs, costs)
+    assert balanced[0] == lanes[0]
+    assert sorted(name for batch in balanced for name in batch) == sorted(costs)
+    for donor, receiver, selector in measured:
+        assert selector in lanes[donor - 1]
+        assert selector in balanced[receiver - 1]
+
     for layout in (
         "118549d3f417c447d4b35cbc7086b3c06bf705e17cf0172467db549b1705933d",
         "a2181a222d182927e934eae1a03108a7c3fb3c0ea963ee24c7b03f1b92717f32",

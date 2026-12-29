@@ -143,6 +143,29 @@ def test_december_closed_source_and_scoring() -> None:
             separators=(",", ":"),
         )
         assert hashlib.sha256(payload.encode()).hexdigest() == expected_hash
+    kit_raw = (Path(__file__).parents[3] / "data/december-kit-price-origins.json").read_bytes()
+    assert (
+        hashlib.sha256(kit_raw).hexdigest()
+        == "1435233c3b31442839e3a7816bf285c4d123390fd08083296836867ebfd2427a"
+    )
+    kit = json.loads(kit_raw)
+    assert len(kit) == 13
+    existing_kits = {
+        "tau-empire/units/kroot-farstalkers": "tau-empire:unit:units-kroot-farstalkers",
+        "genestealer-cults/units/neophyte-hybrids": "genestealer-cults:unit:units-neophyte-hybrids",
+    }
+    assert set(kit).isdisjoint(existing_kits)
+    assert set(kit) | set(existing_kits) == {
+        route for route, group in schedule["sheets"].items() if group[1] == "P02"
+    }
+    for suffix in existing_kits.values():
+        assert "gw-11e-mfm-2026-12:faction:" + suffix in available
+    assert not set(kit).intersection(principal)
+    for route, (source, expected, card) in kit.items():
+        assert card == routes[route]["raw_main_sha256"]
+        assert source not in additions
+        assert source in available, route
+        additions[source] = expected
     seen: set[str] = set()
     assert {f.faction_id for f in supplemental.factions} == {
         f.faction_id for source in reviewed for f in source.factions
@@ -242,6 +265,16 @@ def test_december_closed_source_and_scoring() -> None:
             )
             expected_units.add(logan)
         expected_detachments = {d for f in originals for d in f.detachments}
+        if faction.faction_id == "deathwatch":
+            # December v1.7 Deathwatch entry, including all four enhancement rows.
+            (gladius,) = (d for d in faction.detachments if d.detachment_id == "gladius-task-force")
+            entry = json.dumps(
+                gladius.to_payload(), ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            )
+            assert hashlib.sha256(entry.encode()).hexdigest() == (
+                "2abb4d8ef686c7ae6ad78930c7f06d200cb99fd1cbaae73c638a44a05e0996e0"
+            )
+            expected_detachments.add(gladius)
         if faction.faction_id == "space-marines":
             (captain,) = (u for u in faction.units if u.unit_id == "captain-in-phobos-armour")
             (bracket,) = captain.cost_brackets

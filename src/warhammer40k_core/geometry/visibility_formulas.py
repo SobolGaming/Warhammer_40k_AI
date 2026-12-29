@@ -13,6 +13,7 @@ from dataclasses import dataclass, replace
 from fractions import Fraction
 from itertools import product
 
+from warhammer40k_core.geometry.linear_section import LinearSection
 from warhammer40k_core.geometry.visibility_algebra import (
     Formula,
     RealTerm,
@@ -63,6 +64,8 @@ class ModelDomain:
     lower: Fraction
     upper: Fraction
     curved: bool
+    tip: Fraction = Fraction(1)
+    section: LinearSection | None = None
 
     @classmethod
     def from_prism(cls, prism: VisibilityPrism) -> ModelDomain:
@@ -74,18 +77,38 @@ class ModelDomain:
                 prism.lower,
                 prism.upper,
                 True,
+                section=prism.section,
             )
         if len(footprint) != 4:
             raise ValueError("A model domain requires an ellipse or rectangle.")
         a, b, c, d = footprint
         if a[0] + c[0] != b[0] + d[0] or a[1] + c[1] != b[1] + d[1]:
-            raise ValueError("A rectangular model must have parallelogram geometry.")
+            across = ((d[0] - a[0]) / 2, (d[1] - a[1]) / 2)
+            front = ((c[0] - b[0]) / 2, (c[1] - b[1]) / 2)
+            axis = 0 if across[0] else 1
+            ratio = front[axis] / across[axis]
+            along = ((b[0] + c[0] - a[0] - d[0]) / 4, (b[1] + c[1] - a[1] - d[1]) / 4)
+            if (
+                not 0 < ratio < 1
+                or front[1 - axis] != across[1 - axis] * ratio
+                or along[0] * across[0] + along[1] * across[1] != 0
+            ):
+                raise ValueError("Model polygon requires a rectangle or centered trapezoid.")
+            return cls(
+                (a[0] + across[0] + along[0], a[1] + across[1] + along[1]),
+                (along, across),
+                prism.lower,
+                prism.upper,
+                False,
+                ratio,
+            )
         return cls(
             ((a[0] + c[0]) / 2, (a[1] + c[1]) / 2),
             (((b[0] - a[0]) / 2, (b[1] - a[1]) / 2), ((d[0] - a[0]) / 2, (d[1] - a[1]) / 2)),
             prism.lower,
             prism.upper,
             False,
+            section=prism.section,
         )
 
     def local(self, point: Point) -> Vector2:
@@ -113,7 +136,12 @@ class ModelDomain:
             z * denominator,
         )
 
+    def half_width(self, u: RealTerm, d: RealTerm) -> RealTerm:
+        return d + (u + d) * ((self.tip - 1) / 2)
+
     def member(self, point: Point) -> Formula:
+        if self.tip != 1 or self.section is not None:
+            return scaled_domain_membership(self, point, term(1))
         u, v = self.local(point)
         footprint = (
             (u * u + v * v).le(1) if self.curved else both(u.ge(-1), u.le(1), v.ge(-1), v.le(1))
@@ -123,8 +151,9 @@ class ModelDomain:
     def vertices(self) -> tuple[RationalPoint2, ...]:
         a, b = self.axes
         return tuple(
-            (self.center[0] + i * a[0] + j * b[0], self.center[1] + i * a[1] + j * b[1])
+            (self.center[0] + i * a[0] + w * b[0], self.center[1] + i * a[1] + w * b[1])
             for i, j in product((-1, 1), repeat=2)
+            for w in (j * (self.tip if i == 1 else Fraction(1)),)
         )
 
 
@@ -136,7 +165,15 @@ def _self_visible(
         both(target[2].eq(d * domain.lower), origin[2].lt(d * domain.lower)),
         both(target[2].eq(d * domain.upper), origin[2].gt(d * domain.upper)),
     ]
-    if domain.curved:
+    if domain.tip != 1:
+        for sign in (-1, 1):
+            side = domain.normal(term((1 - domain.tip) / 2), term(sign))
+            end = domain.normal(term(sign), term(0))
+            active.append(both(u.eq(d * sign), _dot(end, difference[:2]).gt(0)))
+            active.append(
+                both(v.eq(domain.half_width(u, d) * sign), _dot(side, difference[:2]).gt(0))
+            )
+    elif domain.curved:
         normal = domain.normal(u, v)
         facing = _dot(normal, difference[:2])
         nonvertical = (difference[0] ** 2 + difference[1] ** 2).gt(0)
@@ -406,6 +443,12 @@ class TargetPatch:
 def target_visibility_patches(
     observer: ModelDomain, target: ModelDomain, *, planar: bool
 ) -> tuple[TargetPatch, ...]:
+    if target.section is not None:
+        # A section's exact boundary is the first intersection from an
+        # admissible origin. The union predicate removes buried points.
+        xyz = (variable("tx"), variable("ty"), variable("tz"))
+        u0, v0 = target.local(xyz)
+        return (TargetPatch(("tx", "ty", "tz"), target.member(xyz), xyz, u0, v0, term(1), False),)
     p, z = variable("p"), term((target.lower + target.upper) / 2) if planar else variable("z")
     domain = both(p.ge(-1), p.le(1), z.ge(target.lower), z.le(target.upper))
     target_names = ("p",) if planar else ("p", "z")
@@ -419,6 +462,11 @@ def target_visibility_patches(
         )
     )
     for u, v, denominator in sides:
+        if target.tip != 1:
+            v = v * target.half_width(u, denominator)
+            destination = target.world(u, v, z, denominator)
+            result.append(TargetPatch(target_names, domain, destination, u, v, denominator, planar))
+            continue
         destination = target.world(u, v, z, denominator)
         if target.curved:
             facing = _side_facing(observer, target, u, v, denominator, destination)
@@ -463,7 +511,14 @@ def target_visibility_patches(
         u, v = variable("u"), variable("v")
         destination = target.world(u, v, term(height), term(1))
         cap_domain = (
-            (u * u + v * v).le(1) if target.curved else both(u.ge(-1), u.le(1), v.ge(-1), v.le(1))
+            (u * u + v * v).le(1)
+            if target.curved
+            else both(
+                u.ge(-1),
+                u.le(1),
+                v.ge(-target.half_width(u, term(1))),
+                v.le(target.half_width(u, term(1))),
+            )
         )
         result.append(TargetPatch(("u", "v"), cap_domain, destination, u, v, term(1), False))
     return tuple(result)
@@ -582,10 +637,19 @@ def scaled_domain_membership(domain: ModelDomain, point: Point, scale: RealTerm)
     determinant = a[0] * b[1] - a[1] * b[0]
     u = displacement[0] * (b[1] / determinant) - displacement[1] * (b[0] / determinant)
     v = displacement[1] * (a[0] / determinant) - displacement[0] * (a[1] / determinant)
+    if domain.section is not None:
+        return domain.section.member(
+            u, v, point[2], domain.lower, domain.upper, scale, domain.curved
+        )
     footprint = (
         (u * u + v * v).le(scale * scale)
         if domain.curved
-        else both(u.ge(-scale), u.le(scale), v.ge(-scale), v.le(scale))
+        else both(
+            u.ge(-scale),
+            u.le(scale),
+            v.ge(-domain.half_width(u, scale)),
+            v.le(domain.half_width(u, scale)),
+        )
     )
     return both(footprint, point[2].ge(scale * domain.lower), point[2].le(scale * domain.upper))
 

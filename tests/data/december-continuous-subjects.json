@@ -1,0 +1,172 @@
+{
+  "space-marines": {
+    "evidence": [
+      {
+        "canonical_dimensions": {
+          "height": 2.834645669291339
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner estimates in mm, owner-estimated-continuous-bodies-v1 2026-12-28. Use for simulation. Preserve printed measurement rules. +X forward, tabletop Z zero, origin base center. Land Speeder max",
+        "evidence_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:max",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "height",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "height": 72.0
+        },
+        "source_id": "owner-estimate:c63a8bdffefcf8d94f6464ddd7ed62c8930af26aff272654bd4a923df2315b41",
+        "source_units": "millimeters",
+        "url": null
+      },
+      {
+        "canonical_dimensions": {
+          "length": 4.133858267716536,
+          "thickness": 0.11811023622047245,
+          "width": 2.7559055118110236
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner estimates in mm, owner-estimated-continuous-bodies-v1 2026-12-28. Use for simulation. Preserve printed measurement rules. +X forward, tabletop Z zero, origin base center. Land Speeder support",
+        "evidence_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:support",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "length": 105.0,
+          "thickness": 3.0,
+          "width": 70.0
+        },
+        "source_id": "owner-estimate:c63a8bdffefcf8d94f6464ddd7ed62c8930af26aff272654bd4a923df2315b41",
+        "source_units": "millimeters",
+        "url": null
+      }
+    ],
+    "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:support",
+      "footprint_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:support",
+      "footprint_kind": "oval",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:support",
+          "footprint_kind": "oval",
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "origin": "footprint_center_table_surface",
+          "part_id": "support",
+          "radius_x_inches": 2.066929133858268,
+          "radius_y_inches": 1.3779527559055118,
+          "source_units": "millimeters"
+        }
+      ],
+      "source_units": "millimeters"
+    },
+    "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd:max",
+      "height_inches": 2.834645669291339,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+    },
+    "model_geometry_id": "continuous-body-v1:e96f5f48d37cd4f39528cbb10694193e34eec2651529df697626623de77d3cdd",
+    "model_profile_id": "draft-model:9a1ec7e5562c5d1639b8cfecb9c1f551658e3e3127085e9dc5c8897e205223ee",
+    "rules_footprint_policy": "use_footprint",
+    "source_ids": [
+      "owner-estimate:c63a8bdffefcf8d94f6464ddd7ed62c8930af26aff272654bd4a923df2315b41"
+    ],
+    "support_base": null,
+    "z_offset": null
+  },
+  "tyranids": {
+    "evidence": [
+      {
+        "canonical_dimensions": {
+          "height": 5.511811023622047
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner estimates in mm, owner-estimated-continuous-bodies-v1 2026-12-28. Use for simulation. Preserve printed measurement rules. +X forward, tabletop Z zero, origin base center. Sporocyst max",
+        "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:max",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "height",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "height": 140.0
+        },
+        "source_id": "owner-estimate:c63a8bdffefcf8d94f6464ddd7ed62c8930af26aff272654bd4a923df2315b41",
+        "source_units": "millimeters",
+        "url": null
+      },
+      {
+        "canonical_dimensions": {
+          "diameter": 3.937007874015748,
+          "thickness": 0.11811023622047245
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner estimates in mm, owner-estimated-continuous-bodies-v1 2026-12-28. Use for simulation. Preserve printed measurement rules. +X forward, tabletop Z zero, origin base center. Sporocyst support",
+        "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:support",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "diameter": 100.0,
+          "thickness": 3.0
+        },
+        "source_id": "owner-estimate:c63a8bdffefcf8d94f6464ddd7ed62c8930af26aff272654bd4a923df2315b41",
+        "source_units": "millimeters",
+        "url": null
+      }
+    ],
+    "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:support",
+      "footprint_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:support",
+      "footprint_kind": "circular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:support",
+          "footprint_kind": "circular",
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "origin": "footprint_center_table_surface",
+          "part_id": "support",
+          "radius_x_inches": 1.968503937007874,
+          "radius_y_inches": 1.968503937007874,
+          "source_units": "millimeters"
+        }
+      ],
+      "source_units": "millimeters"
+    },
+    "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3:max",
+      "height_inches": 5.511811023622047,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+    },
+    "model_geometry_id": "continuous-body-v1:91e0fdfb95a89fbc421ad8322f89006e7b9d030318044316864618bc643f3dd3",
+    "model_profile_id": "draft-model:780d4988aa1f25adf8050ee38452b271c98c575e048bfc654872fe84016b23a3",
+    "rules_footprint_policy": "use_footprint",
+    "source_ids": [
+      "owner-estimate:c63a8bdffefcf8d94f6464ddd7ed62c8930af26aff272654bd4a923df2315b41"
+    ],
+    "support_base": null,
+    "z_offset": null
+  }
+}
