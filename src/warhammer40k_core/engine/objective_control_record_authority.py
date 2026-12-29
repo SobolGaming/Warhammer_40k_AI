@@ -14,7 +14,11 @@ from warhammer40k_core.core.descriptor_hash import (
 )
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.decision_record import DecisionRecord
-from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import (
+    EventRecord,
+    JsonValue,
+    validate_json_value,
+)
 from warhammer40k_core.engine.fight_opening_objective_control import (
     fight_opening_control_event_index,
 )
@@ -426,6 +430,7 @@ def validate_objective_control_record_authority_lifecycle_integrity(
     state: GameState,
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
+    cleanup_pending: bool = False,
     runtime_modifier_registry: RuntimeModifierRegistry,
     phase_end_objective_control_hook_registry: (PhaseEndObjectiveControlHookRegistry | None) = None,
     rule_ir_authority_index: RuntimeRuleIRAuthorityIndex | None = None,
@@ -442,6 +447,7 @@ def validate_objective_control_record_authority_lifecycle_integrity(
         validate_primary_mission_boundary_physical_authority,
     )
     from warhammer40k_core.engine.primary_mission_boundary_unit_history_authority import (
+        turn_actions_expired,
         validate_primary_mission_boundary_unit_history_authority,
     )
     from warhammer40k_core.engine.primary_mission_objective_control_source_authority import (
@@ -553,6 +559,7 @@ def validate_objective_control_record_authority_lifecycle_integrity(
             state=historical,
             checkpoint=checkpoint,
             validate_retained_same_turn_state=True,
+            cleanup_pending=cleanup_pending,
         )
         validate_primary_mission_boundary_checkpoint_runtime_source_registry(
             checkpoint=checkpoint,
@@ -560,6 +567,14 @@ def validate_objective_control_record_authority_lifecycle_integrity(
         )
         boundary_index = boundary_indices[record.record_id]
         if boundary_index is None:
+            if (
+                checkpoint.advanced_unit_state_jsons or checkpoint.fell_back_unit_state_jsons
+            ) and turn_actions_expired(
+                state=state, checkpoint=checkpoint, cleanup_pending=cleanup_pending
+            ):
+                raise GameLifecycleError(
+                    "Expired movement history requires an exact objective boundary event."
+                )
             if authority.retained_sticky_objective_control_states:
                 raise GameLifecycleError(
                     "ObjectiveControlRecord retained sticky authority lacks an exact "
@@ -588,6 +603,7 @@ def validate_objective_control_record_authority_lifecycle_integrity(
             checkpoint=checkpoint,
         )
         validate_primary_mission_boundary_unit_history_authority(
+            cleanup_pending=cleanup_pending,
             state=state,
             event_records=event_records,
             decision_records=decision_records,

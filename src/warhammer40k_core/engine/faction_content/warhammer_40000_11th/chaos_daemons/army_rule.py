@@ -179,7 +179,7 @@ def _runtime_contribution(
 ) -> RuntimeContentContribution:
     from functools import partial
 
-    from .outcome_sequencing import candidates
+    from .outcome_sequencing import candidates, completed_for
 
     return RuntimeContentContribution(
         contribution_id=contribution_id,
@@ -197,7 +197,7 @@ def _runtime_contribution(
                     battleline_revival_enabled=source_rule_id == JULY_SOURCE_RULE_ID,
                 ),
                 pending_outcome_authority_validator=pending_outcome_authority_validator,
-                completed_outcome_authority_validator=daemonic_terror.validate_completed_terror,
+                completed_outcome_authority_validator=completed_for(hook_id, source_rule_id),
                 historical_contribution_handler=historical_handler,
             ),
         ),
@@ -977,20 +977,16 @@ def _resolve_july_battleline_daemonic_manifestation(
         )
     context.decisions.event_log.append(
         "chaos_daemons_daemonic_manifestation_revival_pending",
-        {
-            "game_id": context.state.game_id,
-            "battle_round": context.state.battle_round,
-            "phase": context.phase.value,
-            "source_rule_id": source_rule_id,
-            "battle_shock_result_id": context.result.result_id,
-            "player_id": daemon_player_id,
-            "unit_instance_id": target_rules_unit.unit_instance_id,
-            "rules_unit_instance_id": target_rules_unit.unit_instance_id,
-            "eligible_destroyed_model_ids": list(destroyed_model_ids),
-            "d3_result": validate_json_value(d3_result.to_payload()),
-            "healing_effect": validate_json_value(pending_effect.to_payload()),
-            "decision_request_id": pending_request.request_id,
-        },
+        manifestation_healing.revival_report(
+            game_id=context.state.game_id,
+            battle_round=context.state.battle_round,
+            phase=context.phase.value,
+            result_id=context.result.result_id,
+            d3_result=d3_result,
+            effect=pending_effect,
+            destroyed_ids=destroyed_model_ids,
+            request_id=pending_request.request_id,
+        ),
     )
     return LifecycleStatus.waiting_for_decision(
         stage=context.state.stage,

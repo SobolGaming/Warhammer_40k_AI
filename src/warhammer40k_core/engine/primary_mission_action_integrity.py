@@ -106,6 +106,7 @@ _OPERATION_MARKER_KIND = "operation"
 
 def validate_primary_mission_action_integrity(
     *,
+    cleanup_pending: bool = False,
     state: GameState,
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...] | None = None,
@@ -137,6 +138,7 @@ def validate_primary_mission_action_integrity(
             decision_records=decision_records,
         )
         validate_mission_action_opportunity_decline_integrity(
+            cleanup_pending=cleanup_pending,
             state=state,
             event_records=event_records,
             decision_records=decision_records,
@@ -189,6 +191,7 @@ def validate_primary_mission_action_integrity(
             event_index_by_id=event_index_by_id,
         )
         _validate_lifecycle_policy_evidence(
+            cleanup_pending=cleanup_pending,
             state=state,
             action=action,
             runtime_action=runtime_action,
@@ -244,6 +247,7 @@ def validate_primary_mission_action_integrity(
 
 def _validate_lifecycle_policy_evidence(
     *,
+    cleanup_pending: bool,
     state: GameState,
     action: MissionActionState,
     runtime_action: MissionActionDefinition,
@@ -294,6 +298,7 @@ def _validate_lifecycle_policy_evidence(
         actions=tuple(prior_actions),
     )
     checkpoint = validate_primary_mission_action_start_checkpoint_evidence(
+        cleanup_pending=cleanup_pending,
         state=state,
         event_records=event_records,
         decision_records=decision_records,

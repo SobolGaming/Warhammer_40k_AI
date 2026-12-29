@@ -15,13 +15,18 @@ from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.healing import (
     SELECT_HEALING_MODEL_DECISION_TYPE,
+    HealingEffect,
+    HealingStepKind,
     healing_effect_from_request,
     healing_model_request,
+    healing_offer,
+    healing_step_kind_from_token,
 )
 from warhammer40k_core.engine.healing_revival import (
     SUBMIT_HEALING_REVIVAL_PLACEMENT_DECISION_TYPE,
     healing_effect_from_revival_request,
 )
+from warhammer40k_core.engine.healing_source_context import healing_source_context_identifier_tuple
 from warhammer40k_core.engine.movement_proposals import (
     PlacementProposalPayload,
     PlacementProposalPayloadPayload,
@@ -61,13 +66,14 @@ def validate_revival_engagement_history(
     for request in requests:
         if request.decision_type == SELECT_HEALING_MODEL_DECISION_TYPE:
             effect = healing_effect_from_request(request=request)
-            if request in pending_decision_requests and request != healing_model_request(
-                state=state, effect=effect
-            ):
-                raise GameLifecycleError(
-                    "Pending healing selection drifted from its source or candidates."
-                )
             if request in pending_decision_requests:
+                if (
+                    request.history_token()
+                    != healing_model_request(state=state, effect=effect).history_token()
+                ):
+                    raise GameLifecycleError(
+                        "Pending healing selection drifted from its source or candidates."
+                    )
                 validate_revival_selection_phase_start(
                     state=state,
                     event_records=event_records,
@@ -76,6 +82,8 @@ def validate_revival_engagement_history(
                     target_unit_instance_id=effect.target_unit_instance_id,
                     phase_start_model_ids=effect.phase_start_model_ids,
                 )
+            else:
+                _check_recorded_healing_offer(state, request, effect)
         elif request.decision_type == SUBMIT_HEALING_REVIVAL_PLACEMENT_DECISION_TYPE:
             effect = healing_effect_from_revival_request(request=request)
             expected = revival_phase_start_for_request(
@@ -287,3 +295,51 @@ def _validate_completed_revival(
         phase_start_model_ids=tuple(phase_start["model_ids"]),
         ruleset_descriptor=state.runtime_ruleset_descriptor(),
     )
+
+
+def _check_recorded_healing_offer(
+    state: GameState, request: DecisionRequest, effect: HealingEffect
+) -> None:
+    # A later casualty, return or detachment changes the live candidates. Use the
+    # recorded step's inventory, including the options the player did not select.
+    payload = request.payload
+    if not isinstance(payload, dict):
+        raise GameLifecycleError("Healing selection needs a recorded inventory.")
+    ids = payload.get("legal_model_ids")
+    kind = healing_step_kind_from_token(payload.get("selection_kind"))
+    if (
+        kind not in (HealingStepKind.HEAL_WOUND, HealingStepKind.REVIVE_MODEL)
+        or not isinstance(ids, list)
+        or not ids
+        or not all(isinstance(mid, str) for mid in ids)
+    ):
+        raise GameLifecycleError("Healing selection inventory is invalid.")
+    models = cast(list[str], ids)
+    if models != sorted(set(models)):
+        raise GameLifecycleError("Healing selection inventory is not canonical.")
+    if kind is HealingStepKind.REVIVE_MODEL:
+        eligible = healing_source_context_identifier_tuple(
+            effect.source_context, "eligible_revival_model_ids"
+        )
+        if eligible is not None and not set(models).issubset(eligible):
+            raise GameLifecycleError("Recorded revival inventory exceeds source eligibility.")
+    owners = [
+        army
+        for army in state.army_definitions
+        if any(m.model_instance_id == models[0] for unit in army.units for m in unit.own_models)
+    ]
+    if len(owners) != 1:
+        raise GameLifecycleError("Recorded healing inventory lacks a unique army.")
+    army = owners[0]
+    names = {m.model_instance_id: m.name for unit in army.units for m in unit.own_models}
+    actor = effect.selection_actor_player_id
+    expected = healing_offer(
+        effect=effect,
+        step_kind=kind,
+        model_ids=tuple(models),
+        actor_id=army.player_id if actor is None else actor,
+        location=payload.get("revival_location"),
+        names=names,
+    )
+    if request.history_token() != expected.history_token():
+        raise GameLifecycleError("Recorded healing options differ from the issued inventory.")

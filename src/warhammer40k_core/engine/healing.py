@@ -499,7 +499,7 @@ def resolve_healing_until_blocked(
     current = effect
     while not current.is_complete():
         candidates = _healing_candidates_for_next_step(state=state, effect=current)
-        if (
+        if len(candidates.model_ids) > 1 or (
             candidates.step_kind is HealingStepKind.REVIVE_MODEL
             and _healing_effect_allows_revival_finish(current)
         ):
@@ -533,13 +533,6 @@ def resolve_healing_until_blocked(
                 model_instance_id=candidates.model_ids[0],
                 source_selection_request_id=None,
                 source_selection_result_id=None,
-            )
-        if len(candidates.model_ids) > 1:
-            return current, _build_healing_model_request(
-                state=state,
-                decisions=decisions,
-                effect=current,
-                candidates=candidates,
             )
         step = _apply_forced_healing_step(
             state=state,
@@ -926,8 +919,34 @@ def healing_request_for_inventory(
         raise GameLifecycleError("Healing request target inventory drifted.")
     if step_kind is HealingStepKind.NO_EFFECT:
         raise GameLifecycleError("No-effect healing must not request a model selection.")
+    alternatives = hctx.alternative_heal_model_ids(effect.source_context)
+    if (
+        alternatives
+        and not effect.resolved_steps
+        and alternatives != wounded_healing_model_ids(target)
+    ):
+        raise GameLifecycleError("Alternative healing model inventory drifted.")
+    return healing_offer(
+        effect=effect,
+        step_kind=step_kind,
+        model_ids=model_ids,
+        actor_id=actor_id,
+        location=location,
+        names={m.model_instance_id: m.name for m in target.own_models},
+    )
+
+
+def healing_offer(
+    *,
+    effect: HealingEffect,
+    step_kind: HealingStepKind,
+    model_ids: tuple[str, ...],
+    actor_id: str,
+    location: JsonValue,
+    names: dict[str, str],
+) -> DecisionRequest:
+    """Render a live or historical offer without consulting later wound totals."""
     step_index = effect.next_step_index()
-    names = {m.model_instance_id: m.name for m in target.own_models}
     options: list[DecisionOption] = []
 
     def offer(kind: HealingStepKind, ids: tuple[str, ...]) -> None:
@@ -958,10 +977,7 @@ def healing_request_for_inventory(
     offer(step_kind, model_ids)
     alternatives = hctx.alternative_heal_model_ids(effect.source_context)
     if alternatives and not effect.resolved_steps:
-        if (
-            step_kind is not HealingStepKind.REVIVE_MODEL
-            or alternatives != wounded_healing_model_ids(target)
-        ):
+        if step_kind is not HealingStepKind.REVIVE_MODEL:
             raise GameLifecycleError("Alternative healing model inventory drifted.")
         offer(HealingStepKind.HEAL_WOUND, alternatives)
     if step_kind is HealingStepKind.REVIVE_MODEL and _healing_effect_allows_revival_finish(effect):

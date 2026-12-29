@@ -56,6 +56,7 @@ from warhammer40k_core.engine.primary_mission_boundary_physical_authority import
     validate_primary_mission_boundary_physical_authority,
 )
 from warhammer40k_core.engine.primary_mission_boundary_unit_history_authority import (
+    turn_actions_expired,
     validate_primary_mission_boundary_unit_history_authority,
 )
 from warhammer40k_core.engine.primary_mission_objective_control_authority import (
@@ -543,6 +544,7 @@ def primary_mission_boundary_checkpoint_for_request(
 
 def validate_primary_mission_action_request_checkpoint(
     *,
+    cleanup_pending: bool = False,
     state: GameState,
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
@@ -590,6 +592,7 @@ def validate_primary_mission_action_request_checkpoint(
     ):
         raise GameLifecycleError("Primary mission Action request checkpoint context drifted.")
     validate_primary_mission_boundary_checkpoint(
+        cleanup_pending=cleanup_pending,
         state=state,
         checkpoint=checkpoint,
         validate_retained_same_turn_state=True,
@@ -602,6 +605,7 @@ def validate_primary_mission_action_request_checkpoint(
         checkpoint=checkpoint,
     )
     validate_primary_mission_boundary_unit_history_authority(
+        cleanup_pending=cleanup_pending,
         state=state,
         event_records=event_records,
         decision_records=decision_records,
@@ -708,6 +712,7 @@ def validate_primary_mission_vanguard_checkpoint(
 
 def validate_primary_mission_action_start_checkpoint_evidence(
     *,
+    cleanup_pending: bool = False,
     state: GameState,
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
@@ -718,6 +723,7 @@ def validate_primary_mission_action_start_checkpoint_evidence(
     runtime_content_activation: RuntimeContentActivation | None = None,
 ) -> PrimaryMissionBoundaryCheckpoint:
     checkpoint = validate_primary_mission_action_request_checkpoint(
+        cleanup_pending=cleanup_pending,
         state=state,
         event_records=event_records,
         decision_records=decision_records,
@@ -821,6 +827,7 @@ def validate_primary_mission_boundary_checkpoint(
     state: GameState,
     checkpoint: PrimaryMissionBoundaryCheckpoint,
     validate_retained_same_turn_state: bool,
+    cleanup_pending: bool = False,
 ) -> None:
     battlefield = state.battlefield_state
     if battlefield is None or checkpoint.battlefield_id != battlefield.battlefield_id:
@@ -831,7 +838,9 @@ def validate_primary_mission_boundary_checkpoint(
     _validate_marker_inventory(state=state, checkpoint=checkpoint)
     _validate_action_opportunity_history(state=state, checkpoint=checkpoint)
     if validate_retained_same_turn_state:
-        _validate_retained_same_turn_state(state=state, checkpoint=checkpoint)
+        _validate_retained_same_turn_state(
+            state=state, checkpoint=checkpoint, cleanup_pending=cleanup_pending
+        )
 
 
 def terrain_model_inventory_from_checkpoint(
@@ -1300,7 +1309,7 @@ def _validate_action_prior_use_history(
 
 
 def _validate_retained_same_turn_state(
-    *, state: GameState, checkpoint: PrimaryMissionBoundaryCheckpoint
+    *, cleanup_pending: bool, state: GameState, checkpoint: PrimaryMissionBoundaryCheckpoint
 ) -> None:
     if (
         state.battle_round != checkpoint.battle_round
@@ -1321,7 +1330,12 @@ def _validate_retained_same_turn_state(
             if row.player_id == checkpoint.player_id and row.battle_round == checkpoint.battle_round
         )
     )
-    if not set(checkpoint.advanced_unit_state_jsons) <= set(expected_advanced) or not set(
+    if turn_actions_expired(state=state, checkpoint=checkpoint, cleanup_pending=cleanup_pending):
+        # Scoring can pause after cleanup but before the turn changes. Earlier
+        # rows are authenticated against the movement events at their cutoff.
+        if expected_advanced or expected_fell_back:
+            raise GameLifecycleError("Primary mission live movement survived turn cleanup.")
+    elif not set(checkpoint.advanced_unit_state_jsons) <= set(expected_advanced) or not set(
         checkpoint.fell_back_unit_state_jsons
     ) <= set(expected_fell_back):
         raise GameLifecycleError("Primary mission boundary retained unit history drifted.")
