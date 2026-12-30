@@ -1046,9 +1046,47 @@ def _authenticate_healing_restoration_event(
     if step.step_kind is HealingStepKind.REVIVE_MODEL:
         if request_payload.get("model_instance_id") != step.model_instance_id:
             raise GameLifecycleError("Healing restoration request model identity drift.")
-        _validate_healing_revival_placement_result(record=record, step=step)
+        from warhammer40k_core.engine.healing_placement_history import (
+            validate_healing_revival_placement_result,
+            validate_selection_links,
+        )
+
+        validate_healing_revival_placement_result(record=record, step=step)
+        selection_request = request_payload.get("source_selection_request_id")
+        selection_result = request_payload.get("source_selection_result_id")
+        validate_selection_links(
+            placement=request_payload,
+            prior=(
+                e.record
+                for group in decision_events_by_result_id.values()
+                for e in group
+                if e.event_order < decision_events_by_result_id[step.result_id][0].event_order
+            ),
+        )
+        if selection_request is not None or selection_result is not None:
+            selected = _require_restoration_decision(
+                request_id=selection_request,
+                result_id=selection_result,
+                expected_decision_type=SELECT_HEALING_MODEL_DECISION_TYPE,
+                restoration_event_order=decision_events_by_result_id[step.result_id][0].event_order,
+                decision_events_by_result_id=decision_events_by_result_id,
+                authoritative_records=authoritative_records,
+            )
+            selection = _json_object(
+                selected.request.payload, message="Revival selection requires a request payload."
+            )
+            actor = effect_payload.get("selection_actor_player_id")
+            if (
+                selection.get("selection_kind") != "revive_model"
+                or selection.get("effect") != effect_payload
+                or selection.get("step_index") != step.step_index
+                or selected.request.actor_id
+                != (record.request.actor_id if actor is None else actor)
+            ):
+                raise GameLifecycleError("Healing restoration selection request drift.")
+            _validate_healing_selection_result(record=selected, step=step, event_payload=payload)
     else:
-        _validate_embarked_healing_selection_result(
+        _validate_healing_selection_result(
             record=record,
             step=step,
             event_payload=payload,
@@ -1104,40 +1142,7 @@ def _validate_healing_effect_event_identity(
         raise GameLifecycleError("Healing restoration target identity drift.")
 
 
-def _validate_healing_revival_placement_result(
-    *,
-    record: DecisionRecord,
-    step: HealingStep,
-) -> None:
-    from warhammer40k_core.engine.movement_proposals import (
-        PlacementProposalPayload,
-        PlacementProposalPayloadPayload,
-    )
-
-    if step.transition_batch is None or len(step.transition_batch.placements) != 1:
-        raise GameLifecycleError("Healing restoration requires one placement mutation.")
-    try:
-        submission = PlacementProposalPayload.from_payload(
-            cast(PlacementProposalPayloadPayload, record.result.payload)
-        )
-        unit_placement = submission.require_unit_placement()
-    except (KeyError, TypeError) as exc:
-        raise GameLifecycleError("Healing restoration placement decision is invalid.") from exc
-    if submission.proposal_request_id != record.request.request_id:
-        raise GameLifecycleError("Healing restoration proposal request identity drift.")
-    if len(unit_placement.model_placements) != 1:
-        raise GameLifecycleError("Healing restoration must place exactly one model.")
-    placed_model = unit_placement.model_placements[0]
-    transition = step.transition_batch.placements[0]
-    if (
-        placed_model.model_instance_id != step.model_instance_id
-        or transition.model_instance_id != step.model_instance_id
-        or transition.pose != placed_model.pose
-    ):
-        raise GameLifecycleError("Healing restoration placement mutation drift.")
-
-
-def _validate_embarked_healing_selection_result(
+def _validate_healing_selection_result(
     *,
     record: DecisionRecord,
     step: HealingStep,
@@ -1157,6 +1162,10 @@ def _validate_embarked_healing_selection_result(
         or result_payload.get("source_rule_id") != event_payload.get("source_rule_id")
         or result_payload.get("source_context") != event_payload.get("source_context")
     ):
+        from warhammer40k_core.engine.healing import HealingStepKind
+
+        if step.step_kind is HealingStepKind.REVIVE_MODEL:
+            raise GameLifecycleError("Healing restoration selected a different model.")
         raise GameLifecycleError("Embarked healing restoration selection provenance drift.")
 
 

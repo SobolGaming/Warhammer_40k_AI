@@ -19,7 +19,7 @@ from warhammer40k_core.engine.cult_ambush_resurgence import (
 )
 from warhammer40k_core.engine.cult_ambush_resurgence import (
     cult_ambush_return_candidate,
-    replacement_unit_for_destroyed_unit,
+    prepare_resurgence_replacement,
     resurgence_cost,
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
@@ -391,12 +391,7 @@ def apply_cult_ambush_resurgence_decision(
         return
     if selection != "spend":
         raise GameLifecycleError("Cult Ambush result was not prevalidated.")
-    candidate = cult_ambush_return_candidate(
-        state,
-        destroyed_unit_instance_id=destroyed_unit_id,
-    )
-    if candidate is None:
-        raise GameLifecycleError("Cult Ambush return unit was not prevalidated.")
+    candidate, replacement = prepare_resurgence_replacement(state, destroyed_unit_id, player_id)
     cost = _payload_int(payload, "resurgence_cost")
     spend = state.spend_faction_resource(
         player_id=player_id,
@@ -406,11 +401,11 @@ def apply_cult_ambush_resurgence_decision(
     )
     if spend.status is not FactionResourceStatus.APPLIED:
         raise GameLifecycleError("Cult Ambush spend was not prevalidated.")
-    replacement = replacement_unit_for_destroyed_unit(state, candidate.unit)
     starting_strength_record = state.add_unit_to_army(
         player_id=player_id,
         unit=replacement,
         source_id=SOURCE_RULE_ID,
+        replacement_of=candidate.unit.unit_instance_id,
     )
     current_phase = _current_phase(state)
     reserve_state = ReserveState.entered_during_battle(

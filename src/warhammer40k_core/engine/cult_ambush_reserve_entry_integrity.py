@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
+from warhammer40k_core.engine.battlefield_state import (
+    BattlefieldPlacementKind,
+    BattlefieldRemovalKind,
+)
 from warhammer40k_core.engine.cult_ambush import (
     RESURGENCE_RESOURCE_KIND,
     SELECT_CULT_AMBUSH_RESURGENCE_DECISION_TYPE,
@@ -11,7 +14,11 @@ from warhammer40k_core.engine.cult_ambush import (
     CultAmbushMarker,
     CultAmbushMarkerPayload,
 )
-from warhammer40k_core.engine.cult_ambush_resurgence import cult_ambush_return_candidate
+from warhammer40k_core.engine.cult_ambush_resurgence import (
+    REPLACEMENT_TAG,
+    cult_ambush_return_candidate,
+    resurgence_cost,
+)
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.faction_resources import FactionResourceTransactionKind
@@ -21,6 +28,7 @@ from warhammer40k_core.engine.primary_historical_events import reserve_entry_evi
 from warhammer40k_core.engine.primary_reserve_entry_provider import (
     PrimaryReserveEntryLifecycleOccurrence,
 )
+from warhammer40k_core.engine.replacement_units import ReplacementProjection
 from warhammer40k_core.engine.reserves import (
     ReserveOrigin,
     ReserveState,
@@ -60,6 +68,79 @@ _CULT_AMBUSH_ARRIVAL_CONTEXT_KEYS = frozenset(
 )
 
 
+def _later_reserve_entry(state: GameState, reserve: ReserveState, unit_id: str) -> bool:
+    """A later reposition replaces the live slot, never the original creation evidence."""
+    if reserve.reserve_origin is not ReserveOrigin.DURING_BATTLE_STRATAGEM:
+        return False
+    for departure in reversed(state.primary_battlefield_departure_states):
+        if (
+            departure.removal_kind is not BattlefieldRemovalKind.INTO_RESERVES
+            or departure.rules_unit_instance_id != unit_id
+        ):
+            continue
+        return (
+            departure.owner_player_id == reserve.player_id
+            and departure.departed_component_unit_instance_ids == (unit_id,)
+            and departure.battle_round == reserve.entered_reserves_battle_round
+            and departure.phase == reserve.entered_reserves_phase
+            and departure.source_id == departure.occurrence_id
+            and any(
+                use.effects_resolved
+                and use.player_id == reserve.player_id
+                and unit_id in use.targeted_unit_instance_ids
+                and reserve.source_rule_ids == (use.source_id,)
+                and use.battle_round == departure.battle_round
+                and use.phase.value == departure.phase
+                and use.active_player_id == departure.active_player_id
+                and departure.occurrence_id == f"{use.use_id}:reserve-entry:{unit_id}"
+                for use in state.stratagem_use_records
+            )
+        )
+    return False
+
+
+def roster_creations(state: GameState) -> frozenset[str]:
+    """Identify created components before lifecycle history is available."""
+    from warhammer40k_core.engine.reserves import ReserveKind
+
+    ids: set[str] = set()
+    for row in state.starting_strength_records:
+        if row.source_id != SOURCE_RULE_ID:
+            continue
+        reserve = state.reserve_state_for_unit(row.unit_instance_id)
+        if (
+            reserve is None
+            or reserve.reserve_kind is not ReserveKind.STRATEGIC_RESERVES
+            or reserve.player_id != row.player_id
+            or not (
+                (
+                    reserve.reserve_origin is ReserveOrigin.DURING_BATTLE_ABILITY
+                    and SOURCE_RULE_ID in reserve.source_rule_ids
+                )
+                or _later_reserve_entry(state, reserve, row.unit_instance_id)
+            )
+        ):
+            raise GameLifecycleError("Cult Ambush replacement lacks its reserve provenance.")
+        ids.add(row.unit_instance_id)
+    return frozenset(ids)
+
+
+def authenticated_projections(
+    state: GameState, events: tuple[EventRecord, ...], decisions: tuple[DecisionRecord, ...]
+) -> tuple[ReplacementProjection, ...]:
+    if not any(e.event_type == _RESURGENCE_SPENT_EVENT for e in events):
+        return ()
+    return tuple(
+        pair[1]
+        for pair in _entries(
+            state=state,
+            event_records=events,
+            decision_records=decisions,
+            event_index_by_id={e.event_id: i for i, e in enumerate(events)},
+        )
+    )
+
+
 def validated_primary_reserve_entry_occurrences(
     *,
     state: GameState,
@@ -67,6 +148,24 @@ def validated_primary_reserve_entry_occurrences(
     decision_records: tuple[DecisionRecord, ...],
     event_index_by_id: dict[str, int],
 ) -> tuple[PrimaryReserveEntryLifecycleOccurrence, ...]:
+    return tuple(
+        pair[0]
+        for pair in _entries(
+            state=state,
+            event_records=event_records,
+            decision_records=decision_records,
+            event_index_by_id=event_index_by_id,
+        )
+    )
+
+
+def _entries(
+    *,
+    state: GameState,
+    event_records: tuple[EventRecord, ...],
+    decision_records: tuple[DecisionRecord, ...],
+    event_index_by_id: dict[str, int],
+) -> tuple[tuple[PrimaryReserveEntryLifecycleOccurrence, ReplacementProjection], ...]:
     """Authenticate Cult Ambush reserve entries against their accepted spend chain."""
     from warhammer40k_core.engine.game_state import GameState
 
@@ -84,7 +183,8 @@ def validated_primary_reserve_entry_occurrences(
         if result_id in decisions_by_result_id:
             raise GameLifecycleError("Cult Ambush decision result identity is duplicated.")
         decisions_by_result_id[result_id] = recorded_decision
-    occurrences: list[PrimaryReserveEntryLifecycleOccurrence] = []
+    occurrences: list[tuple[PrimaryReserveEntryLifecycleOccurrence, ReplacementProjection]] = []
+    consumed: set[str] = set()
     replacement_ids: set[str] = set()
     for spent_event in event_records:
         if spent_event.event_type != _RESURGENCE_SPENT_EVENT:
@@ -133,6 +233,12 @@ def validated_primary_reserve_entry_occurrences(
         )
         if return_candidate is None:
             raise GameLifecycleError("Cult Ambush destroyed-unit authority drift.")
+        original = return_candidate.unit
+        if original.unit_instance_id in consumed or payload.get(
+            "resurgence_cost"
+        ) != resurgence_cost(unit=original, starting_strength=return_candidate.starting_strength):
+            raise GameLifecycleError("Cult Ambush destruction spent twice or cost drifted.")
+        consumed.add(original.unit_instance_id)
         expected_source_rule_ids = tuple(
             sorted((SOURCE_RULE_ID, *return_candidate.source_rule_ids))
         )
@@ -168,11 +274,21 @@ def validated_primary_reserve_entry_occurrences(
             current_resurgence_points=current_resurgence_points,
         )
         occurrences.append(
-            PrimaryReserveEntryLifecycleOccurrence(
-                event_order=event_index_by_id[spent_event.event_id],
-                historical_unit_instance_id=replacement_unit_id,
-                reserve_entry_state=reserve_entry_evidence_payload(reserve_state),
-                creates_unit=True,
+            (
+                PrimaryReserveEntryLifecycleOccurrence(
+                    event_order=event_index_by_id[spent_event.event_id],
+                    historical_unit_instance_id=replacement_unit_id,
+                    reserve_entry_state=reserve_entry_evidence_payload(reserve_state),
+                    creates_unit=True,
+                ),
+                ReplacementProjection(
+                    event_index_by_id[spent_event.event_id],
+                    player_id,
+                    SOURCE_RULE_ID,
+                    original.unit_instance_id,
+                    REPLACEMENT_TAG,
+                    replacement_unit_id,
+                ),
             )
         )
     return tuple(occurrences)

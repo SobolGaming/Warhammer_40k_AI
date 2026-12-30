@@ -20,7 +20,9 @@ from warhammer40k_core.engine import command_bodyguard_revival as revival
 from warhammer40k_core.engine.battlefield_state import ModelPlacement
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
+from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.healing import healing_effect_from_request
+from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.stratagems import stratagem_decline_payload
 from warhammer40k_core.geometry.pose import Pose
@@ -229,6 +231,34 @@ def test_return_bodyguards(seed: str, casualties: int, die: int, returns: int) -
             payload=revival_proposal(proposal, pose, pose.pose),
         )
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.message
+        if seed == "01" and i == 0:
+            saved = s.lifecycle.to_payload()
+            assert GameLifecycle.from_payload(saved).to_payload() == saved
+            altered = s.lifecycle.to_payload()
+            alternate = next(
+                option
+                for option in r.options
+                if payload_object(option.payload)["model_instance_id"] != model
+            )
+            other = DecisionResult.for_request(
+                request=r, result_id="model-0", selected_option_id=alternate.option_id
+            )
+            decisions = altered["decisions"]
+            (original,) = [
+                rec for rec in decisions["records"] if rec["result"]["result_id"] == "model-0"
+            ]
+            (event,) = [
+                e
+                for e in decisions["event_log"]
+                if e["event_type"] == "decision_recorded" and e["payload"] == original
+            ]
+            original["result"] = other.to_payload()
+            event["payload"] = validate_json_value(original)
+            with pytest.raises(
+                GameLifecycleError, match="Healing restoration selected a different model"
+            ):
+                GameLifecycle.from_payload(altered)
+            assert s.lifecycle.to_payload() == saved
         returned.add(model)
         assert _removed(s) == before - returned
         assert _rolls(s) == [d6]

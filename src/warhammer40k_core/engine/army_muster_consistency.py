@@ -123,7 +123,9 @@ def validate_mustered_army_consistency(
             for record in starting_strength_records_for_army(army)
         ):
             raise GameLifecycleError("Starting Strength muster identity drift.")
-    if state.stratagem_use_records:
+    if state.stratagem_use_records or sum(len(a.units) for a in state_armies) > sum(
+        len(a.units) for a in split_armies
+    ):
         from warhammer40k_core.engine.replacement_integrity import authenticated_replacement_armies
 
         split_armies = authenticated_replacement_armies(

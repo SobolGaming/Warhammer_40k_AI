@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:dbd0f23dca776c85835e92f9789147f795f5fe9c1684a3cebdf2da7088c1debf",
-  "fingerprint": "dbd0f23dca776c85835e92f9789147f795f5fe9c1684a3cebdf2da7088c1debf",
-  "resource_count": 3636,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fd8b9a83929b0875d919f4760b7f35a7881ac177b2dfe8efae4b0abf2ca3767e",
+  "fingerprint": "fd8b9a83929b0875d919f4760b7f35a7881ac177b2dfe8efae4b0abf2ca3767e",
+  "resource_count": 3638,
   "resources": [
     {
       "byte_length": 113,
@@ -1065,9 +1065,9 @@
       "sha256": "5412cbd757ce434631edee478c52b859782aa1e0773284dc874eaef821a64efa"
     },
     {
-      "byte_length": 20615,
+      "byte_length": 20714,
       "path": "warhammer40k_core/engine/army_muster_consistency.py",
-      "sha256": "bced0f2ea0cb54f91c43875a47f257ba15b3872bf8324df5869009c07dd9e938"
+      "sha256": "2e23ccfa14762edb41aeb1965bef118fc0490c427c683601468ce9acdc12e84a"
     },
     {
       "byte_length": 126781,
@@ -1420,9 +1420,9 @@
       "sha256": "dcc13a88581c80f1c24165ae380461185840173d26700faad3ebc3f2fa1967a6"
     },
     {
-      "byte_length": 24020,
+      "byte_length": 24465,
       "path": "warhammer40k_core/engine/battle_shock_historical_authority.py",
-      "sha256": "aa5b2e3bfef405b6144b0427dd3e3b29aafe7786ca37a943a761fad0937cfdfb"
+      "sha256": "c85da4d0e06175a011e56ed17d6b3759d255161995a51d1841e80b32978265d7"
     },
     {
       "byte_length": 43407,
@@ -2545,9 +2545,9 @@
       "sha256": "fc70d972b5fe67c9ed765aa852f804937590da91cfd7bdc209771bd9586fc88c"
     },
     {
-      "byte_length": 60801,
+      "byte_length": 60643,
       "path": "warhammer40k_core/engine/cult_ambush.py",
-      "sha256": "28dc2465e5f262e1fd5d52f9dce5e228b87cd53b0164cc3150dc8f16f632ff23"
+      "sha256": "35da6ffa6472c28ae947cc69de6294debd5ebaeae066189a3e033e951da2a6bd"
     },
     {
       "byte_length": 6165,
@@ -2565,14 +2565,14 @@
       "sha256": "751ba09022f8b33496b808968d180eb216fecf06ef437985bae0184c3639a73c"
     },
     {
-      "byte_length": 24361,
+      "byte_length": 28896,
       "path": "warhammer40k_core/engine/cult_ambush_reserve_entry_integrity.py",
-      "sha256": "7a8dd62222ed992c5a967433f9ffc610fe644cbc175f6727d062304476ed7fd6"
+      "sha256": "7f94ae4112624b77ea054a6d8716b67bf133dab547fbf50f2679e3bf4563e47f"
     },
     {
-      "byte_length": 5408,
+      "byte_length": 7481,
       "path": "warhammer40k_core/engine/cult_ambush_resurgence.py",
-      "sha256": "47c836723b77ec6f48197b7bc28a060373162a06c1612554c40c82cd720c70f5"
+      "sha256": "32154be6ef76977f0c2c1636c1150db43759376f39b1a1f9784ae70ed6f4a423"
     },
     {
       "byte_length": 4229,
@@ -7490,9 +7490,9 @@
       "sha256": "cbbd9a05f69ef845a85d48cb4a63ceb8fbed5da4ee632389fa4e42a1ea55bd73"
     },
     {
-      "byte_length": 895,
+      "byte_length": 2809,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/genestealer_cults/detachments/host_of_ascension/stratagems.py",
-      "sha256": "c03e4987aa44cb58d399831e77e4dfb38056fc46ace4b5d39e91aa992a958d7c"
+      "sha256": "9233acbc630146c51fa434579dcfd0961e16a9c4c114ec8d801083d9d85c5dff"
     },
     {
       "byte_length": 172,
@@ -11260,14 +11260,14 @@
       "sha256": "2d7ac06fbbf4f3f68b468838d8b09cdcede45e1bf2aaf55b6dcc232633a20a9d"
     },
     {
-      "byte_length": 26069,
+      "byte_length": 26712,
       "path": "warhammer40k_core/engine/fit_witness_v1.json",
-      "sha256": "9995e0d7d3581bfdad4d5c0aaa5cdb2004954d82c2b872af4c1441695ad32ae2"
+      "sha256": "86ddb61643372d837c55972bc2068c4f460e65f3d56d33e8c4aac31131bc02a1"
     },
     {
-      "byte_length": 14316,
+      "byte_length": 15304,
       "path": "warhammer40k_core/engine/fitted_geometry.py",
-      "sha256": "58c85683accb5a38a9f0723b0f4ff22538cc3bf4ced331650dc4361b07a6244f"
+      "sha256": "db2c6abdb6f27738aec7c3c4ae3c32793d391f8249bacb745f2fe8fc15edff7d"
     },
     {
       "byte_length": 7489,
@@ -11550,6 +11550,11 @@
       "sha256": "4122c8c71d8ae072847528e9a296349cf70bf96ef7883a7b79bf9414b141d2ed"
     },
     {
+      "byte_length": 6714,
+      "path": "warhammer40k_core/engine/healing_completion_history.py",
+      "sha256": "6ac2ab1fff73b7431f8299d74bda6c488ad8892625d30719496eb83edd450474"
+    },
+    {
       "byte_length": 5271,
       "path": "warhammer40k_core/engine/healing_decision_dispatch.py",
       "sha256": "83f4708a82120fd3796b37ce7476e8987a21ff788170aa10a487b1bb3aeb9f73"
@@ -11568,6 +11573,11 @@
       "byte_length": 5186,
       "path": "warhammer40k_core/engine/healing_off_battlefield_history.py",
       "sha256": "d1469a9e2efdbba8acca4ccbd60a618d2de196a11968403085704ed7438dca3a"
+    },
+    {
+      "byte_length": 2832,
+      "path": "warhammer40k_core/engine/healing_placement_history.py",
+      "sha256": "70a793eb9231ac6b4134ddfda0a1868a48d789a0b943e8a5c5f5037068c9c98a"
     },
     {
       "byte_length": 26040,
@@ -11705,9 +11715,9 @@
       "sha256": "5e043fa877e8c46214f61e5193cc9e23d5ed7dcac6d1b3cd7b97d24a8b1d1d15"
     },
     {
-      "byte_length": 4464,
+      "byte_length": 4693,
       "path": "warhammer40k_core/engine/lifecycle_history_origins.py",
-      "sha256": "6efa8f31a58abe7ac964be0efe4088cf8d5bb6bec9c311a8a706a472d17e5d6e"
+      "sha256": "cc56b3e90fe60cd9695c8e8c29d3711498f305cc145774566058bacb98fbc6c8"
     },
     {
       "byte_length": 8128,
@@ -12350,9 +12360,9 @@
       "sha256": "17c626c1c4b0c00ed791353f7e5cb7ece7497768b7d650b6aa558ea5a45b0f75"
     },
     {
-      "byte_length": 12960,
+      "byte_length": 14435,
       "path": "warhammer40k_core/engine/objective_control_replacement_history.py",
-      "sha256": "5dbadd75b74ac41103f70cee1fb8ca379972bcc1942c62065505dae7035c6b56"
+      "sha256": "e78315277ed382637fd748f423c4449ce978008f4bf910a94f64139fadd250c8"
     },
     {
       "byte_length": 4522,
@@ -13375,14 +13385,14 @@
       "sha256": "f0ceda89353402a528d599cc27442f54695d9dc2ffd7a08e23532828cbcb860d"
     },
     {
-      "byte_length": 8625,
+      "byte_length": 10294,
       "path": "warhammer40k_core/engine/replacement_integrity.py",
-      "sha256": "acefce573554af9d1eb631ecd9504635c12dd3a87d713e1ed89dc6cac2a8da19"
+      "sha256": "f97679484a76ca35f0f98515b7b24e9ca6aefcc190ac0ad8acd5ea6df1a661fa"
     },
     {
-      "byte_length": 5431,
+      "byte_length": 5635,
       "path": "warhammer40k_core/engine/replacement_units.py",
-      "sha256": "09a357ae33b1472a03376ee0b71be01ec38d39cfd15ca31432bfdf0e50332902"
+      "sha256": "3167d4840323976aa93c3b3acf5087f32b1747872fced9c3a7c8632a78aeb764"
     },
     {
       "byte_length": 56839,
@@ -14615,9 +14625,9 @@
       "sha256": "46edcd85f5a5c318550a56b3910a09a121d68799bdf4156e315ac27005d1d4a4"
     },
     {
-      "byte_length": 64293,
+      "byte_length": 64989,
       "path": "warhammer40k_core/engine/unit_destroyed_hooks.py",
-      "sha256": "ed7c6192fbe846761541c929abaf0ce2dd735d5b2fbabc729eebbf15a7980482"
+      "sha256": "beeaff445d0592e4c5e5d64a831e8cc151946091aea6d8bb7ae3fd50738372b5"
     },
     {
       "byte_length": 3848,
