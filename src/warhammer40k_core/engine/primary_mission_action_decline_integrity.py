@@ -415,6 +415,7 @@ def apply_mission_action_opportunity_decline_mutation(
 
 def validate_mission_action_opportunity_decline_integrity(
     *,
+    cleanup_pending: bool = False,
     state: GameState,
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
@@ -492,6 +493,7 @@ def validate_mission_action_opportunity_decline_integrity(
             result_id=decision.result.result_id,
         )
         _validate_evidence_at_request(
+            cleanup_pending=cleanup_pending,
             state=state,
             evidence=evidence,
             request=decision.request,
@@ -706,6 +708,7 @@ def _validate_evidence_context(
 
 def _validate_evidence_at_request(
     *,
+    cleanup_pending: bool,
     state: GameState,
     evidence: MissionActionOpportunityDeclineEvidence,
     request: DecisionRequest,
@@ -749,6 +752,7 @@ def _validate_evidence_at_request(
         raise GameLifecycleError("Mission Action decline request inventory drifted.")
 
     checkpoint = validate_primary_mission_action_request_checkpoint(
+        cleanup_pending=cleanup_pending,
         state=state,
         event_records=event_records,
         decision_records=decision_records,

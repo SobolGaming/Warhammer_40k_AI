@@ -162,17 +162,31 @@ def step_healing_scope(
 ) -> JsonValue:
     """A selected heal consumes the same rolled amount and cannot turn into a return."""
     ids = alternative_heal_model_ids(context)
-    if not ids or not steps:
+    if not steps:
         return context
-    first = steps[0]
-    if first.step_kind != heal_kind:
-        if any(step.step_kind == heal_kind for step in steps):
-            raise GameLifecycleError("Healing cannot follow a model return.")
-        return context
-    if first.model_instance_id not in ids or any(
-        step.step_kind != no_effect
-        and (step.step_kind != heal_kind or step.model_instance_id != first.model_instance_id)
-        for step in steps
+    if ids:
+        first = steps[0]
+        if first.step_kind != heal_kind:
+            if any(step.step_kind == heal_kind for step in steps):
+                raise GameLifecycleError("Healing cannot follow a model return.")
+            return context
+        if first.model_instance_id not in ids:
+            raise GameLifecycleError("Single-model healing choice drifted.")
+        context = {"healing_model_instance_id": first.model_instance_id}
+    elif not (
+        healing_source_context_bool(context, "single_model_heal")
+        or healing_model_instance_id(context) is not None
     ):
-        raise GameLifecycleError("Single-model healing choice drifted.")
-    return {"healing_model_instance_id": first.model_instance_id}
+        return context
+
+    # Match live candidate selection. Excess points are lost, never reassigned.
+    locked = _locked_healing_model_id(
+        source_context=context, resolved_steps=steps, heal_wound_step_kind=heal_kind
+    )
+    exhausted = False
+    for step in steps:
+        if step.step_kind == no_effect:
+            exhausted = True
+        elif exhausted or step.step_kind != heal_kind or step.model_instance_id != locked:
+            raise GameLifecycleError("Single-model healing choice drifted.")
+    return context

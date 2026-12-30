@@ -5,7 +5,10 @@ from functools import cache
 from warhammer40k_core.core.datasheet import CatalogAbilitySourceKind
 from warhammer40k_core.engine.catalog_descriptor_consumption import (
     CatalogDescriptorConsumptionRecord,
+    ReviewedDamageBinding,
     ReviewedDescriptorBinding,
+    ReviewedHookBinding,
+    ReviewedWeaponBinding,
 )
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
     army_rule,
@@ -18,22 +21,75 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons
     shooting_disruption,
     sorcerous_syphon,
     sullen_malevolence,
+    swallow_energy,
     terrain_shadow,
     tormentbringer,
 )
 
 SHADOW_OF_CHAOS_CATALOG_ABILITY_ID = "000008433"
+_DISRUPTION_DIGESTS = {
+    shooting_disruption.FASCINATION: (
+        "5f6184274415de510e0e61d620d76eade777a6c22e61a7b10b21b3cbc82c8be5"
+    ),
+    shooting_disruption.MISCHIEF: (
+        "c642061789d6aa5e7d5aea637f44903b246f67fcbe30212ac75ff353311a18f0"
+    ),
+}
 
 
 @cache
 def _reviewed_bindings() -> tuple[CatalogDescriptorConsumptionRecord, ...]:
     from .july_2026_updates import altered_reality_binding
 
-    # SHA-256 of each complete stock descriptor in daemons-reviewed-profiles.json,
+    (friendly,) = tormentbringer.runtime_contribution().weapon_profile_modifier_bindings
+    (hostile,) = discordant_disruption.runtime_contribution().weapon_profile_modifier_bindings
+    # SHA-256 of complete stock descriptors from daemons-reviewed-profiles.json
+    # and tormentbringer_2026_12/solo-v1008.json,
     # encoded with sorted keys, compact separators and literal UTF-8 characters.
     seed = "000001466:seed-the-garden-of-nurgle"
     reality = "000001464:altered-reality"
     return (
+        CatalogDescriptorConsumptionRecord(
+            ability_id=tormentbringer.ABILITY,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.aura.weapon_keyword_grant",),
+            runtime_consumer_ids=(tormentbringer.SOURCE,),
+            reviewed=ReviewedWeaponBinding(
+                datasheet_id=tormentbringer.DATASHEET,
+                descriptor_sha256="70420b3401eadac87952d424b5e13ffd028b044764fc1786500a799cd6f7c48e",
+                source_id=tormentbringer.SOURCE,
+                binding=friendly,
+            ),
+        ),
+        CatalogDescriptorConsumptionRecord(
+            ability_id=discordant_disruption.ABILITY,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.aura.weapon_keyword_grant",),
+            runtime_consumer_ids=(discordant_disruption.SOURCE,),
+            reviewed=ReviewedWeaponBinding(
+                datasheet_id=discordant_disruption.DATASHEET,
+                descriptor_sha256="5823f3b864da651b9f8f06700542c70a5189df660916102bff7cf2427397b759",
+                source_id=discordant_disruption.SOURCE,
+                binding=hostile,
+            ),
+        ),
+        CatalogDescriptorConsumptionRecord(
+            ability_id=swallow_energy.ABILITY,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            semantic_categories=("datasheet.leading.conditional_feel_no_pain",),
+            runtime_consumer_ids=(swallow_energy.ABILITY,),
+            reviewed=ReviewedDamageBinding(
+                datasheet_id=swallow_energy.DATASHEET,
+                descriptor_sha256="6ccf6c94c2e666994f22fafa3261dbbc3d317248bebf7a37155ef3a309d52ad7",
+                source_id=swallow_energy.SOURCE,
+                source_package_id=(
+                    "data-package:core-v2-reviewed-app-mirror:"
+                    "reviewed-december-v1008-closed-faction-observations:"
+                    "app-data-1008-observed-2026-12-13"
+                ),
+                provider=swallow_energy.feel_no_pain_source,
+            ),
+        ),
         CatalogDescriptorConsumptionRecord(
             ability_id=sullen_malevolence.ABILITY,
             source_kind=CatalogAbilitySourceKind.DATASHEET,
@@ -93,12 +149,28 @@ def descriptor_consumption_records() -> tuple[CatalogDescriptorConsumptionRecord
             source_kind=CatalogAbilitySourceKind.DATASHEET,
             semantic_categories=("datasheet.selected_to_fight.mortal_wounds",),
             runtime_consumer_ids=(model_sacrifice.HOOK,),
+            reviewed=ReviewedHookBinding(
+                datasheet_id=model_sacrifice.SHEET,
+                descriptor_sha256="154d603ab45c3fa058304c50a9c5f3a60b798c4d07ff0a333645a494bc86d537",
+                source_id=model_sacrifice.SOURCE,
+                binding=model_sacrifice.binding,
+                continuation=model_sacrifice.continuation,
+                hit_modifier=None,
+            ),
         ),
         CatalogDescriptorConsumptionRecord(
             ability_id=sorcerous_syphon.BARRAGES_ABILITY,
             source_kind=CatalogAbilitySourceKind.DATASHEET,
             semantic_categories=("datasheet.movement_phase_end.mortal_wounds",),
             runtime_consumer_ids=("movement_area_damage:" + sorcerous_syphon.BARRAGES_SOURCE,),
+            reviewed=ReviewedHookBinding(
+                datasheet_id=sorcerous_syphon.DATASHEET,
+                descriptor_sha256="460a7b629a3d37ca8020c2cd0386fb5870a2d8bf527ad0928ee2da4c07904d79",
+                source_id=sorcerous_syphon.BARRAGES_SOURCE,
+                binding=sorcerous_syphon.barrages_binding,
+                continuation=sorcerous_syphon.barrages_continuation,
+                hit_modifier=None,
+            ),
         ),
         CatalogDescriptorConsumptionRecord(
             ability_id=formless_horror.ABILITY,
@@ -112,6 +184,14 @@ def descriptor_consumption_records() -> tuple[CatalogDescriptorConsumptionRecord
                 source_kind=CatalogAbilitySourceKind.DATASHEET,
                 semantic_categories=("datasheet.shooting_start.selected_enemy",),
                 runtime_consumer_ids=(p.hook,),
+                reviewed=ReviewedHookBinding(
+                    datasheet_id=p.sheet,
+                    descriptor_sha256=_DISRUPTION_DIGESTS[p],
+                    source_id=p.source,
+                    binding=p.binding,
+                    hit_modifier=p.modifier,
+                    continuation=shooting_disruption.continuation if p.psyker_backlash else None,
+                ),
             )
             for p in shooting_disruption.PROFILES
         ),
@@ -126,18 +206,6 @@ def descriptor_consumption_records() -> tuple[CatalogDescriptorConsumptionRecord
             source_kind=CatalogAbilitySourceKind.DATASHEET,
             semantic_categories=("datasheet.leading.command_bodyguard_revival",),
             runtime_consumer_ids=(harmonic_alignment.ABILITY,),
-        ),
-        CatalogDescriptorConsumptionRecord(
-            ability_id=tormentbringer.ABILITY,
-            source_kind=CatalogAbilitySourceKind.DATASHEET,
-            semantic_categories=("datasheet.aura.weapon_keyword_grant",),
-            runtime_consumer_ids=(tormentbringer.SOURCE,),
-        ),
-        CatalogDescriptorConsumptionRecord(
-            ability_id=discordant_disruption.ABILITY,
-            source_kind=CatalogAbilitySourceKind.DATASHEET,
-            semantic_categories=("datasheet.aura.weapon_keyword_grant",),
-            runtime_consumer_ids=(discordant_disruption.SOURCE,),
         ),
         CatalogDescriptorConsumptionRecord(
             ability_id=epidemius.ABILITY,

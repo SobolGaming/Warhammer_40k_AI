@@ -150,6 +150,13 @@ def _catalog_sources(
     return tuple(grants)
 
 
+@cache
+def datasheet_damage_providers() -> tuple[tuple[str, Provider], ...]:
+    from .warhammer_40000_11th.chaos_daemons import swallow_energy
+
+    return ((swallow_energy.SOURCE, swallow_energy.feel_no_pain_source),)
+
+
 def feel_no_pain_sources_for_damage(
     *, state: GameState, model_instance_id: str
 ) -> tuple[FeelNoPainSource, ...]:
@@ -157,7 +164,6 @@ def feel_no_pain_sources_for_damage(
     native = state.feel_no_pain_sources_for_model(model_instance_id=model_instance_id)
     if state.battlefield_state is None:
         return native
-    from .warhammer_40000_11th.chaos_daemons import swallow_energy
 
     providers = _providers()
     model_providers = _model_providers()
@@ -209,8 +215,11 @@ def feel_no_pain_sources_for_damage(
         for source in _catalog_sources(state, unit, model_instance_id, army.source_package_id)
         if source not in native and source not in by_model
     )
-    swallow = swallow_energy.feel_no_pain_source(state, unit)
-    additional = () if swallow is None else (swallow,)
+    additional = tuple(
+        grant
+        for _, resolve in datasheet_damage_providers()
+        if (grant := resolve(state, unit)) is not None
+    )
     return validate_unique_sorted_exact_type_tuple(
         (*native, *catalog, *dynamic, *by_model, *additional),
         item_type=FeelNoPainSource,

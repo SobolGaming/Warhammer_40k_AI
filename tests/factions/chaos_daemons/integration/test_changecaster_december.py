@@ -753,7 +753,7 @@ def _assert_manifestation_alternatives(
                     event["payload"] = validate_json_value(record)
             with pytest.raises(
                 GameLifecycleError,
-                match=r"Daemonic Manifestation (initial request|revival selection) drifted",
+                match=r"^Recorded healing options differ from the issued inventory\.$",
             ):
                 GameLifecycle.from_payload(altered)
             for place in (herald_slot, slot):

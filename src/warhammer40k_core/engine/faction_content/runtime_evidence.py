@@ -31,6 +31,10 @@ from warhammer40k_core.engine.catalog_datasheet_rule_support import (
     CATALOG_IR_MUSTERING_SELECTION_CONSUMER_ID,
 )
 from warhammer40k_core.engine.catalog_descriptor_consumption import (
+    ReviewedDamageBinding,
+    ReviewedDescriptorBinding,
+    ReviewedHookBinding,
+    ReviewedWeaponBinding,
     catalog_descriptor_registered_runtime_consumer_ids,
     reviewed_descriptor_consumers,
 )
@@ -68,6 +72,7 @@ class RuntimeEvidenceProvider(StrEnum):
     BATTLE_FORMATION_HOOK = "battle_formation_hook_ids"
     START_BATTLE_HOOK = "start_battle_hook_ids"
     BATTLE_ROUND_START_HOOK = "battle_round_start_hook_ids"
+    DATASHEET_FEEL_NO_PAIN = "datasheet_feel_no_pain"
     DATASHEET_DICE_OVERRIDE = "datasheet_dice_override"
     TURN_END_HOOK = "turn_end_hook_ids"
     COMMAND_PHASE_START_HOOK = "command_phase_start_hook_ids"
@@ -124,6 +129,7 @@ _RUNTIME_EVIDENCE_SUMMARY_PROVIDERS: Final = tuple(
     for provider in RuntimeEvidenceProvider
     if provider
     not in {
+        RuntimeEvidenceProvider.DATASHEET_FEEL_NO_PAIN,
         RuntimeEvidenceProvider.DATASHEET_DICE_OVERRIDE,
         RuntimeEvidenceProvider.ENHANCEMENT_EFFECT_BINDING,
         RuntimeEvidenceProvider.EVENT_SUBSCRIPTION,
@@ -230,10 +236,101 @@ def _selected_descriptor_evidence(
         *modifiers.all_unit_characteristic_bindings(),
         *modifiers.all_wound_roll_bindings(),
     )
+    # A hook ID survives changes to the model predicate, roll or history validator.
+    # Require the complete typed binding from its actual phase registry.
+    hook_groups = (
+        (
+            RuntimeEvidenceProvider.FIGHT_UNIT_SELECTED_GRANT_HOOK,
+            bundle.fight_unit_selected_grant_hook_registry.all_bindings(),
+        ),
+        (
+            RuntimeEvidenceProvider.SHOOTING_PHASE_START_HOOK,
+            bundle.shooting_phase_start_hook_registry.all_bindings(),
+        ),
+        (RuntimeEvidenceProvider.TURN_END_HOOK, bundle.turn_end_hook_registry.all_bindings()),
+    )
     for descriptor in reviewed_descriptor_consumers():
         reviewed = descriptor.reviewed
+        if isinstance(reviewed, ReviewedWeaponBinding):
+            weapon = reviewed.binding
+            if (
+                descriptor.runtime_consumer_ids != (weapon.modifier_id,)
+                or weapon.source_id != reviewed.source_id
+            ):
+                raise GameLifecycleError("Reviewed weapon modifier differs from its owner.")
+            if (
+                reviewed.datasheet_id in bundle.activation.selected_datasheet_ids
+                and weapon in modifiers.all_weapon_profile_bindings()
+            ):
+                records.add(
+                    ActiveRuntimeEvidenceRecord(
+                        evidence_id=weapon.modifier_id,
+                        provider=RuntimeEvidenceProvider.WEAPON_PROFILE_MODIFIER,
+                        owner_content_id=reviewed.datasheet_id,
+                        source_id=reviewed.source_id,
+                    )
+                )
+            continue
+        if isinstance(reviewed, ReviewedHookBinding):
+            (consumer_id,) = descriptor.runtime_consumer_ids
+            installed = [
+                (kind, hook)
+                for kind, hooks_for_phase in hook_groups
+                for hook in hooks_for_phase
+                if hook.hook_id == consumer_id
+            ]
+            if len(installed) != 1:
+                continue
+            kind, hook = installed[0]
+            if reviewed.hit_modifier is not None:
+                penalty = reviewed.hit_modifier()
+                if penalty.source_id != reviewed.source_id:
+                    raise GameLifecycleError("Hit modifier source differs from its owner.")
+                if penalty not in modifiers.all_hit_roll_bindings():
+                    continue
+            if reviewed.continuation is not None:
+                # A phase trigger alone cannot finish interrupted mortal damage.
+                continuation = reviewed.continuation()
+                if continuation.source_id != reviewed.source_id:
+                    raise GameLifecycleError("Damage continuation source differs from its owner.")
+                if (
+                    continuation
+                    not in bundle.mortal_wound_feel_no_pain_hook_registry.all_bindings()
+                ):
+                    continue
+            if hook.source_id == reviewed.source_id and hook == reviewed.binding():
+                records.add(
+                    ActiveRuntimeEvidenceRecord(
+                        evidence_id=consumer_id,
+                        provider=kind,
+                        owner_content_id=reviewed.datasheet_id,
+                        source_id=reviewed.source_id,
+                    )
+                )
+            continue
         if reviewed is None or descriptor.runtime_consumer_ids != (descriptor.ability_id,):
             raise GameLifecycleError("Reviewed descriptor requires one qualified consumer.")
+        if isinstance(reviewed, ReviewedDamageBinding):
+            from .feel_no_pain_sources import datasheet_damage_providers
+
+            # Installation and conditional application are separate. Only the
+            # damage resolver decides whether the bearer is currently leading.
+            if (
+                reviewed.datasheet_id in bundle.activation.selected_datasheet_ids
+                and reviewed.source_package_id in bundle.activation.source_package_ids
+                and (reviewed.source_id, reviewed.provider) in datasheet_damage_providers()
+            ):
+                records.add(
+                    ActiveRuntimeEvidenceRecord(
+                        evidence_id=descriptor.ability_id,
+                        provider=RuntimeEvidenceProvider.DATASHEET_FEEL_NO_PAIN,
+                        owner_content_id=reviewed.datasheet_id,
+                        source_id=reviewed.source_id,
+                    )
+                )
+            continue
+        if not isinstance(reviewed, ReviewedDescriptorBinding):
+            raise GameLifecycleError("Reviewed descriptor requires a runtime binding.")
         if (
             not any(item.source_id == reviewed.source_id for item in active_modifiers)
             and not any(
@@ -311,7 +408,9 @@ def active_runtime_evidence_inventory(
     records: set[ActiveRuntimeEvidenceRecord] = set()
     active_handler_ids: set[str] = set()
     # A reviewed modifier's public ID alone cannot prove which handler was installed.
-    reviewed_ids = {record.ability_id for record in reviewed_descriptor_consumers()}
+    reviewed_ids = {
+        cid for record in reviewed_descriptor_consumers() for cid in record.runtime_consumer_ids
+    }
     for provider in _RUNTIME_EVIDENCE_SUMMARY_PROVIDERS:
         values = payload[provider.value]
         if not isinstance(values, list) or any(type(value) is not str for value in values):

@@ -14,25 +14,26 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.enhancement_dice_overrides import EnhancementDiceOverrideBinding
+    from warhammer40k_core.engine.faction_content.feel_no_pain_sources import Provider
+    from warhammer40k_core.engine.fight_unit_selected_hooks import FightUnitSelectedGrantBinding
+    from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
+        MortalWoundFeelNoPainContinuationHookBinding,
+    )
     from warhammer40k_core.engine.runtime_modifiers import (
+        HitRollModifierBinding,
         UnitCharacteristicModifierBinding,
+        WeaponProfileModifierBinding,
         WoundRollModifierBinding,
     )
+    from warhammer40k_core.engine.shooting_phase_start_hooks import ShootingPhaseStartHookBinding
     from warhammer40k_core.engine.turn_end_hooks import TurnEndHookBinding
 
 
 @dataclass(frozen=True, slots=True)
-class ReviewedDescriptorBinding:
+class DescriptorPin:
     datasheet_id: str
     descriptor_sha256: str
     source_id: str
-    binding: Callable[
-        [],
-        TurnEndHookBinding
-        | EnhancementDiceOverrideBinding
-        | UnitCharacteristicModifierBinding
-        | WoundRollModifierBinding,
-    ]
 
     def matches(self, descriptor: DatasheetAbilityDescriptor) -> bool:
         encoded = json.dumps(
@@ -45,12 +46,43 @@ class ReviewedDescriptorBinding:
 
 
 @dataclass(frozen=True, slots=True)
+class ReviewedHookBinding(DescriptorPin):
+    binding: Callable[
+        [], FightUnitSelectedGrantBinding | ShootingPhaseStartHookBinding | TurnEndHookBinding
+    ]
+    continuation: Callable[[], MortalWoundFeelNoPainContinuationHookBinding] | None
+    hit_modifier: Callable[[], HitRollModifierBinding] | None
+
+
+@dataclass(frozen=True, slots=True)
+class ReviewedWeaponBinding(DescriptorPin):
+    binding: WeaponProfileModifierBinding
+
+
+@dataclass(frozen=True, slots=True)
+class ReviewedDamageBinding(DescriptorPin):
+    source_package_id: str
+    provider: Provider
+
+
+@dataclass(frozen=True, slots=True)
+class ReviewedDescriptorBinding(DescriptorPin):
+    binding: Callable[
+        [],
+        TurnEndHookBinding
+        | EnhancementDiceOverrideBinding
+        | UnitCharacteristicModifierBinding
+        | WoundRollModifierBinding,
+    ]
+
+
+@dataclass(frozen=True, slots=True)
 class CatalogDescriptorConsumptionRecord:
     ability_id: str
     source_kind: CatalogAbilitySourceKind
     semantic_categories: tuple[str, ...]
     runtime_consumer_ids: tuple[str, ...]
-    reviewed: ReviewedDescriptorBinding | None = None
+    reviewed: DescriptorPin | None = None
 
     def __post_init__(self) -> None:
         if type(self.ability_id) is not str or not self.ability_id.strip():
@@ -95,7 +127,19 @@ def catalog_descriptor_consumption_for(
 
 
 def reviewed_descriptor_consumers() -> tuple[CatalogDescriptorConsumptionRecord, ...]:
-    return tuple(record for record in _default_records() if record.reviewed is not None)
+    return tuple(
+        record
+        for record in _default_records()
+        if isinstance(
+            record.reviewed,
+            (
+                ReviewedDescriptorBinding,
+                ReviewedDamageBinding,
+                ReviewedHookBinding,
+                ReviewedWeaponBinding,
+            ),
+        )
+    )
 
 
 def catalog_descriptor_registered_runtime_consumer_ids() -> tuple[str, ...]:

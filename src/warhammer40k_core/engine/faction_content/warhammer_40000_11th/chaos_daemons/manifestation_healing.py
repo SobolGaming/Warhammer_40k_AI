@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from warhammer40k_core.core.dice import D3RollResult
 from warhammer40k_core.engine.battle_shock_hooks import BattleShockOutcomeContext
-from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
+from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.healing import (
     HealingEffect,
     resolve_healing_until_blocked,
@@ -24,24 +25,14 @@ def resolve_manifestation_healing(
     source_rule_id: str,
     d3_result: D3RollResult,
 ) -> LifecycleStatus | None:
-    effect = HealingEffect(
-        effect_id=f"{hook_id}:daemonic-manifestation:{context.result.result_id}",
-        target_unit_instance_id=target.unit_instance_id,
-        amount=d3_result.value,
-        opposing_player_id=healing_opposing_player_id(
-            state=context.state, player_id=daemon_player_id
-        ),
-        selection_actor_player_id=daemon_player_id,
+    effect = model_effect(
+        state=context.state,
+        result_id=context.result.result_id,
+        daemon_player_id=daemon_player_id,
+        target_id=target.unit_instance_id,
+        hook_id=hook_id,
         source_rule_id=source_rule_id,
-        source_context={
-            "hook_id": hook_id,
-            "effect_kind": "daemonic_manifestation",
-            "battle_shock_result_id": context.result.result_id,
-            "player_id": daemon_player_id,
-            "unit_instance_id": target.unit_instance_id,
-            "single_model_heal": True,
-            "d3_result": validate_json_value(d3_result.to_payload()),
-        },
+        d3_result=d3_result,
     )
     resolved, pending = resolve_healing_until_blocked(
         state=context.state,
@@ -51,17 +42,14 @@ def resolve_manifestation_healing(
     )
     context.decisions.event_log.append(
         "chaos_daemons_daemonic_manifestation_healing_resolved",
-        {
-            "game_id": context.state.game_id,
-            "battle_round": context.state.battle_round,
-            "phase": context.phase.value,
-            "source_rule_id": source_rule_id,
-            "battle_shock_result_id": context.result.result_id,
-            "player_id": daemon_player_id,
-            "unit_instance_id": target.unit_instance_id,
-            "d3_result": validate_json_value(d3_result.to_payload()),
-            "healing_effect": validate_json_value(resolved.to_payload()),
-        },
+        healing_report(
+            game_id=context.state.game_id,
+            battle_round=context.state.battle_round,
+            phase=context.phase.value,
+            result_id=context.result.result_id,
+            d3_result=d3_result,
+            effect=resolved,
+        ),
     )
     if pending is None:
         return None
@@ -101,3 +89,80 @@ def eligible_destroyed_non_character_model_ids(
 def alternative_healing_context(target: RulesUnitView) -> dict[str, list[str]]:
     wounded = wounded_healing_model_ids(target)
     return {"alternative_heal_model_ids": list(wounded)} if wounded else {}
+
+
+def model_effect(
+    *,
+    state: GameState,
+    result_id: str,
+    daemon_player_id: str,
+    target_id: str,
+    hook_id: str,
+    source_rule_id: str,
+    d3_result: D3RollResult,
+) -> HealingEffect:
+    return HealingEffect(
+        effect_id=f"{hook_id}:daemonic-manifestation:{result_id}",
+        target_unit_instance_id=target_id,
+        amount=d3_result.value,
+        opposing_player_id=healing_opposing_player_id(state=state, player_id=daemon_player_id),
+        selection_actor_player_id=daemon_player_id,
+        source_rule_id=source_rule_id,
+        source_context={
+            "hook_id": hook_id,
+            "effect_kind": "daemonic_manifestation",
+            "battle_shock_result_id": result_id,
+            "player_id": daemon_player_id,
+            "unit_instance_id": target_id,
+            "single_model_heal": True,
+            "d3_result": validate_json_value(d3_result.to_payload()),
+        },
+    )
+
+
+def healing_report(
+    *,
+    game_id: str,
+    battle_round: int,
+    phase: str,
+    result_id: str,
+    d3_result: D3RollResult,
+    effect: HealingEffect,
+) -> dict[str, JsonValue]:
+    return {
+        "game_id": game_id,
+        "battle_round": battle_round,
+        "phase": phase,
+        "source_rule_id": effect.source_rule_id,
+        "battle_shock_result_id": result_id,
+        "player_id": effect.selection_actor_player_id,
+        "unit_instance_id": effect.target_unit_instance_id,
+        "d3_result": validate_json_value(d3_result.to_payload()),
+        "healing_effect": validate_json_value(effect.to_payload()),
+    }
+
+
+def revival_report(
+    *,
+    game_id: str,
+    battle_round: int,
+    phase: str,
+    result_id: str,
+    d3_result: D3RollResult,
+    effect: HealingEffect,
+    destroyed_ids: tuple[str, ...],
+    request_id: str,
+) -> dict[str, JsonValue]:
+    return {
+        **healing_report(
+            game_id=game_id,
+            battle_round=battle_round,
+            phase=phase,
+            result_id=result_id,
+            d3_result=d3_result,
+            effect=effect,
+        ),
+        "rules_unit_instance_id": effect.target_unit_instance_id,
+        "eligible_destroyed_model_ids": list(destroyed_ids),
+        "decision_request_id": request_id,
+    }

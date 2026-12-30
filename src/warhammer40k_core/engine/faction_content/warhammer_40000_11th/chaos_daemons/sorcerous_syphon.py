@@ -8,6 +8,9 @@ from typing import TYPE_CHECKING
 from warhammer40k_core.engine.attack_gathering_wound_rules import WoundGatheringContext
 from warhammer40k_core.engine.catalog_attack_context_rule_runtime import rules_units_within
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
+from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
+    MortalWoundFeelNoPainContinuationHookBinding,
+)
 from warhammer40k_core.engine.movement_end_area_damage import MovementEndAreaDamage
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
@@ -15,6 +18,7 @@ from warhammer40k_core.engine.runtime_modifiers import (
     WoundRollModifierBinding,
     WoundRollModifierContext,
 )
+from warhammer40k_core.engine.turn_end_hooks import TurnEndHookBinding
 from warhammer40k_core.engine.weapon_abilities import is_psychic_weapon_profile
 from warhammer40k_core.rules.ability_damage_source import (
     AbilityDamageClassification,
@@ -84,11 +88,19 @@ def _syphon(context: WoundRollModifierContext | WoundGatheringContext) -> int:
     return 0
 
 
+def barrages_binding() -> TurnEndHookBinding:
+    return _barrages().binding()
+
+
+def barrages_continuation() -> MortalWoundFeelNoPainContinuationHookBinding:
+    return _barrages().continuation()
+
+
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id=SHEET_SOURCE,
-        turn_end_hook_bindings=(_barrages().binding(),),
-        mortal_wound_feel_no_pain_hook_bindings=(_barrages().continuation(),),
+        turn_end_hook_bindings=(barrages_binding(),),
+        mortal_wound_feel_no_pain_hook_bindings=(barrages_continuation(),),
         wound_roll_modifier_bindings=(binding(),),
     )
 

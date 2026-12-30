@@ -1,0 +1,98 @@
+{
+  "base": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "0523bcdb631ea5ca183c5d20e26e2bfa72c98a4843e9599c20313269b6f76ad2",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "logical_cpus": 64,
+      "memory_bytes": 67359375360,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bc642ce8ea354ca8443d2420dd31c6579a468dc329e6ffb9508a831adc3ebeac",
+    "samples": {
+      "attached": [
+        1.1209646509960294,
+        1.125401960016461,
+        1.1229680810065474
+      ],
+      "new-enemy-unit": [
+        0.9202432410093024,
+        0.9241186649887823,
+        0.9297358080220874
+      ],
+      "retained-enemy": [
+        1.0811275669839233,
+        1.1742919920070563,
+        1.0697369480039924
+      ],
+      "same-enemy-unit": [
+        1.017333348019747,
+        1.0592000299948268,
+        1.0215870329993777
+      ],
+      "unengaged-control": [
+        1.0178761210117955,
+        1.0007047090039123,
+        1.0130575929943006
+      ]
+    },
+    "workload_sha256": "8a00ea9692612065aa87738c3892dd99523e9b34a29a1c8afcb7f43e627a0a29"
+  },
+  "base_revision": "f6228ae34a7bbfdcda6772433c688a86b415f1ae",
+  "budget_profile": "current-change-relative-v1",
+  "family": "revival",
+  "head": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "0523bcdb631ea5ca183c5d20e26e2bfa72c98a4843e9599c20313269b6f76ad2",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "logical_cpus": 64,
+      "memory_bytes": 67359375360,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:3238a7579ce06ac1dd5a8195f36fcf3554c519b9c9b2b4cec7775c9628ac9872",
+    "samples": {
+      "attached": [
+        1.1130450379860122,
+        1.1169222700118553,
+        1.1169394370226655
+      ],
+      "new-enemy-unit": [
+        0.9247381069872063,
+        0.9349987439927645,
+        0.9308774020173587
+      ],
+      "retained-enemy": [
+        1.0711464650230482,
+        1.1637450050038751,
+        1.0706592289789114
+      ],
+      "same-enemy-unit": [
+        1.0154353649995755,
+        1.0146808800054714,
+        1.01782666699728
+      ],
+      "unengaged-control": [
+        1.0147021979792044,
+        1.0002776490000542,
+        1.002907777990913
+      ]
+    },
+    "workload_sha256": "8a00ea9692612065aa87738c3892dd99523e9b34a29a1c8afcb7f43e627a0a29"
+  },
+  "head_input_digest": "8d6e208c890ef857c71cf3a93ecdb84f987aea67edee92004ce6c7eeeb17750f",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:3238a7579ce06ac1dd5a8195f36fcf3554c519b9c9b2b4cec7775c9628ac9872",
+  "historical_failures": [],
+  "policy": "rules-engine-performance-v3",
+  "workload_id": "order82-revival-engagement-v1"
+}
