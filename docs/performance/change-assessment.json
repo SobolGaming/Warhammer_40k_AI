@@ -22,21 +22,21 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "5f57e7dac7be59889303ca947b36a26ca03b57f998e2474ddf72b4eb50c8fb20",
+      "after_sha256": "56b46a99e6edaeebda18bda723e6969d4fcb9f72a76cb9b1b668e1e18fa0ab19",
       "before_sha256": "254d85f2a7cdcd2aa84062acc22f1d6b05085857cad336dec2e1f749d510d5b6",
       "owners": {
         "@document": {
-          "after": "5f57e7dac7be59889303ca947b36a26ca03b57f998e2474ddf72b4eb50c8fb20",
+          "after": "56b46a99e6edaeebda18bda723e6969d4fcb9f72a76cb9b1b668e1e18fa0ab19",
           "before": "254d85f2a7cdcd2aa84062acc22f1d6b05085857cad336dec2e1f749d510d5b6"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "06bbd8b37fbe690059d0ee825e8210bf26ee7a92fb591324128640c54ebc5bcb",
+      "after_sha256": "37a6b32b2ec37b01b6cc67875d5816076e9864e6a5c1ced7d73a2a25902dd6c0",
       "before_sha256": "861001a76db214146fd53281e8408bef07b2a63571bceb10aa51c4523fcb51a6",
       "owners": {
         "@document": {
-          "after": "06bbd8b37fbe690059d0ee825e8210bf26ee7a92fb591324128640c54ebc5bcb",
+          "after": "37a6b32b2ec37b01b6cc67875d5816076e9864e6a5c1ced7d73a2a25902dd6c0",
           "before": "861001a76db214146fd53281e8408bef07b2a63571bceb10aa51c4523fcb51a6"
         }
       }
@@ -88,7 +88,7 @@
       }
     },
     "src/warhammer40k_core/engine/first_placement.py": {
-      "after_sha256": "88405472f3d783725043c719cbb8f653058e39c6d5f39c49b3b627de579a051f",
+      "after_sha256": "10ab293e16dde8cdfa8975c773cfcf37366b45557f2c29cad138c59cf2c4b1e7",
       "before_sha256": null,
       "owners": {
         "@module": {
@@ -104,7 +104,7 @@
           "before": null
         },
         "commit": {
-          "after": "0ac71f7275921272472bb297c29c503648afadc000afe4d5ca1e2d9ceab92c45",
+          "after": "efc062a0526abd1e65c08f4f3f3df11aa15d2a76154d1c67de71e727ecb1ceac",
           "before": null
         },
         "missing_neighbors": {
@@ -132,6 +132,16 @@
         "_stock_hulls": {
           "after": "5e75f95b530ddcd08ccd2c4b4fb632ba8bad3b21da93ef10990ed8eecf99596a",
           "before": "4dae9d704b5e727f621599afac8be27d3b79f1311e8528471a8e9c347b7577f5"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/game_state.py": {
+      "after_sha256": "94661a721c808ceec19227c2755de9a128f4c89c34f86e029131c32eb90d31c5",
+      "before_sha256": "aa7b178d10aa540ca0aa4252fe58163f054c2622dc5a708d9e399915bf1e3906",
+      "owners": {
+        "GameState.replace_armies_after_unit_split": {
+          "after": "8c89178c26a00eca431b0586ab04dc8d86dd9abc5836f1781e5214e493d97661",
+          "before": "5060b002bb48fb935281b85bf25f41d8b30259347bfe6648ac75a156b67e74c9"
         }
       }
     },
@@ -328,11 +338,11 @@
       }
     },
     "tests/rules/section03/test_independent_deployment.py": {
-      "after_sha256": "b1ac81b6c5bdbedea9c933587fdaad44f9bea7a7b23d8f30a160c0a1480193a2",
+      "after_sha256": "2fa22b132dfb27c8a4036496c19d47adbe2ce3ded99405d624a3ed13ba62540d",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "ae2069b7d1cf1b03654bf10d82f0a07bf279c7f977c3b93b40d0bc647b0adb00",
+          "after": "888beb8d8edb5ba955e5c9527cb0412f8fbb69e9a9bf64710ef31eca93adf273",
           "before": null
         },
         "_configuration": {
@@ -348,7 +358,7 @@
           "before": null
         },
         "test_atomic_deployment": {
-          "after": "6c3b4da07347a0dae084a3dd42c82a21366f6629057cdb49eb2f4d3cd969fe6c",
+          "after": "4141bbf634d830fadaee6a0ae06b6443906c497c52db3f547f3b929f0f4d35c6",
           "before": null
         },
         "test_muster_and_reserve_authority": {
@@ -385,7 +395,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "03f556eaf98c4be404507d9e6e0d9726db0c10fb70dbecea25e66f6b9cdc0f19",
+  "operation_map_sha256": "6aa329a8a846c0a027d7bea3ed7108098e624aab97b2ccf1f8c7837a956d4f7c",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "docs/ADAPTER_DECISION_CONTRACT.md": {
@@ -510,6 +520,19 @@
         "setup"
       ],
       "source_obligation": "Verify the source-bound multi-model stock formation fit.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/engine/game_state.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "independent-deployment-game-state"
+      ],
+      "rationale": "Validate the proposed battlefield, armies and strengths before committing a deployment split.",
+      "selected_families": [
+        "reconstruction",
+        "setup"
+      ],
+      "source_obligation": "Validate the proposed battlefield, armies and strengths before committing a deployment split.",
       "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
     },
     "src/warhammer40k_core/engine/placement.json": {
@@ -698,5 +721,5 @@
       "unchanged_work": null
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:eb2ca613cd26c3ad90e84c6f2be3e37416e3c68aed6840e1b0b955576ba014b3"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:dbd0f23dca776c85835e92f9789147f795f5fe9c1684a3cebdf2da7088c1debf"
 }
