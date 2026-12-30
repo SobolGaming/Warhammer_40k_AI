@@ -74,7 +74,7 @@ def starting_strength_records_for_army(
             )
         )
     for split in army_definition.unit_splits:
-        for index in (0, 1):
+        for index in split.indices:
             model_ids = split.model_ids(index)
             models = tuple(
                 model

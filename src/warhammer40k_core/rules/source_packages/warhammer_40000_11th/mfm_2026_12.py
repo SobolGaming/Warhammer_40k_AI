@@ -38,7 +38,7 @@ _ROSTER_DIGESTS = {
 _DIGESTS = {
     "mfm-excluded-links": "2d7dbfe764c0d625148ee688d784f01da596d801cdffb521e498a8d81fb46f5e",
     "mfm-price-exclusions": "3f19f12285a964fdf9339763e5f43cb7a7550674f32e7bd7f28854a331287ce6",
-    "mfm-stock-prices": "8754281353a592daa8bc95ddd0150cbdf80d9e059af4c0c593937e93e2a6c25b",
+    "mfm-stock-prices": "6a55ba20c8566303e630cffdf76fa930f91d9d0c60d294734585041edfbabeeb",
     "we-cult": "c85a0abf6fb8d6880809062476bf532a45c8fbf4bd681cd77ee2469e280068ab",
     "we-vehicles": "8681231d0f5be43b5dda6d6d8f43a48474d774bc879a0551907c3d42969ba31a",
     "observations": "26ffe59ab4e1aaba58353f83526516606ed84a3996961758a4e8c21dac8c5679",

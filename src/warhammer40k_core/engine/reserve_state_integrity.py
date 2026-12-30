@@ -216,7 +216,9 @@ def _validate_declaration_receipt(
             embarked_unit_points=choice.embarked_unit_points,
             points_limit=limit,
             source_rule_id=rd.STRATEGIC_RESERVES_SOURCE_RULE_ID,
-            has_fortification_keyword=False,
+            has_fortification_keyword=rd.has_fortification_component(
+                rules_unit_view_from_armies(armies=formation_armies, unit_instance_id=unit)
+            ),
             embarked_unit_instance_ids=cargo,
         )
     elif choice.reserve_kind is ReserveKind.DEEP_STRIKE:

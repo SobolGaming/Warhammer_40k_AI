@@ -201,6 +201,19 @@ def test_december_closed_source_and_scoring() -> None:
                     "Leagues Of Votann",
                 )
         expected_units = {u for f in originals for u in f.units}
+        if faction.faction_id == "necrons":
+            # December MFM v1.7, all three printed Convergence price brackets.
+            stele = faction.unit_by_record_id("units-convergence-of-dominion")
+            assert stele.source_id == (
+                "gw-11e-mfm-2026-12:faction:necrons:unit:units-convergence-of-dominion"
+            )
+            record = json.dumps(
+                stele.to_payload(), ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            )
+            assert hashlib.sha256(record.encode()).hexdigest() == (
+                "83502fe72642f4d46517990212e22ca37c3fcecfed2728939b967d39f9361a17"
+            )
+            expected_units.add(stele)
         if faction.faction_id == "space-marines":
             # December MFM v1.7, complete Lieutenant record including all Support links.
             (lieutenant,) = (u for u in faction.units if u.unit_id == "lieutenant")

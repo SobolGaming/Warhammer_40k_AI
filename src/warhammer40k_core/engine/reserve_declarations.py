@@ -842,10 +842,7 @@ def apply_reserve_declaration_decision(
             embarked_unit_points=selection.embarked_unit_points,
             points_limit=selection.strategic_reserves_points_limit,
             source_rule_id=_require_source_rule_id(selection),
-            has_fortification_keyword=any(
-                _unit_has_keyword(component.unit, "FORTIFICATION")
-                for component in rules_unit.components
-            ),
+            has_fortification_keyword=has_fortification_component(rules_unit),
             embarked_unit_instance_ids=selection.embarked_unit_instance_ids,
         )
         reserve_states = state.apply_strategic_reserve_declarations(
@@ -933,6 +930,11 @@ def reserve_declaration_action_from_token(token: object) -> ReserveDeclarationAc
         raise GameLifecycleError(f"Unsupported ReserveDeclarationAction token: {token}.") from exc
 
 
+def has_fortification_component(unit: RulesUnitView) -> bool:
+    """Apply the same exclusion to offers, submitted choices and restored formations."""
+    return any(_unit_has_keyword(component.unit, "FORTIFICATION") for component in unit.components)
+
+
 def _strategic_reserves_option_for_unit(
     *,
     state: GameState,
@@ -940,7 +942,7 @@ def _strategic_reserves_option_for_unit(
     context: ReserveLegalityContext,
     unit: RulesUnitView,
 ) -> DecisionOption | None:
-    if any(_unit_has_keyword(component.unit, "FORTIFICATION") for component in unit.components):
+    if has_fortification_component(unit):
         return None
     component_points = _points_for_rules_unit(context=context, view=unit)
     if component_points is None:

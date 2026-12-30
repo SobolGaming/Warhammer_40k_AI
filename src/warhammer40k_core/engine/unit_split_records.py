@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass
-from typing import Self, TypedDict, cast
+from typing import NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.attached_unit_formation import (
@@ -24,6 +24,7 @@ class UnitSplitRecordPayload(TypedDict):
     source_formation: AttachedUnitFormationPayload | None
     first_model_ids: list[str]
     specified_strengths: list[int] | None
+    independent_count: NotRequired[int]
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,6 +36,7 @@ class UnitSplitRecord:
     source_formation: AttachedUnitFormation | None
     first_model_ids: tuple[str, ...]
     specified_strengths: tuple[int, int] | None
+    independent_count: int | None = None
 
     def __post_init__(self) -> None:
         validate = IdentifierValidator(GameLifecycleError)
@@ -87,6 +89,16 @@ class UnitSplitRecord:
             raise GameLifecycleError(
                 "Unit split specified strengths require two positive integers."
             )
+        if self.independent_count is not None:
+            if (
+                type(self.independent_count) is not int
+                or self.independent_count != len(model_ids)
+                or self.source_formation is not None
+                or self.first_model_ids != (min(model_ids),)
+                or self.specified_strengths is not None
+            ):
+                raise GameLifecycleError("Independent partition membership drift.")
+            return
         counts = (len(self.first_model_ids), len(model_ids) - len(self.first_model_ids))
         feasible = self.specified_strengths is not None and sum(self.specified_strengths) == len(
             model_ids
@@ -108,9 +120,15 @@ class UnitSplitRecord:
             len(unit.own_models) for unit in self.source_units
         )
 
+    @property
+    def indices(self) -> range:
+        return range(2 if self.independent_count is None else self.independent_count)
+
     def model_ids(self, successor_index: int) -> tuple[str, ...]:
-        if type(successor_index) is not int or successor_index not in (0, 1):
+        if type(successor_index) is not int or successor_index not in self.indices:
             raise GameLifecycleError("Unit split successor must be 0 or 1.")
+        if self.independent_count is not None:
+            return (sorted(self.source_units[0].own_model_ids())[successor_index],)
         if successor_index == 0:
             return self.first_model_ids
         return tuple(
@@ -125,7 +143,9 @@ class UnitSplitRecord:
     def component_origins(self, successor_index: int) -> tuple[SplitUnitOrigin, ...]:
         models = set(self.model_ids(successor_index))
         return tuple(
-            SplitUnitOrigin(unit.unit_instance_id, self.split_id, successor_index)
+            SplitUnitOrigin(
+                unit.unit_instance_id, self.split_id, successor_index, self.independent_count
+            )
             for unit in self.source_units
             if models.intersection(unit.own_model_ids())
         )
@@ -138,7 +158,7 @@ class UnitSplitRecord:
         return f"{self.source_unit_instance_id}:split:{digest}:{successor_index}"
 
     def to_payload(self) -> UnitSplitRecordPayload:
-        return {
+        result: UnitSplitRecordPayload = {
             "request_id": self.request_id,
             "source_id": self.source_id,
             "source_unit_instance_id": self.source_unit_instance_id,
@@ -152,9 +172,20 @@ class UnitSplitRecord:
             else list(self.specified_strengths),
         }
 
+        if self.independent_count is not None:
+            result["independent_count"] = self.independent_count
+        return result
+
     @classmethod
     def from_payload(cls, payload: object) -> Self:
-        if type(payload) is not dict or set(cast(dict[str, object], payload)) != {
+        if type(payload) is not dict:
+            raise GameLifecycleError("Expected a closed split payload.")
+        keys = set(cast(dict[str, object], payload))
+        if "independent_count" in keys:
+            if payload["independent_count"] is None:
+                raise GameLifecycleError("Invalid independent count.")
+            keys.remove("independent_count")
+        if keys != {
             "request_id",
             "source_id",
             "source_unit_instance_id",
@@ -172,6 +203,7 @@ class UnitSplitRecord:
             raise GameLifecycleError("Unit split strength payload requires two values.")
         return cls(
             request_id=raw["request_id"],
+            independent_count=raw.get("independent_count"),
             source_id=raw["source_id"],
             source_unit_instance_id=raw["source_unit_instance_id"],
             source_units=tuple(UnitInstance.from_payload(unit) for unit in raw["source_units"]),
@@ -201,7 +233,7 @@ def validate_army_split_lineage(
             if source_model_ids.intersection(unit.own_model_ids()):
                 raise GameLifecycleError("Army unit split lineage subdivides models again.")
             source_model_ids.update(unit.own_model_ids())
-        for index in (0, 1):
+        for index in record.indices:
             for origin in record.component_origins(index):
                 origins[origin.unit_instance_id] = (record, origin)
     observed: set[str] = set()

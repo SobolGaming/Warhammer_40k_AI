@@ -1019,6 +1019,17 @@ def apply_deployment_placement(
         raise GameLifecycleError("Invalid deployment placement cannot mutate state.")
     if state.battlefield_state is None:
         raise GameLifecycleError("Deployment placement requires battlefield_state.")
+    from warhammer40k_core.engine.first_placement import applicable, commit
+
+    if applicable(
+        rules_unit_view_from_armies(
+            armies=tuple(state.army_definitions), unit_instance_id=request_context.unit_instance_id
+        ),
+        state.mission_setup,
+        state.current_setup_step,
+    ):
+        commit(state, proposal, request_context)
+        return resolution
     battlefield = state.battlefield_state
     for unit_placement in proposal.grouped_unit_placements():
         battlefield = battlefield.with_added_unit_placement(unit_placement)
@@ -1110,18 +1121,18 @@ def resolve_deployment_placement(
         ruleset_descriptor,
         unit_instance_id=request.unit_instance_id,
     ).validate_models(geometry_models)
-    if not coherency_result.is_coherent:
-        for model_id in coherency_result.offending_model_instance_ids:
-            violations.append(
-                DeploymentPlacementViolation(
-                    violation_code=DeploymentPlacementViolationCode.UNIT_COHERENCY_BROKEN,
-                    message="Deployment placement breaks unit coherency.",
-                    field="model_placements",
-                    model_instance_id=model_id,
-                )
-            )
-    from warhammer40k_core.engine.deployment_geometry import append_geometry_violations
+    from warhammer40k_core.engine.deployment_geometry import (
+        append_formation_violations,
+        append_geometry_violations,
+    )
 
+    append_formation_violations(
+        violations=violations,
+        state=state,
+        view=view,
+        models=geometry_models,
+        coherency_result=coherency_result,
+    )
     append_geometry_violations(
         violations=violations,
         state=state,
@@ -1261,6 +1272,11 @@ def _deployed_rules_unit_count_by_player(state: GameState) -> dict[str, int]:
                 armies=tuple(state.army_definitions),
                 unit_instance_id=unit_placement.unit_instance_id,
             )
+            view = rules_unit_view_from_armies(
+                armies=tuple(state.army_definitions), unit_instance_id=rules_unit_id
+            )
+            if view.split_record is not None and view.split_record.independent_count is not None:
+                rules_unit_id = view.split_record.source_unit_instance_id
             by_player.setdefault(placed_army.player_id, set()).add(rules_unit_id)
     return {player_id: len(unit_ids) for player_id, unit_ids in by_player.items()}
 
