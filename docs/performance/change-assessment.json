@@ -21,6 +21,16 @@
         }
       }
     },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "after_sha256": "095c59e377627cbae6e72071de6b6d09da6c96f6e73da95e5c03d7067c2d3711",
+      "before_sha256": "adc6d0122e5950a134315054dedb1e5d596c1e9ea7fb2613b707da90573dbdf4",
+      "owners": {
+        "@document": {
+          "after": "095c59e377627cbae6e72071de6b6d09da6c96f6e73da95e5c03d7067c2d3711",
+          "before": "adc6d0122e5950a134315054dedb1e5d596c1e9ea7fb2613b707da90573dbdf4"
+        }
+      }
+    },
     "docs/factions/chaos-daemons.md": {
       "after_sha256": "5271da372a636dc8165ea567f3a31dc37a7fa6362427e37c495df56a5b5bc8e0",
       "before_sha256": "795ae1fe6191ddcf836812cfd134ded3ff67f89cab84b73f23632bb0d004f9ce",
@@ -625,6 +635,16 @@
         "december-r41-package-scheduling"
       ],
       "rationale": "Record P03 geometry verification from #913 and #916, preserving the two separate firing dependencies.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "measured_workload",
+      "operations": [
+        "blood-offering-catalog-and-admission"
+      ],
+      "rationale": "Regenerate the combined stratagem inventory for the Host of Ascension reserve return contribution. Only the displayed entry changes.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
