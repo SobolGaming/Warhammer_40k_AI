@@ -1,212 +1,413 @@
 {
-  "base": "60b702c305bbe81ca4386f5dc06411a855616706",
+  "base": "a3bdb69e3a67a6f9421f5fce0b2683c885454ac2",
   "changes": {
-    "docs/performance/current/daemon-four-60b702c3-external_contract_source_reuse.json": {
-      "after_sha256": "a7d4a25030ee64b7fd41bb761cbc4aede7ffa1adae67be1a3319ffae62f52ee2",
-      "before_sha256": null,
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "after_sha256": "49993b18f3f72a4f0f35cdd466e387eed93ad5518fd12e466ff304059924cfa1",
+      "before_sha256": "47fc3c2b30c4379d2e1645f3d9e78c0a473881d26b2175940f525da243164287",
       "owners": {
         "@document": {
-          "after": "a7d4a25030ee64b7fd41bb761cbc4aede7ffa1adae67be1a3319ffae62f52ee2",
-          "before": null
+          "after": "49993b18f3f72a4f0f35cdd466e387eed93ad5518fd12e466ff304059924cfa1",
+          "before": "47fc3c2b30c4379d2e1645f3d9e78c0a473881d26b2175940f525da243164287"
         }
       }
     },
-    "docs/performance/current/daemon-four-60b702c3-reconstruction.json": {
-      "after_sha256": "976bab0d85042a38d8beb8e8cbfd3fc67dfb64dfffafb839447480368f57d3d2",
-      "before_sha256": null,
+    "docs/FACTION_SUPPORT.md": {
+      "after_sha256": "b0800f94f40cddbc0d9829b50a0c67dbf765168c26bcebcc2c6c25da7fdb4bad",
+      "before_sha256": "a12e0e330182e960edcba4632feb96b8ee9cef0346bdc0cb235ceeb2ac6a9e5b",
       "owners": {
         "@document": {
-          "after": "976bab0d85042a38d8beb8e8cbfd3fc67dfb64dfffafb839447480368f57d3d2",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/daemon-four-60b702c3-setup.json": {
-      "after_sha256": "5a86b9a9429876dd2bd588224b4ef64e7a59d49390f51526854cf58fd30396b4",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "5a86b9a9429876dd2bd588224b4ef64e7a59d49390f51526854cf58fd30396b4",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/daemon-four-60b702c3-external-contract.sha256": {
-      "after_sha256": "7d7a9fb7ff0425c7837b8883288084f0f262f3da366e6081e89a2d9d66fb3f1e",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "7d7a9fb7ff0425c7837b8883288084f0f262f3da366e6081e89a2d9d66fb3f1e",
-          "before": null
+          "after": "b0800f94f40cddbc0d9829b50a0c67dbf765168c26bcebcc2c6c25da7fdb4bad",
+          "before": "a12e0e330182e960edcba4632feb96b8ee9cef0346bdc0cb235ceeb2ac6a9e5b"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "254d85f2a7cdcd2aa84062acc22f1d6b05085857cad336dec2e1f749d510d5b6",
-      "before_sha256": "88541b8d4eec92a75b43942e867b0a98e002f7c63171a5cda00aa00063fe1f1f",
+      "after_sha256": "5f57e7dac7be59889303ca947b36a26ca03b57f998e2474ddf72b4eb50c8fb20",
+      "before_sha256": "254d85f2a7cdcd2aa84062acc22f1d6b05085857cad336dec2e1f749d510d5b6",
       "owners": {
         "@document": {
-          "after": "254d85f2a7cdcd2aa84062acc22f1d6b05085857cad336dec2e1f749d510d5b6",
-          "before": "88541b8d4eec92a75b43942e867b0a98e002f7c63171a5cda00aa00063fe1f1f"
+          "after": "5f57e7dac7be59889303ca947b36a26ca03b57f998e2474ddf72b4eb50c8fb20",
+          "before": "254d85f2a7cdcd2aa84062acc22f1d6b05085857cad336dec2e1f749d510d5b6"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "861001a76db214146fd53281e8408bef07b2a63571bceb10aa51c4523fcb51a6",
-      "before_sha256": "85b2bd9da49f5519d9c69647b22767a64a9e36e9c07526474cea062281dcdb93",
+      "after_sha256": "06bbd8b37fbe690059d0ee825e8210bf26ee7a92fb591324128640c54ebc5bcb",
+      "before_sha256": "861001a76db214146fd53281e8408bef07b2a63571bceb10aa51c4523fcb51a6",
       "owners": {
         "@document": {
-          "after": "861001a76db214146fd53281e8408bef07b2a63571bceb10aa51c4523fcb51a6",
-          "before": "85b2bd9da49f5519d9c69647b22767a64a9e36e9c07526474cea062281dcdb93"
+          "after": "06bbd8b37fbe690059d0ee825e8210bf26ee7a92fb591324128640c54ebc5bcb",
+          "before": "861001a76db214146fd53281e8408bef07b2a63571bceb10aa51c4523fcb51a6"
         }
       }
     },
-    "src/warhammer40k_core/engine/mortal_wound_allocation_triggers.py": {
-      "after_sha256": "6f3a610a2b2fab9ad3e5e88ec2abb7d5d8634a960bcd38ddb69dd9a7cfc07234",
-      "before_sha256": "63aa024ceb0df50d2c66ced6065e63b6f03bd50cf63ee82860973dcc2df3f7f7",
+    "src/warhammer40k_core/engine/army_muster_consistency.py": {
+      "after_sha256": "bced0f2ea0cb54f91c43875a47f257ba15b3872bf8324df5869009c07dd9e938",
+      "before_sha256": "9041a3662ab449dc560ae7d5c5b3bb46bc5b33efb6c09f908332a6f469586346",
+      "owners": {
+        "validate_mustered_army_consistency": {
+          "after": "09dc61a1f4395643199f3d98dc3714f60c8532dc899dca2e38ff38915786e97e",
+          "before": "1002cc545205e79f31eb33b15a1d0528d7279ec16583b062bba66743c3a0fa06"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/deployment.py": {
+      "after_sha256": "673fcc38e7aa353f12e9d482f29abbbd947760c5da9d9fbdfcf732815ab6e097",
+      "before_sha256": "87e6a46dd084871ab857ec52bb8966be004eff650db065250a7913ca1bc98678",
+      "owners": {
+        "_deployed_rules_unit_count_by_player": {
+          "after": "b9835a456331dee2e860f5c00812f845e1c93ec838a406ccf3eb18002d7b69de",
+          "before": "a354b10dd9c9c46c59d3905d8d09564501650f6d86a392be5ecfd067a8516578"
+        },
+        "apply_deployment_placement": {
+          "after": "b3b0de7a7964a3df27a6524211357dd1027b1a713925019ec1d23b7937923380",
+          "before": "27b585b240d2e144112364c0eb2a1c011a461690f75c355e40e496d70310420f"
+        },
+        "resolve_deployment_placement": {
+          "after": "92e560b65e9542f4f7b061f614c3b5b23bb332d802933966c9c8a8e1d3a9dcb4",
+          "before": "7b78846506d2978bb2cfaf36e4cbbebe9b7e7ab0169f3efc9a77005f9eb97c34"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/deployment_geometry.py": {
+      "after_sha256": "fbd7b68b5f55f95ba36a2af2d10ace4e0f474e1614291587895c10dc902a3ffa",
+      "before_sha256": "05a55b286b70e20df8f06e5b993e9b6640f1fd5bc24882530576f4177f3451c6",
       "owners": {
         "@module": {
-          "after": "1d64af9b509745cea608c83fe5eb7b352fd122f2c068ab2609bbffd993315380",
-          "before": "4337cdf52a04e6b5bf888f89c83787ba136be4e5602db05b87adc441fe9ef523"
+          "after": "166b69345e7a4c1113fdf765937da11cb7fda33b55bef34e8be9c644acb76f3e",
+          "before": "fe1cd8480671064b0f4831c314afd3292b2a58ff956f1dd1429d05bbb0a1b5be"
         },
-        "validate_mortal_wound_prevention_sources": {
-          "after": "d785d188954b0232f14ddad785cc7ccf06133eebb9759ef4a2f3483bcf9774f5",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/mortal_wound_application_authority.py": {
-      "after_sha256": "435492ca68af99b4db42349236697cb366f0c4d20bff86d01c0318a0000c49f9",
-      "before_sha256": "045004f232d26e6c120d402012011f31c4be737e41b074e5acb91b28ef0a5724",
-      "owners": {
-        "_validate_ordinary_completion_payload": {
-          "after": "f447aac779e0ced287d6a4edc6bada78468d3585314308876295f78582f21e0e",
-          "before": "d7959f9bf5007745377ff5c1408c705995471cd556cce23384d7f3bd2f54be2d"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_barrage_handoff_v1008.py": {
-      "after_sha256": "6ee5b8ea5ede2af9d88d3e199702baef214750f14019dce9ea3e401b9cac8698",
-      "before_sha256": "66278a872136471982b284ecfb0d33a39f9cd5e8d11d45c9b256b6a00b6939e4",
-      "owners": {
-        "@module": {
-          "after": "fbd717152ab2bf1564d5b72439c379057b47ad5d5050edfca150d01d2b6f7735",
-          "before": "a0ca43c7f5b42fa9f7f792fff4f67d1f35cccfd42a9dfe3315f7141ec5758e05"
-        },
-        "_assert_protection_source": {
-          "after": "fd9eb264c0c922e34515c9e5bffe02dfc53b14e3fefd6939a1b94945a1c24aaa",
+        "append_formation_violations": {
+          "after": "6628fae2bee161ea9a210f9513de91e8da97b4ea3a570660bf178af7847376da",
           "before": null
         },
-        "test_barrage_then_fascination": {
-          "after": "650a4b37ac896d7379efe9032f280175a1eeeba730f57369d188f0ac9d25e861",
-          "before": "cc7cb113a3ca94992c9f10612192d0c943a86bb8df75bd8ed9af52bbbe49dd1f"
+        "append_geometry_violations": {
+          "after": "b287b8a20931dec8ef0f70c3dd4dae39ee36c8849117745b23cd213b80219220",
+          "before": "667f72a8b046cefdc6113887bb5e49ab2e1c9467f4f2bc15f3c6c21e04815e8d"
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_blue_split_fight_v1008.py": {
-      "after_sha256": "0ad2fd76fb3eb651689c42506c9fff99f3311c88ba4763b9233d6d2c75b0d47d",
-      "before_sha256": "933852a2f640a8e66be2e3d720db2a7dc242ad62c86004e54eb8153441b2d04e",
-      "owners": {
-        "_assert_sacrifice_integrity": {
-          "after": "026708981186a00da5d5d7514d7350f0cb93edbaf14b7d88bc3dfb9be9722837",
-          "before": "3f20da1a4c3481b26a25e51fac26387e336393ddf776fd48b3aeb2f2a3e5f593"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_retained_chariot_damage.py": {
-      "after_sha256": "deeff42ba5ea671efc254530700dd47a319c35a7eb3ce95032d48648cdaeee3a",
+    "src/warhammer40k_core/engine/first_placement.py": {
+      "after_sha256": "88405472f3d783725043c719cbb8f653058e39c6d5f39c49b3b627de579a051f",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "5df5c0c44f3e871d34af5005101c494ab1622ed5bc74158a02bb9ea55e9a1ab6",
+          "after": "af366055d29401e36c0fdcca514c54066506f43c26943b2116e62005695fc073",
           "before": null
         },
-        "_pool": {
-          "after": "0e13a08e044d19d4c03c378f986300d6fc1787e0a33e1233481300e1b97b21d6",
+        "Permission": {
+          "after": "8b0e2c89498de79fde212d4db0974ad9e1cbc47fe09fb3adb0bcefd78a1338f3",
           "before": null
         },
-        "_retained_pair": {
-          "after": "768b9a4fc840cbfdb99217954a2312dc40243864109f587e201a8c543fb7e4b9",
+        "applicable": {
+          "after": "ed9ac7f78ce0149a0222bf7b68ec91380bb30cb266ce6870372d6d59d2f0fca5",
           "before": null
         },
-        "test_retained_claws_do_not_defer_critical_lash_damage": {
-          "after": "25b4e8e6ab38c0cdc10532c7c8ea35b8491d95d81f34ea4c781dfedd7db67f9e",
+        "commit": {
+          "after": "0ac71f7275921272472bb297c29c503648afadc000afe4d5ca1e2d9ceab92c45",
+          "before": null
+        },
+        "missing_neighbors": {
+          "after": "aa2edd1fa4050a4ee1b88f1b43b400e3cd52af1986baa14984b3e4af8cc9a192",
+          "before": null
+        },
+        "permits": {
+          "after": "34f2050b1c9631c41200feee88d88d0ecec4161dc0a1f71f071aec32eefdc3af",
+          "before": null
+        },
+        "replay_placements": {
+          "after": "01662bc649650308bda0119cfe92af1fcfacc3387a3a7bad1174af57c28b54f7",
+          "before": null
+        },
+        "transition": {
+          "after": "de49c29022e9a303fda4649b26b7ab0db128d04bdd0533038b894d6353f87a6e",
           "before": null
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_shooting_disruption_v1008.py": {
-      "after_sha256": "e0acceae1b52fe78e082fc2717371797da013e954dae41873202d7c05ce45644",
-      "before_sha256": "c1677fe48b94b2b006a246e91e49ed7499b1b59cf87b65c0ee5ac7468c530c3c",
+    "src/warhammer40k_core/engine/fitted_geometry.py": {
+      "after_sha256": "58c85683accb5a38a9f0723b0f4ff22538cc3bf4ced331650dc4361b07a6244f",
+      "before_sha256": "9b8c6a237eb3fbff5e87d88c34e9f3a640283b8d660ba0929405e0d9f11df627",
       "owners": {
-        "test_opponent_shooting_disruption": {
-          "after": "e87c283bf4307941b94c7f58b0631c34fbe1aa0342f28f77a11dcfaba0251f0f",
-          "before": "c68a6beef6b1ae2d80af4467ced287a33d40ee7057a79e9f5916726fcf4d8310"
+        "_stock_hulls": {
+          "after": "5e75f95b530ddcd08ccd2c4b4fb632ba8bad3b21da93ef10990ed8eecf99596a",
+          "before": "4dae9d704b5e727f621599afac8be27d3b79f1311e8528471a8e9c347b7577f5"
         }
       }
     },
-    "tests/rules/section06/test_mortals.py": {
-      "after_sha256": "928cf3656bfaed8e5c40ad07310071ceda11f39f61188ace28509f6e593aa9c4",
-      "before_sha256": "56bbaf8fcf6671bbfbe66e56e539d6b9a4406ddfe66a6452383f3acfa02c4947",
+    "src/warhammer40k_core/engine/placement.json": {
+      "after_sha256": "4411f9bb3daaa380de6f6d360bf40c2a6248e8ed7c59eb7fb787034ea2c33830",
+      "before_sha256": null,
       "owners": {
-        "test_prevention_history_across_last_guard": {
-          "after": "eb0f843f6164f496707f585e728bcb7efe9ddcc36d3c87c4169644168133ca34",
+        "@document": {
+          "after": "4411f9bb3daaa380de6f6d360bf40c2a6248e8ed7c59eb7fb787034ea2c33830",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/reserve_declarations.py": {
+      "after_sha256": "b3927ab85e1ac002f1bdaeea3f14c4fc71ca9e3fba478eb2ff7a8befd15242e2",
+      "before_sha256": "dcd69768e7702f611524e9a67a4e53a91cf5947ff0c9d2625280d96eba46addc",
+      "owners": {
+        "_strategic_reserves_option_for_unit": {
+          "after": "8a36094ef97c54879013959e6f8ab86ca4c47a563f48654d1b1aa94ccc69088b",
+          "before": "21fc4b608ab2a838176969584aaa76df643ddae1a66e6658ebd5f61cfd6ede9b"
+        },
+        "apply_reserve_declaration_decision": {
+          "after": "01e40852100cad1f2786ae292f3330df1a5ce4585818641a759087ea7f212d23",
+          "before": "1e7a1d5c877a6e0edecd8100344425d02a8cd05d638d7d7ca49a74ee63d24239"
+        },
+        "has_fortification_component": {
+          "after": "79d04b098fe5cdd60491eb08a36b426763f22955b85116aec0e4d6ae65dd77e7",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/reserve_state_integrity.py": {
+      "after_sha256": "45aee5523a64e25e35dc5ee92dc97a7cbda6d4b870fe10cbe4a304ebe7f51f80",
+      "before_sha256": "17d98602f9b6eb2e5b27dadf5728a202734ab4a64f9c0c78619c56a5a8f65cbf",
+      "owners": {
+        "_validate_declaration_receipt": {
+          "after": "db7f8857e6a8f4d3d5ae2eecedbecca32b98020b9964b1e6ef87b40b8adbbca6",
+          "before": "79b660cbf9b63872da1d1054e761bdb1212f7c4c5d3e93cc46828458af98beea"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stock_hull_v1.json": {
+      "after_sha256": "e05ea1e66b42729e9cb2535a6c165abee885848c22ed4d8bc79edcc635a30849",
+      "before_sha256": "ce627989495f4062db0cfac662acba8664ec71e10bbcbcc11f13837330d0f8e3",
+      "owners": {
+        "@document": {
+          "after": "e05ea1e66b42729e9cb2535a6c165abee885848c22ed4d8bc79edcc635a30849",
+          "before": "ce627989495f4062db0cfac662acba8664ec71e10bbcbcc11f13837330d0f8e3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/unit_ownership.py": {
+      "after_sha256": "394ced11b6d1d7a7eb66529f12e652253d60d3ab894a1634cc0417e18139d016",
+      "before_sha256": "38b7c4dd63fcaa790fbd7a714f2a3633f23254d72c7b9bafda5279576126166d",
+      "owners": {
+        "@module": {
+          "after": "76954519100117067d220bd48445346550256048d5f19ea721d61ccb382f744b",
+          "before": "2322bb1e58f6a70dbb24c3c6a7a5ea48455168588770a32738e6d7bf0547fb00"
+        },
+        "SplitUnitOrigin": {
+          "after": "fcfc5d89adb86e23bc0cf0e5a40004bb298342ef188bdba3bd94909e84def1d1",
+          "before": "3e28e3120c93993ce69932907bbc55e2b90ee1e550f3cf0665ca8ec3cede3fa5"
+        },
+        "SplitUnitOrigin.__post_init__": {
+          "after": "651985c419420c7dc3a8df660166aef3d36b2b98984150811d4290d6f99ed2f2",
+          "before": "bdd38ecb62276f19b919a36225f767813dc0983f90a8ced63bfd7516d686f936"
+        },
+        "SplitUnitOrigin.from_payload": {
+          "after": "eda2112d01147cd68777eb854785996d0cc24cc7c066c6b061e80d9d0cbcc20f",
+          "before": "2603c8b7965b64900f6daf7d5ee0032cde6cc33b45bdbc59a0d7b945c7b1abd0"
+        },
+        "SplitUnitOrigin.to_payload": {
+          "after": "f307221d95a0a1e074e639a49a3b5fcf059e04f627e82db432a4e12153f8785d",
+          "before": "c33062e48a28d88647a2cc644b5ecc292d982582e01fb07250ad8e970dff4621"
+        },
+        "SplitUnitOriginPayload": {
+          "after": "c7d1ad762b31419df8f68825ad941321fe57233f384348e26f2e0bfc90dda66c",
+          "before": "274b10ed8240c24307831881b9579694ae475eb94328b7877de6c05ba0daec85"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/unit_split_records.py": {
+      "after_sha256": "60c7a5d03470250ae7d45b1cc1e4ba11dfec668022ca72445b0d31ec411579e1",
+      "before_sha256": "6834d7b863c3e86a46812e7289ed47a21eb580e9b20e16a4c4c8a518c1849722",
+      "owners": {
+        "@module": {
+          "after": "d2f3b605849fad6e6a6b212bd4b1cc8b5d6d7ed2ce3198e12847e195cff2001a",
+          "before": "064793b364f6eae936f83dfabbbfca70b3751a2a32b3d8c4d40ed602c53137d3"
+        },
+        "UnitSplitRecord": {
+          "after": "bfce48d6d5402a03af82e0b367d830c33e3719e93188328c2884766e1c9e90ca",
+          "before": "edd3190572b804b17995b547931347e411d5d2e036cfddbf950723223a5e0c8f"
+        },
+        "UnitSplitRecord.__post_init__": {
+          "after": "1cb8f6298d099671084625a725316df440a5068d415efbc197c5233862b9a95f",
+          "before": "50034144e2bbeba95bf5c95bfd86a8e0e19df64065a735b3ffbb1e6ab6a04592"
+        },
+        "UnitSplitRecord.component_origins": {
+          "after": "15a5f64d47700428fa02744f48aa12b7b0db89a1317cfddd67c1ca07e2e4d6ca",
+          "before": "4a33299724f9e0f8ce08e8711a6596930677f0c8f3879e064f841e880122e15e"
+        },
+        "UnitSplitRecord.from_payload": {
+          "after": "5dfc5068ee1bbe6c410e114f7f88acfef7f6a469ed556da1f8da5b4c1a132c00",
+          "before": "bafc4495b20dd047d2223869c0817e396dd4a56cf739c95fd9cc55e9a65d6120"
+        },
+        "UnitSplitRecord.indices": {
+          "after": "0dd22b2f83032cbd766b23bf571f55b9534b8280c6fb53bec2966a90eb82b5db",
+          "before": null
+        },
+        "UnitSplitRecord.model_ids": {
+          "after": "ec1dca4b961ca4daf2525de5a417a92aef9abf0380e0cfe4f9ea7127fa8ed3c5",
+          "before": "3a8e0c5b08bf1c445e1aa899447e122eb306be111f3fe12a6bac5e08cb54f1e0"
+        },
+        "UnitSplitRecord.to_payload": {
+          "after": "d9b3f173d21859fe972c780a1161ab582acbaf9e970fdcf219001ea77791b8ef",
+          "before": "10bc4912aa516e6aeae0050cfb0e41688eef32bb560602d322224749b409f8c5"
+        },
+        "UnitSplitRecordPayload": {
+          "after": "aff92bdd1a50f7d05b61a24c1f5236d87b331ed20fe1bab4132d826afe1b6bfe",
+          "before": "6484ecc6cd1717d810bd5fda36d61e3ba3e1f70f81dc246cb38b525f0427225a"
+        },
+        "validate_army_split_lineage": {
+          "after": "23f9b198702dbb37a612b8bb8d29f025a7819619147f49585601ac3c2eda4ef7",
+          "before": "3d7bad9b95a70699a7b889f037ea8cafc12c8fe79e581868bf92488859be8b48"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/unit_split_views.py": {
+      "after_sha256": "965682e79c423186e3422b76d1b5338d4ae07e818a62253755fa274a0bb2ec91",
+      "before_sha256": "bb2d4f5296aea87207e992f531adb75e375bea0a210bd896989ba193d292c7bb",
+      "owners": {
+        "historical_split_successor_ids": {
+          "after": "7122a50f20e6fdb13a986e01d740100095a86f872487544e0d63e065e7834908",
+          "before": "bb1fe96a0df13debc64b51446f76409e649e049ea4c7fc5e6083dfd0221bea1d"
+        },
+        "split_rules_unit_views": {
+          "after": "d8f83fd7f7dccad81a706c0f7edc958cd6cd45d83558d6cc1e1267bcc95a76c7",
+          "before": "0e8b0fbd2196531e77f4762d209a1ca70aebeea3733da79dc972b0bb248cb6eb"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/unit_splitting.py": {
+      "after_sha256": "d8c65e465115f8c33bd90e9a5e0d961d6d44ce8e4b273520563ceddf3cff55a9",
+      "before_sha256": "a9d1d7effff45c56b2fc487819c412a230b706c88cf776e41e31447c2e894aca",
+      "owners": {
+        "build_split_army": {
+          "after": "0c496e40d76d6a65ea0ff68d6723e77d230dc2aea75b1c83bd7f7e00fc1bed12",
+          "before": "16bc17aee43f32d183db9d98fdb75ca41b6bc6f7362f8c654a628f5ba11f2685"
+        },
+        "partition": {
+          "after": "67563c3e8e017bbbf97ca781b1746b625f4de85c3a7fe8380e847082b60b5d00",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/unit_strength_inventory.py": {
+      "after_sha256": "9eca9b4e88db6652d59603d7d5de532904e80b29032e172eaf86e46f67991257",
+      "before_sha256": "a3428f169d42640ffa349ca4edd7ec570180acceef6b5d9f2f6cbd4050b29310",
+      "owners": {
+        "starting_strength_records_for_army": {
+          "after": "c042d269bef4a6bf3eec2a1ba9fa7a4253e86a0bc2a2a56637bf95ee59e7fd22",
+          "before": "350db127648b7d7802a80e45ba465a05dba1200f0c10208fca1123a3b1925cdc"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/mfm-stock-prices.json": {
+      "after_sha256": "6a55ba20c8566303e630cffdf76fa930f91d9d0c60d294734585041edfbabeeb",
+      "before_sha256": "8754281353a592daa8bc95ddd0150cbdf80d9e059af4c0c593937e93e2a6c25b",
+      "owners": {
+        "@document": {
+          "after": "6a55ba20c8566303e630cffdf76fa930f91d9d0c60d294734585041edfbabeeb",
+          "before": "8754281353a592daa8bc95ddd0150cbdf80d9e059af4c0c593937e93e2a6c25b"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
+      "after_sha256": "6f4d81e39a818feb24980945c7b25733188821ebf0e13c0a389e72d04ad95b58",
+      "before_sha256": "08c0a601ffea9cbb30a14e9b2fc19cee65a5775a5e83b4588ba158faf7e6d42f",
+      "owners": {
+        "@module": {
+          "after": "b1d237de00750a4e53d4466b3e69e3f7a4c8b81d384315b0d94d373f940f15a1",
+          "before": "340d8c1c243a5c164a240cbecf6ff84391973c4f2cb286fb75c8bc7d37027048"
+        }
+      }
+    },
+    "tests/infrastructure/missions/unit/test_december_registered_catalog.py": {
+      "after_sha256": "1fa5cf17b4d9e06e6d993e227658795d42e9e50f189ea39b2f9a2666b9666f08",
+      "before_sha256": "3273575e56719459ec1f525d3460b17c35cad84b92561ddf90f064e9b76d7aa4",
+      "owners": {
+        "test_december_closed_source_and_scoring": {
+          "after": "8980ec7dd2bcc0c07528ffb0dbea1a1c0dda765f74860cc9d5079a503f8eabdb",
+          "before": "6deea9b40045167c386b5e4bf3c7062e1b370e6404b2b52464a1ab2593930570"
+        }
+      }
+    },
+    "tests/rules/section03/test_independent_deployment.py": {
+      "after_sha256": "b1ac81b6c5bdbedea9c933587fdaad44f9bea7a7b23d8f30a160c0a1480193a2",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "ae2069b7d1cf1b03654bf10d82f0a07bf279c7f977c3b93b40d0bc647b0adb00",
+          "before": null
+        },
+        "_configuration": {
+          "after": "6f771e98d1a24efabd44661d376721906da559f851507c7b7152ad1f6e638572",
+          "before": null
+        },
+        "_data": {
+          "after": "b07f6cd49d0980632f8d7de381ff63add346d64687908c189d35eda28d77fe18",
+          "before": null
+        },
+        "_pose": {
+          "after": "21656f41e6e5375f21fb1a1af6c8529c2c246a7d9573c32332211c3f9182a0e6",
+          "before": null
+        },
+        "test_atomic_deployment": {
+          "after": "6c3b4da07347a0dae084a3dd42c82a21366f6629057cdb49eb2f4d3cd969fe6c",
+          "before": null
+        },
+        "test_muster_and_reserve_authority": {
+          "after": "ee0b9a65cdadfa68423923a2f468571a00686f0fff5ab454672d40adaea2b14d",
+          "before": null
+        },
+        "test_original_price_brackets": {
+          "after": "d9f65873c7613425253b39f09cd9123b30cd00edf350d53fc16b063448649f34",
+          "before": null
+        },
+        "test_strategic_reserve_eligible_unit_only": {
+          "after": "55cd5e74ab7102b8386f6229df209934eb2a05094132f7ac55386e9ab3ca4c39",
           "before": null
         }
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "77f9dbd9b0698a31580dbcacaa20d854610e56f874ef7c3ecd66494bab8a2baf",
-      "before_sha256": "fb8afd449a372b16f5c6f766c5b4b9deb461928d18b4dd8eb2b6e9aac8f146bf",
+      "after_sha256": "1abacbf7c3e568fa1877ce06561aa3fc0e0157566d35124ea4fa0b6cffbcab0b",
+      "before_sha256": "77f9dbd9b0698a31580dbcacaa20d854610e56f874ef7c3ecd66494bab8a2baf",
       "owners": {
         "registered_provenance_text": {
-          "after": "c5b14b4f20b2c618b74ef564466c976531c5c83289771cbba91f3030c86369df",
-          "before": "78d4e87c1065e61a200621cc8ec0796d44ec2e4e8aa1d6e811d524d48cec9a6b"
+          "after": "f9797aa334415c64bbd7b8dcf4605502534ffcc397911eb89d6a8b913fadec7b",
+          "before": "c5b14b4f20b2c618b74ef564466c976531c5c83289771cbba91f3030c86369df"
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/daemon-four-60b702c3-external_contract_source_reuse.json",
-    "reconstruction": "docs/performance/current/daemon-four-60b702c3-reconstruction.json",
-    "setup": "docs/performance/current/daemon-four-60b702c3-setup.json"
+    "external_contract_source_reuse": "docs/performance/current/independent-cbdd7e6f-external_contract_source_reuse.json",
+    "movement": "docs/performance/current/independent-cbdd7e6f-movement.json",
+    "reconstruction": "docs/performance/current/independent-cbdd7e6f-reconstruction.json",
+    "roster": "docs/performance/current/independent-cbdd7e6f-roster.json",
+    "setup": "docs/performance/current/independent-cbdd7e6f-setup.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "fedbe5ed3b182ecc94bde649f2902f8acfd1b99f8a31fec7bfbaa68a69e0f8bc",
+  "operation_map_sha256": "03f556eaf98c4be404507d9e6e0d9726db0c10fb70dbecea25e66f6b9cdc0f19",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "docs/performance/current/daemon-four-60b702c3-external_contract_source_reuse.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "category": "measured_workload",
+      "operations": [
+        "native-ranged-attack-count-reroll",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Document the existing proposal and independent origin payload with no new choice.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/performance/current/daemon-four-60b702c3-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+    "docs/FACTION_SUPPORT.md": {
+      "category": "measured_workload",
+      "operations": [
+        "p03-stock-scope-documentation"
+      ],
+      "rationale": "Record the supported two- and three-model first-placement rule and the unresolved singleton.",
       "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
-    },
-    "docs/performance/current/daemon-four-60b702c3-setup.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
-      "selected_families": [],
-      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
-      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
-    },
-    "docs/performance/daemon-four-60b702c3-external-contract.sha256": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
-      "selected_families": [],
-      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
-      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
@@ -218,7 +419,7 @@
         "wire-867-868-stratagem-proposal-contract",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Enroll only the four-sheet regression and completion validation owners.",
+      "rationale": "Add only affected owners and preserve every prior operation.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
@@ -236,85 +437,250 @@
         "phase-end-healing-source-and-report",
         "source-record"
       ],
-      "rationale": "Bind the runtime identity to the current completion validator.",
+      "rationale": "Bind the current engine runtime inventory.",
       "selected_families": [
         "setup"
       ],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "src/warhammer40k_core/engine/mortal_wound_allocation_triggers.py": {
+    "src/warhammer40k_core/engine/army_muster_consistency.py": {
       "category": "rule_semantics",
       "operations": [
-        "mortal-wound-completed-prevention-sources",
-        "order117-allocation-permission",
-        "order120-ability-damage-classification"
+        "queue7-cult-muster-integrity",
+        "vessels-enhancement-restore"
       ],
-      "rationale": "Bind each completed mortal wound to the recorded allocation, prevention result, damage recipient and original die.",
+      "rationale": "Compare the original roster after replaying the authorized partition.",
       "selected_families": [
-        "reconstruction"
+        "reconstruction",
+        "roster"
       ],
-      "source_obligation": "Use the allocation-time source and acting model, including when the bearer has subsequently died.",
-      "unchanged_work": "Keep issued choices, dice order, direct and routed resolution, casualty transitions and replay stable."
+      "source_obligation": "Compare the original roster after replaying the authorized partition.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
     },
-    "src/warhammer40k_core/engine/mortal_wound_application_authority.py": {
+    "src/warhammer40k_core/engine/deployment.py": {
       "category": "rule_semantics",
       "operations": [
-        "mortal-wound-completed-prevention-sources"
+        "independent-deployment-deployment"
       ],
-      "rationale": "Bind each completed mortal wound to the recorded allocation, prevention result, damage recipient and original die.",
+      "rationale": "Accept the entire source deployment in one turn and retain the original turn order.",
       "selected_families": [
+        "reconstruction",
+        "setup"
+      ],
+      "source_obligation": "Accept the entire source deployment in one turn and retain the original turn order.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/engine/deployment_geometry.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "independent-deployment-deployment-geometry",
+        "order128-whole-model-setup",
+        "p03-deployment-geometry-infiltrator-physical-distance"
+      ],
+      "rationale": "Allow an independent cohort only when every member has a separate eligible neighbor within the source limit.",
+      "selected_families": [
+        "reconstruction",
+        "setup"
+      ],
+      "source_obligation": "Allow an independent cohort only when every member has a separate eligible neighbor within the source limit.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/engine/first_placement.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "independent-deployment-first-placement"
+      ],
+      "rationale": "Partition after validating the complete proposal. Replay the original placement prefix and verify later physical history.",
+      "selected_families": [
+        "reconstruction",
+        "setup"
+      ],
+      "source_obligation": "Partition after validating the complete proposal. Replay the original placement prefix and verify later physical history.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/engine/fitted_geometry.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "roster-post-allocation-geometry"
+      ],
+      "rationale": "Verify the source-bound multi-model stock formation fit.",
+      "selected_families": [
+        "roster",
+        "setup"
+      ],
+      "source_obligation": "Verify the source-bound multi-model stock formation fit.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/engine/placement.json": {
+      "category": "measured_workload",
+      "operations": [
+        "independent-deployment-placement"
+      ],
+      "rationale": "Pin December mission identity, formation variants and the first placement rule.",
+      "selected_families": [
+        "reconstruction",
+        "setup"
+      ],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "src/warhammer40k_core/engine/reserve_declarations.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-formation-deep-strike-declaration",
+        "independent-deployment-reserve-declarations"
+      ],
+      "rationale": "Check all formation members for fortification exclusion at reserve offer and application.",
+      "selected_families": [
+        "reconstruction",
+        "setup"
+      ],
+      "source_obligation": "Check all formation members for fortification exclusion at reserve offer and application.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/engine/reserve_state_integrity.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemons-shadow-v1008-reserve-state-integrity"
+      ],
+      "rationale": "Recheck reserve eligibility using the original formation on restore.",
+      "selected_families": [
+        "movement",
         "reconstruction"
       ],
-      "source_obligation": "Use the allocation-time source and acting model, including when the bearer has subsequently died.",
-      "unchanged_work": "Keep issued choices, dice order, direct and routed resolution, casualty transitions and replay stable."
+      "source_obligation": "Recheck reserve eligibility using the original formation on restore.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
     },
-    "tests/factions/chaos_daemons/integration/test_barrage_handoff_v1008.py": {
+    "src/warhammer40k_core/engine/stock_hull_v1.json": {
       "category": "measured_workload",
       "operations": [
-        "p07-barrage-fascination-handoff"
+        "roster-stock-hull-table"
       ],
-      "rationale": "Exercise barrage handoff v1008 with original physical source identities and restore checks.",
+      "rationale": "Keep all 111 shape records and bind the Convergence two- and three-model projection.",
+      "selected_families": [
+        "roster",
+        "setup"
+      ],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "src/warhammer40k_core/engine/unit_ownership.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "independent-deployment-unit-ownership"
+      ],
+      "rationale": "Preserve physical IDs and the original two-way split contract while tracking one successor per independent model.",
+      "selected_families": [
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "source_obligation": "Preserve physical IDs and the original two-way split contract while tracking one successor per independent model.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/engine/unit_split_records.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "independent-deployment-unit-split-records"
+      ],
+      "rationale": "Preserve physical IDs and the original two-way split contract while tracking one successor per independent model.",
+      "selected_families": [
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "source_obligation": "Preserve physical IDs and the original two-way split contract while tracking one successor per independent model.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/engine/unit_split_views.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "independent-deployment-unit-split-views"
+      ],
+      "rationale": "Preserve physical IDs and the original two-way split contract while tracking one successor per independent model.",
+      "selected_families": [
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "source_obligation": "Preserve physical IDs and the original two-way split contract while tracking one successor per independent model.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/engine/unit_splitting.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "independent-deployment-unit-splitting"
+      ],
+      "rationale": "Preserve physical IDs and the original two-way split contract while tracking one successor per independent model.",
+      "selected_families": [
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "source_obligation": "Preserve physical IDs and the original two-way split contract while tracking one successor per independent model.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/engine/unit_strength_inventory.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "independent-deployment-unit-strength-inventory"
+      ],
+      "rationale": "Rebuild starting strengths from the independent model partition.",
+      "selected_families": [
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "source_obligation": "Rebuild starting strengths from the independent model partition.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/mfm-stock-prices.json": {
+      "category": "measured_workload",
+      "operations": [
+        "independent-deployment-mfm-stock-prices",
+        "source-record"
+      ],
+      "rationale": "Add the exact December Convergence record while preserving all 45 previous Necron records.",
+      "selected_families": [
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "independent-deployment-mfm-2026-12",
+        "source-record"
+      ],
+      "rationale": "Bind the December stock ledger with Convergence prices.",
+      "selected_families": [
+        "reconstruction",
+        "roster",
+        "setup"
+      ],
+      "source_obligation": "Bind the December stock ledger with Convergence prices.",
+      "unchanged_work": "Retain issued decisions, ordered events, existing split records, complete formation checks and deterministic replay."
+    },
+    "tests/infrastructure/missions/unit/test_december_registered_catalog.py": {
+      "category": "measured_workload",
+      "operations": [
+        "december-december-registered-catalog-regression"
+      ],
+      "rationale": "Exercise closed stock inventory, setup and replay boundaries in test_december_registered_catalog.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/factions/chaos_daemons/integration/test_blue_split_fight_v1008.py": {
+    "tests/rules/section03/test_independent_deployment.py": {
       "category": "measured_workload",
       "operations": [
-        "fight-sacrifice-test-blue-split-fight-v1008"
+        "independent-deployment-test-independent-deployment"
       ],
-      "rationale": "Exercise blue split fight v1008 with original physical source identities and restore checks.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/factions/chaos_daemons/integration/test_retained_chariot_damage.py": {
-      "category": "measured_workload",
-      "operations": [
-        "p08-retained-chariot-critical-damage"
-      ],
-      "rationale": "Exercise retained chariot damage with original physical source identities and restore checks.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/factions/chaos_daemons/integration/test_shooting_disruption_v1008.py": {
-      "category": "measured_workload",
-      "operations": [
-        "december-daemons-test-shooting-disruption"
-      ],
-      "rationale": "Exercise shooting disruption v1008 with original physical source identities and restore checks.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/rules/section06/test_mortals.py": {
-      "category": "measured_workload",
-      "operations": [
-        "mortal-prevention-last-guard"
-      ],
-      "rationale": "Exercise mortals with original physical source identities and restore checks.",
+      "rationale": "Exercise closed stock inventory, setup and replay boundaries in test_independent_deployment.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -324,7 +690,7 @@
       "operations": [
         "registered-source-provenance-projection"
       ],
-      "rationale": "Verify the exact external contract comparison report with its separate byte pin.",
+      "rationale": "Pin the current external comparison report outside its own measured input digest.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
@@ -332,5 +698,5 @@
       "unchanged_work": null
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:faf5dc687babcaacb3a44732320265ede0608d4930784b68d136a9de32a7660e"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:eb2ca613cd26c3ad90e84c6f2be3e37416e3c68aed6840e1b0b955576ba014b3"
 }
