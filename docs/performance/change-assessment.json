@@ -31,6 +31,86 @@
         }
       }
     },
+    "docs/performance/current/revival-5b3eff01-external_contract_source_reuse.json": {
+      "after_sha256": "67442fe02286139a54b094aecfeb53f7c679f30bd37ada629eed1431a2df27f7",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "67442fe02286139a54b094aecfeb53f7c679f30bd37ada629eed1431a2df27f7",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/revival-5b3eff01-fight.json": {
+      "after_sha256": "9ce736560cd76f1dd5085845d8a43896740b8cd839af02a66c850550be4df1eb",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "9ce736560cd76f1dd5085845d8a43896740b8cd839af02a66c850550be4df1eb",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/revival-5b3eff01-objective_control.json": {
+      "after_sha256": "7696fe26e8f41b1995cb6652c980ac6b30117d1638ea31e874d8aa11a87b1337",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "7696fe26e8f41b1995cb6652c980ac6b30117d1638ea31e874d8aa11a87b1337",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/revival-5b3eff01-reconstruction.json": {
+      "after_sha256": "472dd016f2d3cfa416cf31506f1e3fddd877cf8ceb4b3a1e816da7528d275729",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "472dd016f2d3cfa416cf31506f1e3fddd877cf8ceb4b3a1e816da7528d275729",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/revival-5b3eff01-revival.json": {
+      "after_sha256": "5c705a059decca887c5f6b09ac65b6115d93304761f331008a50483e43819d4d",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "5c705a059decca887c5f6b09ac65b6115d93304761f331008a50483e43819d4d",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/revival-5b3eff01-roster.json": {
+      "after_sha256": "fa7a96cfe015c55769abbf4699294b26213b17eb9999078161f8a7f68ee1edef",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "fa7a96cfe015c55769abbf4699294b26213b17eb9999078161f8a7f68ee1edef",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/revival-5b3eff01-setup.json": {
+      "after_sha256": "e58e297a6a06c5bd4c1c3b80e64a999231b80a46bbaf093b9fa1a507b6856eff",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "e58e297a6a06c5bd4c1c3b80e64a999231b80a46bbaf093b9fa1a507b6856eff",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/revival-5b3eff01-shock_reconstruction.json": {
+      "after_sha256": "c009582bc3916870aec9b9847557f39287cf23899671ff43f2ebce2def202956",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "c009582bc3916870aec9b9847557f39287cf23899671ff43f2ebce2def202956",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "bc9b1dde11585dc9129213a1b838da3e4af273ee7b39b5733d01eb15f42a831a",
       "before_sha256": "56b46a99e6edaeebda18bda723e6969d4fcb9f72a76cb9b1b668e1e18fa0ab19",
@@ -38,6 +118,16 @@
         "@document": {
           "after": "bc9b1dde11585dc9129213a1b838da3e4af273ee7b39b5733d01eb15f42a831a",
           "before": "56b46a99e6edaeebda18bda723e6969d4fcb9f72a76cb9b1b668e1e18fa0ab19"
+        }
+      }
+    },
+    "docs/performance/revival-5b3eff01-external-contract.sha256": {
+      "after_sha256": "bb39eec4de29d7d8ceab5dcdad5d15dab0a9a9fdc4e71deb93aa074883526efb",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "bb39eec4de29d7d8ceab5dcdad5d15dab0a9a9fdc4e71deb93aa074883526efb",
+          "before": null
         }
       }
     },
@@ -547,6 +637,70 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "docs/performance/current/revival-5b3eff01-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/revival-5b3eff01-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/revival-5b3eff01-objective_control.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched objective_control evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/revival-5b3eff01-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/revival-5b3eff01-revival.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched revival evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/revival-5b3eff01-roster.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched roster evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/revival-5b3eff01-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/revival-5b3eff01-shock_reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched shock_reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
       "operations": [
@@ -563,6 +717,14 @@
       ],
       "source_obligation": null,
       "unchanged_work": null
+    },
+    "docs/performance/revival-5b3eff01-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+      "selected_families": [],
+      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
+      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "measured_workload",
