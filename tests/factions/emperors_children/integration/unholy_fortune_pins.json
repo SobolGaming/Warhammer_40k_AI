@@ -1,0 +1,118 @@
+{
+  "owner": "3418756fc9e1ada7fbea01b9689997ec9f21de915375f90cb85be5ecad902148",
+  "occurrence": {
+    "end_node_exclusive": 58,
+    "identity": "3418756fc9e1ada7fbea01b9689997ec9f21de915375f90cb85be5ecad902148",
+    "prior_id": "enhancement:emperors-children:coterie-of-the-conceited:000010014005",
+    "section": "29509b690a409f803195d563dd30d08ddf7d4e33696c0f4e022f9b821372ddeb",
+    "span_sha256": "f0b35ef50b134b58a4ec0ac3a3c7986bb495014c1e459c9e63770d3b8159a231",
+    "start_node": 51
+  },
+  "identity": {
+    "baseline": "Prior identity",
+    "categories": [
+      "T1/dice_roll",
+      "T3/battle_shocked",
+      "T3/dice_roll_type",
+      "T3/frequency",
+      "T4/model_specific_enhancement_bearer",
+      "T6/finite_optional_grant"
+    ],
+    "kind": "enhancement_or_upgrade_article",
+    "name": "PLEDGE OF UNHOLY FORTUNE"
+  },
+  "section": {
+    "end_node_exclusive": 61,
+    "raw_span_sha256": "837e5c7282d40f2bae274bd1e26b007cf092d2a4691e78dc1309fb94ed93d01c",
+    "route": "emperors-children/detachments/coterie-of-the-conceited",
+    "same_label_ordinal": 0,
+    "stable_section_locator": "2885aab6363c1b405b87976367e89a19797bfb31368621aafd9ba48cef973572",
+    "start_node": 29,
+    "version_path_normalized_span_sha256": "837e5c7282d40f2bae274bd1e26b007cf092d2a4691e78dc1309fb94ed93d01c"
+  },
+  "capture": {
+    "batch_filename": "warhammer-v1008-card-batch01-20261222.json",
+    "capture_timestamp": "2026-12-23T01:57:54.287Z",
+    "card_index": 14,
+    "node_count": 165,
+    "raw_main_sha256": "e8da36716bd3739cf4ccca2b8efcfe6abaf2baa116527f804317f0210d5ca5f3",
+    "version_path_normalized_main_sha256": "c8aedb77be2242f455a25e16376841a49f25b3ee4fbad81265bdb0a14d8551bc"
+  },
+  "batch_sha256": "2ab999f25849b6a71fa69f9c4b295254b74456f3bd7d1d9ac1f860d730fb65a2",
+  "roadmap": {
+    "rank": 350,
+    "package_or_reason": "P09",
+    "action": "bridge_binding_review",
+    "lane": "verification",
+    "views": [
+      "emperors-children",
+      "legions-of-excess"
+    ],
+    "route": "emperors-children/detachments/coterie-of-the-conceited",
+    "dependencies": [],
+    "gate": null,
+    "consumers": [],
+    "prior": null,
+    "control_ids": []
+  },
+  "group": {
+    "actions": {
+      "bridge_binding_review": 1
+    },
+    "after": [],
+    "key": "R/detachment/trigger_dice_roll",
+    "lane": "verification",
+    "package": "P09",
+    "prior": null,
+    "records": 1,
+    "sheets": 0,
+    "title": "Detachment · trigger dice roll"
+  },
+  "price": {
+    "enhancement_id": "pledge-of-unholy-fortune",
+    "raw_name": "Pledge of Unholy Fortune",
+    "name": "Pledge of Unholy Fortune",
+    "points": 30,
+    "is_upgrade": false,
+    "leader_allowance": null,
+    "source_id": "gw-11e-mfm-2026-12:faction:emperors-children:detachment:coterie-of-the-conceited:enhancement:pledge-of-unholy-fortune"
+  },
+  "detachment_source": "gw-11e-mfm-2026-12:faction:emperors-children:detachment:coterie-of-the-conceited",
+  "consumer": "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:emperors-children:coterie-of-the-conceited:000010014005",
+  "receivers": [
+    "gw-11e-mfm-2026-12:faction:emperors-children:unit:units-lord-kakophonist",
+    "gw-11e-mfm-2026-12:faction:emperors-children:unit:units-noise-marines",
+    "gw-11e-mfm-2026-12:faction:emperors-children:unit:units-daemon-prince-of-slaanesh"
+  ],
+  "inputs": {
+    "data/source_audits/december_v1008/manifest.json": "c51889df82df9e51537de31b1e34592c2aa9467f10e51a3d9267f383ba5a991e",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/mfm.json": "b5aad50a572784fe23bf6b455743fbdeddd2c730cf983ec885e286228d71ef53",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/army-list-court-of-slaughter.json": "c500628faf24d5178f74b3b8e491747839f9704d824f7439f28d28a12d46510c",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_subrules_2026_27.py": "5e1878471fde00a90eaccd7ae2d393e8a4c9aba16c6bfdf04eb0bab54c5bab42",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/coterie_of_the_conceited/enhancements.py": "e16d22ac42dc41fcd481dc657a5b4d75b63da6d99c3572900ec6ff22a2d1b0a3",
+    "tests/factions/emperors_children/december_muster.py": "2dcd5032d24ff5e001a44f0df519ab7d31e5cd9f6eb777267f386239485a3a67",
+    "src/warhammer40k_core/engine/enhancement_dice_overrides.py": "d93fbdca910d028fbaabb7489eb2fb47c8b6a35e17f7dfd73ef785e216e5af9e",
+    "tests/factions/emperors_children/integration/test_unholy_fortune_v1008.py": "b697b93eb033d8b8e8cf767c31c5a7ff7d083f600e78d3f502e1c3a8f87e5648"
+  },
+  "same_view": {
+    "route": "legions-of-excess/detachments/coterie-of-the-conceited",
+    "capture": {
+      "batch_filename": "warhammer-v1008-card-batch11-20261222.json",
+      "capture_timestamp": "2026-12-23T02:23:04.397Z",
+      "card_index": 28,
+      "node_count": 165,
+      "raw_main_sha256": "e8da36716bd3739cf4ccca2b8efcfe6abaf2baa116527f804317f0210d5ca5f3",
+      "version_path_normalized_main_sha256": "c8aedb77be2242f455a25e16376841a49f25b3ee4fbad81265bdb0a14d8551bc"
+    },
+    "batch_sha256": "b4b751b665ab683cd8972f5df0bbb4480b5c454a9c9552d3168fbe7e3fd21927",
+    "section": {
+      "end_node_exclusive": 61,
+      "raw_span_sha256": "837e5c7282d40f2bae274bd1e26b007cf092d2a4691e78dc1309fb94ed93d01c",
+      "route": "legions-of-excess/detachments/coterie-of-the-conceited",
+      "same_label_ordinal": 0,
+      "stable_section_locator": "b4959290f5d9bc5c99744f4ec7cf505310298453a4995cafe0fef8b017b3639f",
+      "start_node": 29,
+      "version_path_normalized_span_sha256": "837e5c7282d40f2bae274bd1e26b007cf092d2a4691e78dc1309fb94ed93d01c"
+    }
+  }
+}
