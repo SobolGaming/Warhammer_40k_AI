@@ -21,7 +21,7 @@ The [December schedule](../data/source_audits/december_v1008/roadmap_r41/README.
 
 The reviewed single-model Noctilith Crown, Big’ed Bossbunka, Tidewall Droneport and Tidewall Gunrig use ordinary deployment in Step 8 of Event Companion versions 1.1 and 1.4. The usual zone and oversized-model rules apply. These fortifications cannot enter Strategic Reserves. Skull Altar uses its printed Infiltrators ability. In December Event Companion 1.4, the reviewed two- and three-model Convergence of Dominion formations deploy in a single choice. Each model must be wholly within 12″ of another model in the formation. After placement each becomes an independent unit with its original physical identity. The printed single-model price is recorded, but the distance rule provides no verified exception for a lone model. Single-model deployment remains unsupported.
 
-The Fire Prism’s focused lances require Linked Fire. The Deathstrike missile requires Plasma Warhead and a way to represent its printed N/A range. Neither stock configuration is available through this path.
+The December geometry schedule covers 129 routes. Of these, 127 have stock fit fixtures. The Fire Prism and Deathstrike use their owner-supplied FRAME envelopes for placement and line-of-sight checks only. The Fire Prism retains a 60 mm flying base. The Deathstrike uses its hull. Playable stock configurations still require Linked Fire for the focused prism cannon and Plasma Warhead for the Deathstrike missile, including its printed N/A range.
 
 ## Faction directory
 
