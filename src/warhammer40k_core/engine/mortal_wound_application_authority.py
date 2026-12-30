@@ -943,6 +943,16 @@ def _validate_ordinary_completion_payload(
         or payload.get("transition_batch") != expected_transition
     ):
         raise GameLifecycleError("Mortal-wound application terminal binding drift.")
+    from warhammer40k_core.engine.mortal_wound_allocation_triggers import (
+        validate_mortal_wound_prevention_sources,
+    )
+
+    validate_mortal_wound_prevention_sources(
+        application_id=authority.application_id,
+        defender_player_id=authority.defender_player_id,
+        application=application,
+        records=event_records[:completion_index],
+    )
 
 
 def _attack_deadly_demise_completion_matches(

@@ -525,6 +525,19 @@ def _assert_sacrifice_integrity(s: LocalGameSession) -> None:
         with pytest.raises(GameLifecycleError, match=f"{reason} drift"):
             GameLifecycle.from_payload(changed)
 
+    # A later successful sacrifice can have no application only after target loss.
+    changed = deepcopy(saved)
+    first_damage = next(
+        e["payload"]
+        for e in changed["decisions"]["event_log"]
+        if e["event_type"] == "fight_model_sacrifice_damage"
+    )
+    assert isinstance(first_damage, dict)
+    assert first_damage["application"] is not None
+    first_damage["application"] = None
+    with pytest.raises(GameLifecycleError, match="Sacrifice skipped a live target"):
+        GameLifecycle.from_payload(changed)
+
 
 def _assert_sacrifice_viewers(
     session: LocalGameSession, grant: DecisionRequest, ids: list[str]

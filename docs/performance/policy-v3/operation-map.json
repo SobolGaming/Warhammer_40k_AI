@@ -882,6 +882,21 @@
       "mandatory": true,
       "sensitive": true
     },
+    "mortal-wound-completed-prevention-sources": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_application_authority.py",
+        "src/warhammer40k_core/engine/mortal_wound_allocation_triggers.py"
+      ],
+      "owners": [
+        "_validate_ordinary_completion_payload",
+        "validate_mortal_wound_prevention_sources"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
     "queue8-direct-mortal-wound-authority": {
       "paths": [
         "src/warhammer40k_core/engine/mortal_wound_application_authority.py"
@@ -24608,6 +24623,17 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "mortal-prevention-last-guard": {
+      "paths": [
+        "tests/rules/section06/test_mortals.py"
+      ],
+      "owners": [
+        "test_prevention_history_across_last_guard"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
     },
     "qualification40-exact-66aed7ff02c36e9b": {
       "paths": [
@@ -58627,8 +58653,23 @@
       ],
       "owners": [
         "@module",
+        "_assert_protection_source",
         "_opposing_scribes",
         "test_barrage_then_fascination"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p08-retained-chariot-critical-damage": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_retained_chariot_damage.py"
+      ],
+      "owners": [
+        "@module",
+        "_pool",
+        "_retained_pair",
+        "test_retained_claws_do_not_defer_critical_lash_damage"
       ],
       "families": [],
       "mandatory": true,

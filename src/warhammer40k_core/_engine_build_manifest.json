@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2ebb2e1d9a24bfa1278b1fa5ef32c2eee94b279b4bfd5deaf70f0de8e41017e5",
-  "fingerprint": "2ebb2e1d9a24bfa1278b1fa5ef32c2eee94b279b4bfd5deaf70f0de8e41017e5",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:faf5dc687babcaacb3a44732320265ede0608d4930784b68d136a9de32a7660e",
+  "fingerprint": "faf5dc687babcaacb3a44732320265ede0608d4930784b68d136a9de32a7660e",
   "resource_count": 3634,
   "resources": [
     {
@@ -12025,14 +12025,14 @@
       "sha256": "b0329683a8dc772e094de79dc5ffef5a7ba463ea4212ed198901dc8f52cc1d3a"
     },
     {
-      "byte_length": 5116,
+      "byte_length": 10484,
       "path": "warhammer40k_core/engine/mortal_wound_allocation_triggers.py",
-      "sha256": "63aa024ceb0df50d2c66ced6065e63b6f03bd50cf63ee82860973dcc2df3f7f7"
+      "sha256": "6f3a610a2b2fab9ad3e5e88ec2abb7d5d8634a960bcd38ddb69dd9a7cfc07234"
     },
     {
-      "byte_length": 59880,
+      "byte_length": 60254,
       "path": "warhammer40k_core/engine/mortal_wound_application_authority.py",
-      "sha256": "045004f232d26e6c120d402012011f31c4be737e41b074e5acb91b28ef0a5724"
+      "sha256": "435492ca68af99b4db42349236697cb366f0c4d20bff86d01c0318a0000c49f9"
     },
     {
       "byte_length": 2890,
