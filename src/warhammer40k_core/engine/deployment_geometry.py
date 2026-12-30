@@ -36,12 +36,48 @@ from warhammer40k_core.engine.large_model_setup import (
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import GameLifecycleError, SetupStep
 from warhammer40k_core.engine.rules_units import RulesUnitView
+from warhammer40k_core.engine.unit_coherency import UnitCoherencyResult
 from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.physical_model import models_overlap_physically
 from warhammer40k_core.geometry.volume import Model
 
 _EPSILON = 1e-9
 _INFILTRATORS_DISTANCE_INCHES = 8.0
+
+
+def append_formation_violations(
+    *,
+    violations: list[DeploymentPlacementViolation],
+    coherency_result: UnitCoherencyResult,
+    state: GameState,
+    view: RulesUnitView,
+    models: tuple[Model, ...],
+) -> None:
+    from warhammer40k_core.engine.first_placement import applicable, missing_neighbors
+
+    if applicable(view, state.mission_setup, state.current_setup_step):
+        for model_id in missing_neighbors(models):
+            violations.append(
+                DeploymentPlacementViolation(
+                    violation_code=DeploymentPlacementViolationCode.UNIT_COHERENCY_BROKEN,
+                    message=(
+                        "First placement requires a distinct model "
+                        "wholly within the source distance."
+                    ),
+                    field="model_placements",
+                    model_instance_id=model_id,
+                )
+            )
+    elif not coherency_result.is_coherent:
+        for model_id in coherency_result.offending_model_instance_ids:
+            violations.append(
+                DeploymentPlacementViolation(
+                    violation_code=DeploymentPlacementViolationCode.UNIT_COHERENCY_BROKEN,
+                    message="Deployment placement breaks unit coherency.",
+                    field="model_placements",
+                    model_instance_id=model_id,
+                )
+            )
 
 
 def append_geometry_violations(
@@ -236,12 +272,15 @@ def append_geometry_violations(
             state=state,
             models=models,
         )
+    from warhammer40k_core.engine.first_placement import applicable
+
     # Event Companion 1.1 and 1.4, p. 2 step 8. Only reviewed singleton
     # configurations without a separate setup procedure use ordinary placement.
     if (
         rules_unit_has_keyword(view, "FORTIFICATION")
         and not all_infiltrators
         and not ordinary_fortification_setup(mission_setup, state.current_setup_step, view)
+        and not applicable(view, mission_setup, state.current_setup_step)
     ):
         violations.append(
             DeploymentPlacementViolation(

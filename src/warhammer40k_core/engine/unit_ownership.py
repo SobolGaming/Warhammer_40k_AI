@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass
-from typing import Self, TypedDict, cast
+from typing import NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core.validation import IdentifierValidator
 
@@ -17,6 +17,7 @@ class SplitUnitOriginPayload(TypedDict):
     source_unit_instance_id: str
     split_id: str
     successor_index: int
+    independent_count: NotRequired[int]
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,11 +25,21 @@ class SplitUnitOrigin:
     source_unit_instance_id: str
     split_id: str
     successor_index: int
+    independent_count: int | None = None
 
     def __post_init__(self) -> None:
         validate = IdentifierValidator(UnitOwnershipError)
         validate("split source unit", self.source_unit_instance_id)
         validate("split identity", self.split_id)
+        if self.independent_count is not None:
+            if (
+                type(self.independent_count) is not int
+                or self.independent_count < 2
+                or type(self.successor_index) is not int
+                or not 0 <= self.successor_index < self.independent_count
+            ):
+                raise UnitOwnershipError("Invalid independent unit identity.")
+            return
         if type(self.successor_index) is not int or self.successor_index not in (0, 1):
             raise UnitOwnershipError("Split successor index must be 0 or 1.")
 
@@ -44,15 +55,26 @@ class SplitUnitOrigin:
             raise UnitOwnershipError("Split model identity drifted from its original source unit.")
 
     def to_payload(self) -> SplitUnitOriginPayload:
-        return {
+        result: SplitUnitOriginPayload = {
             "source_unit_instance_id": self.source_unit_instance_id,
             "split_id": self.split_id,
             "successor_index": self.successor_index,
         }
 
+        if self.independent_count is not None:
+            result["independent_count"] = self.independent_count
+        return result
+
     @classmethod
     def from_payload(cls, payload: object) -> Self:
-        if type(payload) is not dict or set(cast(dict[str, object], payload)) != {
+        if type(payload) is not dict:
+            raise UnitOwnershipError("Expected a closed split payload.")
+        keys = set(cast(dict[str, object], payload))
+        if "independent_count" in keys:
+            if payload["independent_count"] is None:
+                raise UnitOwnershipError("Invalid independent count.")
+            keys.remove("independent_count")
+        if keys != {
             "source_unit_instance_id",
             "split_id",
             "successor_index",

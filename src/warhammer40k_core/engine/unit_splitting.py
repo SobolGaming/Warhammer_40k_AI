@@ -35,11 +35,10 @@ def build_split_army(
     for previous in army.unit_splits:
         if unit_instance_id in {
             previous.source_unit_instance_id,
-            previous.successor_id(0),
-            previous.successor_id(1),
+            *(previous.successor_id(i) for i in previous.indices),
             *(
                 origin.unit_instance_id
-                for index in (0, 1)
+                for index in previous.indices
                 for origin in previous.component_origins(index)
             ),
         }:
@@ -69,9 +68,23 @@ def build_split_army(
         first_model_ids=first_model_ids,
         specified_strengths=specified_strengths,
     )
+    return partition(army, record)
+
+
+def partition(army: ArmyDefinition, record: UnitSplitRecord) -> ArmyDefinition:
+    if record.independent_count is not None and (
+        record.source_units
+        != tuple(u for u in army.units if u.unit_instance_id == record.source_unit_instance_id)
+        or any(
+            record.source_unit_instance_id in a.component_unit_instance_ids
+            for a in army.attached_units
+        )
+    ):
+        raise GameLifecycleError("Independent partition source drift.")
+    source_units = record.source_units
     retired = {unit.unit_instance_id for unit in source_units}
     units = [unit for unit in army.units if unit.unit_instance_id not in retired]
-    for index in (0, 1):
+    for index in record.indices:
         chosen = set(record.model_ids(index))
         for origin in record.component_origins(index):
             source = next(

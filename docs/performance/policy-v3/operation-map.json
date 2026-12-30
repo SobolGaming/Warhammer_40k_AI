@@ -60550,6 +60550,225 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "independent-deployment-deployment": {
+      "paths": [
+        "src/warhammer40k_core/engine/deployment.py"
+      ],
+      "owners": [
+        "_deployed_rules_unit_count_by_player",
+        "apply_deployment_placement",
+        "resolve_deployment_placement"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-deployment-geometry": {
+      "paths": [
+        "src/warhammer40k_core/engine/deployment_geometry.py"
+      ],
+      "owners": [
+        "append_formation_violations"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-first-placement": {
+      "paths": [
+        "src/warhammer40k_core/engine/first_placement.py"
+      ],
+      "owners": [
+        "@module",
+        "Permission",
+        "applicable",
+        "commit",
+        "missing_neighbors",
+        "permits",
+        "replay_placements",
+        "transition"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-placement": {
+      "paths": [
+        "src/warhammer40k_core/engine/placement.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-reserve-declarations": {
+      "paths": [
+        "src/warhammer40k_core/engine/reserve_declarations.py"
+      ],
+      "owners": [
+        "_strategic_reserves_option_for_unit",
+        "has_fortification_component"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-unit-ownership": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_ownership.py"
+      ],
+      "owners": [
+        "@module",
+        "SplitUnitOrigin",
+        "SplitUnitOrigin.__post_init__",
+        "SplitUnitOrigin.from_payload",
+        "SplitUnitOrigin.to_payload",
+        "SplitUnitOriginPayload"
+      ],
+      "families": [
+        "setup",
+        "reconstruction",
+        "roster"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-unit-split-records": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_split_records.py"
+      ],
+      "owners": [
+        "@module",
+        "UnitSplitRecord",
+        "UnitSplitRecord.__post_init__",
+        "UnitSplitRecord.component_origins",
+        "UnitSplitRecord.from_payload",
+        "UnitSplitRecord.indices",
+        "UnitSplitRecord.model_ids",
+        "UnitSplitRecord.to_payload",
+        "UnitSplitRecordPayload",
+        "validate_army_split_lineage"
+      ],
+      "families": [
+        "setup",
+        "reconstruction",
+        "roster"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-unit-split-views": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_split_views.py"
+      ],
+      "owners": [
+        "historical_split_successor_ids",
+        "split_rules_unit_views"
+      ],
+      "families": [
+        "setup",
+        "reconstruction",
+        "roster"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-unit-splitting": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_splitting.py"
+      ],
+      "owners": [
+        "build_split_army",
+        "partition"
+      ],
+      "families": [
+        "setup",
+        "reconstruction",
+        "roster"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-unit-strength-inventory": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_strength_inventory.py"
+      ],
+      "owners": [
+        "starting_strength_records_for_army"
+      ],
+      "families": [
+        "setup",
+        "reconstruction",
+        "roster"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-mfm-stock-prices": {
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/mfm-stock-prices.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "setup",
+        "reconstruction",
+        "roster"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-mfm-2026-12": {
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_12.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [
+        "setup",
+        "reconstruction",
+        "roster"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "independent-deployment-test-independent-deployment": {
+      "paths": [
+        "tests/rules/section03/test_independent_deployment.py"
+      ],
+      "owners": [
+        "@module",
+        "_configuration",
+        "_data",
+        "_pose",
+        "test_atomic_deployment",
+        "test_muster_and_reserve_authority",
+        "test_original_price_brackets",
+        "test_strategic_reserve_eligible_unit_only"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

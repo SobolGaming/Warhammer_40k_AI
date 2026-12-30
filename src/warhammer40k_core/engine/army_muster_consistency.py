@@ -105,6 +105,9 @@ def validate_mustered_army_consistency(
         decision_records=decision_records,
         event_records=event_records,
     )
+    from warhammer40k_core.engine.first_placement import replay_placements
+
+    split_armies = replay_placements(state, config, split_armies, decision_records, event_records)
     formation_armies = split_armies
     if state_armies:
         from warhammer40k_core.engine.unit_strength_inventory import (

@@ -17,7 +17,7 @@ def split_rules_unit_views(army: ArmyDefinition) -> tuple[RulesUnitView, ...]:
 
     views: list[RulesUnitView] = []
     for record in army.unit_splits:
-        for index in (0, 1):
+        for index in record.indices:
             components: list[RulesUnitComponent] = []
             for origin in record.component_origins(index):
                 role: RulesUnitComponentRole = "unit"
@@ -61,7 +61,7 @@ def historical_split_successor_ids(
         for army in armies
         for record in army.unit_splits
         if record_has_historical_identity(record, identity)
-        for index in (0, 1)
+        for index in record.indices
         if identity == record.source_unit_instance_id
         or any(
             origin.source_unit_instance_id == identity for origin in record.component_origins(index)

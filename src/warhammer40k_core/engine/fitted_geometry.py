@@ -308,7 +308,7 @@ def _stock_hulls() -> dict[str, _StockHull]:
     data = Path(__file__).with_name("stock_hull_v1.json").read_bytes()
     if (
         hashlib.sha256(data).hexdigest()
-        != "ce627989495f4062db0cfac662acba8664ec71e10bbcbcc11f13837330d0f8e3"
+        != "e05ea1e66b42729e9cb2535a6c165abee885848c22ed4d8bc79edcc635a30849"
     ):
         raise FitError("Stock hull evidence changed.")
     table = msgspec.json.decode(data, type=_HullTable)
