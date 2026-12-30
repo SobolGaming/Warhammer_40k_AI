@@ -3,6 +3,7 @@
 import json
 from collections.abc import Iterator
 from dataclasses import replace
+from fractions import Fraction
 from math import sqrt
 from pathlib import Path
 from typing import Any
@@ -31,7 +32,9 @@ from warhammer40k_core.engine.reserves import StrategicReserveDeclaration
 from warhammer40k_core.engine.rules_units import RulesUnitComponent, RulesUnitView
 from warhammer40k_core.engine.unit_factory import UnitFactory, UnitFactoryError, UnitInstance
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection, WargearSelection
+from warhammer40k_core.geometry.physical_visibility import physical_model_visibility_prisms
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.geometry.visibility_exact import CORRIDOR_RADIUS
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.necron_constructs_v1008 import (
     construct_geometry,
 )
@@ -180,6 +183,8 @@ def test_stock_front_at_deployment_boundary(
     section03_definitions: Section02Definitions,
     section03_setup_mission: MissionSetup,
 ) -> None:
+    from warhammer40k_core.engine.battlefield_state import geometry_model_at_pose
+
     cases = list(_rows(family))
     assert len({unit.datasheet_id for unit, _, _ in cases}) == len(cases) == count
     if family == "stock-fleet":
@@ -246,6 +251,17 @@ def test_stock_front_at_deployment_boundary(
     for unit, reach, yaw in cases:
         for gap in (-0.01, 0.01):
             pose = Pose.at(18 - (reach + gap) / 25.4, 22, 0, yaw)
+            # Probe the same edge as deployment, including raised parts. The
+            # ray crosses the board parallel to the boundary at each part's mid-height.
+            body = geometry_model_at_pose(model=unit.own_models[0], pose=pose)
+            edge = 18 + CORRIDOR_RADIUS
+            blocked = False
+            for part in physical_model_visibility_prisms(body):
+                z = (part.lower + part.upper) / 2
+                if part.intersects_corridor((edge, Fraction(0), z), (edge, Fraction(44), z)):
+                    blocked = True
+                    break
+            assert blocked == (gap < 0), (unit.datasheet_id, yaw, gap)
             state = native_state(section03_definitions, unit)
             request, proposal = deployment_case(state, unit, section03_setup_mission, (pose,))
             proposal = replace(proposal, ruleset_descriptor_hash=request.ruleset_descriptor_hash)
@@ -507,6 +523,16 @@ def test_frame_envelope_without_weapon_admission(
         for key, row in source["units"][kit]["profiles"].items()
         if row["route"].endswith("/" + kit) and row["printed_frame"]
     ]
+    profile = json.loads((root / "models.json").read_bytes())[model_id]
+    route = profile["route"]
+    assert route == source["units"][kit]["profiles"][model_id]["route"]
+    assert profile["printed_FRAME_marker_on_datasheet"] is True
+    card = json.loads((root / "routes.json").read_bytes())[route]["raw_main_sha256"]
+    source_digest = {
+        "fire-prism": "846f8e67da6f4a0551b27f7e3a3d3e3fa96777ca4a2766c13c51a694867cc16a",
+        "deathstrike": "ec74a30b4136cddf7fe801036bb45ee5172fa183677fa65e9849427c00ae99de",
+    }[kit]
+    assert digest([card, model_id, profile, source["units"][kit], estimate]) == source_digest
     assert (
         tuple(estimate[f"approx_{axis}_mm"] for axis in ("length", "width", "height")) == dimensions
     )
@@ -543,6 +569,20 @@ def test_frame_envelope_without_weapon_admission(
             saved = Model.from_payload(json.loads(json.dumps(model.to_payload())))
             assert saved == model
             assert model_wholly_within_regions(saved, zone) == (gap > 0)
+            # Probe the same restored envelope as a physical sight blocker. The
+            # corridor has horizontal width, but no vertical clearance allowance.
+            prisms = physical_model_visibility_prisms(saved)
+            x = Fraction(saved.pose.position.x)
+            y = Fraction(saved.pose.position.y)
+            front = x + Fraction(extent / 2) + CORRIDOR_RADIUS
+            offset = Fraction(gap / 25.4)
+            for line_x, z in (
+                (front + offset, Fraction(height / 2)),
+                (x, Fraction(height) + offset),
+            ):
+                start = (line_x, y - 6, z)
+                end = (line_x, y + 6, z)
+                assert any(part.intersects_corridor(start, end) for part in prisms) == (gap < 0)
             if support is not None:
                 assert model_wholly_within_regions(replace(saved, body_parts=()), zone)
 

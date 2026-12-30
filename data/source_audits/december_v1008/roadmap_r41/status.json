@@ -1,5 +1,5 @@
 {
-  "as_of_main": "8e2299dbc53f673f41c9c59b799b35263b3a5cfd",
+  "as_of_main": "9f93840cf8627d85491ab897aaf55cc45e463d24",
   "completion_rule": "Every assigned group must have linked merged PR coverage and verified evidence. Record those PRs, the full group set and verification references in completion. Resolve all blockers first.",
   "context_only": {
     "900": "Original 74-batch evidence index",
@@ -182,7 +182,7 @@
     },
     "P03": {
       "blockers": [
-        "Variant contours and unverified component shapes still need evidence."
+        "Record merged verification of G2 sight lines at the physical envelope boundaries."
       ],
       "completion": null,
       "delivery": "partial-merged",
@@ -195,6 +195,71 @@
           "pr": 901,
           "scope": "Fitted hull and raised-part geometry checks for selected profiles.",
           "verified_groups": []
+        },
+        {
+          "group_proof": {
+            "10": {
+              "checks": [
+                "tests/rules/test_explicit_stock.py::test_raised_stock_layout",
+                "tests/rules/section03/test_stock_zone.py::test_stock_front_at_deployment_boundary"
+              ],
+              "scope": "Four Chaos Land Raider variants retain distinct physical owners. Raised exhaust, rotated clearance and altered-part restore checks preserve the shared outline. The separate World Eaters fit retains its historical identity."
+            },
+            "19": {
+              "checks": [
+                "tests/factions/necrons/unit/test_construct_geometry.py::test_raised_frame",
+                "tests/infrastructure/missions/unit/test_december_fitted_bases.py::test_stock_construct_placement"
+              ],
+              "scope": "The Obelisk and Tesseract Vault retain distinct supports and raised bodies. Checks cover vertical clearance, the open Vault corners, placement and price-source rejection."
+            },
+            "2": {
+              "checks": [
+                "tests/rules/section03/test_stock_zone.py::test_altar_infiltration",
+                "tests/rules/section03/test_stock_zone.py::test_frame_envelope_without_weapon_admission",
+                "tests/rules/section03/test_stock_zone.py::test_stock_front_at_deployment_boundary",
+                "tests/rules/test_stock_hull.py::test_stock_hull_requires_exact_source_and_equipment"
+              ],
+              "scope": "104 stock fits and the two FRAME estimates for Fire Prism and Deathstrike have deployment edge controls. Skull Altar has a separate infiltration check. Sight-line probes for the restored envelopes still need merged evidence."
+            },
+            "21": {
+              "checks": [
+                "tests/factions/necrons/unit/test_construct_geometry.py::test_raised_frame",
+                "tests/infrastructure/missions/unit/test_december_fitted_bases.py::test_stock_construct_placement"
+              ],
+              "scope": "The Monolith uses its existing construct geometry. Checks bind the 420-point selection and test overlap and clearance at deployment."
+            },
+            "3": {
+              "checks": [
+                "tests/rules/test_stock_hull.py::test_stock_hull_requires_exact_source_and_equipment",
+                "tests/rules/test_stock_hull.py::test_stock_equipment_under_source_keywords",
+                "tests/rules/section03/test_stock_zone.py::test_stock_front_at_deployment_boundary"
+              ],
+              "scope": "Eight Rhino variants retain distinct source and equipment bindings. The Inferno layout has its own selection and alternate fits. Invalid sheet, model and equipment identities are rejected."
+            },
+            "4": {
+              "checks": [
+                "tests/rules/test_stock_hull.py::test_stock_hull_requires_exact_source_and_equipment",
+                "tests/rules/section03/test_stock_zone.py::test_stock_front_at_deployment_boundary"
+              ],
+              "scope": "The eight Caladius, Coronus, Land Speeder and Storm Speeder configurations retain their own supports and fitted bodies. Checks distinguish the printed oval supports from the Event Companion round bases and exercise deployment boundaries."
+            }
+          },
+          "paths": [
+            "tests/factions/necrons/unit/test_construct_geometry.py",
+            "tests/infrastructure/missions/unit/test_december_fitted_bases.py",
+            "tests/rules/section03/test_stock_zone.py",
+            "tests/rules/test_explicit_stock.py",
+            "tests/rules/test_stock_hull.py"
+          ],
+          "pr": 913,
+          "scope": "G2 covers 104 stock fits and two FRAME envelopes. G3, G4, G10, G19 and G21 cover 8, 8, 4, 2 and 1 stock fits respectively. Fire Prism and Deathstrike retain their printed profiles and owner estimates. Their shooting rules remain separate.",
+          "verified_groups": [
+            3,
+            4,
+            10,
+            19,
+            21
+          ]
         }
       ],
       "name": "FRAME footprints and fitted kit variants",
@@ -969,6 +1034,14 @@
       "merged_at": "2026-12-29T03:49:57Z",
       "state": "merged",
       "title": "Bind P02 geometry to physical loadouts, record P01 closure and rebalance behavioral CI"
+    },
+    "913": {
+      "base": "719e8bb5ba684520b366c60354553b9c08e4b123",
+      "head": "350eef684055b28c53878411d9a88a9cfe099c72",
+      "merge": "60b702c305bbe81ca4386f5dc06411a855616706",
+      "merged_at": "2026-12-30T06:50:58Z",
+      "state": "merged",
+      "title": "Bind FRAME deployment and movement to stock geometry and record P02 completion"
     }
   },
   "schedule_sha256": "2d11173fd18057f01de1a982014468d02f0469ae2d6528787d1a339a09fa3b24",
