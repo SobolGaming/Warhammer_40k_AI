@@ -256,3 +256,114 @@ def test_faq08_allocation_occurs_before_prevention_and_damage(
     else:
         assert types.index("mortal_wound_model_allocated") < types.index("model_destroyed")
         assert not model_by_id(state=state, model_instance_id=target.own_model_ids()[0]).is_alive
+
+
+@pytest.mark.parametrize("direct", [True, False])
+def test_prevention_history_across_last_guard(
+    section06_definitions: Section02Definitions, direct: bool
+) -> None:
+    from warhammer40k_core.engine.damage_allocation import (
+        resolve_mortal_wound_feel_no_pain_decision,
+    )
+    from warhammer40k_core.engine.direct_mortal_wound_application import (
+        apply_direct_mortal_wounds_to_unit,
+    )
+    from warhammer40k_core.engine.mortal_wound_allocation_triggers import (
+        validate_mortal_wound_prevention_sources,
+    )
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    # A single unprotected guard dies before the leader's protection is reached.
+    d = section06_definitions
+    guard = d.unit(identity="body")
+    guard = replace(guard, own_models=(replace(guard.own_models[0], wounds_remaining=1),))
+    leader = d.unit(LORD_EXULTANT, identity="leader")
+    state = minimal_state(d, guard, leader)
+    f = AttachedUnitFormation(
+        "attached-unit:section02:s06",
+        guard.unit_instance_id,
+        (leader.unit_instance_id,),
+        component_unit_instance_ids=tuple(
+            sorted((guard.unit_instance_id, leader.unit_instance_id))
+        ),
+        source_id="constructed:s06:attachment",
+        attachment_source_ids=("constructed:s06:one-leader",),
+    )
+    state.army_definitions[0] = replace(state.army_definitions[0], attached_units=(f,))
+    state.starting_strength_records[:] = starting_strength_records_for_army(
+        state.army_definitions[0]
+    )
+    from warhammer40k_core.engine.starting_attached_units import (
+        starting_attached_unit_records_for_army,
+    )
+
+    state.starting_attached_unit_records[:] = starting_attached_unit_records_for_army(
+        state.army_definitions[0]
+    )
+    place_units(state)
+    (mid,) = leader.own_model_ids()
+    state.feel_no_pain_sources_by_model_id[mid] = (
+        FeelNoPainSource("constructed:s06:protection", 4),
+    )
+    decisions = DecisionController()
+    dice = DiceRollManager("s06:guard", event_log=decisions.event_log)
+    progress = mortal_progress(state, f.attached_unit_instance_id, 2)
+    if direct:
+        assert progress.destruction_evidence is not None
+        app = apply_direct_mortal_wounds_to_unit(
+            state=state,
+            decisions=decisions,
+            application_id=progress.application_id,
+            source_rule_id=progress.source_rule_id,
+            source_context=progress.source_context,
+            destruction_evidence=progress.destruction_evidence,
+            target_unit_instance_id=progress.target_unit_instance_id,
+            mortal_wounds=2,
+            dice_manager=dice,
+            defender_player_id="owner",
+        )
+        assert len(app.feel_no_pain_resolutions) == 1
+    else:
+        state.feel_no_pain_decline_allowed_model_ids.append(mid)
+        step = continue_mortal_wound_application(
+            state=state,
+            decisions=decisions,
+            request_id="s06:guard",
+            progress=progress,
+            dice_manager=dice,
+        )
+        request = step.request
+        assert request is not None
+        decisions.request_decision(request)
+        result = DecisionResult.for_request(
+            result_id="s06:decline", request=request, selected_option_id="decline"
+        )
+        decisions.submit_result(result)
+        final = resolve_mortal_wound_feel_no_pain_decision(
+            state=state,
+            decisions=decisions,
+            request=request,
+            result=result,
+            next_request_id="s06:after",
+            dice_manager=dice,
+        )
+        assert final.application is not None
+        app = final.application
+        assert [r.source for r in app.feel_no_pain_resolutions] == [None, None]
+    history = decisions.event_log.records
+    assert app.applications[0].destroyed
+    assert app.applications[0].model_instance_id == guard.own_model_ids()[0]
+    validate_mortal_wound_prevention_sources(
+        application_id=progress.application_id,
+        defender_player_id="owner",
+        application=app,
+        records=history,
+    )
+    first = next(e for e in history if e.event_type == "mortal_wound_model_allocated")
+    with pytest.raises(GameLifecycleError, match="allocation count drift"):
+        validate_mortal_wound_prevention_sources(
+            application_id=progress.application_id,
+            defender_player_id="owner",
+            application=app,
+            records=tuple(e for e in history if e != first),
+        )

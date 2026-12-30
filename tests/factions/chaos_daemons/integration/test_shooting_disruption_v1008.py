@@ -245,6 +245,77 @@ def test_opponent_shooting_disruption(changeling: bool, seed: str, face: int) ->
             # The damage result must be the consequence of this caster's
             # immediate D3, including through an interrupted Feel No Pain.
             checkpoint = exact_restore(life).to_payload()
+            # The caster survived. The two agreeing summaries still have to
+            # match the protection offered for this wound at allocation.
+            for field, value in (("source_id", source), ("threshold", 5), ("mortal_wounds", False)):
+                altered = deepcopy(checkpoint)
+                copies: list[str] = []
+                for entry in altered["decisions"]["event_log"]:
+                    kind = entry["event_type"]
+                    if kind == "mortal_wound_model_destructions_finalized":
+                        key = "application"
+                    elif kind == "shooting_disruption_resolved":
+                        key = "mortal_wound_application"
+                    else:
+                        continue
+                    packet = payload_object(payload_object(entry["payload"])[key])
+                    saves = packet["feel_no_pain_resolutions"]
+                    assert isinstance(saves, list)
+                    protection = payload_object(saves[0])
+                    attempts = protection["rolls"]
+                    assert isinstance(attempts, list)
+                    (attempt,) = attempts
+                    for item in (protection, payload_object(attempt)):
+                        prevention = payload_object(item["source"])
+                        assert prevention["source_id"] == swallow_energy.SOURCE
+                        prevention[field] = value
+                    copies.append(key)
+                assert copies == ["application", "mortal_wound_application"]
+                with pytest.raises(
+                    GameLifecycleError, match="Mortal-wound prevention source drift"
+                ):
+                    GameLifecycle.from_payload(altered)
+
+            for mutation in ("ignored", "reused", "order", "truncated", "swap"):
+                altered = deepcopy(checkpoint)
+                mutated_events = altered["decisions"]["event_log"]
+                for entry in mutated_events:
+                    if entry["event_type"] == "mortal_wound_model_destructions_finalized":
+                        key = "application"
+                    elif entry["event_type"] == "shooting_disruption_resolved":
+                        key = "mortal_wound_application"
+                    else:
+                        continue
+                    packet = payload_object(payload_object(entry["payload"])[key])
+                    saves = packet["feel_no_pain_resolutions"]
+                    assert isinstance(saves, list)
+                    assert len(saves) == 3
+                    if mutation == "swap":
+                        assert all(
+                            payload_object(item)["ignored_wounds"] == 1 for item in saves[1:]
+                        )
+                        saves[1], saves[2] = saves[2], saves[1]
+                    elif mutation == "order":
+                        saves.reverse()
+                    elif mutation == "reused":
+                        saves[0] = deepcopy(saves[1])
+                    else:
+                        packet["ignored_mortal_wounds"] = 1
+                        packet["remaining_mortal_wounds_lost"] = 1
+                        if mutation == "truncated":
+                            saves.pop()
+                if mutation == "truncated":
+                    last = max(
+                        i
+                        for i, e in enumerate(mutated_events)
+                        if e["event_type"] == "mortal_wound_model_allocated"
+                    )
+                    mutated_events.pop(last)
+                    for number, row_event in enumerate(mutated_events, 1):
+                        row_event["event_id"] = f"event-{number:06d}"
+                with pytest.raises(GameLifecycleError, match="Mortal-wound prevention"):
+                    GameLifecycle.from_payload(altered)
+
             for field, replacement in (
                 ("mortal_wounds", 2),
                 ("target_unit_instance_id", target + "-changed"),

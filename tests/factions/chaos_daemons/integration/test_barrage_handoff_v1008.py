@@ -1,5 +1,6 @@
 """Carry the opposing formation across end-of-Movement damage and Shooting start."""
 
+from copy import deepcopy
 from dataclasses import replace
 from itertools import combinations
 from math import isclose
@@ -22,8 +23,9 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons
     swallow_energy,
 )
 from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import UnitMusterSelection
-from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.rules_unit_geometry import (
     placed_alive_geometry_models_for_component_unit as physical,
 )
@@ -242,3 +244,37 @@ def test_barrage_then_fascination(attached: bool) -> None:
         )
         assert payload_object(die["spec"])["actor_id"] == leader.model_id
     assert_replay(session)
+
+    if attached:
+        _assert_protection_source(session.lifecycle, disruption_id)
+
+
+def _assert_protection_source(lifecycle: GameLifecycle, unrelated_source: str) -> None:
+    # Change both copies together. Matching the area result to the terminal
+    # application alone cannot authenticate the grant on the casualty.
+    changed = deepcopy(lifecycle.to_payload())
+    events_to_check = {
+        "mortal_wound_model_destructions_finalized",
+        "movement_area_damage_resolved",
+    }
+    for event in changed["decisions"]["event_log"]:
+        if event["event_type"] not in events_to_check:
+            continue
+        events_to_check.remove(event["event_type"])
+        application = payload_object(payload_object(event["payload"])["application"])
+        resolutions = application["feel_no_pain_resolutions"]
+        assert isinstance(resolutions, list)
+        (resolution,) = resolutions
+        protection = payload_object(resolution)
+        rolls = protection["rolls"]
+        assert isinstance(rolls, list)
+        (roll,) = rolls
+        for record in (protection, payload_object(roll)):
+            source = payload_object(record["source"])
+            assert source["source_id"] == swallow_energy.SOURCE
+            source["source_id"] = unrelated_source
+    assert not events_to_check
+    with pytest.raises(
+        GameLifecycleError, match="Mortal-wound destruction completion binding drift"
+    ):
+        GameLifecycle.from_payload(changed)
