@@ -1,6 +1,46 @@
 {
   "base": "60b702c305bbe81ca4386f5dc06411a855616706",
   "changes": {
+    "docs/performance/current/daemon-four-60b702c3-external_contract_source_reuse.json": {
+      "after_sha256": "a7d4a25030ee64b7fd41bb761cbc4aede7ffa1adae67be1a3319ffae62f52ee2",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "a7d4a25030ee64b7fd41bb761cbc4aede7ffa1adae67be1a3319ffae62f52ee2",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-four-60b702c3-reconstruction.json": {
+      "after_sha256": "976bab0d85042a38d8beb8e8cbfd3fc67dfb64dfffafb839447480368f57d3d2",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "976bab0d85042a38d8beb8e8cbfd3fc67dfb64dfffafb839447480368f57d3d2",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-four-60b702c3-setup.json": {
+      "after_sha256": "5a86b9a9429876dd2bd588224b4ef64e7a59d49390f51526854cf58fd30396b4",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "5a86b9a9429876dd2bd588224b4ef64e7a59d49390f51526854cf58fd30396b4",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/daemon-four-60b702c3-external-contract.sha256": {
+      "after_sha256": "7d7a9fb7ff0425c7837b8883288084f0f262f3da366e6081e89a2d9d66fb3f1e",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "7d7a9fb7ff0425c7837b8883288084f0f262f3da366e6081e89a2d9d66fb3f1e",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "254d85f2a7cdcd2aa84062acc22f1d6b05085857cad336dec2e1f749d510d5b6",
       "before_sha256": "88541b8d4eec92a75b43942e867b0a98e002f7c63171a5cda00aa00063fe1f1f",
@@ -136,6 +176,38 @@
   "operation_map_sha256": "fedbe5ed3b182ecc94bde649f2902f8acfd1b99f8a31fec7bfbaa68a69e0f8bc",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "docs/performance/current/daemon-four-60b702c3-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-four-60b702c3-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-four-60b702c3-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/daemon-four-60b702c3-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+      "selected_families": [],
+      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
+      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
       "operations": [
