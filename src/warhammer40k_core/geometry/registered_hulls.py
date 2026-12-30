@@ -42,7 +42,7 @@ def _read() -> MappingProxyType[str, RaisedHull]:
     raw = Path(__file__).with_name("registered_hulls_v1.json").read_bytes()
     if (
         hashlib.sha256(raw).hexdigest()
-        != "d6a1ef91b2eb2a90b15fdeb5997a9a72d6cf049d35c0da6968486aceec8d7bfe"
+        != "6699852e3466dcc77bc29aa67d0089ce8260b416094dff42e463cffd8ca9b57f"
     ):
         raise ValueError("Raised hull source identity changed.")
     table = msgspec.json.decode(raw, type=_Registry)

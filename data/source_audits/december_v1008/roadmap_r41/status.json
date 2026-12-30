@@ -1,5 +1,5 @@
 {
-  "as_of_main": "8834d83c665ba8acaa4485b904aa0359a45f4d6b",
+  "as_of_main": "8e2299dbc53f673f41c9c59b799b35263b3a5cfd",
   "completion_rule": "Every assigned group must have linked merged PR coverage and verified evidence. Record those PRs, the full group set and verification references in completion. Resolve all blockers first.",
   "context_only": {
     "900": "Original 74-batch evidence index",
@@ -95,11 +95,21 @@
       "status": "completed"
     },
     "P02": {
-      "blockers": [
-        "Verify the integrated geometry and roster controls on the release candidate."
-      ],
-      "completion": null,
-      "delivery": "private-only",
+      "blockers": [],
+      "completion": {
+        "groups": [
+          6,
+          11,
+          17,
+          18
+        ],
+        "prs": [
+          909
+        ],
+        "verification": "Merged 8e2299dbc53f673f41c9c59b799b35263b3a5cfd. Match all 15 P02 sheets against test_december_registered_catalog.py and the linked physical kit tests. Thirteen added price records and two existing sources cover all four groups.",
+        "verified": true
+      },
+      "delivery": "completed",
       "evidence": [
         {
           "scope": "Private Neophyte allocation and deployment replay.",
@@ -130,12 +140,45 @@
           "scope": "Private tests cover the tapered Land Speeder nose and the Sporocyst rib radius at different heights, including setup, movement, sight lines and exact replay.",
           "sha256": "1fcb3c3de574a61fb0d0e67b24cf088e236c3f478755ebf688b05be789a4542d",
           "status": "private-tested"
+        },
+        {
+          "paths": [
+            "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/december_2026/kaius-stock.json",
+            "tests/data/december-continuous-subjects.json",
+            "tests/data/december-fitted-bases.json",
+            "tests/data/december-kit-price-origins.json",
+            "tests/data/december-ork-support.json",
+            "tests/data/december-projected-hulls.json",
+            "tests/data/december-role-controls.json",
+            "tests/data/december-stepped-subjects.json",
+            "tests/data/december-talonstrike.json",
+            "tests/data/december-warbuggies.json",
+            "tests/data/registered_hull_v1.json",
+            "tests/infrastructure/missions/unit/test_december_fitted_bases.py",
+            "tests/infrastructure/missions/unit/test_december_kaius.py",
+            "tests/infrastructure/missions/unit/test_december_ork_support.py",
+            "tests/infrastructure/missions/unit/test_december_projected_hulls.py",
+            "tests/infrastructure/missions/unit/test_december_registered_catalog.py",
+            "tests/infrastructure/missions/unit/test_december_role_geometry.py",
+            "tests/infrastructure/missions/unit/test_december_stormsword.py",
+            "tests/infrastructure/missions/unit/test_december_talonstrike.py",
+            "tests/infrastructure/missions/unit/test_december_warbuggies.py",
+            "tests/support/december_projected_hulls.py"
+          ],
+          "pr": 909,
+          "scope": "G6 covers Kaius and his four eligible recipients, Warbuggy equipment and both Land Speeder loadouts. G11 covers six equipment-dependent bases. G17 covers Boyz kits, Talonstrike roles and Kroot Farstalkers. G18 covers Squighog roles, front, rear and dual Stormsword mounts and the Sporocyst body. These checks cover physical allocation and placement, with nominal hulls where specified. Combat rules remain separate.",
+          "verified_groups": [
+            6,
+            11,
+            17,
+            18
+          ]
         }
       ],
       "name": "Factory geometry after physical allocation",
       "open_prs": [],
-      "public_status": "outstanding",
-      "status": "started"
+      "public_status": "completed",
+      "status": "completed"
     },
     "P03": {
       "blockers": [
@@ -918,6 +961,14 @@
       "merged_at": "2026-12-28T18:34:29Z",
       "state": "merged",
       "title": "Track R4.1 package delivery and bind December roster prices to legal unit sizes"
+    },
+    "909": {
+      "base": "8834d83c665ba8acaa4485b904aa0359a45f4d6b",
+      "head": "191933ea509f37b6e11d4a88e900078b087c1d21",
+      "merge": "8e2299dbc53f673f41c9c59b799b35263b3a5cfd",
+      "merged_at": "2026-12-29T03:49:57Z",
+      "state": "merged",
+      "title": "Bind P02 geometry to physical loadouts, record P01 closure and rebalance behavioral CI"
     }
   },
   "schedule_sha256": "2d11173fd18057f01de1a982014468d02f0469ae2d6528787d1a339a09fa3b24",

@@ -60078,6 +60078,437 @@
       "families": [],
       "sensitive": false,
       "mandatory": false
+    },
+    "p03-deployment-geometry-infiltrator-physical-distance": {
+      "paths": [
+        "src/warhammer40k_core/engine/deployment_geometry.py"
+      ],
+      "owners": [
+        "_append_infiltrator_enemy_zone_violations",
+        "append_geometry_violations"
+      ],
+      "families": [
+        "setup"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-large-model-setup-own-zone-base": {
+      "paths": [
+        "src/warhammer40k_core/engine/large_model_setup.py"
+      ],
+      "owners": [
+        "base_wholly_within_zone"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-large-model-setup-frame-setup-region-distance": {
+      "paths": [
+        "src/warhammer40k_core/engine/large_model_setup.py"
+      ],
+      "owners": [
+        "model_bounds",
+        "model_within_zone_distance"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-prebattle-own-zone-scout": {
+      "paths": [
+        "src/warhammer40k_core/engine/prebattle.py"
+      ],
+      "owners": [
+        "_rules_unit_wholly_within_zones"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-prebattle-setup-geometry-own-zone-redeploy": {
+      "paths": [
+        "src/warhammer40k_core/engine/prebattle_setup_geometry.py"
+      ],
+      "owners": [
+        "append_setup_geometry_violations"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-reserves-frame-strategic-reserve-bounds": {
+      "paths": [
+        "src/warhammer40k_core/engine/reserves.py"
+      ],
+      "owners": [
+        "append_enemy_deployment_zone_violations",
+        "model_wholly_within_any_edge_band"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-scout-movement-scout-physical-distance": {
+      "paths": [
+        "src/warhammer40k_core/engine/scout_movement.py"
+      ],
+      "owners": [
+        "_append_scout_enemy_distance_violations"
+      ],
+      "families": [
+        "setup"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-model-geometry-registered-hull-projection": {
+      "paths": [
+        "src/warhammer40k_core/geometry/model_geometry.py"
+      ],
+      "owners": [
+        "ModelGeometry.from_catalog_record"
+      ],
+      "families": [
+        "roster",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "p03-registered-bodies-stock-frame-body": {
+      "paths": [
+        "src/warhammer40k_core/geometry/registered_bodies.py"
+      ],
+      "owners": [
+        "_read"
+      ],
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-registered-bodies-v1-stock-frame-body": {
+      "paths": [
+        "src/warhammer40k_core/geometry/registered_bodies_v1.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "roster",
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-registered-hulls-explicit-hull-registration": {
+      "paths": [
+        "src/warhammer40k_core/geometry/registered_hulls.py"
+      ],
+      "owners": [
+        "_read"
+      ],
+      "families": [
+        "roster",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "p03-registered-hulls-v1-explicit-hull-registration": {
+      "paths": [
+        "src/warhammer40k_core/geometry/registered_hulls_v1.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "roster",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "p03-setup-fit-raised-oval-interior-fit": {
+      "paths": [
+        "src/warhammer40k_core/geometry/setup_fit.py"
+      ],
+      "owners": [
+        "_fit"
+      ],
+      "families": [
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "p03-mercurial-coterie-v995-queue8-faction-muster-controls": {
+      "paths": [
+        "tests/factions/emperors_children/mercurial_coterie_v995.py"
+      ],
+      "owners": [
+        "phase_fixture"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-test-cruel-raiders-clearance-edge-band-oval-clearance-control": {
+      "paths": [
+        "tests/factions/emperors_children/unit/test_cruel_raiders_clearance.py"
+      ],
+      "owners": [
+        "@module",
+        "test_cruel_raiders_oval_enemy_clearance"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-test-construct-geometry-oval-support-controls": {
+      "paths": [
+        "tests/factions/necrons/unit/test_construct_geometry.py"
+      ],
+      "owners": [
+        "@module",
+        "test_avoidable_body_overhang_on_oval_support"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "p03-test-december-fitted-bases-december-stock-test-fitted-equipment": {
+      "paths": [
+        "tests/infrastructure/missions/unit/test_december_fitted_bases.py"
+      ],
+      "owners": [
+        "test_stock_construct_placement"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "p03-test-infiltrator-projection-infiltrator-physical-distance-control": {
+      "paths": [
+        "tests/rules/section03/test_infiltrator_projection.py"
+      ],
+      "owners": [
+        "@module",
+        "_vehicle",
+        "test_infiltrator_distance_to_deployed_hull",
+        "test_infiltrator_rotated_enemy_and_zone"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-test-infiltrator-zone-infiltrator-zone-clearance-control": {
+      "paths": [
+        "tests/rules/section03/test_infiltrator_zone.py"
+      ],
+      "owners": [
+        "@module",
+        "_clearance_zone",
+        "test_cutout_rims_require_a_common_reachable_point",
+        "test_infiltrator_zone_clearance",
+        "test_oval_clearance_respects_open_hole_and_disjoint_cutouts",
+        "test_zone_parts_share_cutouts_and_reject_missing_bounds"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-test-own-zone-own-zone-controls": {
+      "paths": [
+        "tests/rules/section03/test_own_zone.py"
+      ],
+      "owners": [
+        "@module",
+        "test_closed_ellipse_fit_preserves_tangency_and_union",
+        "test_oval_deployment_at_companion_cutout",
+        "test_own_zone_excludes_the_open_cutout_between_chord_samples",
+        "test_prebattle_oval_origin_and_setup_share_own_zone"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-test-rotated-ingress-reserve-rotated-ingress-control": {
+      "paths": [
+        "tests/rules/section03/test_rotated_ingress.py"
+      ],
+      "owners": [
+        "@module",
+        "test_binary_oval_contact",
+        "test_reserve_projection_at_rotated_face"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-test-stock-zone-stock-zone-controls": {
+      "paths": [
+        "tests/rules/section03/test_stock_zone.py"
+      ],
+      "owners": [
+        "@module",
+        "_paired_russ",
+        "_rows",
+        "_unit",
+        "test_stock_front_at_deployment_boundary",
+        "test_stock_formation",
+        "test_altar_infiltration",
+        "test_stock_fortification_authority",
+        "test_stock_fortification_fits_both_stepped_zones",
+        "test_frame_envelope_without_weapon_admission",
+        "test_starstele_neighbor_distance_before_separation"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-test-geometry-frame-reserve-boundary-control": {
+      "paths": [
+        "tests/rules/section20/test_geometry.py"
+      ],
+      "owners": [
+        "test_projected_frame_reserve_limits"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-test-scout-boundary-qualification40-exact-5734010f9646dcd0": {
+      "paths": [
+        "tests/rules/section24/test_scout_boundary.py"
+      ],
+      "owners": [
+        "test_scout_endpoint_enemy_footprint"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "p03-test-explicit-stock-explicit-stock-controls": {
+      "paths": [
+        "tests/rules/test_explicit_stock.py"
+      ],
+      "owners": [
+        "@module",
+        "_stock",
+        "test_explicit_bare_layout",
+        "test_raised_stock_layout"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "p03-test-stock-vehicles-stock-frame-controls": {
+      "paths": [
+        "tests/rules/test_stock_vehicles.py"
+      ],
+      "owners": [
+        "@module",
+        "test_stock_frame_loadouts"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-stock-fixtures": {
+      "paths": [
+        "tests/data/land-raider-stock.json",
+        "tests/data/predator-bare.json",
+        "tests/data/stock-fleet.json",
+        "tests/data/stock-hull-inferno-v1.json",
+        "tests/data/stock-hull-sources.json",
+        "tests/data/stock-imperial.json",
+        "tests/data/stock-klos.json",
+        "tests/data/stock-marine-hover.json",
+        "tests/data/stock-mounted.json",
+        "tests/data/stock-necron-constructs.json",
+        "tests/data/stock-vehicles.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-stock-equipment-controls": {
+      "paths": [
+        "tests/rules/test_stock_hull.py"
+      ],
+      "owners": [
+        "test_grounded_stock_hull_preserves_plow_clearance_and_explicit_loadout",
+        "test_stock_equipment_under_source_keywords"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "p03-ordinary-stock-deployment": {
+      "paths": [
+        "src/warhammer40k_core/engine/fitted_geometry.py"
+      ],
+      "owners": [
+        "ordinary_stock_deployment"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-ordinary-fortification-setup": {
+      "paths": [
+        "src/warhammer40k_core/engine/deployment_geometry.py"
+      ],
+      "owners": [
+        "ordinary_fortification_setup"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "p03-stock-scope-documentation": {
+      "paths": [
+        "docs/FACTION_SUPPORT.md"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

@@ -25,12 +25,16 @@ from warhammer40k_core.engine.endpoint_placement import (
     objective_marker_endpoint_placement_violation,
     terrain_endpoint_placement_violation,
 )
+from warhammer40k_core.engine.fitted_geometry import ordinary_stock_deployment
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.large_model_setup import (
+    base_wholly_within_zone,
     deployment_body_containment,
+    model_within_zone_distance,
     oversized_deployment_violation,
 )
-from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.phase import GameLifecycleError, SetupStep
 from warhammer40k_core.engine.rules_units import RulesUnitView
 from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.physical_model import models_overlap_physically
@@ -78,12 +82,7 @@ def append_geometry_violations(
                 )
             )
         in_deployment_zone = any(
-            shapely_backend.base_footprint_within_deployment_zone(
-                model.base,
-                model.pose,
-                zone,
-            )
-            for zone in deployment_zones
+            base_wholly_within_zone(model, zone.shape) for zone in deployment_zones
         )
         if model.body_parts and (in_deployment_zone or all_infiltrators):
             body_in_zone, body_in_field = deployment_body_containment(
@@ -153,8 +152,8 @@ def append_geometry_violations(
                         blocker_id=enemy_model.model_id,
                     )
                 )
-            if all_infiltrators and model.base_distance_to(enemy_model) <= (
-                _INFILTRATORS_DISTANCE_INCHES + _EPSILON
+            if all_infiltrators and model.is_within_horizontal_distance(
+                enemy_model, _INFILTRATORS_DISTANCE_INCHES + _EPSILON
             ):
                 violations.append(
                     DeploymentPlacementViolation(
@@ -237,9 +236,13 @@ def append_geometry_violations(
             state=state,
             models=models,
         )
-    # Core 24.20 permits Infiltrators to deploy; retain the unsupported guard
-    # for Fortifications outside the source-linked Infiltrators path.
-    if rules_unit_has_keyword(view, "FORTIFICATION") and not all_infiltrators:
+    # Event Companion 1.1 and 1.4, p. 2 step 8. Only reviewed singleton
+    # configurations without a separate setup procedure use ordinary placement.
+    if (
+        rules_unit_has_keyword(view, "FORTIFICATION")
+        and not all_infiltrators
+        and not ordinary_fortification_setup(mission_setup, state.current_setup_step, view)
+    ):
         violations.append(
             DeploymentPlacementViolation(
                 violation_code=(
@@ -249,6 +252,30 @@ def append_geometry_violations(
                 field="unit_instance_id",
             )
         )
+
+
+def ordinary_fortification_setup(
+    mission_setup: MissionSetup, step: SetupStep | None, view: RulesUnitView
+) -> bool:
+    return (
+        step is SetupStep.DEPLOY_ARMIES
+        and (mission_setup.mission_pack_id, mission_setup.source_version, mission_setup.source_id)
+        in {
+            (
+                "11e-warhammer-event-companion-2026-07",
+                "1.1",
+                "gw-11e-warhammer-event-companion-v1-1-2026-07",
+            ),
+            (
+                "11e-warhammer-event-companion-2026-12",
+                "1.4",
+                "gw-11e-warhammer-event-companion-v1-4-2026-12",
+            ),
+        }
+        and len(view.components) == 1
+        and view.split_record is None
+        and ordinary_stock_deployment(view.components[0].unit)
+    )
 
 
 def _append_infiltrator_enemy_zone_violations(
@@ -262,12 +289,9 @@ def _append_infiltrator_enemy_zone_violations(
         for zone in mission_setup.enemy_deployment_zones_for_player(
             model_owner_player_id_from_state(state=state, model_instance_id=model.model_id)
         ):
-            distance = shapely_backend.base_footprint_distance_to_deployment_zone(
-                model.base,
-                model.pose,
-                zone,
-            )
-            if distance <= _INFILTRATORS_DISTANCE_INCHES + _EPSILON:
+            if model_within_zone_distance(
+                model, zone.shape, _INFILTRATORS_DISTANCE_INCHES + _EPSILON
+            ):
                 violations.append(
                     DeploymentPlacementViolation(
                         violation_code=(

@@ -113,7 +113,7 @@ def _edge_band_target_ids(
                 battlefield_depth_inches=battlefield.battlefield_depth_inches,
             )
             and not any(
-                model.rules_horizontal_distance_to(enemy) <= enemy_distance for enemy in enemies
+                model.is_within_horizontal_distance(enemy, enemy_distance) for enemy in enemies
             )
             for model in models
         )

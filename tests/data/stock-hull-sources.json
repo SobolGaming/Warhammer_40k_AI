@@ -1,0 +1,360 @@
+{
+ "adepta-sororitas/units/sororitas-rhino": {
+  "army_sha": "f589ff4a690092683a07f2b87a34e77e23dc385355b60061d9ac9c96e2b7ca8d",
+  "card": "ea2b890a394e004f0754fde78fbaad28f8b735e984c66b22fc32203343b3476a",
+  "distinct": 2,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "adepta-sororitas",
+   "faction_keywords": [
+    "ADEPTA SORORITAS"
+   ],
+   "name": "ADEPTA SORORITAS",
+   "source_ids": [
+    "40k-app:v1008:adepta-sororitas/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "ADEPTA SORORITAS"
+   ],
+   "keywords": [
+    "DEDICATED TRANSPORT",
+    "FRAME",
+    "IMPERIUM",
+    "SMOKE",
+    "SORORITAS RHINO",
+    "TRANSPORT",
+    "VEHICLE"
+   ]
+  },
+  "selections": 2,
+  "sheet": "e584286fad02718a8dfcc0b2cce59ba266044fe0362d6068128f1392a00768a3"
+ },
+ "anathema-psykana/units/anathema-psykana-rhino": {
+  "army_sha": "171a95052689ff3b06b13fa0263f511abac5a305ff7c980214434ed723afa6c5",
+  "card": "7a0b29e6af7f66aff439caff1d3d391e31f5b21b2ab163ec7426bcf737df2dda",
+  "distinct": 2,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "anathema-psykana",
+   "faction_keywords": [
+    "ANATHEMA PSYKANA"
+   ],
+   "name": "ANATHEMA PSYKANA",
+   "source_ids": [
+    "40k-app:v1008:anathema-psykana/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "ANATHEMA PSYKANA"
+   ],
+   "keywords": [
+    "ANATHEMA PSYKANA",
+    "DEDICATED TRANSPORT",
+    "FRAME",
+    "IMPERIUM",
+    "SMOKE",
+    "TRANSPORT",
+    "VEHICLE"
+   ]
+  },
+  "selections": 2,
+  "sheet": "f5947a992bd505ca100e7cd7fc480b65da4c8b9d7b25b661f790f37e0d20b7f7"
+ },
+ "chaos-space-marines/units/chaos-rhino": {
+  "army_sha": "9268b587de27aadf6a8977baab532858ec8eb87b7ac7eb4fab7412cbda4d427d",
+  "card": "4b43658162d5172e9fd247f286831e3404c45d5c0acf3dfb3846c53b3d60bf5b",
+  "distinct": 8,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "chaos-space-marines",
+   "faction_keywords": [
+    "HERETIC ASTARTES"
+   ],
+   "name": "CHAOS SPACE MARINES",
+   "source_ids": [
+    "40k-app:v1008:chaos-space-marines/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "HERETIC ASTARTES"
+   ],
+   "keywords": [
+    "CHAOS",
+    "DEDICATED TRANSPORT",
+    "FRAME",
+    "RHINO",
+    "SMOKE",
+    "TRANSPORT",
+    "VEHICLE"
+   ]
+  },
+  "selections": 9,
+  "sheet": "abd7d7071e37f6fd245c8cc2efedd644fd7d48c0d2a779c47b409795942e65ae"
+ },
+ "death-guard/units/chaos-rhino": {
+  "army_sha": "ddc943993d960fd76f78c57bd6a559b46740544fd2e2bb3baf4b11a4e6607892",
+  "card": "8e148902b5312fcd4002335b1cda44760148155c380c7769753cd0ca277adcaa",
+  "distinct": 8,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "death-guard",
+   "faction_keywords": [
+    "DEATH GUARD"
+   ],
+   "name": "DEATH GUARD",
+   "source_ids": [
+    "40k-app:v1008:death-guard/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "DEATH GUARD"
+   ],
+   "keywords": [
+    "CHAOS",
+    "DEDICATED TRANSPORT",
+    "FRAME",
+    "NURGLE",
+    "RHINO",
+    "SMOKE",
+    "TRANSPORT",
+    "VEHICLE"
+   ]
+  },
+  "selections": 9,
+  "sheet": "b5ba84b1fce05dd6a321f11ba2083512c86a8e3ca34459a0a76a8f7721cc32d9"
+ },
+ "grey-knights/units/razorback": {
+  "army_sha": "95d44fcfae1d667f657ff5653d9bde84b6a506e3c5379636d592d4c668127e52",
+  "card": "4e2a61ddb31e474acb20cafaf02b388ea0e77cd4d50f1f04ef3b84a84351908c",
+  "distinct": 8,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "grey-knights",
+   "faction_keywords": [
+    "GREY KNIGHTS"
+   ],
+   "name": "GREY KNIGHTS",
+   "source_ids": [
+    "40k-app:v1008:grey-knights/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "GREY KNIGHTS"
+   ],
+   "keywords": [
+    "DEDICATED TRANSPORT",
+    "FRAME",
+    "IMPERIUM",
+    "RAZORBACK",
+    "SMOKE",
+    "TRANSPORT",
+    "VEHICLE"
+   ]
+  },
+  "selections": 8,
+  "sheet": "9abb0c3f2941bfbbaf190a6862a6dff8bc90f3f4200041f8854af95c991c0e05"
+ },
+ "grey-knights/units/rhino": {
+  "army_sha": "95d44fcfae1d667f657ff5653d9bde84b6a506e3c5379636d592d4c668127e52",
+  "card": "7eb423f26ec127ffeaa0ee146c82aaf071515d63537ed4217a1c61a03c5b304c",
+  "distinct": 4,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "grey-knights",
+   "faction_keywords": [
+    "GREY KNIGHTS"
+   ],
+   "name": "GREY KNIGHTS",
+   "source_ids": [
+    "40k-app:v1008:grey-knights/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "GREY KNIGHTS"
+   ],
+   "keywords": [
+    "DEDICATED TRANSPORT",
+    "FRAME",
+    "IMPERIUM",
+    "RHINO",
+    "SMOKE",
+    "TRANSPORT",
+    "VEHICLE"
+   ]
+  },
+  "selections": 4,
+  "sheet": "bf5b0b215acd5e55b204675629bf7f1bace8677dedde1e514c30fa1d12b82581"
+ },
+ "imperial-agents/units/imperial-rhino": {
+  "army_sha": "444983995183ea057d67aabcacfc15901ab050719ede8b6c1ea475d7bb9f4ec2",
+  "card": "06e04bbe9fb4f3a56c22ae1a3b3c32bc2e0ad69186a7c3cd61ee093829731677",
+  "distinct": 2,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "imperial-agents",
+   "faction_keywords": [
+    "AGENTS OF THE IMPERIUM"
+   ],
+   "name": "IMPERIAL AGENTS",
+   "source_ids": [
+    "40k-app:v1008:imperial-agents/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "AGENTS OF THE IMPERIUM"
+   ],
+   "keywords": [
+    "DEDICATED TRANSPORT",
+    "FRAME",
+    "IMPERIAL RHINO",
+    "IMPERIUM",
+    "SMOKE",
+    "TRANSPORT",
+    "VEHICLE"
+   ]
+  },
+  "selections": 2,
+  "sheet": "bf1b486916e7c0858a8b392bc788a9d6234ae5670dca87cf46195d7e1b0f570b"
+ },
+ "orks/units/battlewagon": {
+  "army_sha": "b13b21ea76165eaa5b86f85e935cab659229e360086c5957a6cdcc9e862db60f",
+  "card": "59b732f77859ff6fb7307e76b5f87722faf05ac09e72f58ebef7a7b9382b44f5",
+  "distinct": 20,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "orks",
+   "faction_keywords": [
+    "ORKS"
+   ],
+   "name": "ORKS",
+   "source_ids": [
+    "40k-app:v1008:orks/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "ORKS"
+   ],
+   "keywords": [
+    "FRAME",
+    "TRANSPORT",
+    "VEHICLE",
+    "WAGON"
+   ]
+  },
+  "selections": 20,
+  "sheet": "f319b28591a01b96cc3836505159d3450480d9c4acbe930a12965273a87e62ec"
+ },
+ "orks/units/gunwagon": {
+  "army_sha": "b13b21ea76165eaa5b86f85e935cab659229e360086c5957a6cdcc9e862db60f",
+  "card": "baf643fb64bf99a07d3697ba07d1da9654e3f99206a3a7059b94b584472a2255",
+  "distinct": 120,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "orks",
+   "faction_keywords": [
+    "ORKS"
+   ],
+   "name": "ORKS",
+   "source_ids": [
+    "40k-app:v1008:orks/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "ORKS"
+   ],
+   "keywords": [
+    "FRAME",
+    "TRANSPORT",
+    "VEHICLE",
+    "WAGON"
+   ]
+  },
+  "selections": 120,
+  "sheet": "0b93df3917d45ee0447863f4fd3dd4c71e4c3faaf87687d3a6f4d386fb7bc449"
+ },
+ "space-marines/units/rhino": {
+  "army_sha": "acb99c53d86c62dde4d2da6b1a2d02c30ccb8d3275b777530aba583f3e75750d",
+  "card": "06f258b1011dc5a0add2941ed7d0556297c2b4dfc24c548fd3d504504f0d45ca",
+  "distinct": 2,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "space-marines",
+   "faction_keywords": [
+    "ADEPTUS ASTARTES"
+   ],
+   "name": "SPACE MARINES",
+   "source_ids": [
+    "40k-app:v1008:space-marines/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "ADEPTUS ASTARTES"
+   ],
+   "keywords": [
+    "DEDICATED TRANSPORT",
+    "FRAME",
+    "IMPERIUM",
+    "SMOKE",
+    "TRANSPORT",
+    "VEHICLE"
+   ]
+  },
+  "selections": 2,
+  "sheet": "e9549f8ea4819888ca98c6aaa2e7cfca05a354e5e6780cc82f3f5d3ab0b46bd8"
+ },
+ "thousand-sons/units/chaos-rhino": {
+  "army_sha": "ba6035784a867ceb52877976c17c13fae213a131e4c1eb12e61adae3e61e7ae6",
+  "card": "8cef76abd2fdb1c6daabc86e3326ed73f864987e783fa3fe72cf3d58e7471570",
+  "distinct": 8,
+  "faction": {
+   "army_rule_ids": [],
+   "content_scope": "matched_play",
+   "faction_id": "thousand-sons",
+   "faction_keywords": [
+    "THOUSAND SONS"
+   ],
+   "name": "THOUSAND SONS",
+   "source_ids": [
+    "40k-app:v1008:thousand-sons/army-rules"
+   ]
+  },
+  "keywords": {
+   "faction_keywords": [
+    "THOUSAND SONS"
+   ],
+   "keywords": [
+    "CHAOS",
+    "DEDICATED TRANSPORT",
+    "FRAME",
+    "RHINO",
+    "SMOKE",
+    "TRANSPORT",
+    "TZEENTCH",
+    "VEHICLE"
+   ]
+  },
+  "selections": 9,
+  "sheet": "bbc63c285810f886285bcc223992812433fff6375d84d6ec21304db2de446c11"
+ }
+}

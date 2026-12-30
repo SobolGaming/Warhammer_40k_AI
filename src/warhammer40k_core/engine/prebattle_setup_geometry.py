@@ -16,7 +16,10 @@ from warhammer40k_core.engine.endpoint_placement import (
     terrain_endpoint_placement_violation,
 )
 from warhammer40k_core.engine.game_state import GameState
-from warhammer40k_core.engine.large_model_setup import oversized_deployment_violation
+from warhammer40k_core.engine.large_model_setup import (
+    base_wholly_within_zone,
+    oversized_deployment_violation,
+)
 from warhammer40k_core.engine.prebattle import (
     REDEPLOY_PROPOSAL_KIND,
     PreBattlePlacementProposal,
@@ -32,7 +35,6 @@ from warhammer40k_core.engine.prebattle import (
 )
 from warhammer40k_core.engine.rules_units import RulesUnitView
 from warhammer40k_core.engine.unit_coherency import UnitCoherencyContext, UnitCoherencyResult
-from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.volume import Model
 
 _EPSILON = 1e-9
@@ -146,12 +148,7 @@ def append_setup_geometry_violations(
                 )
             )
         in_deployment_zone = any(
-            shapely_backend.base_footprint_within_deployment_zone(
-                model.base,
-                model.pose,
-                zone,
-            )
-            for zone in deployment_zones
+            base_wholly_within_zone(model, zone.shape) for zone in deployment_zones
         )
         if not in_deployment_zone:
             reason = oversized_deployment_violation(

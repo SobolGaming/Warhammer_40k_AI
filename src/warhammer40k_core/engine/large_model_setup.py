@@ -13,12 +13,20 @@ from warhammer40k_core.core.deployment_zones import (
     DeploymentZoneShape,
 )
 from warhammer40k_core.engine.phase import GameLifecycleError
-from warhammer40k_core.geometry.base import BaseShape, CircularBase, OvalBase, RectangularBase
+from warhammer40k_core.geometry import shapely_backend
+from warhammer40k_core.geometry.base import (
+    BaseShape,
+    CircularBase,
+    OvalBase,
+    RectangularBase,
+    TrapezoidalBase,
+)
 from warhammer40k_core.geometry.pose import Facing
 from warhammer40k_core.geometry.setup_fit import (
     Region,
     base_fits_region,
     base_fits_regions,
+    footprint_within_region_distance,
     model_fits_regions,
     model_wholly_within_regions,
 )
@@ -52,9 +60,32 @@ def _zone_region(shape: DeploymentZoneShape) -> Region:
     )
 
 
+def base_wholly_within_zone(model: Model, shape: DeploymentZoneShape) -> bool:
+    """Check only the support here. Body overhang and size exceptions are separate."""
+    try:
+        return model_wholly_within_regions(replace(model, body_parts=()), (_zone_region(shape),))
+    except VisibilityComputationError as exc:
+        raise GameLifecycleError("Deployment zone containment is unresolved.") from exc
+
+
+def model_within_zone_distance(model: Model, shape: DeploymentZoneShape, inches: float) -> bool:
+    """Check a position restriction using the model's rules footprint (17.02)."""
+    region = _zone_region(shape)
+    try:
+        return any(
+            footprint_within_region_distance(part.base, part.pose, region, inches)
+            for part in model.rules_distance_subjects()
+        )
+    except VisibilityComputationError as exc:
+        raise GameLifecycleError("Deployment zone clearance is unresolved.") from exc
+
+
 def model_bounds(model: Model) -> tuple[float, float, float, float]:
     base, pose = model.base, model.pose
     c, s = math.cos(math.radians(pose.facing.degrees)), math.sin(math.radians(pose.facing.degrees))
+    if isinstance(base, TrapezoidalBase):
+        # All four corners are native vertices. Curved supports remain analytic below.
+        return shapely_backend.footprint_for_base(base, pose).bounds
     if isinstance(base, CircularBase):
         dx = dy = base.radius
     elif isinstance(base, OvalBase):

@@ -1,0 +1,891 @@
+{
+ "alternates": [
+  {
+   "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": []
+  },
+  {
+   "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": [
+    {
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+     "option_id": "draft-option:efdd11bb71805b6559b6e33cd4b12c0f6d03cf5aae3570f0079288de0527e65c",
+     "wargear_ids": [
+      "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb"
+     ]
+    }
+   ]
+  },
+  {
+   "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": [
+    {
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+     "option_id": "draft-option:e4adb7d85da8102429657103af18660d037697a7c04f3ce30fba481162f1e00c",
+     "wargear_ids": [
+      "draft-gear:c4d59c8270db71ae78d1104d42015c541bec3ccfdaefdd95dad23df8d6fac1f6"
+     ]
+    }
+   ]
+  },
+  {
+   "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": [
+    {
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+     "option_id": "draft-option:e4adb7d85da8102429657103af18660d037697a7c04f3ce30fba481162f1e00c",
+     "wargear_ids": [
+      "draft-gear:c4d59c8270db71ae78d1104d42015c541bec3ccfdaefdd95dad23df8d6fac1f6"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+     "option_id": "draft-option:efdd11bb71805b6559b6e33cd4b12c0f6d03cf5aae3570f0079288de0527e65c",
+     "wargear_ids": [
+      "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb"
+     ]
+    }
+   ]
+  },
+  {
+   "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": [
+    {
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+     "option_id": "draft-option:a9c7b000d69993f55b71c787af3dc3eb9436f47e6d88a8db50be58657d687b53",
+     "wargear_ids": [
+      "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624"
+     ]
+    }
+   ]
+  },
+  {
+   "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": [
+    {
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+     "option_id": "draft-option:a9c7b000d69993f55b71c787af3dc3eb9436f47e6d88a8db50be58657d687b53",
+     "wargear_ids": [
+      "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+     "option_id": "draft-option:efdd11bb71805b6559b6e33cd4b12c0f6d03cf5aae3570f0079288de0527e65c",
+     "wargear_ids": [
+      "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb"
+     ]
+    }
+   ]
+  },
+  {
+   "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": [
+    {
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+     "option_id": "draft-option:2749f2e746b2d825d5a02efc8dca9ab58607194477783b548ff2a3976cc9654d",
+     "wargear_ids": [
+      "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb"
+     ]
+    }
+   ]
+  },
+  {
+   "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": [
+    {
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+     "option_id": "draft-option:2749f2e746b2d825d5a02efc8dca9ab58607194477783b548ff2a3976cc9654d",
+     "wargear_ids": [
+      "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+     "option_id": "draft-option:e4adb7d85da8102429657103af18660d037697a7c04f3ce30fba481162f1e00c",
+     "wargear_ids": [
+      "draft-gear:c4d59c8270db71ae78d1104d42015c541bec3ccfdaefdd95dad23df8d6fac1f6"
+     ]
+    }
+   ]
+  }
+ ],
+ "card": "8cef76abd2fdb1c6daabc86e3326ed73f864987e783fa3fe72cf3d58e7471570",
+ "catalog": {
+  "army_rules": [],
+  "catalog_id": "chassis-fixture",
+  "datasheets": [
+   {
+    "abilities": [],
+    "attachment_eligibilities": [],
+    "composition": [
+     {
+      "max_models": 1,
+      "min_models": 1,
+      "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b"
+     }
+    ],
+    "content_scope": "matched_play",
+    "damaged_effects": [],
+    "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino",
+    "keywords": {
+     "faction_keywords": [
+      "CORE"
+     ],
+     "keywords": [
+      "CHAOS",
+      "DEDICATED TRANSPORT",
+      "FRAME",
+      "RHINO",
+      "SMOKE",
+      "TRANSPORT",
+      "TZEENTCH",
+      "VEHICLE"
+     ]
+    },
+    "model_profiles": [
+     {
+      "base_size": {
+       "diameter_mm": null,
+       "kind": "rectangular",
+       "length_mm": 114.99999999999999,
+       "width_mm": 75.0
+      },
+      "characteristics": [
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "ballistic_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "invulnerable_save",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "leadership",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "movement",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 2,
+        "characteristic": "objective_control",
+        "final": 2,
+        "raw": 2,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "save",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 9,
+        "characteristic": "toughness",
+        "final": 9,
+        "raw": 9,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "weapon_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 10,
+        "characteristic": "wounds",
+        "final": 10,
+        "raw": 10,
+        "value_kind": "numeric"
+       }
+      ],
+      "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+      "name": "Chaos Rhino",
+      "requires_geometry_record": true,
+      "source_ids": [
+       "40k-app:v1008:thousand-sons/units/chaos-rhino"
+      ]
+     }
+    ],
+    "mustering_options": [],
+    "name": "Chaos Rhino",
+    "source_ids": [
+     "40k-app:v1008:thousand-sons/units/chaos-rhino"
+    ],
+    "wargear_options": [
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [],
+      "effects": [
+       {
+        "kind": "add_wargear",
+        "model_count": 1,
+        "wargear_count": 1,
+        "wargear_id": "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb"
+       }
+      ],
+      "max_selections": 1,
+      "min_selections": 0,
+      "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+      "option_id": "draft-option:2749f2e746b2d825d5a02efc8dca9ab58607194477783b548ff2a3976cc9654d",
+      "selection_limit": {
+       "max_group_selections": 1,
+       "max_group_selections_per_increment": 1,
+       "max_option_selections_per_increment": 1,
+       "models_per_increment": 1,
+       "selection_group_id": "draft-group:1d408f3c272a1b9d3d96bb5111853769fe4a8d0c6eda1fae96ef9f48d09b9f6f"
+      },
+      "source_ids": [
+       "40k-app:v1008:1d408f3c272a1b9d3d96bb5111853769fe4a8d0c6eda1fae96ef9f48d09b9f6f"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:ee2fef7ad87a00b1ba335b1c0efe5b65e247124338bfe3ba5ddd06c2af2ea754"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:ee2fef7ad87a00b1ba335b1c0efe5b65e247124338bfe3ba5ddd06c2af2ea754"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+      "option_id": "draft-option:98b4f959464bb575f7742e84e810ab09c1d06625f85d1e9475bd167cb80b193c",
+      "source_ids": [
+       "40k-app:v1008:cc64e6139eb020409e7e637c79a9818037504385ae197fd378bf83e57cf7411a"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [],
+      "effects": [
+       {
+        "kind": "add_wargear",
+        "model_count": 1,
+        "wargear_count": 1,
+        "wargear_id": "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624"
+       }
+      ],
+      "max_selections": 1,
+      "min_selections": 0,
+      "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+      "option_id": "draft-option:a9c7b000d69993f55b71c787af3dc3eb9436f47e6d88a8db50be58657d687b53",
+      "selection_limit": {
+       "max_group_selections": 1,
+       "max_group_selections_per_increment": 1,
+       "max_option_selections_per_increment": 1,
+       "models_per_increment": 1,
+       "selection_group_id": "draft-group:c79e2e571bf80b6dfc7e0573e14e3830c38955cd8e20a08e8c350ec917703bb5"
+      },
+      "source_ids": [
+       "40k-app:v1008:1dc4183c1a8578e39af35c8c6c279986d9bf13585f653670da92f5ffbe610766"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:c4d59c8270db71ae78d1104d42015c541bec3ccfdaefdd95dad23df8d6fac1f6"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [],
+      "effects": [
+       {
+        "kind": "add_wargear",
+        "model_count": 1,
+        "wargear_count": 1,
+        "wargear_id": "draft-gear:c4d59c8270db71ae78d1104d42015c541bec3ccfdaefdd95dad23df8d6fac1f6"
+       }
+      ],
+      "max_selections": 1,
+      "min_selections": 0,
+      "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+      "option_id": "draft-option:e4adb7d85da8102429657103af18660d037697a7c04f3ce30fba481162f1e00c",
+      "selection_limit": {
+       "max_group_selections": 1,
+       "max_group_selections_per_increment": 1,
+       "max_option_selections_per_increment": 1,
+       "models_per_increment": 1,
+       "selection_group_id": "draft-group:c79e2e571bf80b6dfc7e0573e14e3830c38955cd8e20a08e8c350ec917703bb5"
+      },
+      "source_ids": [
+       "40k-app:v1008:1dc4183c1a8578e39af35c8c6c279986d9bf13585f653670da92f5ffbe610766"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [],
+      "effects": [
+       {
+        "kind": "replace_wargear",
+        "model_count": 1,
+        "replaced_wargear_id": "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624",
+        "wargear_count": 1,
+        "wargear_id": "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb"
+       }
+      ],
+      "max_selections": 1,
+      "min_selections": 0,
+      "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+      "option_id": "draft-option:efdd11bb71805b6559b6e33cd4b12c0f6d03cf5aae3570f0079288de0527e65c",
+      "selection_limit": {
+       "max_group_selections": 1,
+       "max_group_selections_per_increment": 1,
+       "max_option_selections_per_increment": 1,
+       "models_per_increment": 1,
+       "selection_group_id": "draft-group:1d408f3c272a1b9d3d96bb5111853769fe4a8d0c6eda1fae96ef9f48d09b9f6f"
+      },
+      "source_ids": [
+       "40k-app:v1008:1d408f3c272a1b9d3d96bb5111853769fe4a8d0c6eda1fae96ef9f48d09b9f6f"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+      "option_id": "draft-option:f1e952ac59dc3e6434452c02e2c17e559962a3e3fd9a278a5a554fcfbd89ac43",
+      "source_ids": [
+       "40k-app:v1008:cc64e6139eb020409e7e637c79a9818037504385ae197fd378bf83e57cf7411a"
+      ]
+     }
+    ]
+   }
+  ],
+  "detachments": [],
+  "enhancements": [],
+  "factions": [
+   {
+    "army_rule_ids": [],
+    "content_scope": "matched_play",
+    "faction_id": "core-fixture",
+    "faction_keywords": [
+     "CORE"
+    ],
+    "name": "Core fixture",
+    "source_ids": []
+   }
+  ],
+  "ruleset_id": {
+   "edition": "11e",
+   "game": "warhammer_40000",
+   "version": "core-v2-phase14a-ca2026-27"
+  },
+  "source_ids": [],
+  "source_package_id": "private-v1008",
+  "stratagems": [],
+  "wargear": [
+   {
+    "name": "inferno combi-bolter",
+    "source_ids": [
+     "40k-app:v1008:195a62b8addf3c92dc5e1ef656f3e1d92a9755f7cbd98a92766b53b88e7aeec3"
+    ],
+    "wargear_id": "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624",
+    "weapon_profiles": [
+     {
+      "abilities": [
+       {
+        "ability_id": "rapid-fire:2",
+        "ability_kind": "rapid_fire",
+        "condition": null,
+        "name": "rapid_fire",
+        "parameters": [
+         {
+          "name": "value",
+          "value": 2
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       }
+      ],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": -2,
+       "characteristic": "armor_penetration",
+       "final": -2,
+       "raw": -2,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 2
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 1
+      },
+      "keywords": [
+       "Rapid Fire"
+      ],
+      "name": "Inferno combi-bolter",
+      "profile_id": "draft-profile:195a62b8addf3c92dc5e1ef656f3e1d92a9755f7cbd98a92766b53b88e7aeec3",
+      "range_profile": {
+       "distance_inches": 24,
+       "kind": "distance"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 3,
+       "characteristic": "ballistic_skill",
+       "final": 3,
+       "raw": 3,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:195a62b8addf3c92dc5e1ef656f3e1d92a9755f7cbd98a92766b53b88e7aeec3"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 5,
+       "characteristic": "strength",
+       "final": 5,
+       "raw": 5,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "havoc launcher",
+    "source_ids": [
+     "40k-app:v1008:ed82dc0249e1e3a5904372e75b3c9f3999b58ec5ac3e4a61a30d8a078a505164"
+    ],
+    "wargear_id": "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb",
+    "weapon_profiles": [
+     {
+      "abilities": [],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": 0,
+       "characteristic": "armor_penetration",
+       "final": 0,
+       "raw": 0,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": {
+        "modifier": 0,
+        "quantity": 1,
+        "sides": 6
+       },
+       "fixed_attacks": null
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 1
+      },
+      "keywords": [
+       "Blast"
+      ],
+      "name": "Havoc launcher",
+      "profile_id": "draft-profile:ed82dc0249e1e3a5904372e75b3c9f3999b58ec5ac3e4a61a30d8a078a505164",
+      "range_profile": {
+       "distance_inches": 48,
+       "kind": "distance"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 3,
+       "characteristic": "ballistic_skill",
+       "final": 3,
+       "raw": 3,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:ed82dc0249e1e3a5904372e75b3c9f3999b58ec5ac3e4a61a30d8a078a505164"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 5,
+       "characteristic": "strength",
+       "final": 5,
+       "raw": 5,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "inferno combi-weapon",
+    "source_ids": [
+     "40k-app:v1008:f79b2d1b7c162f939078ecac31bdf451fba9d334a0d5b70778cd229ff6bc54e3"
+    ],
+    "wargear_id": "draft-gear:c4d59c8270db71ae78d1104d42015c541bec3ccfdaefdd95dad23df8d6fac1f6",
+    "weapon_profiles": [
+     {
+      "abilities": [
+       {
+        "ability_id": "anti-keyword:infantry:4",
+        "ability_kind": "anti_keyword",
+        "condition": null,
+        "name": "anti_keyword",
+        "parameters": [
+         {
+          "name": "keyword",
+          "value": "INFANTRY"
+         },
+         {
+          "name": "threshold",
+          "value": 4
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       },
+       {
+        "ability_id": "devastating-wounds:mortal_wounds",
+        "ability_kind": "devastating_wounds",
+        "condition": null,
+        "name": "devastating_wounds",
+        "parameters": [
+         {
+          "name": "effect",
+          "value": "mortal_wounds"
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       },
+       {
+        "ability_id": "rapid-fire:1",
+        "ability_kind": "rapid_fire",
+        "condition": null,
+        "name": "rapid_fire",
+        "parameters": [
+         {
+          "name": "value",
+          "value": 1
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       }
+      ],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": -2,
+       "characteristic": "armor_penetration",
+       "final": -2,
+       "raw": -2,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 1
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 1
+      },
+      "keywords": [
+       "Devastating Wounds",
+       "Rapid Fire"
+      ],
+      "name": "Inferno combi-weapon",
+      "profile_id": "draft-profile:f79b2d1b7c162f939078ecac31bdf451fba9d334a0d5b70778cd229ff6bc54e3",
+      "range_profile": {
+       "distance_inches": 24,
+       "kind": "distance"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 4,
+       "characteristic": "ballistic_skill",
+       "final": 4,
+       "raw": 4,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:f79b2d1b7c162f939078ecac31bdf451fba9d334a0d5b70778cd229ff6bc54e3"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 5,
+       "characteristic": "strength",
+       "final": 5,
+       "raw": 5,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "armoured tracks",
+    "source_ids": [
+     "40k-app:v1008:58456d7f72378f27936b34b4c210dc6b18dc77f492f21bf9bd4b20e407590ce0"
+    ],
+    "wargear_id": "draft-gear:ee2fef7ad87a00b1ba335b1c0efe5b65e247124338bfe3ba5ddd06c2af2ea754",
+    "weapon_profiles": [
+     {
+      "abilities": [],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": 0,
+       "characteristic": "armor_penetration",
+       "final": 0,
+       "raw": 0,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 3
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 1
+      },
+      "keywords": [],
+      "name": "Armoured tracks",
+      "profile_id": "draft-profile:58456d7f72378f27936b34b4c210dc6b18dc77f492f21bf9bd4b20e407590ce0",
+      "range_profile": {
+       "distance_inches": null,
+       "kind": "melee"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 4,
+       "characteristic": "weapon_skill",
+       "final": 4,
+       "raw": 4,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:58456d7f72378f27936b34b4c210dc6b18dc77f492f21bf9bd4b20e407590ce0"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 6,
+       "characteristic": "strength",
+       "final": 6,
+       "raw": 6,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "gear": [
+  "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624",
+  "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624",
+  "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb",
+  "draft-gear:ee2fef7ad87a00b1ba335b1c0efe5b65e247124338bfe3ba5ddd06c2af2ea754"
+ ],
+ "record": {
+  "evidence": [
+   {
+    "canonical_dimensions": {
+     "length": 4.52755905511811,
+     "width": 2.952755905511811
+    },
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "document_reference": "owner-estimated-simulation-mm-2026-12-28T21:32:39Z",
+    "evidence_id": "draft-geometry:138d153f44b7256e4f6fafffde986d4fabc607da7e32d419c4cd4d38f6a715f0",
+    "evidence_kind": "user_supplied_estimate",
+    "measurement_kind": "footprint",
+    "origin": "footprint_center_table_surface",
+    "reviewer_status": "provisional_estimate",
+    "source_dimensions": {
+     "length": 115.0,
+     "width": 75.0
+    },
+    "source_id": "estimate:237e72d324e06ee54fe0f1a44327d65c3468de2b711d554ba01bfae258523b2b",
+    "source_units": "millimeters",
+    "url": null
+   },
+   {
+    "canonical_dimensions": {
+     "height": 2.952755905511811
+    },
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "document_reference": "owner-estimated-simulation-mm-2026-12-28T21:32:39Z",
+    "evidence_id": "draft-geometry:e477b12222ee90f6ab684125ec266925f42cd8db3a20d4a2564f8632a454ad2c",
+    "evidence_kind": "user_supplied_estimate",
+    "measurement_kind": "height",
+    "origin": "footprint_center_table_surface",
+    "reviewer_status": "provisional_estimate",
+    "source_dimensions": {
+     "height": 75.0
+    },
+    "source_id": "estimate:237e72d324e06ee54fe0f1a44327d65c3468de2b711d554ba01bfae258523b2b",
+    "source_units": "millimeters",
+    "url": null
+   }
+  ],
+  "footprint": {
+   "canonical_units": "inches",
+   "coordinate_frame": "model_centered_z_up",
+   "evidence_id": "draft-geometry:138d153f44b7256e4f6fafffde986d4fabc607da7e32d419c4cd4d38f6a715f0",
+   "footprint_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b:hull",
+   "footprint_kind": "rectangular",
+   "origin": "footprint_center_table_surface",
+   "parts": [
+    {
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "evidence_id": "draft-geometry:138d153f44b7256e4f6fafffde986d4fabc607da7e32d419c4cd4d38f6a715f0",
+     "footprint_kind": "rectangular",
+     "offset_x_inches": 0.0,
+     "offset_y_inches": 0.0,
+     "origin": "footprint_center_table_surface",
+     "part_id": "chassis",
+     "radius_x_inches": 2.263779527559055,
+     "radius_y_inches": 1.4763779527559056,
+     "source_units": "millimeters"
+    }
+   ],
+   "source_units": "millimeters"
+  },
+  "height": {
+   "canonical_units": "inches",
+   "coordinate_frame": "model_centered_z_up",
+   "evidence_id": "draft-geometry:e477b12222ee90f6ab684125ec266925f42cd8db3a20d4a2564f8632a454ad2c",
+   "height_inches": 2.952755905511811,
+   "origin": "footprint_center_table_surface",
+   "source_units": "millimeters"
+  },
+  "model_geometry_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+  "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+  "rules_footprint_policy": "use_hull",
+  "source_ids": [
+   "estimate:237e72d324e06ee54fe0f1a44327d65c3468de2b711d554ba01bfae258523b2b"
+  ],
+  "support_base": null,
+  "z_offset": null
+ },
+ "selection": {
+  "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino",
+  "model_profile_selections": [
+   {
+    "model_count": 1,
+    "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b"
+   }
+  ],
+  "mustering_option_selections": [],
+  "unit_selection_id": "vehicle",
+  "wargear_selections": [
+   {
+    "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+    "option_id": "draft-option:2749f2e746b2d825d5a02efc8dca9ab58607194477783b548ff2a3976cc9654d",
+    "wargear_ids": [
+     "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb"
+    ]
+   },
+   {
+    "model_profile_id": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+    "option_id": "draft-option:a9c7b000d69993f55b71c787af3dc3eb9436f47e6d88a8db50be58657d687b53",
+    "wargear_ids": [
+     "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624"
+    ]
+   }
+  ]
+ }
+}

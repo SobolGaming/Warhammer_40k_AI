@@ -1,0 +1,4307 @@
+{
+ "astra-militarum/units/leman-russ-battle-tank": {
+  "card": "96109b3ad7d3e36d3bc4fb3c2de21c9e50b53193fe7e7cc32fdc4475b16eabda",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:8f49b9d3fe71e00d268eff1e8151e17009bd7113023e1e8fb549017eb18969cf",
+   "datasheets": [
+    {
+     "abilities": [
+      {
+       "ability_id": "1bb169ff04e85495d103e47fdfa7c4b5b06c64c0e034b64af049c8402c63467c",
+       "effect_description": "Each time this model makes an attack that targets an enemy unit, re-roll a Hit roll of 1 and, if that unit is within range of an objective marker you do not control, you can re-roll the Hit roll instead.",
+       "name": "Armoured Spearhead",
+       "parameter_tokens": [],
+       "rule_ir_diagnostics": [],
+       "rule_ir_payload": {
+        "clauses": [
+         {
+          "clause_id": "40k-app:v1008:1bb169ff04e85495d103e47fdfa7c4b5b06c64c0e034b64af049c8402c63467c:clause:001",
+          "conditions": [
+           {
+            "kind": "target_constraint",
+            "parameters": [
+             {
+              "key": "full_reroll_when",
+              "value": "objective_not_controlled"
+             }
+            ],
+            "source_span": {
+             "end": 203,
+             "start": 0,
+             "text": "Each time this model makes an attack that targets an enemy unit, re-roll a Hit roll of 1 and, if that unit is within range of an objective marker you do not control, you can re-roll the Hit roll instead."
+            }
+           }
+          ],
+          "diagnostics": [],
+          "duration": null,
+          "effects": [
+           {
+            "kind": "reroll_permission",
+            "parameters": [
+             {
+              "key": "attack_kind",
+              "value": "any"
+             },
+             {
+              "key": "mandatory",
+              "value": true
+             },
+             {
+              "key": "reroll_unmodified_value",
+              "value": 1
+             },
+             {
+              "key": "roll_type",
+              "value": "hit"
+             }
+            ],
+            "source_span": {
+             "end": 203,
+             "start": 0,
+             "text": "Each time this model makes an attack that targets an enemy unit, re-roll a Hit roll of 1 and, if that unit is within range of an objective marker you do not control, you can re-roll the Hit roll instead."
+            }
+           }
+          ],
+          "source_span": {
+           "end": 203,
+           "start": 0,
+           "text": "Each time this model makes an attack that targets an enemy unit, re-roll a Hit roll of 1 and, if that unit is within range of an objective marker you do not control, you can re-roll the Hit roll instead."
+          },
+          "target": {
+           "kind": "this_model",
+           "parameters": [],
+           "source_span": {
+            "end": 20,
+            "start": 10,
+            "text": "this model"
+           }
+          },
+          "template_id": "phase17c:reroll-permission",
+          "trigger": null,
+          "unsupported_reason": null
+         }
+        ],
+        "diagnostics": [],
+        "ir_hash": "7d325090183ceeb4c49772a3f19f67d4f9651bea7b1bdb8e29dba6b4126c127d",
+        "normalized_text": "Each time this model makes an attack that targets an enemy unit, re-roll a Hit roll of 1 and, if that unit is within range of an objective marker you do not control, you can re-roll the Hit roll instead.",
+        "parser_version": "phase17c-rule-parser-v4",
+        "rule_id": "40k-app:v1008:1bb169ff04e85495d103e47fdfa7c4b5b06c64c0e034b64af049c8402c63467c",
+        "schema_version": "phase17c-rule-ir-v1",
+        "source_id": "40k-app:v1008:1bb169ff04e85495d103e47fdfa7c4b5b06c64c0e034b64af049c8402c63467c"
+       },
+       "source_id": "40k-app:v1008:1bb169ff04e85495d103e47fdfa7c4b5b06c64c0e034b64af049c8402c63467c",
+       "source_kind": "datasheet",
+       "source_wargear_id": null,
+       "support": "generic_rule_ir",
+       "timing_tags": []
+      }
+     ],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "draft-sheet:40k-app:v1008:astra-militarum/units/leman-russ-battle-tank",
+     "keywords": {
+      "faction_keywords": [
+       "ASTRA MILITARUM"
+      ],
+      "keywords": [
+       "FRAME",
+       "IMPERIUM",
+       "LEMAN RUSS BATTLE TANK",
+       "SMOKE",
+       "SQUADRON",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 120.0,
+        "width_mm": 85.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 7,
+         "characteristic": "leadership",
+         "final": 7,
+         "raw": 7,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 10,
+         "characteristic": "movement",
+         "final": 10,
+         "raw": 10,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 3,
+         "characteristic": "objective_control",
+         "final": 3,
+         "raw": 3,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 11,
+         "characteristic": "toughness",
+         "final": 11,
+         "raw": 11,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 13,
+         "characteristic": "wounds",
+         "final": 13,
+         "raw": 13,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "name": "Leman Russ Battle Tank",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Leman Russ Battle Tank",
+     "source_ids": [
+      "40k-app:v1008:astra-militarum/units/leman-russ-battle-tank"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:94625685a6acce919061327c56933d039f33f02330624d80219a92171edfb7ee"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear",
+         "model_count": 1,
+         "wargear_count": 2,
+         "wargear_id": "draft-gear:94625685a6acce919061327c56933d039f33f02330624d80219a92171edfb7ee"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:0173c92e75f407bbec77b97442d7ca6b10cb58df44bee8a5bbb32d284f6af56e"
+       },
+       "source_ids": [
+        "40k-app:v1008:0173c92e75f407bbec77b97442d7ca6b10cb58df44bee8a5bbb32d284f6af56e"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:11046cbc870c9413dc3c7461848dbd8afee94204c71ba816647738159a7f96fa"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear",
+         "model_count": 1,
+         "wargear_count": 2,
+         "wargear_id": "draft-gear:11046cbc870c9413dc3c7461848dbd8afee94204c71ba816647738159a7f96fa"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:0173c92e75f407bbec77b97442d7ca6b10cb58df44bee8a5bbb32d284f6af56e"
+       },
+       "source_ids": [
+        "40k-app:v1008:0173c92e75f407bbec77b97442d7ca6b10cb58df44bee8a5bbb32d284f6af56e"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:3de2daa21852037f5e9a711606ac8c9c1e3f5ac455ccb0fa7b37da0a9e94e8fd"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:3de2daa21852037f5e9a711606ac8c9c1e3f5ac455ccb0fa7b37da0a9e94e8fd"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:4247c0881415640cf5d396b9da8212b2611c8fb36cfca75ebc0f7ca205982768",
+       "source_ids": [
+        "40k-app:v1008:9bf3ab4f91787516d64ec3912e38f8a52ac6fc052dde55a308a88fe4ccd295c8"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:4b3e9f8c025972bf87e4bf1f59b99d3e2cce1a52f9560e43569be416c8908a1f"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear",
+         "model_count": 1,
+         "wargear_count": 2,
+         "wargear_id": "draft-gear:4b3e9f8c025972bf87e4bf1f59b99d3e2cce1a52f9560e43569be416c8908a1f"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:0173c92e75f407bbec77b97442d7ca6b10cb58df44bee8a5bbb32d284f6af56e"
+       },
+       "source_ids": [
+        "40k-app:v1008:0173c92e75f407bbec77b97442d7ca6b10cb58df44bee8a5bbb32d284f6af56e"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:6dc418e23151113b03b2be93628e827d1b71a9a3e921e3f01ab0a06846007bdc"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:6dc418e23151113b03b2be93628e827d1b71a9a3e921e3f01ab0a06846007bdc"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:5611c729d917c7db4da43f28138c8457c1d81b91db731e5e99b8d8b65e705e3b",
+       "source_ids": [
+        "40k-app:v1008:9bf3ab4f91787516d64ec3912e38f8a52ac6fc052dde55a308a88fe4ccd295c8"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:685f2dbb6ac30478f91244abd89823d7dde1fdcd8f66c098e410b3eaad4d5a35"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:685f2dbb6ac30478f91244abd89823d7dde1fdcd8f66c098e410b3eaad4d5a35"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:6d7c895fa1b7f03bb85882e9521416bf5c4a5ba7d99b760a88c16221bcb82f89",
+       "source_ids": [
+        "40k-app:v1008:9bf3ab4f91787516d64ec3912e38f8a52ac6fc052dde55a308a88fe4ccd295c8"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:5ba8d9129938cff511d48ee9f35527020aec30c1a45f435893f9ffbae54865ec"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear",
+         "model_count": 1,
+         "wargear_count": 2,
+         "wargear_id": "draft-gear:5ba8d9129938cff511d48ee9f35527020aec30c1a45f435893f9ffbae54865ec"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:0173c92e75f407bbec77b97442d7ca6b10cb58df44bee8a5bbb32d284f6af56e"
+       },
+       "source_ids": [
+        "40k-app:v1008:0173c92e75f407bbec77b97442d7ca6b10cb58df44bee8a5bbb32d284f6af56e"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:30ac413cb5ed5d39838b70a156a1248128d843299bb1f9aebd999c7b870ab558"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:30ac413cb5ed5d39838b70a156a1248128d843299bb1f9aebd999c7b870ab558"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:773a77b30eca689978f1b5b95a58f597ab6aca43c3d7973ac6e3047b161568a3"
+       },
+       "source_ids": [
+        "40k-app:v1008:773a77b30eca689978f1b5b95a58f597ab6aca43c3d7973ac6e3047b161568a3"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:94625685a6acce919061327c56933d039f33f02330624d80219a92171edfb7ee"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "replace_wargear",
+         "model_count": 1,
+         "replaced_wargear_id": "draft-gear:6dc418e23151113b03b2be93628e827d1b71a9a3e921e3f01ab0a06846007bdc",
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:94625685a6acce919061327c56933d039f33f02330624d80219a92171edfb7ee"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:3c549248b7170355069dd1949505b8b1998e1687b11a67f95a23252790a2d3dd"
+       },
+       "source_ids": [
+        "40k-app:v1008:3c549248b7170355069dd1949505b8b1998e1687b11a67f95a23252790a2d3dd"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:4b3e9f8c025972bf87e4bf1f59b99d3e2cce1a52f9560e43569be416c8908a1f"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "replace_wargear",
+         "model_count": 1,
+         "replaced_wargear_id": "draft-gear:6dc418e23151113b03b2be93628e827d1b71a9a3e921e3f01ab0a06846007bdc",
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:4b3e9f8c025972bf87e4bf1f59b99d3e2cce1a52f9560e43569be416c8908a1f"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:3c549248b7170355069dd1949505b8b1998e1687b11a67f95a23252790a2d3dd"
+       },
+       "source_ids": [
+        "40k-app:v1008:3c549248b7170355069dd1949505b8b1998e1687b11a67f95a23252790a2d3dd"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:4b2943b8c17da60ccdd060433f8d302ea78d700193db9207681af72e0ab9ade4"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:4b2943b8c17da60ccdd060433f8d302ea78d700193db9207681af72e0ab9ade4"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:fd2fefe658e637b6597db2f4cc4565aa7bdfa79c386af637d570b92f085dfc8d"
+       },
+       "source_ids": [
+        "40k-app:v1008:fd2fefe658e637b6597db2f4cc4565aa7bdfa79c386af637d570b92f085dfc8d"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:661cd735731c3d8451a31b82f7b438dcd6c4d172137137f041b05bcb8b040263"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:661cd735731c3d8451a31b82f7b438dcd6c4d172137137f041b05bcb8b040263"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+       "option_id": "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:fd2fefe658e637b6597db2f4cc4565aa7bdfa79c386af637d570b92f085dfc8d"
+       },
+       "source_ids": [
+        "40k-app:v1008:fd2fefe658e637b6597db2f4cc4565aa7bdfa79c386af637d570b92f085dfc8d"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "astra-militarum",
+     "faction_keywords": [
+      "ASTRA MILITARUM"
+     ],
+     "name": "Astra Militarum",
+     "source_ids": [
+      "faction-app:astra-militarum"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:0173c92e75f407bbec77b97442d7ca6b10cb58df44bee8a5bbb32d284f6af56e",
+    "40k-app:v1008:08896dafd4d2f59e4311e4c6293a9dd557840df2e6b59b4c18e6786d3ce5fc04",
+    "40k-app:v1008:0971236c6f3e97168a668da03e386e8a667c0bb1d2605f45c3f27e7604dbee7a",
+    "40k-app:v1008:1bb169ff04e85495d103e47fdfa7c4b5b06c64c0e034b64af049c8402c63467c",
+    "40k-app:v1008:1c486f1c9a3cddd83c987c88782088ac1874918c474336c46f3e07f8f6126f33",
+    "40k-app:v1008:3c549248b7170355069dd1949505b8b1998e1687b11a67f95a23252790a2d3dd",
+    "40k-app:v1008:57db07ed99568ad71ae6543011400ce32701b8bf95b9ff3df47d68d7041fb2ef",
+    "40k-app:v1008:773a77b30eca689978f1b5b95a58f597ab6aca43c3d7973ac6e3047b161568a3",
+    "40k-app:v1008:9bf3ab4f91787516d64ec3912e38f8a52ac6fc052dde55a308a88fe4ccd295c8",
+    "40k-app:v1008:9e24ea99e62ae6a00d09b4768bd38e71a466f5e45e10bf27e9af7afce846b5b3",
+    "40k-app:v1008:astra-militarum/units/leman-russ-battle-tank",
+    "40k-app:v1008:b64c2f7d45dac0138681fa2689876152b0cc4fcb85f77d2bd11a91c4fd4b40e9",
+    "40k-app:v1008:bd58ceb4d3912e248efe5f0e3ed9f3970881c292020246b30997808d92fa19a8",
+    "40k-app:v1008:c095835aefa5ea18d3d8b73e783fa7e4488450c2fdae142984ad5788c33cf6df",
+    "40k-app:v1008:d2f2690b5299848b13746404de26ee01fb6c735b7bb0b82d5fec92c63a92af3b",
+    "40k-app:v1008:dc5ccae9ea931460f1bf877f7e94561e54cb7ac49763397ef8448cb00a99dfed",
+    "40k-app:v1008:e8d438bea17794c2b40b18e25743c4752cc1aa448aae1f42015bf6a48e5418d8",
+    "40k-app:v1008:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+    "40k-app:v1008:fd2fefe658e637b6597db2f4cc4565aa7bdfa79c386af637d570b92f085dfc8d",
+    "faction-app:astra-militarum"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "plasma cannon",
+     "source_ids": [
+      "40k-app:v1008:08896dafd4d2f59e4311e4c6293a9dd557840df2e6b59b4c18e6786d3ce5fc04",
+      "40k-app:v1008:1c486f1c9a3cddd83c987c88782088ac1874918c474336c46f3e07f8f6126f33"
+     ],
+     "wargear_id": "draft-gear:11046cbc870c9413dc3c7461848dbd8afee94204c71ba816647738159a7f96fa",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 0,
+         "quantity": 1,
+         "sides": 3
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [
+        "Blast",
+        "Hazardous"
+       ],
+       "name": "Plasma cannon (supercharge)",
+       "profile_id": "draft-profile:08896dafd4d2f59e4311e4c6293a9dd557840df2e6b59b4c18e6786d3ce5fc04",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:08896dafd4d2f59e4311e4c6293a9dd557840df2e6b59b4c18e6786d3ce5fc04"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      },
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -2,
+        "characteristic": "armor_penetration",
+        "final": -2,
+        "raw": -2,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 0,
+         "quantity": 1,
+         "sides": 3
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Blast"
+       ],
+       "name": "Plasma cannon (standard)",
+       "profile_id": "draft-profile:1c486f1c9a3cddd83c987c88782088ac1874918c474336c46f3e07f8f6126f33",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:1c486f1c9a3cddd83c987c88782088ac1874918c474336c46f3e07f8f6126f33"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 7,
+        "characteristic": "strength",
+        "final": 7,
+        "raw": 7,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "hunter-killer missile",
+     "source_ids": [
+      "40k-app:v1008:0971236c6f3e97168a668da03e386e8a667c0bb1d2605f45c3f27e7604dbee7a"
+     ],
+     "wargear_id": "draft-gear:30ac413cb5ed5d39838b70a156a1248128d843299bb1f9aebd999c7b870ab558",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 1
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 0,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [
+        "One Shot"
+       ],
+       "name": "Hunter-killer missile",
+       "profile_id": "draft-profile:0971236c6f3e97168a668da03e386e8a667c0bb1d2605f45c3f27e7604dbee7a",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:0971236c6f3e97168a668da03e386e8a667c0bb1d2605f45c3f27e7604dbee7a"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 14,
+        "characteristic": "strength",
+        "final": 14,
+        "raw": 14,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:9e24ea99e62ae6a00d09b4768bd38e71a466f5e45e10bf27e9af7afce846b5b3"
+     ],
+     "wargear_id": "draft-gear:3de2daa21852037f5e9a711606ac8c9c1e3f5ac455ccb0fa7b37da0a9e94e8fd",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured tracks",
+       "profile_id": "draft-profile:9e24ea99e62ae6a00d09b4768bd38e71a466f5e45e10bf27e9af7afce846b5b3",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:9e24ea99e62ae6a00d09b4768bd38e71a466f5e45e10bf27e9af7afce846b5b3"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 7,
+        "characteristic": "strength",
+        "final": 7,
+        "raw": 7,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "storm bolter",
+     "source_ids": [
+      "40k-app:v1008:b64c2f7d45dac0138681fa2689876152b0cc4fcb85f77d2bd11a91c4fd4b40e9"
+     ],
+     "wargear_id": "draft-gear:4b2943b8c17da60ccdd060433f8d302ea78d700193db9207681af72e0ab9ade4",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "rapid-fire:2",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 2
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Rapid Fire"
+       ],
+       "name": "Storm bolter",
+       "profile_id": "draft-profile:b64c2f7d45dac0138681fa2689876152b0cc4fcb85f77d2bd11a91c4fd4b40e9",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:b64c2f7d45dac0138681fa2689876152b0cc4fcb85f77d2bd11a91c4fd4b40e9"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "strength",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "heavy bolter",
+     "source_ids": [
+      "40k-app:v1008:57db07ed99568ad71ae6543011400ce32701b8bf95b9ff3df47d68d7041fb2ef"
+     ],
+     "wargear_id": "draft-gear:4b3e9f8c025972bf87e4bf1f59b99d3e2cce1a52f9560e43569be416c8908a1f",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "sustained-hits:1",
+         "ability_kind": "sustained_hits",
+         "condition": null,
+         "name": "sustained_hits",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [
+        "Sustained Hits"
+       ],
+       "name": "Heavy bolter",
+       "profile_id": "draft-profile:57db07ed99568ad71ae6543011400ce32701b8bf95b9ff3df47d68d7041fb2ef",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:57db07ed99568ad71ae6543011400ce32701b8bf95b9ff3df47d68d7041fb2ef"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "multi-melta",
+     "source_ids": [
+      "40k-app:v1008:d2f2690b5299848b13746404de26ee01fb6c735b7bb0b82d5fec92c63a92af3b"
+     ],
+     "wargear_id": "draft-gear:5ba8d9129938cff511d48ee9f35527020aec30c1a45f435893f9ffbae54865ec",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "melta:2",
+         "ability_kind": "melta",
+         "condition": null,
+         "name": "melta",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 2
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -4,
+        "characteristic": "armor_penetration",
+        "final": -4,
+        "raw": -4,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 0,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [
+        "Melta"
+       ],
+       "name": "Multi-melta",
+       "profile_id": "draft-profile:d2f2690b5299848b13746404de26ee01fb6c735b7bb0b82d5fec92c63a92af3b",
+       "range_profile": {
+        "distance_inches": 18,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:d2f2690b5299848b13746404de26ee01fb6c735b7bb0b82d5fec92c63a92af3b"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 9,
+        "characteristic": "strength",
+        "final": 9,
+        "raw": 9,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "heavy stubber",
+     "source_ids": [
+      "40k-app:v1008:dc5ccae9ea931460f1bf877f7e94561e54cb7ac49763397ef8448cb00a99dfed"
+     ],
+     "wargear_id": "draft-gear:661cd735731c3d8451a31b82f7b438dcd6c4d172137137f041b05bcb8b040263",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "rapid-fire:3",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 3
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Rapid Fire"
+       ],
+       "name": "Heavy stubber",
+       "profile_id": "draft-profile:dc5ccae9ea931460f1bf877f7e94561e54cb7ac49763397ef8448cb00a99dfed",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:dc5ccae9ea931460f1bf877f7e94561e54cb7ac49763397ef8448cb00a99dfed"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "strength",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "leman russ battle cannon",
+     "source_ids": [
+      "40k-app:v1008:e8d438bea17794c2b40b18e25743c4752cc1aa448aae1f42015bf6a48e5418d8"
+     ],
+     "wargear_id": "draft-gear:685f2dbb6ac30478f91244abd89823d7dde1fdcd8f66c098e410b3eaad4d5a35",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 3,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 3
+       },
+       "keywords": [
+        "Blast"
+       ],
+       "name": "Leman Russ battle cannon",
+       "profile_id": "draft-profile:e8d438bea17794c2b40b18e25743c4752cc1aa448aae1f42015bf6a48e5418d8",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:e8d438bea17794c2b40b18e25743c4752cc1aa448aae1f42015bf6a48e5418d8"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 10,
+        "characteristic": "strength",
+        "final": 10,
+        "raw": 10,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "lascannon",
+     "source_ids": [
+      "40k-app:v1008:c095835aefa5ea18d3d8b73e783fa7e4488450c2fdae142984ad5788c33cf6df"
+     ],
+     "wargear_id": "draft-gear:6dc418e23151113b03b2be93628e827d1b71a9a3e921e3f01ab0a06846007bdc",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 1
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 1,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Lascannon",
+       "profile_id": "draft-profile:c095835aefa5ea18d3d8b73e783fa7e4488450c2fdae142984ad5788c33cf6df",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:c095835aefa5ea18d3d8b73e783fa7e4488450c2fdae142984ad5788c33cf6df"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "heavy flamer",
+     "source_ids": [
+      "40k-app:v1008:bd58ceb4d3912e248efe5f0e3ed9f3970881c292020246b30997808d92fa19a8"
+     ],
+     "wargear_id": "draft-gear:94625685a6acce919061327c56933d039f33f02330624d80219a92171edfb7ee",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 0,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Ignores Cover",
+        "Torrent"
+       ],
+       "name": "Heavy flamer",
+       "profile_id": "draft-profile:bd58ceb4d3912e248efe5f0e3ed9f3970881c292020246b30997808d92fa19a8",
+       "range_profile": {
+        "distance_inches": 12,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "ballistic_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       "source_ids": [
+        "40k-app:v1008:bd58ceb4d3912e248efe5f0e3ed9f3970881c292020246b30997808d92fa19a8"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "fits": {
+   "bare": {
+    "options": [
+     {},
+     {
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1
+     },
+     {
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1
+     },
+     {
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1
+     },
+     {
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1
+     },
+     {
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1
+     },
+     {
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     }
+    ],
+    "record": {
+     "evidence": [
+      {
+       "canonical_dimensions": {
+        "body_bottom": 2.283464566929134,
+        "body_top": 2.677165354330709,
+        "length": 2.598425196850394,
+        "width": 0.4724409448818898
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank bare battle-cannon",
+       "evidence_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:battle-cannon",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_bottom": 58.0,
+        "body_top": 68.0,
+        "length": 66.0,
+        "width": 12.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "body_top": 2.047244094488189,
+        "length": 4.724409448818898,
+        "width": 3.346456692913386
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank bare pivot",
+       "evidence_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:pivot",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_top": 52.0,
+        "length": 120.0,
+        "width": 85.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "height": 3.070866141732284
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank bare top",
+       "evidence_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:top",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "height",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "height": 78.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "body_bottom": 2.047244094488189,
+        "body_top": 3.070866141732284,
+        "length": 2.047244094488189,
+        "width": 1.8897637795275593
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank bare turret",
+       "evidence_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:turret",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_bottom": 52.0,
+        "body_top": 78.0,
+        "length": 52.0,
+        "width": 48.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      }
+     ],
+     "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:pivot",
+      "footprint_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:pivot",
+      "footprint_kind": "rectangular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:battle-cannon",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": 2.6377952755905514,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "battle-cannon",
+        "radius_x_inches": 1.299212598425197,
+        "radius_y_inches": 0.2362204724409449,
+        "source_units": "millimeters"
+       },
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:pivot",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": 0.0,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "pivot",
+        "radius_x_inches": 2.362204724409449,
+        "radius_y_inches": 1.673228346456693,
+        "source_units": "millimeters"
+       },
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:turret",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": 0.31496062992125984,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "turret",
+        "radius_x_inches": 1.0236220472440944,
+        "radius_y_inches": 0.9448818897637796,
+        "source_units": "millimeters"
+       }
+      ],
+      "source_units": "millimeters"
+     },
+     "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:top",
+      "height_inches": 3.070866141732284,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+     },
+     "model_geometry_id": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36",
+     "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+     "rules_footprint_policy": "use_hull",
+     "source_ids": [
+      "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f"
+     ],
+     "support_base": null,
+     "z_offset": null
+    }
+   },
+   "paired": {
+    "options": [
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:d51635b631ab6c1fcd7ef6a394a2a7c93a944ee8cc46b55260d4382162d1987f": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:440db1582ea0313fafc74bb71e281ab0eb7c32fc46b949639fb220e9ead508f8": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:032393865bc4f2eea10190bea7831e40995cee050a35e79e6778242c58d9f405": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:74a69ba01931baac7b7cc6056c4f9e698cac4fa5ce00353d7c74338f3cad9417": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:f8c760e9a43f464d0937bdeeaafd6c44191592b0d89e2455ce84b174cd5bb049": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     },
+     {
+      "draft-option:3c967f7d21d5a906582745bd3566d18ead0999b4d8c20830e185e2ddfc66a8d2": 1,
+      "draft-option:952549543ffdd2be1f78e3540e49e1c6379a39850fa10cf1a282d49aa8880e1b": 1,
+      "draft-option:9693a2de7074fb94d8ebc2bd21851ee9de3d1cf5688d8596dfb3d6943a66a779": 1,
+      "draft-option:def5691b3e5c434987700eda98b068768df6688b75cd135ccc910655ff650c52": 1
+     }
+    ],
+    "record": {
+     "evidence": [
+      {
+       "canonical_dimensions": {
+        "body_bottom": 2.283464566929134,
+        "body_top": 2.677165354330709,
+        "length": 2.598425196850394,
+        "width": 0.4724409448818898
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired battle-cannon",
+       "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:battle-cannon",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_bottom": 58.0,
+        "body_top": 68.0,
+        "length": 66.0,
+        "width": 12.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "body_top": 2.047244094488189,
+        "length": 4.724409448818898,
+        "width": 3.346456692913386
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired pivot",
+       "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:pivot",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_top": 52.0,
+        "length": 120.0,
+        "width": 85.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "body_bottom": 0.7086614173228347,
+        "body_top": 1.968503937007874,
+        "length": 1.968503937007874,
+        "width": 0.3937007874015748
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired sponson-left",
+       "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:sponson-left",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_bottom": 18.0,
+        "body_top": 50.0,
+        "length": 50.0,
+        "width": 10.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "body_bottom": 0.7086614173228347,
+        "body_top": 1.968503937007874,
+        "length": 1.968503937007874,
+        "width": 0.3937007874015748
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired sponson-right",
+       "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:sponson-right",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_bottom": 18.0,
+        "body_top": 50.0,
+        "length": 50.0,
+        "width": 10.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "height": 3.070866141732284
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired top",
+       "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:top",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "height",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "height": 78.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "body_bottom": 2.047244094488189,
+        "body_top": 3.070866141732284,
+        "length": 2.047244094488189,
+        "width": 1.8897637795275593
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired turret",
+       "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:turret",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_bottom": 52.0,
+        "body_top": 78.0,
+        "length": 52.0,
+        "width": 48.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      }
+     ],
+     "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:pivot",
+      "footprint_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:pivot",
+      "footprint_kind": "rectangular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:battle-cannon",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": 2.6377952755905514,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "battle-cannon",
+        "radius_x_inches": 1.299212598425197,
+        "radius_y_inches": 0.2362204724409449,
+        "source_units": "millimeters"
+       },
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:pivot",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": 0.0,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "pivot",
+        "radius_x_inches": 2.362204724409449,
+        "radius_y_inches": 1.673228346456693,
+        "source_units": "millimeters"
+       },
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:sponson-left",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": -0.11811023622047245,
+        "offset_y_inches": 1.8700787401574803,
+        "origin": "footprint_center_table_surface",
+        "part_id": "sponson-left",
+        "radius_x_inches": 0.984251968503937,
+        "radius_y_inches": 0.1968503937007874,
+        "source_units": "millimeters"
+       },
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:sponson-right",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": -0.11811023622047245,
+        "offset_y_inches": -1.8700787401574803,
+        "origin": "footprint_center_table_surface",
+        "part_id": "sponson-right",
+        "radius_x_inches": 0.984251968503937,
+        "radius_y_inches": 0.1968503937007874,
+        "source_units": "millimeters"
+       },
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:turret",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": 0.31496062992125984,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "turret",
+        "radius_x_inches": 1.0236220472440944,
+        "radius_y_inches": 0.9448818897637796,
+        "source_units": "millimeters"
+       }
+      ],
+      "source_units": "millimeters"
+     },
+     "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:top",
+      "height_inches": 3.070866141732284,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+     },
+     "model_geometry_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75",
+     "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+     "rules_footprint_policy": "use_hull",
+     "source_ids": [
+      "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f"
+     ],
+     "support_base": null,
+     "z_offset": null
+    }
+   }
+  }
+ },
+ "astra-militarum/units/leman-russ-commander": {
+  "card": "69dd3063806a8de3e0a9edd306082511882330b85d4f5c4e03d1d7c0cd667624",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:2b8109e9eb3cc43ee5b4a9c7484b2efc2011e26ca218b921376757ede8f6d8cc",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:5eda1e81ae306a2bd034ba6fea47ef3a092519f48ce90914364c8696924c8b52"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "draft-sheet:40k-app:v1008:astra-militarum/units/leman-russ-commander",
+     "keywords": {
+      "faction_keywords": [
+       "ASTRA MILITARUM"
+      ],
+      "keywords": [
+       "CHARACTER",
+       "FRAME",
+       "IMPERIUM",
+       "LEMAN RUSS COMMANDER",
+       "OFFICER",
+       "SMOKE",
+       "SQUADRON",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 120.0,
+        "width_mm": 85.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 7,
+         "characteristic": "leadership",
+         "final": 7,
+         "raw": 7,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 10,
+         "characteristic": "movement",
+         "final": 10,
+         "raw": 10,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 3,
+         "characteristic": "objective_control",
+         "final": 3,
+         "raw": 3,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 11,
+         "characteristic": "toughness",
+         "final": 11,
+         "raw": 11,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 13,
+         "characteristic": "wounds",
+         "final": 13,
+         "raw": 13,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:5eda1e81ae306a2bd034ba6fea47ef3a092519f48ce90914364c8696924c8b52",
+       "name": "Leman Russ Commander",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:astra-militarum/units/leman-russ-commander"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Leman Russ Commander",
+     "source_ids": [
+      "40k-app:v1008:astra-militarum/units/leman-russ-commander"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:3fd8d17420b52d20c5b9dbcd89a46cfdb55118fa04f027b432c1689de6a7694d"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:3fd8d17420b52d20c5b9dbcd89a46cfdb55118fa04f027b432c1689de6a7694d"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5eda1e81ae306a2bd034ba6fea47ef3a092519f48ce90914364c8696924c8b52",
+       "option_id": "draft-option:7ac6f436505ff7180564bebc1128b063f658c5991d8aaf53d05e0c7182db6e1c",
+       "source_ids": [
+        "40k-app:v1008:de52a75feddafa54b80fc732754c87c87e2700c92c77a698c5505c90a073178d"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:5f63720b901f570039c46b07327d3a0d838b4072c34c6549a135bbe501a58871"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:5f63720b901f570039c46b07327d3a0d838b4072c34c6549a135bbe501a58871"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5eda1e81ae306a2bd034ba6fea47ef3a092519f48ce90914364c8696924c8b52",
+       "option_id": "draft-option:b3be0309ce5796df3caa9e525a65fa8d8953780d4fabe5ba4508fdf5a40069ea",
+       "source_ids": [
+        "40k-app:v1008:de52a75feddafa54b80fc732754c87c87e2700c92c77a698c5505c90a073178d"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:b0480126128dea5d4564c109fb2799a494b004a10730d65a6c6dc4ec7ce21dc0"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:b0480126128dea5d4564c109fb2799a494b004a10730d65a6c6dc4ec7ce21dc0"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5eda1e81ae306a2bd034ba6fea47ef3a092519f48ce90914364c8696924c8b52",
+       "option_id": "draft-option:bb28fa7af48c70c29efcf16cb55c19d6fa72825b71c08e430e6064a894e18dfe",
+       "source_ids": [
+        "40k-app:v1008:de52a75feddafa54b80fc732754c87c87e2700c92c77a698c5505c90a073178d"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "astra-militarum",
+     "faction_keywords": [
+      "ASTRA MILITARUM"
+     ],
+     "name": "Astra Militarum",
+     "source_ids": [
+      "faction-app:astra-militarum"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:1898863a1b0fc3935aaf7cf1eef3439788a22e9090e5ef4246091bf5ad97c225",
+    "40k-app:v1008:262770743c63aae7b14c510685c44e4a670c34ae27d5d1f1173e3e5adf13856a",
+    "40k-app:v1008:a0ec11f6cee0132594d9c955d30fa4769ebd4c15078077bea7a6047d226b64dd",
+    "40k-app:v1008:astra-militarum/units/leman-russ-commander",
+    "40k-app:v1008:de52a75feddafa54b80fc732754c87c87e2700c92c77a698c5505c90a073178d",
+    "faction-app:astra-militarum"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:a0ec11f6cee0132594d9c955d30fa4769ebd4c15078077bea7a6047d226b64dd"
+     ],
+     "wargear_id": "draft-gear:3fd8d17420b52d20c5b9dbcd89a46cfdb55118fa04f027b432c1689de6a7694d",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured tracks",
+       "profile_id": "draft-profile:a0ec11f6cee0132594d9c955d30fa4769ebd4c15078077bea7a6047d226b64dd",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:a0ec11f6cee0132594d9c955d30fa4769ebd4c15078077bea7a6047d226b64dd"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 7,
+        "characteristic": "strength",
+        "final": 7,
+        "raw": 7,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "leman russ battle cannon",
+     "source_ids": [
+      "40k-app:v1008:1898863a1b0fc3935aaf7cf1eef3439788a22e9090e5ef4246091bf5ad97c225"
+     ],
+     "wargear_id": "draft-gear:5f63720b901f570039c46b07327d3a0d838b4072c34c6549a135bbe501a58871",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 3,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 3
+       },
+       "keywords": [
+        "Blast"
+       ],
+       "name": "Leman Russ battle cannon",
+       "profile_id": "draft-profile:1898863a1b0fc3935aaf7cf1eef3439788a22e9090e5ef4246091bf5ad97c225",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:1898863a1b0fc3935aaf7cf1eef3439788a22e9090e5ef4246091bf5ad97c225"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 10,
+        "characteristic": "strength",
+        "final": 10,
+        "raw": 10,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "lascannon",
+     "source_ids": [
+      "40k-app:v1008:262770743c63aae7b14c510685c44e4a670c34ae27d5d1f1173e3e5adf13856a"
+     ],
+     "wargear_id": "draft-gear:b0480126128dea5d4564c109fb2799a494b004a10730d65a6c6dc4ec7ce21dc0",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 1
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 1,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Lascannon",
+       "profile_id": "draft-profile:262770743c63aae7b14c510685c44e4a670c34ae27d5d1f1173e3e5adf13856a",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:262770743c63aae7b14c510685c44e4a670c34ae27d5d1f1173e3e5adf13856a"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "fits": {
+   "bare": {
+    "options": [
+     {}
+    ],
+    "record": {
+     "evidence": [
+      {
+       "canonical_dimensions": {
+        "body_bottom": 2.283464566929134,
+        "body_top": 2.677165354330709,
+        "length": 2.598425196850394,
+        "width": 0.4724409448818898
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated standard Leman Russ chassis in mm, 28 December 2026. +X forward, Z=0 tabletop. Commander with standard battle cannon, hull lascannon and armoured tracks only. Fenders to 52, turret including cupola to 78. battle-cannon",
+       "evidence_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:battle-cannon",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_bottom": 58.0,
+        "body_top": 68.0,
+        "length": 66.0,
+        "width": 12.0
+       },
+       "source_id": "owner-estimate:967abcd3754621de6e1d1c1bcbbb973b6a513af9e829086cfa9e7d231099b559",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "body_top": 2.047244094488189,
+        "length": 4.724409448818898,
+        "width": 3.346456692913386
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated standard Leman Russ chassis in mm, 28 December 2026. +X forward, Z=0 tabletop. Commander with standard battle cannon, hull lascannon and armoured tracks only. Fenders to 52, turret including cupola to 78. pivot",
+       "evidence_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:pivot",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_top": 52.0,
+        "length": 120.0,
+        "width": 85.0
+       },
+       "source_id": "owner-estimate:967abcd3754621de6e1d1c1bcbbb973b6a513af9e829086cfa9e7d231099b559",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "height": 3.070866141732284
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated standard Leman Russ chassis in mm, 28 December 2026. +X forward, Z=0 tabletop. Commander with standard battle cannon, hull lascannon and armoured tracks only. Fenders to 52, turret including cupola to 78. top",
+       "evidence_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:top",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "height",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "height": 78.0
+       },
+       "source_id": "owner-estimate:967abcd3754621de6e1d1c1bcbbb973b6a513af9e829086cfa9e7d231099b559",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "body_bottom": 2.047244094488189,
+        "body_top": 3.070866141732284,
+        "length": 2.047244094488189,
+        "width": 1.8897637795275593
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated standard Leman Russ chassis in mm, 28 December 2026. +X forward, Z=0 tabletop. Commander with standard battle cannon, hull lascannon and armoured tracks only. Fenders to 52, turret including cupola to 78. turret",
+       "evidence_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:turret",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "body_bottom": 52.0,
+        "body_top": 78.0,
+        "length": 52.0,
+        "width": 48.0
+       },
+       "source_id": "owner-estimate:967abcd3754621de6e1d1c1bcbbb973b6a513af9e829086cfa9e7d231099b559",
+       "source_units": "millimeters",
+       "url": null
+      }
+     ],
+     "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:pivot",
+      "footprint_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:pivot",
+      "footprint_kind": "rectangular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:battle-cannon",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": 2.6377952755905514,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "battle-cannon",
+        "radius_x_inches": 1.299212598425197,
+        "radius_y_inches": 0.2362204724409449,
+        "source_units": "millimeters"
+       },
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:pivot",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": 0.0,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "pivot",
+        "radius_x_inches": 2.362204724409449,
+        "radius_y_inches": 1.673228346456693,
+        "source_units": "millimeters"
+       },
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:turret",
+        "footprint_kind": "rectangular",
+        "offset_x_inches": 0.31496062992125984,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "turret",
+        "radius_x_inches": 1.0236220472440944,
+        "radius_y_inches": 0.9448818897637796,
+        "source_units": "millimeters"
+       }
+      ],
+      "source_units": "millimeters"
+     },
+     "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:top",
+      "height_inches": 3.070866141732284,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+     },
+     "model_geometry_id": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92",
+     "model_profile_id": "draft-model:5eda1e81ae306a2bd034ba6fea47ef3a092519f48ce90914364c8696924c8b52",
+     "rules_footprint_policy": "use_hull",
+     "source_ids": [
+      "owner-estimate:967abcd3754621de6e1d1c1bcbbb973b6a513af9e829086cfa9e7d231099b559"
+     ],
+     "support_base": null,
+     "z_offset": null
+    }
+   }
+  }
+ },
+ "drukhari/units/raider": {
+  "card": "50f6267651626dc14a120212f9b13a9172ff07056b659426bf7452c9acd36d72",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:efd13598c3da14629d0bebfc9f2bd7d0c4e131d4fc0c636347bcf279f3b67b99",
+   "datasheets": [
+    {
+     "abilities": [
+      {
+       "ability_id": "6a880f77e48865ed295f81905acbc5d0f6a72615e2b97b1c0a5a200b67c8d799",
+       "effect_description": "In your Shooting phase, when you select this model to shoot, you can spend 1 Pain token to Empower this model. While Empowered, if one or more units are embarked within this model, each time this model makes an attack with a ranged weapon that has the [ANTI] ability, you can re\u2011roll the Hit roll.",
+       "name": "Splinter Racks",
+       "parameter_tokens": [],
+       "rule_ir_diagnostics": [],
+       "rule_ir_payload": null,
+       "source_id": "40k-app:v1008:6a880f77e48865ed295f81905acbc5d0f6a72615e2b97b1c0a5a200b67c8d799",
+       "source_kind": "datasheet",
+       "source_wargear_id": null,
+       "support": "descriptor_only",
+       "timing_tags": []
+      },
+      {
+       "ability_id": "core-firing-deck",
+       "effect_description": "FIRING DECK 11",
+       "name": "Firing Deck",
+       "parameter_tokens": [
+        "11"
+       ],
+       "rule_ir_diagnostics": [],
+       "rule_ir_payload": null,
+       "source_id": "40k-app:v1008:7c30aa927d3c84c992e8414cbd34cb6281bbd8c15adc27aaebc93312d1fae58f",
+       "source_kind": "core",
+       "source_wargear_id": null,
+       "support": "descriptor_only",
+       "timing_tags": []
+      }
+     ],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "draft-sheet:40k-app:v1008:drukhari/units/raider",
+     "keywords": {
+      "faction_keywords": [
+       "DRUKHARI"
+      ],
+      "keywords": [
+       "AELDARI",
+       "DEDICATED TRANSPORT",
+       "FLY",
+       "FRAME",
+       "RAIDER",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": 60.0,
+        "kind": "circular",
+        "length_mm": null,
+        "width_mm": null
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "invulnerable_save",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 7,
+         "characteristic": "leadership",
+         "final": 7,
+         "raw": 7,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 14,
+         "characteristic": "movement",
+         "final": 14,
+         "raw": 14,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "objective_control",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 4,
+         "characteristic": "save",
+         "final": 4,
+         "raw": 4,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 8,
+         "characteristic": "toughness",
+         "final": 8,
+         "raw": 8,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 10,
+         "characteristic": "wounds",
+         "final": 10,
+         "raw": 10,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650",
+       "name": "Raider",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Raider",
+     "source_ids": [
+      "40k-app:v1008:drukhari/units/raider"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:2ec43217bd9a2dcf1cd774c246c1dce7f8a9735a969438b42f8ebb5404ed0c50"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:2ec43217bd9a2dcf1cd774c246c1dce7f8a9735a969438b42f8ebb5404ed0c50"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650",
+       "option_id": "draft-option:86ffaa4c56ddb9d01b3d3b66a4fa9ea0215062875c7422a37b79052a35839452",
+       "source_ids": [
+        "40k-app:v1008:5bd41e95004f26beacc2effb5dfb0202cc0139d0de4032a77c92d9d6e30e6cfb"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:be9c1c9cd11ae0033d93be24f4fa7c83907f8689b9ed33031d7abd72133e12e1"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "replace_wargear",
+         "model_count": 1,
+         "replaced_wargear_id": "draft-gear:2ec43217bd9a2dcf1cd774c246c1dce7f8a9735a969438b42f8ebb5404ed0c50",
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:be9c1c9cd11ae0033d93be24f4fa7c83907f8689b9ed33031d7abd72133e12e1"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650",
+       "option_id": "draft-option:ab78986095dbe5bf5aeeb2dde4b0f8e09a48cd5b9e442ca686e901cef0346b96",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:1ab386c8b1401660a9dfd6ef7b50eb979ffea58d38f6ae480745f720998a0600"
+       },
+       "source_ids": [
+        "40k-app:v1008:1ab386c8b1401660a9dfd6ef7b50eb979ffea58d38f6ae480745f720998a0600"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:e6b6d5ac7f96a1cb621ddfd4182756825ebc61b7f33ae8d5528d003ca3e16d66"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:e6b6d5ac7f96a1cb621ddfd4182756825ebc61b7f33ae8d5528d003ca3e16d66"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650",
+       "option_id": "draft-option:d7436d0bc6270fa2d46f5397648bd8ae3157ce8ad12fb1f64598ec16adba8750",
+       "source_ids": [
+        "40k-app:v1008:5bd41e95004f26beacc2effb5dfb0202cc0139d0de4032a77c92d9d6e30e6cfb"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "drukhari",
+     "faction_keywords": [
+      "DRUKHARI"
+     ],
+     "name": "Drukhari",
+     "source_ids": [
+      "phase17f:phase17e:drukhari:army-rule"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:1ab386c8b1401660a9dfd6ef7b50eb979ffea58d38f6ae480745f720998a0600",
+    "40k-app:v1008:26a771f84160d39a352b4b7ad28253fd82716fcac22abd64dc1d64483bb08840",
+    "40k-app:v1008:2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650",
+    "40k-app:v1008:50415f1dede307e6689968cbb51785ecc07f6d679891845da12e87b1e32ca51d",
+    "40k-app:v1008:5bd41e95004f26beacc2effb5dfb0202cc0139d0de4032a77c92d9d6e30e6cfb",
+    "40k-app:v1008:6a880f77e48865ed295f81905acbc5d0f6a72615e2b97b1c0a5a200b67c8d799",
+    "40k-app:v1008:7c30aa927d3c84c992e8414cbd34cb6281bbd8c15adc27aaebc93312d1fae58f",
+    "40k-app:v1008:cd9798deff939c9d6fa0fb44d8a1da035759cc9a3d8a118689e0efe09d937030",
+    "40k-app:v1008:drukhari/units/raider",
+    "phase17f:phase17e:drukhari:army-rule"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "dark lance",
+     "source_ids": [
+      "40k-app:v1008:26a771f84160d39a352b4b7ad28253fd82716fcac22abd64dc1d64483bb08840"
+     ],
+     "wargear_id": "draft-gear:2ec43217bd9a2dcf1cd774c246c1dce7f8a9735a969438b42f8ebb5404ed0c50",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 1
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 2,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Dark lance",
+       "profile_id": "draft-profile:26a771f84160d39a352b4b7ad28253fd82716fcac22abd64dc1d64483bb08840",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:26a771f84160d39a352b4b7ad28253fd82716fcac22abd64dc1d64483bb08840"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "disintegrator cannon",
+     "source_ids": [
+      "40k-app:v1008:50415f1dede307e6689968cbb51785ecc07f6d679891845da12e87b1e32ca51d"
+     ],
+     "wargear_id": "draft-gear:be9c1c9cd11ae0033d93be24f4fa7c83907f8689b9ed33031d7abd72133e12e1",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [],
+       "name": "Disintegrator cannon",
+       "profile_id": "draft-profile:50415f1dede307e6689968cbb51785ecc07f6d679891845da12e87b1e32ca51d",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:50415f1dede307e6689968cbb51785ecc07f6d679891845da12e87b1e32ca51d"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "bladevanes and chainsnares",
+     "source_ids": [
+      "40k-app:v1008:cd9798deff939c9d6fa0fb44d8a1da035759cc9a3d8a118689e0efe09d937030"
+     ],
+     "wargear_id": "draft-gear:e6b6d5ac7f96a1cb621ddfd4182756825ebc61b7f33ae8d5528d003ca3e16d66",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 3,
+         "quantity": 1,
+         "sides": 3
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Bladevanes and chainsnares",
+       "profile_id": "draft-profile:cd9798deff939c9d6fa0fb44d8a1da035759cc9a3d8a118689e0efe09d937030",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:cd9798deff939c9d6fa0fb44d8a1da035759cc9a3d8a118689e0efe09d937030"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "fits": {
+   "raider": {
+    "options": [
+     {},
+     {
+      "draft-option:ab78986095dbe5bf5aeeb2dde4b0f8e09a48cd5b9e442ca686e901cef0346b96": 1
+     }
+    ],
+    "record": {
+     "evidence": [
+      {
+       "canonical_dimensions": {
+        "diameter": 2.362204724409449,
+        "thickness": 0.11811023622047245
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. drukhari/units/raider raider pivot",
+       "evidence_id": "owner-vehicle-v1:5367bf07f588bda6f73c6a88d5a547d2834b8917edd3409b1a1dd341181e31a1:pivot",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "diameter": 60.0,
+        "thickness": 3.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "height": 4.52755905511811
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. drukhari/units/raider raider top",
+       "evidence_id": "owner-vehicle-v1:5367bf07f588bda6f73c6a88d5a547d2834b8917edd3409b1a1dd341181e31a1:top",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "height",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "height": 115.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      }
+     ],
+     "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:5367bf07f588bda6f73c6a88d5a547d2834b8917edd3409b1a1dd341181e31a1:pivot",
+      "footprint_id": "owner-vehicle-v1:5367bf07f588bda6f73c6a88d5a547d2834b8917edd3409b1a1dd341181e31a1:pivot",
+      "footprint_kind": "circular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:5367bf07f588bda6f73c6a88d5a547d2834b8917edd3409b1a1dd341181e31a1:pivot",
+        "footprint_kind": "circular",
+        "offset_x_inches": 0.0,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "pivot",
+        "radius_x_inches": 1.1811023622047245,
+        "radius_y_inches": 1.1811023622047245,
+        "source_units": "millimeters"
+       }
+      ],
+      "source_units": "millimeters"
+     },
+     "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:5367bf07f588bda6f73c6a88d5a547d2834b8917edd3409b1a1dd341181e31a1:top",
+      "height_inches": 4.52755905511811,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+     },
+     "model_geometry_id": "owner-vehicle-v1:5367bf07f588bda6f73c6a88d5a547d2834b8917edd3409b1a1dd341181e31a1",
+     "model_profile_id": "draft-model:2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650",
+     "rules_footprint_policy": "use_footprint",
+     "source_ids": [
+      "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f"
+     ],
+     "support_base": null,
+     "z_offset": null
+    }
+   }
+  }
+ },
+ "drukhari/units/ravager": {
+  "card": "a84b94d456173cc7236d0bb5a6d72829228e0c7624ac0626682b7af530d9a129",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:f199263ad267e22e1e12d64855e593ad2e9cf3dc08904ebc9018aa7091122bc1",
+   "datasheets": [
+    {
+     "abilities": [
+      {
+       "ability_id": "800fbe6b30cb1f572a74d3134c25bc4086796c1c79890dba1e6693ebb30e6344",
+       "effect_description": "Each time this model makes an attack that targets an enemy unit that is at its Starting Strength, you can re-roll the Hit roll.",
+       "name": "Eradicate the Foe",
+       "parameter_tokens": [],
+       "rule_ir_diagnostics": [],
+       "rule_ir_payload": {
+        "clauses": [
+         {
+          "clause_id": "40k-app:v1008:800fbe6b30cb1f572a74d3134c25bc4086796c1c79890dba1e6693ebb30e6344:clause:001:hit",
+          "conditions": [
+           {
+            "kind": "target_constraint",
+            "parameters": [
+             {
+              "key": "target_strength",
+              "value": "starting"
+             }
+            ],
+            "source_span": {
+             "end": 127,
+             "start": 0,
+             "text": "Each time this model makes an attack that targets an enemy unit that is at its Starting Strength, you can re-roll the Hit roll."
+            }
+           }
+          ],
+          "diagnostics": [],
+          "duration": null,
+          "effects": [
+           {
+            "kind": "reroll_permission",
+            "parameters": [
+             {
+              "key": "attack_kind",
+              "value": "any"
+             },
+             {
+              "key": "mandatory",
+              "value": false
+             },
+             {
+              "key": "roll_type",
+              "value": "hit"
+             }
+            ],
+            "source_span": {
+             "end": 126,
+             "start": 98,
+             "text": "you can re-roll the Hit roll"
+            }
+           }
+          ],
+          "source_span": {
+           "end": 127,
+           "start": 0,
+           "text": "Each time this model makes an attack that targets an enemy unit that is at its Starting Strength, you can re-roll the Hit roll."
+          },
+          "target": {
+           "kind": "this_model",
+           "parameters": [],
+           "source_span": {
+            "end": 20,
+            "start": 10,
+            "text": "this model"
+           }
+          },
+          "template_id": "phase17c:reroll-permission",
+          "trigger": null,
+          "unsupported_reason": null
+         }
+        ],
+        "diagnostics": [],
+        "ir_hash": "010fe87a00488598c8125cf29670b11807ca377105d20e1fe92d3b4063f973c9",
+        "normalized_text": "Each time this model makes an attack that targets an enemy unit that is at its Starting Strength, you can re-roll the Hit roll.",
+        "parser_version": "phase17c-rule-parser-v4",
+        "rule_id": "40k-app:v1008:800fbe6b30cb1f572a74d3134c25bc4086796c1c79890dba1e6693ebb30e6344",
+        "schema_version": "phase17c-rule-ir-v1",
+        "source_id": "40k-app:v1008:800fbe6b30cb1f572a74d3134c25bc4086796c1c79890dba1e6693ebb30e6344"
+       },
+       "source_id": "40k-app:v1008:800fbe6b30cb1f572a74d3134c25bc4086796c1c79890dba1e6693ebb30e6344",
+       "source_kind": "datasheet",
+       "source_wargear_id": null,
+       "support": "generic_rule_ir",
+       "timing_tags": []
+      }
+     ],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "draft-sheet:40k-app:v1008:drukhari/units/ravager",
+     "keywords": {
+      "faction_keywords": [
+       "DRUKHARI"
+      ],
+      "keywords": [
+       "AELDARI",
+       "FLY",
+       "FRAME",
+       "KABAL",
+       "RAVAGER",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": 60.0,
+        "kind": "circular",
+        "length_mm": null,
+        "width_mm": null
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "invulnerable_save",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 7,
+         "characteristic": "leadership",
+         "final": 7,
+         "raw": 7,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 14,
+         "characteristic": "movement",
+         "final": 14,
+         "raw": 14,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 3,
+         "characteristic": "objective_control",
+         "final": 3,
+         "raw": 3,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 4,
+         "characteristic": "save",
+         "final": 4,
+         "raw": 4,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 9,
+         "characteristic": "toughness",
+         "final": 9,
+         "raw": 9,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 11,
+         "characteristic": "wounds",
+         "final": 11,
+         "raw": 11,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc",
+       "name": "Ravager",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Ravager",
+     "source_ids": [
+      "40k-app:v1008:drukhari/units/ravager"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:c4f654d29c126cf99ab48e7c08ff4738d6bc4128cdf4de959e2c30242be0d6a4"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "replace_wargear",
+         "model_count": 1,
+         "replaced_wargear_id": "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470",
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:c4f654d29c126cf99ab48e7c08ff4738d6bc4128cdf4de959e2c30242be0d6a4"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc",
+       "option_id": "draft-option:1754be4ebdac22680682c3c0f6ff146484e658124acfff218eb89fcd7a4ffc37",
+       "selection_limit": {
+        "max_group_selections": 3,
+        "max_group_selections_per_increment": 3,
+        "max_option_selections_per_increment": 3,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:88937b0f439edab3e390511bed5461ec53052c710f060898e3de8b54402ee47c"
+       },
+       "source_ids": [
+        "40k-app:v1008:88937b0f439edab3e390511bed5461ec53052c710f060898e3de8b54402ee47c"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc",
+       "option_id": "draft-option:5c789924c9fadf701d9dffead2523d5ae31f21f88cc8fd5843f251fb2774f59a",
+       "source_ids": [
+        "40k-app:v1008:ef02aa0e87a1d502052f3a0c3653c72647b74222a090a4187186d10361ae4619"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc",
+       "option_id": "draft-option:6637e6da918fc6fcd0ce307c94f6755b0568b263fe4a27d065e092dcb5f2cc09",
+       "source_ids": [
+        "40k-app:v1008:ef02aa0e87a1d502052f3a0c3653c72647b74222a090a4187186d10361ae4619"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:31c8a22ab8eb51693900c152ad9707a1983805b0aabf38b21455cadfe9cdd33a"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:31c8a22ab8eb51693900c152ad9707a1983805b0aabf38b21455cadfe9cdd33a"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc",
+       "option_id": "draft-option:750e61292a916d430c025978f904b2708cd86cf9922062e4da4525e96e3eba00",
+       "source_ids": [
+        "40k-app:v1008:ef02aa0e87a1d502052f3a0c3653c72647b74222a090a4187186d10361ae4619"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc",
+       "option_id": "draft-option:96916fddc5779b34170b8b8640bc4cc38cb022cfd79f07741351034d75a24478",
+       "source_ids": [
+        "40k-app:v1008:ef02aa0e87a1d502052f3a0c3653c72647b74222a090a4187186d10361ae4619"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "drukhari",
+     "faction_keywords": [
+      "DRUKHARI"
+     ],
+     "name": "Drukhari",
+     "source_ids": [
+      "phase17f:phase17e:drukhari:army-rule"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:13f353db6093b571d3284303a492492c6d968fa165671074e0d4eabe0f2eeae6",
+    "40k-app:v1008:3a4187bb074fa218a26f9fad292a570c7b7471fef5518d3892650f361b2d3fbb",
+    "40k-app:v1008:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc",
+    "40k-app:v1008:7402b11859a22a8d69961eb05d202ef916ba2a1913424455e6779715f4278568",
+    "40k-app:v1008:800fbe6b30cb1f572a74d3134c25bc4086796c1c79890dba1e6693ebb30e6344",
+    "40k-app:v1008:88937b0f439edab3e390511bed5461ec53052c710f060898e3de8b54402ee47c",
+    "40k-app:v1008:drukhari/units/ravager",
+    "40k-app:v1008:ef02aa0e87a1d502052f3a0c3653c72647b74222a090a4187186d10361ae4619",
+    "phase17f:phase17e:drukhari:army-rule"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "dark lance",
+     "source_ids": [
+      "40k-app:v1008:13f353db6093b571d3284303a492492c6d968fa165671074e0d4eabe0f2eeae6"
+     ],
+     "wargear_id": "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 1
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 2,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Dark lance",
+       "profile_id": "draft-profile:13f353db6093b571d3284303a492492c6d968fa165671074e0d4eabe0f2eeae6",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:13f353db6093b571d3284303a492492c6d968fa165671074e0d4eabe0f2eeae6"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "bladevanes",
+     "source_ids": [
+      "40k-app:v1008:3a4187bb074fa218a26f9fad292a570c7b7471fef5518d3892650f361b2d3fbb"
+     ],
+     "wargear_id": "draft-gear:31c8a22ab8eb51693900c152ad9707a1983805b0aabf38b21455cadfe9cdd33a",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Bladevanes",
+       "profile_id": "draft-profile:3a4187bb074fa218a26f9fad292a570c7b7471fef5518d3892650f361b2d3fbb",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:3a4187bb074fa218a26f9fad292a570c7b7471fef5518d3892650f361b2d3fbb"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "disintegrator cannon",
+     "source_ids": [
+      "40k-app:v1008:7402b11859a22a8d69961eb05d202ef916ba2a1913424455e6779715f4278568"
+     ],
+     "wargear_id": "draft-gear:c4f654d29c126cf99ab48e7c08ff4738d6bc4128cdf4de959e2c30242be0d6a4",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [],
+       "name": "Disintegrator cannon",
+       "profile_id": "draft-profile:7402b11859a22a8d69961eb05d202ef916ba2a1913424455e6779715f4278568",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:7402b11859a22a8d69961eb05d202ef916ba2a1913424455e6779715f4278568"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "fits": {
+   "ravager": {
+    "options": [
+     {},
+     {
+      "draft-option:1754be4ebdac22680682c3c0f6ff146484e658124acfff218eb89fcd7a4ffc37": 1
+     },
+     {
+      "draft-option:1754be4ebdac22680682c3c0f6ff146484e658124acfff218eb89fcd7a4ffc37": 2
+     },
+     {
+      "draft-option:1754be4ebdac22680682c3c0f6ff146484e658124acfff218eb89fcd7a4ffc37": 3
+     }
+    ],
+    "record": {
+     "evidence": [
+      {
+       "canonical_dimensions": {
+        "diameter": 2.362204724409449,
+        "thickness": 0.11811023622047245
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. drukhari/units/ravager ravager pivot",
+       "evidence_id": "owner-vehicle-v1:b8ffdba45299ffbe5060443a293eff37029c9bc6856b78afdf356c34d3fbb999:pivot",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "diameter": 60.0,
+        "thickness": 3.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "height": 4.52755905511811
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. drukhari/units/ravager ravager top",
+       "evidence_id": "owner-vehicle-v1:b8ffdba45299ffbe5060443a293eff37029c9bc6856b78afdf356c34d3fbb999:top",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "height",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "height": 115.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      }
+     ],
+     "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:b8ffdba45299ffbe5060443a293eff37029c9bc6856b78afdf356c34d3fbb999:pivot",
+      "footprint_id": "owner-vehicle-v1:b8ffdba45299ffbe5060443a293eff37029c9bc6856b78afdf356c34d3fbb999:pivot",
+      "footprint_kind": "circular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:b8ffdba45299ffbe5060443a293eff37029c9bc6856b78afdf356c34d3fbb999:pivot",
+        "footprint_kind": "circular",
+        "offset_x_inches": 0.0,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "pivot",
+        "radius_x_inches": 1.1811023622047245,
+        "radius_y_inches": 1.1811023622047245,
+        "source_units": "millimeters"
+       }
+      ],
+      "source_units": "millimeters"
+     },
+     "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:b8ffdba45299ffbe5060443a293eff37029c9bc6856b78afdf356c34d3fbb999:top",
+      "height_inches": 4.52755905511811,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+     },
+     "model_geometry_id": "owner-vehicle-v1:b8ffdba45299ffbe5060443a293eff37029c9bc6856b78afdf356c34d3fbb999",
+     "model_profile_id": "draft-model:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc",
+     "rules_footprint_policy": "use_footprint",
+     "source_ids": [
+      "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f"
+     ],
+     "support_base": null,
+     "z_offset": null
+    }
+   }
+  }
+ },
+ "ynnari/units/ynnari-raider": {
+  "card": "b53fefe7b163252099e04ad6b42809b3b159ec0a4873f58580db22e0398c704e",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:10e9a76d8bad7f511e07b8b35915d06a46dfc6078f7f87b5e20363e3d907226c",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:21c4fa937d48af48ce0cf6566a2a4a9d73d84cfbb8a74ebefd9cdb8e09354743"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "draft-sheet:40k-app:v1008:ynnari/units/ynnari-raider",
+     "keywords": {
+      "faction_keywords": [
+       "YNNARI"
+      ],
+      "keywords": [
+       "AELDARI",
+       "DEDICATED TRANSPORT",
+       "FLY",
+       "FRAME",
+       "RAIDER",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": 60.0,
+        "kind": "circular",
+        "length_mm": null,
+        "width_mm": null
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "invulnerable_save",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 14,
+         "characteristic": "movement",
+         "final": 14,
+         "raw": 14,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "objective_control",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 4,
+         "characteristic": "save",
+         "final": 4,
+         "raw": 4,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 8,
+         "characteristic": "toughness",
+         "final": 8,
+         "raw": 8,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 10,
+         "characteristic": "wounds",
+         "final": 10,
+         "raw": 10,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:21c4fa937d48af48ce0cf6566a2a4a9d73d84cfbb8a74ebefd9cdb8e09354743",
+       "name": "Raider",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:ynnari/units/ynnari-raider"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Ynnari Raider",
+     "source_ids": [
+      "40k-app:v1008:ynnari/units/ynnari-raider"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:85d6655de992f9d6b35753d6baeff65dcc9d9806bd078b3b5cf602b10725f8fe"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "replace_wargear",
+         "model_count": 1,
+         "replaced_wargear_id": "draft-gear:add63c669dd47ac85f45a893f4d0583f942034a269825724d51b2b97d54eeae3",
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:85d6655de992f9d6b35753d6baeff65dcc9d9806bd078b3b5cf602b10725f8fe"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:21c4fa937d48af48ce0cf6566a2a4a9d73d84cfbb8a74ebefd9cdb8e09354743",
+       "option_id": "draft-option:4d0d466fd740a613fcf32a6b43838452e6ccba2bb48cd7cee3e7b8f3112be12c",
+       "selection_limit": {
+        "max_group_selections": 1,
+        "max_group_selections_per_increment": 1,
+        "max_option_selections_per_increment": 1,
+        "models_per_increment": 1,
+        "selection_group_id": "draft-group:a8a771bde55c5464959eceec96db88c148ded2c97ea2213ee1ef4518bd3d3209"
+       },
+       "source_ids": [
+        "40k-app:v1008:a8a771bde55c5464959eceec96db88c148ded2c97ea2213ee1ef4518bd3d3209"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:a4a720cf95733d88d9029811cea6ed944f39911c745e023a17836f6c67df081d"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:a4a720cf95733d88d9029811cea6ed944f39911c745e023a17836f6c67df081d"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:21c4fa937d48af48ce0cf6566a2a4a9d73d84cfbb8a74ebefd9cdb8e09354743",
+       "option_id": "draft-option:e4556a06b6d24f6fb1289209c229d4101b4148193030a54732a016c2c92ebfa2",
+       "source_ids": [
+        "40k-app:v1008:bfc8b5ea320615ddc3a4d62540ed17dfd8cca2b169a01142b92e0d22f99564a8"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:add63c669dd47ac85f45a893f4d0583f942034a269825724d51b2b97d54eeae3"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:add63c669dd47ac85f45a893f4d0583f942034a269825724d51b2b97d54eeae3"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:21c4fa937d48af48ce0cf6566a2a4a9d73d84cfbb8a74ebefd9cdb8e09354743",
+       "option_id": "draft-option:ea975f361f57fb261a5052b3dbb885113fdcb55cb1c1007458c2dc817a05ef8e",
+       "source_ids": [
+        "40k-app:v1008:bfc8b5ea320615ddc3a4d62540ed17dfd8cca2b169a01142b92e0d22f99564a8"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "ynnari",
+     "faction_keywords": [
+      "YNNARI"
+     ],
+     "name": "YNNARI",
+     "source_ids": [
+      "40k-app:v1008:ynnari/army-rules",
+      "40k-app:v1008:ynnari/detachments/devoted-of-ynnead"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:6da8d5c3be7302b05a78fdc1e66a77d69b41475f59f15075a71d355e566fc8e0",
+    "40k-app:v1008:8588eae19d6def57554d7eea23f0ee23f5a3bb3f8455168d5d72cc01431f03f5",
+    "40k-app:v1008:8fe614a9a46b05e210b3cd1b4c2b8ed0749b3f8ea2182dd484c5f60526dfb7a7",
+    "40k-app:v1008:a8a771bde55c5464959eceec96db88c148ded2c97ea2213ee1ef4518bd3d3209",
+    "40k-app:v1008:bfc8b5ea320615ddc3a4d62540ed17dfd8cca2b169a01142b92e0d22f99564a8",
+    "40k-app:v1008:ynnari/army-rules",
+    "40k-app:v1008:ynnari/detachments/devoted-of-ynnead",
+    "40k-app:v1008:ynnari/units/ynnari-raider"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "disintegrator cannon",
+     "source_ids": [
+      "40k-app:v1008:8fe614a9a46b05e210b3cd1b4c2b8ed0749b3f8ea2182dd484c5f60526dfb7a7"
+     ],
+     "wargear_id": "draft-gear:85d6655de992f9d6b35753d6baeff65dcc9d9806bd078b3b5cf602b10725f8fe",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -2,
+        "characteristic": "armor_penetration",
+        "final": -2,
+        "raw": -2,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [],
+       "name": "Disintegrator cannon",
+       "profile_id": "draft-profile:8fe614a9a46b05e210b3cd1b4c2b8ed0749b3f8ea2182dd484c5f60526dfb7a7",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:8fe614a9a46b05e210b3cd1b4c2b8ed0749b3f8ea2182dd484c5f60526dfb7a7"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "bladevanes",
+     "source_ids": [
+      "40k-app:v1008:6da8d5c3be7302b05a78fdc1e66a77d69b41475f59f15075a71d355e566fc8e0"
+     ],
+     "wargear_id": "draft-gear:a4a720cf95733d88d9029811cea6ed944f39911c745e023a17836f6c67df081d",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Bladevanes",
+       "profile_id": "draft-profile:6da8d5c3be7302b05a78fdc1e66a77d69b41475f59f15075a71d355e566fc8e0",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:6da8d5c3be7302b05a78fdc1e66a77d69b41475f59f15075a71d355e566fc8e0"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "dark lance",
+     "source_ids": [
+      "40k-app:v1008:8588eae19d6def57554d7eea23f0ee23f5a3bb3f8455168d5d72cc01431f03f5"
+     ],
+     "wargear_id": "draft-gear:add63c669dd47ac85f45a893f4d0583f942034a269825724d51b2b97d54eeae3",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 1
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 2,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Dark lance",
+       "profile_id": "draft-profile:8588eae19d6def57554d7eea23f0ee23f5a3bb3f8455168d5d72cc01431f03f5",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:8588eae19d6def57554d7eea23f0ee23f5a3bb3f8455168d5d72cc01431f03f5"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "fits": {
+   "raider": {
+    "options": [
+     {},
+     {
+      "draft-option:4d0d466fd740a613fcf32a6b43838452e6ccba2bb48cd7cee3e7b8f3112be12c": 1
+     }
+    ],
+    "record": {
+     "evidence": [
+      {
+       "canonical_dimensions": {
+        "diameter": 2.362204724409449,
+        "thickness": 0.11811023622047245
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. ynnari/units/ynnari-raider raider pivot",
+       "evidence_id": "owner-vehicle-v1:dbc8ce6febb85537c6f6dcf25313d5430af508ebf9f1dd9c615c44eb45de5e0d:pivot",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "footprint",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "diameter": 60.0,
+        "thickness": 3.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      },
+      {
+       "canonical_dimensions": {
+        "height": 4.52755905511811
+       },
+       "canonical_units": "inches",
+       "coordinate_frame": "model_centered_z_up",
+       "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. ynnari/units/ynnari-raider raider top",
+       "evidence_id": "owner-vehicle-v1:dbc8ce6febb85537c6f6dcf25313d5430af508ebf9f1dd9c615c44eb45de5e0d:top",
+       "evidence_kind": "user_supplied_estimate",
+       "measurement_kind": "height",
+       "origin": "footprint_center_table_surface",
+       "reviewer_status": "provisional_estimate",
+       "source_dimensions": {
+        "height": 115.0
+       },
+       "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+       "source_units": "millimeters",
+       "url": null
+      }
+     ],
+     "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:dbc8ce6febb85537c6f6dcf25313d5430af508ebf9f1dd9c615c44eb45de5e0d:pivot",
+      "footprint_id": "owner-vehicle-v1:dbc8ce6febb85537c6f6dcf25313d5430af508ebf9f1dd9c615c44eb45de5e0d:pivot",
+      "footprint_kind": "circular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+       {
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "evidence_id": "owner-vehicle-v1:dbc8ce6febb85537c6f6dcf25313d5430af508ebf9f1dd9c615c44eb45de5e0d:pivot",
+        "footprint_kind": "circular",
+        "offset_x_inches": 0.0,
+        "offset_y_inches": 0.0,
+        "origin": "footprint_center_table_surface",
+        "part_id": "pivot",
+        "radius_x_inches": 1.1811023622047245,
+        "radius_y_inches": 1.1811023622047245,
+        "source_units": "millimeters"
+       }
+      ],
+      "source_units": "millimeters"
+     },
+     "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:dbc8ce6febb85537c6f6dcf25313d5430af508ebf9f1dd9c615c44eb45de5e0d:top",
+      "height_inches": 4.52755905511811,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+     },
+     "model_geometry_id": "owner-vehicle-v1:dbc8ce6febb85537c6f6dcf25313d5430af508ebf9f1dd9c615c44eb45de5e0d",
+     "model_profile_id": "draft-model:21c4fa937d48af48ce0cf6566a2a4a9d73d84cfbb8a74ebefd9cdb8e09354743",
+     "rules_footprint_policy": "use_footprint",
+     "source_ids": [
+      "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f"
+     ],
+     "support_base": null,
+     "z_offset": null
+    }
+   }
+  }
+ }
+}

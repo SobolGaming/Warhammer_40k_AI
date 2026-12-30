@@ -247,20 +247,41 @@ class _StockHull(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
     record_hash: str
     gear: tuple[str, ...]
     weapon_hashes: dict[str, str]
+    unarmed_sheet_hash: str | None = None
+    formation_sheet_hash: str | None = None
+    ordinary_deployment_hash: str | None = None
 
     def validate(self, factory: UnitFactory, unit: UnitInstance) -> None:
-        if unit.datasheet_source_ids != (self.owner,) or len(unit.own_models) != 1:
-            raise FitError("Stock hull source or count drift.")
-        model = unit.own_models[0]
         sheet = factory.catalog.datasheet_by_id(unit.datasheet_id)
+        count = len(unit.own_models)
+        if unit.datasheet_source_ids != (self.owner,) or not (
+            count == 1
+            or (
+                self.formation_sheet_hash is not None
+                and digest(sheet.to_payload()) == self.formation_sheet_hash
+                and len(sheet.composition) == 1
+                and sheet.composition[0].min_models <= count <= sheet.composition[0].max_models
+            )
+        ):
+            raise FitError("Stock hull source or count drift.")
         if (
-            model.model_profile_id != self.profile
-            or len(sheet.model_profiles) != 1
+            len(sheet.model_profiles) != 1
             or digest(sheet.model_profiles[0].to_payload()) != self.model_hash
         ):
             raise FitError("Stock hull model source drift.")
-        if tuple(sorted(model.wargear_ids)) != self.gear:
-            raise FitError("No approved hull for selected equipment.")
+        for model in unit.own_models:
+            if model.model_profile_id != self.profile:
+                raise FitError("Stock hull model source drift.")
+            if model.base_size != sheet.model_profiles[0].base_size:
+                raise FitError("Stock hull base size drift.")
+            if tuple(sorted(model.wargear_ids)) != self.gear:
+                raise FitError("No approved hull for selected equipment.")
+        if not self.gear and (
+            sheet.wargear_options
+            or unit.datasheet_abilities != sheet.abilities
+            or digest(sheet.to_payload()) != self.unarmed_sheet_hash
+        ):
+            raise FitError("Stock hull unarmed sheet drift.")
         actual = {
             w.wargear_id: digest(w.to_payload())
             for w in factory.catalog.wargear
@@ -273,6 +294,9 @@ class _StockHull(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
         )
         if record is None or digest(record.to_payload()) != self.record_hash:
             raise FitError("Stock hull geometry source drift.")
+        projection = ModelGeometry.from_catalog_record(record)
+        if any(model.geometry != projection for model in unit.own_models):
+            raise FitError("Stock hull geometry projection drift.")
 
 
 class _HullTable(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
@@ -284,7 +308,7 @@ def _stock_hulls() -> dict[str, _StockHull]:
     data = Path(__file__).with_name("stock_hull_v1.json").read_bytes()
     if (
         hashlib.sha256(data).hexdigest()
-        != "0df3dbefe525bfac2687a08ad2e261bee62456a528ea655aa4cabacad329620a"
+        != "ce627989495f4062db0cfac662acba8664ec71e10bbcbcc11f13837330d0f8e3"
     ):
         raise FitError("Stock hull evidence changed.")
     table = msgspec.json.decode(data, type=_HullTable)
@@ -292,7 +316,8 @@ def _stock_hulls() -> dict[str, _StockHull]:
         table.version != 1
         or not table.bindings
         or any(
-            not row.gear or set(row.gear) != set(row.weapon_hashes)
+            (bool(row.gear) == (row.unarmed_sheet_hash is not None))
+            or set(row.gear) != set(row.weapon_hashes)
             for row in table.bindings.values()
         )
     ):
@@ -301,6 +326,18 @@ def _stock_hulls() -> dict[str, _StockHull]:
 
 
 _HULLS = _stock_hulls()
+
+
+def ordinary_stock_deployment(unit: UnitInstance) -> bool:
+    """Match a reviewed singleton independently of army and selection numbering."""
+    row = _HULLS.get(unit.datasheet_id)
+    if row is None or row.ordinary_deployment_hash is None or len(unit.own_models) != 1:
+        return False
+    payload = unit.to_payload()
+    model = payload["own_models"][0]
+    projection: dict[str, object] = {k: v for k, v in payload.items() if k != "unit_instance_id"}
+    projection["own_models"] = [{k: v for k, v in model.items() if k != "model_instance_id"}]
+    return digest(projection) == row.ordinary_deployment_hash
 
 
 def apply_fit(factory: UnitFactory, unit: UnitInstance) -> UnitInstance:

@@ -11,6 +11,8 @@ from warhammer40k_core.core.model_geometry_catalog import (
     ModelGeometryCatalogRecord,
 )
 from warhammer40k_core.engine.large_model_setup import deployment_body_containment
+from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.missions import current_tournament_mission_pack
 from warhammer40k_core.geometry.base import CircularBase
 from warhammer40k_core.geometry.model_geometry import ModelGeometry
 from warhammer40k_core.geometry.physical_model import models_overlap_physically, physical_top
@@ -86,3 +88,39 @@ def test_raised_frame(
 def test_unknown_construct_has_no_geometry_default() -> None:
     with pytest.raises(SourcePackageArtifactError, match="Unknown Necron construct"):
         construct_geometry("unknown")
+
+
+@pytest.mark.parametrize(("slug", "reach_mm"), [("obelisk", 92.5), ("tesseract-vault", 125.0)])
+def test_avoidable_body_overhang_on_oval_support(slug: str, reach_mm: float) -> None:
+    mission = MissionSetup.from_mission_pack(
+        mission_pack=current_tournament_mission_pack(),
+        mission_pool_entry_id="mission-take-and-hold-vs-take-and-hold-layout-1",
+        terrain_layout_id="take-and-hold-vs-take-and-hold-layout-1",
+        attacker_player_id="player-a",
+        defender_player_id="player-b",
+        attacker_force_disposition_id="take-and-hold",
+        defender_force_disposition_id="take-and-hold",
+    )
+    (zone,) = (z for z in mission.deployment_zones if z.player_id == "player-b")
+    geom = ModelGeometry.from_catalog_record(construct_geometry(slug))
+    # Both supports fit. A legal interior pose disproves the size exception
+    # but cannot replace the pose submitted at the right edge.
+    for x, legal in (
+        (39.0, True),
+        (44 - (reach_mm + 0.01) / 25.4, True),
+        (44 - (reach_mm - 0.01) / 25.4, False),
+    ):
+        pose = Pose.at(x, 7, facing_degrees=180)
+        model = Model(
+            slug,
+            pose,
+            geom.base_shape(),
+            ModelVolume(geom.height_inches),
+            geom.body_parts,
+            measures_every_part=True,
+        )
+        assert x + 60 / 25.4 < 44
+        assert deployment_body_containment(
+            model=model, zones=(zone,), width=44, depth=60, unrestricted_zone=False
+        ) == (legal, legal)
+        assert model.pose == pose

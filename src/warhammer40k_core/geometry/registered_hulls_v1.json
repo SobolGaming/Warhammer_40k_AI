@@ -1,5 +1,540 @@
 {
   "bindings": {
+    "model-geometry:bare-hull-v1:1bafe1d6dd54c8b9925c5c37c5d678cd94861954cf2089cb4a2b8ccffaed0669": {
+      "anchor": "model-geometry:bare-hull-v1:1bafe1d6dd54c8b9925c5c37c5d678cd94861954cf2089cb4a2b8ccffaed0669",
+      "height_source": "draft-geometry:4015ecec0c5e8d16c61181c8034964e8e42fd34203858118ae9122988b8c6431",
+      "loadouts": [
+        "a991baa940d3cea848b7d2e5ac268d3e54945e02a43a5f1ecc2f86d7279054e2"
+      ],
+      "owner": "4351f19c09832d41bd8861308ace88ccbd50c2dcc18af15e8a117990c5878670",
+      "profile": "draft-model:3ed53e47913c9b1559db1bb9556e7a25aa9e281955ba713cd496b6f72b580c18",
+      "projection": "80fed0cdc243c7a0a711ab6d64bd22621e5d2fdea125084ba7cdcdd069cb2c6c",
+      "record": "0b990783b7058907cd2074a05b9f996b6521b153bd9b9c11d47e988cb23e0242",
+      "root_height_inches": 3.070866141732284,
+      "sheet": "draft-sheet:40k-app:v1008:death-guard/units/chaos-predator-destructor",
+      "sheet_digest": "930becb80e1e8fbbf980e20a555cf57edac27d066ca8ac09236088baf67e689d",
+      "sources": [
+        "40k-app:v1008:death-guard/units/chaos-predator-destructor"
+      ],
+      "weapons": [
+        [
+          "draft-gear:30e27cb59ccf38bf44f8df232593dffa08187cc2d34d0af4e602bb382bfc9cf6",
+          "b0c06786d56df8aed21eb3066038718bae7652744e433afbf366611f7a03ab65"
+        ],
+        [
+          "draft-gear:4b0fe65d4a4b5790a3e07bc314e32e3f5cb781584bd057c97372fa90d1335b78",
+          "abd1bdba127796137af1fe603bd504f81665ebdb718ffed6f7208cb420839678"
+        ]
+      ]
+    },
+    "model-geometry:bare-hull-v1:3912a88c0fa17240728b029e3756125896610209c3c577ee45cca6aae4485783": {
+      "anchor": "model-geometry:bare-hull-v1:3912a88c0fa17240728b029e3756125896610209c3c577ee45cca6aae4485783",
+      "height_source": "draft-geometry:7ab3bc08388d44647fe2c0d00d1cf782199e4bdef551a3fcf872f21293b76933",
+      "loadouts": [
+        "ec40fac1bdf6313cea7538aa3deb2753ed070fb8463034d1a94abd81daef5428"
+      ],
+      "owner": "da9e0dfdb9ce8b93445ae62b1888576d9d9f6164df9c665ffc55991a8ca2fb5c",
+      "profile": "draft-model:8d1db536052c4c7b7b5e2da637b1f2d65dffe5d774b8376b844ebc25148cac36",
+      "projection": "19479b86e5e23e42546b386e471d5bdc41fb300f53a07ed70a78061816a7b5c6",
+      "record": "4523f7578769cb3153f0a6454c60c07155ab09cb95d16978a2d44f1aa2ccef8f",
+      "root_height_inches": 3.070866141732284,
+      "sheet": "draft-sheet:40k-app:v1008:death-guard/units/chaos-predator-annihilator",
+      "sheet_digest": "3c7dfe331edee76c01c174a33565795e8ec7e18a5ca06c9f8892a00e8d96f676",
+      "sources": [
+        "40k-app:v1008:death-guard/units/chaos-predator-annihilator"
+      ],
+      "weapons": [
+        [
+          "draft-gear:01d150b41d60901496ebe6cc68d6dd7dc3ee6ed5e47ac684cc910a5e28341d20",
+          "ea997bfbbe13b5411b76fb932e7b262dc26a0649b310068007439685174af6cf"
+        ],
+        [
+          "draft-gear:64744896166facfa0123f784895165f440da93ef1e552f5c388b4df810e5ab75",
+          "3ebdd244f56ffc8487249880abfcb910bfd1f2ebdaa4c1dc99e9796022a82345"
+        ]
+      ]
+    },
+    "model-geometry:bare-hull-v1:3baacef4f8289519556f2b47815cabb7898011a89734b7239b682a8ae97006d2": {
+      "anchor": "model-geometry:bare-hull-v1:3baacef4f8289519556f2b47815cabb7898011a89734b7239b682a8ae97006d2",
+      "height_source": "draft-geometry:7776c65b1b2952d8305c2ccc7f2c0b19359deb3d89f69611492801a983ac87d2",
+      "loadouts": [
+        "b0a09c4f60948c080cba8a423d16e147654768568487bf597048567a806d6167"
+      ],
+      "owner": "d9d72a80a4f652cc4f78d2d0f0d3193cdce602838b1ebff0d427240bbd945c6c",
+      "profile": "draft-model:ca15b6921d7682083aedbcf1920be212e3fbaf3ad0f2975f97c0ce47a138e31b",
+      "projection": "e915789f68b5162c47da916cc5c54e3c213671d466ef455761d4914146555a43",
+      "record": "9f740558a4969df28455240ba78fb13c9b536624d5f58ed760142c6d137cd862",
+      "root_height_inches": 3.070866141732284,
+      "sheet": "draft-sheet:40k-app:v1008:world-eaters/units/chaos-predator-destructor",
+      "sheet_digest": "6e2bf5d2f169552d969d82585638f9a93687403c4528e540eaeca9a82be673fe",
+      "sources": [
+        "40k-app:v1008:world-eaters/units/chaos-predator-destructor"
+      ],
+      "weapons": [
+        [
+          "draft-gear:8f94f9b5ca3a10ee683e03535051b8a438f6397011dbd292ec8193551a4f456f",
+          "b1f79ec4ec5c050371bc68c6135b2b76d99dbd5a8bb5bdfc29f4e2428cbf9105"
+        ],
+        [
+          "draft-gear:c60842d3bd0e16c4dded232ec8411eadfeb4db5bdff72bb3e7b34390216cf58a",
+          "9d83771675125c42fb57af33bc77d875d4ae027270ff76016428d991ce1970f3"
+        ]
+      ]
+    },
+    "model-geometry:bare-hull-v1:3f2085ecac75fecdd36c8b72ee5fa7739a3e5576d6dbe7f2111e46ff401277c8": {
+      "anchor": "model-geometry:bare-hull-v1:3f2085ecac75fecdd36c8b72ee5fa7739a3e5576d6dbe7f2111e46ff401277c8",
+      "height_source": "draft-geometry:06c6841120270a148c2efea78fceb081ebf75cf052ac53a962d8ee8ab42d905e",
+      "loadouts": [
+        "95bed277b61fafda265bcc1b8513f419922de763dd35b1f4b899495163e6fccb"
+      ],
+      "owner": "d7405305dfeb61f063d7856fe60ce7e41e0bba117ff7b1410f78c1b3cb68e768",
+      "profile": "draft-model:182b3c45f7e0ddd7fad3ef6f9f11736238d72b7bed36741411f6362ce1d59c21",
+      "projection": "561e13092693ee52e0f8ed58a6d3dcd6ccafa13783c5568ef12b6482943f6797",
+      "record": "e4177711d1a57e5006b6a649f29a4795f87bb2476ccad88441eaef0565358083",
+      "root_height_inches": 3.070866141732284,
+      "sheet": "draft-sheet:40k-app:v1008:chaos-space-marines/units/chaos-predator-annihilator",
+      "sheet_digest": "3b9628bc4f00f453fac7fa2d2ec2115dde13867ace5f3886640974aad0ec3f91",
+      "sources": [
+        "40k-app:v1008:chaos-space-marines/units/chaos-predator-annihilator"
+      ],
+      "weapons": [
+        [
+          "draft-gear:369aaddac43be8d5d035d82bc448e18b440ebc61b2605832191ef77ea9eb6d77",
+          "dd167b72f9c1daf17ce2b7477bc24d67cf8827b489caca9586c992f1eff1ae0c"
+        ],
+        [
+          "draft-gear:8a72983d302ee094b74018046e2cae8ed923de30980fa76b94cb55c1afb0dec5",
+          "860e04c0c60beae3baf7c7789cf07ff1d6a47432f5f8b35a93be3d6cb6e052d7"
+        ]
+      ]
+    },
+    "model-geometry:bare-hull-v1:45bbd8b57d8a35024580091259f1edbeb93ab5607ad6d3db1a3d518ba8488b44": {
+      "anchor": "model-geometry:bare-hull-v1:45bbd8b57d8a35024580091259f1edbeb93ab5607ad6d3db1a3d518ba8488b44",
+      "height_source": "draft-geometry:350d9e214f7622831420050875c66f8a2a314cac62833f94ebce1aba01f2c282",
+      "loadouts": [
+        "6e084971810aa89f379ce886571e722ab7d25fbbdf5180da2fbcbe72d09ada5d"
+      ],
+      "owner": "a8c668d193ceabccd85409f6d21d89d4f63e101c9a375c5d4e84e74b0f04774e",
+      "profile": "draft-model:01297ee85ce2a23c3b86b0ed3560305d010305e2cf27a67d39f51a2c12246e66",
+      "projection": "f2975bb9afe1c70da4f064ed1d8b44ae6f8cf8d6358b67af56c218f463bec47d",
+      "record": "6aecf079dcd754c66ecb55cecdde99fcd2e0512ad50c3192b41d1722b27e00b7",
+      "root_height_inches": 3.070866141732284,
+      "sheet": "draft-sheet:40k-app:v1008:chaos-space-marines/units/chaos-predator-destructor",
+      "sheet_digest": "ecb8510c7c5a344dff3f4b8fb59c62210e0dfe2ea14094a9da886115f3dd370d",
+      "sources": [
+        "40k-app:v1008:chaos-space-marines/units/chaos-predator-destructor"
+      ],
+      "weapons": [
+        [
+          "draft-gear:7fa8847c6125565417fed8b009a90d2a57298360944662e06270b2b8ef86d433",
+          "336ef2349246ce7f3ab3d163c77a52d8ac201f0a90c07b78de987d934640253d"
+        ],
+        [
+          "draft-gear:c87bee102cb0955d6bbe1ba0a56f35bb6879ff2591fc0b295ac95e296f902b7d",
+          "ebd8c4c10e064bda1cf6e70c00a5cfc60206ace33aceade9970a0e74cd85b522"
+        ]
+      ]
+    },
+    "model-geometry:bare-hull-v1:865b71147c248958371a404b6e763d8abe2ee0893652fcd9adb34ae4ff460977": {
+      "anchor": "model-geometry:bare-hull-v1:865b71147c248958371a404b6e763d8abe2ee0893652fcd9adb34ae4ff460977",
+      "height_source": "draft-geometry:c86249d8bba7b9415b4fb7ee97ab1837206dbcc106677a1f7d6e6096363b1942",
+      "loadouts": [
+        "d1d5a57e3c51b21df6edf7a4b7d4f1b0a3ff3242e99eb7f2f63c8ba249fa77ba"
+      ],
+      "owner": "4c25eb659b0634b72e2d2c9370ea96da8e57920113a079bd1e4bcead66d327bc",
+      "profile": "draft-model:a2156406f209c2178eb43c8d9f898aa07799c5e65f13aabd5c94aa485abd00e9",
+      "projection": "6b8775b2bfccc128d2009b920fda7a68a45b6e2712266b1e498ed56c1b2f9088",
+      "record": "e2709a72f6a64742250167e3ed57702874fbcfd374567677916eceece2f35dfd",
+      "root_height_inches": 3.070866141732284,
+      "sheet": "draft-sheet:40k-app:v1008:world-eaters/units/chaos-predator-annihilator",
+      "sheet_digest": "b0af2a96c0e354261d009395f4f8fe46ee8bb846eda731c17c36a51f3cdac750",
+      "sources": [
+        "40k-app:v1008:world-eaters/units/chaos-predator-annihilator"
+      ],
+      "weapons": [
+        [
+          "draft-gear:b07ff44a6c8fd74bdb09635e4b635fec6f237c9a105c9a68ae463eeb550eb63a",
+          "da7c67a49439ba57a0627393ed3cabf66ce41ecf1036b5051bb718e17c8535bf"
+        ],
+        [
+          "draft-gear:ba5b9a9b3799e95e10d054142149db4b59a586dc8cf51c735d9c2316ddf04057",
+          "23e44601e512af8ec7ef676a3a1e1ec288b6ef827c1abe48b61342a9d6d5ca7a"
+        ]
+      ]
+    },
+    "model-geometry:bare-hull-v1:8da76cb62dcac8d1804dedd9c2ef2c0ae8ba87e6a459ece14bed23ee19c9cab2": {
+      "anchor": "model-geometry:bare-hull-v1:8da76cb62dcac8d1804dedd9c2ef2c0ae8ba87e6a459ece14bed23ee19c9cab2",
+      "height_source": "draft-geometry:f71039064963f6cc03c95bc4072f84c1d4c8138d1ff81ef9d9fb96904e708a3e",
+      "loadouts": [
+        "ef04280cf8237c764f31940e57b510eb9595e134d6884c5518b4cdf4183fae67"
+      ],
+      "owner": "86a9c49dd9311a67b8c8e540c5e3db5ae87deb6f096d2f26e88d5bf5c096fcb9",
+      "profile": "draft-model:715d8027f85ed003f32ab46ae7f389fe60eef636c68eab4eb4682ff2072befb9",
+      "projection": "204f8031000e58dceabbda0d642b01d415c4274282c49f47f97b9000579cfcd1",
+      "record": "78afafc23c8763ba960a14651bab3d6a5e1043d5241814ddcaa0673ef07bfbe6",
+      "root_height_inches": 3.070866141732284,
+      "sheet": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-predator-annihilator",
+      "sheet_digest": "c512ffecd321f4be5f745e0905fbed019bc5d7cf8e333b1cffd3cb1de9e3a7bf",
+      "sources": [
+        "40k-app:v1008:thousand-sons/units/chaos-predator-annihilator"
+      ],
+      "weapons": [
+        [
+          "draft-gear:bdfbd218c15caccca3171721f62864bb867e5ced79b9eb90720ec33499bb2f1c",
+          "42c7211dd0b301ed7322204197195266aaf2cd512c4f176253fa509206a74ef0"
+        ],
+        [
+          "draft-gear:eaf1551ef4c2a41f41c81592783098602f3e0178d8267079aa8df56ec3c14893",
+          "1eb78525e92f7522cbcb26979b1b1d7b5ef5c95216aae7ca725bbfa09e94ea10"
+        ]
+      ]
+    },
+    "model-geometry:bare-hull-v1:bbc883a3e676f64dba5dbfc0ec238517dc477c05460a568c27cf8bd7f1006181": {
+      "anchor": "model-geometry:bare-hull-v1:bbc883a3e676f64dba5dbfc0ec238517dc477c05460a568c27cf8bd7f1006181",
+      "height_source": "draft-geometry:a65a152bbc57aeb79beec1fe7fe668863b613753e54fdf897f0f09082f2e91ff",
+      "loadouts": [
+        "b52bcd154de1557ffbf805785ab1eaba73c58795e28f2636964f3b0f51661ce9"
+      ],
+      "owner": "2368a90cefe60a6ffd0ae8a2ffed6b67a8288e6a08e3676236dd085e824be044",
+      "profile": "draft-model:211acc4c81d898b340f13825f79390840c7385907a422b9af075248608eb55e3",
+      "projection": "e61063c31fc776d2b33a6cbe44de4e3731bd06cb743175499a19b4c87cb1027b",
+      "record": "4a7feedb7f0d362d456f1900d581c762c9f247c85bc2c957ba5ae9f36040ab3b",
+      "root_height_inches": 3.070866141732284,
+      "sheet": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-predator-destructor",
+      "sheet_digest": "f05ceb5a9d735c127eb0d00ec5cbfce057b47763f93b4a0005dc3b079652c41e",
+      "sources": [
+        "40k-app:v1008:thousand-sons/units/chaos-predator-destructor"
+      ],
+      "weapons": [
+        [
+          "draft-gear:631d69b5f8513aba988c57b5423574cae386f61033d18d852c5707c73e405ade",
+          "e0e5a2219ecb2d9a20a21706dbb8cd252ea226152a1be8d54a4bafc737f1872a"
+        ],
+        [
+          "draft-gear:c1f2449ab95599b33f37c390ace775b9d19d0f2ef7ef2f51ba945e981db6204a",
+          "793a803f62e6bab3ebfee6877386d1771b141e6ba79f94455c0365866c4f7248"
+        ]
+      ]
+    },
+    "model-geometry:owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92": {
+      "anchor": "model-geometry:owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92",
+      "height_source": "owner-vehicle-v1:14ba0707c91db1f19d2fb710f6c2a2924f76c8741d4490035563e63797ff0f92:top",
+      "loadouts": [
+        "1b84091b4197f487470834d2ecc40a3a98083e9407877785231c616e29b32719"
+      ],
+      "owner": "800226a71491c32d837ffb758813171df0e77cb56e87f832f50a7a5a0380af17",
+      "profile": "draft-model:5eda1e81ae306a2bd034ba6fea47ef3a092519f48ce90914364c8696924c8b52",
+      "projection": "e7ba15492e0e87460b278d7a89883e739bd9c0311d3efece81ad42ab613e79f8",
+      "record": "0017929a599c7fca7d910142332f50b5c7e65672482a31f28ac9df56dc000daa",
+      "root_height_inches": 2.047244094488189,
+      "sheet": "draft-sheet:40k-app:v1008:astra-militarum/units/leman-russ-commander",
+      "sheet_digest": "d4d7dbdad0be109ebd7250861ff3975ffb2e327cf1fd932bd1cc9f80fb38ebea",
+      "sources": [
+        "40k-app:v1008:astra-militarum/units/leman-russ-commander"
+      ],
+      "weapons": [
+        [
+          "draft-gear:3fd8d17420b52d20c5b9dbcd89a46cfdb55118fa04f027b432c1689de6a7694d",
+          "282884d521217d3910802762fdb444b02d515adc20991a66cc8c8b72aabc8313"
+        ],
+        [
+          "draft-gear:5f63720b901f570039c46b07327d3a0d838b4072c34c6549a135bbe501a58871",
+          "516f1c3b5a953607c5a48cb366a75df8e83eae4f13321fd394bfc6f1154f5501"
+        ],
+        [
+          "draft-gear:b0480126128dea5d4564c109fb2799a494b004a10730d65a6c6dc4ec7ce21dc0",
+          "e1b724f173d90eb225290caa3f45a90891c3330040f80b6cb889170a1608930b"
+        ]
+      ]
+    },
+    "model-geometry:owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75": {
+      "anchor": "model-geometry:owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36",
+      "height_source": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:top",
+      "loadouts": [
+        "08cbb35d89670432210e809b4cde31a8403793510465d3ad01c06dbbf3bac145",
+        "0f98aeb72c4874054eb2d2d044b02ae71fc1530ca9f47e8bf6c21940634c97f5",
+        "54f190f45917ab99d5830fe450d08eec9266c512475a327b0a62362fe188d3a1",
+        "a8f3e0398baf57b127c51a326906c35165b8ee1521eb0147a0cca5c80e637d8d"
+      ],
+      "owner": "45677f5bad4a69702483547ab565de8f494a9984c4cab491c86e81f43cc917ff",
+      "profile": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+      "projection": "2de745c4597d71312882ec3601b8bfc096e6e8feeac9ca394670b3685652dcc5",
+      "record": "8813badf2eab877ef20e0b5254687165e195e99c0e8ad6532edd183e90c83066",
+      "root_height_inches": 2.047244094488189,
+      "sheet": "draft-sheet:40k-app:v1008:astra-militarum/units/leman-russ-battle-tank",
+      "sheet_digest": "46e358e9a322e46c41f027287d8686d057fed59ef74d052af2cbb401467578f6",
+      "sources": [
+        "40k-app:v1008:astra-militarum/units/leman-russ-battle-tank"
+      ],
+      "weapons": [
+        [
+          "draft-gear:11046cbc870c9413dc3c7461848dbd8afee94204c71ba816647738159a7f96fa",
+          "4c23380d9058d09849837d7d7bbe5fc88074cfeb583e4be4e120cde1820f462a"
+        ],
+        [
+          "draft-gear:3de2daa21852037f5e9a711606ac8c9c1e3f5ac455ccb0fa7b37da0a9e94e8fd",
+          "15a9352097bdcd3d3a312ed15044e4aa26594b7b5534d8225065142663868aff"
+        ],
+        [
+          "draft-gear:4b3e9f8c025972bf87e4bf1f59b99d3e2cce1a52f9560e43569be416c8908a1f",
+          "4eef1486d83d280248186eede5248a73b62242829dfd3490bdb1115a705d50b6"
+        ],
+        [
+          "draft-gear:5ba8d9129938cff511d48ee9f35527020aec30c1a45f435893f9ffbae54865ec",
+          "11c520621553766089d9b9c1a2e168c132a131e5b589db8efa2e5653f1fae0cf"
+        ],
+        [
+          "draft-gear:685f2dbb6ac30478f91244abd89823d7dde1fdcd8f66c098e410b3eaad4d5a35",
+          "46a51c62c264dba01748722cbc754b5554c0a3f7848ea4e3b30d2d5e224d4990"
+        ],
+        [
+          "draft-gear:6dc418e23151113b03b2be93628e827d1b71a9a3e921e3f01ab0a06846007bdc",
+          "107f51fc016f0586842f413b564000218e0512f82ad9a93865016e5d82f4f3de"
+        ],
+        [
+          "draft-gear:94625685a6acce919061327c56933d039f33f02330624d80219a92171edfb7ee",
+          "5ab686738390bb8f2dbb9ca4d2415a1eae904cd2848d50ccf4ab2ac09baad4c1"
+        ]
+      ]
+    },
+    "model-geometry:owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36": {
+      "anchor": "model-geometry:owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36",
+      "height_source": "owner-vehicle-v1:a48192f6fa2a726376c5c33dc58ed43c41c470179304bbc46cd1600fb54c3f36:top",
+      "loadouts": [
+        "62a59fd71b08fe9c4f0b399391d4b301c92dd3ad602d2a79acb0053338434150"
+      ],
+      "owner": "c9b97fd4f265794d267a63455a07a3ac8f9c6162d71f12fe3ace01be300db8fb",
+      "profile": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+      "projection": "773f007f565324788f745845895302614dea7d7dd651163c1e751f38ab77d8ab",
+      "record": "d4b918934a1efecf7c50c74daa69c7aa9f9fc4bffd74f7049e186904a035fbcd",
+      "root_height_inches": 2.047244094488189,
+      "sheet": "draft-sheet:40k-app:v1008:astra-militarum/units/leman-russ-battle-tank",
+      "sheet_digest": "46e358e9a322e46c41f027287d8686d057fed59ef74d052af2cbb401467578f6",
+      "sources": [
+        "40k-app:v1008:astra-militarum/units/leman-russ-battle-tank"
+      ],
+      "weapons": [
+        [
+          "draft-gear:3de2daa21852037f5e9a711606ac8c9c1e3f5ac455ccb0fa7b37da0a9e94e8fd",
+          "15a9352097bdcd3d3a312ed15044e4aa26594b7b5534d8225065142663868aff"
+        ],
+        [
+          "draft-gear:685f2dbb6ac30478f91244abd89823d7dde1fdcd8f66c098e410b3eaad4d5a35",
+          "46a51c62c264dba01748722cbc754b5554c0a3f7848ea4e3b30d2d5e224d4990"
+        ],
+        [
+          "draft-gear:6dc418e23151113b03b2be93628e827d1b71a9a3e921e3f01ab0a06846007bdc",
+          "107f51fc016f0586842f413b564000218e0512f82ad9a93865016e5d82f4f3de"
+        ]
+      ]
+    },
+    "model-geometry:owner-vehicle-v2:11dd807787e754f3cbf5c52ed3e898ef068c891cb2777c58cf03611de0387825": {
+      "anchor": "model-geometry:owner-vehicle-v2:11dd807787e754f3cbf5c52ed3e898ef068c891cb2777c58cf03611de0387825",
+      "height_source": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:top",
+      "loadouts": [
+        "683d6fcd5af8ed9c85e144487a0818d5b51a2ebc177d52f0cfa5528da8dec0f9"
+      ],
+      "owner": "d09719cafd7e640de52f72b59e8f0916f3e3dbda130677473dc1400ee33eff5d",
+      "profile": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+      "projection": "697914c450107af33f6583d62a9d7343cc9bbdbb29a9a5b150a9f6f6498f6224",
+      "record": "c630d9a94feff8be69bb73fb668037a62f4978218f6dbed231d806f56155b93c",
+      "root_height_inches": 2.677165354330709,
+      "sheet": "draft-sheet:40k-app:v1008:emperors-children/units/chaos-land-raider",
+      "sheet_digest": "a651ffe3d911474c65e7af6aadad5ca9a11ff5d72db768eeb243451b4b4ad96d",
+      "sources": [
+        "40k-app:v1008:emperors-children/units/chaos-land-raider"
+      ],
+      "weapons": [
+        [
+          "draft-gear:3f6de307b360ce1006999f7021542268a924764981ef94e2bd863c5e3e997562",
+          "70a9b52c7dbb3da88274012f196b836c77fdf48e9c21dba0cb194add3c00f502"
+        ],
+        [
+          "draft-gear:7d1b2a5ef99a2ce52dd3f67129a1c85bc939f7036e87599623ce64211d53fa18",
+          "61e8bf0adb1b64f0b2612933fe28c9f70c04a0368a83ce9d74594c381fba9c8a"
+        ],
+        [
+          "draft-gear:a06481c47f43130558f9fbefbe46b7a014bc2490862c64348c10f9262fced1c7",
+          "a1fa01fc3b037333f8e786e3ad9a7e239ac05b544fcef549f234a75c46c9a788"
+        ],
+        [
+          "draft-gear:e7a4ffebd126f7edab9919c39390738f1ad5d458e6889d5c2414e06dfa6d990a",
+          "c2ce136ac9b50e4b50e45bf6302a981e6f2bcf40c230c78dd90a9533db71fc5b"
+        ],
+        [
+          "draft-gear:ea3adc280073579903d64cbaf1065a7b1996f6ee00c084c3637aecf4a01becfb",
+          "0097ccb38cd40102c7664a18e82ef905c1514c642548cfda0e9031c6ae544db6"
+        ],
+        [
+          "draft-gear:eb7d98e493791441897e3cf6c4c53b5ba73ec00020302f50e9f0a1f8169bb8a7",
+          "c720cccfa218a11ed10e374649dd3914fe095943e18ad001a1f68dc9c10d1353"
+        ]
+      ]
+    },
+    "model-geometry:owner-vehicle-v2:178e68aedc8f55e234ede82af659f147841b53dc3d608b3024f4cdf3ab7df1e6": {
+      "anchor": "model-geometry:owner-vehicle-v2:178e68aedc8f55e234ede82af659f147841b53dc3d608b3024f4cdf3ab7df1e6",
+      "height_source": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:top",
+      "loadouts": [
+        "3f14558c0df2455201bb930034be89cfb8c9eb0f0dd7499bc150dd037d3a78b8"
+      ],
+      "owner": "31ef3e4beba9167a1514ac64342d833d6808e3c1d7cb2ece48e622652e2835f2",
+      "profile": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+      "projection": "465a86c6c07a4594d5209c4fac00728871bedbea72590a348dcaf73bea373c11",
+      "record": "bb155991428c47f07c4f9a35033bc2feaf861e41db0e4a71348c7c172ed211ac",
+      "root_height_inches": 2.677165354330709,
+      "sheet": "draft-sheet:40k-app:v1008:chaos-space-marines/units/chaos-land-raider",
+      "sheet_digest": "9694987bdb6a9921f46d8a2c086ae068357fd0df0de0745a767d3ceb77575efb",
+      "sources": [
+        "40k-app:v1008:chaos-space-marines/units/chaos-land-raider"
+      ],
+      "weapons": [
+        [
+          "draft-gear:776f554141ff305eb4fe22ec342d376fe0f046b18fb3f54f139b2194daee4beb",
+          "e13ad7d86bf7311ea49fad346fa69a50cb413cda6a4db19e08f51d3ea3c167fc"
+        ],
+        [
+          "draft-gear:7c5898c72500fcfa6ebb8a77462baaa8adc2393057ac97fea642f13ac0fcb238",
+          "bd413db45fbdc352533eeb5785ed2b9ab349f6361570ae66fd0d68e944700430"
+        ],
+        [
+          "draft-gear:89f2d8983952d1ee472ee0ea632c041e9a3679f7f3cb3b6849de1de9615ec181",
+          "f8a3c5102d9d829780b3fbc8dd40186b47145a47af0b68b50bb3f0fed22853e5"
+        ],
+        [
+          "draft-gear:998b274b2ec75002d70f6bcfe7f6cb64483b8cc42945f8f7cba92ea56a6a33b8",
+          "151c3128da2b5d9a4991f972a40e14d4aa89ae410458b322533765faed3c5818"
+        ],
+        [
+          "draft-gear:acd6586c76171c21fa306708dcb5e74b87e4944c546fd123770f5e38b76954eb",
+          "1fe6032db31aa49398ed184f835f9cde2570afe7003f59fc2ccc58286f69eadc"
+        ],
+        [
+          "draft-gear:db79797799d4997c3eb9529e2cac2ae68bce0420347e799106593adec1ac2cd1",
+          "ade94bd8d108021d2cdc6fb571dc530d4bc35c3028ccdb2d7d422c7649d68250"
+        ]
+      ]
+    },
+    "model-geometry:owner-vehicle-v2:4e49b57da0883a3f1dae543eb5bb0d446e99ac59bf4147f703c52621617e61d9": {
+      "anchor": "model-geometry:owner-vehicle-v2:4e49b57da0883a3f1dae543eb5bb0d446e99ac59bf4147f703c52621617e61d9",
+      "height_source": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:top",
+      "loadouts": [
+        "1b5e8e392524b607d0c38da13d9e266a356adc78cd65c63af667f8db538c5a1c"
+      ],
+      "owner": "685df7ff13eb192ffa85a001fc2a52a217106401a64cbe74064e3d59a09f8f23",
+      "profile": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+      "projection": "6a47ba411110f20a283d350471d11670befd86ec5ed76d4fb6bc7d3467722126",
+      "record": "ff86c6617869b7fb50e1103970b92e15be0dc0d4bfd96b5e23bde94e4f725ff2",
+      "root_height_inches": 2.677165354330709,
+      "sheet": "draft-sheet:40k-app:v1008:death-guard/units/chaos-land-raider",
+      "sheet_digest": "77ddf596c80c794cf4f4e008314528eca81cd9d1358a2a2d50dd0a626776a432",
+      "sources": [
+        "40k-app:v1008:death-guard/units/chaos-land-raider"
+      ],
+      "weapons": [
+        [
+          "draft-gear:0b21868d278440049272dbaccee22ff05bc36c5e619739cfe84265f94761791f",
+          "0122f64c99ae00e174ef8a2837339892576addd9d8037cbd62f4844d85d3b89d"
+        ],
+        [
+          "draft-gear:39011492346fd1222bb86e9aff3390fb36d55cb129d82ccdf00e5a920e4e1e75",
+          "9ed42ef2b66079212ac2f4e1814fd0ffa81f4fb025389a90745f925057606d5a"
+        ],
+        [
+          "draft-gear:8efb3d111f32905d668336bbf6fbaded522e8b90e91fbab6aebdd84a83030c72",
+          "d3e6477b6e0bee7afe750e6b12cb4c28f4d554027777afc3464a5604969b9f5f"
+        ],
+        [
+          "draft-gear:95507a8d28344ecdff701ad1eb68bdbe7f1440b40bae1fcf14d3579a42a1ae4f",
+          "41e8bd2378260cd6a13ef75dc077495d2ce3094ec37fbadf2c7be0f9bd2888a7"
+        ],
+        [
+          "draft-gear:a2f8254de3f9342c213d27c24de59a80e88e35d0784597027fa5e1e48cdb5c77",
+          "585566653a27d782ae4ad3e98a144f0c6ddd7e7142f6e508c40d9cb34b0fdb79"
+        ],
+        [
+          "draft-gear:cc264eef417d40aa9a0d31fc7ce108954fad8616d1ddfc8afa6353cd28287c6a",
+          "e84853988f5fe1ceefd5cac38ef7188e9e1b0027d037f55365962f53f7ff492c"
+        ]
+      ]
+    },
+    "model-geometry:owner-vehicle-v2:5330f0467f036f6dab5ef24bb6e5e753fa76064324c08ee8717969a35f4f17d8": {
+      "anchor": "model-geometry:owner-vehicle-v2:5330f0467f036f6dab5ef24bb6e5e753fa76064324c08ee8717969a35f4f17d8",
+      "height_source": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:top",
+      "loadouts": [
+        "8b1b174ccc25e4df868657932e578c469ea20f6945ed8ac696686a0461541128"
+      ],
+      "owner": "9fee16910656a232beda39c083ad803d32c80b5a6a6e7bb93883e2e32651ff40",
+      "profile": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+      "projection": "79550264edb64eb4e90f9cb319c71473527047942e91887634465a6a8763bb42",
+      "record": "d5d4ed4ed320e7119f2d8ebb847bcf67e6c4831768149a3cae285d1a0233f5fa",
+      "root_height_inches": 2.677165354330709,
+      "sheet": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-land-raider",
+      "sheet_digest": "caddf68a46e2f6646478467905ee49092b9fb318d0f5586a850fa1a3c6876e58",
+      "sources": [
+        "40k-app:v1008:thousand-sons/units/chaos-land-raider"
+      ],
+      "weapons": [
+        [
+          "draft-gear:0cef1ac86f92c43edb41d6c18d81150150aaef20cc1c52d0c50fb77211261195",
+          "4120e0e1357bd13d5947004a921ae066ff9584c80cc20a09320fe79ee9cfc920"
+        ],
+        [
+          "draft-gear:1aa8aa8d26302c4a33c9113ba04439f897c031ff7b7c25ffed0291a5e60d6346",
+          "7c4f19351ee926078601e77b5f3f1a8d001b4681e3803675d00c7b42412c263a"
+        ],
+        [
+          "draft-gear:8b1b95ba80be7a3146ec4b946cd0324e8d318545c44babdb27fdce2064a324a2",
+          "c6bc541b165395899a1cf185062cb7103d457b405869c6c50259a087f4b77e51"
+        ],
+        [
+          "draft-gear:bf8dc8d01b16a19cab741984d4aa6c105fde8cd5239555fee900417f2446e4cc",
+          "0c82d54adaa391797a528ed067034caa25d373ae240208929bbc8cae5d6c2666"
+        ],
+        [
+          "draft-gear:d8a80205becd4903f630fc9eb492e5b598fa6a8559c0271f91335949891e37c3",
+          "44cc29688ec3eadab7ccac96e5d62e678142c169dd3db2319bdb0b442f85074e"
+        ],
+        [
+          "draft-gear:f04ab7a52912c0fc5e980cb6b676859c1a778dd7dfd5117dfd8ba609c14ea916",
+          "7f451181279309d3a9e2c3b2021bc96ef87ecadabca38d371d0be3319dc0291e"
+        ]
+      ]
+    },
+    "model-geometry:private-klos-grounded-v1:c7f9c55e0971fd281c53f8b7bd35f175137f683b804acc7e9f0e8a2d436a3b06": {
+      "anchor": "model-geometry:private-klos-grounded-v1:c7f9c55e0971fd281c53f8b7bd35f175137f683b804acc7e9f0e8a2d436a3b06",
+      "height_source": "estimate:7828f3108733c32ee7fa31364e84c1ce639dfab674d030d5c6604c80bbb63eae",
+      "loadouts": [
+        "c4765071dec3f95ce6739a036c20277e62ab8d0ed118b8c1adad0fce169a1093"
+      ],
+      "owner": "10b443c3948cea1e058628602198c5a8ae744831bda52ee6ed523da7a04befa9",
+      "profile": "draft-model:0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169",
+      "projection": "503f28dbe1300a15aad2ad1e77c624f42e340cb130422def22a7f62cdbb18e29",
+      "record": "b3aefc47b68454850bf249192627902b491bc8b8e14ffdb4636ded5f3531dbf9",
+      "root_height_inches": 7.086614173228347,
+      "sheet": "draft-sheet:40k-app:v1008:chaos-space-marines/units/khorne-lord-of-skulls",
+      "sheet_digest": "1b8efdb9e75e0335cd03ef11583c25bf6963566da38194c17604397d0349f7fa",
+      "sources": [
+        "40k-app:v1008:chaos-space-marines/units/khorne-lord-of-skulls"
+      ],
+      "weapons": [
+        [
+          "draft-gear:3c4e5f337a186cdf72fcd63d20836470e3217df4fc62494c3487b852eb35625b",
+          "823957db75a71fead16517497215a38106f43bb4a8b9ef54f38c9508c48448a9"
+        ],
+        [
+          "draft-gear:4509cb35c63a9f272cdca2c1a34b9f96915688fea05b3fb4186e26e668671145",
+          "af2d7953bdca4daa7db598c7141ca606e664801cab95cd9b095ea54a21ecac6b"
+        ],
+        [
+          "draft-gear:7ae80a7b49740c7dfda85ec5a9d44636e0b6f8a6c51939936b96b6efec5dd69c",
+          "d8762da0c70e263619478944833dd66df19e91dcece1590fab7955de207b89df"
+        ],
+        [
+          "draft-gear:b393e3f223a40f0b884461102d115a183c81aab0d45326b34317d9c0803ccdea",
+          "3abcc462abeadee777b709530e105814fc3a48e4c45f1e941e4f1d906b29eb27"
+        ]
+      ]
+    },
     "model-geometry:raised-hull-v1:1257de5bbddaf40cf211c749f258b61c82f64e9fbf20abb7c9d1079945c28552": {
       "anchor": "model-geometry:raised-hull-v1:c922aaeb005e5d063770b1bb23601deaa1dbc08b8db10cdc9b5e10f304b784f1",
       "height_source": "draft-model:db40b5b5cda66edabe7ec5ebbe76d0398c045cfb21d78c1ddd540f99633ff304:height",

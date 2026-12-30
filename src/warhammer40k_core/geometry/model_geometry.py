@@ -316,12 +316,25 @@ class ModelGeometry:
                 binding = RAISED_HULLS[identity]
                 if (
                     not hull
-                    or not physical_parts
+                    or (
+                        not physical_parts
+                        and (
+                            binding.anchor != identity
+                            or record.z_offset is not None
+                            or primary.footprint_kind is not ModelFootprintKind.RECTANGULAR
+                            or primary.offset_x_inches != 0
+                            or primary.offset_y_inches != 0
+                            or binding.root_height_inches != record.height.height_inches
+                            or binding.height_source != record.height.evidence_id
+                        )
+                    )
                     or hull_digest(record.to_payload()) != binding.record
                 ):
                     raise GeometryError("Registered hull catalog drift.")
                 bounds = {e.evidence_id: dict(e.canonical_dimensions) for e in record.evidence}
-                bottoms = tuple(bounds[p.evidence_id]["body_bottom"] for p in physical_parts)
+                bottoms = tuple(
+                    _registered_part_bottom(bounds[p.evidence_id]) for p in physical_parts
+                )
                 heights = tuple(
                     bounds[p.evidence_id]["body_top"] - z
                     for p, z in zip(physical_parts, bottoms, strict=True)
@@ -422,6 +435,17 @@ class ModelGeometry:
             if "body_parts" in payload
             else (),
         )
+
+
+def _registered_part_bottom(dimensions: dict[str, float]) -> float:
+    """Only a full-height grounded solid may start at the tabletop."""
+    if "body_height" in dimensions:
+        if "body_bottom" in dimensions or dimensions["body_height"] != dimensions.get("body_top"):
+            raise GeometryError("Grounded hull height must equal the absolute top.")
+        return 0.0
+    if "body_bottom" not in dimensions or "body_top" not in dimensions:
+        raise GeometryError("Raised hull requires explicit vertical bounds.")
+    return dimensions["body_bottom"]
 
 
 def _physical_part_heights(

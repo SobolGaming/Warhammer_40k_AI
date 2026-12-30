@@ -1,0 +1,3191 @@
+[
+ {
+  "alternates": [],
+  "card": "99e1c654c6aef6b6c7fa74b67fa6fc9a89a4f5707169fc77305cad1c99f7012d",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:79cec97bd78d09b139a7f69468e60413fa5ea97d9c824c7df4f28b4e81df6818",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "stock-sheet:40k-app:v1008:grey-knights/units/land-raider",
+     "keywords": {
+      "faction_keywords": [
+       "GREY KNIGHTS"
+      ],
+      "keywords": [
+       "FRAME",
+       "IMPERIUM",
+       "LAND RAIDER",
+       "SMOKE",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 170.0,
+        "width_mm": 110.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 10,
+         "characteristic": "movement",
+         "final": 10,
+         "raw": 10,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 5,
+         "characteristic": "objective_control",
+         "final": 5,
+         "raw": 5,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "toughness",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 16,
+         "characteristic": "wounds",
+         "final": 16,
+         "raw": 16,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188",
+       "name": "Land Raider",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:grey-knights/units/land-raider"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Land Raider",
+     "source_ids": [
+      "40k-app:v1008:grey-knights/units/land-raider"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:ab7a78260814a7a194357058bc9f809ded7939dfb541309cbe566a57ec510659"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:ab7a78260814a7a194357058bc9f809ded7939dfb541309cbe566a57ec510659"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188",
+       "option_id": "draft-option:3f3ddb99ee96789d8fc0997ad3c6ecaf3ba5f2b178a490a338c546c31b171f17",
+       "source_ids": [
+        "40k-app:v1008:bcd991846b7ea7148ffdcc03094d2a7a6b30ce2d778e6bfa77c03969560c5563"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:ab7a78260814a7a194357058bc9f809ded7939dfb541309cbe566a57ec510659"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:ab7a78260814a7a194357058bc9f809ded7939dfb541309cbe566a57ec510659"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188",
+       "option_id": "draft-option:7c6a096044b33d0e73001937897463b4df272ed69348ad6429a55edf6dfe9937",
+       "source_ids": [
+        "40k-app:v1008:bcd991846b7ea7148ffdcc03094d2a7a6b30ce2d778e6bfa77c03969560c5563"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:1d92b6e5a48782f0578b5cf3d942c62c28ea54e56bcb76f6171c2789e3b93f18"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:1d92b6e5a48782f0578b5cf3d942c62c28ea54e56bcb76f6171c2789e3b93f18"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188",
+       "option_id": "draft-option:8964ff51dd227e19309fc9d511bc575fe836406d70f8d6a9ed5bd9f920dab2c6",
+       "source_ids": [
+        "40k-app:v1008:bcd991846b7ea7148ffdcc03094d2a7a6b30ce2d778e6bfa77c03969560c5563"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:866478d3f8d603410ab203efbc00ee946eddade98bbaf83783d9f096b1aabd85"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:866478d3f8d603410ab203efbc00ee946eddade98bbaf83783d9f096b1aabd85"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188",
+       "option_id": "draft-option:97004c1bf455ce813f4449c5771f1548bc93ee7ba16d92acb24d908b40e3a33e",
+       "source_ids": [
+        "40k-app:v1008:bcd991846b7ea7148ffdcc03094d2a7a6b30ce2d778e6bfa77c03969560c5563"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "grey-knights",
+     "faction_keywords": [
+      "GREY KNIGHTS"
+     ],
+     "name": "GREY KNIGHTS",
+     "source_ids": [
+      "40k-app:v1008:grey-knights/army-rules"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:44f2c9322efc6c409b24735c16b2bad4d596f83b2e3632c2738a888018f9fb67",
+    "40k-app:v1008:8cbd2da955042de6c635af772c6b9efffca8c3971b75e42500ebb3abd7a9029c",
+    "40k-app:v1008:bcd991846b7ea7148ffdcc03094d2a7a6b30ce2d778e6bfa77c03969560c5563",
+    "40k-app:v1008:fb2b9638188ea851ad5629c24e9ae825cc9f7ddfaf36a5e8a57d454b783f46e6",
+    "40k-app:v1008:grey-knights/army-rules",
+    "40k-app:v1008:grey-knights/units/land-raider"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "twin heavy bolter",
+     "source_ids": [
+      "40k-app:v1008:44f2c9322efc6c409b24735c16b2bad4d596f83b2e3632c2738a888018f9fb67"
+     ],
+     "wargear_id": "draft-gear:1d92b6e5a48782f0578b5cf3d942c62c28ea54e56bcb76f6171c2789e3b93f18",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "sustained-hits:1",
+         "ability_kind": "sustained_hits",
+         "condition": null,
+         "name": "sustained_hits",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [
+        "Sustained Hits",
+        "Twin-linked"
+       ],
+       "name": "Twin heavy bolter",
+       "profile_id": "draft-profile:44f2c9322efc6c409b24735c16b2bad4d596f83b2e3632c2738a888018f9fb67",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:44f2c9322efc6c409b24735c16b2bad4d596f83b2e3632c2738a888018f9fb67"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:8cbd2da955042de6c635af772c6b9efffca8c3971b75e42500ebb3abd7a9029c"
+     ],
+     "wargear_id": "draft-gear:866478d3f8d603410ab203efbc00ee946eddade98bbaf83783d9f096b1aabd85",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured tracks",
+       "profile_id": "draft-profile:8cbd2da955042de6c635af772c6b9efffca8c3971b75e42500ebb3abd7a9029c",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:8cbd2da955042de6c635af772c6b9efffca8c3971b75e42500ebb3abd7a9029c"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "godhammer lascannon",
+     "source_ids": [
+      "40k-app:v1008:fb2b9638188ea851ad5629c24e9ae825cc9f7ddfaf36a5e8a57d454b783f46e6"
+     ],
+     "wargear_id": "draft-gear:ab7a78260814a7a194357058bc9f809ded7939dfb541309cbe566a57ec510659",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 1,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Godhammer lascannon",
+       "profile_id": "draft-profile:fb2b9638188ea851ad5629c24e9ae825cc9f7ddfaf36a5e8a57d454b783f46e6",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:fb2b9638188ea851ad5629c24e9ae825cc9f7ddfaf36a5e8a57d454b783f46e6"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "gear": [
+   "draft-gear:1d92b6e5a48782f0578b5cf3d942c62c28ea54e56bcb76f6171c2789e3b93f18",
+   "draft-gear:866478d3f8d603410ab203efbc00ee946eddade98bbaf83783d9f096b1aabd85",
+   "draft-gear:ab7a78260814a7a194357058bc9f809ded7939dfb541309cbe566a57ec510659",
+   "draft-gear:ab7a78260814a7a194357058bc9f809ded7939dfb541309cbe566a57ec510659"
+  ],
+  "record": {
+   "evidence": [
+    {
+     "canonical_dimensions": {
+      "length": 6.692913385826772,
+      "width": 4.330708661417323
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:467dabbfdfcbf52635169310bf4dfaeeddc03bd220a1c03b357bb337d9fe4600",
+     "evidence_kind": "unverified_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "length": 170.0,
+      "width": 110.0
+     },
+     "source_id": "estimate:0d3fcc289c41a53f1e29c42821f5747dfe69797999a4cd6de1d323d312348133",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "height": 3.346456692913386
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:94dcf77aa8a44d0ec5ffc2fc5cee433bdcd5182e869f93dac4900ed3d6c17643",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "height",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "height": 85.0
+     },
+     "source_id": "estimate:0d3fcc289c41a53f1e29c42821f5747dfe69797999a4cd6de1d323d312348133",
+     "source_units": "millimeters",
+     "url": null
+    }
+   ],
+   "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:467dabbfdfcbf52635169310bf4dfaeeddc03bd220a1c03b357bb337d9fe4600",
+    "footprint_id": "draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188:hull",
+    "footprint_kind": "rectangular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "draft-geometry:467dabbfdfcbf52635169310bf4dfaeeddc03bd220a1c03b357bb337d9fe4600",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.0,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "chassis",
+      "radius_x_inches": 3.346456692913386,
+      "radius_y_inches": 2.1653543307086616,
+      "source_units": "millimeters"
+     }
+    ],
+    "source_units": "millimeters"
+   },
+   "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:94dcf77aa8a44d0ec5ffc2fc5cee433bdcd5182e869f93dac4900ed3d6c17643",
+    "height_inches": 3.346456692913386,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+   },
+   "model_geometry_id": "stock-hull:draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188",
+   "model_profile_id": "draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188",
+   "rules_footprint_policy": "use_hull",
+   "source_ids": [
+    "estimate:0d3fcc289c41a53f1e29c42821f5747dfe69797999a4cd6de1d323d312348133"
+   ],
+   "support_base": null,
+   "z_offset": null
+  },
+  "selection": {
+   "datasheet_id": "stock-sheet:40k-app:v1008:grey-knights/units/land-raider",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": []
+  }
+ },
+ {
+  "alternates": [],
+  "card": "1007f98cc3b453d6d5b47f80c900a4d0fcdeed6a637f5c11968d757b3d5ba450",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:a7bf83053a609655b48ddd9afd203dbc31a8d9559c75d7d20930127d666ae0dc",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "stock-sheet:40k-app:v1008:space-marines/units/land-raider",
+     "keywords": {
+      "faction_keywords": [
+       "ADEPTUS ASTARTES"
+      ],
+      "keywords": [
+       "FRAME",
+       "IMPERIUM",
+       "SMOKE",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 170.0,
+        "width_mm": 110.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 10,
+         "characteristic": "movement",
+         "final": 10,
+         "raw": 10,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 5,
+         "characteristic": "objective_control",
+         "final": 5,
+         "raw": 5,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "toughness",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 16,
+         "characteristic": "wounds",
+         "final": 16,
+         "raw": 16,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d",
+       "name": "Land Raider",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:space-marines/units/land-raider"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Land Raider",
+     "source_ids": [
+      "40k-app:v1008:space-marines/units/land-raider"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:5874ff9ff06399285e02121d0e4cb583e1165aa314d972d1c3c25e603a1ef1e5"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:5874ff9ff06399285e02121d0e4cb583e1165aa314d972d1c3c25e603a1ef1e5"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d",
+       "option_id": "draft-option:313a48847c1abd35f6950f9f534b3386d9fc1d6152fcade76f164150f37214c4",
+       "source_ids": [
+        "40k-app:v1008:aad01ac26fcde4eea73cc145fc6502b6e582b2df589e86ef1705230ba2e1f674"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:8706e4c34b47cb434c1947d99fd1b21945f6a2d98a7dd5e9786717746d5be642"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:8706e4c34b47cb434c1947d99fd1b21945f6a2d98a7dd5e9786717746d5be642"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d",
+       "option_id": "draft-option:3e2b9fe2c8334eca13f63bd271614f9f06598df52811445fbdda5b51545f9dec",
+       "source_ids": [
+        "40k-app:v1008:aad01ac26fcde4eea73cc145fc6502b6e582b2df589e86ef1705230ba2e1f674"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:c9bb9d4654cffc361eec84265243ecdbfa7fb50bc2a7859ee077d40a974f3f50"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:c9bb9d4654cffc361eec84265243ecdbfa7fb50bc2a7859ee077d40a974f3f50"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d",
+       "option_id": "draft-option:54d773b7a5d833ca842d9640e510095c77dd230cb34b316c3d8ad97d8f69844a",
+       "source_ids": [
+        "40k-app:v1008:aad01ac26fcde4eea73cc145fc6502b6e582b2df589e86ef1705230ba2e1f674"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:c9bb9d4654cffc361eec84265243ecdbfa7fb50bc2a7859ee077d40a974f3f50"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:c9bb9d4654cffc361eec84265243ecdbfa7fb50bc2a7859ee077d40a974f3f50"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d",
+       "option_id": "draft-option:6fbf4278496332d5d663d00680ffb5a59f398f3bb66e16e96292690e79781ba3",
+       "source_ids": [
+        "40k-app:v1008:aad01ac26fcde4eea73cc145fc6502b6e582b2df589e86ef1705230ba2e1f674"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "space-marines",
+     "faction_keywords": [
+      "ADEPTUS ASTARTES"
+     ],
+     "name": "ADEPTUS ASTARTES",
+     "source_ids": [
+      "40k-app:v1008:space-marines/army-rules"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:2bc956bb7d2daaa77b8ee1c44f99399663e937269adbc27a7dcb0a051e4f5697",
+    "40k-app:v1008:2f4b233b373e7bb59fb4cdaa5f693f39f520010d1ecd356cacff79cbfe5aff6d",
+    "40k-app:v1008:6a23b6110bf228e34bcb398d22c2435142b1353393b96c29662dcb428293e8d2",
+    "40k-app:v1008:aad01ac26fcde4eea73cc145fc6502b6e582b2df589e86ef1705230ba2e1f674",
+    "40k-app:v1008:space-marines/army-rules",
+    "40k-app:v1008:space-marines/units/land-raider"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "twin heavy bolter",
+     "source_ids": [
+      "40k-app:v1008:6a23b6110bf228e34bcb398d22c2435142b1353393b96c29662dcb428293e8d2"
+     ],
+     "wargear_id": "draft-gear:5874ff9ff06399285e02121d0e4cb583e1165aa314d972d1c3c25e603a1ef1e5",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "rapid-fire:2",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 2
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "sustained-hits:1",
+         "ability_kind": "sustained_hits",
+         "condition": null,
+         "name": "sustained_hits",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [
+        "Rapid Fire",
+        "Sustained Hits",
+        "Twin-linked"
+       ],
+       "name": "Twin Heavy Bolter",
+       "profile_id": "draft-profile:6a23b6110bf228e34bcb398d22c2435142b1353393b96c29662dcb428293e8d2",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:6a23b6110bf228e34bcb398d22c2435142b1353393b96c29662dcb428293e8d2"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:2bc956bb7d2daaa77b8ee1c44f99399663e937269adbc27a7dcb0a051e4f5697"
+     ],
+     "wargear_id": "draft-gear:8706e4c34b47cb434c1947d99fd1b21945f6a2d98a7dd5e9786717746d5be642",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured Tracks",
+       "profile_id": "draft-profile:2bc956bb7d2daaa77b8ee1c44f99399663e937269adbc27a7dcb0a051e4f5697",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:2bc956bb7d2daaa77b8ee1c44f99399663e937269adbc27a7dcb0a051e4f5697"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "godhammer lascannon",
+     "source_ids": [
+      "40k-app:v1008:2f4b233b373e7bb59fb4cdaa5f693f39f520010d1ecd356cacff79cbfe5aff6d"
+     ],
+     "wargear_id": "draft-gear:c9bb9d4654cffc361eec84265243ecdbfa7fb50bc2a7859ee077d40a974f3f50",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 3,
+         "quantity": 1,
+         "sides": 3
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Godhammer Lascannon",
+       "profile_id": "draft-profile:2f4b233b373e7bb59fb4cdaa5f693f39f520010d1ecd356cacff79cbfe5aff6d",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:2f4b233b373e7bb59fb4cdaa5f693f39f520010d1ecd356cacff79cbfe5aff6d"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "gear": [
+   "draft-gear:5874ff9ff06399285e02121d0e4cb583e1165aa314d972d1c3c25e603a1ef1e5",
+   "draft-gear:8706e4c34b47cb434c1947d99fd1b21945f6a2d98a7dd5e9786717746d5be642",
+   "draft-gear:c9bb9d4654cffc361eec84265243ecdbfa7fb50bc2a7859ee077d40a974f3f50",
+   "draft-gear:c9bb9d4654cffc361eec84265243ecdbfa7fb50bc2a7859ee077d40a974f3f50"
+  ],
+  "record": {
+   "evidence": [
+    {
+     "canonical_dimensions": {
+      "height": 3.346456692913386
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:37efb7ba08f795ccd9faf2dfe8cd041d6e31413cc6fa608da06685fe81e6bd92",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "height",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "height": 85.0
+     },
+     "source_id": "estimate:0d3fcc289c41a53f1e29c42821f5747dfe69797999a4cd6de1d323d312348133",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "length": 6.692913385826772,
+      "width": 4.330708661417323
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:983d9bc13967d608895217e485011f9556ac1e69c1baae289ede1f4b388b991b",
+     "evidence_kind": "unverified_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "length": 170.0,
+      "width": 110.0
+     },
+     "source_id": "estimate:0d3fcc289c41a53f1e29c42821f5747dfe69797999a4cd6de1d323d312348133",
+     "source_units": "millimeters",
+     "url": null
+    }
+   ],
+   "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:983d9bc13967d608895217e485011f9556ac1e69c1baae289ede1f4b388b991b",
+    "footprint_id": "draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d:hull",
+    "footprint_kind": "rectangular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "draft-geometry:983d9bc13967d608895217e485011f9556ac1e69c1baae289ede1f4b388b991b",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.0,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "chassis",
+      "radius_x_inches": 3.346456692913386,
+      "radius_y_inches": 2.1653543307086616,
+      "source_units": "millimeters"
+     }
+    ],
+    "source_units": "millimeters"
+   },
+   "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:37efb7ba08f795ccd9faf2dfe8cd041d6e31413cc6fa608da06685fe81e6bd92",
+    "height_inches": 3.346456692913386,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+   },
+   "model_geometry_id": "stock-hull:draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d",
+   "model_profile_id": "draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d",
+   "rules_footprint_policy": "use_hull",
+   "source_ids": [
+    "estimate:0d3fcc289c41a53f1e29c42821f5747dfe69797999a4cd6de1d323d312348133"
+   ],
+   "support_base": null,
+   "z_offset": null
+  },
+  "selection": {
+   "datasheet_id": "stock-sheet:40k-app:v1008:space-marines/units/land-raider",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": []
+  }
+ },
+ {
+  "alternates": [],
+  "card": "b0775e07155a14becd21d945944041e3282b75e67b41478c29c23f4fbc616d97",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:640b2de2e177ffab686b1b2f28f056b4db2f50ee9700997d1565814b4ec30d8e",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "stock-sheet:40k-app:v1008:grey-knights/units/land-raider-crusader",
+     "keywords": {
+      "faction_keywords": [
+       "GREY KNIGHTS"
+      ],
+      "keywords": [
+       "CRUSADER",
+       "FRAME",
+       "GRENADES",
+       "IMPERIUM",
+       "LAND RAIDER",
+       "SMOKE",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 170.0,
+        "width_mm": 110.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "movement",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 5,
+         "characteristic": "objective_control",
+         "final": 5,
+         "raw": 5,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "toughness",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 16,
+         "characteristic": "wounds",
+         "final": 16,
+         "raw": 16,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4",
+       "name": "Land Raider Crusader",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:grey-knights/units/land-raider-crusader"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Land Raider Crusader",
+     "source_ids": [
+      "40k-app:v1008:grey-knights/units/land-raider-crusader"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:768a0758dec8b368103b8b0700e02761699b7aac1e627ea3483870dd58e7b8d2"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:768a0758dec8b368103b8b0700e02761699b7aac1e627ea3483870dd58e7b8d2"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4",
+       "option_id": "draft-option:1fd340bfc7c8501904ce87c3020fb8ff29384a1372458c75c32396360a03f909",
+       "source_ids": [
+        "40k-app:v1008:230ab5df57eb333feb363fdfb047e65bfdcaa33daacdd610522415a8014d95dd"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:76732ec416376c42a0af9b89b5c7868862a4992759c08599f08ab79241326c05"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:76732ec416376c42a0af9b89b5c7868862a4992759c08599f08ab79241326c05"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4",
+       "option_id": "draft-option:5c9775ec1845f13f85e20416b64be04c004035a6243bf449ce3c775966039a8f",
+       "source_ids": [
+        "40k-app:v1008:230ab5df57eb333feb363fdfb047e65bfdcaa33daacdd610522415a8014d95dd"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:768a0758dec8b368103b8b0700e02761699b7aac1e627ea3483870dd58e7b8d2"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:768a0758dec8b368103b8b0700e02761699b7aac1e627ea3483870dd58e7b8d2"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4",
+       "option_id": "draft-option:72d15ad2d905adb5c8aaf8ed43d3551f4723918b73b9ac0f8e78d312d3885380",
+       "source_ids": [
+        "40k-app:v1008:230ab5df57eb333feb363fdfb047e65bfdcaa33daacdd610522415a8014d95dd"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:20073ecc6cff01d78dfcfd9ee8afbd1f16a800509b90fe9207c852be3a650ed4"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:20073ecc6cff01d78dfcfd9ee8afbd1f16a800509b90fe9207c852be3a650ed4"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4",
+       "option_id": "draft-option:f76661cc9e2eb6f2d6a54b1e972dc4a19d99e4fe549dd10c9896cbb5915859d6",
+       "source_ids": [
+        "40k-app:v1008:230ab5df57eb333feb363fdfb047e65bfdcaa33daacdd610522415a8014d95dd"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "grey-knights",
+     "faction_keywords": [
+      "GREY KNIGHTS"
+     ],
+     "name": "GREY KNIGHTS",
+     "source_ids": [
+      "40k-app:v1008:grey-knights/army-rules"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:230ab5df57eb333feb363fdfb047e65bfdcaa33daacdd610522415a8014d95dd",
+    "40k-app:v1008:6718d646354634c900c2a72a88044dafaf05ad316b854fe3e2cc4a7ae56f4b25",
+    "40k-app:v1008:8c9a6b4691d1549cd76eaf7b98bc24ebe9504472b8a00d9fe70a604fcba97115",
+    "40k-app:v1008:a53d1b2c71b97d6c8bf3abe4364b70b1d7f74feaa23292135002a951ad9634ea",
+    "40k-app:v1008:grey-knights/army-rules",
+    "40k-app:v1008:grey-knights/units/land-raider-crusader"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "twin assault cannon",
+     "source_ids": [
+      "40k-app:v1008:6718d646354634c900c2a72a88044dafaf05ad316b854fe3e2cc4a7ae56f4b25"
+     ],
+     "wargear_id": "draft-gear:20073ecc6cff01d78dfcfd9ee8afbd1f16a800509b90fe9207c852be3a650ed4",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "devastating-wounds:mortal_wounds",
+         "ability_kind": "devastating_wounds",
+         "condition": null,
+         "name": "devastating_wounds",
+         "parameters": [
+          {
+           "name": "effect",
+           "value": "mortal_wounds"
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Devastating Wounds",
+        "Twin-linked"
+       ],
+       "name": "Twin assault cannon",
+       "profile_id": "draft-profile:6718d646354634c900c2a72a88044dafaf05ad316b854fe3e2cc4a7ae56f4b25",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:6718d646354634c900c2a72a88044dafaf05ad316b854fe3e2cc4a7ae56f4b25"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:8c9a6b4691d1549cd76eaf7b98bc24ebe9504472b8a00d9fe70a604fcba97115"
+     ],
+     "wargear_id": "draft-gear:76732ec416376c42a0af9b89b5c7868862a4992759c08599f08ab79241326c05",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured tracks",
+       "profile_id": "draft-profile:8c9a6b4691d1549cd76eaf7b98bc24ebe9504472b8a00d9fe70a604fcba97115",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:8c9a6b4691d1549cd76eaf7b98bc24ebe9504472b8a00d9fe70a604fcba97115"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "hurricane bolter",
+     "source_ids": [
+      "40k-app:v1008:a53d1b2c71b97d6c8bf3abe4364b70b1d7f74feaa23292135002a951ad9634ea"
+     ],
+     "wargear_id": "draft-gear:768a0758dec8b368103b8b0700e02761699b7aac1e627ea3483870dd58e7b8d2",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "rapid-fire:6",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 6
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Rapid Fire",
+        "Twin-linked"
+       ],
+       "name": "Hurricane bolter",
+       "profile_id": "draft-profile:a53d1b2c71b97d6c8bf3abe4364b70b1d7f74feaa23292135002a951ad9634ea",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:a53d1b2c71b97d6c8bf3abe4364b70b1d7f74feaa23292135002a951ad9634ea"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "gear": [
+   "draft-gear:20073ecc6cff01d78dfcfd9ee8afbd1f16a800509b90fe9207c852be3a650ed4",
+   "draft-gear:76732ec416376c42a0af9b89b5c7868862a4992759c08599f08ab79241326c05",
+   "draft-gear:768a0758dec8b368103b8b0700e02761699b7aac1e627ea3483870dd58e7b8d2",
+   "draft-gear:768a0758dec8b368103b8b0700e02761699b7aac1e627ea3483870dd58e7b8d2"
+  ],
+  "record": {
+   "evidence": [
+    {
+     "canonical_dimensions": {
+      "height": 3.346456692913386
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:2e5932935c63744102d4a599d872c2e0d6253b92f264f4a83cb38591890751fa",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "height",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "height": 85.0
+     },
+     "source_id": "estimate:da053b887f67fe377ad6d1d700a463f530a7f330dce7465e7cac7c80a781323f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "length": 6.692913385826772,
+      "width": 4.330708661417323
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:e87f2bd60ede97c0e16caa50a0ed969d001b3cfee74980c4dbfecee8824b23d0",
+     "evidence_kind": "unverified_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "length": 170.0,
+      "width": 110.0
+     },
+     "source_id": "estimate:da053b887f67fe377ad6d1d700a463f530a7f330dce7465e7cac7c80a781323f",
+     "source_units": "millimeters",
+     "url": null
+    }
+   ],
+   "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:e87f2bd60ede97c0e16caa50a0ed969d001b3cfee74980c4dbfecee8824b23d0",
+    "footprint_id": "draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4:hull",
+    "footprint_kind": "rectangular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "draft-geometry:e87f2bd60ede97c0e16caa50a0ed969d001b3cfee74980c4dbfecee8824b23d0",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.0,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "chassis",
+      "radius_x_inches": 3.346456692913386,
+      "radius_y_inches": 2.1653543307086616,
+      "source_units": "millimeters"
+     }
+    ],
+    "source_units": "millimeters"
+   },
+   "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:2e5932935c63744102d4a599d872c2e0d6253b92f264f4a83cb38591890751fa",
+    "height_inches": 3.346456692913386,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+   },
+   "model_geometry_id": "stock-hull:draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4",
+   "model_profile_id": "draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4",
+   "rules_footprint_policy": "use_hull",
+   "source_ids": [
+    "estimate:da053b887f67fe377ad6d1d700a463f530a7f330dce7465e7cac7c80a781323f"
+   ],
+   "support_base": null,
+   "z_offset": null
+  },
+  "selection": {
+   "datasheet_id": "stock-sheet:40k-app:v1008:grey-knights/units/land-raider-crusader",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": []
+  }
+ },
+ {
+  "alternates": [],
+  "card": "6e0f2bec015a317ba5c1167371cb3c7de1b6cf60bbc93688269d133817ad004d",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:267bad0d37ce5a2b6a191c872422aae8f6b83c0b887a884859054d266ac2b355",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "stock-sheet:40k-app:v1008:space-marines/units/land-raider-crusader",
+     "keywords": {
+      "faction_keywords": [
+       "ADEPTUS ASTARTES"
+      ],
+      "keywords": [
+       "EXPLOSIVES",
+       "FRAME",
+       "IMPERIUM",
+       "SMOKE",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 170.0,
+        "width_mm": 110.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "movement",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 5,
+         "characteristic": "objective_control",
+         "final": 5,
+         "raw": 5,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "toughness",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 16,
+         "characteristic": "wounds",
+         "final": 16,
+         "raw": 16,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66",
+       "name": "Land Raider Crusader",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:space-marines/units/land-raider-crusader"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Land Raider Crusader",
+     "source_ids": [
+      "40k-app:v1008:space-marines/units/land-raider-crusader"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:15078c4c957730d2bda443e101b5ea0c9c8c44aac2e572ca97e8950a745a4ea7"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:15078c4c957730d2bda443e101b5ea0c9c8c44aac2e572ca97e8950a745a4ea7"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66",
+       "option_id": "draft-option:6a6383025fe686ba075f2e80aa66d3356d07ed1a9cd57fa5584c5859a83f3f9b",
+       "source_ids": [
+        "40k-app:v1008:903c68cf931427349d6fde74e96f6e2c955fc28be5ac5cd42f4776d04d3bd8dc"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:32c092bfa369c60cc5ab62bfa1eceed201ebbb48b3a4e77d053b47279dbca62e"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:32c092bfa369c60cc5ab62bfa1eceed201ebbb48b3a4e77d053b47279dbca62e"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66",
+       "option_id": "draft-option:6bd7317207a159b0f7886e7da26b4ca43dd5c55ca2a56dcf3c926dab4011e32b",
+       "source_ids": [
+        "40k-app:v1008:903c68cf931427349d6fde74e96f6e2c955fc28be5ac5cd42f4776d04d3bd8dc"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:c217e5944ff7a8099f007a7e9ad43254fd9ae480a12156a64695a4cd26a59889"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:c217e5944ff7a8099f007a7e9ad43254fd9ae480a12156a64695a4cd26a59889"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66",
+       "option_id": "draft-option:6d2160d3fadeba8acb74a58e1364194aa5e1ee0fd7412ad6fc3b97f53c455d9e",
+       "source_ids": [
+        "40k-app:v1008:903c68cf931427349d6fde74e96f6e2c955fc28be5ac5cd42f4776d04d3bd8dc"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:32c092bfa369c60cc5ab62bfa1eceed201ebbb48b3a4e77d053b47279dbca62e"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:32c092bfa369c60cc5ab62bfa1eceed201ebbb48b3a4e77d053b47279dbca62e"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66",
+       "option_id": "draft-option:7a97eb892435d5b2ce76bf718634ced14664e0797af9623d5a2b3c168d465f9c",
+       "source_ids": [
+        "40k-app:v1008:903c68cf931427349d6fde74e96f6e2c955fc28be5ac5cd42f4776d04d3bd8dc"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "space-marines",
+     "faction_keywords": [
+      "ADEPTUS ASTARTES"
+     ],
+     "name": "ADEPTUS ASTARTES",
+     "source_ids": [
+      "40k-app:v1008:space-marines/army-rules"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:247a28ba87126833c732c70b8cfe59ec7b90b6b7e72217d44b048bde8fd03994",
+    "40k-app:v1008:53d0c6d4e7e2e9c616de62bb2af7dda78d2e824734b54834026b7476d887b61a",
+    "40k-app:v1008:903c68cf931427349d6fde74e96f6e2c955fc28be5ac5cd42f4776d04d3bd8dc",
+    "40k-app:v1008:919a5cb022e6b102cfc73103f03bc5e47a20080ff1355cc55b869c02d23da523",
+    "40k-app:v1008:space-marines/army-rules",
+    "40k-app:v1008:space-marines/units/land-raider-crusader"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "twin assault cannon",
+     "source_ids": [
+      "40k-app:v1008:247a28ba87126833c732c70b8cfe59ec7b90b6b7e72217d44b048bde8fd03994"
+     ],
+     "wargear_id": "draft-gear:15078c4c957730d2bda443e101b5ea0c9c8c44aac2e572ca97e8950a745a4ea7",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "sustained-hits:1",
+         "ability_kind": "sustained_hits",
+         "condition": null,
+         "name": "sustained_hits",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -2,
+        "characteristic": "armor_penetration",
+        "final": -2,
+        "raw": -2,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Sustained Hits",
+        "Twin-linked"
+       ],
+       "name": "Twin Assault Cannon",
+       "profile_id": "draft-profile:247a28ba87126833c732c70b8cfe59ec7b90b6b7e72217d44b048bde8fd03994",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:247a28ba87126833c732c70b8cfe59ec7b90b6b7e72217d44b048bde8fd03994"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "hurricane bolter",
+     "source_ids": [
+      "40k-app:v1008:919a5cb022e6b102cfc73103f03bc5e47a20080ff1355cc55b869c02d23da523"
+     ],
+     "wargear_id": "draft-gear:32c092bfa369c60cc5ab62bfa1eceed201ebbb48b3a4e77d053b47279dbca62e",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "rapid-fire:6",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 6
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Rapid Fire",
+        "Twin-linked"
+       ],
+       "name": "Hurricane Bolter",
+       "profile_id": "draft-profile:919a5cb022e6b102cfc73103f03bc5e47a20080ff1355cc55b869c02d23da523",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:919a5cb022e6b102cfc73103f03bc5e47a20080ff1355cc55b869c02d23da523"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:53d0c6d4e7e2e9c616de62bb2af7dda78d2e824734b54834026b7476d887b61a"
+     ],
+     "wargear_id": "draft-gear:c217e5944ff7a8099f007a7e9ad43254fd9ae480a12156a64695a4cd26a59889",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured Tracks",
+       "profile_id": "draft-profile:53d0c6d4e7e2e9c616de62bb2af7dda78d2e824734b54834026b7476d887b61a",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:53d0c6d4e7e2e9c616de62bb2af7dda78d2e824734b54834026b7476d887b61a"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "gear": [
+   "draft-gear:15078c4c957730d2bda443e101b5ea0c9c8c44aac2e572ca97e8950a745a4ea7",
+   "draft-gear:32c092bfa369c60cc5ab62bfa1eceed201ebbb48b3a4e77d053b47279dbca62e",
+   "draft-gear:32c092bfa369c60cc5ab62bfa1eceed201ebbb48b3a4e77d053b47279dbca62e",
+   "draft-gear:c217e5944ff7a8099f007a7e9ad43254fd9ae480a12156a64695a4cd26a59889"
+  ],
+  "record": {
+   "evidence": [
+    {
+     "canonical_dimensions": {
+      "height": 3.346456692913386
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:4e8d3b11f134ae9912172bfed95e5cbb0ca4bce760999c78edc325f032101a1f",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "height",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "height": 85.0
+     },
+     "source_id": "estimate:da053b887f67fe377ad6d1d700a463f530a7f330dce7465e7cac7c80a781323f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "length": 6.692913385826772,
+      "width": 4.330708661417323
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:98ace8f54077be18bf30b3bdc936b9eb6955be736c39ae4d90267e8d779c263f",
+     "evidence_kind": "unverified_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "length": 170.0,
+      "width": 110.0
+     },
+     "source_id": "estimate:da053b887f67fe377ad6d1d700a463f530a7f330dce7465e7cac7c80a781323f",
+     "source_units": "millimeters",
+     "url": null
+    }
+   ],
+   "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:98ace8f54077be18bf30b3bdc936b9eb6955be736c39ae4d90267e8d779c263f",
+    "footprint_id": "draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66:hull",
+    "footprint_kind": "rectangular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "draft-geometry:98ace8f54077be18bf30b3bdc936b9eb6955be736c39ae4d90267e8d779c263f",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.0,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "chassis",
+      "radius_x_inches": 3.346456692913386,
+      "radius_y_inches": 2.1653543307086616,
+      "source_units": "millimeters"
+     }
+    ],
+    "source_units": "millimeters"
+   },
+   "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:4e8d3b11f134ae9912172bfed95e5cbb0ca4bce760999c78edc325f032101a1f",
+    "height_inches": 3.346456692913386,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+   },
+   "model_geometry_id": "stock-hull:draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66",
+   "model_profile_id": "draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66",
+   "rules_footprint_policy": "use_hull",
+   "source_ids": [
+    "estimate:da053b887f67fe377ad6d1d700a463f530a7f330dce7465e7cac7c80a781323f"
+   ],
+   "support_base": null,
+   "z_offset": null
+  },
+  "selection": {
+   "datasheet_id": "stock-sheet:40k-app:v1008:space-marines/units/land-raider-crusader",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": []
+  }
+ },
+ {
+  "alternates": [],
+  "card": "7c6a89df8fddc41b7b213a24e0ad0cd8fce5dcaa9ffb3ba8342d50c05f77dd36",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:3c611c74676b758f02cd0da5058d5f93b4e86d12d22744544f863769860fa8c5",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "stock-sheet:40k-app:v1008:grey-knights/units/land-raider-redeemer",
+     "keywords": {
+      "faction_keywords": [
+       "GREY KNIGHTS"
+      ],
+      "keywords": [
+       "FRAME",
+       "GRENADES",
+       "IMPERIUM",
+       "LAND RAIDER",
+       "REDEEMER",
+       "SMOKE",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 170.0,
+        "width_mm": 110.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "movement",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 5,
+         "characteristic": "objective_control",
+         "final": 5,
+         "raw": 5,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "toughness",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 16,
+         "characteristic": "wounds",
+         "final": 16,
+         "raw": 16,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921",
+       "name": "Land Raider Redeemer",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:grey-knights/units/land-raider-redeemer"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Land Raider Redeemer",
+     "source_ids": [
+      "40k-app:v1008:grey-knights/units/land-raider-redeemer"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:8aa72596caf03c3ef634fa1c03e4b18672acbef533a6c858280b1ecc4361db4a"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:8aa72596caf03c3ef634fa1c03e4b18672acbef533a6c858280b1ecc4361db4a"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921",
+       "option_id": "draft-option:159f2529aebb37664c9ecbdc19a9d6bd90f7816f957a60a8f7c845a985cd3172",
+       "source_ids": [
+        "40k-app:v1008:088aa3e9e0723fd548518fb7311d0ff3ddb9952237f2b3c429065fcb1236f869"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:bf4e54530856b7b7bbc5bbd1970ed40f0a62e647de71da85de4711b2b0c8da71"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:bf4e54530856b7b7bbc5bbd1970ed40f0a62e647de71da85de4711b2b0c8da71"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921",
+       "option_id": "draft-option:20320e0494042c15b3ac6f832fa299e480a92f9f3c1455a1629912c9f53c2d73",
+       "source_ids": [
+        "40k-app:v1008:088aa3e9e0723fd548518fb7311d0ff3ddb9952237f2b3c429065fcb1236f869"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:8aa72596caf03c3ef634fa1c03e4b18672acbef533a6c858280b1ecc4361db4a"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:8aa72596caf03c3ef634fa1c03e4b18672acbef533a6c858280b1ecc4361db4a"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921",
+       "option_id": "draft-option:894157ab7b90bba70a916936abd69c0b0942ab0ffce8a9ed1b361c0d7af716ef",
+       "source_ids": [
+        "40k-app:v1008:088aa3e9e0723fd548518fb7311d0ff3ddb9952237f2b3c429065fcb1236f869"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:a5cdb83ac430ea3a930cc97bcb247fe3d4c7654889081a3d014fa02d2dbb128f"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:a5cdb83ac430ea3a930cc97bcb247fe3d4c7654889081a3d014fa02d2dbb128f"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921",
+       "option_id": "draft-option:9aed2168be155a9aa892c831ee4cf0cc33ff81192459b0b06671dc1b5b4437b7",
+       "source_ids": [
+        "40k-app:v1008:088aa3e9e0723fd548518fb7311d0ff3ddb9952237f2b3c429065fcb1236f869"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "grey-knights",
+     "faction_keywords": [
+      "GREY KNIGHTS"
+     ],
+     "name": "GREY KNIGHTS",
+     "source_ids": [
+      "40k-app:v1008:grey-knights/army-rules"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:088aa3e9e0723fd548518fb7311d0ff3ddb9952237f2b3c429065fcb1236f869",
+    "40k-app:v1008:21d7f78b6dc129f1dc2319f8b4a28ffcdf70bd40ac555bb18bdca1faf48ce001",
+    "40k-app:v1008:8bdc6a55d56dfee99fc5393fde7f73758ac4fbc87c042762c7ead274d77fb26f",
+    "40k-app:v1008:e0424215dbe3faa90229f0cd5c79a7e04fa77011ad6813bb61f6214080e1d96d",
+    "40k-app:v1008:grey-knights/army-rules",
+    "40k-app:v1008:grey-knights/units/land-raider-redeemer"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "flamestorm cannon",
+     "source_ids": [
+      "40k-app:v1008:21d7f78b6dc129f1dc2319f8b4a28ffcdf70bd40ac555bb18bdca1faf48ce001"
+     ],
+     "wargear_id": "draft-gear:8aa72596caf03c3ef634fa1c03e4b18672acbef533a6c858280b1ecc4361db4a",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -2,
+        "characteristic": "armor_penetration",
+        "final": -2,
+        "raw": -2,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 3,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [
+        "Ignores Cover",
+        "Torrent"
+       ],
+       "name": "Flamestorm cannon",
+       "profile_id": "draft-profile:21d7f78b6dc129f1dc2319f8b4a28ffcdf70bd40ac555bb18bdca1faf48ce001",
+       "range_profile": {
+        "distance_inches": 12,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "ballistic_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       "source_ids": [
+        "40k-app:v1008:21d7f78b6dc129f1dc2319f8b4a28ffcdf70bd40ac555bb18bdca1faf48ce001"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:e0424215dbe3faa90229f0cd5c79a7e04fa77011ad6813bb61f6214080e1d96d"
+     ],
+     "wargear_id": "draft-gear:a5cdb83ac430ea3a930cc97bcb247fe3d4c7654889081a3d014fa02d2dbb128f",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured tracks",
+       "profile_id": "draft-profile:e0424215dbe3faa90229f0cd5c79a7e04fa77011ad6813bb61f6214080e1d96d",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:e0424215dbe3faa90229f0cd5c79a7e04fa77011ad6813bb61f6214080e1d96d"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "twin assault cannon",
+     "source_ids": [
+      "40k-app:v1008:8bdc6a55d56dfee99fc5393fde7f73758ac4fbc87c042762c7ead274d77fb26f"
+     ],
+     "wargear_id": "draft-gear:bf4e54530856b7b7bbc5bbd1970ed40f0a62e647de71da85de4711b2b0c8da71",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "devastating-wounds:mortal_wounds",
+         "ability_kind": "devastating_wounds",
+         "condition": null,
+         "name": "devastating_wounds",
+         "parameters": [
+          {
+           "name": "effect",
+           "value": "mortal_wounds"
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Devastating Wounds",
+        "Twin-linked"
+       ],
+       "name": "Twin assault cannon",
+       "profile_id": "draft-profile:8bdc6a55d56dfee99fc5393fde7f73758ac4fbc87c042762c7ead274d77fb26f",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:8bdc6a55d56dfee99fc5393fde7f73758ac4fbc87c042762c7ead274d77fb26f"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "gear": [
+   "draft-gear:8aa72596caf03c3ef634fa1c03e4b18672acbef533a6c858280b1ecc4361db4a",
+   "draft-gear:8aa72596caf03c3ef634fa1c03e4b18672acbef533a6c858280b1ecc4361db4a",
+   "draft-gear:a5cdb83ac430ea3a930cc97bcb247fe3d4c7654889081a3d014fa02d2dbb128f",
+   "draft-gear:bf4e54530856b7b7bbc5bbd1970ed40f0a62e647de71da85de4711b2b0c8da71"
+  ],
+  "record": {
+   "evidence": [
+    {
+     "canonical_dimensions": {
+      "height": 3.346456692913386
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:95994825190eb23512cafd0cfef19619c352a4e8bd024fa4f17f18ae5d6024d2",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "height",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "height": 85.0
+     },
+     "source_id": "estimate:6c0653c694a81d04592550d095ab5e4b37588184a81c4d09a7653cd86aa7a6fd",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "length": 6.692913385826772,
+      "width": 4.330708661417323
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:e66df9c152168f756952024c399595e480f3168d5d3e5b968cb26cd1e634913a",
+     "evidence_kind": "unverified_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "length": 170.0,
+      "width": 110.0
+     },
+     "source_id": "estimate:6c0653c694a81d04592550d095ab5e4b37588184a81c4d09a7653cd86aa7a6fd",
+     "source_units": "millimeters",
+     "url": null
+    }
+   ],
+   "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:e66df9c152168f756952024c399595e480f3168d5d3e5b968cb26cd1e634913a",
+    "footprint_id": "draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921:hull",
+    "footprint_kind": "rectangular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "draft-geometry:e66df9c152168f756952024c399595e480f3168d5d3e5b968cb26cd1e634913a",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.0,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "chassis",
+      "radius_x_inches": 3.346456692913386,
+      "radius_y_inches": 2.1653543307086616,
+      "source_units": "millimeters"
+     }
+    ],
+    "source_units": "millimeters"
+   },
+   "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:95994825190eb23512cafd0cfef19619c352a4e8bd024fa4f17f18ae5d6024d2",
+    "height_inches": 3.346456692913386,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+   },
+   "model_geometry_id": "stock-hull:draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921",
+   "model_profile_id": "draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921",
+   "rules_footprint_policy": "use_hull",
+   "source_ids": [
+    "estimate:6c0653c694a81d04592550d095ab5e4b37588184a81c4d09a7653cd86aa7a6fd"
+   ],
+   "support_base": null,
+   "z_offset": null
+  },
+  "selection": {
+   "datasheet_id": "stock-sheet:40k-app:v1008:grey-knights/units/land-raider-redeemer",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": []
+  }
+ },
+ {
+  "alternates": [],
+  "card": "3cbe700a97fccabb1d8f8e9abde24473a98a861ec63d150b040eac4dcd05f8ee",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:baa2f8b7c9ea0bbf8948b7de19b2559a4ee6f54c95246fa040449be748002c1b",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "stock-sheet:40k-app:v1008:space-marines/units/land-raider-redeemer",
+     "keywords": {
+      "faction_keywords": [
+       "ADEPTUS ASTARTES"
+      ],
+      "keywords": [
+       "EXPLOSIVES",
+       "FRAME",
+       "IMPERIUM",
+       "SMOKE",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 170.0,
+        "width_mm": 110.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "movement",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 5,
+         "characteristic": "objective_control",
+         "final": 5,
+         "raw": 5,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "toughness",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 16,
+         "characteristic": "wounds",
+         "final": 16,
+         "raw": 16,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc",
+       "name": "Land Raider Redeemer",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:space-marines/units/land-raider-redeemer"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Land Raider Redeemer",
+     "source_ids": [
+      "40k-app:v1008:space-marines/units/land-raider-redeemer"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:211627520e8617d4c078d965c214fd0af63625a711f84390d6c256d765d29d39"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:211627520e8617d4c078d965c214fd0af63625a711f84390d6c256d765d29d39"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc",
+       "option_id": "draft-option:0925ec7b9996d54238af48f0d8b44e3f7be0a271bb7fed6445c15327b64186a2",
+       "source_ids": [
+        "40k-app:v1008:c5b0c1762c74b15c4cb330359ecda2d59faa1e42674d811fda6a82ef9e9e12f7"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:e865d15e5b51eccfb80c63f7ff0ddc1c4c6813657bde75c260bb87ba7d64e7b3"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:e865d15e5b51eccfb80c63f7ff0ddc1c4c6813657bde75c260bb87ba7d64e7b3"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc",
+       "option_id": "draft-option:57d31723a3cc7b0a1cf4e55c360bff4782fbb02fb23d1b8b8c34604195435f19",
+       "source_ids": [
+        "40k-app:v1008:c5b0c1762c74b15c4cb330359ecda2d59faa1e42674d811fda6a82ef9e9e12f7"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:9a675b01a2d33ec43a05b66b3d20e4ac9771eb7f2b6cd679e1d1ed40a73cce0a"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:9a675b01a2d33ec43a05b66b3d20e4ac9771eb7f2b6cd679e1d1ed40a73cce0a"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc",
+       "option_id": "draft-option:642fde644581ec6d13c46c958eab9316c8e19475881cf28af2f1f172b44b26bb",
+       "source_ids": [
+        "40k-app:v1008:c5b0c1762c74b15c4cb330359ecda2d59faa1e42674d811fda6a82ef9e9e12f7"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:e865d15e5b51eccfb80c63f7ff0ddc1c4c6813657bde75c260bb87ba7d64e7b3"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:e865d15e5b51eccfb80c63f7ff0ddc1c4c6813657bde75c260bb87ba7d64e7b3"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc",
+       "option_id": "draft-option:ece8ef38917230ac0bc34673c5c4f0c46a0d259f3f4bb4d598e0fb16171f6f9c",
+       "source_ids": [
+        "40k-app:v1008:c5b0c1762c74b15c4cb330359ecda2d59faa1e42674d811fda6a82ef9e9e12f7"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "space-marines",
+     "faction_keywords": [
+      "ADEPTUS ASTARTES"
+     ],
+     "name": "ADEPTUS ASTARTES",
+     "source_ids": [
+      "40k-app:v1008:space-marines/army-rules"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [
+    "40k-app:v1008:61e782b51003f5856c5fcb100a573c644852c26ef591e37505acee8a27cbfeb5",
+    "40k-app:v1008:62c395b4ae8e46ec656f502b4ff3fad644fe74422f3eee9bfc453f3e71ba1b90",
+    "40k-app:v1008:c5b0c1762c74b15c4cb330359ecda2d59faa1e42674d811fda6a82ef9e9e12f7",
+    "40k-app:v1008:fd89a9484fe6829d2f567799c011e2a5df41201f6544f868bca2dae67ea05638",
+    "40k-app:v1008:space-marines/army-rules",
+    "40k-app:v1008:space-marines/units/land-raider-redeemer"
+   ],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:61e782b51003f5856c5fcb100a573c644852c26ef591e37505acee8a27cbfeb5"
+     ],
+     "wargear_id": "draft-gear:211627520e8617d4c078d965c214fd0af63625a711f84390d6c256d765d29d39",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured Tracks",
+       "profile_id": "draft-profile:61e782b51003f5856c5fcb100a573c644852c26ef591e37505acee8a27cbfeb5",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:61e782b51003f5856c5fcb100a573c644852c26ef591e37505acee8a27cbfeb5"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "twin assault cannon",
+     "source_ids": [
+      "40k-app:v1008:fd89a9484fe6829d2f567799c011e2a5df41201f6544f868bca2dae67ea05638"
+     ],
+     "wargear_id": "draft-gear:9a675b01a2d33ec43a05b66b3d20e4ac9771eb7f2b6cd679e1d1ed40a73cce0a",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "sustained-hits:1",
+         "ability_kind": "sustained_hits",
+         "condition": null,
+         "name": "sustained_hits",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -2,
+        "characteristic": "armor_penetration",
+        "final": -2,
+        "raw": -2,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Sustained Hits",
+        "Twin-linked"
+       ],
+       "name": "Twin Assault Cannon",
+       "profile_id": "draft-profile:fd89a9484fe6829d2f567799c011e2a5df41201f6544f868bca2dae67ea05638",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:fd89a9484fe6829d2f567799c011e2a5df41201f6544f868bca2dae67ea05638"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "flamestorm cannon",
+     "source_ids": [
+      "40k-app:v1008:62c395b4ae8e46ec656f502b4ff3fad644fe74422f3eee9bfc453f3e71ba1b90"
+     ],
+     "wargear_id": "draft-gear:e865d15e5b51eccfb80c63f7ff0ddc1c4c6813657bde75c260bb87ba7d64e7b3",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "blast:2",
+         "ability_kind": "blast",
+         "condition": null,
+         "name": "blast",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 2
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -2,
+        "characteristic": "armor_penetration",
+        "final": -2,
+        "raw": -2,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 4
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [
+        "Blast",
+        "Torrent"
+       ],
+       "name": "Flamestorm Cannon",
+       "profile_id": "draft-profile:62c395b4ae8e46ec656f502b4ff3fad644fe74422f3eee9bfc453f3e71ba1b90",
+       "range_profile": {
+        "distance_inches": 12,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "ballistic_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       "source_ids": [
+        "40k-app:v1008:62c395b4ae8e46ec656f502b4ff3fad644fe74422f3eee9bfc453f3e71ba1b90"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "strength",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "gear": [
+   "draft-gear:211627520e8617d4c078d965c214fd0af63625a711f84390d6c256d765d29d39",
+   "draft-gear:9a675b01a2d33ec43a05b66b3d20e4ac9771eb7f2b6cd679e1d1ed40a73cce0a",
+   "draft-gear:e865d15e5b51eccfb80c63f7ff0ddc1c4c6813657bde75c260bb87ba7d64e7b3",
+   "draft-gear:e865d15e5b51eccfb80c63f7ff0ddc1c4c6813657bde75c260bb87ba7d64e7b3"
+  ],
+  "record": {
+   "evidence": [
+    {
+     "canonical_dimensions": {
+      "length": 6.692913385826772,
+      "width": 4.330708661417323
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:0274b9313654ad52dd3f990d9b0536574bcf05bbedb52271409716a73be579bb",
+     "evidence_kind": "unverified_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "length": 170.0,
+      "width": 110.0
+     },
+     "source_id": "estimate:6c0653c694a81d04592550d095ab5e4b37588184a81c4d09a7653cd86aa7a6fd",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "height": 3.346456692913386
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "data/source_audits/december_v1008/geometry.json",
+     "evidence_id": "draft-geometry:da92c9c936060dd8b15814772ece0e14845bbf3d11013be6d9cc9e7c8ee2bb81",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "height",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "height": 85.0
+     },
+     "source_id": "estimate:6c0653c694a81d04592550d095ab5e4b37588184a81c4d09a7653cd86aa7a6fd",
+     "source_units": "millimeters",
+     "url": null
+    }
+   ],
+   "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:0274b9313654ad52dd3f990d9b0536574bcf05bbedb52271409716a73be579bb",
+    "footprint_id": "draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc:hull",
+    "footprint_kind": "rectangular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "draft-geometry:0274b9313654ad52dd3f990d9b0536574bcf05bbedb52271409716a73be579bb",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.0,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "chassis",
+      "radius_x_inches": 3.346456692913386,
+      "radius_y_inches": 2.1653543307086616,
+      "source_units": "millimeters"
+     }
+    ],
+    "source_units": "millimeters"
+   },
+   "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "draft-geometry:da92c9c936060dd8b15814772ece0e14845bbf3d11013be6d9cc9e7c8ee2bb81",
+    "height_inches": 3.346456692913386,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+   },
+   "model_geometry_id": "stock-hull:draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc",
+   "model_profile_id": "draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc",
+   "rules_footprint_policy": "use_hull",
+   "source_ids": [
+    "estimate:6c0653c694a81d04592550d095ab5e4b37588184a81c4d09a7653cd86aa7a6fd"
+   ],
+   "support_base": null,
+   "z_offset": null
+  },
+  "selection": {
+   "datasheet_id": "stock-sheet:40k-app:v1008:space-marines/units/land-raider-redeemer",
+   "model_profile_selections": [
+    {
+     "model_count": 1,
+     "model_profile_id": "draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc"
+    }
+   ],
+   "mustering_option_selections": [],
+   "unit_selection_id": "vehicle",
+   "wargear_selections": []
+  }
+ }
+]

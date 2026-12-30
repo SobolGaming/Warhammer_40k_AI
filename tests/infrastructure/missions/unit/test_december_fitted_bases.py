@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from collections import Counter
 from copy import deepcopy
 from dataclasses import replace
 from pathlib import Path
@@ -11,12 +12,15 @@ import pytest
 
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.factions.world_eaters.berzerkers_battle_smoke import ContinuationChoices
+from tests.support.december_deployment import mirrored_support_config
 from tests.support.faction_batch01 import events as event_rows
 from tests.support.section04_fixtures import shooting_payload, weapon_rows
 from warhammer40k_core.adapters.local_session import (
     LocalGameSession,
     LocalGameSessionPersistenceError,
 )
+from warhammer40k_core.core.army_catalog import ArmyCatalog
+from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
 from warhammer40k_core.engine import missions
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
 from warhammer40k_core.engine.army_points import (
@@ -24,9 +28,10 @@ from warhammer40k_core.engine.army_points import (
     calculate_mfm_army_points,
     validate_current_mfm_points,
 )
+from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.lifecycle import GameLifecycle
-from warhammer40k_core.engine.list_validation import UnitMusterSelection
+from warhammer40k_core.engine.list_validation import UnitMusterSelection, resolve_wargear_selections
 from warhammer40k_core.engine.list_validation_errors import ListValidationError
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mission_state_validation import (
@@ -36,7 +41,11 @@ from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatusKi
 from warhammer40k_core.engine.phases.shooting_validation import _battlefield_scenario
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
 from warhammer40k_core.engine.rules_unit_geometry import present_geometry_models_for_rules_unit
-from warhammer40k_core.engine.unit_factory import UnitFactory, UnitFactoryError
+from warhammer40k_core.engine.unit_factory import (
+    UnitFactory,
+    UnitFactoryError,
+    profile_wargear_loadouts,
+)
 from warhammer40k_core.geometry.base import (
     CircularBase,
     OvalBase,
@@ -45,6 +54,9 @@ from warhammer40k_core.geometry.base import (
 )
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12 as prices
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.necron_constructs_v1008 import (
+    construct_geometry,
+)
 
 _DATA = Path(__file__).parents[3] / "data"
 
@@ -454,3 +466,145 @@ def test_ranger_orientation_at_arquebus_limit(angle: int, gap: float) -> None:
         assert not steps
         assert not rolls
         assert not any(e.event_type == "shooting_declaration_requested" for e in events)
+
+
+_CONSTRUCTS = _load(
+    "stock-necron-constructs.json",
+    "c48d35185a7afd7ee5f6dcabc9d28ac5657de980ae7cb01a04c3370f1db1892f",
+)
+
+
+@pytest.mark.parametrize(
+    ("slug", "cost", "overlap", "clear"),
+    [
+        ("monolith", 420, (74, 74), (90, 90)),
+        ("obelisk", 280, (72, 0), (85, 0)),
+        ("tesseract-vault", 465, (72, 0), (100, 100)),
+    ],
+)
+def test_stock_construct_placement(
+    slug: str, cost: int, overlap: tuple[int, int], clear: tuple[int, int]
+) -> None:
+    case = _CONSTRUCTS["cases"][slug]
+    catalog = ArmyCatalog.from_payload(_CONSTRUCTS["catalog"])
+    request = ArmyMusterRequest.from_payload(case["request"])
+    records = (
+        ModelGeometryCatalogRecord.from_payload(_CONSTRUCTS["warden"]),
+        *(construct_geometry(k) for k in _CONSTRUCTS["cases"]),
+    )
+    cfg = mirrored_support_config(request, catalog, records, "construct-" + slug)
+    vehicle, warden = request.unit_points
+    assert (warden.points, vehicle.points) == (50, cost)
+    validate_current_mfm_points(catalog=catalog, request=request)
+    for wrong in (
+        replace(request, points_source_package_id=None),
+        replace(request, unit_points=(replace(vehicle, points=cost + 1), warden)),
+        replace(request, unit_points=(replace(vehicle, source_id=warden.source_id), warden)),
+    ):
+        with pytest.raises(ArmyPointsError):
+            validate_current_mfm_points(catalog=catalog, request=wrong)
+    pick = request.unit_selections[1]
+    sheet = catalog.datasheet_by_id(pick.datasheet_id)
+    factory = UnitFactory(catalog, records)
+    unit = factory.instantiate_unit(army_id=request.army_id, selection=pick, datasheet=sheet)
+    (model,) = unit.own_models
+    assert Counter(model.wargear_ids) == case["gear"]
+    assert model.geometry.geometry_source_id == construct_geometry(slug).stable_identity()
+    # The printed exchange is legal equipment, but has no approved physical fit.
+    if slug == "monolith":
+        exchange = UnitMusterSelection.from_payload(_CONSTRUCTS["rays"])
+        resolved = resolve_wargear_selections(
+            catalog=catalog,
+            datasheet=sheet,
+            requested_selections=exchange.wargear_selections,
+            model_profile_selections=exchange.model_profile_selections,
+        )
+        names = {w.wargear_id: w.name for w in catalog.wargear}
+        (gear,) = profile_wargear_loadouts(
+            datasheet=sheet,
+            model_selections=exchange.model_profile_selections,
+            wargear_selections=resolved,
+            selected_mustering_options=(),
+        ).values()
+        replaced = Counter(names[gid] for gid in gear)
+        assert replaced["death ray"] == 4
+        assert replaced["gauss flux arc"] == 0
+        with pytest.raises(UnitFactoryError, match="No approved hull"):
+            factory.instantiate_unit(
+                army_id=request.army_id,
+                selection=exchange,
+                datasheet=sheet,
+            )
+    changed = replace(sheet, source_ids=("other:card",))
+    with pytest.raises(UnitFactoryError, match="source or count"):
+        UnitFactory(
+            replace(
+                catalog, datasheets=tuple(changed if s == sheet else s for s in catalog.datasheets)
+            ),
+            records,
+        ).instantiate_unit(army_id=request.army_id, selection=pick, datasheet=changed)
+    session = _start_fitted(cfg)
+
+    def place(index: int, player: str, model_id: str) -> Pose:
+        x, y = 5.0, 53.0
+        if ":warlord:" in model_id:
+            x += offset[0] / 25.4
+            y += offset[1] / 25.4
+        return Pose.at(x, y) if player == "player-a" else Pose.at(44 - x, 60 - y)
+
+    rejected = 0
+    for step in range(1, 10):
+        req = session.advance_until_decision_or_terminal().decision_request
+        assert req is not None
+        if req.decision_type == "submit_deployment_placement":
+            context = DeploymentPlacementRequest.from_decision_request_payload(req.payload)
+            if context.unit_instance_id.endswith(":warlord"):
+                offset = overlap
+                saved = session.to_persistence_payload()
+                invalid = session.submit_parameterized_payload(
+                    request_id=req.request_id,
+                    result_id=f"invalid:{step}",
+                    payload=deployment_placement_payload_for_request(
+                        session.lifecycle, request=req, pose_factory=place
+                    ),
+                )
+                assert invalid.status_kind is LifecycleStatusKind.INVALID
+                assert [
+                    v["violation_code"]
+                    for v in json.loads(json.dumps(invalid.payload))["violations"]
+                ] == ["model_overlap"]
+                assert saved == session.to_persistence_payload()
+                rejected += 1
+            offset = clear
+            status = session.submit_parameterized_payload(
+                request_id=req.request_id,
+                result_id=f"place:{step}",
+                payload=deployment_placement_payload_for_request(
+                    session.lifecycle, request=req, pose_factory=place
+                ),
+            )
+        else:
+            assert req.decision_type in ("select_secondary_missions", "select_deployment_unit")
+            status = session.submit_option(
+                request_id=req.request_id,
+                result_id=f"pick:{step}",
+                option_id="fixed:assassination:bring_it_down"
+                if req.decision_type == "select_secondary_missions"
+                else req.options[0].option_id,
+            )
+        assert status.status_kind is not LifecycleStatusKind.INVALID
+    assert rejected == 2
+    final: dict[str, Any] = json.loads(json.dumps(session.to_persistence_payload()))
+    restored = LocalGameSession.from_persistence_payload(deepcopy(final))
+    assert restored.to_persistence_payload() == final
+    state = restored.lifecycle.state
+    assert state is not None
+    for army in state.army_definitions:
+        (frame,) = present_geometry_models_for_rules_unit(
+            state=state, unit_instance_id=army.army_id + ":source-one"
+        )
+        assert frame.measures_every_part
+        assert frame.body_parts
+    replay = ReplayRunner(ReplayArtifact.from_payload(deepcopy(final["replay_artifact"]))).run()
+    assert replay.reproduced_exactly
+    assert replay.final_event_log_hash == final["event_log_hash"]

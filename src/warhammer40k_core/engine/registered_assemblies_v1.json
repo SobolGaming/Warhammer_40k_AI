@@ -1,4 +1,242 @@
 {
+  "model-geometry:owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75": {
+    "evidence": [
+      {
+        "canonical_dimensions": {
+          "body_bottom": 2.283464566929134,
+          "body_top": 2.677165354330709,
+          "length": 2.598425196850394,
+          "width": 0.4724409448818898
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired battle-cannon",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:battle-cannon",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "body_bottom": 58.0,
+          "body_top": 68.0,
+          "length": 66.0,
+          "width": 12.0
+        },
+        "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+        "source_units": "millimeters",
+        "url": null
+      },
+      {
+        "canonical_dimensions": {
+          "body_top": 2.047244094488189,
+          "length": 4.724409448818898,
+          "width": 3.346456692913386
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired pivot",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:pivot",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "body_top": 52.0,
+          "length": 120.0,
+          "width": 85.0
+        },
+        "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+        "source_units": "millimeters",
+        "url": null
+      },
+      {
+        "canonical_dimensions": {
+          "body_bottom": 0.7086614173228347,
+          "body_top": 1.968503937007874,
+          "length": 1.968503937007874,
+          "width": 0.3937007874015748
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired sponson-left",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:sponson-left",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "body_bottom": 18.0,
+          "body_top": 50.0,
+          "length": 50.0,
+          "width": 10.0
+        },
+        "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+        "source_units": "millimeters",
+        "url": null
+      },
+      {
+        "canonical_dimensions": {
+          "body_bottom": 0.7086614173228347,
+          "body_top": 1.968503937007874,
+          "length": 1.968503937007874,
+          "width": 0.3937007874015748
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired sponson-right",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:sponson-right",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "body_bottom": 18.0,
+          "body_top": 50.0,
+          "length": 50.0,
+          "width": 10.0
+        },
+        "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+        "source_units": "millimeters",
+        "url": null
+      },
+      {
+        "canonical_dimensions": {
+          "height": 3.070866141732284
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired top",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:top",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "height",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "height": 78.0
+        },
+        "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+        "source_units": "millimeters",
+        "url": null
+      },
+      {
+        "canonical_dimensions": {
+          "body_bottom": 2.047244094488189,
+          "body_top": 3.070866141732284,
+          "length": 2.047244094488189,
+          "width": 1.8897637795275593
+        },
+        "canonical_units": "inches",
+        "coordinate_frame": "model_centered_z_up",
+        "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. astra-militarum/units/leman-russ-battle-tank paired turret",
+        "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:turret",
+        "evidence_kind": "user_supplied_estimate",
+        "measurement_kind": "footprint",
+        "origin": "footprint_center_table_surface",
+        "reviewer_status": "provisional_estimate",
+        "source_dimensions": {
+          "body_bottom": 52.0,
+          "body_top": 78.0,
+          "length": 52.0,
+          "width": 48.0
+        },
+        "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+        "source_units": "millimeters",
+        "url": null
+      }
+    ],
+    "footprint": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:pivot",
+      "footprint_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:pivot",
+      "footprint_kind": "rectangular",
+      "origin": "footprint_center_table_surface",
+      "parts": [
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:battle-cannon",
+          "footprint_kind": "rectangular",
+          "offset_x_inches": 2.6377952755905514,
+          "offset_y_inches": 0.0,
+          "origin": "footprint_center_table_surface",
+          "part_id": "battle-cannon",
+          "radius_x_inches": 1.299212598425197,
+          "radius_y_inches": 0.2362204724409449,
+          "source_units": "millimeters"
+        },
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:pivot",
+          "footprint_kind": "rectangular",
+          "offset_x_inches": 0.0,
+          "offset_y_inches": 0.0,
+          "origin": "footprint_center_table_surface",
+          "part_id": "pivot",
+          "radius_x_inches": 2.362204724409449,
+          "radius_y_inches": 1.673228346456693,
+          "source_units": "millimeters"
+        },
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:sponson-left",
+          "footprint_kind": "rectangular",
+          "offset_x_inches": -0.11811023622047245,
+          "offset_y_inches": 1.8700787401574803,
+          "origin": "footprint_center_table_surface",
+          "part_id": "sponson-left",
+          "radius_x_inches": 0.984251968503937,
+          "radius_y_inches": 0.1968503937007874,
+          "source_units": "millimeters"
+        },
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:sponson-right",
+          "footprint_kind": "rectangular",
+          "offset_x_inches": -0.11811023622047245,
+          "offset_y_inches": -1.8700787401574803,
+          "origin": "footprint_center_table_surface",
+          "part_id": "sponson-right",
+          "radius_x_inches": 0.984251968503937,
+          "radius_y_inches": 0.1968503937007874,
+          "source_units": "millimeters"
+        },
+        {
+          "canonical_units": "inches",
+          "coordinate_frame": "model_centered_z_up",
+          "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:turret",
+          "footprint_kind": "rectangular",
+          "offset_x_inches": 0.31496062992125984,
+          "offset_y_inches": 0.0,
+          "origin": "footprint_center_table_surface",
+          "part_id": "turret",
+          "radius_x_inches": 1.0236220472440944,
+          "radius_y_inches": 0.9448818897637796,
+          "source_units": "millimeters"
+        }
+      ],
+      "source_units": "millimeters"
+    },
+    "height": {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75:top",
+      "height_inches": 3.070866141732284,
+      "origin": "footprint_center_table_surface",
+      "source_units": "millimeters"
+    },
+    "model_geometry_id": "owner-vehicle-v1:6daf86615eab41f7ef1b1b6eac46e00fa0e932ad796c142c4248abd3ee445c75",
+    "model_profile_id": "draft-model:f26d2db5bfd122c709384ecafbe7c4c2ad5581a58a36d2c90ea4cf108768a244",
+    "rules_footprint_policy": "use_hull",
+    "source_ids": [
+      "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f"
+    ],
+    "support_base": null,
+    "z_offset": null
+  },
   "model-geometry:raised-hull-v1:1257de5bbddaf40cf211c749f258b61c82f64e9fbf20abb7c9d1079945c28552": {
     "evidence": [
       {

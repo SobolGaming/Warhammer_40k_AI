@@ -15,6 +15,9 @@ from tests.factions.emperors_children.mercurial_coterie_v995 import (
     MERCURIAL,
     mercurial_coterie_config,
 )
+from tests.factions.emperors_children.mercurial_coterie_v995 import (
+    phase_fixture as _phase_fixture,
+)
 from tests.fire_overwatch_helpers import pending_overwatch
 from tests.order135_transport_helpers import (
     CARRIER,
@@ -190,7 +193,6 @@ from warhammer40k_core.engine.phases.fight import FightPhaseHandler
 from warhammer40k_core.engine.phases.movement_state import MovementPhaseState
 from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
 from warhammer40k_core.engine.phases.shooting_model import ShootingPhaseState
-from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
 from warhammer40k_core.engine.reaction_queue import ReactionQueue
 from warhammer40k_core.engine.reserves import (
     ReserveKind,
@@ -3543,52 +3545,3 @@ def _assert_coterie_pact_point_effects(
     )
     assert snap.critical_threshold == 6
     assert snap.success_requires_exact
-
-
-def _phase_fixture(
-    config: GameConfig,
-    *,
-    phase: BattlePhase,
-    player_id: str,
-    private_rng_seed: str = "12" * 32,
-    with_mission: bool = False,
-) -> tuple[GameState, RuntimeContentBundle, RulesetDescriptor]:
-    assert config.army_catalog is not None
-    armies = tuple(
-        muster_army(
-            catalog=config.army_catalog, request=request, model_geometries=config.model_geometries
-        )
-        for request in config.army_muster_requests
-    )
-    runtime = build_runtime_content_bundle_for_armies(config=config, armies=armies)
-    descriptor = (
-        config.ruleset_descriptor if with_mission else RulesetDescriptor.warhammer_40000_eleventh()
-    )
-    state = GameState.from_config(
-        replace(
-            config,
-            mission_setup=config.mission_setup if with_mission else None,
-            ruleset_descriptor=descriptor,
-            private_rng_seed=private_rng_seed,
-        )
-    )
-    for army in armies:
-        state.record_army_definition(army)
-    state.stage = GameLifecycleStage.BATTLE
-    state.setup_step_index = None
-    state.battle_round = 1
-    state.active_player_id = player_id
-    state.battle_phase_index = state.battle_phase_sequence.index(phase)
-    battlefield = create_deterministic_battlefield_scenario(
-        battlefield_id="queue8-phase-test", armies=armies
-    ).battlefield_state
-    if state.mission_setup is not None:
-        mission = state.mission_setup
-        battlefield = replace(
-            battlefield,
-            battlefield_width_inches=mission.battlefield_width_inches,
-            battlefield_depth_inches=mission.battlefield_depth_inches,
-            terrain_features=mission.terrain_features,
-        )
-    state.battlefield_state = battlefield
-    return state, runtime, descriptor
