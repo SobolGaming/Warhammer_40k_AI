@@ -22,7 +22,15 @@ from warhammer40k_core.geometry.exact_path import ExactDiskSweep
 from warhammer40k_core.geometry.model_body import ModelBodyPart
 from warhammer40k_core.geometry.placement_predicates import Footprint, PlacementPredicates, rational
 from warhammer40k_core.geometry.pose import GeometryError, Pose
-from warhammer40k_core.geometry.visibility_algebra import Formula, both, decide, either, term
+from warhammer40k_core.geometry.visibility_algebra import (
+    Formula,
+    RealTerm,
+    both,
+    decide,
+    either,
+    term,
+    variable,
+)
 from warhammer40k_core.geometry.visibility_shapes import rational_rotation
 
 OVERLAP_TOLERANCE = Fraction(1, 1_000_000_000)
@@ -441,6 +449,76 @@ def _separating_direction(first: _FootprintSupport, second: _FootprintSupport) -
             return direction
         sectors.extend(((middle, right), (left, middle)))
     return None
+
+
+def _squared_support(shape: Footprint, x: RealTerm, y: RealTerm) -> RealTerm:
+    return ((shape.c * x + shape.s * y) * shape.a) ** 2 + (
+        (shape.c * y - shape.s * x) * shape.b
+    ) ** 2
+
+
+def _curve_within(curve: Footprint, other: Footprint, distance: Fraction) -> bool:
+    """Closed convex sets are farther apart iff a strict separating direction exists."""
+    if distance < 0:
+        return False
+    # n/scale covers all directions except (-1,0). A strict inequality there
+    # remains true in a neighborhood, so that omitted point cannot change existence.
+    t = variable("fixed_normal")
+    x, y = term(1) - t * t, t * 2
+    scale = term(1) + t * t
+    h = _squared_support(curve, x, y)
+
+    def excess(px: RealTerm, py: RealTerm) -> RealTerm:
+        return (px - curve.x) * x + (py - curve.y) * y - scale * distance
+
+    if other.kind in ("circle", "ellipse"):
+        k = _squared_support(other, x, y)
+        gap = excess(other.x, other.y)
+        rest = gap * gap - h - k
+        # gap > sqrt(h) + sqrt(k). Check signs before each squaring.
+        clear = both(gap.gt(0), rest.gt(0), (rest * rest).gt(h * k * 4))
+    else:
+        # All vertices must clear the same supporting line.
+        clear = both(
+            *(
+                both(d.gt(0), (d * d).gt(h))
+                for px, py in other.vertices()
+                for d in (excess(px, py),)
+            )
+        )
+    return not decide(clear, ("fixed_normal",))
+
+
+def binary_footprint(base: BaseShape, pose: Pose) -> Footprint:
+    """Use the stored binary coordinates, dimensions and rotation components."""
+    shape = Footprint.fixed(base, pose)
+    if isinstance(base, CircularBase):
+        a = b = Fraction(base.radius)
+    elif isinstance(base, OvalBase | RectangularBase | TrapezoidalBase):
+        a, b = Fraction(base.length) / 2, Fraction(base.width) / 2
+    else:
+        raise GeometryError("Unsupported fixed base.")
+    return replace(
+        shape,
+        x=term(Fraction(pose.position.x)),
+        y=term(Fraction(pose.position.y)),
+        a=a,
+        b=b,
+        tip=Fraction(base.tip_width) / 2 if isinstance(base, TrapezoidalBase) else Fraction(0),
+    )
+
+
+@lru_cache(maxsize=4096)
+def binary_curved_within(
+    first: BaseShape, first_pose: Pose, second: BaseShape, second_pose: Pose, distance: float
+) -> bool:
+    """Compare a disk or oval with a fixed rules footprint, in binary inches."""
+    a, b = binary_footprint(first, first_pose), binary_footprint(second, second_pose)
+    if a.kind in ("circle", "ellipse"):
+        return _curve_within(a, b, Fraction(distance))
+    if b.kind in ("circle", "ellipse"):
+        return _curve_within(b, a, Fraction(distance))
+    raise GeometryError("Expected at least one curved footprint.")
 
 
 @lru_cache(maxsize=4096)

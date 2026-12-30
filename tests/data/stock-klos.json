@@ -1,0 +1,798 @@
+{
+ "record": {
+  "model_geometry_id": "private-klos-grounded-v1:c7f9c55e0971fd281c53f8b7bd35f175137f683b804acc7e9f0e8a2d436a3b06",
+  "model_profile_id": "draft-model:0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169",
+  "rules_footprint_policy": "use_hull",
+  "footprint": {
+   "footprint_id": "private-klos-grounded-v1:c7f9c55e0971fd281c53f8b7bd35f175137f683b804acc7e9f0e8a2d436a3b06:plan",
+   "footprint_kind": "rectangular",
+   "parts": [
+    {
+     "part_id": "0-mid",
+     "footprint_kind": "rectangular",
+     "radius_x_inches": 1.3779527559055118,
+     "radius_y_inches": 1.968503937007874,
+     "offset_x_inches": 0.0,
+     "offset_y_inches": 0.0,
+     "source_units": "millimeters",
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "origin": "footprint_center_table_surface",
+     "evidence_id": "estimate:8713619f15e7e36e90fc4c201de4ae6184b7f3719bf3ed4b300c6fd44925cc88"
+    },
+    {
+     "part_id": "1-mid-extension",
+     "footprint_kind": "rectangular",
+     "radius_x_inches": 0.3937007874015748,
+     "radius_y_inches": 1.968503937007874,
+     "offset_x_inches": 1.7716535433070868,
+     "offset_y_inches": 0.0,
+     "source_units": "millimeters",
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "origin": "footprint_center_table_surface",
+     "evidence_id": "estimate:03ecf60b00f42aeb874ab926db3da8d150d40686d7150149cc58f4ed866aed8e"
+    },
+    {
+     "part_id": "2-rear",
+     "footprint_kind": "rectangular",
+     "radius_x_inches": 1.1811023622047245,
+     "radius_y_inches": 2.5,
+     "offset_x_inches": -2.5590551181102366,
+     "offset_y_inches": 0.0,
+     "source_units": "millimeters",
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "origin": "footprint_center_table_surface",
+     "evidence_id": "estimate:472475e7a80a4d1eca8a1d37010b3aabd1a02853af3f329664398fbd29cdb5fe"
+    },
+    {
+     "part_id": "3-plow",
+     "footprint_kind": "rectangular",
+     "radius_x_inches": 0.797244094488189,
+     "radius_y_inches": 1.8110236220472442,
+     "offset_x_inches": 2.9625984251968505,
+     "offset_y_inches": 0.0,
+     "source_units": "millimeters",
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "origin": "footprint_center_table_surface",
+     "evidence_id": "estimate:7789834dbb9a5b70c0b36b6af83fc3bd605d0f02bdc52665238177e45362b0be"
+    }
+   ],
+   "source_units": "millimeters",
+   "canonical_units": "inches",
+   "coordinate_frame": "model_centered_z_up",
+   "origin": "footprint_center_table_surface",
+   "evidence_id": "estimate:45e53665a205f5af72340b7857e81221a186072365df1d22a239d597468b0ca9"
+  },
+  "support_base": null,
+  "z_offset": null,
+  "height": {
+   "height_inches": 7.086614173228347,
+   "source_units": "millimeters",
+   "canonical_units": "inches",
+   "coordinate_frame": "model_centered_z_up",
+   "origin": "footprint_center_table_surface",
+   "evidence_id": "estimate:7828f3108733c32ee7fa31364e84c1ce639dfab674d030d5c6604c80bbb63eae"
+  },
+  "evidence": [
+   {
+    "evidence_id": "estimate:03ecf60b00f42aeb874ab926db3da8d150d40686d7150149cc58f4ed866aed8e",
+    "evidence_kind": "user_supplied_estimate",
+    "measurement_kind": "footprint",
+    "source_id": "owner-estimate:c052412a6ac7a586f4caf48c37a313b4e166b033970277e6f553b870d75d47d1",
+    "source_units": "millimeters",
+    "source_dimensions": {
+     "body_height": 180.0,
+     "body_top": 180.0,
+     "length": 20.0,
+     "width": 100.0
+    },
+    "canonical_units": "inches",
+    "canonical_dimensions": {
+     "body_height": 7.086614173228347,
+     "body_top": 7.086614173228347,
+     "length": 0.7874015748031497,
+     "width": 3.937007874015748
+    },
+    "coordinate_frame": "model_centered_z_up",
+    "origin": "footprint_center_table_surface",
+    "document_reference": "klos-owner.json#volumes/1",
+    "url": null,
+    "reviewer_status": "provisional_estimate"
+   },
+   {
+    "evidence_id": "estimate:45e53665a205f5af72340b7857e81221a186072365df1d22a239d597468b0ca9",
+    "evidence_kind": "user_supplied_estimate",
+    "measurement_kind": "footprint",
+    "source_id": "owner-estimate:c052412a6ac7a586f4caf48c37a313b4e166b033970277e6f553b870d75d47d1",
+    "source_units": "millimeters",
+    "source_dimensions": {
+     "length": 190.5,
+     "width": 127.0
+    },
+    "canonical_units": "inches",
+    "canonical_dimensions": {
+     "length": 7.5,
+     "width": 5.0
+    },
+    "coordinate_frame": "model_centered_z_up",
+    "origin": "footprint_center_table_surface",
+    "document_reference": "klos-owner.json#overall",
+    "url": null,
+    "reviewer_status": "provisional_estimate"
+   },
+   {
+    "evidence_id": "estimate:472475e7a80a4d1eca8a1d37010b3aabd1a02853af3f329664398fbd29cdb5fe",
+    "evidence_kind": "user_supplied_estimate",
+    "measurement_kind": "footprint",
+    "source_id": "owner-estimate:c052412a6ac7a586f4caf48c37a313b4e166b033970277e6f553b870d75d47d1",
+    "source_units": "millimeters",
+    "source_dimensions": {
+     "body_height": 130.0,
+     "body_top": 130.0,
+     "length": 60.0,
+     "width": 127.0
+    },
+    "canonical_units": "inches",
+    "canonical_dimensions": {
+     "body_height": 5.118110236220473,
+     "body_top": 5.118110236220473,
+     "length": 2.362204724409449,
+     "width": 5.0
+    },
+    "coordinate_frame": "model_centered_z_up",
+    "origin": "footprint_center_table_surface",
+    "document_reference": "klos-owner.json#volumes/0",
+    "url": null,
+    "reviewer_status": "provisional_estimate"
+   },
+   {
+    "evidence_id": "estimate:7789834dbb9a5b70c0b36b6af83fc3bd605d0f02bdc52665238177e45362b0be",
+    "evidence_kind": "user_supplied_estimate",
+    "measurement_kind": "footprint",
+    "source_id": "owner-estimate:c052412a6ac7a586f4caf48c37a313b4e166b033970277e6f553b870d75d47d1",
+    "source_units": "millimeters",
+    "source_dimensions": {
+     "body_bottom": 4.0,
+     "body_top": 48.0,
+     "length": 40.5,
+     "width": 92.0
+    },
+    "canonical_units": "inches",
+    "canonical_dimensions": {
+     "body_bottom": 0.15748031496062992,
+     "body_top": 1.8897637795275593,
+     "length": 1.594488188976378,
+     "width": 3.6220472440944884
+    },
+    "coordinate_frame": "model_centered_z_up",
+    "origin": "footprint_center_table_surface",
+    "document_reference": "klos-owner.json#volumes/2",
+    "url": null,
+    "reviewer_status": "provisional_estimate"
+   },
+   {
+    "evidence_id": "estimate:7828f3108733c32ee7fa31364e84c1ce639dfab674d030d5c6604c80bbb63eae",
+    "evidence_kind": "user_supplied_estimate",
+    "measurement_kind": "height",
+    "source_id": "owner-estimate:c052412a6ac7a586f4caf48c37a313b4e166b033970277e6f553b870d75d47d1",
+    "source_units": "millimeters",
+    "source_dimensions": {
+     "height": 180.0
+    },
+    "canonical_units": "inches",
+    "canonical_dimensions": {
+     "height": 7.086614173228347
+    },
+    "coordinate_frame": "model_centered_z_up",
+    "origin": "footprint_center_table_surface",
+    "document_reference": "klos-owner.json#overall",
+    "url": null,
+    "reviewer_status": "provisional_estimate"
+   },
+   {
+    "evidence_id": "estimate:8713619f15e7e36e90fc4c201de4ae6184b7f3719bf3ed4b300c6fd44925cc88",
+    "evidence_kind": "user_supplied_estimate",
+    "measurement_kind": "footprint",
+    "source_id": "owner-estimate:c052412a6ac7a586f4caf48c37a313b4e166b033970277e6f553b870d75d47d1",
+    "source_units": "millimeters",
+    "source_dimensions": {
+     "body_height": 180.0,
+     "body_top": 180.0,
+     "length": 70.0,
+     "width": 100.0
+    },
+    "canonical_units": "inches",
+    "canonical_dimensions": {
+     "body_height": 7.086614173228347,
+     "body_top": 7.086614173228347,
+     "length": 2.7559055118110236,
+     "width": 3.937007874015748
+    },
+    "coordinate_frame": "model_centered_z_up",
+    "origin": "footprint_center_table_surface",
+    "document_reference": "klos-owner.json#volumes/1",
+    "url": null,
+    "reviewer_status": "provisional_estimate"
+   }
+  ],
+  "source_ids": [
+   "40k-app:v1008:chaos-space-marines/units/khorne-lord-of-skulls",
+   "owner-estimate:c052412a6ac7a586f4caf48c37a313b4e166b033970277e6f553b870d75d47d1",
+   "raw-main:691776640a96ea21a7a15f88ed02d8c3394921b1158d11c94453b776262e336b"
+  ]
+ },
+ "catalog": {
+  "catalog_id": "stock:c1165bca399166d7cd94b0c66d4ad285417abc0f7ab17d72fde196f82ce9f94d",
+  "ruleset_id": {
+   "game": "warhammer_40000",
+   "edition": "11e",
+   "version": "core-v2-phase14a-ca2026-27"
+  },
+  "source_package_id": "private-v1008",
+  "datasheets": [
+   {
+    "datasheet_id": "draft-sheet:40k-app:v1008:chaos-space-marines/units/khorne-lord-of-skulls",
+    "name": "Khorne Lord of Skulls",
+    "content_scope": "matched_play",
+    "keywords": {
+     "keywords": [
+      "CHAOS",
+      "DAEMON",
+      "FRAME",
+      "KHORNE",
+      "LORD OF SKULLS",
+      "TITANIC",
+      "TOWERING",
+      "VEHICLE"
+     ],
+     "faction_keywords": [
+      "HERETIC ASTARTES"
+     ]
+    },
+    "model_profiles": [
+     {
+      "model_profile_id": "draft-model:0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169",
+      "name": "Khorne Lord of Skulls",
+      "characteristics": [
+       {
+        "characteristic": "ballistic_skill",
+        "value_kind": "source_dash",
+        "raw": 0,
+        "base": 0,
+        "final": 0,
+        "applied_modifier_ids": []
+       },
+       {
+        "characteristic": "invulnerable_save",
+        "value_kind": "numeric",
+        "raw": 5,
+        "base": 5,
+        "final": 5,
+        "applied_modifier_ids": []
+       },
+       {
+        "characteristic": "leadership",
+        "value_kind": "numeric",
+        "raw": 6,
+        "base": 6,
+        "final": 6,
+        "applied_modifier_ids": []
+       },
+       {
+        "characteristic": "movement",
+        "value_kind": "numeric",
+        "raw": 8,
+        "base": 8,
+        "final": 8,
+        "applied_modifier_ids": []
+       },
+       {
+        "characteristic": "objective_control",
+        "value_kind": "numeric",
+        "raw": 8,
+        "base": 8,
+        "final": 8,
+        "applied_modifier_ids": []
+       },
+       {
+        "characteristic": "save",
+        "value_kind": "numeric",
+        "raw": 3,
+        "base": 3,
+        "final": 3,
+        "applied_modifier_ids": []
+       },
+       {
+        "characteristic": "toughness",
+        "value_kind": "numeric",
+        "raw": 13,
+        "base": 13,
+        "final": 13,
+        "applied_modifier_ids": []
+       },
+       {
+        "characteristic": "weapon_skill",
+        "value_kind": "source_dash",
+        "raw": 0,
+        "base": 0,
+        "final": 0,
+        "applied_modifier_ids": []
+       },
+       {
+        "characteristic": "wounds",
+        "value_kind": "numeric",
+        "raw": 24,
+        "base": 24,
+        "final": 24,
+        "applied_modifier_ids": []
+       }
+      ],
+      "base_size": {
+       "kind": "rectangular",
+       "diameter_mm": null,
+       "length_mm": 190.5,
+       "width_mm": 127.0
+      },
+      "source_ids": [
+       "40k-app:v1008:chaos-space-marines/units/khorne-lord-of-skulls"
+      ],
+      "requires_geometry_record": true
+     }
+    ],
+    "composition": [
+     {
+      "model_profile_id": "draft-model:0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169",
+      "min_models": 1,
+      "max_models": 1
+     }
+    ],
+    "wargear_options": [
+     {
+      "option_id": "draft-option:0fe252bf3beb95fad10600b7cdaa078e258df97743ecdae4d5a25672be7e5022",
+      "model_profile_id": "draft-model:0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169",
+      "default_wargear_ids": [
+       "draft-gear:b393e3f223a40f0b884461102d115a183c81aab0d45326b34317d9c0803ccdea"
+      ],
+      "allowed_wargear_ids": [
+       "draft-gear:b393e3f223a40f0b884461102d115a183c81aab0d45326b34317d9c0803ccdea"
+      ],
+      "min_selections": 1,
+      "max_selections": 1,
+      "source_ids": [
+       "40k-app:v1008:1af9461b0681a9360aec969f365c73b2714bc778ac70a57007bdbb0009e65d84"
+      ],
+      "conditions": [],
+      "effects": []
+     },
+     {
+      "option_id": "draft-option:9cabd55d39089d2ebccf1c185754ea7d7adaee6ac52fee0b597b97c4702190ab",
+      "model_profile_id": "draft-model:0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169",
+      "default_wargear_ids": [],
+      "allowed_wargear_ids": [
+       "draft-gear:7ae80a7b49740c7dfda85ec5a9d44636e0b6f8a6c51939936b96b6efec5dd69c"
+      ],
+      "min_selections": 0,
+      "max_selections": 1,
+      "source_ids": [
+       "40k-app:v1008:00f56b1d551b50ac8f2b581bbfe6abf09dca219efcbfde3c274f2c21327b4c61"
+      ],
+      "conditions": [],
+      "effects": [
+       {
+        "kind": "replace_wargear",
+        "wargear_id": "draft-gear:7ae80a7b49740c7dfda85ec5a9d44636e0b6f8a6c51939936b96b6efec5dd69c",
+        "model_count": 1,
+        "wargear_count": 1,
+        "replaced_wargear_id": "draft-gear:3c4e5f337a186cdf72fcd63d20836470e3217df4fc62494c3487b852eb35625b"
+       }
+      ],
+      "selection_limit": {
+       "selection_group_id": "draft-group:00f56b1d551b50ac8f2b581bbfe6abf09dca219efcbfde3c274f2c21327b4c61",
+       "models_per_increment": 1,
+       "max_group_selections_per_increment": 1,
+       "max_option_selections_per_increment": 1,
+       "max_group_selections": 1
+      }
+     },
+     {
+      "option_id": "draft-option:c10a051fc8b3b0c39ccae00d15832a93845e1f4be57b4ed8fca9524a5a797462",
+      "model_profile_id": "draft-model:0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169",
+      "default_wargear_ids": [
+       "draft-gear:4509cb35c63a9f272cdca2c1a34b9f96915688fea05b3fb4186e26e668671145"
+      ],
+      "allowed_wargear_ids": [
+       "draft-gear:4509cb35c63a9f272cdca2c1a34b9f96915688fea05b3fb4186e26e668671145"
+      ],
+      "min_selections": 1,
+      "max_selections": 1,
+      "source_ids": [
+       "40k-app:v1008:1af9461b0681a9360aec969f365c73b2714bc778ac70a57007bdbb0009e65d84"
+      ],
+      "conditions": [],
+      "effects": []
+     },
+     {
+      "option_id": "draft-option:d501cd655b72519422a9d84d29cdf6e1590779ffbc9199ebcb919ffcabd45d5a",
+      "model_profile_id": "draft-model:0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169",
+      "default_wargear_ids": [
+       "draft-gear:3c4e5f337a186cdf72fcd63d20836470e3217df4fc62494c3487b852eb35625b"
+      ],
+      "allowed_wargear_ids": [
+       "draft-gear:3c4e5f337a186cdf72fcd63d20836470e3217df4fc62494c3487b852eb35625b"
+      ],
+      "min_selections": 1,
+      "max_selections": 1,
+      "source_ids": [
+       "40k-app:v1008:1af9461b0681a9360aec969f365c73b2714bc778ac70a57007bdbb0009e65d84"
+      ],
+      "conditions": [],
+      "effects": []
+     }
+    ],
+    "mustering_options": [],
+    "abilities": [],
+    "damaged_effects": [],
+    "attachment_eligibilities": [],
+    "source_ids": [
+     "40k-app:v1008:chaos-space-marines/units/khorne-lord-of-skulls"
+    ]
+   }
+  ],
+  "wargear": [
+   {
+    "wargear_id": "draft-gear:3c4e5f337a186cdf72fcd63d20836470e3217df4fc62494c3487b852eb35625b",
+    "name": "hades gatling cannon",
+    "weapon_profiles": [
+     {
+      "profile_id": "draft-profile:998649b3695a8c3814010edbb660fda599389840c69226f5bf60e0057fcc4899",
+      "name": "Hades gatling cannon",
+      "range_profile": {
+       "kind": "distance",
+       "distance_inches": 48
+      },
+      "attack_profile": {
+       "fixed_attacks": 12,
+       "dice_expression": null
+      },
+      "skill": {
+       "characteristic": "ballistic_skill",
+       "value_kind": "numeric",
+       "raw": 3,
+       "base": 3,
+       "final": 3,
+       "applied_modifier_ids": []
+      },
+      "strength": {
+       "characteristic": "strength",
+       "value_kind": "numeric",
+       "raw": 8,
+       "base": 8,
+       "final": 8,
+       "applied_modifier_ids": []
+      },
+      "armor_penetration": {
+       "characteristic": "armor_penetration",
+       "value_kind": "numeric",
+       "raw": -2,
+       "base": -2,
+       "final": -2,
+       "applied_modifier_ids": []
+      },
+      "damage_profile": {
+       "fixed_damage": 2,
+       "dice_expression": null
+      },
+      "keywords": [
+       "Sustained Hits"
+      ],
+      "abilities": [
+       {
+        "ability_id": "sustained-hits:1",
+        "name": "sustained_hits",
+        "ability_kind": "sustained_hits",
+        "parameters": [
+         {
+          "name": "value",
+          "value": 1
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence",
+        "condition": null
+       }
+      ],
+      "source_ids": [
+       "40k-app:v1008:998649b3695a8c3814010edbb660fda599389840c69226f5bf60e0057fcc4899"
+      ]
+     }
+    ],
+    "source_ids": [
+     "40k-app:v1008:998649b3695a8c3814010edbb660fda599389840c69226f5bf60e0057fcc4899"
+    ]
+   },
+   {
+    "wargear_id": "draft-gear:4509cb35c63a9f272cdca2c1a34b9f96915688fea05b3fb4186e26e668671145",
+    "name": "gorestorm cannon",
+    "weapon_profiles": [
+     {
+      "profile_id": "draft-profile:9bc22e5a08bdc4361481235369d99b2d41f28aab96c23f86e2a4290aa8f8960f",
+      "name": "Gorestorm cannon",
+      "range_profile": {
+       "kind": "distance",
+       "distance_inches": 24
+      },
+      "attack_profile": {
+       "fixed_attacks": null,
+       "dice_expression": {
+        "quantity": 1,
+        "sides": 6,
+        "modifier": 3
+       }
+      },
+      "skill": {
+       "characteristic": "ballistic_skill",
+       "value_kind": "numeric",
+       "raw": 3,
+       "base": 3,
+       "final": 3,
+       "applied_modifier_ids": []
+      },
+      "strength": {
+       "characteristic": "strength",
+       "value_kind": "numeric",
+       "raw": 10,
+       "base": 10,
+       "final": 10,
+       "applied_modifier_ids": []
+      },
+      "armor_penetration": {
+       "characteristic": "armor_penetration",
+       "value_kind": "numeric",
+       "raw": -2,
+       "base": -2,
+       "final": -2,
+       "applied_modifier_ids": []
+      },
+      "damage_profile": {
+       "fixed_damage": 3,
+       "dice_expression": null
+      },
+      "keywords": [
+       "Blast"
+      ],
+      "abilities": [],
+      "source_ids": [
+       "40k-app:v1008:9bc22e5a08bdc4361481235369d99b2d41f28aab96c23f86e2a4290aa8f8960f"
+      ]
+     }
+    ],
+    "source_ids": [
+     "40k-app:v1008:9bc22e5a08bdc4361481235369d99b2d41f28aab96c23f86e2a4290aa8f8960f"
+    ]
+   },
+   {
+    "wargear_id": "draft-gear:7ae80a7b49740c7dfda85ec5a9d44636e0b6f8a6c51939936b96b6efec5dd69c",
+    "name": "skullhurler",
+    "weapon_profiles": [
+     {
+      "profile_id": "draft-profile:3d5f11c45cfd71445bc3379681e1a324955f49dd787dca59d0ddd8b3d5e71bf8",
+      "name": "Skullhurler",
+      "range_profile": {
+       "kind": "distance",
+       "distance_inches": 60
+      },
+      "attack_profile": {
+       "fixed_attacks": null,
+       "dice_expression": {
+        "quantity": 2,
+        "sides": 6,
+        "modifier": 0
+       }
+      },
+      "skill": {
+       "characteristic": "ballistic_skill",
+       "value_kind": "numeric",
+       "raw": 3,
+       "base": 3,
+       "final": 3,
+       "applied_modifier_ids": []
+      },
+      "strength": {
+       "characteristic": "strength",
+       "value_kind": "numeric",
+       "raw": 14,
+       "base": 14,
+       "final": 14,
+       "applied_modifier_ids": []
+      },
+      "armor_penetration": {
+       "characteristic": "armor_penetration",
+       "value_kind": "numeric",
+       "raw": -3,
+       "base": -3,
+       "final": -3,
+       "applied_modifier_ids": []
+      },
+      "damage_profile": {
+       "fixed_damage": 3,
+       "dice_expression": null
+      },
+      "keywords": [],
+      "abilities": [],
+      "source_ids": [
+       "40k-app:v1008:3d5f11c45cfd71445bc3379681e1a324955f49dd787dca59d0ddd8b3d5e71bf8"
+      ]
+     }
+    ],
+    "source_ids": [
+     "40k-app:v1008:3d5f11c45cfd71445bc3379681e1a324955f49dd787dca59d0ddd8b3d5e71bf8"
+    ]
+   },
+   {
+    "wargear_id": "draft-gear:b393e3f223a40f0b884461102d115a183c81aab0d45326b34317d9c0803ccdea",
+    "name": "great cleaver of khorne",
+    "weapon_profiles": [
+     {
+      "profile_id": "draft-profile:7d7baf31af981d0f7fa0632392e498198bfcb50de43d210cc0bdb1df88911564",
+      "name": "Great cleaver of Khorne (strike)",
+      "range_profile": {
+       "kind": "melee",
+       "distance_inches": null
+      },
+      "attack_profile": {
+       "fixed_attacks": 5,
+       "dice_expression": null
+      },
+      "skill": {
+       "characteristic": "weapon_skill",
+       "value_kind": "numeric",
+       "raw": 3,
+       "base": 3,
+       "final": 3,
+       "applied_modifier_ids": []
+      },
+      "strength": {
+       "characteristic": "strength",
+       "value_kind": "numeric",
+       "raw": 16,
+       "base": 16,
+       "final": 16,
+       "applied_modifier_ids": []
+      },
+      "armor_penetration": {
+       "characteristic": "armor_penetration",
+       "value_kind": "numeric",
+       "raw": -4,
+       "base": -4,
+       "final": -4,
+       "applied_modifier_ids": []
+      },
+      "damage_profile": {
+       "fixed_damage": 8,
+       "dice_expression": null
+      },
+      "keywords": [],
+      "abilities": [],
+      "source_ids": [
+       "40k-app:v1008:7d7baf31af981d0f7fa0632392e498198bfcb50de43d210cc0bdb1df88911564"
+      ]
+     },
+     {
+      "profile_id": "draft-profile:dd18c08f42f6ba95fad011f8b7d25de37cd93d1999271af0a8188cac530c261f",
+      "name": "Great cleaver of Khorne (sweep)",
+      "range_profile": {
+       "kind": "melee",
+       "distance_inches": null
+      },
+      "attack_profile": {
+       "fixed_attacks": 15,
+       "dice_expression": null
+      },
+      "skill": {
+       "characteristic": "weapon_skill",
+       "value_kind": "numeric",
+       "raw": 3,
+       "base": 3,
+       "final": 3,
+       "applied_modifier_ids": []
+      },
+      "strength": {
+       "characteristic": "strength",
+       "value_kind": "numeric",
+       "raw": 8,
+       "base": 8,
+       "final": 8,
+       "applied_modifier_ids": []
+      },
+      "armor_penetration": {
+       "characteristic": "armor_penetration",
+       "value_kind": "numeric",
+       "raw": -2,
+       "base": -2,
+       "final": -2,
+       "applied_modifier_ids": []
+      },
+      "damage_profile": {
+       "fixed_damage": 2,
+       "dice_expression": null
+      },
+      "keywords": [],
+      "abilities": [],
+      "source_ids": [
+       "40k-app:v1008:dd18c08f42f6ba95fad011f8b7d25de37cd93d1999271af0a8188cac530c261f"
+      ]
+     }
+    ],
+    "source_ids": [
+     "40k-app:v1008:7d7baf31af981d0f7fa0632392e498198bfcb50de43d210cc0bdb1df88911564",
+     "40k-app:v1008:dd18c08f42f6ba95fad011f8b7d25de37cd93d1999271af0a8188cac530c261f"
+    ]
+   }
+  ],
+  "factions": [
+   {
+    "faction_id": "chaos-space-marines",
+    "name": "HERETIC ASTARTES",
+    "content_scope": "matched_play",
+    "faction_keywords": [
+     "HERETIC ASTARTES"
+    ],
+    "army_rule_ids": [],
+    "source_ids": [
+     "40k-app:v1008:chaos-space-marines/army-rules"
+    ]
+   }
+  ],
+  "army_rules": [],
+  "detachments": [],
+  "enhancements": [],
+  "stratagems": [],
+  "source_ids": [
+   "40k-app:v1008:00f56b1d551b50ac8f2b581bbfe6abf09dca219efcbfde3c274f2c21327b4c61",
+   "40k-app:v1008:1af9461b0681a9360aec969f365c73b2714bc778ac70a57007bdbb0009e65d84",
+   "40k-app:v1008:3d5f11c45cfd71445bc3379681e1a324955f49dd787dca59d0ddd8b3d5e71bf8",
+   "40k-app:v1008:7d7baf31af981d0f7fa0632392e498198bfcb50de43d210cc0bdb1df88911564",
+   "40k-app:v1008:998649b3695a8c3814010edbb660fda599389840c69226f5bf60e0057fcc4899",
+   "40k-app:v1008:9bc22e5a08bdc4361481235369d99b2d41f28aab96c23f86e2a4290aa8f8960f",
+   "40k-app:v1008:chaos-space-marines/army-rules",
+   "40k-app:v1008:chaos-space-marines/units/khorne-lord-of-skulls",
+   "40k-app:v1008:dd18c08f42f6ba95fad011f8b7d25de37cd93d1999271af0a8188cac530c261f"
+  ]
+ },
+ "selection": {
+  "unit_selection_id": "vehicle",
+  "datasheet_id": "draft-sheet:40k-app:v1008:chaos-space-marines/units/khorne-lord-of-skulls",
+  "model_profile_selections": [
+   {
+    "model_profile_id": "draft-model:0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169",
+    "model_count": 1,
+    "geometry_variant_id": "model-geometry:private-klos-grounded-v1:c7f9c55e0971fd281c53f8b7bd35f175137f683b804acc7e9f0e8a2d436a3b06"
+   }
+  ],
+  "wargear_selections": [
+   {
+    "option_id": "draft-option:9cabd55d39089d2ebccf1c185754ea7d7adaee6ac52fee0b597b97c4702190ab",
+    "model_profile_id": "draft-model:0ab3601d03265e00bfe147ab25b1598be418fec0c2f52ca8dfb7713fb9bf6169",
+    "wargear_ids": [
+     "draft-gear:7ae80a7b49740c7dfda85ec5a9d44636e0b6f8a6c51939936b96b6efec5dd69c"
+    ],
+    "bearer_assignments": [
+     {
+      "wargear_id": "draft-gear:7ae80a7b49740c7dfda85ec5a9d44636e0b6f8a6c51939936b96b6efec5dd69c",
+      "model_ordinal": 1,
+      "selection_count": 1
+     }
+    ]
+   }
+  ],
+  "mustering_option_selections": []
+ },
+ "selected": [
+  "draft-gear:4509cb35c63a9f272cdca2c1a34b9f96915688fea05b3fb4186e26e668671145",
+  "draft-gear:7ae80a7b49740c7dfda85ec5a9d44636e0b6f8a6c51939936b96b6efec5dd69c",
+  "draft-gear:b393e3f223a40f0b884461102d115a183c81aab0d45326b34317d9c0803ccdea"
+ ]
+}

@@ -1,0 +1,1938 @@
+{
+ "cases": {
+  "monolith": {
+   "card": "9aa242de342e8047c1f16b38fa432ff3e95abe55ac5c5e62125120c553142f2b",
+   "gear": {
+    "draft-gear:09d3c53e4b9ea2ce01e4b5da870b042802b1e45c543f3f953120e9ddf459b034": 1,
+    "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05": 4,
+    "draft-gear:baabd5ead993a8cc72886f0576ef9b9e6a3705cfe76a7f00541d98f0c999697c": 1
+   },
+   "request": {
+    "army_id": "army-a",
+    "attachment_declarations": [],
+    "battle_size": "strike_force",
+    "catalog_id": "private:e6c542dc82bcb388279c3e3af2336bd9de756fc42a5d29838f54d15021905e3a",
+    "dedicated_transport_manifests": [],
+    "detachment_selection": {
+     "detachment_ids": [
+      "hand-of-the-dynasty"
+     ],
+     "enhancement_ids": [],
+     "faction_id": "necrons",
+     "stratagem_ids": []
+    },
+    "enhancement_assignments": [],
+    "enhancement_point_values": [],
+    "force_disposition_id": "take-and-hold",
+    "player_id": "player-a",
+    "points_source_package_id": "gw-11e-mfm-2026-12",
+    "roster_legality_required": true,
+    "ruleset_id": {
+     "edition": "11e",
+     "game": "warhammer_40000",
+     "version": "core-v2-phase14a-ca2026-27"
+    },
+    "source_package_id": "private-v1008",
+    "unit_points": [
+     {
+      "points": 420,
+      "source_id": "gw-11e-mfm-2026-12:faction:necrons:unit:units-monolith;gw-11e-mfm-2026-12:faction:necrons:unit:units-monolith:cost:your-1st-unit-costs;gw-11e-mfm-2026-12:faction:necrons:unit:units-monolith:cost:your-1st-unit-costs:1",
+      "unit_selection_id": "source-one"
+     },
+     {
+      "points": 50,
+      "source_id": "gw-11e-mfm-2026-12:faction:necrons:unit:units-royal-warden;gw-11e-mfm-2026-12:faction:necrons:unit:units-royal-warden:cost:your-unit-costs;gw-11e-mfm-2026-12:faction:necrons:unit:units-royal-warden:cost:your-unit-costs:1",
+      "unit_selection_id": "warlord"
+     }
+    ],
+    "unit_selections": [
+     {
+      "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/royal-warden",
+      "model_profile_selections": [
+       {
+        "model_count": 1,
+        "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2"
+       }
+      ],
+      "mustering_option_selections": [],
+      "unit_selection_id": "warlord",
+      "wargear_selections": []
+     },
+     {
+      "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/monolith",
+      "model_profile_selections": [
+       {
+        "model_count": 1,
+        "model_profile_id": "necrons:monolith:monolith"
+       }
+      ],
+      "mustering_option_selections": [],
+      "unit_selection_id": "source-one",
+      "wargear_selections": []
+     }
+    ],
+    "warlord_selection": {
+     "model_index": 1,
+     "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2",
+     "source_id": "40k-app:v1008:necrons/units/royal-warden",
+     "unit_selection_id": "warlord"
+    }
+   }
+  },
+  "obelisk": {
+   "card": "eb5e2c4b913626c52831fd87446a8ed7d78930dc21f6fd1bce09aef534f8245d",
+   "gear": {
+    "draft-gear:0398cdbcc43497498bc2a03b2cf2cd904e08e4fc65d5ec6f26726c1a83c729cb": 1,
+    "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c": 4
+   },
+   "request": {
+    "army_id": "army-a",
+    "attachment_declarations": [],
+    "battle_size": "strike_force",
+    "catalog_id": "private:e6c542dc82bcb388279c3e3af2336bd9de756fc42a5d29838f54d15021905e3a",
+    "dedicated_transport_manifests": [],
+    "detachment_selection": {
+     "detachment_ids": [
+      "hand-of-the-dynasty"
+     ],
+     "enhancement_ids": [],
+     "faction_id": "necrons",
+     "stratagem_ids": []
+    },
+    "enhancement_assignments": [],
+    "enhancement_point_values": [],
+    "force_disposition_id": "take-and-hold",
+    "player_id": "player-a",
+    "points_source_package_id": "gw-11e-mfm-2026-12",
+    "roster_legality_required": true,
+    "ruleset_id": {
+     "edition": "11e",
+     "game": "warhammer_40000",
+     "version": "core-v2-phase14a-ca2026-27"
+    },
+    "source_package_id": "private-v1008",
+    "unit_points": [
+     {
+      "points": 280,
+      "source_id": "gw-11e-mfm-2026-12:faction:necrons:unit:units-obelisk;gw-11e-mfm-2026-12:faction:necrons:unit:units-obelisk:cost:your-1st-unit-costs;gw-11e-mfm-2026-12:faction:necrons:unit:units-obelisk:cost:your-1st-unit-costs:1",
+      "unit_selection_id": "source-one"
+     },
+     {
+      "points": 50,
+      "source_id": "gw-11e-mfm-2026-12:faction:necrons:unit:units-royal-warden;gw-11e-mfm-2026-12:faction:necrons:unit:units-royal-warden:cost:your-unit-costs;gw-11e-mfm-2026-12:faction:necrons:unit:units-royal-warden:cost:your-unit-costs:1",
+      "unit_selection_id": "warlord"
+     }
+    ],
+    "unit_selections": [
+     {
+      "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/royal-warden",
+      "model_profile_selections": [
+       {
+        "model_count": 1,
+        "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2"
+       }
+      ],
+      "mustering_option_selections": [],
+      "unit_selection_id": "warlord",
+      "wargear_selections": []
+     },
+     {
+      "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/obelisk",
+      "model_profile_selections": [
+       {
+        "model_count": 1,
+        "model_profile_id": "necrons:obelisk:obelisk"
+       }
+      ],
+      "mustering_option_selections": [],
+      "unit_selection_id": "source-one",
+      "wargear_selections": []
+     }
+    ],
+    "warlord_selection": {
+     "model_index": 1,
+     "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2",
+     "source_id": "40k-app:v1008:necrons/units/royal-warden",
+     "unit_selection_id": "warlord"
+    }
+   }
+  },
+  "tesseract-vault": {
+   "card": "7adaef54d78aa1414c5b55b33b8173e9c3179cbf03bb8ff9dc1da0412e1fa73c",
+   "gear": {
+    "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11": 4,
+    "draft-gear:c9350fb7efecb76477626100127d736644a6d4a13fe53c5ad15e0f1199d98e1a": 1
+   },
+   "request": {
+    "army_id": "army-a",
+    "attachment_declarations": [],
+    "battle_size": "strike_force",
+    "catalog_id": "private:e6c542dc82bcb388279c3e3af2336bd9de756fc42a5d29838f54d15021905e3a",
+    "dedicated_transport_manifests": [],
+    "detachment_selection": {
+     "detachment_ids": [
+      "hand-of-the-dynasty"
+     ],
+     "enhancement_ids": [],
+     "faction_id": "necrons",
+     "stratagem_ids": []
+    },
+    "enhancement_assignments": [],
+    "enhancement_point_values": [],
+    "force_disposition_id": "take-and-hold",
+    "player_id": "player-a",
+    "points_source_package_id": "gw-11e-mfm-2026-12",
+    "roster_legality_required": true,
+    "ruleset_id": {
+     "edition": "11e",
+     "game": "warhammer_40000",
+     "version": "core-v2-phase14a-ca2026-27"
+    },
+    "source_package_id": "private-v1008",
+    "unit_points": [
+     {
+      "points": 465,
+      "source_id": "gw-11e-mfm-2026-12:faction:necrons:unit:units-tesseract-vault;gw-11e-mfm-2026-12:faction:necrons:unit:units-tesseract-vault:cost:your-1st-unit-costs;gw-11e-mfm-2026-12:faction:necrons:unit:units-tesseract-vault:cost:your-1st-unit-costs:1",
+      "unit_selection_id": "source-one"
+     },
+     {
+      "points": 50,
+      "source_id": "gw-11e-mfm-2026-12:faction:necrons:unit:units-royal-warden;gw-11e-mfm-2026-12:faction:necrons:unit:units-royal-warden:cost:your-unit-costs;gw-11e-mfm-2026-12:faction:necrons:unit:units-royal-warden:cost:your-unit-costs:1",
+      "unit_selection_id": "warlord"
+     }
+    ],
+    "unit_selections": [
+     {
+      "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/royal-warden",
+      "model_profile_selections": [
+       {
+        "model_count": 1,
+        "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2"
+       }
+      ],
+      "mustering_option_selections": [],
+      "unit_selection_id": "warlord",
+      "wargear_selections": []
+     },
+     {
+      "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/tesseract-vault",
+      "model_profile_selections": [
+       {
+        "model_count": 1,
+        "model_profile_id": "necrons:tesseract-vault:tesseract-vault"
+       }
+      ],
+      "mustering_option_selections": [],
+      "unit_selection_id": "source-one",
+      "wargear_selections": []
+     }
+    ],
+    "warlord_selection": {
+     "model_index": 1,
+     "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2",
+     "source_id": "40k-app:v1008:necrons/units/royal-warden",
+     "unit_selection_id": "warlord"
+    }
+   }
+  }
+ },
+ "catalog": {
+  "army_rules": [],
+  "catalog_id": "private:e6c542dc82bcb388279c3e3af2336bd9de756fc42a5d29838f54d15021905e3a",
+  "datasheets": [
+   {
+    "abilities": [],
+    "attachment_eligibilities": [],
+    "composition": [
+     {
+      "max_models": 1,
+      "min_models": 1,
+      "model_profile_id": "necrons:monolith:monolith"
+     }
+    ],
+    "content_scope": "matched_play",
+    "damaged_effects": [],
+    "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/monolith",
+    "keywords": {
+     "faction_keywords": [
+      "NECRONS"
+     ],
+     "keywords": [
+      "FLY",
+      "FRAME",
+      "MONOLITH",
+      "TITANIC",
+      "TOWERING",
+      "VEHICLE"
+     ]
+    },
+    "model_profiles": [
+     {
+      "base_size": {
+       "diameter_mm": 160.0,
+       "kind": "circular",
+       "length_mm": null,
+       "width_mm": null
+      },
+      "characteristics": [
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "ballistic_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "invulnerable_save",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 7,
+        "characteristic": "leadership",
+        "final": 7,
+        "raw": 7,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "movement",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "objective_control",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 2,
+        "characteristic": "save",
+        "final": 2,
+        "raw": 2,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 13,
+        "characteristic": "toughness",
+        "final": 13,
+        "raw": 13,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "weapon_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 22,
+        "characteristic": "wounds",
+        "final": 22,
+        "raw": 22,
+        "value_kind": "numeric"
+       }
+      ],
+      "model_profile_id": "necrons:monolith:monolith",
+      "name": "Monolith",
+      "requires_geometry_record": true,
+      "source_ids": [
+       "40k-app:v1008:d91f5508be6d3504c0cca60578e47b26f7cee511da2c88cf859e904bf9882d81"
+      ]
+     }
+    ],
+    "mustering_options": [],
+    "name": "Monolith",
+    "source_ids": [
+     "40k-app:v1008:necrons/units/monolith"
+    ],
+    "wargear_options": [
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:8194a8b0cdb3af4fd5646d2d19ea8b4c0128a294ba8f23501d5b964d6a956cb7"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [],
+      "effects": [
+       {
+        "kind": "replace_wargear",
+        "model_count": 1,
+        "replaced_wargear_id": "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05",
+        "wargear_count": 1,
+        "wargear_id": "draft-gear:8194a8b0cdb3af4fd5646d2d19ea8b4c0128a294ba8f23501d5b964d6a956cb7"
+       },
+       {
+        "kind": "replace_wargear",
+        "model_count": 1,
+        "replaced_wargear_id": "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05",
+        "wargear_count": 1,
+        "wargear_id": "draft-gear:8194a8b0cdb3af4fd5646d2d19ea8b4c0128a294ba8f23501d5b964d6a956cb7"
+       },
+       {
+        "kind": "replace_wargear",
+        "model_count": 1,
+        "replaced_wargear_id": "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05",
+        "wargear_count": 1,
+        "wargear_id": "draft-gear:8194a8b0cdb3af4fd5646d2d19ea8b4c0128a294ba8f23501d5b964d6a956cb7"
+       },
+       {
+        "kind": "replace_wargear",
+        "model_count": 1,
+        "replaced_wargear_id": "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05",
+        "wargear_count": 1,
+        "wargear_id": "draft-gear:8194a8b0cdb3af4fd5646d2d19ea8b4c0128a294ba8f23501d5b964d6a956cb7"
+       }
+      ],
+      "max_selections": 1,
+      "min_selections": 0,
+      "model_profile_id": "necrons:monolith:monolith",
+      "option_id": "draft-option:1517784c0b52733b016c41e8f074e24f12c136f4bf45bebcf8482f017ad553ae",
+      "source_ids": [
+       "40k-app:v1008:9fe0e67c5eba5842dac2b4e07e906eb183aedd76b17c5cc756629b2483104c39"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:09d3c53e4b9ea2ce01e4b5da870b042802b1e45c543f3f953120e9ddf459b034"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:09d3c53e4b9ea2ce01e4b5da870b042802b1e45c543f3f953120e9ddf459b034"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:monolith:monolith",
+      "option_id": "draft-option:73262cb5f6dbebfa3c9785eb9d3ad3f15a87c5f077798ffaa7aa660f2ef0da4c",
+      "source_ids": [
+       "40k-app:v1008:387c9041e275fc475a3d222712520e0986ead74dded954af8713afe7dbb892c7"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:monolith:monolith",
+      "option_id": "draft-option:8c0b6a5aa8214d13e8dafe30f6da11712ca0bcd25f6add32b8d99e3c4840f3ff",
+      "source_ids": [
+       "40k-app:v1008:387c9041e275fc475a3d222712520e0986ead74dded954af8713afe7dbb892c7"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:baabd5ead993a8cc72886f0576ef9b9e6a3705cfe76a7f00541d98f0c999697c"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:baabd5ead993a8cc72886f0576ef9b9e6a3705cfe76a7f00541d98f0c999697c"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:monolith:monolith",
+      "option_id": "draft-option:9d51312db95c0ce5bab238ae250f767f4e1a4242d85d28d2719bf676bd851ed4",
+      "source_ids": [
+       "40k-app:v1008:387c9041e275fc475a3d222712520e0986ead74dded954af8713afe7dbb892c7"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:monolith:monolith",
+      "option_id": "draft-option:9d824bd21bccbbf983c86c56af36993c42032a92c4374bed84f67f3751937b81",
+      "source_ids": [
+       "40k-app:v1008:387c9041e275fc475a3d222712520e0986ead74dded954af8713afe7dbb892c7"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:monolith:monolith",
+      "option_id": "draft-option:f7367a3df50a57d675337c45e2e9e2da61d076487e01fa8f3ec1d873bac735f5",
+      "source_ids": [
+       "40k-app:v1008:387c9041e275fc475a3d222712520e0986ead74dded954af8713afe7dbb892c7"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:monolith:monolith",
+      "option_id": "draft-option:f84ef2246f5e2ec035fcb61f7ee0a07392966bf4736d6707b13f4a2b341d7329",
+      "source_ids": [
+       "40k-app:v1008:387c9041e275fc475a3d222712520e0986ead74dded954af8713afe7dbb892c7"
+      ]
+     }
+    ]
+   },
+   {
+    "abilities": [],
+    "attachment_eligibilities": [],
+    "composition": [
+     {
+      "max_models": 1,
+      "min_models": 1,
+      "model_profile_id": "necrons:obelisk:obelisk"
+     }
+    ],
+    "content_scope": "matched_play",
+    "damaged_effects": [],
+    "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/obelisk",
+    "keywords": {
+     "faction_keywords": [
+      "NECRONS"
+     ],
+     "keywords": [
+      "FLY",
+      "FRAME",
+      "OBELISK",
+      "TITANIC",
+      "TOWERING",
+      "VEHICLE"
+     ]
+    },
+    "model_profiles": [
+     {
+      "base_size": {
+       "diameter_mm": null,
+       "kind": "oval",
+       "length_mm": 120.0,
+       "width_mm": 92.0
+      },
+      "characteristics": [
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "ballistic_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "invulnerable_save",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 7,
+        "characteristic": "leadership",
+        "final": 7,
+        "raw": 7,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "movement",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "objective_control",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 2,
+        "characteristic": "save",
+        "final": 2,
+        "raw": 2,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 13,
+        "characteristic": "toughness",
+        "final": 13,
+        "raw": 13,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "weapon_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 24,
+        "characteristic": "wounds",
+        "final": 24,
+        "raw": 24,
+        "value_kind": "numeric"
+       }
+      ],
+      "model_profile_id": "necrons:obelisk:obelisk",
+      "name": "Obelisk",
+      "requires_geometry_record": true,
+      "source_ids": [
+       "40k-app:v1008:9e8fc765327c4a662cb2f43b9a94da50c820942016db335bad298bac9de6f7d8"
+      ]
+     }
+    ],
+    "mustering_options": [],
+    "name": "Obelisk",
+    "source_ids": [
+     "40k-app:v1008:necrons/units/obelisk"
+    ],
+    "wargear_options": [
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:obelisk:obelisk",
+      "option_id": "draft-option:0ee3260597645e8e33883ae8a45100b84ec9417895f5b34dd9f49d9204c95584",
+      "source_ids": [
+       "40k-app:v1008:4222712e947c3782827e4b04867bc76a4297cd01bfde07d7fa79b283a9632dd0"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:obelisk:obelisk",
+      "option_id": "draft-option:1030f63228436f72292b165c5df785a7a524af7bf4f1fb212a49bbb2dfbf2bd9",
+      "source_ids": [
+       "40k-app:v1008:4222712e947c3782827e4b04867bc76a4297cd01bfde07d7fa79b283a9632dd0"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:obelisk:obelisk",
+      "option_id": "draft-option:39d518a4d4c4c9809e45f84942d75c3f0bb35f78dc08cbe5625ca1bf287e8e6c",
+      "source_ids": [
+       "40k-app:v1008:4222712e947c3782827e4b04867bc76a4297cd01bfde07d7fa79b283a9632dd0"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:0398cdbcc43497498bc2a03b2cf2cd904e08e4fc65d5ec6f26726c1a83c729cb"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:0398cdbcc43497498bc2a03b2cf2cd904e08e4fc65d5ec6f26726c1a83c729cb"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:obelisk:obelisk",
+      "option_id": "draft-option:a5453b13433b8eaf5f2983574ce9a1639f8f3f1a6a6e254bc4aafc3bef1b3fac",
+      "source_ids": [
+       "40k-app:v1008:4222712e947c3782827e4b04867bc76a4297cd01bfde07d7fa79b283a9632dd0"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:obelisk:obelisk",
+      "option_id": "draft-option:df8965a38cd84cc9520071d01b6f798e7f2460be243be4aabf4b36339f35aa8e",
+      "source_ids": [
+       "40k-app:v1008:4222712e947c3782827e4b04867bc76a4297cd01bfde07d7fa79b283a9632dd0"
+      ]
+     }
+    ]
+   },
+   {
+    "abilities": [],
+    "attachment_eligibilities": [],
+    "composition": [
+     {
+      "max_models": 1,
+      "min_models": 1,
+      "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2"
+     }
+    ],
+    "content_scope": "matched_play",
+    "damaged_effects": [],
+    "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/royal-warden",
+    "keywords": {
+     "faction_keywords": [
+      "NECRONS"
+     ],
+     "keywords": [
+      "CHARACTER",
+      "INFANTRY",
+      "ROYAL WARDEN"
+     ]
+    },
+    "model_profiles": [
+     {
+      "base_size": {
+       "diameter_mm": 32.0,
+       "kind": "circular",
+       "length_mm": null,
+       "width_mm": null
+      },
+      "characteristics": [
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "ballistic_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "invulnerable_save",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 6,
+        "characteristic": "leadership",
+        "final": 6,
+        "raw": 6,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "movement",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 1,
+        "characteristic": "objective_control",
+        "final": 1,
+        "raw": 1,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "save",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "toughness",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "weapon_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "wounds",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       }
+      ],
+      "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2",
+      "name": "Royal Warden",
+      "requires_geometry_record": true,
+      "source_ids": [
+       "40k-app:v1008:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2"
+      ]
+     }
+    ],
+    "mustering_options": [],
+    "name": "Royal Warden",
+    "source_ids": [
+     "40k-app:v1008:necrons/units/royal-warden"
+    ],
+    "wargear_options": [
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:739cfd49c1554274d6e2e8e55dbc5d0ed83f0fc4e18d284f892b374ba32adba0"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:739cfd49c1554274d6e2e8e55dbc5d0ed83f0fc4e18d284f892b374ba32adba0"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2",
+      "option_id": "draft-option:4f6e7de75c4a46964c85973d87808ccd68dcba60befd8e757f81d60d18e402ea",
+      "source_ids": [
+       "40k-app:v1008:31fb4ab95c5eacd647a48a40354056e7797923ce67004a407dd07c9bd9976f99"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:4135eb1ead04909a43d4526b06759dc0bffb02f3f909c836ef0f0b52313cfdb5"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:4135eb1ead04909a43d4526b06759dc0bffb02f3f909c836ef0f0b52313cfdb5"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2",
+      "option_id": "draft-option:b2d7846d8a0b512966763517afa01560ff5bc83023e782b543aa6e618b4a30c2",
+      "source_ids": [
+       "40k-app:v1008:31fb4ab95c5eacd647a48a40354056e7797923ce67004a407dd07c9bd9976f99"
+      ]
+     }
+    ]
+   },
+   {
+    "abilities": [],
+    "attachment_eligibilities": [],
+    "composition": [
+     {
+      "max_models": 1,
+      "min_models": 1,
+      "model_profile_id": "necrons:tesseract-vault:tesseract-vault"
+     }
+    ],
+    "content_scope": "matched_play",
+    "damaged_effects": [],
+    "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/tesseract-vault",
+    "keywords": {
+     "faction_keywords": [
+      "NECRONS"
+     ],
+     "keywords": [
+      "FLY",
+      "FRAME",
+      "TESSERACT VAULT",
+      "TITANIC",
+      "TOWERING",
+      "VEHICLE"
+     ]
+    },
+    "model_profiles": [
+     {
+      "base_size": {
+       "diameter_mm": null,
+       "kind": "oval",
+       "length_mm": 120.0,
+       "width_mm": 92.0
+      },
+      "characteristics": [
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "ballistic_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "invulnerable_save",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 7,
+        "characteristic": "leadership",
+        "final": 7,
+        "raw": 7,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "movement",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "objective_control",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 2,
+        "characteristic": "save",
+        "final": 2,
+        "raw": 2,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "toughness",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "weapon_skill",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "source_dash"
+       },
+       {
+        "applied_modifier_ids": [],
+        "base": 24,
+        "characteristic": "wounds",
+        "final": 24,
+        "raw": 24,
+        "value_kind": "numeric"
+       }
+      ],
+      "model_profile_id": "necrons:tesseract-vault:tesseract-vault",
+      "name": "Tesseract Vault",
+      "requires_geometry_record": true,
+      "source_ids": [
+       "40k-app:v1008:c4bd86a5052ee26d91aae41478e31a27e1957b226baefa2d83712e79d6b5cbe6"
+      ]
+     }
+    ],
+    "mustering_options": [],
+    "name": "Tesseract Vault",
+    "source_ids": [
+     "40k-app:v1008:necrons/units/tesseract-vault"
+    ],
+    "wargear_options": [
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:tesseract-vault:tesseract-vault",
+      "option_id": "draft-option:23d59ffabc243d195825fea80b5c0d6ed8330deb51729c447c79941183c0f587",
+      "source_ids": [
+       "40k-app:v1008:7adaef54d78aa1414c5b55b33b8173e9c3179cbf03bb8ff9dc1da0412e1fa73c:139"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:tesseract-vault:tesseract-vault",
+      "option_id": "draft-option:75b493030d1e72af2c000ef1594c19dcede750aab131f775df33f608824b8add",
+      "source_ids": [
+       "40k-app:v1008:7adaef54d78aa1414c5b55b33b8173e9c3179cbf03bb8ff9dc1da0412e1fa73c:139"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:tesseract-vault:tesseract-vault",
+      "option_id": "draft-option:7a0cb02ca50258d3b3a9944bec17a288f965f3507e0dbc68976f67c5a443b3f3",
+      "source_ids": [
+       "40k-app:v1008:7adaef54d78aa1414c5b55b33b8173e9c3179cbf03bb8ff9dc1da0412e1fa73c:139"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:tesseract-vault:tesseract-vault",
+      "option_id": "draft-option:c2f7feadf5ea08d07915dfc80617be7928a77414544d5eaa9bd141526f5e4d99",
+      "source_ids": [
+       "40k-app:v1008:7adaef54d78aa1414c5b55b33b8173e9c3179cbf03bb8ff9dc1da0412e1fa73c:139"
+      ]
+     },
+     {
+      "allowed_wargear_ids": [
+       "draft-gear:c9350fb7efecb76477626100127d736644a6d4a13fe53c5ad15e0f1199d98e1a"
+      ],
+      "conditions": [],
+      "default_wargear_ids": [
+       "draft-gear:c9350fb7efecb76477626100127d736644a6d4a13fe53c5ad15e0f1199d98e1a"
+      ],
+      "effects": [],
+      "max_selections": 1,
+      "min_selections": 1,
+      "model_profile_id": "necrons:tesseract-vault:tesseract-vault",
+      "option_id": "draft-option:f61e47dcd11fb4c2fa227a40144379f354791f035192739e6d48298472bdee32",
+      "source_ids": [
+       "40k-app:v1008:ef53af1d1383909b54f0640a068c2b3a611bc4e48d3131da3c5a653cfe0a4db0"
+      ]
+     }
+    ]
+   }
+  ],
+  "detachments": [
+   {
+    "canonical_detachment_id": "hand-of-the-dynasty",
+    "construction_constraints": [],
+    "content_scope": "matched_play",
+    "detachment_id": "hand-of-the-dynasty",
+    "detachment_point_cost": 1,
+    "enhancement_ids": [],
+    "faction_id": "necrons",
+    "force_disposition_ids": [
+     "take-and-hold"
+    ],
+    "name": "Hand of the Dynasty",
+    "rule_source_ids": [],
+    "source_ids": [
+     "gw-11e-mfm-2026-12:faction:necrons:detachment:hand-of-the-dynasty"
+    ],
+    "stratagem_ids": [],
+    "unit_datasheet_ids": [
+     "draft-sheet:40k-app:v1008:necrons/units/monolith",
+     "draft-sheet:40k-app:v1008:necrons/units/obelisk",
+     "draft-sheet:40k-app:v1008:necrons/units/royal-warden",
+     "draft-sheet:40k-app:v1008:necrons/units/tesseract-vault"
+    ]
+   }
+  ],
+  "enhancements": [],
+  "factions": [
+   {
+    "army_rule_ids": [],
+    "content_scope": "matched_play",
+    "faction_id": "necrons",
+    "faction_keywords": [
+     "NECRONS"
+    ],
+    "name": "NECRONS",
+    "source_ids": [
+     "40k-app:v1008:necrons/units/monolith",
+     "40k-app:v1008:necrons/units/obelisk",
+     "40k-app:v1008:necrons/units/tesseract-vault"
+    ]
+   }
+  ],
+  "ruleset_id": {
+   "edition": "11e",
+   "game": "warhammer_40000",
+   "version": "core-v2-phase14a-ca2026-27"
+  },
+  "source_ids": [
+   "40k-app:v1008:necrons/units/monolith",
+   "40k-app:v1008:necrons/units/obelisk",
+   "40k-app:v1008:necrons/units/royal-warden",
+   "40k-app:v1008:necrons/units/tesseract-vault"
+  ],
+  "source_package_id": "private-v1008",
+  "stratagems": [],
+  "wargear": [
+   {
+    "name": "armoured bulk",
+    "source_ids": [
+     "40k-app:v1008:0e30fad5c69dca1a8f399e9939bbb3b3a7310d4783551ea4a7428f2c981af623"
+    ],
+    "wargear_id": "draft-gear:0398cdbcc43497498bc2a03b2cf2cd904e08e4fc65d5ec6f26726c1a83c729cb",
+    "weapon_profiles": [
+     {
+      "abilities": [],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": 0,
+       "characteristic": "armor_penetration",
+       "final": 0,
+       "raw": 0,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 6
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 1
+      },
+      "keywords": [],
+      "name": "Armoured bulk",
+      "profile_id": "draft-profile:0e30fad5c69dca1a8f399e9939bbb3b3a7310d4783551ea4a7428f2c981af623",
+      "range_profile": {
+       "distance_inches": null,
+       "kind": "melee"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 4,
+       "characteristic": "weapon_skill",
+       "final": 4,
+       "raw": 4,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:0e30fad5c69dca1a8f399e9939bbb3b3a7310d4783551ea4a7428f2c981af623"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 8,
+       "characteristic": "strength",
+       "final": 8,
+       "raw": 8,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "portal of exile",
+    "source_ids": [
+     "40k-app:v1008:baef6fc50e4d7d873339741f96908d4ce2e351ab9fa7028887ddbf8ebcd3e8bf"
+    ],
+    "wargear_id": "draft-gear:09d3c53e4b9ea2ce01e4b5da870b042802b1e45c543f3f953120e9ddf459b034",
+    "weapon_profiles": [
+     {
+      "abilities": [],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": -2,
+       "characteristic": "armor_penetration",
+       "final": -2,
+       "raw": -2,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 6
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 3
+      },
+      "keywords": [],
+      "name": "Portal of exile",
+      "profile_id": "draft-profile:baef6fc50e4d7d873339741f96908d4ce2e351ab9fa7028887ddbf8ebcd3e8bf",
+      "range_profile": {
+       "distance_inches": null,
+       "kind": "melee"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 2,
+       "characteristic": "weapon_skill",
+       "final": 2,
+       "raw": 2,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:baef6fc50e4d7d873339741f96908d4ce2e351ab9fa7028887ddbf8ebcd3e8bf"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 8,
+       "characteristic": "strength",
+       "final": 8,
+       "raw": 8,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "gauss flux arc",
+    "source_ids": [
+     "40k-app:v1008:e5edb55f473bb8b5f60f4d3ad7661cab0221edb975c2710502439409ff2e5fd7"
+    ],
+    "wargear_id": "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05",
+    "weapon_profiles": [
+     {
+      "abilities": [
+       {
+        "ability_id": "lethal-hits",
+        "ability_kind": "lethal_hits",
+        "condition": null,
+        "name": "lethal_hits",
+        "parameters": [],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       },
+       {
+        "ability_id": "rapid-fire:3",
+        "ability_kind": "rapid_fire",
+        "condition": null,
+        "name": "rapid_fire",
+        "parameters": [
+         {
+          "name": "value",
+          "value": 3
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       }
+      ],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": -1,
+       "characteristic": "armor_penetration",
+       "final": -1,
+       "raw": -1,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 3
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 1
+      },
+      "keywords": [
+       "Lethal Hits",
+       "Rapid Fire"
+      ],
+      "name": "Gauss flux arc",
+      "profile_id": "draft-profile:e5edb55f473bb8b5f60f4d3ad7661cab0221edb975c2710502439409ff2e5fd7",
+      "range_profile": {
+       "distance_inches": 24,
+       "kind": "distance"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 3,
+       "characteristic": "ballistic_skill",
+       "final": 3,
+       "raw": 3,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:e5edb55f473bb8b5f60f4d3ad7661cab0221edb975c2710502439409ff2e5fd7"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 6,
+       "characteristic": "strength",
+       "final": 6,
+       "raw": 6,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "relic gauss blaster",
+    "source_ids": [
+     "40k-app:v1008:109c0dd22d71dc3c5ded66e445609603664003e9118e3778a852473341609bd8"
+    ],
+    "wargear_id": "draft-gear:4135eb1ead04909a43d4526b06759dc0bffb02f3f909c836ef0f0b52313cfdb5",
+    "weapon_profiles": [
+     {
+      "abilities": [
+       {
+        "ability_id": "lethal-hits",
+        "ability_kind": "lethal_hits",
+        "condition": null,
+        "name": "lethal_hits",
+        "parameters": [],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       },
+       {
+        "ability_id": "rapid-fire:2",
+        "ability_kind": "rapid_fire",
+        "condition": null,
+        "name": "rapid_fire",
+        "parameters": [
+         {
+          "name": "value",
+          "value": 2
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       }
+      ],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": -1,
+       "characteristic": "armor_penetration",
+       "final": -1,
+       "raw": -1,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 2
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 2
+      },
+      "keywords": [
+       "Lethal Hits",
+       "Rapid Fire"
+      ],
+      "name": "Relic gauss blaster",
+      "profile_id": "draft-profile:109c0dd22d71dc3c5ded66e445609603664003e9118e3778a852473341609bd8",
+      "range_profile": {
+       "distance_inches": 24,
+       "kind": "distance"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 3,
+       "characteristic": "ballistic_skill",
+       "final": 3,
+       "raw": 3,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:109c0dd22d71dc3c5ded66e445609603664003e9118e3778a852473341609bd8"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 5,
+       "characteristic": "strength",
+       "final": 5,
+       "raw": 5,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "close combat weapon",
+    "source_ids": [
+     "40k-app:v1008:e2cdb610a10bc6ef73742261e6374ca0f623e89bdcb623b7c3ef0f66a5c150a9"
+    ],
+    "wargear_id": "draft-gear:739cfd49c1554274d6e2e8e55dbc5d0ed83f0fc4e18d284f892b374ba32adba0",
+    "weapon_profiles": [
+     {
+      "abilities": [],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": 0,
+       "characteristic": "armor_penetration",
+       "final": 0,
+       "raw": 0,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 4
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 1
+      },
+      "keywords": [],
+      "name": "Close combat weapon",
+      "profile_id": "draft-profile:e2cdb610a10bc6ef73742261e6374ca0f623e89bdcb623b7c3ef0f66a5c150a9",
+      "range_profile": {
+       "distance_inches": null,
+       "kind": "melee"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 3,
+       "characteristic": "weapon_skill",
+       "final": 3,
+       "raw": 3,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:e2cdb610a10bc6ef73742261e6374ca0f623e89bdcb623b7c3ef0f66a5c150a9"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 5,
+       "characteristic": "strength",
+       "final": 5,
+       "raw": 5,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "death ray",
+    "source_ids": [
+     "40k-app:v1008:996b502066e6820f25c7cb1f96559bad1055adc1564bb7bae4203ca0db04d249"
+    ],
+    "wargear_id": "draft-gear:8194a8b0cdb3af4fd5646d2d19ea8b4c0128a294ba8f23501d5b964d6a956cb7",
+    "weapon_profiles": [
+     {
+      "abilities": [
+       {
+        "ability_id": "sustained-hits:D3",
+        "ability_kind": "sustained_hits",
+        "condition": null,
+        "name": "sustained_hits",
+        "parameters": [
+         {
+          "name": "value",
+          "value": "D3"
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       }
+      ],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": -4,
+       "characteristic": "armor_penetration",
+       "final": -4,
+       "raw": -4,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 1
+      },
+      "damage_profile": {
+       "dice_expression": {
+        "modifier": 1,
+        "quantity": 1,
+        "sides": 6
+       },
+       "fixed_damage": null
+      },
+      "keywords": [
+       "Sustained Hits"
+      ],
+      "name": "Death ray",
+      "profile_id": "draft-profile:996b502066e6820f25c7cb1f96559bad1055adc1564bb7bae4203ca0db04d249",
+      "range_profile": {
+       "distance_inches": 24,
+       "kind": "distance"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 3,
+       "characteristic": "ballistic_skill",
+       "final": 3,
+       "raw": 3,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:996b502066e6820f25c7cb1f96559bad1055adc1564bb7bae4203ca0db04d249"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 12,
+       "characteristic": "strength",
+       "final": 12,
+       "raw": 12,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "tesla sphere",
+    "source_ids": [
+     "40k-app:v1008:e8cdaee58043861a40bf10e04be2f978672206e65207bc7ae5bca5db8521da98"
+    ],
+    "wargear_id": "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c",
+    "weapon_profiles": [
+     {
+      "abilities": [
+       {
+        "ability_id": "anti-keyword:fly:4",
+        "ability_kind": "anti_keyword",
+        "condition": null,
+        "name": "anti_keyword",
+        "parameters": [
+         {
+          "name": "keyword",
+          "value": "FLY"
+         },
+         {
+          "name": "threshold",
+          "value": 4
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       },
+       {
+        "ability_id": "sustained-hits:2",
+        "ability_kind": "sustained_hits",
+        "condition": null,
+        "name": "sustained_hits",
+        "parameters": [
+         {
+          "name": "value",
+          "value": 2
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       }
+      ],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": 0,
+       "characteristic": "armor_penetration",
+       "final": 0,
+       "raw": 0,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 6
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 1
+      },
+      "keywords": [
+       "Sustained Hits"
+      ],
+      "name": "Tesla sphere",
+      "profile_id": "draft-profile:e8cdaee58043861a40bf10e04be2f978672206e65207bc7ae5bca5db8521da98",
+      "range_profile": {
+       "distance_inches": 24,
+       "kind": "distance"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 3,
+       "characteristic": "ballistic_skill",
+       "final": 3,
+       "raw": 3,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:e8cdaee58043861a40bf10e04be2f978672206e65207bc7ae5bca5db8521da98"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 7,
+       "characteristic": "strength",
+       "final": 7,
+       "raw": 7,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "tesla sphere (tesla spheres)",
+    "source_ids": [
+     "40k-app:v1008:38c1f69e923e768099af89d669cd2d748ffecb142a26574058c895224e9e8d49"
+    ],
+    "wargear_id": "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11",
+    "weapon_profiles": [
+     {
+      "abilities": [
+       {
+        "ability_id": "sustained-hits:2",
+        "ability_kind": "sustained_hits",
+        "condition": null,
+        "name": "sustained_hits",
+        "parameters": [
+         {
+          "name": "value",
+          "value": 2
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       }
+      ],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": 0,
+       "characteristic": "armor_penetration",
+       "final": 0,
+       "raw": 0,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 6
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 1
+      },
+      "keywords": [
+       "Sustained Hits"
+      ],
+      "name": "Tesla sphere (Tesla spheres)",
+      "profile_id": "draft-profile:38c1f69e923e768099af89d669cd2d748ffecb142a26574058c895224e9e8d49",
+      "range_profile": {
+       "distance_inches": 24,
+       "kind": "distance"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 3,
+       "characteristic": "ballistic_skill",
+       "final": 3,
+       "raw": 3,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:38c1f69e923e768099af89d669cd2d748ffecb142a26574058c895224e9e8d49"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 7,
+       "characteristic": "strength",
+       "final": 7,
+       "raw": 7,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "particle whip",
+    "source_ids": [
+     "40k-app:v1008:c9b7dd4d4d18849b8449494721a7b08977be76a7f9b24185c1c5b0fdd0984e0d"
+    ],
+    "wargear_id": "draft-gear:baabd5ead993a8cc72886f0576ef9b9e6a3705cfe76a7f00541d98f0c999697c",
+    "weapon_profiles": [
+     {
+      "abilities": [
+       {
+        "ability_id": "devastating-wounds:mortal_wounds",
+        "ability_kind": "devastating_wounds",
+        "condition": null,
+        "name": "devastating_wounds",
+        "parameters": [
+         {
+          "name": "effect",
+          "value": "mortal_wounds"
+         }
+        ],
+        "target_keywords": [],
+        "timing": "attack_sequence"
+       }
+      ],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": -1,
+       "characteristic": "armor_penetration",
+       "final": -1,
+       "raw": -1,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": {
+        "modifier": 0,
+        "quantity": 3,
+        "sides": 6
+       },
+       "fixed_attacks": null
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 2
+      },
+      "keywords": [
+       "Blast",
+       "Devastating Wounds"
+      ],
+      "name": "Particle whip",
+      "profile_id": "draft-profile:c9b7dd4d4d18849b8449494721a7b08977be76a7f9b24185c1c5b0fdd0984e0d",
+      "range_profile": {
+       "distance_inches": 24,
+       "kind": "distance"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 3,
+       "characteristic": "ballistic_skill",
+       "final": 3,
+       "raw": 3,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:c9b7dd4d4d18849b8449494721a7b08977be76a7f9b24185c1c5b0fdd0984e0d"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 8,
+       "characteristic": "strength",
+       "final": 8,
+       "raw": 8,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   },
+   {
+    "name": "armoured bulk",
+    "source_ids": [
+     "40k-app:v1008:8121ab01f35b808986e73cf6adc347201d3914aa95bd692e789aa5678fdc5b94"
+    ],
+    "wargear_id": "draft-gear:c9350fb7efecb76477626100127d736644a6d4a13fe53c5ad15e0f1199d98e1a",
+    "weapon_profiles": [
+     {
+      "abilities": [],
+      "armor_penetration": {
+       "applied_modifier_ids": [],
+       "base": 0,
+       "characteristic": "armor_penetration",
+       "final": 0,
+       "raw": 0,
+       "value_kind": "numeric"
+      },
+      "attack_profile": {
+       "dice_expression": null,
+       "fixed_attacks": 6
+      },
+      "damage_profile": {
+       "dice_expression": null,
+       "fixed_damage": 1
+      },
+      "keywords": [],
+      "name": "Armoured bulk",
+      "profile_id": "draft-profile:8121ab01f35b808986e73cf6adc347201d3914aa95bd692e789aa5678fdc5b94",
+      "range_profile": {
+       "distance_inches": null,
+       "kind": "melee"
+      },
+      "skill": {
+       "applied_modifier_ids": [],
+       "base": 4,
+       "characteristic": "weapon_skill",
+       "final": 4,
+       "raw": 4,
+       "value_kind": "numeric"
+      },
+      "source_ids": [
+       "40k-app:v1008:8121ab01f35b808986e73cf6adc347201d3914aa95bd692e789aa5678fdc5b94"
+      ],
+      "strength": {
+       "applied_modifier_ids": [],
+       "base": 8,
+       "characteristic": "strength",
+       "final": 8,
+       "raw": 8,
+       "value_kind": "numeric"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "rays": {
+  "datasheet_id": "draft-sheet:40k-app:v1008:necrons/units/monolith",
+  "model_profile_selections": [
+   {
+    "model_count": 1,
+    "model_profile_id": "necrons:monolith:monolith"
+   }
+  ],
+  "mustering_option_selections": [],
+  "unit_selection_id": "source-one",
+  "wargear_selections": [
+   {
+    "model_profile_id": "necrons:monolith:monolith",
+    "option_id": "draft-option:1517784c0b52733b016c41e8f074e24f12c136f4bf45bebcf8482f017ad553ae",
+    "wargear_ids": [
+     "draft-gear:8194a8b0cdb3af4fd5646d2d19ea8b4c0128a294ba8f23501d5b964d6a956cb7"
+    ]
+   }
+  ]
+ },
+ "warden": {
+  "evidence": [
+   {
+    "canonical_dimensions": {
+     "diameter": 1.2598425196850394
+    },
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "document_reference": "data/source_audits/december_v1008/models.json",
+    "evidence_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2:footprint",
+    "evidence_kind": "unverified_estimate",
+    "measurement_kind": "footprint",
+    "origin": "footprint_center_table_surface",
+    "reviewer_status": "provisional_estimate",
+    "source_dimensions": {
+     "diameter": 32.0
+    },
+    "source_id": "40k-app:v1008:a1140500038aabeefbee78298c2e8ddd70acf8c730ab0d6d0ed0e78551ab3e25",
+    "source_units": "millimeters",
+    "url": null
+   },
+   {
+    "canonical_dimensions": {
+     "height": 1.7322834645669292
+    },
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "document_reference": "data/source_audits/december_v1008/heights.json",
+    "evidence_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2:height",
+    "evidence_kind": "user_supplied_estimate",
+    "measurement_kind": "height",
+    "origin": "footprint_center_table_surface",
+    "reviewer_status": "provisional_estimate",
+    "source_dimensions": {
+     "height": 44.0
+    },
+    "source_id": "owner-estimate:9860be97e71e58cd1d84b87da8381ebbf5951df87cd98f705e12fb6173f2a7d6",
+    "source_units": "millimeters",
+    "url": null
+   }
+  ],
+  "footprint": {
+   "canonical_units": "inches",
+   "coordinate_frame": "model_centered_z_up",
+   "evidence_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2:footprint",
+   "footprint_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2:footprint",
+   "footprint_kind": "circular",
+   "origin": "footprint_center_table_surface",
+   "parts": [
+    {
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "evidence_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2:footprint",
+     "footprint_kind": "circular",
+     "offset_x_inches": 0.0,
+     "offset_y_inches": 0.0,
+     "origin": "footprint_center_table_surface",
+     "part_id": "base",
+     "radius_x_inches": 0.6299212598425197,
+     "radius_y_inches": 0.6299212598425197,
+     "source_units": "millimeters"
+    }
+   ],
+   "source_units": "millimeters"
+  },
+  "height": {
+   "canonical_units": "inches",
+   "coordinate_frame": "model_centered_z_up",
+   "evidence_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2:height",
+   "height_inches": 1.7322834645669292,
+   "origin": "footprint_center_table_surface",
+   "source_units": "millimeters"
+  },
+  "model_geometry_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2",
+  "model_profile_id": "draft-model:9ee6a2f72ec77be8844387295a26584b9dd63d80364ba8b0ed1d7cba2ba0e2e2",
+  "rules_footprint_policy": "use_footprint",
+  "source_ids": [
+   "40k-app:v1008:a1140500038aabeefbee78298c2e8ddd70acf8c730ab0d6d0ed0e78551ab3e25",
+   "owner-estimate:9860be97e71e58cd1d84b87da8381ebbf5951df87cd98f705e12fb6173f2a7d6"
+  ],
+  "support_base": null,
+  "z_offset": null
+ }
+}

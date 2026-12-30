@@ -5,13 +5,18 @@ from dataclasses import replace
 from tests.factions.emperors_children.court_spectacle_v995 import PLAYERS, ROSTER, october_catalog
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.detachment import DetachmentDefinition, EnhancementDefinition
-from warhammer40k_core.engine.army_mustering import EnhancementAssignment
-from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
+from warhammer40k_core.engine.army_mustering import EnhancementAssignment, muster_army
+from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
+from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
+from warhammer40k_core.engine.game_state import GameConfig, GameState
 from warhammer40k_core.engine.list_validation import DetachmentSelection
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mission_state_validation import (
     runtime_ruleset_descriptor_for_mission_setup,
 )
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage
+from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
 from warhammer40k_core.engine.player_army_list import (
     PlayerArmyList,
     PlayerArmyListUnit,
@@ -209,3 +214,52 @@ def mercurial_coterie_config(
         model_geometries=package.model_geometries,
         mission_setup=mission,
     )
+
+
+def phase_fixture(
+    config: GameConfig,
+    *,
+    phase: BattlePhase,
+    player_id: str,
+    private_rng_seed: str = "12" * 32,
+    with_mission: bool = False,
+) -> tuple[GameState, RuntimeContentBundle, RulesetDescriptor]:
+    assert config.army_catalog is not None
+    armies = tuple(
+        muster_army(
+            catalog=config.army_catalog, request=request, model_geometries=config.model_geometries
+        )
+        for request in config.army_muster_requests
+    )
+    runtime = build_runtime_content_bundle_for_armies(config=config, armies=armies)
+    descriptor = (
+        config.ruleset_descriptor if with_mission else RulesetDescriptor.warhammer_40000_eleventh()
+    )
+    state = GameState.from_config(
+        replace(
+            config,
+            mission_setup=config.mission_setup if with_mission else None,
+            ruleset_descriptor=descriptor,
+            private_rng_seed=private_rng_seed,
+        )
+    )
+    for army in armies:
+        state.record_army_definition(army)
+    state.stage = GameLifecycleStage.BATTLE
+    state.setup_step_index = None
+    state.battle_round = 1
+    state.active_player_id = player_id
+    state.battle_phase_index = state.battle_phase_sequence.index(phase)
+    battlefield = create_deterministic_battlefield_scenario(
+        battlefield_id="queue8-phase-test", armies=armies
+    ).battlefield_state
+    if state.mission_setup is not None:
+        mission = state.mission_setup
+        battlefield = replace(
+            battlefield,
+            battlefield_width_inches=mission.battlefield_width_inches,
+            battlefield_depth_inches=mission.battlefield_depth_inches,
+            terrain_features=mission.terrain_features,
+        )
+    state.battlefield_state = battlefield
+    return state, runtime, descriptor

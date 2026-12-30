@@ -1,12 +1,13 @@
 """Existence of a translated/rotated analytic base wholly inside a setup region.
 
-Coordinates are rationalized from their decimal representation. A negative answer
+Fit coordinates use decimal rationals. Fixed clearance uses binary coordinates. A negative answer
 requires an unsatisfiability proof over *all* translations and orientations; failed
 sampling, terrain congestion and the proposed orientation are never such proof.
 """
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import replace
 from fractions import Fraction
 from functools import lru_cache
@@ -20,8 +21,14 @@ from warhammer40k_core.geometry.base import (
     TrapezoidalBase,
 )
 from warhammer40k_core.geometry.model_body import ModelBodyPart
-from warhammer40k_core.geometry.placement_predicates import Footprint, body_frame
-from warhammer40k_core.geometry.pose import GeometryError
+from warhammer40k_core.geometry.physical_predicates import binary_footprint
+from warhammer40k_core.geometry.placement_predicates import (
+    Footprint,
+    PlacementPredicates,
+    body_frame,
+    rational,
+)
+from warhammer40k_core.geometry.pose import GeometryError, Pose
 from warhammer40k_core.geometry.section_contact import VerticalBody
 from warhammer40k_core.geometry.setup_circle_fit import circle_containment
 from warhammer40k_core.geometry.visibility_algebra import (
@@ -36,7 +43,11 @@ from warhammer40k_core.geometry.visibility_algebra import (
     term,
     variable,
 )
-from warhammer40k_core.geometry.visibility_exact import RationalPolygon, convex_polygon_parts
+from warhammer40k_core.geometry.visibility_exact import (
+    RationalPolygon,
+    _validate_rational_polygon,  # pyright: ignore[reportPrivateUsage]
+    convex_polygon_parts,
+)
 from warhammer40k_core.geometry.volume import Model
 
 type Polygon = tuple[tuple[float, float], ...]
@@ -44,8 +55,10 @@ type Circle = tuple[float, float, float]
 type Region = tuple[tuple[Polygon, ...], tuple[Polygon, ...], tuple[Circle, ...]]
 
 
-def _rational_polygon(polygon: Polygon) -> RationalPolygon:
-    return tuple((Fraction(str(x)), Fraction(str(y))) for x, y in polygon)
+def _rational_polygon(
+    polygon: Polygon, coordinate: Callable[[float], Fraction] = rational
+) -> RationalPolygon:
+    return tuple((coordinate(x), coordinate(y)) for x, y in polygon)
 
 
 def _inside(x: RealTerm, y: RealTerm, polygon: RationalPolygon, *, strict: bool = False) -> Formula:
@@ -74,18 +87,91 @@ def _inside(x: RealTerm, y: RealTerm, polygon: RationalPolygon, *, strict: bool 
     return either(*(halfplanes(part) for part in convex_polygon_parts(polygon)))
 
 
-def _region_membership(x: RealTerm, y: RealTerm, region: Region) -> Formula:
+def _region_membership(
+    x: RealTerm, y: RealTerm, region: Region, coordinate: Callable[[float], Fraction] = rational
+) -> Formula:
     polygons, holes, circles = region
     return both(
-        either(*(_inside(x, y, _rational_polygon(p)) for p in polygons)),
-        *(negate(_inside(x, y, _rational_polygon(p), strict=True)) for p in holes),
+        either(*(_inside(x, y, _rational_polygon(p, coordinate)) for p in polygons)),
+        *(negate(_inside(x, y, _rational_polygon(p, coordinate), strict=True)) for p in holes),
         *(
-            ((x - Fraction(str(hx))) ** 2 + (y - Fraction(str(hy))) ** 2).ge(
-                Fraction(str(radius)) ** 2
-            )
+            ((x - coordinate(hx)) ** 2 + (y - coordinate(hy)) ** 2).ge(coordinate(radius) ** 2)
             for hx, hy, radius in circles
         ),
     )
+
+
+def _near_polygon(
+    x: RealTerm, y: RealTerm, polygon: RationalPolygon, distance: Fraction
+) -> Formula:
+    """A nearest point is the witness itself, a vertex or an edge projection."""
+    choices = [_inside(x, y, polygon)]
+    for (ax, ay), (bx, by) in zip(polygon, (*polygon[1:], polygon[0]), strict=True):
+        u, v = x - ax, y - ay
+        choices.append((u**2 + v**2).le(distance**2))
+        dx, dy = bx - ax, by - ay
+        length2 = dx**2 + dy**2
+        if length2:
+            along = u * dx + v * dy
+            choices.append(
+                both(
+                    along.ge(0),
+                    along.le(length2),
+                    ((u * dy - v * dx) ** 2).le(distance**2 * length2),
+                )
+            )
+    return either(*choices)
+
+
+@lru_cache(maxsize=4096)
+def footprint_within_region_distance(
+    base: BaseShape, pose: Pose, region: Region, inches: float
+) -> bool:
+    """Does any point of the closed setup region lie within the horizontal limit?
+
+    The same witness must belong to a zone polygon and avoid every open
+    cutout. Keep rims analytic, including holes crossing polygon boundaries.
+    """
+    if not region[0]:
+        raise GeometryError("Zone clearance requires at least one polygon.")
+    predicates = PlacementPredicates()
+    x, y = predicates.scalar(), predicates.scalar()
+    shape = binary_footprint(base, pose)
+    if inches < 0:
+        raise GeometryError("Zone clearance requires a nonnegative limit.")
+    if shape.kind in ("ellipse", "trapezoid"):
+        # Witness a footprint point first. It must reach an outer polygon
+        # and cannot be strictly deeper than the limit in any circular hole.
+        # These conditions suffice only when the zone has no cutouts.
+        polygons, holes, circles = region
+        limit = Fraction(inches)
+        reachable = either(
+            *(_near_polygon(x, y, _rational_polygon(poly, Fraction), limit) for poly in polygons)
+        )
+        rims = (
+            ((x - Fraction(cx)) ** 2 + (y - Fraction(cy)) ** 2).ge((Fraction(r) - limit) ** 2)
+            for cx, cy, r in circles
+            if r > inches
+        )
+        possible = both(shape.member(x, y), reachable, *rims)
+        if not decide(possible, tuple(predicates.names)):
+            return False
+        if not holes and not circles:
+            return True
+        # A limit disk missing every open cutout certifies the witness.
+        # On partial intersections retain the joint zone-point proof below.
+        clear = both(
+            *(negate(_near_polygon(x, y, _rational_polygon(h, Fraction), limit)) for h in holes),
+            *(
+                ((x - Fraction(cx)) ** 2 + (y - Fraction(cy)) ** 2).ge((Fraction(r) + limit) ** 2)
+                for cx, cy, r in circles
+            ),
+        )
+        if decide(both(possible, clear), tuple(predicates.names)):
+            return True
+    inside = _region_membership(x, y, region, Fraction)
+    near = predicates.point_near(x, y, shape, term(Fraction(inches)))
+    return decide(both(inside, near), tuple(predicates.names))
 
 
 def _irredundant_regions(regions: tuple[Region, ...]) -> tuple[Region, ...]:
@@ -116,6 +202,43 @@ def base_fits_region(
     circle_cutouts: tuple[Circle, ...] = (),
 ) -> bool:
     return base_fits_regions(base, ((polygons, polygon_cutouts, circle_cutouts),))
+
+
+def _ellipse_in_ring(
+    ring: RationalPolygon,
+    x: Fraction,
+    y: Fraction,
+    a: Fraction,
+    b: Fraction,
+    c: Fraction,
+    s: Fraction,
+) -> bool:
+    """A simple ring encloses a disk iff it winds around its centre and misses its open interior."""
+    # Invert the actual fixed setup transform. Decimal sine and cosine need
+    # not satisfy c²+s²=1. Preserve tangency to any edge or vertex.
+    try:
+        _validate_rational_polygon(ring)
+    except ValueError as exc:
+        raise GeometryError("Ellipse containment requires a simple setup polygon.") from exc
+    det = c * c + s * s
+    points = tuple(
+        ((c * (px - x) + s * (py - y)) / (det * a), (c * (py - y) - s * (px - x)) / (det * b))
+        for px, py in ring
+    )
+    winding = 0
+    for (u, v), (w, t) in zip(points, (*points[1:], points[0]), strict=True):
+        if u * u + v * v < 1:
+            return False
+        dx, dy = w - u, t - v
+        length2 = dx * dx + dy * dy
+        area = u * t - v * w
+        if 0 < -(u * dx + v * dy) < length2 and area * area < length2:
+            return False
+        if v <= 0 < t and area > 0:
+            winding += 1
+        elif t <= 0 < v and area < 0:
+            winding -= 1
+    return winding != 0
 
 
 @lru_cache(maxsize=512)
@@ -150,6 +273,33 @@ def base_fits_regions(base: BaseShape, setup_regions: tuple[Region, ...]) -> boo
     # Convex regions have an exact finite support-function formulation. Circle
     # cutouts against circular bases also have a finite separating condition.
     parts = convex_polygon_parts(regions[0]) if len(regions) == 1 else ()
+
+    if (
+        len(setup_regions) == len(regions) == 1
+        and not holes
+        and not circles
+        and len(parts) > 1
+        and isinstance(base, CircularBase | OvalBase)
+    ):
+        # A single proved pose suffices to rule out the size exception.
+        # Failure leaves the original all-poses solver authoritative.
+        xs, ys = zip(*regions[0], strict=True)
+        # A stepped zone can have its box centre beside an inward corner.
+        # Test interior triangle centres against the original ring so seams
+        # between adjacent cells never constrain the footprint.
+        centers = [((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)]
+        centers.extend(
+            (
+                sum((x for x, _ in cell), Fraction(0)) / len(cell),
+                sum((y for _, y in cell), Fraction(0)) / len(cell),
+            )
+            for cell in parts
+        )
+        if any(
+            _ellipse_in_ring(regions[0], cx, cy, a, b, Fraction(1), Fraction(0))
+            for cx, cy in centers
+        ):
+            return True
     if (
         len(setup_regions) == 1
         and len(parts) == 1
@@ -372,8 +522,12 @@ def _fit(
     regions = _irredundant_regions(regions)
     base_regions = _irredundant_regions(base_regions)
     if (
-        any(part.yaw_degrees or isinstance(part.base, TrapezoidalBase) for part in body)
-        and base_contact is None
+        base_contact is None
+        and body
+        and (
+            isinstance(base, OvalBase)
+            or any(part.yaw_degrees or isinstance(part.base, TrapezoidalBase) for part in body)
+        )
     ):
         # A legal translated pose disproves the size exception. A missed
         # witness leaves all translations and rotations to the solver below.
@@ -456,6 +610,27 @@ def model_wholly_within_regions(model: Model, regions: tuple[Region, ...]) -> bo
     else:
         angle = math.radians(degrees)
         c, s = term(Fraction(str(math.cos(angle)))), term(Fraction(str(math.sin(angle))))
+
+    polygons, holes, circles = regions[0]
+    if (
+        len(regions) == len(polygons) == 1
+        and not holes
+        and not circles
+        and not model.body_parts
+        and isinstance(model.base, CircularBase | OvalBase)
+    ):
+        shape = Footprint.moving(model.base, x, y, c, s)
+        cx, cy, cosine_value, sine_value = (
+            shape.x.constant,
+            shape.y.constant,
+            shape.c.constant,
+            shape.s.constant,
+        )
+        if cx is None or cy is None or cosine_value is None or sine_value is None:
+            raise GeometryError("Setup containment requires a fixed pose.")
+        return _ellipse_in_ring(
+            _rational_polygon(polygons[0]), cx, cy, shape.a, shape.b, cosine_value, sine_value
+        )
     if any(part.yaw_degrees or isinstance(part.base, TrapezoidalBase) for part in model.body_parts):
         result = _fixed_certificate(model.base, model.body_parts, regions, x, y, c, s)
         if result is not None:

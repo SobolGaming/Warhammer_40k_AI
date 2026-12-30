@@ -290,7 +290,9 @@ def _append_scout_enemy_distance_violations(
             placement=placement,
         )
         for enemy_model in enemy_models:
-            if model.base_distance_to(enemy_model) <= SCOUT_ENEMY_DISTANCE_INCHES + _EPSILON:
+            if model.is_within_horizontal_distance(
+                enemy_model, SCOUT_ENEMY_DISTANCE_INCHES + _EPSILON
+            ):
                 violations.append(
                     PreBattleViolation(
                         violation_code=PreBattleViolationCode.SCOUT_ENEMY_DISTANCE,

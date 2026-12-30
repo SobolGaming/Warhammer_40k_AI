@@ -49,7 +49,7 @@ def _read() -> MappingProxyType[str, RegisteredBody]:
     raw = Path(__file__).with_name("registered_bodies_v1.json").read_bytes()
     if (
         sha256(raw).hexdigest()
-        != "d15eadf2cb9decd4a921836852f418af7c12b4356253359c8a84f5dabb8071e2"
+        != "efcab7299e380ebad8defe4298447f46a69934f38bdfbe9e69df243688f90c28"
     ):
         raise GeometryError("Model body registry digest changed.")
     registry = msgspec.json.decode(raw, type=_Profiles)

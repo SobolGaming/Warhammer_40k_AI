@@ -1,0 +1,4185 @@
+{
+ "chaos-space-marines": {
+  "alternates": [
+   [
+    {
+     "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+     "option_id": "draft-option:af5f66b40691f9e31a41f659d828d5c754db3fb9544170c30a4698ec0447f985",
+     "wargear_ids": [
+      "draft-gear:db79797799d4997c3eb9529e2cac2ae68bce0420347e799106593adec1ac2cd1"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+     "option_id": "draft-option:0da389d77c104a2d03421a6177bfb66f0ae7b3101b1fa1623b60d663cab18c25",
+     "wargear_ids": [
+      "draft-gear:89f2d8983952d1ee472ee0ea632c041e9a3679f7f3cb3b6849de1de9615ec181"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+     "option_id": "draft-option:0da389d77c104a2d03421a6177bfb66f0ae7b3101b1fa1623b60d663cab18c25",
+     "wargear_ids": [
+      "draft-gear:89f2d8983952d1ee472ee0ea632c041e9a3679f7f3cb3b6849de1de9615ec181"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+     "option_id": "draft-option:af5f66b40691f9e31a41f659d828d5c754db3fb9544170c30a4698ec0447f985",
+     "wargear_ids": [
+      "draft-gear:db79797799d4997c3eb9529e2cac2ae68bce0420347e799106593adec1ac2cd1"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+     "option_id": "draft-option:0da389d77c104a2d03421a6177bfb66f0ae7b3101b1fa1623b60d663cab18c25",
+     "wargear_ids": [
+      "draft-gear:acd6586c76171c21fa306708dcb5e74b87e4944c546fd123770f5e38b76954eb"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+     "option_id": "draft-option:0da389d77c104a2d03421a6177bfb66f0ae7b3101b1fa1623b60d663cab18c25",
+     "wargear_ids": [
+      "draft-gear:acd6586c76171c21fa306708dcb5e74b87e4944c546fd123770f5e38b76954eb"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+     "option_id": "draft-option:af5f66b40691f9e31a41f659d828d5c754db3fb9544170c30a4698ec0447f985",
+     "wargear_ids": [
+      "draft-gear:db79797799d4997c3eb9529e2cac2ae68bce0420347e799106593adec1ac2cd1"
+     ]
+    }
+   ]
+  ],
+  "card": "3afa30c0113d178c216fa1099076f360a0c71036bee6261366dd63a702bf1dfa",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:439e8b834657121e958f06795d3bd94d70c1a504e84562d49ea9193fbbb32ee0",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "draft-sheet:40k-app:v1008:chaos-space-marines/units/chaos-land-raider",
+     "keywords": {
+      "faction_keywords": [
+       "HERETIC ASTARTES"
+      ],
+      "keywords": [
+       "CHAOS",
+       "FRAME",
+       "LAND RAIDER",
+       "SMOKE",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 170.0,
+        "width_mm": 75.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 10,
+         "characteristic": "movement",
+         "final": 10,
+         "raw": 10,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 5,
+         "characteristic": "objective_control",
+         "final": 5,
+         "raw": 5,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "toughness",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 16,
+         "characteristic": "wounds",
+         "final": 16,
+         "raw": 16,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+       "name": "Chaos Land Raider",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:chaos-space-marines/units/chaos-land-raider"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Chaos Land Raider",
+     "source_ids": [
+      "40k-app:v1008:chaos-space-marines/units/chaos-land-raider"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:89f2d8983952d1ee472ee0ea632c041e9a3679f7f3cb3b6849de1de9615ec181",
+        "draft-gear:acd6586c76171c21fa306708dcb5e74b87e4944c546fd123770f5e38b76954eb"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:89f2d8983952d1ee472ee0ea632c041e9a3679f7f3cb3b6849de1de9615ec181"
+        },
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:acd6586c76171c21fa306708dcb5e74b87e4944c546fd123770f5e38b76954eb"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+       "option_id": "draft-option:0da389d77c104a2d03421a6177bfb66f0ae7b3101b1fa1623b60d663cab18c25",
+       "source_ids": [
+        "40k-app:v1008:66c986519a7efd3c51a9f8229f65c0b792fb2c5e0e1d3beb485c9f5a4a219e94"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:776f554141ff305eb4fe22ec342d376fe0f046b18fb3f54f139b2194daee4beb"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:776f554141ff305eb4fe22ec342d376fe0f046b18fb3f54f139b2194daee4beb"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+       "option_id": "draft-option:11024aee90807f76fc85148774dd25d3168fc2cd97f5969623dbd89375391917",
+       "source_ids": [
+        "40k-app:v1008:ff8b29b5dfe184035c3a9860121030ba75af734a92568c1a9b457bf8e984d72d"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:998b274b2ec75002d70f6bcfe7f6cb64483b8cc42945f8f7cba92ea56a6a33b8"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:998b274b2ec75002d70f6bcfe7f6cb64483b8cc42945f8f7cba92ea56a6a33b8"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+       "option_id": "draft-option:44343570a7770773095884c7c88345465088b96b29206383976fe26d2d7241e2",
+       "source_ids": [
+        "40k-app:v1008:ff8b29b5dfe184035c3a9860121030ba75af734a92568c1a9b457bf8e984d72d"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:7c5898c72500fcfa6ebb8a77462baaa8adc2393057ac97fea642f13ac0fcb238"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:7c5898c72500fcfa6ebb8a77462baaa8adc2393057ac97fea642f13ac0fcb238"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+       "option_id": "draft-option:4699a4549451fae068a5a9d63ad884d0a7198de8ca6d29a01784bb60166b57c2",
+       "source_ids": [
+        "40k-app:v1008:ff8b29b5dfe184035c3a9860121030ba75af734a92568c1a9b457bf8e984d72d"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:776f554141ff305eb4fe22ec342d376fe0f046b18fb3f54f139b2194daee4beb"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:776f554141ff305eb4fe22ec342d376fe0f046b18fb3f54f139b2194daee4beb"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+       "option_id": "draft-option:50da1d9a950b59c362153d1b257ae402b05d0c79b5977fb2118f13da66c3668d",
+       "source_ids": [
+        "40k-app:v1008:ff8b29b5dfe184035c3a9860121030ba75af734a92568c1a9b457bf8e984d72d"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:db79797799d4997c3eb9529e2cac2ae68bce0420347e799106593adec1ac2cd1"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:db79797799d4997c3eb9529e2cac2ae68bce0420347e799106593adec1ac2cd1"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+       "option_id": "draft-option:af5f66b40691f9e31a41f659d828d5c754db3fb9544170c30a4698ec0447f985",
+       "source_ids": [
+        "40k-app:v1008:068614f22293e46de616c2ee1007d9ac297869aa781202727eb7288cc5ca8793"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "chaos-space-marines",
+     "faction_keywords": [
+      "HERETIC ASTARTES"
+     ],
+     "name": "CHAOS SPACE MARINES",
+     "source_ids": [
+      "40k-app:v1008:chaos-space-marines/army-rules"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "soulshatter lascannon",
+     "source_ids": [
+      "40k-app:v1008:2cd2d35ce580235ab46e8d289dc72edfe6ecc6624fca7f63af736baaf2763f5b"
+     ],
+     "wargear_id": "draft-gear:776f554141ff305eb4fe22ec342d376fe0f046b18fb3f54f139b2194daee4beb",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 1,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Soulshatter lascannon",
+       "profile_id": "draft-profile:2cd2d35ce580235ab46e8d289dc72edfe6ecc6624fca7f63af736baaf2763f5b",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:2cd2d35ce580235ab46e8d289dc72edfe6ecc6624fca7f63af736baaf2763f5b"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "twin heavy bolter",
+     "source_ids": [
+      "40k-app:v1008:3ea41be8345fa5b4e2dc7488295027933747b44559e8ff53d4fb396278234d99"
+     ],
+     "wargear_id": "draft-gear:7c5898c72500fcfa6ebb8a77462baaa8adc2393057ac97fea642f13ac0fcb238",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "sustained-hits:1",
+         "ability_kind": "sustained_hits",
+         "condition": null,
+         "name": "sustained_hits",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [
+        "Sustained Hits",
+        "Twin-linked"
+       ],
+       "name": "Twin heavy bolter",
+       "profile_id": "draft-profile:3ea41be8345fa5b4e2dc7488295027933747b44559e8ff53d4fb396278234d99",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:3ea41be8345fa5b4e2dc7488295027933747b44559e8ff53d4fb396278234d99"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "combi-bolter",
+     "source_ids": [
+      "40k-app:v1008:d96c29393c47447f1592c174a955b5e95fcef586b0400d71ce4cacfc91f27430"
+     ],
+     "wargear_id": "draft-gear:89f2d8983952d1ee472ee0ea632c041e9a3679f7f3cb3b6849de1de9615ec181",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "rapid-fire:2",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 2
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Rapid Fire"
+       ],
+       "name": "Combi-bolter",
+       "profile_id": "draft-profile:d96c29393c47447f1592c174a955b5e95fcef586b0400d71ce4cacfc91f27430",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:d96c29393c47447f1592c174a955b5e95fcef586b0400d71ce4cacfc91f27430"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:954db796bf2e38e2362a57af3de0d415f20517b35076418451b8dcbae358e3b0"
+     ],
+     "wargear_id": "draft-gear:998b274b2ec75002d70f6bcfe7f6cb64483b8cc42945f8f7cba92ea56a6a33b8",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured tracks",
+       "profile_id": "draft-profile:954db796bf2e38e2362a57af3de0d415f20517b35076418451b8dcbae358e3b0",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:954db796bf2e38e2362a57af3de0d415f20517b35076418451b8dcbae358e3b0"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "combi-weapon",
+     "source_ids": [
+      "40k-app:v1008:9ef141bba50e67d26d952884213308ab6a91b008cf2decabcef2250b5c771f1b"
+     ],
+     "wargear_id": "draft-gear:acd6586c76171c21fa306708dcb5e74b87e4944c546fd123770f5e38b76954eb",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "anti-keyword:infantry:4",
+         "ability_kind": "anti_keyword",
+         "condition": null,
+         "name": "anti_keyword",
+         "parameters": [
+          {
+           "name": "keyword",
+           "value": "INFANTRY"
+          },
+          {
+           "name": "threshold",
+           "value": 4
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "devastating-wounds:mortal_wounds",
+         "ability_kind": "devastating_wounds",
+         "condition": null,
+         "name": "devastating_wounds",
+         "parameters": [
+          {
+           "name": "effect",
+           "value": "mortal_wounds"
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "rapid-fire:1",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 1
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Devastating Wounds",
+        "Rapid Fire"
+       ],
+       "name": "Combi-weapon",
+       "profile_id": "draft-profile:9ef141bba50e67d26d952884213308ab6a91b008cf2decabcef2250b5c771f1b",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:9ef141bba50e67d26d952884213308ab6a91b008cf2decabcef2250b5c771f1b"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "havoc launcher",
+     "source_ids": [
+      "40k-app:v1008:fc711c683f03b3570a33c4d0e17d6fbe1998eb0d415faf375045dea710357031"
+     ],
+     "wargear_id": "draft-gear:db79797799d4997c3eb9529e2cac2ae68bce0420347e799106593adec1ac2cd1",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 0,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Blast"
+       ],
+       "name": "Havoc launcher",
+       "profile_id": "draft-profile:fc711c683f03b3570a33c4d0e17d6fbe1998eb0d415faf375045dea710357031",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:fc711c683f03b3570a33c4d0e17d6fbe1998eb0d415faf375045dea710357031"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "record": {
+   "evidence": [
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.677165354330709,
+      "body_top": 3.346456692913386,
+      "length": 1.2598425196850394,
+      "width": 1.1811023622047245
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. chaos-space-marines/units/chaos-land-raider stock dorsal",
+     "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:dorsal",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 68.0,
+      "body_top": 85.0,
+      "length": 32.0,
+      "width": 30.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.1653543307086616,
+      "body_top": 3.2283464566929134,
+      "length": 1.1023622047244095,
+      "width": 0.7086614173228347
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. chaos-space-marines/units/chaos-land-raider stock exhaust-left",
+     "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:exhaust-left",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 55.0,
+      "body_top": 82.0,
+      "length": 28.0,
+      "width": 18.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.1653543307086616,
+      "body_top": 3.2283464566929134,
+      "length": 1.1023622047244095,
+      "width": 0.7086614173228347
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. chaos-space-marines/units/chaos-land-raider stock exhaust-right",
+     "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:exhaust-right",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 55.0,
+      "body_top": 82.0,
+      "length": 28.0,
+      "width": 18.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 0.7086614173228347,
+      "body_top": 2.283464566929134,
+      "length": 1.5748031496062993,
+      "width": 0.6889763779527559
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. chaos-space-marines/units/chaos-land-raider stock housing-left",
+     "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:housing-left",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 18.0,
+      "body_top": 58.0,
+      "length": 40.0,
+      "width": 17.5
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 0.7086614173228347,
+      "body_top": 2.283464566929134,
+      "length": 1.5748031496062993,
+      "width": 0.6889763779527559
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. chaos-space-marines/units/chaos-land-raider stock housing-right",
+     "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:housing-right",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 18.0,
+      "body_top": 58.0,
+      "length": 40.0,
+      "width": 17.5
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_top": 2.677165354330709,
+      "length": 6.692913385826772,
+      "width": 2.952755905511811
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. chaos-space-marines/units/chaos-land-raider stock pivot",
+     "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:pivot",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_top": 68.0,
+      "length": 170.0,
+      "width": 75.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "height": 3.346456692913386
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. chaos-space-marines/units/chaos-land-raider stock top",
+     "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:top",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "height",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "height": 85.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    }
+   ],
+   "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:pivot",
+    "footprint_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:pivot",
+    "footprint_kind": "rectangular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:dorsal",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.8661417322834646,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "dorsal",
+      "radius_x_inches": 0.6299212598425197,
+      "radius_y_inches": 0.5905511811023623,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:exhaust-left",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": -2.677165354330709,
+      "offset_y_inches": 0.984251968503937,
+      "origin": "footprint_center_table_surface",
+      "part_id": "exhaust-left",
+      "radius_x_inches": 0.5511811023622047,
+      "radius_y_inches": 0.35433070866141736,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:exhaust-right",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": -2.677165354330709,
+      "offset_y_inches": -0.984251968503937,
+      "origin": "footprint_center_table_surface",
+      "part_id": "exhaust-right",
+      "radius_x_inches": 0.5511811023622047,
+      "radius_y_inches": 0.35433070866141736,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:housing-left",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.6299212598425197,
+      "offset_y_inches": 1.8208661417322836,
+      "origin": "footprint_center_table_surface",
+      "part_id": "housing-left",
+      "radius_x_inches": 0.7874015748031497,
+      "radius_y_inches": 0.34448818897637795,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:housing-right",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.6299212598425197,
+      "offset_y_inches": -1.8208661417322836,
+      "origin": "footprint_center_table_surface",
+      "part_id": "housing-right",
+      "radius_x_inches": 0.7874015748031497,
+      "radius_y_inches": 0.34448818897637795,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:pivot",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.0,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "pivot",
+      "radius_x_inches": 3.346456692913386,
+      "radius_y_inches": 1.4763779527559056,
+      "source_units": "millimeters"
+     }
+    ],
+    "source_units": "millimeters"
+   },
+   "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "owner-vehicle-v1:8bb1fd0c7b7baa615d5fc1037b13464a9a2d1dd67dc4b53850bca6b5ead24a57:top",
+    "height_inches": 3.346456692913386,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+   },
+   "model_geometry_id": "owner-vehicle-v2:178e68aedc8f55e234ede82af659f147841b53dc3d608b3024f4cdf3ab7df1e6",
+   "model_profile_id": "draft-model:b394d8cc2832a7d18bd2301a5f8122e88a36fa7791aa0cfbcd52bb684d9a2483",
+   "rules_footprint_policy": "use_hull",
+   "source_ids": [
+    "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f"
+   ],
+   "support_base": null,
+   "z_offset": null
+  },
+  "stock": [
+   "draft-gear:776f554141ff305eb4fe22ec342d376fe0f046b18fb3f54f139b2194daee4beb",
+   "draft-gear:776f554141ff305eb4fe22ec342d376fe0f046b18fb3f54f139b2194daee4beb",
+   "draft-gear:7c5898c72500fcfa6ebb8a77462baaa8adc2393057ac97fea642f13ac0fcb238",
+   "draft-gear:998b274b2ec75002d70f6bcfe7f6cb64483b8cc42945f8f7cba92ea56a6a33b8"
+  ]
+ },
+ "death-guard": {
+  "alternates": [
+   [
+    {
+     "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+     "option_id": "draft-option:99989affecff8f5a1bfd38279a8251164f57bb5533ea25eb2e731124c8da22a7",
+     "wargear_ids": [
+      "draft-gear:95507a8d28344ecdff701ad1eb68bdbe7f1440b40bae1fcf14d3579a42a1ae4f"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+     "option_id": "draft-option:99989affecff8f5a1bfd38279a8251164f57bb5533ea25eb2e731124c8da22a7",
+     "wargear_ids": [
+      "draft-gear:cc264eef417d40aa9a0d31fc7ce108954fad8616d1ddfc8afa6353cd28287c6a"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+     "option_id": "draft-option:4c3393167e7539106f893f9ec82ff12f474d11b342058d7c80bf137c9d0fbda3",
+     "wargear_ids": [
+      "draft-gear:8efb3d111f32905d668336bbf6fbaded522e8b90e91fbab6aebdd84a83030c72"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+     "option_id": "draft-option:4c3393167e7539106f893f9ec82ff12f474d11b342058d7c80bf137c9d0fbda3",
+     "wargear_ids": [
+      "draft-gear:8efb3d111f32905d668336bbf6fbaded522e8b90e91fbab6aebdd84a83030c72"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+     "option_id": "draft-option:99989affecff8f5a1bfd38279a8251164f57bb5533ea25eb2e731124c8da22a7",
+     "wargear_ids": [
+      "draft-gear:95507a8d28344ecdff701ad1eb68bdbe7f1440b40bae1fcf14d3579a42a1ae4f"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+     "option_id": "draft-option:4c3393167e7539106f893f9ec82ff12f474d11b342058d7c80bf137c9d0fbda3",
+     "wargear_ids": [
+      "draft-gear:8efb3d111f32905d668336bbf6fbaded522e8b90e91fbab6aebdd84a83030c72"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+     "option_id": "draft-option:99989affecff8f5a1bfd38279a8251164f57bb5533ea25eb2e731124c8da22a7",
+     "wargear_ids": [
+      "draft-gear:cc264eef417d40aa9a0d31fc7ce108954fad8616d1ddfc8afa6353cd28287c6a"
+     ]
+    }
+   ]
+  ],
+  "card": "fff8e1a1b17b7f8a969247f77f13d193b2eacb2d2ee9504639cdfc40b3d8c4a6",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:f4b744ee8272a61f3237482dc7e991f3b4586702131ba8e6537fba9f16ddc101",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "draft-sheet:40k-app:v1008:death-guard/units/chaos-land-raider",
+     "keywords": {
+      "faction_keywords": [
+       "DEATH GUARD"
+      ],
+      "keywords": [
+       "CHAOS",
+       "FRAME",
+       "LAND RAIDER",
+       "NURGLE",
+       "SMOKE",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 170.0,
+        "width_mm": 75.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 10,
+         "characteristic": "movement",
+         "final": 10,
+         "raw": 10,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 5,
+         "characteristic": "objective_control",
+         "final": 5,
+         "raw": 5,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "toughness",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 16,
+         "characteristic": "wounds",
+         "final": 16,
+         "raw": 16,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+       "name": "Chaos Land Raider",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:death-guard/units/chaos-land-raider"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Chaos Land Raider",
+     "source_ids": [
+      "40k-app:v1008:death-guard/units/chaos-land-raider"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:8efb3d111f32905d668336bbf6fbaded522e8b90e91fbab6aebdd84a83030c72"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:8efb3d111f32905d668336bbf6fbaded522e8b90e91fbab6aebdd84a83030c72"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+       "option_id": "draft-option:4c3393167e7539106f893f9ec82ff12f474d11b342058d7c80bf137c9d0fbda3",
+       "source_ids": [
+        "40k-app:v1008:068614f22293e46de616c2ee1007d9ac297869aa781202727eb7288cc5ca8793"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:0b21868d278440049272dbaccee22ff05bc36c5e619739cfe84265f94761791f"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:0b21868d278440049272dbaccee22ff05bc36c5e619739cfe84265f94761791f"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+       "option_id": "draft-option:8445a4f2f6222a56fc0d993fe18f7dd418794e216e07efa7d231573a7c9750e4",
+       "source_ids": [
+        "40k-app:v1008:3e211ac465a6fe0954a09f750e40ba8aaaee7baba5794d0bacf5e0f3dceaae8e"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:95507a8d28344ecdff701ad1eb68bdbe7f1440b40bae1fcf14d3579a42a1ae4f",
+        "draft-gear:cc264eef417d40aa9a0d31fc7ce108954fad8616d1ddfc8afa6353cd28287c6a"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:95507a8d28344ecdff701ad1eb68bdbe7f1440b40bae1fcf14d3579a42a1ae4f"
+        },
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:cc264eef417d40aa9a0d31fc7ce108954fad8616d1ddfc8afa6353cd28287c6a"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+       "option_id": "draft-option:99989affecff8f5a1bfd38279a8251164f57bb5533ea25eb2e731124c8da22a7",
+       "source_ids": [
+        "40k-app:v1008:66c986519a7efd3c51a9f8229f65c0b792fb2c5e0e1d3beb485c9f5a4a219e94"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:a2f8254de3f9342c213d27c24de59a80e88e35d0784597027fa5e1e48cdb5c77"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:a2f8254de3f9342c213d27c24de59a80e88e35d0784597027fa5e1e48cdb5c77"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+       "option_id": "draft-option:b3d0d0ccf5d40c94a1713926ac39b6e66ac534980ce6cea1a2c03015ca86ac55",
+       "source_ids": [
+        "40k-app:v1008:3e211ac465a6fe0954a09f750e40ba8aaaee7baba5794d0bacf5e0f3dceaae8e"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:0b21868d278440049272dbaccee22ff05bc36c5e619739cfe84265f94761791f"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:0b21868d278440049272dbaccee22ff05bc36c5e619739cfe84265f94761791f"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+       "option_id": "draft-option:b4fd2b275a7282657c534dd841459782942b896bf947f17aab41cab1cb20247c",
+       "source_ids": [
+        "40k-app:v1008:3e211ac465a6fe0954a09f750e40ba8aaaee7baba5794d0bacf5e0f3dceaae8e"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:39011492346fd1222bb86e9aff3390fb36d55cb129d82ccdf00e5a920e4e1e75"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:39011492346fd1222bb86e9aff3390fb36d55cb129d82ccdf00e5a920e4e1e75"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+       "option_id": "draft-option:f3c6482e425d573915ee7a0af9f98a8049bd2f7d2c156e49d44a7d0770966ff4",
+       "source_ids": [
+        "40k-app:v1008:3e211ac465a6fe0954a09f750e40ba8aaaee7baba5794d0bacf5e0f3dceaae8e"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "death-guard",
+     "faction_keywords": [
+      "DEATH GUARD"
+     ],
+     "name": "DEATH GUARD",
+     "source_ids": [
+      "40k-app:v1008:death-guard/army-rules"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "soulshatter lascannon",
+     "source_ids": [
+      "40k-app:v1008:3611a87e3abfd0bb6d2c6d192c6ae1b939b1f8a7837e82fda88140ac70c5a090"
+     ],
+     "wargear_id": "draft-gear:0b21868d278440049272dbaccee22ff05bc36c5e619739cfe84265f94761791f",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 1,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Soulshatter lascannon",
+       "profile_id": "draft-profile:3611a87e3abfd0bb6d2c6d192c6ae1b939b1f8a7837e82fda88140ac70c5a090",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:3611a87e3abfd0bb6d2c6d192c6ae1b939b1f8a7837e82fda88140ac70c5a090"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "twin heavy bolter",
+     "source_ids": [
+      "40k-app:v1008:ef0248e9c717304d2e4d506ee1aa444985d5652f3424d9882ad70f92957aa603"
+     ],
+     "wargear_id": "draft-gear:39011492346fd1222bb86e9aff3390fb36d55cb129d82ccdf00e5a920e4e1e75",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "lethal-hits",
+         "ability_kind": "lethal_hits",
+         "condition": null,
+         "name": "lethal_hits",
+         "parameters": [],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "sustained-hits:1",
+         "ability_kind": "sustained_hits",
+         "condition": null,
+         "name": "sustained_hits",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [
+        "Lethal Hits",
+        "Sustained Hits",
+        "Twin-linked"
+       ],
+       "name": "Twin heavy bolter",
+       "profile_id": "draft-profile:ef0248e9c717304d2e4d506ee1aa444985d5652f3424d9882ad70f92957aa603",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:ef0248e9c717304d2e4d506ee1aa444985d5652f3424d9882ad70f92957aa603"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "havoc launcher",
+     "source_ids": [
+      "40k-app:v1008:3b7628e06b36e2b1b2c5bfc0893b8cbdbe7bab3a6db7d6ecd1babae5fc8b7f68"
+     ],
+     "wargear_id": "draft-gear:8efb3d111f32905d668336bbf6fbaded522e8b90e91fbab6aebdd84a83030c72",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 0,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Blast"
+       ],
+       "name": "Havoc launcher",
+       "profile_id": "draft-profile:3b7628e06b36e2b1b2c5bfc0893b8cbdbe7bab3a6db7d6ecd1babae5fc8b7f68",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:3b7628e06b36e2b1b2c5bfc0893b8cbdbe7bab3a6db7d6ecd1babae5fc8b7f68"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "combi-bolter",
+     "source_ids": [
+      "40k-app:v1008:a74487b239050443fa9370e02085ddff0d5b69b2d77b53851273911ed777cf5e"
+     ],
+     "wargear_id": "draft-gear:95507a8d28344ecdff701ad1eb68bdbe7f1440b40bae1fcf14d3579a42a1ae4f",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "lethal-hits",
+         "ability_kind": "lethal_hits",
+         "condition": null,
+         "name": "lethal_hits",
+         "parameters": [],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "rapid-fire:2",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 2
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Lethal Hits",
+        "Rapid Fire"
+       ],
+       "name": "Combi-bolter",
+       "profile_id": "draft-profile:a74487b239050443fa9370e02085ddff0d5b69b2d77b53851273911ed777cf5e",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:a74487b239050443fa9370e02085ddff0d5b69b2d77b53851273911ed777cf5e"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:a6f0afc16f4552ae7ba59106ac72b38aa1b330fe0a0d5ff3e1d85fcaaac3613f"
+     ],
+     "wargear_id": "draft-gear:a2f8254de3f9342c213d27c24de59a80e88e35d0784597027fa5e1e48cdb5c77",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured tracks",
+       "profile_id": "draft-profile:a6f0afc16f4552ae7ba59106ac72b38aa1b330fe0a0d5ff3e1d85fcaaac3613f",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:a6f0afc16f4552ae7ba59106ac72b38aa1b330fe0a0d5ff3e1d85fcaaac3613f"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "combi-weapon",
+     "source_ids": [
+      "40k-app:v1008:3a0ac3646760c16b30e9b593726de6c62b1bc5da4aa82bc789b82e2a6b82bf7b"
+     ],
+     "wargear_id": "draft-gear:cc264eef417d40aa9a0d31fc7ce108954fad8616d1ddfc8afa6353cd28287c6a",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "anti-keyword:infantry:4",
+         "ability_kind": "anti_keyword",
+         "condition": null,
+         "name": "anti_keyword",
+         "parameters": [
+          {
+           "name": "keyword",
+           "value": "INFANTRY"
+          },
+          {
+           "name": "threshold",
+           "value": 4
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "devastating-wounds:mortal_wounds",
+         "ability_kind": "devastating_wounds",
+         "condition": null,
+         "name": "devastating_wounds",
+         "parameters": [
+          {
+           "name": "effect",
+           "value": "mortal_wounds"
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "rapid-fire:1",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 1
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Devastating Wounds",
+        "Rapid Fire"
+       ],
+       "name": "Combi-weapon",
+       "profile_id": "draft-profile:3a0ac3646760c16b30e9b593726de6c62b1bc5da4aa82bc789b82e2a6b82bf7b",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:3a0ac3646760c16b30e9b593726de6c62b1bc5da4aa82bc789b82e2a6b82bf7b"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "record": {
+   "evidence": [
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.677165354330709,
+      "body_top": 3.346456692913386,
+      "length": 1.2598425196850394,
+      "width": 1.1811023622047245
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. death-guard/units/chaos-land-raider stock dorsal",
+     "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:dorsal",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 68.0,
+      "body_top": 85.0,
+      "length": 32.0,
+      "width": 30.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.1653543307086616,
+      "body_top": 3.2283464566929134,
+      "length": 1.1023622047244095,
+      "width": 0.7086614173228347
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. death-guard/units/chaos-land-raider stock exhaust-left",
+     "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:exhaust-left",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 55.0,
+      "body_top": 82.0,
+      "length": 28.0,
+      "width": 18.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.1653543307086616,
+      "body_top": 3.2283464566929134,
+      "length": 1.1023622047244095,
+      "width": 0.7086614173228347
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. death-guard/units/chaos-land-raider stock exhaust-right",
+     "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:exhaust-right",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 55.0,
+      "body_top": 82.0,
+      "length": 28.0,
+      "width": 18.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 0.7086614173228347,
+      "body_top": 2.283464566929134,
+      "length": 1.5748031496062993,
+      "width": 0.6889763779527559
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. death-guard/units/chaos-land-raider stock housing-left",
+     "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:housing-left",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 18.0,
+      "body_top": 58.0,
+      "length": 40.0,
+      "width": 17.5
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 0.7086614173228347,
+      "body_top": 2.283464566929134,
+      "length": 1.5748031496062993,
+      "width": 0.6889763779527559
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. death-guard/units/chaos-land-raider stock housing-right",
+     "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:housing-right",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 18.0,
+      "body_top": 58.0,
+      "length": 40.0,
+      "width": 17.5
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_top": 2.677165354330709,
+      "length": 6.692913385826772,
+      "width": 2.952755905511811
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. death-guard/units/chaos-land-raider stock pivot",
+     "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:pivot",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_top": 68.0,
+      "length": 170.0,
+      "width": 75.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "height": 3.346456692913386
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. death-guard/units/chaos-land-raider stock top",
+     "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:top",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "height",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "height": 85.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    }
+   ],
+   "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:pivot",
+    "footprint_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:pivot",
+    "footprint_kind": "rectangular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:dorsal",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.8661417322834646,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "dorsal",
+      "radius_x_inches": 0.6299212598425197,
+      "radius_y_inches": 0.5905511811023623,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:exhaust-left",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": -2.677165354330709,
+      "offset_y_inches": 0.984251968503937,
+      "origin": "footprint_center_table_surface",
+      "part_id": "exhaust-left",
+      "radius_x_inches": 0.5511811023622047,
+      "radius_y_inches": 0.35433070866141736,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:exhaust-right",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": -2.677165354330709,
+      "offset_y_inches": -0.984251968503937,
+      "origin": "footprint_center_table_surface",
+      "part_id": "exhaust-right",
+      "radius_x_inches": 0.5511811023622047,
+      "radius_y_inches": 0.35433070866141736,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:housing-left",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.6299212598425197,
+      "offset_y_inches": 1.8208661417322836,
+      "origin": "footprint_center_table_surface",
+      "part_id": "housing-left",
+      "radius_x_inches": 0.7874015748031497,
+      "radius_y_inches": 0.34448818897637795,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:housing-right",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.6299212598425197,
+      "offset_y_inches": -1.8208661417322836,
+      "origin": "footprint_center_table_surface",
+      "part_id": "housing-right",
+      "radius_x_inches": 0.7874015748031497,
+      "radius_y_inches": 0.34448818897637795,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:pivot",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.0,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "pivot",
+      "radius_x_inches": 3.346456692913386,
+      "radius_y_inches": 1.4763779527559056,
+      "source_units": "millimeters"
+     }
+    ],
+    "source_units": "millimeters"
+   },
+   "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "owner-vehicle-v1:dcd0e77f758416bbd6bd21a3a5c9072aea72216c22e679cca73a51e42fcc5625:top",
+    "height_inches": 3.346456692913386,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+   },
+   "model_geometry_id": "owner-vehicle-v2:4e49b57da0883a3f1dae543eb5bb0d446e99ac59bf4147f703c52621617e61d9",
+   "model_profile_id": "draft-model:9754b335e42df0e2dd57716045f7694ea38cfa4585caa354a3cb2af61eeaedbe",
+   "rules_footprint_policy": "use_hull",
+   "source_ids": [
+    "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f"
+   ],
+   "support_base": null,
+   "z_offset": null
+  },
+  "stock": [
+   "draft-gear:0b21868d278440049272dbaccee22ff05bc36c5e619739cfe84265f94761791f",
+   "draft-gear:0b21868d278440049272dbaccee22ff05bc36c5e619739cfe84265f94761791f",
+   "draft-gear:39011492346fd1222bb86e9aff3390fb36d55cb129d82ccdf00e5a920e4e1e75",
+   "draft-gear:a2f8254de3f9342c213d27c24de59a80e88e35d0784597027fa5e1e48cdb5c77"
+  ]
+ },
+ "emperors-children": {
+  "alternates": [
+   [
+    {
+     "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+     "option_id": "draft-option:df910c71563db79bb0d36a1c198063afd6b565259da416d279aab07b2d81b1d2",
+     "wargear_ids": [
+      "draft-gear:ea3adc280073579903d64cbaf1065a7b1996f6ee00c084c3637aecf4a01becfb"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+     "option_id": "draft-option:aabf9ec94323295e891706fb3ada35134ab44ef6603e7dbfef082c885e4abcae",
+     "wargear_ids": [
+      "draft-gear:a06481c47f43130558f9fbefbe46b7a014bc2490862c64348c10f9262fced1c7"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+     "option_id": "draft-option:aabf9ec94323295e891706fb3ada35134ab44ef6603e7dbfef082c885e4abcae",
+     "wargear_ids": [
+      "draft-gear:a06481c47f43130558f9fbefbe46b7a014bc2490862c64348c10f9262fced1c7"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+     "option_id": "draft-option:df910c71563db79bb0d36a1c198063afd6b565259da416d279aab07b2d81b1d2",
+     "wargear_ids": [
+      "draft-gear:ea3adc280073579903d64cbaf1065a7b1996f6ee00c084c3637aecf4a01becfb"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+     "option_id": "draft-option:aabf9ec94323295e891706fb3ada35134ab44ef6603e7dbfef082c885e4abcae",
+     "wargear_ids": [
+      "draft-gear:e7a4ffebd126f7edab9919c39390738f1ad5d458e6889d5c2414e06dfa6d990a"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+     "option_id": "draft-option:aabf9ec94323295e891706fb3ada35134ab44ef6603e7dbfef082c885e4abcae",
+     "wargear_ids": [
+      "draft-gear:e7a4ffebd126f7edab9919c39390738f1ad5d458e6889d5c2414e06dfa6d990a"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+     "option_id": "draft-option:df910c71563db79bb0d36a1c198063afd6b565259da416d279aab07b2d81b1d2",
+     "wargear_ids": [
+      "draft-gear:ea3adc280073579903d64cbaf1065a7b1996f6ee00c084c3637aecf4a01becfb"
+     ]
+    }
+   ]
+  ],
+  "card": "c18a03c7912a87a0b4f48edb51f048d54a0ff58ffc7f0e02a771f301a9489560",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:d152340b418a508757a775e4bc31b7399647ee0250f35396b7f48aae0f924a0b",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "draft-sheet:40k-app:v1008:emperors-children/units/chaos-land-raider",
+     "keywords": {
+      "faction_keywords": [
+       "EMPEROR'S CHILDREN"
+      ],
+      "keywords": [
+       "CHAOS",
+       "FRAME",
+       "LAND RAIDER",
+       "SLAANESH",
+       "SMOKE",
+       "TRANSPORT",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 170.0,
+        "width_mm": 75.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 10,
+         "characteristic": "movement",
+         "final": 10,
+         "raw": 10,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 5,
+         "characteristic": "objective_control",
+         "final": 5,
+         "raw": 5,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "toughness",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 16,
+         "characteristic": "wounds",
+         "final": 16,
+         "raw": 16,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+       "name": "Chaos Land Raider",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:emperors-children/units/chaos-land-raider"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Chaos Land Raider",
+     "source_ids": [
+      "40k-app:v1008:emperors-children/units/chaos-land-raider"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:eb7d98e493791441897e3cf6c4c53b5ba73ec00020302f50e9f0a1f8169bb8a7"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:eb7d98e493791441897e3cf6c4c53b5ba73ec00020302f50e9f0a1f8169bb8a7"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+       "option_id": "draft-option:01adeca989a945cf8697110a660252b326fbf4c8e1067b14bc354955584201b9",
+       "source_ids": [
+        "40k-app:v1008:b0cb0caf1a369dc4f2d0090a61dc549feb341080a2d1c74afa5bc8653be6c77c"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:3f6de307b360ce1006999f7021542268a924764981ef94e2bd863c5e3e997562"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:3f6de307b360ce1006999f7021542268a924764981ef94e2bd863c5e3e997562"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+       "option_id": "draft-option:0adc4b227156deb089b40dc422677d6a6a0e82fbe67f3c78be7f642e11d71b91",
+       "source_ids": [
+        "40k-app:v1008:b0cb0caf1a369dc4f2d0090a61dc549feb341080a2d1c74afa5bc8653be6c77c"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:3f6de307b360ce1006999f7021542268a924764981ef94e2bd863c5e3e997562"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:3f6de307b360ce1006999f7021542268a924764981ef94e2bd863c5e3e997562"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+       "option_id": "draft-option:0be1a9fcf5bcda315e50dbb0eb037fedff8131a90573a2392385e959cb761a48",
+       "source_ids": [
+        "40k-app:v1008:b0cb0caf1a369dc4f2d0090a61dc549feb341080a2d1c74afa5bc8653be6c77c"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:7d1b2a5ef99a2ce52dd3f67129a1c85bc939f7036e87599623ce64211d53fa18"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:7d1b2a5ef99a2ce52dd3f67129a1c85bc939f7036e87599623ce64211d53fa18"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+       "option_id": "draft-option:27d9c8a874e0493425b670822cd2b92d83120f438f378e6acbf9a47c6c8bbfa4",
+       "source_ids": [
+        "40k-app:v1008:b0cb0caf1a369dc4f2d0090a61dc549feb341080a2d1c74afa5bc8653be6c77c"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:a06481c47f43130558f9fbefbe46b7a014bc2490862c64348c10f9262fced1c7",
+        "draft-gear:e7a4ffebd126f7edab9919c39390738f1ad5d458e6889d5c2414e06dfa6d990a"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:a06481c47f43130558f9fbefbe46b7a014bc2490862c64348c10f9262fced1c7"
+        },
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:e7a4ffebd126f7edab9919c39390738f1ad5d458e6889d5c2414e06dfa6d990a"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+       "option_id": "draft-option:aabf9ec94323295e891706fb3ada35134ab44ef6603e7dbfef082c885e4abcae",
+       "source_ids": [
+        "40k-app:v1008:66c986519a7efd3c51a9f8229f65c0b792fb2c5e0e1d3beb485c9f5a4a219e94"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:ea3adc280073579903d64cbaf1065a7b1996f6ee00c084c3637aecf4a01becfb"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:ea3adc280073579903d64cbaf1065a7b1996f6ee00c084c3637aecf4a01becfb"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+       "option_id": "draft-option:df910c71563db79bb0d36a1c198063afd6b565259da416d279aab07b2d81b1d2",
+       "source_ids": [
+        "40k-app:v1008:068614f22293e46de616c2ee1007d9ac297869aa781202727eb7288cc5ca8793"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "emperors-children",
+     "faction_keywords": [
+      "EMPEROR'S CHILDREN"
+     ],
+     "name": "EMPEROR\u2019S CHILDREN",
+     "source_ids": [
+      "40k-app:v1008:emperors-children/army-rules"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "soulshatter lascannon",
+     "source_ids": [
+      "40k-app:v1008:9b693e5729d1b5e3bac7253b93df66b67f4aef1fbdd0ec7b709aefd258982c76"
+     ],
+     "wargear_id": "draft-gear:3f6de307b360ce1006999f7021542268a924764981ef94e2bd863c5e3e997562",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 1,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Soulshatter lascannon",
+       "profile_id": "draft-profile:9b693e5729d1b5e3bac7253b93df66b67f4aef1fbdd0ec7b709aefd258982c76",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:9b693e5729d1b5e3bac7253b93df66b67f4aef1fbdd0ec7b709aefd258982c76"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "twin heavy bolter",
+     "source_ids": [
+      "40k-app:v1008:7b66988d81632a4ef81e6e0ecb6c3d958500435bf4a819d8bedecee36087f394"
+     ],
+     "wargear_id": "draft-gear:7d1b2a5ef99a2ce52dd3f67129a1c85bc939f7036e87599623ce64211d53fa18",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "sustained-hits:1",
+         "ability_kind": "sustained_hits",
+         "condition": null,
+         "name": "sustained_hits",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [
+        "Sustained Hits",
+        "Twin-linked"
+       ],
+       "name": "Twin heavy bolter",
+       "profile_id": "draft-profile:7b66988d81632a4ef81e6e0ecb6c3d958500435bf4a819d8bedecee36087f394",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:7b66988d81632a4ef81e6e0ecb6c3d958500435bf4a819d8bedecee36087f394"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "combi-weapon",
+     "source_ids": [
+      "40k-app:v1008:8b3ff05b85a0e9db780f78b801d055829caa9aea0d6d8c2ee3c77be088f82ba7"
+     ],
+     "wargear_id": "draft-gear:a06481c47f43130558f9fbefbe46b7a014bc2490862c64348c10f9262fced1c7",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "anti-keyword:infantry:4",
+         "ability_kind": "anti_keyword",
+         "condition": null,
+         "name": "anti_keyword",
+         "parameters": [
+          {
+           "name": "keyword",
+           "value": "INFANTRY"
+          },
+          {
+           "name": "threshold",
+           "value": 4
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "devastating-wounds:mortal_wounds",
+         "ability_kind": "devastating_wounds",
+         "condition": null,
+         "name": "devastating_wounds",
+         "parameters": [
+          {
+           "name": "effect",
+           "value": "mortal_wounds"
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "rapid-fire:1",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 1
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Devastating Wounds",
+        "Rapid Fire"
+       ],
+       "name": "Combi-weapon",
+       "profile_id": "draft-profile:8b3ff05b85a0e9db780f78b801d055829caa9aea0d6d8c2ee3c77be088f82ba7",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:8b3ff05b85a0e9db780f78b801d055829caa9aea0d6d8c2ee3c77be088f82ba7"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "combi-bolter",
+     "source_ids": [
+      "40k-app:v1008:b6834c8b8ee359f1ca45343343951d60e9c4334e33043d439d6c6f5ecabfbfe9"
+     ],
+     "wargear_id": "draft-gear:e7a4ffebd126f7edab9919c39390738f1ad5d458e6889d5c2414e06dfa6d990a",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "rapid-fire:2",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 2
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -1,
+        "characteristic": "armor_penetration",
+        "final": -1,
+        "raw": -1,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Rapid Fire"
+       ],
+       "name": "Combi-bolter",
+       "profile_id": "draft-profile:b6834c8b8ee359f1ca45343343951d60e9c4334e33043d439d6c6f5ecabfbfe9",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:b6834c8b8ee359f1ca45343343951d60e9c4334e33043d439d6c6f5ecabfbfe9"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "havoc launcher",
+     "source_ids": [
+      "40k-app:v1008:417c33a47eac5f608213124dfe6ecb791a6f4beaffceb09fae052353f3c040bb"
+     ],
+     "wargear_id": "draft-gear:ea3adc280073579903d64cbaf1065a7b1996f6ee00c084c3637aecf4a01becfb",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 0,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Blast"
+       ],
+       "name": "Havoc launcher",
+       "profile_id": "draft-profile:417c33a47eac5f608213124dfe6ecb791a6f4beaffceb09fae052353f3c040bb",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:417c33a47eac5f608213124dfe6ecb791a6f4beaffceb09fae052353f3c040bb"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:c8aa0b2478eac0c653c1d49dcd842d650d4a0a1fed114389bee1435e77049d6a"
+     ],
+     "wargear_id": "draft-gear:eb7d98e493791441897e3cf6c4c53b5ba73ec00020302f50e9f0a1f8169bb8a7",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured tracks",
+       "profile_id": "draft-profile:c8aa0b2478eac0c653c1d49dcd842d650d4a0a1fed114389bee1435e77049d6a",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:c8aa0b2478eac0c653c1d49dcd842d650d4a0a1fed114389bee1435e77049d6a"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "record": {
+   "evidence": [
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.677165354330709,
+      "body_top": 3.346456692913386,
+      "length": 1.2598425196850394,
+      "width": 1.1811023622047245
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. emperors-children/units/chaos-land-raider stock dorsal",
+     "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:dorsal",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 68.0,
+      "body_top": 85.0,
+      "length": 32.0,
+      "width": 30.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.1653543307086616,
+      "body_top": 3.2283464566929134,
+      "length": 1.1023622047244095,
+      "width": 0.7086614173228347
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. emperors-children/units/chaos-land-raider stock exhaust-left",
+     "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:exhaust-left",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 55.0,
+      "body_top": 82.0,
+      "length": 28.0,
+      "width": 18.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.1653543307086616,
+      "body_top": 3.2283464566929134,
+      "length": 1.1023622047244095,
+      "width": 0.7086614173228347
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. emperors-children/units/chaos-land-raider stock exhaust-right",
+     "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:exhaust-right",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 55.0,
+      "body_top": 82.0,
+      "length": 28.0,
+      "width": 18.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 0.7086614173228347,
+      "body_top": 2.283464566929134,
+      "length": 1.5748031496062993,
+      "width": 0.6889763779527559
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. emperors-children/units/chaos-land-raider stock housing-left",
+     "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:housing-left",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 18.0,
+      "body_top": 58.0,
+      "length": 40.0,
+      "width": 17.5
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 0.7086614173228347,
+      "body_top": 2.283464566929134,
+      "length": 1.5748031496062993,
+      "width": 0.6889763779527559
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. emperors-children/units/chaos-land-raider stock housing-right",
+     "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:housing-right",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 18.0,
+      "body_top": 58.0,
+      "length": 40.0,
+      "width": 17.5
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_top": 2.677165354330709,
+      "length": 6.692913385826772,
+      "width": 2.952755905511811
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. emperors-children/units/chaos-land-raider stock pivot",
+     "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:pivot",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_top": 68.0,
+      "length": 170.0,
+      "width": 75.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "height": 3.346456692913386
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. emperors-children/units/chaos-land-raider stock top",
+     "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:top",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "height",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "height": 85.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    }
+   ],
+   "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:pivot",
+    "footprint_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:pivot",
+    "footprint_kind": "rectangular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:dorsal",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.8661417322834646,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "dorsal",
+      "radius_x_inches": 0.6299212598425197,
+      "radius_y_inches": 0.5905511811023623,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:exhaust-left",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": -2.677165354330709,
+      "offset_y_inches": 0.984251968503937,
+      "origin": "footprint_center_table_surface",
+      "part_id": "exhaust-left",
+      "radius_x_inches": 0.5511811023622047,
+      "radius_y_inches": 0.35433070866141736,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:exhaust-right",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": -2.677165354330709,
+      "offset_y_inches": -0.984251968503937,
+      "origin": "footprint_center_table_surface",
+      "part_id": "exhaust-right",
+      "radius_x_inches": 0.5511811023622047,
+      "radius_y_inches": 0.35433070866141736,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:housing-left",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.6299212598425197,
+      "offset_y_inches": 1.8208661417322836,
+      "origin": "footprint_center_table_surface",
+      "part_id": "housing-left",
+      "radius_x_inches": 0.7874015748031497,
+      "radius_y_inches": 0.34448818897637795,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:housing-right",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.6299212598425197,
+      "offset_y_inches": -1.8208661417322836,
+      "origin": "footprint_center_table_surface",
+      "part_id": "housing-right",
+      "radius_x_inches": 0.7874015748031497,
+      "radius_y_inches": 0.34448818897637795,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:pivot",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.0,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "pivot",
+      "radius_x_inches": 3.346456692913386,
+      "radius_y_inches": 1.4763779527559056,
+      "source_units": "millimeters"
+     }
+    ],
+    "source_units": "millimeters"
+   },
+   "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "owner-vehicle-v1:fb208583df5c68475d91810ad7c9848b6c926baf9af325efcc68b95dcc1c146d:top",
+    "height_inches": 3.346456692913386,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+   },
+   "model_geometry_id": "owner-vehicle-v2:11dd807787e754f3cbf5c52ed3e898ef068c891cb2777c58cf03611de0387825",
+   "model_profile_id": "draft-model:0e53b6e2f2405297855e4658a64df39e84225598da988076264f80395dfc401f",
+   "rules_footprint_policy": "use_hull",
+   "source_ids": [
+    "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f"
+   ],
+   "support_base": null,
+   "z_offset": null
+  },
+  "stock": [
+   "draft-gear:3f6de307b360ce1006999f7021542268a924764981ef94e2bd863c5e3e997562",
+   "draft-gear:3f6de307b360ce1006999f7021542268a924764981ef94e2bd863c5e3e997562",
+   "draft-gear:7d1b2a5ef99a2ce52dd3f67129a1c85bc939f7036e87599623ce64211d53fa18",
+   "draft-gear:eb7d98e493791441897e3cf6c4c53b5ba73ec00020302f50e9f0a1f8169bb8a7"
+  ]
+ },
+ "thousand-sons": {
+  "alternates": [
+   [
+    {
+     "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+     "option_id": "draft-option:fe648f3cc2ccaa9e26c756d597cd0a2ff69438642d22f7643cc1287dcd9659b5",
+     "wargear_ids": [
+      "draft-gear:0cef1ac86f92c43edb41d6c18d81150150aaef20cc1c52d0c50fb77211261195"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+     "option_id": "draft-option:fe648f3cc2ccaa9e26c756d597cd0a2ff69438642d22f7643cc1287dcd9659b5",
+     "wargear_ids": [
+      "draft-gear:1aa8aa8d26302c4a33c9113ba04439f897c031ff7b7c25ffed0291a5e60d6346"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+     "option_id": "draft-option:204d77ecde575b4357b1cf50c2012018e100ebee521eefb12ebbc6cbdd65cbbf",
+     "wargear_ids": [
+      "draft-gear:f04ab7a52912c0fc5e980cb6b676859c1a778dd7dfd5117dfd8ba609c14ea916"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+     "option_id": "draft-option:204d77ecde575b4357b1cf50c2012018e100ebee521eefb12ebbc6cbdd65cbbf",
+     "wargear_ids": [
+      "draft-gear:f04ab7a52912c0fc5e980cb6b676859c1a778dd7dfd5117dfd8ba609c14ea916"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+     "option_id": "draft-option:fe648f3cc2ccaa9e26c756d597cd0a2ff69438642d22f7643cc1287dcd9659b5",
+     "wargear_ids": [
+      "draft-gear:0cef1ac86f92c43edb41d6c18d81150150aaef20cc1c52d0c50fb77211261195"
+     ]
+    }
+   ],
+   [
+    {
+     "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+     "option_id": "draft-option:204d77ecde575b4357b1cf50c2012018e100ebee521eefb12ebbc6cbdd65cbbf",
+     "wargear_ids": [
+      "draft-gear:f04ab7a52912c0fc5e980cb6b676859c1a778dd7dfd5117dfd8ba609c14ea916"
+     ]
+    },
+    {
+     "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+     "option_id": "draft-option:fe648f3cc2ccaa9e26c756d597cd0a2ff69438642d22f7643cc1287dcd9659b5",
+     "wargear_ids": [
+      "draft-gear:1aa8aa8d26302c4a33c9113ba04439f897c031ff7b7c25ffed0291a5e60d6346"
+     ]
+    }
+   ]
+  ],
+  "card": "cec3c6d65746809cddf151c4ebd4fbe902c203afc55f62e7923b32050c22ce9d",
+  "catalog": {
+   "army_rules": [],
+   "catalog_id": "stock:df0f24fb5ce9a85380927626d469c1628e636d8b271e34b6e6e5d1b39cb8961a",
+   "datasheets": [
+    {
+     "abilities": [],
+     "attachment_eligibilities": [],
+     "composition": [
+      {
+       "max_models": 1,
+       "min_models": 1,
+       "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61"
+      }
+     ],
+     "content_scope": "matched_play",
+     "damaged_effects": [],
+     "datasheet_id": "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-land-raider",
+     "keywords": {
+      "faction_keywords": [
+       "THOUSAND SONS"
+      ],
+      "keywords": [
+       "CHAOS",
+       "FRAME",
+       "LAND RAIDER",
+       "SMOKE",
+       "TRANSPORT",
+       "TZEENTCH",
+       "VEHICLE"
+      ]
+     },
+     "model_profiles": [
+      {
+       "base_size": {
+        "diameter_mm": null,
+        "kind": "rectangular",
+        "length_mm": 170.0,
+        "width_mm": 75.0
+       },
+       "characteristics": [
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "ballistic_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "invulnerable_save",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 6,
+         "characteristic": "leadership",
+         "final": 6,
+         "raw": 6,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 10,
+         "characteristic": "movement",
+         "final": 10,
+         "raw": 10,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 5,
+         "characteristic": "objective_control",
+         "final": 5,
+         "raw": 5,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 2,
+         "characteristic": "save",
+         "final": 2,
+         "raw": 2,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 12,
+         "characteristic": "toughness",
+         "final": 12,
+         "raw": 12,
+         "value_kind": "numeric"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 0,
+         "characteristic": "weapon_skill",
+         "final": 0,
+         "raw": 0,
+         "value_kind": "source_dash"
+        },
+        {
+         "applied_modifier_ids": [],
+         "base": 16,
+         "characteristic": "wounds",
+         "final": 16,
+         "raw": 16,
+         "value_kind": "numeric"
+        }
+       ],
+       "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+       "name": "Chaos Land Raider",
+       "requires_geometry_record": true,
+       "source_ids": [
+        "40k-app:v1008:thousand-sons/units/chaos-land-raider"
+       ]
+      }
+     ],
+     "mustering_options": [],
+     "name": "Chaos Land Raider",
+     "source_ids": [
+      "40k-app:v1008:thousand-sons/units/chaos-land-raider"
+     ],
+     "wargear_options": [
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:bf8dc8d01b16a19cab741984d4aa6c105fde8cd5239555fee900417f2446e4cc"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:bf8dc8d01b16a19cab741984d4aa6c105fde8cd5239555fee900417f2446e4cc"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+       "option_id": "draft-option:02860d589aa060ee8c57ffe37ef334f538694fb0c96c1890bb7c06a4575fcf3d",
+       "source_ids": [
+        "40k-app:v1008:e80115cbecb0ab5d3c59fe32ae3c6e39351007ea7f2be3657db39cab118a1ea9"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:bf8dc8d01b16a19cab741984d4aa6c105fde8cd5239555fee900417f2446e4cc"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:bf8dc8d01b16a19cab741984d4aa6c105fde8cd5239555fee900417f2446e4cc"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+       "option_id": "draft-option:100790a71003ab50e0fcdcc409ccfe56e0abe0bb88516989a2980fbe86024d87",
+       "source_ids": [
+        "40k-app:v1008:e80115cbecb0ab5d3c59fe32ae3c6e39351007ea7f2be3657db39cab118a1ea9"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:f04ab7a52912c0fc5e980cb6b676859c1a778dd7dfd5117dfd8ba609c14ea916"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:f04ab7a52912c0fc5e980cb6b676859c1a778dd7dfd5117dfd8ba609c14ea916"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+       "option_id": "draft-option:204d77ecde575b4357b1cf50c2012018e100ebee521eefb12ebbc6cbdd65cbbf",
+       "source_ids": [
+        "40k-app:v1008:068614f22293e46de616c2ee1007d9ac297869aa781202727eb7288cc5ca8793"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:8b1b95ba80be7a3146ec4b946cd0324e8d318545c44babdb27fdce2064a324a2"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:8b1b95ba80be7a3146ec4b946cd0324e8d318545c44babdb27fdce2064a324a2"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+       "option_id": "draft-option:3fb3c3fbeede4d999822628e96baee0d4026d21c918f45f4f231c182bd9ba51b",
+       "source_ids": [
+        "40k-app:v1008:e80115cbecb0ab5d3c59fe32ae3c6e39351007ea7f2be3657db39cab118a1ea9"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:d8a80205becd4903f630fc9eb492e5b598fa6a8559c0271f91335949891e37c3"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [
+        "draft-gear:d8a80205becd4903f630fc9eb492e5b598fa6a8559c0271f91335949891e37c3"
+       ],
+       "effects": [],
+       "max_selections": 1,
+       "min_selections": 1,
+       "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+       "option_id": "draft-option:c16d36b650f9fb5cec086897d73feb5e1de9a49fb9581bee255e0458a09c4549",
+       "source_ids": [
+        "40k-app:v1008:e80115cbecb0ab5d3c59fe32ae3c6e39351007ea7f2be3657db39cab118a1ea9"
+       ]
+      },
+      {
+       "allowed_wargear_ids": [
+        "draft-gear:0cef1ac86f92c43edb41d6c18d81150150aaef20cc1c52d0c50fb77211261195",
+        "draft-gear:1aa8aa8d26302c4a33c9113ba04439f897c031ff7b7c25ffed0291a5e60d6346"
+       ],
+       "conditions": [],
+       "default_wargear_ids": [],
+       "effects": [
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:0cef1ac86f92c43edb41d6c18d81150150aaef20cc1c52d0c50fb77211261195"
+        },
+        {
+         "kind": "add_wargear_if_selected",
+         "model_count": 1,
+         "wargear_count": 1,
+         "wargear_id": "draft-gear:1aa8aa8d26302c4a33c9113ba04439f897c031ff7b7c25ffed0291a5e60d6346"
+        }
+       ],
+       "max_selections": 1,
+       "min_selections": 0,
+       "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+       "option_id": "draft-option:fe648f3cc2ccaa9e26c756d597cd0a2ff69438642d22f7643cc1287dcd9659b5",
+       "source_ids": [
+        "40k-app:v1008:204bafed1af21bbbd153837d744879a328d40d70af4c37915139443cfa6f9197"
+       ]
+      }
+     ]
+    }
+   ],
+   "detachments": [],
+   "enhancements": [],
+   "factions": [
+    {
+     "army_rule_ids": [],
+     "content_scope": "matched_play",
+     "faction_id": "thousand-sons",
+     "faction_keywords": [
+      "THOUSAND SONS"
+     ],
+     "name": "THOUSAND SONS",
+     "source_ids": [
+      "40k-app:v1008:thousand-sons/army-rules"
+     ]
+    }
+   ],
+   "ruleset_id": {
+    "edition": "11e",
+    "game": "warhammer_40000",
+    "version": "core-v2-phase14a-ca2026-27"
+   },
+   "source_ids": [],
+   "source_package_id": "private-v1008",
+   "stratagems": [],
+   "wargear": [
+    {
+     "name": "inferno combi-weapon",
+     "source_ids": [
+      "40k-app:v1008:307d9489ffb27e8867acadbcd951bdf2c7ec0276d59e134d54acef444584387b"
+     ],
+     "wargear_id": "draft-gear:0cef1ac86f92c43edb41d6c18d81150150aaef20cc1c52d0c50fb77211261195",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "anti-keyword:infantry:4",
+         "ability_kind": "anti_keyword",
+         "condition": null,
+         "name": "anti_keyword",
+         "parameters": [
+          {
+           "name": "keyword",
+           "value": "INFANTRY"
+          },
+          {
+           "name": "threshold",
+           "value": 4
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "devastating-wounds:mortal_wounds",
+         "ability_kind": "devastating_wounds",
+         "condition": null,
+         "name": "devastating_wounds",
+         "parameters": [
+          {
+           "name": "effect",
+           "value": "mortal_wounds"
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        },
+        {
+         "ability_id": "rapid-fire:1",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -2,
+        "characteristic": "armor_penetration",
+        "final": -2,
+        "raw": -2,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 1
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Devastating Wounds",
+        "Rapid Fire"
+       ],
+       "name": "Inferno combi-weapon",
+       "profile_id": "draft-profile:307d9489ffb27e8867acadbcd951bdf2c7ec0276d59e134d54acef444584387b",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "ballistic_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:307d9489ffb27e8867acadbcd951bdf2c7ec0276d59e134d54acef444584387b"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "inferno combi-bolter",
+     "source_ids": [
+      "40k-app:v1008:0a395128b1565dec5ea23023e04067a7117230660de0a30b38ccb799c9ad0c63"
+     ],
+     "wargear_id": "draft-gear:1aa8aa8d26302c4a33c9113ba04439f897c031ff7b7c25ffed0291a5e60d6346",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "rapid-fire:2",
+         "ability_kind": "rapid_fire",
+         "condition": null,
+         "name": "rapid_fire",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 2
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -2,
+        "characteristic": "armor_penetration",
+        "final": -2,
+        "raw": -2,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Rapid Fire"
+       ],
+       "name": "Inferno combi-bolter",
+       "profile_id": "draft-profile:0a395128b1565dec5ea23023e04067a7117230660de0a30b38ccb799c9ad0c63",
+       "range_profile": {
+        "distance_inches": 24,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:0a395128b1565dec5ea23023e04067a7117230660de0a30b38ccb799c9ad0c63"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "armoured tracks",
+     "source_ids": [
+      "40k-app:v1008:42edbb5cb3cced98a4a2eb481e60c7a2e4a732b6c47d5873cefebe292a0f141e"
+     ],
+     "wargear_id": "draft-gear:8b1b95ba80be7a3146ec4b946cd0324e8d318545c44babdb27fdce2064a324a2",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 6
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [],
+       "name": "Armoured tracks",
+       "profile_id": "draft-profile:42edbb5cb3cced98a4a2eb481e60c7a2e4a732b6c47d5873cefebe292a0f141e",
+       "range_profile": {
+        "distance_inches": null,
+        "kind": "melee"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 4,
+        "characteristic": "weapon_skill",
+        "final": 4,
+        "raw": 4,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:42edbb5cb3cced98a4a2eb481e60c7a2e4a732b6c47d5873cefebe292a0f141e"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 8,
+        "characteristic": "strength",
+        "final": 8,
+        "raw": 8,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "soulshatter lascannon",
+     "source_ids": [
+      "40k-app:v1008:9b1388c756a14d37e8a944515a8bee3cabcfd46963e8b1d595282b1837b2827b"
+     ],
+     "wargear_id": "draft-gear:bf8dc8d01b16a19cab741984d4aa6c105fde8cd5239555fee900417f2446e4cc",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -3,
+        "characteristic": "armor_penetration",
+        "final": -3,
+        "raw": -3,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 2
+       },
+       "damage_profile": {
+        "dice_expression": {
+         "modifier": 1,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_damage": null
+       },
+       "keywords": [],
+       "name": "Soulshatter lascannon",
+       "profile_id": "draft-profile:9b1388c756a14d37e8a944515a8bee3cabcfd46963e8b1d595282b1837b2827b",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:9b1388c756a14d37e8a944515a8bee3cabcfd46963e8b1d595282b1837b2827b"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 12,
+        "characteristic": "strength",
+        "final": 12,
+        "raw": 12,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "twin inferno heavy bolter",
+     "source_ids": [
+      "40k-app:v1008:6a20fb2c20eccf5c9fc0c6473ffffe849e2f5964adb5b4442956515510238f7b"
+     ],
+     "wargear_id": "draft-gear:d8a80205becd4903f630fc9eb492e5b598fa6a8559c0271f91335949891e37c3",
+     "weapon_profiles": [
+      {
+       "abilities": [
+        {
+         "ability_id": "sustained-hits:1",
+         "ability_kind": "sustained_hits",
+         "condition": null,
+         "name": "sustained_hits",
+         "parameters": [
+          {
+           "name": "value",
+           "value": 1
+          }
+         ],
+         "target_keywords": [],
+         "timing": "attack_sequence"
+        }
+       ],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": -2,
+        "characteristic": "armor_penetration",
+        "final": -2,
+        "raw": -2,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": null,
+        "fixed_attacks": 3
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 2
+       },
+       "keywords": [
+        "Sustained Hits",
+        "Twin-linked"
+       ],
+       "name": "Twin inferno heavy bolter",
+       "profile_id": "draft-profile:6a20fb2c20eccf5c9fc0c6473ffffe849e2f5964adb5b4442956515510238f7b",
+       "range_profile": {
+        "distance_inches": 36,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:6a20fb2c20eccf5c9fc0c6473ffffe849e2f5964adb5b4442956515510238f7b"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    },
+    {
+     "name": "havoc launcher",
+     "source_ids": [
+      "40k-app:v1008:915d72f824ff5bc92c745abf0b95d8e4d55c22121e273b402ac6593e09bf72a4"
+     ],
+     "wargear_id": "draft-gear:f04ab7a52912c0fc5e980cb6b676859c1a778dd7dfd5117dfd8ba609c14ea916",
+     "weapon_profiles": [
+      {
+       "abilities": [],
+       "armor_penetration": {
+        "applied_modifier_ids": [],
+        "base": 0,
+        "characteristic": "armor_penetration",
+        "final": 0,
+        "raw": 0,
+        "value_kind": "numeric"
+       },
+       "attack_profile": {
+        "dice_expression": {
+         "modifier": 0,
+         "quantity": 1,
+         "sides": 6
+        },
+        "fixed_attacks": null
+       },
+       "damage_profile": {
+        "dice_expression": null,
+        "fixed_damage": 1
+       },
+       "keywords": [
+        "Blast"
+       ],
+       "name": "Havoc launcher",
+       "profile_id": "draft-profile:915d72f824ff5bc92c745abf0b95d8e4d55c22121e273b402ac6593e09bf72a4",
+       "range_profile": {
+        "distance_inches": 48,
+        "kind": "distance"
+       },
+       "skill": {
+        "applied_modifier_ids": [],
+        "base": 3,
+        "characteristic": "ballistic_skill",
+        "final": 3,
+        "raw": 3,
+        "value_kind": "numeric"
+       },
+       "source_ids": [
+        "40k-app:v1008:915d72f824ff5bc92c745abf0b95d8e4d55c22121e273b402ac6593e09bf72a4"
+       ],
+       "strength": {
+        "applied_modifier_ids": [],
+        "base": 5,
+        "characteristic": "strength",
+        "final": 5,
+        "raw": 5,
+        "value_kind": "numeric"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "record": {
+   "evidence": [
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.677165354330709,
+      "body_top": 3.346456692913386,
+      "length": 1.2598425196850394,
+      "width": 1.1811023622047245
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. thousand-sons/units/chaos-land-raider stock dorsal",
+     "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:dorsal",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 68.0,
+      "body_top": 85.0,
+      "length": 32.0,
+      "width": 30.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.1653543307086616,
+      "body_top": 3.2283464566929134,
+      "length": 1.1023622047244095,
+      "width": 0.7086614173228347
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. thousand-sons/units/chaos-land-raider stock exhaust-left",
+     "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:exhaust-left",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 55.0,
+      "body_top": 82.0,
+      "length": 28.0,
+      "width": 18.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 2.1653543307086616,
+      "body_top": 3.2283464566929134,
+      "length": 1.1023622047244095,
+      "width": 0.7086614173228347
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. thousand-sons/units/chaos-land-raider stock exhaust-right",
+     "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:exhaust-right",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 55.0,
+      "body_top": 82.0,
+      "length": 28.0,
+      "width": 18.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 0.7086614173228347,
+      "body_top": 2.283464566929134,
+      "length": 1.5748031496062993,
+      "width": 0.6889763779527559
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. thousand-sons/units/chaos-land-raider stock housing-left",
+     "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:housing-left",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 18.0,
+      "body_top": 58.0,
+      "length": 40.0,
+      "width": 17.5
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_bottom": 0.7086614173228347,
+      "body_top": 2.283464566929134,
+      "length": 1.5748031496062993,
+      "width": 0.6889763779527559
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. thousand-sons/units/chaos-land-raider stock housing-right",
+     "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:housing-right",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_bottom": 18.0,
+      "body_top": 58.0,
+      "length": 40.0,
+      "width": 17.5
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "body_top": 2.677165354330709,
+      "length": 6.692913385826772,
+      "width": 2.952755905511811
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. thousand-sons/units/chaos-land-raider stock pivot",
+     "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:pivot",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "footprint",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "body_top": 68.0,
+      "length": 170.0,
+      "width": 75.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    },
+    {
+     "canonical_dimensions": {
+      "height": 3.346456692913386
+     },
+     "canonical_units": "inches",
+     "coordinate_frame": "model_centered_z_up",
+     "document_reference": "Owner-estimated dimensions in mm, 28 December 2026. +X front with Z=0 tabletop. thousand-sons/units/chaos-land-raider stock top",
+     "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:top",
+     "evidence_kind": "user_supplied_estimate",
+     "measurement_kind": "height",
+     "origin": "footprint_center_table_surface",
+     "reviewer_status": "provisional_estimate",
+     "source_dimensions": {
+      "height": 85.0
+     },
+     "source_id": "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f",
+     "source_units": "millimeters",
+     "url": null
+    }
+   ],
+   "footprint": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:pivot",
+    "footprint_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:pivot",
+    "footprint_kind": "rectangular",
+    "origin": "footprint_center_table_surface",
+    "parts": [
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:dorsal",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.8661417322834646,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "dorsal",
+      "radius_x_inches": 0.6299212598425197,
+      "radius_y_inches": 0.5905511811023623,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:exhaust-left",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": -2.677165354330709,
+      "offset_y_inches": 0.984251968503937,
+      "origin": "footprint_center_table_surface",
+      "part_id": "exhaust-left",
+      "radius_x_inches": 0.5511811023622047,
+      "radius_y_inches": 0.35433070866141736,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:exhaust-right",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": -2.677165354330709,
+      "offset_y_inches": -0.984251968503937,
+      "origin": "footprint_center_table_surface",
+      "part_id": "exhaust-right",
+      "radius_x_inches": 0.5511811023622047,
+      "radius_y_inches": 0.35433070866141736,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:housing-left",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.6299212598425197,
+      "offset_y_inches": 1.8208661417322836,
+      "origin": "footprint_center_table_surface",
+      "part_id": "housing-left",
+      "radius_x_inches": 0.7874015748031497,
+      "radius_y_inches": 0.34448818897637795,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:housing-right",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.6299212598425197,
+      "offset_y_inches": -1.8208661417322836,
+      "origin": "footprint_center_table_surface",
+      "part_id": "housing-right",
+      "radius_x_inches": 0.7874015748031497,
+      "radius_y_inches": 0.34448818897637795,
+      "source_units": "millimeters"
+     },
+     {
+      "canonical_units": "inches",
+      "coordinate_frame": "model_centered_z_up",
+      "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:pivot",
+      "footprint_kind": "rectangular",
+      "offset_x_inches": 0.0,
+      "offset_y_inches": 0.0,
+      "origin": "footprint_center_table_surface",
+      "part_id": "pivot",
+      "radius_x_inches": 3.346456692913386,
+      "radius_y_inches": 1.4763779527559056,
+      "source_units": "millimeters"
+     }
+    ],
+    "source_units": "millimeters"
+   },
+   "height": {
+    "canonical_units": "inches",
+    "coordinate_frame": "model_centered_z_up",
+    "evidence_id": "owner-vehicle-v1:9d08a14f1cfc4c293dc05b53c5a535161f391ece9708c8cef2e2a91ddc8c063e:top",
+    "height_inches": 3.346456692913386,
+    "origin": "footprint_center_table_surface",
+    "source_units": "millimeters"
+   },
+   "model_geometry_id": "owner-vehicle-v2:5330f0467f036f6dab5ef24bb6e5e753fa76064324c08ee8717969a35f4f17d8",
+   "model_profile_id": "draft-model:39e2363662809014c6b1e0c3ec0c9ccfd340cb66f994c2eff702fc5cd6932b61",
+   "rules_footprint_policy": "use_hull",
+   "source_ids": [
+    "owner-estimate:dbb3f18dc611433919f55af6b992ae1ee315383446139a5013ed4173d90dc07f"
+   ],
+   "support_base": null,
+   "z_offset": null
+  },
+  "stock": [
+   "draft-gear:8b1b95ba80be7a3146ec4b946cd0324e8d318545c44babdb27fdce2064a324a2",
+   "draft-gear:bf8dc8d01b16a19cab741984d4aa6c105fde8cd5239555fee900417f2446e4cc",
+   "draft-gear:bf8dc8d01b16a19cab741984d4aa6c105fde8cd5239555fee900417f2446e4cc",
+   "draft-gear:d8a80205becd4903f630fc9eb492e5b598fa6a8559c0271f91335949891e37c3"
+  ]
+ }
+}

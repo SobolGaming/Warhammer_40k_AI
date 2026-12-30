@@ -8,6 +8,7 @@ from warhammer40k_core.geometry.base import (
     BaseShape,
     BaseShapePayload,
     CircularBase,
+    OvalBase,
     base_shape_from_payload,
     bases_within_distance,
     validate_base_shape,
@@ -139,6 +140,26 @@ class Model:
             for subject in self.rules_distance_subjects()
             for other_subject in other_model.rules_distance_subjects()
         )
+
+    def is_within_horizontal_distance(self, other: Model, inches: float) -> bool:
+        """Compare the inclusive horizontal limit without polygonizing a curved rim."""
+        from warhammer40k_core.geometry.physical_predicates import binary_curved_within
+
+        target = _validate_model("other", other)
+        limit = _validate_non_negative_number("horizontal_inches", inches)
+        subjects = target.rules_distance_subjects()
+        for own in self.rules_distance_subjects():
+            for peer in subjects:
+                if (
+                    isinstance(own.base, OvalBase)
+                    or isinstance(peer.base, OvalBase)
+                    or isinstance(own.base, CircularBase) != isinstance(peer.base, CircularBase)
+                ):
+                    if binary_curved_within(own.base, own.pose, peer.base, peer.pose, limit):
+                        return True
+                elif own.base_distance_to(peer) <= limit:
+                    return True
+        return False
 
     def range_to(self, other: Model) -> float:
         other_model = _validate_model("other", other)

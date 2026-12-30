@@ -41,6 +41,7 @@ from warhammer40k_core.engine.decision_request import (
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.game_state import GameState
+from warhammer40k_core.engine.large_model_setup import base_wholly_within_zone
 from warhammer40k_core.engine.mission_setup import (
     MissionSetup,
     MissionSetupError,
@@ -2049,14 +2050,7 @@ def _rules_unit_wholly_within_zones(
                 model=scenario.model_instance_for_placement(placement),
                 placement=placement,
             )
-            if not any(
-                shapely_backend.base_footprint_within_deployment_zone(
-                    model.base,
-                    model.pose,
-                    zone,
-                )
-                for zone in zones
-            ):
+            if not any(base_wholly_within_zone(model, zone.shape) for zone in zones):
                 return False
     return True
 

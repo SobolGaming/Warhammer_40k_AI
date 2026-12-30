@@ -20,7 +20,7 @@ def _load() -> MappingProxyType[str, ModelGeometryCatalogRecord]:
     data = Path(__file__).with_name("registered_assemblies_v1.json").read_bytes()
     if (
         sha256(data).hexdigest()
-        != "99e3ed87a1eb654d7d046b3fdd3211b336b1e4a377243782a6cac8719f4e0259"
+        != "f0ceda89353402a528d599cc27442f54695d9dc2ffd7a08e23532828cbcb860d"
     ):
         raise ValueError("Registered assembly bytes changed.")
     rows = msgspec.json.decode(data, type=dict[str, ModelGeometryCatalogRecordPayload])

@@ -4,13 +4,28 @@ from dataclasses import replace
 
 import pytest
 
+from tests.support.december_projected_hulls import continuous_subject, projected_roster
+from tests.support.section01_fixtures import reserve_unit
 from tests.support.section02_fixtures import Section02Definitions
-from tests.support.section03_fixtures import placement, scenario
+from tests.support.section03_fixtures import geometry, native_state, placement, scenario
 from tests.support.section20_fixtures import SPAWN, reserve_scene
 from warhammer40k_core.core.deployment_zones import DeploymentZone
-from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
-from warhammer40k_core.engine.ingress_placement_restrictions import restrictions_for_arrival
-from warhammer40k_core.engine.reserves import StrategicReserveRule, resolve_reserve_arrival
+from warhammer40k_core.engine.battlefield_state import (
+    BattlefieldPlacementKind,
+    BattlefieldScenario,
+    UnitPlacement,
+    geometry_model_for_placement,
+)
+from warhammer40k_core.engine.ingress_placement_restrictions import (
+    restrictions_for_arrival,
+    validate_inherited_placement,
+)
+from warhammer40k_core.engine.reserves import (
+    ReserveState,
+    StrategicReserveRule,
+    resolve_reserve_arrival,
+)
+from warhammer40k_core.engine.unit_factory import UnitFactory
 from warhammer40k_core.geometry.pose import Pose
 
 
@@ -188,3 +203,92 @@ def test_all_models_can_use_different_edges_but_must_complete_legal_setup(
             "off-board": "battlefield_edge_crossed",
         }[case] in codes
     assert s.state.to_payload() == before
+
+
+@pytest.mark.parametrize("round_number", [2, 3])
+@pytest.mark.parametrize(
+    ("boundary", "offset"), [("band", 0.0), ("band", 0.01), ("zone", -0.01), ("zone", 0.01)]
+)
+def test_projected_frame_reserve_limits(
+    section20_definitions: Section02Definitions, round_number: int, boundary: str, offset: float
+) -> None:
+    # 01.04.01, 17.02 and 20.04. Only the +67mm nose reaches either line.
+    catalog, request, _ = projected_roster("space-marines")
+    _, choice = request.unit_selections
+    unit = UnitFactory(catalog, (continuous_subject("space-marines"),)).instantiate_unit(
+        army_id="section02",
+        selection=choice,
+        datasheet=catalog.datasheet_by_id(choice.datasheet_id),
+    )
+    zone = DeploymentZone.rectangle("east", "opponent", min_x=42, min_y=0, max_x=60, max_y=44)
+    in_band = boundary == "band"
+    zones = () if in_band else (zone,)
+    poses = (Pose.at((6 if in_band else 42) - 67 / 25.4 + offset, 22 if in_band else 3),)
+    models = geometry(unit, poses)
+    assert models[0].measures_every_part
+    state = native_state(section20_definitions, unit, poses=poses)
+    assert state.battlefield_state is not None
+    state.battlefield_state = replace(state.battlefield_state, placed_armies=())
+    state.battle_round = round_number
+    reserve_unit(state, unit)
+    board = scenario(state)
+    reserve = state.reserve_states[0]
+    plan = placement(unit, poses)
+    method = BattlefieldPlacementKind.STRATEGIC_RESERVES
+    policy = restrictions_for_arrival(
+        placement_kind=method,
+        battle_round=round_number,
+        strategic_rule=None,
+        deep_strike_enemy_distance=None,
+        source_restrictions=(),
+        distance_grants=(),
+    )
+    denied = offset > 0 and (in_band or round_number < 3)
+    code = (
+        "strategic_reserves_edge_distance"
+        if in_band
+        else "strategic_reserves_enemy_deployment_zone"
+    )
+    before = board.to_payload()
+    results: list[object] = []
+    for world, entry, proposal in (
+        (board, reserve, plan),
+        (
+            BattlefieldScenario.from_payload(before),
+            ReserveState.from_payload(reserve.to_payload()),
+            UnitPlacement.from_payload(plan.to_payload()),
+        ),
+    ):
+        result = resolve_reserve_arrival(
+            scenario=world,
+            ruleset_descriptor=state.runtime_ruleset_descriptor(),
+            reserve_state=entry,
+            attempted_placement=proposal,
+            battle_round=round_number,
+            placement_kind=method,
+            enemy_deployment_zones=zones,
+        )
+        restored = tuple(
+            geometry_model_for_placement(
+                model=world.model_instance_for_placement(item), placement=item
+            )
+            for item in proposal.model_placements
+        )
+        assert restored == models
+        invalid = validate_inherited_placement(
+            restrictions=policy,
+            scenario=world,
+            models=restored,
+            player_id="owner",
+            enemy_deployment_zones=zones,
+            deployment_zones=(),
+        )
+        assert invalid == ((models[0].model_id,) if denied else ())
+        assert result.is_valid is not denied
+        assert (result.transition_batch is None) is denied
+        assert [violation.violation_code.value for violation in result.violations] == (
+            [code] if denied else []
+        )
+        assert world.to_payload() == before
+        results.append(result.to_payload())
+    assert results[0] == results[1]

@@ -46,7 +46,6 @@ from warhammer40k_core.engine.unit_coherency import (
 )
 from warhammer40k_core.engine.unit_factory import UnitInstance
 from warhammer40k_core.engine.while_leading_rule_effects import rules_unit_has_deep_strike
-from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.physical_model import models_overlap_physically
 from warhammer40k_core.geometry.terrain import TerrainFeatureDefinition
 from warhammer40k_core.geometry.volume import Model
@@ -1849,13 +1848,11 @@ def append_enemy_deployment_zone_violations(
     models: tuple[Model, ...],
     enemy_deployment_zones: tuple[DeploymentZone, ...],
 ) -> None:
+    from warhammer40k_core.engine.large_model_setup import model_within_zone_distance
+
     for model in models:
         for zone in enemy_deployment_zones:
-            if shapely_backend.base_footprint_intersects_deployment_zone(
-                model.base,
-                model.pose,
-                zone,
-            ):
+            if model_within_zone_distance(model, zone.shape, 0.0):
                 violations.append(
                     ReservePlacementViolation(
                         violation_code=(
@@ -1915,7 +1912,7 @@ def append_common_reserve_placement_violations(
                     )
                 )
         for enemy_model in enemy_models:
-            if model.rules_horizontal_distance_to(enemy_model) <= enemy_distance_inches:
+            if model.is_within_horizontal_distance(enemy_model, enemy_distance_inches):
                 violations.append(
                     ReservePlacementViolation(
                         violation_code=ReservePlacementViolationCode.RESERVE_ENEMY_DISTANCE,
@@ -2039,13 +2036,19 @@ def model_wholly_within_any_edge_band(
     battlefield_width_inches: float,
     battlefield_depth_inches: float,
 ) -> bool:
+    # 01.04.01: all FRAME parts must qualify for the same edge. Oversize
+    # exceptions and actual battlefield fit have their own setup predicates.
+    parts = model.rules_distance_subjects()
     return any(
-        _model_wholly_within_edge_band(
-            model,
-            edge=edge,
-            distance_inches=distance_inches,
-            battlefield_width_inches=battlefield_width_inches,
-            battlefield_depth_inches=battlefield_depth_inches,
+        all(
+            _model_wholly_within_edge_band(
+                part,
+                edge=edge,
+                distance_inches=distance_inches,
+                battlefield_width_inches=battlefield_width_inches,
+                battlefield_depth_inches=battlefield_depth_inches,
+            )
+            for part in parts
         )
         for edge in edges
     )

@@ -66,6 +66,38 @@
     "draft-gear:f7ac4cb980f0aa14c105d92a7c9ba23521ecc7cc67f7fa5191bea34a13ec35f5": "177b652efe2d26e15c9e2c22fb705e4cea3e4598000a18e267fb2f78dd897680"
    }
   },
+  "draft-sheet:40k-app:v1008:drukhari/units/raider": {
+   "card": "50f6267651626dc14a120212f9b13a9172ff07056b659426bf7452c9acd36d72",
+   "gear": [
+    "draft-gear:2ec43217bd9a2dcf1cd774c246c1dce7f8a9735a969438b42f8ebb5404ed0c50",
+    "draft-gear:e6b6d5ac7f96a1cb621ddfd4182756825ebc61b7f33ae8d5528d003ca3e16d66"
+   ],
+   "model_hash": "94953ce6df4a7cb84b788e979ddfd70481d544dfb1ea60296d01c0ea7f79bd7d",
+   "owner": "40k-app:v1008:drukhari/units/raider",
+   "profile": "draft-model:2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650",
+   "record_hash": "707ebdf38e67b75da96d85e3ca1dbd26b140f82c9047c01e7b998b2102c244c9",
+   "weapon_hashes": {
+    "draft-gear:2ec43217bd9a2dcf1cd774c246c1dce7f8a9735a969438b42f8ebb5404ed0c50": "ab593fdb190cdd1b08d0ee14a20ab7e5aa2c754a1c8a0142a9160b62fdf68f6c",
+    "draft-gear:e6b6d5ac7f96a1cb621ddfd4182756825ebc61b7f33ae8d5528d003ca3e16d66": "0e7467925960d9ece79ab7f416706bc6d7d07cadec5a4d9e4b11e22982c2440e"
+   }
+  },
+  "draft-sheet:40k-app:v1008:drukhari/units/ravager": {
+   "card": "a84b94d456173cc7236d0bb5a6d72829228e0c7624ac0626682b7af530d9a129",
+   "gear": [
+    "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470",
+    "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470",
+    "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470",
+    "draft-gear:31c8a22ab8eb51693900c152ad9707a1983805b0aabf38b21455cadfe9cdd33a"
+   ],
+   "model_hash": "752703454dd2f517b2e6c2b7de0131a8a135fbc0e6e04b45553746f9530cd513",
+   "owner": "40k-app:v1008:drukhari/units/ravager",
+   "profile": "draft-model:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc",
+   "record_hash": "99d175e8edbd0616d2ec7eefb8b76c43b0133185e5463230ae1379c99867e914",
+   "weapon_hashes": {
+    "draft-gear:026a173e5192d8fd4c2d42e836d4608292ae7bfaa11d60559e9a54ec7ca88470": "6e0a50400bb6cc961e82e1ded595ff12d0fe9a606ff44c0926ef770ff6f3c2cd",
+    "draft-gear:31c8a22ab8eb51693900c152ad9707a1983805b0aabf38b21455cadfe9cdd33a": "ab8606029b2ae320479bc0cb17728a152f8537a0b2451f8375b13390a7db63c0"
+   }
+  },
   "draft-sheet:40k-app:v1008:grey-knights/units/razorback": {
    "card": "4e2a61ddb31e474acb20cafaf02b388ea0e77cd4d50f1f04ef3b84a84351908c",
    "gear": [
@@ -111,6 +143,62 @@
     "draft-gear:a063d45fad99c5ac419ec7a28a41270c8900be36ca5fef8f1872e69ec083db7b": "09cec64500a189439668a183e9269b18b96f3eff4d6ba5028bca6861d0d7761a"
    }
   },
+  "draft-sheet:40k-app:v1008:necrons/units/monolith": {
+   "card": "9aa242de342e8047c1f16b38fa432ff3e95abe55ac5c5e62125120c553142f2b",
+   "gear": [
+    "draft-gear:09d3c53e4b9ea2ce01e4b5da870b042802b1e45c543f3f953120e9ddf459b034",
+    "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05",
+    "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05",
+    "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05",
+    "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05",
+    "draft-gear:baabd5ead993a8cc72886f0576ef9b9e6a3705cfe76a7f00541d98f0c999697c"
+   ],
+   "model_hash": "5eceaa5e9b5203c8adaa643409b2b2b3b2eac5a8a4c446c06b70bd22b9420258",
+   "owner": "40k-app:v1008:necrons/units/monolith",
+   "profile": "necrons:monolith:monolith",
+   "record_hash": "7c8bceb050c7f26dbabcb0530870f2f6af33916f40348f367e6eec7bfc34262f",
+   "weapon_hashes": {
+    "draft-gear:09d3c53e4b9ea2ce01e4b5da870b042802b1e45c543f3f953120e9ddf459b034": "26c279c52aeb48b3226f007c608c01c49202118a650ac8ac5b9d95e9603c4242",
+    "draft-gear:30ca28c8fb7df2084cbbc927075d556426073e3a3c66411d3a5c71f0a306cf05": "d42010965fefaf4540b8ea3b54fd603eb1d542ea86ab9a067a5a4a44c3cdd9b7",
+    "draft-gear:baabd5ead993a8cc72886f0576ef9b9e6a3705cfe76a7f00541d98f0c999697c": "3f62f05d78e9c96b3f6d9cc07c5fc6ccc37ee25670c140113b78eef1f83a7ab4"
+   }
+  },
+  "draft-sheet:40k-app:v1008:necrons/units/obelisk": {
+   "card": "eb5e2c4b913626c52831fd87446a8ed7d78930dc21f6fd1bce09aef534f8245d",
+   "gear": [
+    "draft-gear:0398cdbcc43497498bc2a03b2cf2cd904e08e4fc65d5ec6f26726c1a83c729cb",
+    "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c",
+    "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c",
+    "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c",
+    "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c"
+   ],
+   "model_hash": "1ebc675c1fd4b16ad32181448ab5af3aafca3a2d3ccea4261a834d7e7b811da4",
+   "owner": "40k-app:v1008:necrons/units/obelisk",
+   "profile": "necrons:obelisk:obelisk",
+   "record_hash": "066fcb4e20343bc36baccd7b4911f3583338d12ed5c8c43509a8bc1c025714b9",
+   "weapon_hashes": {
+    "draft-gear:0398cdbcc43497498bc2a03b2cf2cd904e08e4fc65d5ec6f26726c1a83c729cb": "f7047cd70e0e2c3f470159321fc75cf1ae32ed5276f0b3e60cfb3b84536a18c2",
+    "draft-gear:8b44b268adc0fb751c2434c6f3d462a18b051b25097007eefd4a35d76080d64c": "93d8aa38ef7f6019c6a35d9cc4c9ed05dd6a9e96ee59d41f54280e94495e5eab"
+   }
+  },
+  "draft-sheet:40k-app:v1008:necrons/units/tesseract-vault": {
+   "card": "7adaef54d78aa1414c5b55b33b8173e9c3179cbf03bb8ff9dc1da0412e1fa73c",
+   "gear": [
+    "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11",
+    "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11",
+    "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11",
+    "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11",
+    "draft-gear:c9350fb7efecb76477626100127d736644a6d4a13fe53c5ad15e0f1199d98e1a"
+   ],
+   "model_hash": "987ead8d0b38ec6025a849ad9e27a2521c1719fcdf761a4f65981391a62f3e1e",
+   "owner": "40k-app:v1008:necrons/units/tesseract-vault",
+   "profile": "necrons:tesseract-vault:tesseract-vault",
+   "record_hash": "3a43fcb89660a3a0cb4c9544e507db0582a3ad7751c3bac94bff7efa8c3467bd",
+   "weapon_hashes": {
+    "draft-gear:af0a3fbb296e026bd0ed21cf46c123bbfa760f661cb29d04b4bbb3ee1587ab11": "8abc3767930a437b7d75d8614c11f5bc907832676e3b91f868df4678aec1a845",
+    "draft-gear:c9350fb7efecb76477626100127d736644a6d4a13fe53c5ad15e0f1199d98e1a": "8f85e6ee28642ea31a5ff0e058bdad7407efdb7767268a0323666f310b665d93"
+   }
+  },
   "draft-sheet:40k-app:v1008:orks/units/battlewagon": {
    "card": "59b732f77859ff6fb7307e76b5f87722faf05ac09e72f58ebef7a7b9382b44f5",
    "gear": [
@@ -152,6 +240,1728 @@
    "weapon_hashes": {
     "draft-gear:3a2584080ae7738128d30bd8a59364821f105e57e78ac842ebab9c6ac4f7f1b6": "b2f5d1fa47606aefc5991e238e3bb00e9ff4d0abee4de8c76c14818447b0811d",
     "draft-gear:a07544a475f3b63f09a4914ca5514dcd8dad99342cfa61c8907672b9d52cf3fd": "2c486baffc598af20cd65faaf3c2a55d967abeade69adfe87038929624bf6329"
+   }
+  },
+  "draft-sheet:40k-app:v1008:thousand-sons/units/chaos-rhino": {
+   "card": "8cef76abd2fdb1c6daabc86e3326ed73f864987e783fa3fe72cf3d58e7471570",
+   "gear": [
+    "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624",
+    "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624",
+    "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb",
+    "draft-gear:ee2fef7ad87a00b1ba335b1c0efe5b65e247124338bfe3ba5ddd06c2af2ea754"
+   ],
+   "model_hash": "987825212e9f40741603121d974bda7b376bd3c0bb2159f0ffbe3baa7efb91b2",
+   "owner": "40k-app:v1008:thousand-sons/units/chaos-rhino",
+   "profile": "draft-model:cbd212cbe07eab2cda6e680c0519012ce1bec93e6fcbf65035131f30e00ba13b",
+   "record_hash": "f503031e4234a918f6129f14adc98d10b324ee7367a318a1e7e6e04b53008cfa",
+   "weapon_hashes": {
+    "draft-gear:5426b0c56fe96b79c047ec7de9ff018f7a99ac8808d08c63d6c857056cf53624": "7c03afa9bae2796598e552e0e8d77c113e709a75965aa8231ce271a848784a97",
+    "draft-gear:720efd48b4107ec4afc39837954c84e4021ce5e15c46229aca0d3bcf1f4838bb": "0425605e4786950ff3853aade284dd9a3f4b2a1465e01a73bbc1e5adc9df3014",
+    "draft-gear:ee2fef7ad87a00b1ba335b1c0efe5b65e247124338bfe3ba5ddd06c2af2ea754": "a834385e00e6e328a7c46a97412862a8df734425c177cd239ca753acdc9cfbd4"
+   }
+  },
+  "draft-sheet:40k-app:v1008:ynnari/units/ynnari-raider": {
+   "card": "b53fefe7b163252099e04ad6b42809b3b159ec0a4873f58580db22e0398c704e",
+   "gear": [
+    "draft-gear:a4a720cf95733d88d9029811cea6ed944f39911c745e023a17836f6c67df081d",
+    "draft-gear:add63c669dd47ac85f45a893f4d0583f942034a269825724d51b2b97d54eeae3"
+   ],
+   "model_hash": "081df5f3ec444615b1d6620c47637fc9251e232968fe5574ba4dd31f964425f6",
+   "owner": "40k-app:v1008:ynnari/units/ynnari-raider",
+   "profile": "draft-model:21c4fa937d48af48ce0cf6566a2a4a9d73d84cfbb8a74ebefd9cdb8e09354743",
+   "record_hash": "9e8a08ccca51d132af5d06f73079b329b35d8fa7032bebf2e9a255191e799ba8",
+   "weapon_hashes": {
+    "draft-gear:a4a720cf95733d88d9029811cea6ed944f39911c745e023a17836f6c67df081d": "2a464aee642b72672f0bd3f26879050145a0cf5fbae9f8dcdc7f44516b1e2120",
+    "draft-gear:add63c669dd47ac85f45a893f4d0583f942034a269825724d51b2b97d54eeae3": "de6b6d16b43789a6faf2d1306ad546dd4bba4feea3dcaf1264efd8e42e45cf56"
+   }
+  },
+  "stock-sheet:40k-app:v1008:adepta-sororitas/units/castigator": {
+   "card": "e16de28dd6ce80c6b7acdcdb5d194a2e11cec7a48a74990af0f7125994736907",
+   "gear": [
+    "draft-gear:8342221d6cb03355ad72d850885e9f53d39322cc71d71deeaaa07e7eea444bf6",
+    "draft-gear:8342221d6cb03355ad72d850885e9f53d39322cc71d71deeaaa07e7eea444bf6",
+    "draft-gear:8342221d6cb03355ad72d850885e9f53d39322cc71d71deeaaa07e7eea444bf6",
+    "draft-gear:98c883d2875623225d120682b9ae4bffd47769fcb7e723223552c7d09b7e0b8c",
+    "draft-gear:b6217729b638ebdfd2ead3a331d518e157b44b0b2b17376c04fd3724f794afc8"
+   ],
+   "model_hash": "917f811f2dfc7f834bfe1a46b5437302a4a6fddcb257329e2e5c24a600d55753",
+   "owner": "40k-app:v1008:adepta-sororitas/units/castigator",
+   "profile": "draft-model:469009f84d41b9cb8715d9921bb9cabe1613b012ee4573234262c095b91415f5",
+   "record_hash": "ea060c3153b011df2f2d7475875b6754e8b5d7689c5229f5c0304efa93957aa1",
+   "weapon_hashes": {
+    "draft-gear:8342221d6cb03355ad72d850885e9f53d39322cc71d71deeaaa07e7eea444bf6": "33923a7a90da7e0b10d038204bd5590a8ee3e95e9ca9a813a11d5f3bb5d6db61",
+    "draft-gear:98c883d2875623225d120682b9ae4bffd47769fcb7e723223552c7d09b7e0b8c": "e423ac3fb0bb4efe4c9f0590cb09747dd450ecdd70bbc7d8f74648c557848cc0",
+    "draft-gear:b6217729b638ebdfd2ead3a331d518e157b44b0b2b17376c04fd3724f794afc8": "41d39241b38a54fb7b2571ff42f99c3d8767170b37301b00bc802ca18d7a3e36"
+   }
+  },
+  "stock-sheet:40k-app:v1008:adepta-sororitas/units/exorcist": {
+   "card": "1a3f206122c9874e28cd346e4ef19c2e65314455e5b455358eaf0e5769ad348e",
+   "gear": [
+    "draft-gear:001a431f57e2445edf7c469c161e0be41968c3560495a5ee8d82900ec00b2b91",
+    "draft-gear:1895f55c7232fcaa29a50e0b7dbb4273c5aa44b563da5a8f2d3d30dc580b8afd",
+    "draft-gear:4396050ae148c471ba06bf47290dfe1970c9aad35bd298e02602275b42c4b5df"
+   ],
+   "model_hash": "70cb274c689c4538ef7fc2f6cae2e57eba5888ee22f5a9d534e69180771743e6",
+   "owner": "40k-app:v1008:adepta-sororitas/units/exorcist",
+   "profile": "draft-model:57161a14fc6aa89c435ffa0f81645cc706571527f6401d1f48ab343c8d1576e6",
+   "record_hash": "3b6c82eb3fe78c228a46ca93c475ba6950246cb4865769248d7bb7c214627452",
+   "weapon_hashes": {
+    "draft-gear:001a431f57e2445edf7c469c161e0be41968c3560495a5ee8d82900ec00b2b91": "32f8d4fb4ff758f37fcf8ea8fdd6591dc4cce16e2e717fae19f3661b11860a26",
+    "draft-gear:1895f55c7232fcaa29a50e0b7dbb4273c5aa44b563da5a8f2d3d30dc580b8afd": "0c80dae39732711fe14455d060194eca03b2f2e45e6ff6c39432a2589d7a15e3",
+    "draft-gear:4396050ae148c471ba06bf47290dfe1970c9aad35bd298e02602275b42c4b5df": "c0ee64a2538cf5fd7bdac3a16394d3293bae422d015ce29d9cd435a004a7533c"
+   }
+  },
+  "stock-sheet:40k-app:v1008:adepta-sororitas/units/immolator": {
+   "card": "d04af33d3339799b8d83ee9a8b234a17fdb8cd129e5adf9ecef6390b8c8fc0ae",
+   "gear": [
+    "draft-gear:16bdeede43a4fee4034ba7a565dbb152cc2b0b40ee868c1de1ea072dbd889891",
+    "draft-gear:40861aca1e95fb25549a42f8e780b7aa6d19283bfce61b15dfed0e799bc01d15",
+    "draft-gear:4fe5ba168b83926688bcd28de50f391321fc6711d895369a92bb7f886aec6494"
+   ],
+   "model_hash": "e49d350f35a9d2dc4adcca8fb44ca9349183ff23e8cd1e1ea2e25d1642223236",
+   "owner": "40k-app:v1008:adepta-sororitas/units/immolator",
+   "profile": "draft-model:56c7cce376962c8904beb1297e3d7d06da69dc11592c22ee36c5bcbd7a3c2976",
+   "record_hash": "ce5e90e7760e8a774e0afcc475589b78e2604dba7fa5b7d25825211f5ffe2f6e",
+   "weapon_hashes": {
+    "draft-gear:16bdeede43a4fee4034ba7a565dbb152cc2b0b40ee868c1de1ea072dbd889891": "5cb5e6232b238d1808b7f50b510c1073b7d9d17dc8870c346ca395e388043fcf",
+    "draft-gear:40861aca1e95fb25549a42f8e780b7aa6d19283bfce61b15dfed0e799bc01d15": "f691226c4c8181cbb4e7d53c864f691085c7ea292955d48e129dae8a13826493",
+    "draft-gear:4fe5ba168b83926688bcd28de50f391321fc6711d895369a92bb7f886aec6494": "4d87107a5a8c762206ec8951dce38248b05b86ca0763086605eed383702506f9"
+   }
+  },
+  "stock-sheet:40k-app:v1008:adeptus-custodes/units/caladius-annihilator-grav-tank": {
+   "card": "64c4ab209ac9c0f191076898d56cc6c076bc1e86f0c31046d4bf30e3d548b7e0",
+   "gear": [
+    "draft-gear:5483da2e9897b1c0aeb4d74e18ef96ffe81665342d14102d7b2756be810ef597",
+    "draft-gear:5f45bdab87e554d36f92f9943aa43f620b98156d8bb742462678a0d1eacc6f82",
+    "draft-gear:c272adbacedcbd1908d23604a9c65a3f049604f2f454763be29cc06bcd39648f"
+   ],
+   "model_hash": "7182825480ee6b7cb33727c627c81d7b20328f507c68b290eefa51e6df1b098c",
+   "owner": "40k-app:v1008:adeptus-custodes/units/caladius-annihilator-grav-tank",
+   "profile": "draft-model:9e474e9868d6ea6c01cc9c4c9a8a9d24a5a90c3351287fb983ea6dbeae70db57",
+   "record_hash": "ced150806a54f00d6967084e46ea136c28bfd8413c5569dd4d903e7725c4536a",
+   "weapon_hashes": {
+    "draft-gear:5483da2e9897b1c0aeb4d74e18ef96ffe81665342d14102d7b2756be810ef597": "4330d1be37a379dea68b37c5e7ca4f2ec8be64fbb1f5c05fda45cd38a5186c27",
+    "draft-gear:5f45bdab87e554d36f92f9943aa43f620b98156d8bb742462678a0d1eacc6f82": "2b0f25c4c9a581551e8ba1a555d6124d062617e0de3c374ce3912faf5db39ec2",
+    "draft-gear:c272adbacedcbd1908d23604a9c65a3f049604f2f454763be29cc06bcd39648f": "7468543cea65ad7205ba3d15c26436a203bdd3808748280d390b6e3d8db0668a"
+   }
+  },
+  "stock-sheet:40k-app:v1008:adeptus-custodes/units/caladius-grav-tank": {
+   "card": "49bb7bbaac0b5aecd9fcfdb53f903e41b301e880c6c70f1a9b63603d7c1886a0",
+   "gear": [
+    "draft-gear:583bed36e8c81b64fae307a13792e6596de9b8b3e059c84fa4df67b3f587eedd",
+    "draft-gear:a70bcec299afc9481e712823c5c7dfdfe2cd256deea2c992bdf719dc402836a3",
+    "draft-gear:da6c8fe1fc817f77686f8ca4e7c0a21e967da6c902edf33fdead779b457bedab"
+   ],
+   "model_hash": "3c6f5c3a766eef2ca8664f0617b2db1e92cbf4186e77ff774726ee468bd3152f",
+   "owner": "40k-app:v1008:adeptus-custodes/units/caladius-grav-tank",
+   "profile": "draft-model:9b0b1ae95314e0903fa0bf300e99f633c45d95660ddb663dec43a7019045788f",
+   "record_hash": "7ed269b4aa22b41d2deffedf1355b672546ef1e94dd34229f7c5d026a7b0769c",
+   "weapon_hashes": {
+    "draft-gear:583bed36e8c81b64fae307a13792e6596de9b8b3e059c84fa4df67b3f587eedd": "534ce5adfab0fa456d333f6eba7b99d862722336fca5b23ca2bb3cd94a3fc839",
+    "draft-gear:a70bcec299afc9481e712823c5c7dfdfe2cd256deea2c992bdf719dc402836a3": "3ed9944ec392cf0c79fdcd2ec41cc96d64440b492371ca85a092bbbcbb2e82c8",
+    "draft-gear:da6c8fe1fc817f77686f8ca4e7c0a21e967da6c902edf33fdead779b457bedab": "e55abc00d615bd7d8f7d56530727fbec7859bd91811e8a0cddd3e649ce94fae4"
+   }
+  },
+  "stock-sheet:40k-app:v1008:adeptus-custodes/units/coronus-grav-carrier": {
+   "card": "eaff9d0ec0709997d8fbd7104747d7a37668587cbd292d7b228d6bf7c04f139c",
+   "gear": [
+    "draft-gear:38c7bc2d2aeba038ed8ff9d7ef1666fdce779037082b171974f05bcc017687f5",
+    "draft-gear:446d0650e4183c7ed41c78695107493afa5c1a0ace0afd643e9ef29c7d4cd020",
+    "draft-gear:a3c34c93982407d4f03b99772c6a44336304d3ef57c98d0c94f1a91f154935fe"
+   ],
+   "model_hash": "9641a042ea50a8b40c46f8b38a270ee458a3a8fc2929e0364bb34c00f0e3fbcc",
+   "owner": "40k-app:v1008:adeptus-custodes/units/coronus-grav-carrier",
+   "profile": "draft-model:615340cd6bcd408b5faadefdb20b99896a2b527bdd6266413bf823c597becddf",
+   "record_hash": "b3fd6c41b006e0c96e5d24eafc8c5110f7e97ddc3fd4509f5561aa4b9abde6c7",
+   "weapon_hashes": {
+    "draft-gear:38c7bc2d2aeba038ed8ff9d7ef1666fdce779037082b171974f05bcc017687f5": "007fe2f446cca680ac4bb7dbc7bdf10db8e9ebb9555dcbfcf56a3bde11a1d97a",
+    "draft-gear:446d0650e4183c7ed41c78695107493afa5c1a0ace0afd643e9ef29c7d4cd020": "9c563d47c7645668ccd0b2dabf95fc4fecab7da520468c88b61eb0d478f87be4",
+    "draft-gear:a3c34c93982407d4f03b99772c6a44336304d3ef57c98d0c94f1a91f154935fe": "13dcc3a555f4e5834dade084f8bb6cf8d1c3b2a3683fc8c53f9ac4a375a9bb74"
+   }
+  },
+  "stock-sheet:40k-app:v1008:adeptus-custodes/units/pallas-grav-attack": {
+   "card": "225fe34c12b43778d7d5bda50e1fc4b128c976f1ab6c4c71fb679f70c0c9c25b",
+   "gear": [
+    "draft-gear:2ee2aec47ce6a70b570163f6f0a4993de609b7230975363a96eb6ad6ec544e1b",
+    "draft-gear:990de7674069e3ad90664bbf98279d7d849c4b418bb79aa116d840983339b6f6"
+   ],
+   "model_hash": "90c94b8d079651938140fe8a92bf831098029f62441c5c80c96c79b6cc7fbe56",
+   "owner": "40k-app:v1008:adeptus-custodes/units/pallas-grav-attack",
+   "profile": "draft-model:c97ba76125b7535ce383073aea1de3e73fd0b77804c6a28fed9c937a7244b221",
+   "record_hash": "78c6412a9f658b1c47a1569aa2204028ffa00e26050abace051d1703bbb27c04",
+   "weapon_hashes": {
+    "draft-gear:2ee2aec47ce6a70b570163f6f0a4993de609b7230975363a96eb6ad6ec544e1b": "b1864fa9517f354029c42a06188a2aa70b040b91a72f0ac15b8823c4a1fbd88d",
+    "draft-gear:990de7674069e3ad90664bbf98279d7d849c4b418bb79aa116d840983339b6f6": "c051904323f4e266c95e18394d05d4b100e8a79bc551b73b2c74bc7b95504af1"
+   }
+  },
+  "stock-sheet:40k-app:v1008:adeptus-mechanicus/units/skorpius-disintegrator": {
+   "card": "33eb29b05cf7a879be9ad8c9fddb86c084d08350fcd8812602d89ccc1f8b0b8a",
+   "gear": [
+    "draft-gear:5989b5784b1d746964ff6ef5eee7c4c5ede86859c3e46af94e23bb65d0489070",
+    "draft-gear:5989b5784b1d746964ff6ef5eee7c4c5ede86859c3e46af94e23bb65d0489070",
+    "draft-gear:5989b5784b1d746964ff6ef5eee7c4c5ede86859c3e46af94e23bb65d0489070",
+    "draft-gear:77cd80b467084ce1072f05f1579fb4727858de64a9ff2d336ab614c163758479",
+    "draft-gear:bfa5194b2b4fe059625f4596f850fe63bf62c503c711c55f752994f3a0cb1981",
+    "draft-gear:d3fb54d97bad777c595ad0870786fb35acb735068a404f6d5950a4545d8f067b"
+   ],
+   "model_hash": "6db7ecd22e8fe35690058776ffd8069283df9dd59d23bfc5f228ea0318153e5a",
+   "owner": "40k-app:v1008:adeptus-mechanicus/units/skorpius-disintegrator",
+   "profile": "draft-model:79aa41c54df4bcc2e7a5afc887c845f1f068e7f544389e2552047db8c90ef86d",
+   "record_hash": "fb1d5f066e95f649a6bb6fc31019e9768f623ed439d66e4840400d7d14f63ab3",
+   "weapon_hashes": {
+    "draft-gear:5989b5784b1d746964ff6ef5eee7c4c5ede86859c3e46af94e23bb65d0489070": "1252bf52d4c08c47ea074c933be6a478f116c931aa5d9d9891a0e238201a096e",
+    "draft-gear:77cd80b467084ce1072f05f1579fb4727858de64a9ff2d336ab614c163758479": "150071e3f6c86a9524f06e47d717e41359e07738859cdc365b3042de07d21bfc",
+    "draft-gear:bfa5194b2b4fe059625f4596f850fe63bf62c503c711c55f752994f3a0cb1981": "d67e3c2bb218d3e62de9e5014303214d86eaa801ed90ffbb0d05f9125a3914f9",
+    "draft-gear:d3fb54d97bad777c595ad0870786fb35acb735068a404f6d5950a4545d8f067b": "6367c000a9390ea6a66115a526b947b2f4a80f73a9e9fcbe7766dc732d58e7ef"
+   }
+  },
+  "stock-sheet:40k-app:v1008:adeptus-mechanicus/units/skorpius-dunerider": {
+   "card": "559f97c4c1059b799b03c867a63a2f10fdf95760038eb63002509f5947586c57",
+   "gear": [
+    "draft-gear:0c08f55d4b6d4bab6a89d927e9af2d9c8a784ec875626cf1a1f5e0656f8038df",
+    "draft-gear:8ee7b0bfbd60542fb7a11107ae7d7ecad6fc722d23bf58c6ca5703f99bbb3883"
+   ],
+   "model_hash": "3f2bcadc54b76b3a4e2c36fd53e11ebeac1530ef62b05edee34203637e7d2f50",
+   "owner": "40k-app:v1008:adeptus-mechanicus/units/skorpius-dunerider",
+   "profile": "draft-model:b6c25b67a81012cac69a076fc165fe1a2105e71492382053d8462574a2130000",
+   "record_hash": "80217477ba8899608b5cc9958ed942b690cae83251203443b1a9cfa3ce8d2e7a",
+   "weapon_hashes": {
+    "draft-gear:0c08f55d4b6d4bab6a89d927e9af2d9c8a784ec875626cf1a1f5e0656f8038df": "55f8280ac2f7bb9d7a9ea8aa3d7bf8ddcc4f4d9f02fb9d041f4f77a1fc43d8fd",
+    "draft-gear:8ee7b0bfbd60542fb7a11107ae7d7ecad6fc722d23bf58c6ca5703f99bbb3883": "773d430977697f4696e891ac701232633c926a9cc2a91a09961510b7e8898c3f"
+   }
+  },
+  "stock-sheet:40k-app:v1008:aeldari/units/falcon": {
+   "card": "688b53e474dd448777629a6f5f9b97a2b528ab414d0ceb57c97718149048b3f0",
+   "gear": [
+    "draft-gear:03c57f2a44def62dfd977ec9dd701be13cd6f3a84e6547871c8c9b55da68f32c",
+    "draft-gear:0d24ab2ae64cb1ff75c4b1b864ee1ba52974189937b249368cfc13c769eef0ad",
+    "draft-gear:562c0e42a57f12a4f751bac0310f59ba1bf40fccdcd3dd5e1fa7ec597b721132",
+    "draft-gear:677563c672f6d457c1cea47f06848bb8a4a6cf0e78daabaa185b7c55eac4c7c0"
+   ],
+   "model_hash": "4558e0ab7e837cbc58793f6a20bced9f37b7b749fca0a3910131b2f96f462398",
+   "owner": "40k-app:v1008:aeldari/units/falcon",
+   "profile": "draft-model:f3f6111c0af49423b5c11e64bced1c621e6f5a9599707b43195036c63d9abc3e",
+   "record_hash": "5806b2b4ac3766f6fb76a3377f49b1d0e3ea90dd9b4d56a2c36818aa87bdd413",
+   "weapon_hashes": {
+    "draft-gear:03c57f2a44def62dfd977ec9dd701be13cd6f3a84e6547871c8c9b55da68f32c": "26d0eec2dee9c7bdd7e9c623d8a6f87667f9d9ebcdc27d79e3f00578d6e6ece8",
+    "draft-gear:0d24ab2ae64cb1ff75c4b1b864ee1ba52974189937b249368cfc13c769eef0ad": "95981b122ceb5f695135d08837f7c7dca0deb0d85d11f9bb9c34019f31485f77",
+    "draft-gear:562c0e42a57f12a4f751bac0310f59ba1bf40fccdcd3dd5e1fa7ec597b721132": "e0e835e072d1773fcc0c4ed4f0da9dc9f1e2a6246d247707f233e14ab7e36c79",
+    "draft-gear:677563c672f6d457c1cea47f06848bb8a4a6cf0e78daabaa185b7c55eac4c7c0": "58213ca03bf0443f5fe58f30980246d9983dd2b4fddb29dbec611c0f1dd095ed"
+   }
+  },
+  "stock-sheet:40k-app:v1008:aeldari/units/wave-serpent": {
+   "card": "ff3c132342a0b04d4eeb6eab831a00b1a889687f9b22b3e4e44e2ed27db98fc6",
+   "gear": [
+    "draft-gear:4f0a1564ceafce4501a91cdb97b3adf5230d6485daedbcd7c7c7bc650e27c62b",
+    "draft-gear:769c2d1265a26d9568cde4b518b8618fe6b24ca0b0644e62d3bec18345991879",
+    "draft-gear:b92b2a6efadd3cd75376540b77e6e41f828bf3fc08701260744f3a40da518bd0"
+   ],
+   "model_hash": "65566ef97f5987dacc8626cf6be6bf9e0cbb0d0af0ace3bdbad569ca4409f261",
+   "owner": "40k-app:v1008:aeldari/units/wave-serpent",
+   "profile": "draft-model:64166141255c2a23ac6c367de6b4576f2e79eb4ec2a6b0bc8163958894ce25cc",
+   "record_hash": "d845818ad739fc1b22874f1beb7dacead81d0a9efc265d8520ae4708b6b3f4fb",
+   "weapon_hashes": {
+    "draft-gear:4f0a1564ceafce4501a91cdb97b3adf5230d6485daedbcd7c7c7bc650e27c62b": "5a14165dcad061d8b6a639dd371c6c6e12bc403a9a4907267cb6d56df19ccc32",
+    "draft-gear:769c2d1265a26d9568cde4b518b8618fe6b24ca0b0644e62d3bec18345991879": "763908a349c661a1d59fbd481999509f0b14819ecdfe7f7d8a0aa4ec6fc5ee6d",
+    "draft-gear:b92b2a6efadd3cd75376540b77e6e41f828bf3fc08701260744f3a40da518bd0": "8211d394f437cfe44f26e2b01193d69a7d075c889f5841f832e1fe58073d8ee8"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/baneblade": {
+   "card": "dd3dabbf03679f94c6d3428a24b6b78afc0a96d66e7edc6cb4f5848607d67d71",
+   "gear": [
+    "draft-gear:256caf0f855e7b9175797311c4a70b8b149a07b157027d5671141f8094389935",
+    "draft-gear:4e9004cc196de5c31a7bab9dc797cb892957601a9603a24189a42e556b912b52",
+    "draft-gear:60fae325d59e62c709212792852b2286153a5fc4bcfa0d23fe5f92b774688e7a",
+    "draft-gear:60fae325d59e62c709212792852b2286153a5fc4bcfa0d23fe5f92b774688e7a",
+    "draft-gear:7d43a217f7218573e86c942acf41dfdc54f516df43f5fbc9a13e54248614900c",
+    "draft-gear:7f3be1288dd37b7480bd59edc08f0eccfe4b337102afdbb1fb5246f88a458a21",
+    "draft-gear:9c82ed44cadaabbd3f818b78da45ca5992dab3e7eb2a67618552fb9cde0f3bf8",
+    "draft-gear:f3fdb3dc5b36a5b37c5fac23162fff5dba6a0cef7a6a6502493b615ec2beeb4a",
+    "draft-gear:f3fdb3dc5b36a5b37c5fac23162fff5dba6a0cef7a6a6502493b615ec2beeb4a",
+    "draft-gear:fccd9a811bb916082c18c7015bcda1a7b3a22d59b3d6cc6e347b5dff6921109b"
+   ],
+   "model_hash": "04aa14f887a4335cf28a59fb36c2a1a7071945f06a51a60e4fdc5a57af8af702",
+   "owner": "40k-app:v1008:astra-militarum/units/baneblade",
+   "profile": "draft-model:f58f26a0bcd55046932ba4141adfe9e6ba2d32137b4f0706bcac5cd25b2ca698",
+   "record_hash": "b4c86e7e97462063de5a91f64f792d118f82bb4091fad827d24ffd4e0dcd81b2",
+   "weapon_hashes": {
+    "draft-gear:256caf0f855e7b9175797311c4a70b8b149a07b157027d5671141f8094389935": "1ae44bd1875d92ad649e99adc782187c1244a71485d9a4c4622d1c36cfc4a460",
+    "draft-gear:4e9004cc196de5c31a7bab9dc797cb892957601a9603a24189a42e556b912b52": "8cc5a5ef70c6b88e011ff6cc736b754b3e98a065e959455300be0eab77480eb6",
+    "draft-gear:60fae325d59e62c709212792852b2286153a5fc4bcfa0d23fe5f92b774688e7a": "5b7404e50254236522dc10c1579aab9be51da156935f14357145187dfb2a5568",
+    "draft-gear:7d43a217f7218573e86c942acf41dfdc54f516df43f5fbc9a13e54248614900c": "3768342ffec03b79b74cb601e2d4893ab12d834f613eea6c1af72c814aa0b6aa",
+    "draft-gear:7f3be1288dd37b7480bd59edc08f0eccfe4b337102afdbb1fb5246f88a458a21": "3122082dde6da58d74e0c7f13e559660db172e9761b443dafd20efd3f65e6e4a",
+    "draft-gear:9c82ed44cadaabbd3f818b78da45ca5992dab3e7eb2a67618552fb9cde0f3bf8": "9bf69bf6c7264d8d5409de336e55a3e89937ce8d282f033f2578fe904bbed401",
+    "draft-gear:f3fdb3dc5b36a5b37c5fac23162fff5dba6a0cef7a6a6502493b615ec2beeb4a": "2382839c5136c9f5ddfeb0b4bb79880da32723c84fe1ed13f328e933cd7e1916",
+    "draft-gear:fccd9a811bb916082c18c7015bcda1a7b3a22d59b3d6cc6e347b5dff6921109b": "9bd6715f69a078f1eaa4181b595157f64dc60f9adb251350aa92ad4432236763"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/banehammer": {
+   "card": "cbf39339643cd138ad637c0ab01e29bcaf594eb02f8be1dff9acb908fec9de27",
+   "gear": [
+    "draft-gear:209f42d26744adb53bc6064540932f852e5683bc8de33dba673fe28c32608174",
+    "draft-gear:2b4d5be7672765c30400dde6c2498296e7e0fb3ab9fe984a414a5cb7c00f4548",
+    "draft-gear:3244bd86f9a08d8c2c5f4894e8413dbcb56f0d36ead3521678c2291d0b4541af",
+    "draft-gear:3244bd86f9a08d8c2c5f4894e8413dbcb56f0d36ead3521678c2291d0b4541af",
+    "draft-gear:a27280fc6def8f596e6f3e95bfcd33eaab83dbe0b9b78abfb0bfff3bfab9326e",
+    "draft-gear:a27280fc6def8f596e6f3e95bfcd33eaab83dbe0b9b78abfb0bfff3bfab9326e",
+    "draft-gear:bb4b68d4a556733271ec636e3bf396a9a32ba8e6eb5907c4208143260486829a"
+   ],
+   "model_hash": "4aec053f7a9149098416cfe67e387b70534117e71b45357c2b34eead0e3e1d71",
+   "owner": "40k-app:v1008:astra-militarum/units/banehammer",
+   "profile": "draft-model:3a968c11dfaafbd66ee104f4bad186e5b10e9b5ee4ad3736351c7386dae82e96",
+   "record_hash": "0ea867959c6c71b8647742859fb7c0e1fa682703c2ded52b17c3a73c8b34ea61",
+   "weapon_hashes": {
+    "draft-gear:209f42d26744adb53bc6064540932f852e5683bc8de33dba673fe28c32608174": "2c3a179ba16177f1413aa491f6d29cdfb5b544cb74d7ab0b94d814d002e3a85c",
+    "draft-gear:2b4d5be7672765c30400dde6c2498296e7e0fb3ab9fe984a414a5cb7c00f4548": "3ba55ff340e03658386e9ce16f6ef103fe6c041d0ff037629efdfee4c7404158",
+    "draft-gear:3244bd86f9a08d8c2c5f4894e8413dbcb56f0d36ead3521678c2291d0b4541af": "68798a4523b721d5ad3f34f04ca6461c4b15c65444580aaef4f32e7ff2a8c28b",
+    "draft-gear:a27280fc6def8f596e6f3e95bfcd33eaab83dbe0b9b78abfb0bfff3bfab9326e": "e52833941b21a77708335e7228295ca872ff3b993ef5d3fdedb335ee7e88c203",
+    "draft-gear:bb4b68d4a556733271ec636e3bf396a9a32ba8e6eb5907c4208143260486829a": "e133ba37ca209feb817fa18da2afdf4a3242de319f1eab89247c34bac0944c8a"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/banesword": {
+   "card": "607f5cf9db7ff36ba02ab7582af9882cba537fce53fd84c88ecb3f073d19bc38",
+   "gear": [
+    "draft-gear:4d66e4bd8db5b49c0782722a01466d5857f47c5643a6586a37a8af7003632b14",
+    "draft-gear:4d66e4bd8db5b49c0782722a01466d5857f47c5643a6586a37a8af7003632b14",
+    "draft-gear:52ec7a20dde7f426aa6aff891eddb58e158cd6e3fa8a27273a79c080462e52ec",
+    "draft-gear:52ec7a20dde7f426aa6aff891eddb58e158cd6e3fa8a27273a79c080462e52ec",
+    "draft-gear:82d2c728b400f1cf96f4b86f1a24adfc71ab14079dcc5f172d2d674913a48d1d",
+    "draft-gear:afe981d42a14482d11565a1c434d48ef01e468aaab326da5453fefc201be7cf4",
+    "draft-gear:c6b11f78e5cfd62a02b8ffb90dfccca0d3d8bd93c06c59bca26b64a93d290371"
+   ],
+   "model_hash": "1d009208587423b648d2c9ef954601a8f4b09a702cfe41ade0086fff1ba6dfe0",
+   "owner": "40k-app:v1008:astra-militarum/units/banesword",
+   "profile": "draft-model:46ceaf4d46e22c411ec610f901e2dd661ea6c1e8dc8b23bdbff18ee541f244c8",
+   "record_hash": "a99860b83ea58b6a942088206cc7fb04a5ff5d4d2ad85ae0d45c6e2b073b4a34",
+   "weapon_hashes": {
+    "draft-gear:4d66e4bd8db5b49c0782722a01466d5857f47c5643a6586a37a8af7003632b14": "206701839229f9d0daad7727c9b479df08e58e59afc74efe3294379e1b38f621",
+    "draft-gear:52ec7a20dde7f426aa6aff891eddb58e158cd6e3fa8a27273a79c080462e52ec": "de24600a1821264b2d23e4b83f5d4336ef6217218a163367b8ecf12e12f8a5fc",
+    "draft-gear:82d2c728b400f1cf96f4b86f1a24adfc71ab14079dcc5f172d2d674913a48d1d": "53db535c6178a8f7c5db153e4555ac46cc17ef8d78a6f681e0e67d4a195f4800",
+    "draft-gear:afe981d42a14482d11565a1c434d48ef01e468aaab326da5453fefc201be7cf4": "81a7b66760b732e8123b49aa987431314846cb1da4752cc94c1ae8ec900a49e6",
+    "draft-gear:c6b11f78e5cfd62a02b8ffb90dfccca0d3d8bd93c06c59bca26b64a93d290371": "9d9cf4d5ecd07803dec198ff26f6a5aa758cce6aa0e9d71395348e1ab6033b67"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/basilisk": {
+   "card": "76d71c73d1689a9bb2a67bf9832af36c96aa9c75c955f5b4d8f0c59af8057b19",
+   "gear": [
+    "draft-gear:104e6a7e7b69b10e71a14c0a89643a197e2e69006d389efc4075efd0e5c0631f",
+    "draft-gear:3b063c8ba09b30ae3f4ec638dd459b2a88573308aa0b6267673ce2925e6db172",
+    "draft-gear:c6de3cc7d005f1f88ceee43d3ec95b3d323cffa0a000a23feca801608d3e12fa"
+   ],
+   "model_hash": "0bc3731ad94b81b5795a42ce48c2365f6d8785e17256a85dbfcc6715c4e3c18d",
+   "owner": "40k-app:v1008:astra-militarum/units/basilisk",
+   "profile": "draft-model:8efe08f40ca57814c5773cf34e114074c193c69554d3bb80563e8bdbecc62e06",
+   "record_hash": "f332a698192ae11c4b34dd3a6c84b407b3683720726881ee2652b9ebf50ebe7a",
+   "weapon_hashes": {
+    "draft-gear:104e6a7e7b69b10e71a14c0a89643a197e2e69006d389efc4075efd0e5c0631f": "400c12e6300b5e2f8a2c55f66491e2b6b89048c0f2f21c59d5958718828c5035",
+    "draft-gear:3b063c8ba09b30ae3f4ec638dd459b2a88573308aa0b6267673ce2925e6db172": "3c7d8a1308d86cf73dd8412bf20ed534f38261ddba7f622ba5d74d692c76bd5b",
+    "draft-gear:c6de3cc7d005f1f88ceee43d3ec95b3d323cffa0a000a23feca801608d3e12fa": "c69a1e13eda935961ba3c3f6b1a1dfdddbb6f86a8f3d1657f2d12a2a12004875"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/centaur-rsv": {
+   "card": "c039c7f987eeecdbdaad42543e7052b7d1b89c7683b10c172bd9035629136c3e",
+   "gear": [
+    "draft-gear:0d6dc9ab49d1ad5a201aadc3f3f5cb1ca93b5ceb8e35e30e86d2d2271256560b",
+    "draft-gear:8c82b3ef0e9cc31ef02d5dfb510fe446f05746822fc8faa4d6e8a30d65292698"
+   ],
+   "model_hash": "793c6a3ee2cf17249341e22a757fb85b0c89d8542c38812f527405fb0ecd9096",
+   "owner": "40k-app:v1008:astra-militarum/units/centaur-rsv",
+   "profile": "draft-model:dd6bda25ae4f1e1d3e2dd81f82235d82f0010e49febd8503565e3760477326b4",
+   "record_hash": "ed97d88a9e2c81f6c477c0b34f50f178ed81ac150b67fbc70d3f2d72b87123c5",
+   "weapon_hashes": {
+    "draft-gear:0d6dc9ab49d1ad5a201aadc3f3f5cb1ca93b5ceb8e35e30e86d2d2271256560b": "0fe4f1282b04bb79c5cbadb712fee5b8b52a61d9d9276a3745aaeb5dec329b3c",
+    "draft-gear:8c82b3ef0e9cc31ef02d5dfb510fe446f05746822fc8faa4d6e8a30d65292698": "720e59e37cdb87811191a207ffdca561a938a34bcdfea0e6676a5aa0133d4869"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/chimera": {
+   "card": "59b08c15a99568643a5d7045f9cf1a604d60cdaa3e8a076defb7ace9c03db5f3",
+   "gear": [
+    "draft-gear:2cd14fc7eb26d5db4c3426099b984bffe074b3fa5d752e08cab1d8b2db478c3b",
+    "draft-gear:48d7b105ef04331a604cfe16c5323467862e5872536d98b36143e77610e0a908",
+    "draft-gear:5987094327de368b23408447c1910e54e996dd29d4acac345a78d7b12ab9b0b1",
+    "draft-gear:df8a15c92e23733fa3363715fa7d92dfcd415d2b6ccdc9263a00f3942af37434"
+   ],
+   "model_hash": "3a430232ca2bf18e017b2d7128f1f02161ac4a1d2e9ef8f3ddb5795e27f0040a",
+   "owner": "40k-app:v1008:astra-militarum/units/chimera",
+   "profile": "draft-model:6fdf5ce7256b6817623cd9b5a7b8479529f5f1ac728002357996be5fb6140e60",
+   "record_hash": "1eb76b37688924affce475874697a35046fd3bb262d1a59c21e93199a2d0380a",
+   "weapon_hashes": {
+    "draft-gear:2cd14fc7eb26d5db4c3426099b984bffe074b3fa5d752e08cab1d8b2db478c3b": "405058460dc8aa87d16c246534f652a8bb97316e44a67bc58108bdd32ad768fa",
+    "draft-gear:48d7b105ef04331a604cfe16c5323467862e5872536d98b36143e77610e0a908": "e205c68b32338b56c2b56d33f13340fa8be45338480469fed0f8bf7b2ec392c3",
+    "draft-gear:5987094327de368b23408447c1910e54e996dd29d4acac345a78d7b12ab9b0b1": "9c16570960651ade9d787293de1cb03067b869c00ddde4d96c71f7973cc38172",
+    "draft-gear:df8a15c92e23733fa3363715fa7d92dfcd415d2b6ccdc9263a00f3942af37434": "622d8a5218f9cd4b0225e426cad88cf0a1cea9b4c3818c686007c164bcfd0157"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/commissar-graves": {
+   "card": "998f582ff47f5b39a45406b14cee73b7e9084535757e8289f78e4a9f20644cfa",
+   "gear": [
+    "draft-gear:140425987f158563ac5d54f820c648a0f6aa78a608ced4506899d7bc19127177",
+    "draft-gear:1fdbc4ad7905b223dfacd7be9e6aef6b27fe57a66495838033194594c90a81c2",
+    "draft-gear:3ce98d8e57c1583bba952933dd5fcbbb44198ae021f9c2ff41e793a9fa5c5e8f",
+    "draft-gear:685fc8c110a00e54cffdce8a300c8754826835d25b3892e788a91fc9e65144db",
+    "draft-gear:685fc8c110a00e54cffdce8a300c8754826835d25b3892e788a91fc9e65144db",
+    "draft-gear:9f9ea025e8abe5f7431e7a7e1b1acd2201e17fee510ab0bbf3a6eed7d7018100",
+    "draft-gear:df59cb5186f1a064f3fe32250a3613b0a83b03855699b7f1a612e9dd19ebd173"
+   ],
+   "model_hash": "45ed11d9f82719835068ff8c37d5d8630b434406c65120f1b8d617b748a7b1ab",
+   "owner": "40k-app:v1008:astra-militarum/units/commissar-graves",
+   "profile": "draft-model:491bbbbc148d9ef866d43223ba7ee965ab74b147b025b0052a2e0ef7cce572cf",
+   "record_hash": "14e780d2c8885dd920c018cfa67921516c6e7a63d111dff2410d832edde638f6",
+   "weapon_hashes": {
+    "draft-gear:140425987f158563ac5d54f820c648a0f6aa78a608ced4506899d7bc19127177": "6a353f2743aab581121d57788c44dbe9afe22b1de58ebadbaf6a4db867fa05d0",
+    "draft-gear:1fdbc4ad7905b223dfacd7be9e6aef6b27fe57a66495838033194594c90a81c2": "fcd74456aa1e8e5230dd6e8f3222c80a48fae8505521b7a3639567492982b0ee",
+    "draft-gear:3ce98d8e57c1583bba952933dd5fcbbb44198ae021f9c2ff41e793a9fa5c5e8f": "e1d2c8558be6a549ef6946a197956c4fb88705762a34d0e3bf9b68293ef5c945",
+    "draft-gear:685fc8c110a00e54cffdce8a300c8754826835d25b3892e788a91fc9e65144db": "3887793e55b3b60f395ba3302b4f73b66f614337721b003595e3d7b2c4c2d384",
+    "draft-gear:9f9ea025e8abe5f7431e7a7e1b1acd2201e17fee510ab0bbf3a6eed7d7018100": "5b9c902aedc45764ea6f75a5b57d92fd91c0c9a16820a714b2b90cab367d2942",
+    "draft-gear:df59cb5186f1a064f3fe32250a3613b0a83b03855699b7f1a612e9dd19ebd173": "77c684d93ef0b9857992315a869c0a0ff16b3e97897b66f5835620322e63cc88"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/doomhammer": {
+   "card": "f8c0baa36065aba938ab47cdfe8881fb8f504c4f8f084f9f3c92d4b5529621d0",
+   "gear": [
+    "draft-gear:14fddf704882eb06ead2ec517be1c56cb6f82ec34778898836e417249d67b0b2",
+    "draft-gear:14fddf704882eb06ead2ec517be1c56cb6f82ec34778898836e417249d67b0b2",
+    "draft-gear:5cb45a06b15058353e4e67b7c5b369660c5d6b17912264986cc4c8adddbdf37f",
+    "draft-gear:86bde80e86ed2c9723b7646873f500bcd95e566c40e220e7549d21a3db571b93",
+    "draft-gear:86bde80e86ed2c9723b7646873f500bcd95e566c40e220e7549d21a3db571b93",
+    "draft-gear:a8c99bb2065d222c6f410af7a9598d5b6c9fb8290e26a2812125b3518365ba64",
+    "draft-gear:bdf17b3e117ff9a5d9eb15b0cdf5d87fa38187261da7e595586c88f1a2589202"
+   ],
+   "model_hash": "dc608757d6ce58dc0e459c4b0671800f67ee4031d16fa14ef393fcd926affa95",
+   "owner": "40k-app:v1008:astra-militarum/units/doomhammer",
+   "profile": "draft-model:e10e1680372413956bace2e3831d5fbca1064c8468f91604012fbb46860a2300",
+   "record_hash": "49554032f0c07a2d8f1e39afdee566cf18f0c02ee9fd572b85c9ee0dc3270504",
+   "weapon_hashes": {
+    "draft-gear:14fddf704882eb06ead2ec517be1c56cb6f82ec34778898836e417249d67b0b2": "b9a12f3ffe6fa91b611a4afd11bac767296faf770a445481707f4fdbc759abb8",
+    "draft-gear:5cb45a06b15058353e4e67b7c5b369660c5d6b17912264986cc4c8adddbdf37f": "0fb9ef9ba0599b50796180628df87decd8ecdf62ce7de96513c94adbfeb5e7f1",
+    "draft-gear:86bde80e86ed2c9723b7646873f500bcd95e566c40e220e7549d21a3db571b93": "9812456fd6d1f02b84e1120a459d2fede7d0da13ce7861ea590e5aed10e4d4dc",
+    "draft-gear:a8c99bb2065d222c6f410af7a9598d5b6c9fb8290e26a2812125b3518365ba64": "3be78ec4bd56b167245049a3e65d88261aa4fceeaaa1302523285fc452ee3304",
+    "draft-gear:bdf17b3e117ff9a5d9eb15b0cdf5d87fa38187261da7e595586c88f1a2589202": "5738fd19f5b185a4111c4351424f5c574de2bb71c003c8ff9078e7e021b3d444"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/hellhammer": {
+   "card": "c0e6f99239f518fe4947c95ecec1b311897134b0994755db0b6b3545e7beae7c",
+   "gear": [
+    "draft-gear:0e54509198dd3de27366912e2f71706462c72d62ec413d58726983c8bdcf3f31",
+    "draft-gear:2c0eaf6e8685e1eeea0de43c909a5cd6a9591084b09ad526bd603a68fa4b48bb",
+    "draft-gear:3cee1e022fd1a90d625b883c989912414ca9e32ab7db2d11b7afc5fd9211091f",
+    "draft-gear:4d92cebb517908238b65f39df907f23e1a2aecf502284896afaa00380f66e7d0",
+    "draft-gear:6913be35c89254f77aeede5278179e72904091fca7cd64a7c8fd52151164f4d3",
+    "draft-gear:8448c90b1ab3e76b2966014cfb5dc157fa87637d94f071fee377776fe65a3b5f",
+    "draft-gear:8448c90b1ab3e76b2966014cfb5dc157fa87637d94f071fee377776fe65a3b5f",
+    "draft-gear:b13601947cddc81e94cdf7b78a4b729130ee8c54cd0023a6a2c6cd9ca5bb5ee3",
+    "draft-gear:efa549cc451e1525e1da4772bafd639a980ec69c7b2951b07bf84af6fbb88001",
+    "draft-gear:efa549cc451e1525e1da4772bafd639a980ec69c7b2951b07bf84af6fbb88001"
+   ],
+   "model_hash": "5af808ac686b6e34c0c2a7ab3dbe1fbfb3ecfc916b6be571c2dd74019c6477b8",
+   "owner": "40k-app:v1008:astra-militarum/units/hellhammer",
+   "profile": "draft-model:4775dc45ef6d9f0e4d4f584380f252ac0b7a892b298e15bc336e54c100090d15",
+   "record_hash": "94c0e8ca377a4463ecc2636e36037d849aaf5467cf31fde409921fdb7163e32d",
+   "weapon_hashes": {
+    "draft-gear:0e54509198dd3de27366912e2f71706462c72d62ec413d58726983c8bdcf3f31": "ab71ed2b723c5869bc7d2993739eb6899fc319b0f65282f2d4023f822a165582",
+    "draft-gear:2c0eaf6e8685e1eeea0de43c909a5cd6a9591084b09ad526bd603a68fa4b48bb": "fcf5c6903e4c22c8180aef8098293ed8d35987da16c3ba4bdc093338637dd33d",
+    "draft-gear:3cee1e022fd1a90d625b883c989912414ca9e32ab7db2d11b7afc5fd9211091f": "064ddd34aa6d586bb0e92fc3b03333477b144877732217774b718e36ab79f785",
+    "draft-gear:4d92cebb517908238b65f39df907f23e1a2aecf502284896afaa00380f66e7d0": "bcc794700608c07357ae4e33519cef6c47ea9d4d547ec49048426ce2d2393eca",
+    "draft-gear:6913be35c89254f77aeede5278179e72904091fca7cd64a7c8fd52151164f4d3": "12c0d09089e8490c406d91bf44bfe5b9e9f053ade78027e828d306dc13b0b292",
+    "draft-gear:8448c90b1ab3e76b2966014cfb5dc157fa87637d94f071fee377776fe65a3b5f": "1af31985988327c5ab35652361dd4271b5ad24dd5f55c883040330c66e345df5",
+    "draft-gear:b13601947cddc81e94cdf7b78a4b729130ee8c54cd0023a6a2c6cd9ca5bb5ee3": "5343e9d0907697c53f57f4622640c3dca5a44f88c168dd5cb7b19d072892952d",
+    "draft-gear:efa549cc451e1525e1da4772bafd639a980ec69c7b2951b07bf84af6fbb88001": "778a16f88acb2876360f2264c83456d4a4fe2ff4607a33e32eec02f7f846308a"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/hellhound": {
+   "card": "5dc5fc516b9aed0f6938a35d04a277cb9aa942e800c810828db5564d736eb3ac",
+   "gear": [
+    "draft-gear:4534d9bd0fcd0277e22c3cb30a50de841000df54ff9e941963f730ca2faee234",
+    "draft-gear:823f8f143d1bdf03c6d40c8d02d5911bb4b116a3a64400a98e35059b9d67340f",
+    "draft-gear:c5d25aa00bb1b2346c4bf3064a28062f4de7a842a4167785902fb8ca3ec15869"
+   ],
+   "model_hash": "f58fb3b95c57e5af3e93e267195618b786e0eefcba259087872282456d60b217",
+   "owner": "40k-app:v1008:astra-militarum/units/hellhound",
+   "profile": "draft-model:6ac7e5343c35a278fab1645b54a817a4482f1c39e4002f24ca7691d0805fb09c",
+   "record_hash": "80cfa527d06a7d36c9677cf949ad2a26ce336de0ef4f95370f0587a0590486cc",
+   "weapon_hashes": {
+    "draft-gear:4534d9bd0fcd0277e22c3cb30a50de841000df54ff9e941963f730ca2faee234": "cf743947a0116b662e81a2802b0dbdcbf3be8b22cd16406da51d652f29e17444",
+    "draft-gear:823f8f143d1bdf03c6d40c8d02d5911bb4b116a3a64400a98e35059b9d67340f": "4e36487c663695e7cd889f7293a29bf74f200ac07193dfb167cb2bef358e2116",
+    "draft-gear:c5d25aa00bb1b2346c4bf3064a28062f4de7a842a4167785902fb8ca3ec15869": "2080223ba26df1539f3e4460e16e5c8723e5d17620052453056f1601445c4ec6"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/hippogriff-afv": {
+   "card": "e9e1fa2cf925e7e645e1dc12160b672f860e74bde9d9226debefd06ba44fe1b6",
+   "formation_sheet_hash": "fb3323c7dbeb128ccc6cfc076d0eaaf3d575e71620c82f18c84951c3f99715b3",
+   "gear": [
+    "draft-gear:0a81c14fe7a6185e39e9865936433daca2c99406c3d9a311526178e596d54e3c",
+    "draft-gear:2fb1109677f31425cbcbb3f0ec67d5cafd991ad8c7e66510eba4c658e3094384",
+    "draft-gear:399d3ecaf94b2c76d5531665e7765aed0ee03b20f77b1ca88e2f9bba492d4f0b"
+   ],
+   "model_hash": "b466c71fb6ae718658ca55420e0ce1ad7ee042ac7db6881f1b22073090eb32b2",
+   "owner": "40k-app:v1008:astra-militarum/units/hippogriff-afv",
+   "profile": "draft-model:6c0afb2d8f40cee02c2b0964e7cb81a0e3f8ff05d0a5693da0afe86ee95031fb",
+   "record_hash": "a95674f98c714ebeb5edeae471a1483ed1f95cd7231941f9c3ce4a4507539784",
+   "weapon_hashes": {
+    "draft-gear:0a81c14fe7a6185e39e9865936433daca2c99406c3d9a311526178e596d54e3c": "2c81246a44774c3629eaf8d6500c6277432f9d6be6b8038ff35b05893b8d5f24",
+    "draft-gear:2fb1109677f31425cbcbb3f0ec67d5cafd991ad8c7e66510eba4c658e3094384": "4a186881aa6d4a53450aaa6f49bb2ee8058bf3e39dd497b6de0c1a28cf996099",
+    "draft-gear:399d3ecaf94b2c76d5531665e7765aed0ee03b20f77b1ca88e2f9bba492d4f0b": "7abfb665fe2af52f399bb3aa3b31696fee749e2007cf456bceff7de10f582866"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/hydra": {
+   "card": "08e02e99adc19b9d8ae6ac90b2976f1f6c76625ff0bfcab41bcebed4c3ee71ca",
+   "gear": [
+    "draft-gear:59ed1f2b7d94be03c5c34e328164b90bcdba651b49c2f2fba2666d07b3541ef9",
+    "draft-gear:b6710e3a34cc88dce73129dab998d1a0b54c9b5b82712cfa47e8193ba6203a88",
+    "draft-gear:b7c52e357c2b61f294886ad7c88a2edaa8fec2347bee57683e5a836fa6c4102e"
+   ],
+   "model_hash": "b8f87939b31e55b3810e3ddabf9a7928eadf68d7d612397c8fdd50c466e718e4",
+   "owner": "40k-app:v1008:astra-militarum/units/hydra",
+   "profile": "draft-model:7006f49f670ea1e718597c47a695d3bc4d151b2c3c641a6f3c0c3d2cbed7b715",
+   "record_hash": "c6a7bb7a4311a773b97608b910450b51c0dda054442ece5b6648797984daab74",
+   "weapon_hashes": {
+    "draft-gear:59ed1f2b7d94be03c5c34e328164b90bcdba651b49c2f2fba2666d07b3541ef9": "5aaf9f313ef71eae1f8137681a5a3444cfec331230927e9bc19fec2c5053842e",
+    "draft-gear:b6710e3a34cc88dce73129dab998d1a0b54c9b5b82712cfa47e8193ba6203a88": "e12a4c5790ad7a1901617d10155f66711abe03a949b9f01fcfa64e2e6595be9b",
+    "draft-gear:b7c52e357c2b61f294886ad7c88a2edaa8fec2347bee57683e5a836fa6c4102e": "038142f87a9f566992982bbd09108d4d30fbbc1b86fdf124919f07c884a4a24c"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/leman-russ-demolisher": {
+   "card": "4111824fd75c11941bd2dfd4782431136f16cd8c67d8d4b36b48af45e7bfef29",
+   "gear": [
+    "draft-gear:47c4bf8e32a0d72a1417dad6cb1e617d32fe42b869179891aa8151a78538299d",
+    "draft-gear:9287060512b47edb1bee3075e53a185272b8a8a7684764a14da604fa3f01ddab",
+    "draft-gear:d4a8623b2dd44b10f56f5c202bdc8cf2d369b4ada8b8ad512f94ddec49d4589c"
+   ],
+   "model_hash": "a02bbbf3fb83701e672ab2b77095f02d6ac88e0d2006184bce2b450cb7a3ba8d",
+   "owner": "40k-app:v1008:astra-militarum/units/leman-russ-demolisher",
+   "profile": "draft-model:20b412af3bbee7952702a9acf4d664f8422f38991bb0eab9f826194393d95a6a",
+   "record_hash": "64767ee727e6d3c5b8572cfa6c69f478d78609258a014743d56e9f132191d08a",
+   "weapon_hashes": {
+    "draft-gear:47c4bf8e32a0d72a1417dad6cb1e617d32fe42b869179891aa8151a78538299d": "1984e2992dffb08d6d09a4fda6718ac2dffa93477b156c6a0fa279c3cdfc1225",
+    "draft-gear:9287060512b47edb1bee3075e53a185272b8a8a7684764a14da604fa3f01ddab": "85b827bd14fa22ee8909c326b3a3799f067bcec1723301e38567b708714f6904",
+    "draft-gear:d4a8623b2dd44b10f56f5c202bdc8cf2d369b4ada8b8ad512f94ddec49d4589c": "2698a5a93d62322bc1620103377fef9e2cdac307403252958cdf1b4dab95c143"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/leman-russ-eradicator": {
+   "card": "c6d24ae4d29676a04d5af71c83c7041c69934da36403c887fbfbdaf7478dff26",
+   "gear": [
+    "draft-gear:918fadc0a8ef81dfe619b86a61a358b2090a4a5e0f22895848282c664e9eaade",
+    "draft-gear:952d67c8203281a1f299ee13f4dd4da30f7dca6abf95b905be4439ad76eba4ff",
+    "draft-gear:b661e284d3639ad927c1a9e0cdfeea199e09eab7861b83031f2a1d9cfb500555"
+   ],
+   "model_hash": "17c13869d757e0d00b9dbb228455d30e3757a193bfced31f12e8b94e4e5e40c5",
+   "owner": "40k-app:v1008:astra-militarum/units/leman-russ-eradicator",
+   "profile": "draft-model:e0987458cdc20ffaa23b988776605f574625df645b0c741b9db6a7aaf680aad7",
+   "record_hash": "0fd6c388e1388ad7c14cc7d32c05698f471eb18fc59b08169ac8f42b8bad05fa",
+   "weapon_hashes": {
+    "draft-gear:918fadc0a8ef81dfe619b86a61a358b2090a4a5e0f22895848282c664e9eaade": "67066b43114275b4856b7e53a16b01a8ddbbe50b8afbf72f21919d4a6486d81f",
+    "draft-gear:952d67c8203281a1f299ee13f4dd4da30f7dca6abf95b905be4439ad76eba4ff": "8aa4619c8b8e4d6f1c0dbd460a064d77d1021d4d79219fea15ce92bcf4cc4507",
+    "draft-gear:b661e284d3639ad927c1a9e0cdfeea199e09eab7861b83031f2a1d9cfb500555": "287aba120871c4a16410811cf2e5fe0b7246516616584982dd79d60f61be9ce0"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/leman-russ-executioner": {
+   "card": "8a45177d2e5f31d2c2728959faf08218d8f7a32d68e4884b7e45d4284ae07e12",
+   "gear": [
+    "draft-gear:0e50a2a8a4fa52434a486fc94235cd6d61ca4a5835e0271bc922fd5c5bcba000",
+    "draft-gear:ba1cd3a7c7818905ee27df0655c5f29bdc21e584f11585a39ed62fe440c41a1a",
+    "draft-gear:d06c445f88d558950785011b97ce0da51408a697ed6b1d5f5af370acbc6fbf35"
+   ],
+   "model_hash": "3f7d20c3dd4064dc862b600e599972545f604b5b97522c605b878eaa8f7f1d98",
+   "owner": "40k-app:v1008:astra-militarum/units/leman-russ-executioner",
+   "profile": "draft-model:db4b302680d3f7420ab4eaf87fe94d4ec59ba54ff5595093162bc979ad54841a",
+   "record_hash": "312a1a4bee503e113d8c1027a91ce15d70bfecc6fd1f9bee251ec8ed2b012a13",
+   "weapon_hashes": {
+    "draft-gear:0e50a2a8a4fa52434a486fc94235cd6d61ca4a5835e0271bc922fd5c5bcba000": "f1d0abfbc0d95b2f41962179146fb120d6f62d085d6b485202b5f390e73a04d3",
+    "draft-gear:ba1cd3a7c7818905ee27df0655c5f29bdc21e584f11585a39ed62fe440c41a1a": "2d3c61fd1bc55c6542fdf1459eebe8523b3753ae9557e5ea04cd80ba7a49147f",
+    "draft-gear:d06c445f88d558950785011b97ce0da51408a697ed6b1d5f5af370acbc6fbf35": "9958eb2c583325de6a9be98aa47815a972e553454b068f2f98084417739c7b9a"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/leman-russ-exterminator": {
+   "card": "7c9bd9ac9a9a78ec232e733fcd1302b7b77aea4191a692337b0c303885720bf9",
+   "gear": [
+    "draft-gear:0e46bd24f81e7e0cd7ef5efd1b980b31f687e443455bec40e957712e20697850",
+    "draft-gear:bf814ba3e953f5f0fa2e861a3344dd923c5f563cbdbcc61bd10df565e0905f05",
+    "draft-gear:f57d158d7f74d21e90ea2845d504e647ebbcbd061f9fa739788ec2716dee26bd"
+   ],
+   "model_hash": "592037909090a5575ede0042fe8014e8448f03c1656ade15d657aea37a2743c5",
+   "owner": "40k-app:v1008:astra-militarum/units/leman-russ-exterminator",
+   "profile": "draft-model:1344672d89c3cc74c84af2d63edfd1e294eaa23cc29e6cd08a81acde002a279e",
+   "record_hash": "340a2df304ddafd9e66353ccf5cc0ae6c89fd26dac4d3abf37572059a6527eee",
+   "weapon_hashes": {
+    "draft-gear:0e46bd24f81e7e0cd7ef5efd1b980b31f687e443455bec40e957712e20697850": "44f2c5a18d44737869b58ed46812fcf56747d3933cb93152de043af7a2973d8e",
+    "draft-gear:bf814ba3e953f5f0fa2e861a3344dd923c5f563cbdbcc61bd10df565e0905f05": "94f677241a8e9f0eb99c02b69c461f98dde88a357021c56bf3d433302831c959",
+    "draft-gear:f57d158d7f74d21e90ea2845d504e647ebbcbd061f9fa739788ec2716dee26bd": "bf40cb778147f5eeffe09c8eda6289c1dbffb4247f3421715697ccafbf684261"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/leman-russ-punisher": {
+   "card": "20a1e3ee663b11118e85fbbbe2471eab9a89bd1d6aa04e5384626f1b29bcd65d",
+   "gear": [
+    "draft-gear:4dfaa8618676ba8cae36c0ae7cde08605651e31482a8a17d9ede17b6d23860db",
+    "draft-gear:984f3a8445bf7a4d00874601d2dc9794ace15cb33a54b05a3f476fb92ec4ffa4",
+    "draft-gear:bb4213370812ba1a1f1c5c1c575b224da8c4d10db61bd20f1210e355a580a87c"
+   ],
+   "model_hash": "7b71c898ce4758908484385fdc47af4df6e99e9211b19c77709f7f86e52c88cf",
+   "owner": "40k-app:v1008:astra-militarum/units/leman-russ-punisher",
+   "profile": "draft-model:59070528d45c57d2077d4efc2db3da83e9a750075e1317dafa5c251879c74e2c",
+   "record_hash": "90b878b513d35dfcb2be1608531b17e8b6f3193a75df44be196be35b6f58d953",
+   "weapon_hashes": {
+    "draft-gear:4dfaa8618676ba8cae36c0ae7cde08605651e31482a8a17d9ede17b6d23860db": "832e77f1b2201a1c9c9b2f01866eed84efe76bc0395d2c3ab6d0e3ada04ffaad",
+    "draft-gear:984f3a8445bf7a4d00874601d2dc9794ace15cb33a54b05a3f476fb92ec4ffa4": "3aa603536311497d91df147c1e32b95a4998ac40d0f8f1888d34ff95dc031b7d",
+    "draft-gear:bb4213370812ba1a1f1c5c1c575b224da8c4d10db61bd20f1210e355a580a87c": "6dff0daf48d3319e6c19f0cc0f4f8620747b09507e6227303e4e5e01c35937be"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/leman-russ-vanquisher": {
+   "card": "e65121863c42ea80e78beedc8014ba1e36da7c78060cd84268daaaddc487caa8",
+   "gear": [
+    "draft-gear:28865e6d40a11006dfa3b0676c2ebecb9b7f179a82c421d3f775f137a5a123c9",
+    "draft-gear:9bd11496ed5a5426383977501d7bd84dd9d703cf42f13df2a30d085bed7d3a3c",
+    "draft-gear:add371ef966d0b560837dc526e2a8376c38b4fabceba458ba22b8430e608458b"
+   ],
+   "model_hash": "ade46a1db7b2b73bb35160e32835ea410470787d5c3e054c12f34b5cedaaea73",
+   "owner": "40k-app:v1008:astra-militarum/units/leman-russ-vanquisher",
+   "profile": "draft-model:57b4073798906a8693259a824addd7698959f12f7426600a7f0f3060230db7f8",
+   "record_hash": "230932d13518770b79a2481a481fcdae49edb17a38261ae06f51aafb2d5fb4d8",
+   "weapon_hashes": {
+    "draft-gear:28865e6d40a11006dfa3b0676c2ebecb9b7f179a82c421d3f775f137a5a123c9": "320ec69a726de014ac349d45b832037c2a27643f88c53da2e317f7e91acfc7ed",
+    "draft-gear:9bd11496ed5a5426383977501d7bd84dd9d703cf42f13df2a30d085bed7d3a3c": "488c6f642025487f309618df5c674146fd7e9f1bd585703e34bf63285ee575e3",
+    "draft-gear:add371ef966d0b560837dc526e2a8376c38b4fabceba458ba22b8430e608458b": "4b1b9f85be43f020601f4d65e4521c5d1cb2e72bce381b0be391d05b0552c592"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/manticore": {
+   "card": "ce8a9617144ea06da706284f4782f41e13db56d31a43a47ee37c41e990ae0a1e",
+   "gear": [
+    "draft-gear:10f132c25aa4a8fb6c3426ad1fda0178493a929f5c955bf22bbf131c4f2a3759",
+    "draft-gear:9a0690848e377c0266c1290f24f4e7f51d7f62adcc51946758f106463d1ef6f5",
+    "draft-gear:c9d34cf5425960d0b1add8773a5773e8770b60c940b71423e2e4a21c4045b341"
+   ],
+   "model_hash": "fa74398cb312e0a789657f4aad5ef5056cef57123a5fb84f73f8807644d2ad8e",
+   "owner": "40k-app:v1008:astra-militarum/units/manticore",
+   "profile": "draft-model:4d5e0aa4df77ff5d7401f78cb7b340852b129df8dcb32ad40546c6eb9aa00ec7",
+   "record_hash": "fd06d4ee2cfb5fbbc6599c901cee1cbbee75363c7477e43c2a13bfe6a03f90d9",
+   "weapon_hashes": {
+    "draft-gear:10f132c25aa4a8fb6c3426ad1fda0178493a929f5c955bf22bbf131c4f2a3759": "fa8d37789e85edbe056364de33e93dd4900211db6865759d89831632b5685837",
+    "draft-gear:9a0690848e377c0266c1290f24f4e7f51d7f62adcc51946758f106463d1ef6f5": "1bcc5f6b97604a467ff646935936fcc1299509e0495f48e5a906fb77a35c3bbe",
+    "draft-gear:c9d34cf5425960d0b1add8773a5773e8770b60c940b71423e2e4a21c4045b341": "b5d8bb72f47f4cb4854be809f1ca69dc607a7fd42e73f3513bf7f13da3ff4272"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/rogal-dorn-battle-tank": {
+   "card": "fc5f729df56496b464adfb3771eda9b85f235dcafb8808a2986b2efbd54f055d",
+   "gear": [
+    "draft-gear:03e3059bdcfaf266bf9e2b794ce9eaaaf6b5f5c7d4224d17bc1de7737edcdbb6",
+    "draft-gear:7ad183519bb66d9ce6f3079565cd5de5c320c500c907d4bdd628aa216866b6d3",
+    "draft-gear:d6fc2277be4f0c5ec9268a221edb162fa8184da3aa84d925b20a5b49817c58a9",
+    "draft-gear:f0e0281f0609314aca9f6a73c6988571464767abbdb3a8fb98f7dc37f374f17b"
+   ],
+   "model_hash": "bc8508499f03f2b41e43f649edc6f5c3439e6639e3680cbbe9fcddeb17501676",
+   "owner": "40k-app:v1008:astra-militarum/units/rogal-dorn-battle-tank",
+   "profile": "draft-model:39f59b84288c49654d5a0b02bbc7671db2a5dde88458580414aea0c445609a82",
+   "record_hash": "af97f1ab8860aa40794a111ada4e4b1c0ab5d6fd20d661494a3d8f9aaf97679d",
+   "weapon_hashes": {
+    "draft-gear:03e3059bdcfaf266bf9e2b794ce9eaaaf6b5f5c7d4224d17bc1de7737edcdbb6": "4467e5b994f012c6209e8a5e63deebcc85e97446655d9db86e4d1829196a360a",
+    "draft-gear:7ad183519bb66d9ce6f3079565cd5de5c320c500c907d4bdd628aa216866b6d3": "4f46903c3b14eda90f0768b6b291fe54f53422f22c3439e48bdd37d00d7fe0c7",
+    "draft-gear:d6fc2277be4f0c5ec9268a221edb162fa8184da3aa84d925b20a5b49817c58a9": "2b3af523d7af2746256c979313299419274cda50417456859dd8614d3b4bfb85",
+    "draft-gear:f0e0281f0609314aca9f6a73c6988571464767abbdb3a8fb98f7dc37f374f17b": "aa93d282e97a58ecc11e357fdd121663434af5a2606232776bf6c14685e5969d"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/rogal-dorn-commander": {
+   "card": "5602cdeba5a74f5ea9aeed700d39712a0a6ddad99fb1cf73becb0f96294c9e26",
+   "gear": [
+    "draft-gear:109bae59be5f59b208027e044fd34914992e258a0c4876b7e0e33084a1fff2ed",
+    "draft-gear:4818c0aba5aeb2be91fdc0967ef010c4d2270e1925ce1650af0f5bb315285079",
+    "draft-gear:d5e71a4e16b9baa1f87084f416a501d2fcb81a29110348006ceb4d6c49603186",
+    "draft-gear:e969efe6c61d463586dc2b821351ab6742088fb948ceb05c0355369ae61e817a"
+   ],
+   "model_hash": "71dd60ac1dd9b15d2457f34ba5a8819ed3344f66ecde3e618aefcb6ba80921b0",
+   "owner": "40k-app:v1008:astra-militarum/units/rogal-dorn-commander",
+   "profile": "draft-model:ab952bf579b31152978d76a10a3404140dde0e201f98033b06bbf4b9f547c8b1",
+   "record_hash": "a2f35e1ca7e22d251d1d057243ea7586e0fdc4336c68055489f01a2821b34f16",
+   "weapon_hashes": {
+    "draft-gear:109bae59be5f59b208027e044fd34914992e258a0c4876b7e0e33084a1fff2ed": "ca9008b9512b119720e0413d688a2f75c2153319c2f5fb0f4fc693436eb6a25e",
+    "draft-gear:4818c0aba5aeb2be91fdc0967ef010c4d2270e1925ce1650af0f5bb315285079": "5a647c01b4c36430ec8c61348f7ee408b61473fd615fdb7474a925b4f16ac552",
+    "draft-gear:d5e71a4e16b9baa1f87084f416a501d2fcb81a29110348006ceb4d6c49603186": "e1c5c1dc722c88ef897a70fb38dec1e7f52eee02fb387fc3740f45d52da20bf5",
+    "draft-gear:e969efe6c61d463586dc2b821351ab6742088fb948ceb05c0355369ae61e817a": "69ed778d10c29b6bd057de269f02a1997b90bc5bece8a073adf43b98af600673"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/shadowsword": {
+   "card": "8fcb4a5c3a0d5329e01eb38459eab86e4e3160df620d705ba9edf968276dba46",
+   "gear": [
+    "draft-gear:25963141bcf9c710984048e45851810b926b67e1286cd4e171e995cc2e00ed0a",
+    "draft-gear:25963141bcf9c710984048e45851810b926b67e1286cd4e171e995cc2e00ed0a",
+    "draft-gear:6974815042c9b50b7a7e2547ebb1b1b0830cb52974852a9d82af5ccc923b6e2a",
+    "draft-gear:85ce67673a4ef5664fc59e00ec76e899aaa8206eae63802d4522ff3fcf84f649",
+    "draft-gear:ad098471f328f17579546f46adf6ced0f4b6f8424ebb7f31f141ce29916fc26d",
+    "draft-gear:fea347d28560b86b9e89f32bcc4e7605574c1d636e55babc3f8c20c001599db5",
+    "draft-gear:fea347d28560b86b9e89f32bcc4e7605574c1d636e55babc3f8c20c001599db5"
+   ],
+   "model_hash": "1506a678dc88e93dfecad0ddd2c0e22ee8e8b40a94c1badacaea6715c7181ed9",
+   "owner": "40k-app:v1008:astra-militarum/units/shadowsword",
+   "profile": "draft-model:611224b35cc64c4d9f385efa457e2523854beb78fd2653dba8ae2a8c2dce4988",
+   "record_hash": "407e5a222232ee7160e4f41de63dd70bb8dcea0c5ec26a0e0c9005cf06731e9e",
+   "weapon_hashes": {
+    "draft-gear:25963141bcf9c710984048e45851810b926b67e1286cd4e171e995cc2e00ed0a": "65d86d5d96aaa3dce3eca74e078f1ce719058685fa5b7bea33e726efd02c74b0",
+    "draft-gear:6974815042c9b50b7a7e2547ebb1b1b0830cb52974852a9d82af5ccc923b6e2a": "7a3e6847940338261306b4c1e79f98329920dc66e138331481c3e523bdc9506c",
+    "draft-gear:85ce67673a4ef5664fc59e00ec76e899aaa8206eae63802d4522ff3fcf84f649": "fb082c0f1cc4951a7fd3e26127edaa6bd028a55e15b9130ce4cee7890ae642e7",
+    "draft-gear:ad098471f328f17579546f46adf6ced0f4b6f8424ebb7f31f141ce29916fc26d": "42a340b1a470e12551ce43a5e3a5b4945bc487d487ddc2707db965c1b5f339d1",
+    "draft-gear:fea347d28560b86b9e89f32bcc4e7605574c1d636e55babc3f8c20c001599db5": "33cd048349609e3567df2198986808f65c2e9df7380a7c4f4d99cc159f840465"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/stormlord": {
+   "card": "f00c83dd4fbbb0071036c4ca8222f80c19ea496550d8809c6da8d298baa2821f",
+   "gear": [
+    "draft-gear:06a55efee134ed6cdd4fcea4799b3766dd2fe6353353d04d3dea0bfb3c3b5d64",
+    "draft-gear:3f58009c9ec3f33245a5f1142d80ae4e8ab76752fb6c19dffdb297d343d50939",
+    "draft-gear:3f58009c9ec3f33245a5f1142d80ae4e8ab76752fb6c19dffdb297d343d50939",
+    "draft-gear:40dd3eeb6e0161479ba6ef722d442580e2196783db87daec937036a123459f87",
+    "draft-gear:40dd3eeb6e0161479ba6ef722d442580e2196783db87daec937036a123459f87",
+    "draft-gear:93826d2e7f91398f20700eaf8fb5df01053d83e1b160d8b6f28adae0aa823ef7",
+    "draft-gear:bca68149f5726b411e8c317b8cde512767ae9f224ee66f7e3d613b805c434e3c",
+    "draft-gear:e4622f99424d68307a125f296139850c78cca2c66effba9f4ec4a759c9ceb658",
+    "draft-gear:e4622f99424d68307a125f296139850c78cca2c66effba9f4ec4a759c9ceb658"
+   ],
+   "model_hash": "fd5d8b6d90fbfe8232df6a74aa03b12f7d26f5ed396dae6a686cbaf34265fff7",
+   "owner": "40k-app:v1008:astra-militarum/units/stormlord",
+   "profile": "draft-model:2a3e771590f90d0cff9c93d493c661170c0b98cc57583732b934408dc65967d6",
+   "record_hash": "3ab1f1025d268f28ad1a1c129f494bf00dbbc67b8d536d954767fbada20a90c1",
+   "weapon_hashes": {
+    "draft-gear:06a55efee134ed6cdd4fcea4799b3766dd2fe6353353d04d3dea0bfb3c3b5d64": "c85b9492ea51f1b8af4d14b2b485924724a09e545ce5e2aa0b5a1cd3bf122442",
+    "draft-gear:3f58009c9ec3f33245a5f1142d80ae4e8ab76752fb6c19dffdb297d343d50939": "c642de4a272db7d2083c6769a47c73bd35935ac6fc1beb87dbfa75e8d1f1602d",
+    "draft-gear:40dd3eeb6e0161479ba6ef722d442580e2196783db87daec937036a123459f87": "a9f7acccc64d92ad82ff7c06fbf332eafb2f4c47f420b1961051b92e7c4f8f09",
+    "draft-gear:93826d2e7f91398f20700eaf8fb5df01053d83e1b160d8b6f28adae0aa823ef7": "98f8f7f2539fd9893b5993f6044f14bc62433ed5394a41b47e9bd7fc62a70f8d",
+    "draft-gear:bca68149f5726b411e8c317b8cde512767ae9f224ee66f7e3d613b805c434e3c": "51495314dd6181cbd9beee6a4e5494f29803ca4ee63e0750bd12386141a6f2c8",
+    "draft-gear:e4622f99424d68307a125f296139850c78cca2c66effba9f4ec4a759c9ceb658": "46e1c3481b016ce42f4fd2e6a15769a5e0ae9097615f77e6f686e1a093094937"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/taurox": {
+   "card": "f3401fb10fb5a92f783ea67115fed104fd2a70359b04619b3312949320105c8e",
+   "gear": [
+    "draft-gear:02dd64b84e5105ea143e929bcca5eda373e4634f87b94ea3d37d91395d0705f9",
+    "draft-gear:7f05e71bf10bf6cad45b5b878c2910096adbdfa3e4898ee7d78c27584662717b"
+   ],
+   "model_hash": "9e1fa205d8b2f7c5f1f5dc573607e104a913cd7168799d200fcc99813ac55c66",
+   "owner": "40k-app:v1008:astra-militarum/units/taurox",
+   "profile": "draft-model:146893099fa519ff3926ed5b5051533f67df828f38d8f1c49c0f8426df65c912",
+   "record_hash": "3f69454d2b0415a3262ef0c77cd2df9d3fb06440e5c95186be1813ad992391fb",
+   "weapon_hashes": {
+    "draft-gear:02dd64b84e5105ea143e929bcca5eda373e4634f87b94ea3d37d91395d0705f9": "ed8c22ade6b26e0fe353dd95bea168b3b8d04ddb3040d427bb5d6c9a8038c797",
+    "draft-gear:7f05e71bf10bf6cad45b5b878c2910096adbdfa3e4898ee7d78c27584662717b": "b3b746dd9724362c4222846ccb6b0f6ae624b8d04ada609176dc7829bbe3cfe3"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/taurox-prime": {
+   "card": "2914f0a68557b0693e463bb2ea7c9e9e7d092710dfbf5cc302c20d9e324930ff",
+   "gear": [
+    "draft-gear:59b618a37d45496970284b276d0cb60c76cc2d7dc2438ec708253ed02b465c97",
+    "draft-gear:96ab8abdf51ef2fe82b186e221cc5c56b8d561ae5a179df4ee748ff5de831dfd",
+    "draft-gear:a5258c503a0131da75c87915598576187b77f7994e7b81b9a9aea81e61a33de9"
+   ],
+   "model_hash": "81c408e8bf1272257433df65872aeea2ccc695946c8f4e4619812947de0e3042",
+   "owner": "40k-app:v1008:astra-militarum/units/taurox-prime",
+   "profile": "draft-model:6957fb7183c5560038f1defc153ff9903a571dc90209426c0fd6ab8677e2bae2",
+   "record_hash": "1ce0a66109524740ea4c31745f91a591e3c8b89a679efd2760d83e2c349fbca9",
+   "weapon_hashes": {
+    "draft-gear:59b618a37d45496970284b276d0cb60c76cc2d7dc2438ec708253ed02b465c97": "413567180b1df6e671c3b9e8d237b13ce4431e03f6a847db1cb08e90faa9ff9d",
+    "draft-gear:96ab8abdf51ef2fe82b186e221cc5c56b8d561ae5a179df4ee748ff5de831dfd": "51b7a8cf0f15843930ddfa0a4273a36e3a50dc7fa18da905d5a86c5ddb694071",
+    "draft-gear:a5258c503a0131da75c87915598576187b77f7994e7b81b9a9aea81e61a33de9": "e0f2d334ce3eab871fdf87e7bf3e3329dc9c2d9cc59e38d0b985e931cfa6e3e9"
+   }
+  },
+  "stock-sheet:40k-app:v1008:astra-militarum/units/wyvern": {
+   "card": "d66f0429c691a0c6f0c5f7a506111a79b2feaa2fbc792b8582150ca2c2dbe4e7",
+   "gear": [
+    "draft-gear:71571ff9069829b20c999f22968d6eebf8d8954bf889ba1445c0b6d4cf8a3354",
+    "draft-gear:775a63acc542e546b0e13241998f6ec318e73d8899f616312d935029ab55bafa",
+    "draft-gear:c89fe5f3c955c1bf416110f27409ce6a0d9b8e49d71ecc0b7f4057452a1af81f"
+   ],
+   "model_hash": "399b2ba049fdc45fdb6ffb5b5f04cc1369266ca007916623ae7cd677dbc31696",
+   "owner": "40k-app:v1008:astra-militarum/units/wyvern",
+   "profile": "draft-model:9f1b84dc0bf252bdf3e36c1322d71f97ca41486c269b2e439c2c63e76e7dc3ea",
+   "record_hash": "b618a074000ed4189b240f0c20f792591c32efe4e4e314c47ab7e22b0f985dfe",
+   "weapon_hashes": {
+    "draft-gear:71571ff9069829b20c999f22968d6eebf8d8954bf889ba1445c0b6d4cf8a3354": "2b06fd84a2c9ab33c28cc57161d6ff1171c2b4607f344d60d63703f138fb8472",
+    "draft-gear:775a63acc542e546b0e13241998f6ec318e73d8899f616312d935029ab55bafa": "34c8933b6644bc37ff5eedbe789c7934d7ac864ae8d4d6873773653049321653",
+    "draft-gear:c89fe5f3c955c1bf416110f27409ce6a0d9b8e49d71ecc0b7f4057452a1af81f": "be3515e891b300548d490aef4ba82ee7af94ea2c8ba5aa5078f95c40344c597f"
+   }
+  },
+  "stock-sheet:40k-app:v1008:black-templars/units/gladiator-lancer": {
+   "card": "a7fa88ae8642a94f84abb2ff29c95796e1d8990a352cf7a4f4034c9cef73cd64",
+   "gear": [
+    "draft-gear:0ede3bcb7eb92befecc5bf7961ceb2249980360dc5f63e7c3fd3d8eff6d68d36",
+    "draft-gear:82aa9ed3a1b800d05c38aefce820711b8ba9358ccbe82921646be952e60c65ec",
+    "draft-gear:af4795b2c9462e54aaf5cf21a0e81af5a037624931c0fa194f87358c00d87672"
+   ],
+   "model_hash": "3a1b4f4e6ba6d56f23be61219cbf3c853d556f56fddceba1aea5be425879b13e",
+   "owner": "40k-app:v1008:black-templars/units/gladiator-lancer",
+   "profile": "draft-model:f627d7f814b64a81ea26530514460de3b41dcc17c104d0e589d9a5ade35cb3d2",
+   "record_hash": "4ccc7bb1890d78c687e521a3ede9e0dde04bc8c8fdb1090f24f20cc2a91c1162",
+   "weapon_hashes": {
+    "draft-gear:0ede3bcb7eb92befecc5bf7961ceb2249980360dc5f63e7c3fd3d8eff6d68d36": "0118efd6400c20fe5b4a09846ed2fe506944301bc0a2721870f2979a3454b52b",
+    "draft-gear:82aa9ed3a1b800d05c38aefce820711b8ba9358ccbe82921646be952e60c65ec": "a2d7b4ef91e91ace2510f2a43b72de730fabc50265c1b9889e51747fadc7dad3",
+    "draft-gear:af4795b2c9462e54aaf5cf21a0e81af5a037624931c0fa194f87358c00d87672": "6d2d375e4e0bb36c1891ccf172624268daa4f5388121afdd2b48d6f14b2ba4b9"
+   }
+  },
+  "stock-sheet:40k-app:v1008:black-templars/units/gladiator-reaper": {
+   "card": "efbb29bdda6f317024313e6adeb954d7365d9abaa6ddaa986e6c6ba8fb3bedeb",
+   "gear": [
+    "draft-gear:1a2f123e7347d94f17edf9197b271c1c064afe4af314221218afadee957437dd",
+    "draft-gear:214513ab5ca569b28231ccfcf9582fd6a2a5a839f00a80aaaef560b392289c56",
+    "draft-gear:5b478cfc8db6d853e4b0bf937a2e935b7570ba26bf9db92e6b616cee63eadce2"
+   ],
+   "model_hash": "78943bf03a9d8928ddd50951fa9384f1847aa2301e9b38ceb20f5ef1e27505a1",
+   "owner": "40k-app:v1008:black-templars/units/gladiator-reaper",
+   "profile": "draft-model:a74ba27f3122e944c4690a183e27ad70eabfe4ac6bc997996f4c9d72b97cb9af",
+   "record_hash": "4e131f176d277de2bc113af2f6ad559a3ab9373341f1200c0d7da2514f5fccc2",
+   "weapon_hashes": {
+    "draft-gear:1a2f123e7347d94f17edf9197b271c1c064afe4af314221218afadee957437dd": "b98a705b823742561fec5139e6b09b6ebcfc98d9ddf271944d8c43a44fb117ab",
+    "draft-gear:214513ab5ca569b28231ccfcf9582fd6a2a5a839f00a80aaaef560b392289c56": "f483cdf29ae91d016fc9756110b95dd28c8ea1b5ddf0909929d9f21d7d02360d",
+    "draft-gear:5b478cfc8db6d853e4b0bf937a2e935b7570ba26bf9db92e6b616cee63eadce2": "f83602ca088162703e44e7c166ad16458b5d1c4c04383b0a5ce6a1db9088c2cf"
+   }
+  },
+  "stock-sheet:40k-app:v1008:black-templars/units/gladiator-valiant": {
+   "card": "ab68fdd8195bca14e6261df23883c553c7ea1d831b4afebb3d7ea69476a23256",
+   "gear": [
+    "draft-gear:5cd9a61178a3054ee58b8e5d6782327a95bea590db4724f4b2037a9ff490b3ac",
+    "draft-gear:5cd9a61178a3054ee58b8e5d6782327a95bea590db4724f4b2037a9ff490b3ac",
+    "draft-gear:cd1e6150105ea1c46204e87d727b3ac70bfd51c94dda9ab9bfb22c306ac7da32",
+    "draft-gear:d637dd7f9069059d3ef169eb4d7f1deed522c9afb331cc05b79e6bf10e79969e",
+    "draft-gear:fb4bcb38a83dcd2bddc4b485873381a28985bfacae89e899da51a4edbce284d0"
+   ],
+   "model_hash": "3cb1ce560e00b6ab648f39bc8139c368f691fe841b2dfbcbe72f4d7e3c795636",
+   "owner": "40k-app:v1008:black-templars/units/gladiator-valiant",
+   "profile": "draft-model:792fb2336fe86f8e9e03bb740d45c416213988cd253eb686c0ee515aa1978a44",
+   "record_hash": "495f6d562a46f7a4a12ac71c67d1fe8a702b62171d34b060c1ebefb8b695f7b4",
+   "weapon_hashes": {
+    "draft-gear:5cd9a61178a3054ee58b8e5d6782327a95bea590db4724f4b2037a9ff490b3ac": "8970bab076f1e9e1186726183edb5cde1395f018f48e86ac7bd649304578d202",
+    "draft-gear:cd1e6150105ea1c46204e87d727b3ac70bfd51c94dda9ab9bfb22c306ac7da32": "6128d301d44e66830197a3c987251c8672bc62c67116393df54f6997bb01a19a",
+    "draft-gear:d637dd7f9069059d3ef169eb4d7f1deed522c9afb331cc05b79e6bf10e79969e": "3cbb0869d97cbceebe03977f7941b946955656b41fe302dfcf35044084f05fd3",
+    "draft-gear:fb4bcb38a83dcd2bddc4b485873381a28985bfacae89e899da51a4edbce284d0": "64cc0e7e92ea75813506c9ba2e16e00c43df9c4c10e75c00d14f58087c5c8dd5"
+   }
+  },
+  "stock-sheet:40k-app:v1008:black-templars/units/impulsor": {
+   "card": "06cd6b86314c00556959bf4013c04959d5ef30870cd89351e18d7feda73a47c6",
+   "gear": [
+    "draft-gear:02cd4e0fdbae4c3d7e1786c761b1984d5bec4ac92bd765c5af82a88d9d303552",
+    "draft-gear:68d1be71406dc0b28eeb0fb2470ba0019c431b1c711abe2f03a33a31240281f1"
+   ],
+   "model_hash": "4d5eed6ae0b6fbe66f5f4f72950629abb9601b63401b0e6af40883783d29ab20",
+   "owner": "40k-app:v1008:black-templars/units/impulsor",
+   "profile": "draft-model:65575e4655ebaf47fab5b953041f94685a1b735a564267a137e09ba012bce833",
+   "record_hash": "c4586e4469af84d2a7cc67ae2e045d55feb18622c5b0df2aadb48d04e7c6f33e",
+   "weapon_hashes": {
+    "draft-gear:02cd4e0fdbae4c3d7e1786c761b1984d5bec4ac92bd765c5af82a88d9d303552": "31288bb77e676f58e5e0078587bce100a639d6d9abf638291d19eef8dbd6e6c4",
+    "draft-gear:68d1be71406dc0b28eeb0fb2470ba0019c431b1c711abe2f03a33a31240281f1": "ec064f7355c8d84c90877ec1faa4e8d411ef718d96bce2b6ce4f41b0a386c27f"
+   }
+  },
+  "stock-sheet:40k-app:v1008:black-templars/units/repulsor": {
+   "card": "c0f70632462951d5c46d7768c7cdc20d33e6f7a9cef6d83a13ae2d384f5e4639",
+   "gear": [
+    "draft-gear:7924398cf8af6034a67cb38c113fd63512398b9c445d6ead35872cb49f8a4395",
+    "draft-gear:8007c232554538c778d36c882e715302b6b540f9ed1d75e785b12bb4c423fa0f",
+    "draft-gear:c44a24c64fc6257eccd6e74e4d4e9d282327dcc717a873683a71ff7a9e5a763d",
+    "draft-gear:cbe4f58a11ad1f9c637cbd7ca8ca22d89ef424d69a278114ba33ae00d73a1ea7",
+    "draft-gear:d965cea810e9171b54b3aefed65d73533d642f569aa78e1ed6db7a40738c458d"
+   ],
+   "model_hash": "181365fa6f07128778b2f8258f35d2d2880420a05bdc38b246b819f7d040329d",
+   "owner": "40k-app:v1008:black-templars/units/repulsor",
+   "profile": "draft-model:7d2a509f995e1259a6cae8b33bad6858e1539763e7722618dfc03f02d80e6823",
+   "record_hash": "e2e1d4a39b1bb9ddaa9c5bead170bfad89b7be66cab965b363d53fcfbf8f8981",
+   "weapon_hashes": {
+    "draft-gear:7924398cf8af6034a67cb38c113fd63512398b9c445d6ead35872cb49f8a4395": "99eddd12840dd7665f1e496b9c92b4a21a23d246ccd13672eed175aa50ac3acd",
+    "draft-gear:8007c232554538c778d36c882e715302b6b540f9ed1d75e785b12bb4c423fa0f": "ff35253000c53a318aa01d3ae29fb4ff4d5ea9df6bba2d82defde2d7d3c2f688",
+    "draft-gear:c44a24c64fc6257eccd6e74e4d4e9d282327dcc717a873683a71ff7a9e5a763d": "f7de58c5324c4b26fe3a8aad9adaf6483ee60eb4c42df801f42300862276cc7e",
+    "draft-gear:cbe4f58a11ad1f9c637cbd7ca8ca22d89ef424d69a278114ba33ae00d73a1ea7": "88a27c30e26f6badc95a46ddd545bcfec1fb1a40ffa2ff9031324fea34b7054c",
+    "draft-gear:d965cea810e9171b54b3aefed65d73533d642f569aa78e1ed6db7a40738c458d": "a977aaf4f638e3603dc91655fa2afdab3409af7e09542a32dd52c6c4f8a1f34c"
+   }
+  },
+  "stock-sheet:40k-app:v1008:black-templars/units/repulsor-executioner": {
+   "card": "4537120f5bfe583f3daf19792181a744113da8aa89749a78d1524da86f04fe60",
+   "gear": [
+    "draft-gear:15a5fa34885c0113eb7feb13f08b6a5e4db9e3fb0bdeb9431f5fea5daa48d742",
+    "draft-gear:252401499447b4b34dce79e471998d12057776955d87effd579847dc5c05fa3b",
+    "draft-gear:8200afd2583ae59e33ffeb7fd5b4fb637181f337901f0b6449adff72954fc4b0",
+    "draft-gear:88c75f4938156531a6c842825ecc71955cc4d8d6003d70bf4faffee8c9aa8abe",
+    "draft-gear:aa8bb0f2e0ad2e64e575cd6d0cc486831f3aa266d1d1967ace7e8654b70582c1"
+   ],
+   "model_hash": "304398772220a5274b152f3fa2d8137bdef556ee65edd317649c7fec4a38775d",
+   "owner": "40k-app:v1008:black-templars/units/repulsor-executioner",
+   "profile": "draft-model:d4e9f615480da503a1a895ab09294d1342469867cc2245fa13b30ee6033e3b8e",
+   "record_hash": "463a80fec3c716caa69fb00ab3a00e45f926ad954b18aca9f72e384788f8d7b1",
+   "weapon_hashes": {
+    "draft-gear:15a5fa34885c0113eb7feb13f08b6a5e4db9e3fb0bdeb9431f5fea5daa48d742": "29834815d3a481c5320f1f795f381718c1fe6e6c6d34ddad616576dd8301dd0f",
+    "draft-gear:252401499447b4b34dce79e471998d12057776955d87effd579847dc5c05fa3b": "150643032ab2bba8b710116408064aac934f34ae90de99a8a2858a4b68feaa19",
+    "draft-gear:8200afd2583ae59e33ffeb7fd5b4fb637181f337901f0b6449adff72954fc4b0": "01a2495fabda1e149e0454d78407fbff8aaf7f9c94001a3b70939a55881f19b8",
+    "draft-gear:88c75f4938156531a6c842825ecc71955cc4d8d6003d70bf4faffee8c9aa8abe": "bd41ae65542ca97f64e66e7f223d7ef8bd82aa0a185a88b5c31d39cb28da08cd",
+    "draft-gear:aa8bb0f2e0ad2e64e575cd6d0cc486831f3aa266d1d1967ace7e8654b70582c1": "59d127b8709ef4e20859a160f72ff14ca08f067b3a28e83906b41c5527b8ee0a"
+   }
+  },
+  "stock-sheet:40k-app:v1008:blood-angels/units/baal-predator": {
+   "card": "fdb8f1ffb5e321fe5993ae1834ca5e04f7b2aca0d969bfbe8ce4a9524869c97d",
+   "gear": [
+    "draft-gear:5f4fa5ef97d01d28e20b3516a6c0dbfec81a4f209d118f272d78fc68fe8a1d9a",
+    "draft-gear:8b5ca06e5630c88610a43d4ac78eeb8aaf8a851dcb52383be5e9675af64b6e54"
+   ],
+   "model_hash": "db92b14303767985e7d4fbcc56df1ba5aaa942df8a42d6abe91bb5178bfafaeb",
+   "owner": "40k-app:v1008:blood-angels/units/baal-predator",
+   "profile": "draft-model:21dbedbcf3c52f44d6476f01c6ec24de17e9a04f93fc4a1319b33d871e9f15df",
+   "record_hash": "edf613d06f096a6be883a4b7a3a987bba2f9da3dcb59fc276991cbe7eb201b86",
+   "weapon_hashes": {
+    "draft-gear:5f4fa5ef97d01d28e20b3516a6c0dbfec81a4f209d118f272d78fc68fe8a1d9a": "a7300874817ae04d70266a669583116e500b2d8571bc598ce1535fbfd7816cb6",
+    "draft-gear:8b5ca06e5630c88610a43d4ac78eeb8aaf8a851dcb52383be5e9675af64b6e54": "4397a7d10afc68569d8b88c6e7bc12a9f9384b7d18d78ff21a1df4fdb59da6c0"
+   }
+  },
+  "stock-sheet:40k-app:v1008:chaos-daemons/units/skull-altar": {
+   "card": "30607422e74c9b263652b3cea7f7ed44c8cc6285b093759ea3674bcbac658f53",
+   "gear": [],
+   "model_hash": "f73b2841cca45be92560f3df56346fb370e342e405ecb74fcdc14721173f0e22",
+   "owner": "40k-app:v1008:chaos-daemons/units/skull-altar",
+   "profile": "draft-model:097e613064978ed155433bfd848ec288e1f4de2a3d8f0a09730ff3e8749fc6b7",
+   "record_hash": "a85c1f281591beef3e324af3a370afb2e56d40f962dfb92b84bb92a1dfb6ef75",
+   "unarmed_sheet_hash": "9e04bf0ac6771a499bc243ddae6566424b1c2a1491128efa845f7016e84ab995",
+   "weapon_hashes": {}
+  },
+  "stock-sheet:40k-app:v1008:chaos-space-marines/units/chaos-vindicator": {
+   "card": "97e22e53182dd74ec92ec89af21151c37dc3735292c0a87fffe85bb0eaf6eade",
+   "gear": [
+    "draft-gear:ca98280a712356a47e400d10f6b45552b0ae8b8789c40ca553be6d626ecaddc5",
+    "draft-gear:f2966798966a123a728cfd0ad6df3573cca74592f3257ca5153e576804d13d79"
+   ],
+   "model_hash": "51fe325be3f6f5b900effe3073dfcea6e5513d5da5a4be8e796841065ba0dca0",
+   "owner": "40k-app:v1008:chaos-space-marines/units/chaos-vindicator",
+   "profile": "draft-model:7766c0a36ce45078a6346ae2818c4ff1f0e46dd910262d2f262393fa68af02fa",
+   "record_hash": "74b93041dffc74bd534566d2b2cf44315828bb1c3812dcd526aee818e53d9ae1",
+   "weapon_hashes": {
+    "draft-gear:ca98280a712356a47e400d10f6b45552b0ae8b8789c40ca553be6d626ecaddc5": "0e9861387a157ef0880490b475628aa3166127fb92bdf5ca2f49680a293a0bea",
+    "draft-gear:f2966798966a123a728cfd0ad6df3573cca74592f3257ca5153e576804d13d79": "b06bed6d4afaea3801200b27b0c03ab9c916ed657baad6efef28f87933a47f3f"
+   }
+  },
+  "stock-sheet:40k-app:v1008:chaos-space-marines/units/noctilith-crown": {
+   "card": "090cf1012c9c9e043343943c91fd1907b2ef26ff863c66827f6044df921924df",
+   "gear": [
+    "draft-gear:295086c9d498346597cef40dec8ebb2526b85560ecc922b2ffee9c32895c9ce6"
+   ],
+   "model_hash": "834bda5822dee9ed610c5e4c7899206c6062a1a6503bc27bc404039bc8eb12d1",
+   "ordinary_deployment_hash": "8a43ad748a837a0dbc9a36f69e23db5b43e3705ee374da0c462e35d7bf61c1ec",
+   "owner": "40k-app:v1008:chaos-space-marines/units/noctilith-crown",
+   "profile": "draft-model:2a59fa51aec5cdc375b1cf04c3593288e24f8ea819b775b946ee0299b7d5d7a1",
+   "record_hash": "9ccc8fadb4dd750e79b9b1a97fe63f27c4b15db00cd5a4b6f8233a0dcd4c26c4",
+   "weapon_hashes": {
+    "draft-gear:295086c9d498346597cef40dec8ebb2526b85560ecc922b2ffee9c32895c9ce6": "3b1e6fdfe3e8cac81884a85c94ea26251b10c8d70666fe84aef17154de3457e9"
+   }
+  },
+  "stock-sheet:40k-app:v1008:dark-angels/units/land-speeder-vengeance": {
+   "card": "6312f5742f395c4fefb8a3360a5d4799808f98d396255e8b30f47262c856bb11",
+   "gear": [
+    "draft-gear:026c9443107815b51990aae1ca8a9df31e1521f596afff8bfdf94b791f1afa1c",
+    "draft-gear:7f33ba6cb0964d154e687b683d39a9863788a187990720b3a8a4a8be38dc9ec8",
+    "draft-gear:dd784279ce0e37eff14ae91b0d2e0be56341a98a4bf3657f7f4887892a0d2d39"
+   ],
+   "model_hash": "9e78cdd1b06a785a250acc740055b68fa564ea9210bf173ada3c8635972b9940",
+   "owner": "40k-app:v1008:dark-angels/units/land-speeder-vengeance",
+   "profile": "draft-model:b0c1e696ffb3ec65e076f421e773ccf35d91cef2f6d3a5a6747d72f3609f2bb6",
+   "record_hash": "d289c4466a68e6ee30daa8815643a2ead8a1b5b06770b82521254fc671d17d90",
+   "weapon_hashes": {
+    "draft-gear:026c9443107815b51990aae1ca8a9df31e1521f596afff8bfdf94b791f1afa1c": "2cf36ad5c7236691e8ae0b2777c5b7bac76a8c193720388634163fbe286a0b07",
+    "draft-gear:7f33ba6cb0964d154e687b683d39a9863788a187990720b3a8a4a8be38dc9ec8": "bb4ac72d67f77dc18bc24e2265f3eac63be5f4295f288699ca1fccfa3ee750f9",
+    "draft-gear:dd784279ce0e37eff14ae91b0d2e0be56341a98a4bf3657f7f4887892a0d2d39": "1ad4809cec0b3129ab7fa8b826f248a28458504b934d20a32236e8eaeacbc2da"
+   }
+  },
+  "stock-sheet:40k-app:v1008:dark-angels/units/ravenwing-darkshroud": {
+   "card": "a6af9881ccbaef673a9103b4abe739d421052a31a8ee35fe3ed1a876b27af3f6",
+   "gear": [
+    "draft-gear:43948c45c0b07e39b2da672180da981e0ac0a27de53f6d39b82a6decf523239b",
+    "draft-gear:b205bd09bfefc4efd6ad8fd8d8d336803590cc6c0356e89b3b866371ff52a996"
+   ],
+   "model_hash": "ad8c9d7bb1fd099bc750b8e015347825cf03db0a88c76bf68a9c202723f02c67",
+   "owner": "40k-app:v1008:dark-angels/units/ravenwing-darkshroud",
+   "profile": "draft-model:ad69982b424a4b46c761b9d36eb4f615f15bd559eea57a22425e01db9879016e",
+   "record_hash": "0f4c32f9525eadf92499227457cb30d56b743259213dd24eb2e77e040e6a9c01",
+   "weapon_hashes": {
+    "draft-gear:43948c45c0b07e39b2da672180da981e0ac0a27de53f6d39b82a6decf523239b": "26476d0195260b3e490c42a90f902600cee063bb590072548597e4dcf992dc6c",
+    "draft-gear:b205bd09bfefc4efd6ad8fd8d8d336803590cc6c0356e89b3b866371ff52a996": "0c416f7a7601c8204f003845ac51898df70a7e5ee83ac3f0a55f78d5cd26d1cf"
+   }
+  },
+  "stock-sheet:40k-app:v1008:death-guard/units/plagueburst-crawler": {
+   "card": "f68765ef2e94a2bcc418a1359d14d29af16c0b92025064850237b18e48a50d63",
+   "gear": [
+    "draft-gear:0b225ca2de8eccda93424c0f55490837a472d7a29b51bcb1e3e4b24475131eb9",
+    "draft-gear:22874fe49388f09f696d74c6c3e9dabb123faee7eef33d0581c0cbd7afd447b7",
+    "draft-gear:83bdab081f07150d1ba40f688507449fef2f6e274c9e796b04dab45885b84f34",
+    "draft-gear:83bdab081f07150d1ba40f688507449fef2f6e274c9e796b04dab45885b84f34",
+    "draft-gear:ef62b374edd39a2c74d2a62131fe3b7d4e7f73f588deb3c359fbb4a45a142f79"
+   ],
+   "model_hash": "077e3e24d936b6ca35247a8c9aec75fa59a814606af9203dd28554ef2af29708",
+   "owner": "40k-app:v1008:death-guard/units/plagueburst-crawler",
+   "profile": "draft-model:5479fe16286719767a99521df5372525394d8393d81140550b9952f135705ccb",
+   "record_hash": "afa6c4d94186faa76a7430744fa838732c6a9bdec6e0fd18425048ca4335b3e3",
+   "weapon_hashes": {
+    "draft-gear:0b225ca2de8eccda93424c0f55490837a472d7a29b51bcb1e3e4b24475131eb9": "454343d8ff18ad6fce9880388278a91e39c502ee5af870c6419b31f5e4571d68",
+    "draft-gear:22874fe49388f09f696d74c6c3e9dabb123faee7eef33d0581c0cbd7afd447b7": "d3634dc1db75848b1dd7b47d80ca7fee75e500cdece54415feeadb5829d6c85c",
+    "draft-gear:83bdab081f07150d1ba40f688507449fef2f6e274c9e796b04dab45885b84f34": "e91b05cbec4abc47ee70f66e9c47d0673865e1b06852fab46380f9e4cd4e2736",
+    "draft-gear:ef62b374edd39a2c74d2a62131fe3b7d4e7f73f588deb3c359fbb4a45a142f79": "8d0c6d3a145afdad8bd1571c6b34b3c6de6566c3c7c8ffbf8c3d9a62ae5e6480"
+   }
+  },
+  "stock-sheet:40k-app:v1008:drukhari/units/venom": {
+   "card": "6adabf406ef7466f6ba31ecf3ddf4cb3a4ac5dcbe7d656d6b4b7cc81646c9117",
+   "gear": [
+    "draft-gear:5a4c9c372377d5471bfb2cd91c38025d04caddc416d070862de66d6535676046",
+    "draft-gear:9503f6b63ca68b8302ce04195269031f84dc90ef1853698e737dc5e8d4cbf0fc",
+    "draft-gear:c9eec8844ae50da2029903c30b0a329eefec9edecafe893acc1535df694722c4"
+   ],
+   "model_hash": "0480752cdad651cf35ea18fbadfed8bc04a57e3e955ca2a7ff71f938a587ab1d",
+   "owner": "40k-app:v1008:drukhari/units/venom",
+   "profile": "draft-model:86cf215bebd2f34485ab36cb7dbf611a0b24e84eb7a7a6d2961afd7cfd2d8075",
+   "record_hash": "aa01ffdd7e4e9817e722da34749ad69dd296500a7560a262ed505a42e4e0e616",
+   "weapon_hashes": {
+    "draft-gear:5a4c9c372377d5471bfb2cd91c38025d04caddc416d070862de66d6535676046": "514677d9425bd41960ab53dbb31e53c6f6232ee22d6ced03d547fe1fe05f5558",
+    "draft-gear:9503f6b63ca68b8302ce04195269031f84dc90ef1853698e737dc5e8d4cbf0fc": "948155aa5e3769f7e4156767e4ed3d4befbe3a4e4b4e08a8aa5017da16f6dd3e",
+    "draft-gear:c9eec8844ae50da2029903c30b0a329eefec9edecafe893acc1535df694722c4": "5630bb76509d8773fbd4adc1473c9f6a5ffdb296b955bb06146ea9f2fa94bd4a"
+   }
+  },
+  "stock-sheet:40k-app:v1008:genestealer-cults/units/goliath-rockgrinder": {
+   "card": "915e1c49218b72d2a19652071308f73ef7048c86a1b2c0b96a8071a3d3434a0a",
+   "gear": [
+    "draft-gear:3790870b00456600adfee908171c09c87f9f7bce61ee9a2acd709065bbe2cf85",
+    "draft-gear:63939a514119600b750820b6989e6bf50cc58f43d87bb151d74e044749f6e203",
+    "draft-gear:bdb08ca4cdb5fa3211e29c1d77086fb39226faeb484eee5af8f74a77ed2eb5c7",
+    "draft-gear:e5b1fcf7b61c1b8d0c11d2aadb5f42c59d638e29c09c9455ae136d627a3e104b"
+   ],
+   "model_hash": "9ae136dd7ab30238104271b0b1840c58e7b3e1ac1ff28e3c0efc08bd0c06022a",
+   "owner": "40k-app:v1008:genestealer-cults/units/goliath-rockgrinder",
+   "profile": "draft-model:427308b7d3789ab3b2d350aa1e94f26c4a58a1437923415966b7bd7d7698e9d8",
+   "record_hash": "7d0fe0311b71b3e57396e8800131dfd0eabda1da63a559aaa810ed3355647e67",
+   "weapon_hashes": {
+    "draft-gear:3790870b00456600adfee908171c09c87f9f7bce61ee9a2acd709065bbe2cf85": "480cc15ee018a95b68ebe58ce6bb4de9d3aa941e9ac8c56979e6405b5f0f64e5",
+    "draft-gear:63939a514119600b750820b6989e6bf50cc58f43d87bb151d74e044749f6e203": "e21c5ead9cc8f8f0cd5392eb46bedb3c74545730b14e5b4f1fcc5b8337ce2130",
+    "draft-gear:bdb08ca4cdb5fa3211e29c1d77086fb39226faeb484eee5af8f74a77ed2eb5c7": "0db94c9fff36e41723affc2ce29667c0cfb6ecec0e7cbe71a7f9e38e44d94f50",
+    "draft-gear:e5b1fcf7b61c1b8d0c11d2aadb5f42c59d638e29c09c9455ae136d627a3e104b": "1d308b1df915c0e4358d7ff3b3352a7b0208a2e34dfe131e368df8f38ef1ff33"
+   }
+  },
+  "stock-sheet:40k-app:v1008:genestealer-cults/units/goliath-truck": {
+   "card": "655de0d3fcbdf3e2b103a8e63db143dda4dc5849e546d61d564ea4f7352f0d6b",
+   "gear": [
+    "draft-gear:3160c2b5a58cbbab5780fc95b457cb4f0d6e700e6d672f2716015dbf85bf917b",
+    "draft-gear:3f287358f7879be8de5d3d4d1ca341fecacd0dbdba7c75a2e9d0c1edd80906f0",
+    "draft-gear:449549bbf55554aa5028820bdbf2b031e9eb4cb04353eacc7f1f9d1ede4cb327",
+    "draft-gear:892a005949d7ee154757dac06e247fd418d992ba544483f6bb5d8f7106f7c450"
+   ],
+   "model_hash": "222eb419d28f3dcfc3983253df674b895d0f5c77eb0f71481e5ade34e50efe13",
+   "owner": "40k-app:v1008:genestealer-cults/units/goliath-truck",
+   "profile": "draft-model:c7a4d6f54d7b2b8ca7431e5d60b1eba5c680c866158399b6268bdce3e7e504c5",
+   "record_hash": "a7190e6cdcd259e8fe137a43f86dfec0ff0c2e388489a935c68c23a62f05f3e9",
+   "weapon_hashes": {
+    "draft-gear:3160c2b5a58cbbab5780fc95b457cb4f0d6e700e6d672f2716015dbf85bf917b": "7477eb66d62947bdf802c6cffd44636e98af16d03d021760daf7fbf8215fc803",
+    "draft-gear:3f287358f7879be8de5d3d4d1ca341fecacd0dbdba7c75a2e9d0c1edd80906f0": "6fa0f230e2169980cc988787354f1a270e03bc0371253df7fe9deea69d3a42e7",
+    "draft-gear:449549bbf55554aa5028820bdbf2b031e9eb4cb04353eacc7f1f9d1ede4cb327": "74ec71bdd44aad945caf584b4c78cf899507dee9efaae39d33bd9cce10a6d79c",
+    "draft-gear:892a005949d7ee154757dac06e247fd418d992ba544483f6bb5d8f7106f7c450": "88d7b0d64f776c4e4fc467de4c5677e4613072df7fff3e770a667c68aed419a3"
+   }
+  },
+  "stock-sheet:40k-app:v1008:grey-knights/units/land-raider": {
+   "card": "99e1c654c6aef6b6c7fa74b67fa6fc9a89a4f5707169fc77305cad1c99f7012d",
+   "gear": [
+    "draft-gear:1d92b6e5a48782f0578b5cf3d942c62c28ea54e56bcb76f6171c2789e3b93f18",
+    "draft-gear:866478d3f8d603410ab203efbc00ee946eddade98bbaf83783d9f096b1aabd85",
+    "draft-gear:ab7a78260814a7a194357058bc9f809ded7939dfb541309cbe566a57ec510659",
+    "draft-gear:ab7a78260814a7a194357058bc9f809ded7939dfb541309cbe566a57ec510659"
+   ],
+   "model_hash": "591696e1294fdeff1a2a66dc67c453160d1a315a805d1d999d62e197a5e36a0f",
+   "owner": "40k-app:v1008:grey-knights/units/land-raider",
+   "profile": "draft-model:2ea17a6facf65b43a3c08ea84add811aece9fb5a811e3781edb359123a02d188",
+   "record_hash": "31c9973ff0e7b6a291de05321959ca4c9abe43d4217c0d0a7d6923c04f39801f",
+   "weapon_hashes": {
+    "draft-gear:1d92b6e5a48782f0578b5cf3d942c62c28ea54e56bcb76f6171c2789e3b93f18": "95b5d2722c6b0ad195dafafb4d0f9029dbb88a7a2b6fe6b1fbb55f3c25bbe0ee",
+    "draft-gear:866478d3f8d603410ab203efbc00ee946eddade98bbaf83783d9f096b1aabd85": "165e56de6def26140df26271cdc73ba69f809fa7e84513e6733c5201c646d612",
+    "draft-gear:ab7a78260814a7a194357058bc9f809ded7939dfb541309cbe566a57ec510659": "4b902e3061aade383b566836c27b17c16374e034053df3f6dcb891334968262f"
+   }
+  },
+  "stock-sheet:40k-app:v1008:grey-knights/units/land-raider-crusader": {
+   "card": "b0775e07155a14becd21d945944041e3282b75e67b41478c29c23f4fbc616d97",
+   "gear": [
+    "draft-gear:20073ecc6cff01d78dfcfd9ee8afbd1f16a800509b90fe9207c852be3a650ed4",
+    "draft-gear:76732ec416376c42a0af9b89b5c7868862a4992759c08599f08ab79241326c05",
+    "draft-gear:768a0758dec8b368103b8b0700e02761699b7aac1e627ea3483870dd58e7b8d2",
+    "draft-gear:768a0758dec8b368103b8b0700e02761699b7aac1e627ea3483870dd58e7b8d2"
+   ],
+   "model_hash": "116dfd1d4ba9c0ab300b20996ce80e0b7c63cd987f46d94ba8e67d22d8aa0c1a",
+   "owner": "40k-app:v1008:grey-knights/units/land-raider-crusader",
+   "profile": "draft-model:5c82eabb50eafdd44a53eb0ca1cdd135baf74ff2b25d6539166fd97f437017d4",
+   "record_hash": "7f7e0b4c372b2ceb9a192c6dc7e44cdd146b052385e9d1c7278ceaf15280c265",
+   "weapon_hashes": {
+    "draft-gear:20073ecc6cff01d78dfcfd9ee8afbd1f16a800509b90fe9207c852be3a650ed4": "a72b94596609c00367ce9ac4ed8ba104595bafb54117afea9531344e81fdec4d",
+    "draft-gear:76732ec416376c42a0af9b89b5c7868862a4992759c08599f08ab79241326c05": "dbc3f32f9019035fe491669c0185aea601c58966ebb61a933f8a3713d9c00513",
+    "draft-gear:768a0758dec8b368103b8b0700e02761699b7aac1e627ea3483870dd58e7b8d2": "7abf99b836ce51186c16840fabb1978a0d9a29201405a28e79465db3c67796a0"
+   }
+  },
+  "stock-sheet:40k-app:v1008:grey-knights/units/land-raider-redeemer": {
+   "card": "7c6a89df8fddc41b7b213a24e0ad0cd8fce5dcaa9ffb3ba8342d50c05f77dd36",
+   "gear": [
+    "draft-gear:8aa72596caf03c3ef634fa1c03e4b18672acbef533a6c858280b1ecc4361db4a",
+    "draft-gear:8aa72596caf03c3ef634fa1c03e4b18672acbef533a6c858280b1ecc4361db4a",
+    "draft-gear:a5cdb83ac430ea3a930cc97bcb247fe3d4c7654889081a3d014fa02d2dbb128f",
+    "draft-gear:bf4e54530856b7b7bbc5bbd1970ed40f0a62e647de71da85de4711b2b0c8da71"
+   ],
+   "model_hash": "ff942fe54e53ab2c2b70ae677f5733a46deb5d50d8963ac16c8d7cadf64770d7",
+   "owner": "40k-app:v1008:grey-knights/units/land-raider-redeemer",
+   "profile": "draft-model:8230cac06fba1bbd06a44d705f61087d7f8f3a801b707c1d0cea6f7b8ed79921",
+   "record_hash": "399646c3105b489265c80e30b20ba24f106a8ca465401a7d017abb9f2d888890",
+   "weapon_hashes": {
+    "draft-gear:8aa72596caf03c3ef634fa1c03e4b18672acbef533a6c858280b1ecc4361db4a": "984a3864e5c8a74cdb2f8d539c94649f3040f552251cfa9f38be9d805c25564f",
+    "draft-gear:a5cdb83ac430ea3a930cc97bcb247fe3d4c7654889081a3d014fa02d2dbb128f": "5bf33c19ca014dfec7e79fd46a10bd616a0c81234e2366e81a089ff1c3d12b72",
+    "draft-gear:bf4e54530856b7b7bbc5bbd1970ed40f0a62e647de71da85de4711b2b0c8da71": "16636d99085fbb74957a0a47912723e7f447c3ba6ef1ec8031716b86f8a742d2"
+   }
+  },
+  "stock-sheet:40k-app:v1008:harlequins/units/voidweaver": {
+   "card": "1d9056248cab7647aaae115a47955bde7abf91f5a4ec4e6356dcf7be2ad0ccd7",
+   "gear": [
+    "draft-gear:68955f0e95f62f058a7900d93b8e78b721c3c87397093a7b15bef99f8be539f5",
+    "draft-gear:71e2800674874f626fe4f25131f8b3cca6745bde579661bb651299c2f5d5d51b",
+    "draft-gear:71e2800674874f626fe4f25131f8b3cca6745bde579661bb651299c2f5d5d51b",
+    "draft-gear:ff19e1b199a3e3259449468c93791d5fef2d4eb9aededf1201ffcc28b1982137"
+   ],
+   "model_hash": "38900a1a8653fba8aa3c75a5d4d5fa5edc626d2a8f819ba2620f2f4cd19acb53",
+   "owner": "40k-app:v1008:harlequins/units/voidweaver",
+   "profile": "draft-model:a44fa81f5fa1ee3ee159c1752dd8fd70b78c0c80a958da91235cd316003ca824",
+   "record_hash": "644594a86944e6805da774641c32b44727281e0be457e6501aee4b4326801887",
+   "weapon_hashes": {
+    "draft-gear:68955f0e95f62f058a7900d93b8e78b721c3c87397093a7b15bef99f8be539f5": "6ac6d2f5b1500fc3cf094e54f4af4e207d5e7eee412cb4df314efff584251852",
+    "draft-gear:71e2800674874f626fe4f25131f8b3cca6745bde579661bb651299c2f5d5d51b": "dac532748759538396413cb85d6da4d3f520e1ce86cfeed426f2600c3680ac32",
+    "draft-gear:ff19e1b199a3e3259449468c93791d5fef2d4eb9aededf1201ffcc28b1982137": "7c9ea5db1fc01faafe525ee3169fca067e75f85eedf23014d35b5ab0b98bc3c6"
+   }
+  },
+  "stock-sheet:40k-app:v1008:imperial-agents/units/inquisitorial-chimera": {
+   "card": "ea572c703fe49893f208ae8fa20a5150ed5505910ebba4bcffc2f956827ea4bf",
+   "gear": [
+    "draft-gear:484397c6cb3042bab29718e8ad8f98efde510c186167ec35ab3eece3c72fd150",
+    "draft-gear:84e4a7abc447b378a10468eb15d12139187608bd93ea5c6b8ab337f97bdcbf26",
+    "draft-gear:cf7ac5283f80a23385124dd304b25d7f32e3cf112ccda6612ddd2a280be2ad04",
+    "draft-gear:e920032f42ebff6dd0aab76e642a2f2ea13a88d1051c29fd56e438aebbd99a3f"
+   ],
+   "model_hash": "99163f251d4b777f67b86f9193d4b68e751a2b742a24609fcbdceb495fdbbb42",
+   "owner": "40k-app:v1008:imperial-agents/units/inquisitorial-chimera",
+   "profile": "draft-model:d50776fb230c9ef56c516fef4be4f120fef84d75139b91f01d15822bc8b34d19",
+   "record_hash": "85724fbb0e72a5befa8ae15b468e4c1851cb35a33cc91b72bacde9637da7b82d",
+   "weapon_hashes": {
+    "draft-gear:484397c6cb3042bab29718e8ad8f98efde510c186167ec35ab3eece3c72fd150": "db73dcd563a12745253efd7ee6bb68b2832933670146bc97acebc06126a77c6a",
+    "draft-gear:84e4a7abc447b378a10468eb15d12139187608bd93ea5c6b8ab337f97bdcbf26": "3d2f952ee20d9e7384035688460f939e9d5083c79b0ab2bf0ac43269660be1d4",
+    "draft-gear:cf7ac5283f80a23385124dd304b25d7f32e3cf112ccda6612ddd2a280be2ad04": "6f45eaf4929e03ffa85b84bac49991fd9e380122c94c285e3acd3194ee314588",
+    "draft-gear:e920032f42ebff6dd0aab76e642a2f2ea13a88d1051c29fd56e438aebbd99a3f": "99c34ae856f10a37dc9ba114dd6204bde131684848f97390c2bfe3185251b1d7"
+   }
+  },
+  "stock-sheet:40k-app:v1008:imperial-agents/units/sisters-of-battle-immolator": {
+   "card": "8971bdbbde263250e5795c302e7fc671b592cbb8a0233ac4ea1a3cc37de2720c",
+   "gear": [
+    "draft-gear:19306dfa89355989227943b33193cb9bf451d7598c585deac8a25b34924a0b13",
+    "draft-gear:5a462575eab36ab90734ff09d57d786c19b39c78fafd3f08b8fc0f07fc167871",
+    "draft-gear:85f1eada639cf8ef6ecff0846f1764222061225e893a3bd34ad58a49be2bbeba"
+   ],
+   "model_hash": "ac4c7d1124efb86e887888cdcd567e79164c2f4cf42152b9f48ef52a8fcc5b34",
+   "owner": "40k-app:v1008:imperial-agents/units/sisters-of-battle-immolator",
+   "profile": "draft-model:abf23acb92a1d811e0924409894d627a831e73561735f188f373dee5701e7d77",
+   "record_hash": "df2694445a793bb4fbd5704ed5958cdfd7c4b5ca48c368eba965213735afb66b",
+   "weapon_hashes": {
+    "draft-gear:19306dfa89355989227943b33193cb9bf451d7598c585deac8a25b34924a0b13": "2ccb3b1d671882a14fcf41745231ebb16f12654741645a342ac88ffdaa899a06",
+    "draft-gear:5a462575eab36ab90734ff09d57d786c19b39c78fafd3f08b8fc0f07fc167871": "553ca930f0c24c86871d96c8c1cf511ec825c89364055272a84c8f596342df2c",
+    "draft-gear:85f1eada639cf8ef6ecff0846f1764222061225e893a3bd34ad58a49be2bbeba": "fcf8537c8aa25fa731d6d2124f308023ddc4f69c27860c4bd862291de6f9bbcc"
+   }
+  },
+  "stock-sheet:40k-app:v1008:leagues-of-votann/units/hekaton-land-fortress": {
+   "card": "13b66c712b296a7c2e0978f3ec9e6553d44dc5f6434d24d207e87d0f8226a576",
+   "gear": [
+    "draft-gear:0cf92574175a17fa225a22281ccad41e3da8fd6c3d9abd056b8ad395eddd59bb",
+    "draft-gear:240f28c8460a453115cc8ea31d88083d63c18205e3a8a0a1b93ebdf8881d116d",
+    "draft-gear:3324ccb94cc3c47f10f04cbc07e1058435ff7cb8ca9414b264827d493bf68d12",
+    "draft-gear:3324ccb94cc3c47f10f04cbc07e1058435ff7cb8ca9414b264827d493bf68d12",
+    "draft-gear:47591b7a08847af05797f3c51d0155d0d482c8b80044b9802aee7dc401601944",
+    "draft-gear:8c489b8f9a87989225bc0cb8751b67bc0d795be599751cac953d94dcf406e7c1"
+   ],
+   "model_hash": "0a662de79c858b2748af74e14e59289f16585cd50c41218b753d457381ba48b4",
+   "owner": "40k-app:v1008:leagues-of-votann/units/hekaton-land-fortress",
+   "profile": "draft-model:fa13eb8a632aaea3f87a13262b43a619375e809f0cd96c99499f0fccf7ee0b03",
+   "record_hash": "0bab703e4903b4fdcc33a2fb862344c091e6784703f97e4b14bd64f3cd936379",
+   "weapon_hashes": {
+    "draft-gear:0cf92574175a17fa225a22281ccad41e3da8fd6c3d9abd056b8ad395eddd59bb": "62271cbbcba58697e24495b6be7fc85640a092344aabdd7c0c98df97cd490b31",
+    "draft-gear:240f28c8460a453115cc8ea31d88083d63c18205e3a8a0a1b93ebdf8881d116d": "b2cc3b441cff5fb42a15b5549bfe3c9705167276b51ff44a9de32136d2a0a213",
+    "draft-gear:3324ccb94cc3c47f10f04cbc07e1058435ff7cb8ca9414b264827d493bf68d12": "9306bec1e4d68856f4e2e1d171793c80c21512f6c198b1b6cb285e2ee1c9d216",
+    "draft-gear:47591b7a08847af05797f3c51d0155d0d482c8b80044b9802aee7dc401601944": "ab1171cba25bd8ee50b4d1b1d5e2cf1540a9e3a51ece75c862d96804e3b93f97",
+    "draft-gear:8c489b8f9a87989225bc0cb8751b67bc0d795be599751cac953d94dcf406e7c1": "55a387bcf0123c19415438df599698c5a4e24ee373db1cdab3b70b15adffd601"
+   }
+  },
+  "stock-sheet:40k-app:v1008:leagues-of-votann/units/sagitaur": {
+   "card": "89674e89794fa43b2380b87ebcede2aae59f92f74229250e08e1e9accbccc3df",
+   "gear": [
+    "draft-gear:56685f48760ac06a35717a5d54cb380080978fafc08b62c75698249cdc88b42a",
+    "draft-gear:6768bb7c765ecd93d71f40eb2e8da34f5bc720a4a00554e3cd369af889423a76",
+    "draft-gear:e2217a69267e691628a6dbc973200be2257a277aab7ab804309db79e4bd36615"
+   ],
+   "model_hash": "4b575aecf8ab99662055f7bae3c7b8ac14fc292554e4cb303907111cadba402a",
+   "owner": "40k-app:v1008:leagues-of-votann/units/sagitaur",
+   "profile": "draft-model:b8faa70f133f85b10e0130eccb5f64bd9c0ab6633a70e629b90d0e6966a178ef",
+   "record_hash": "665ff798f89c7fd08aa6fefc7e6bd65e659bc8fd414383686d0175ee2438553f",
+   "weapon_hashes": {
+    "draft-gear:56685f48760ac06a35717a5d54cb380080978fafc08b62c75698249cdc88b42a": "8761bd5295dcda3c0a99a86d93f65a98aab1c476564acbcd1cbe5cf590f2f91e",
+    "draft-gear:6768bb7c765ecd93d71f40eb2e8da34f5bc720a4a00554e3cd369af889423a76": "195895fcb54c86a1d2b4d94131c983ff5bda728a8d6217994e91e3bc1aa5e2ce",
+    "draft-gear:e2217a69267e691628a6dbc973200be2257a277aab7ab804309db79e4bd36615": "d6cc700b1f49f86ad646bf02bc34b2df437c3b2f4a391d32ea8d3a584a330d64"
+   }
+  },
+  "stock-sheet:40k-app:v1008:necrons/units/annihilation-barge": {
+   "card": "abed3f2e448849e674a77d57fad92722a49414747ad3d6ec04edb8696173ee23",
+   "gear": [
+    "draft-gear:0a4bee8be1a0325a8e23f0b6358a71decb8ab2785ad8700e072ac4c9dbd635ad",
+    "draft-gear:abb17b9b36b89caa1a96d7c9d6e687208b63368ab388f78965152fd5242dda1b",
+    "draft-gear:da742af46e219f1f85851b013d87a06644c67080de61772dbedc6d4fe4200522"
+   ],
+   "model_hash": "a3100a64c2635abb68453ea126351193fc551e7045befa2f8fcc53ddbc027394",
+   "owner": "40k-app:v1008:necrons/units/annihilation-barge",
+   "profile": "draft-model:aa07ec12175c4f277ca10689536a364176d7272a462f93e4e3e8d79b85da6304",
+   "record_hash": "1062ccbcb9fce65120514a3d6a535fe29eeeee10d228e53cc6722421ce72204d",
+   "weapon_hashes": {
+    "draft-gear:0a4bee8be1a0325a8e23f0b6358a71decb8ab2785ad8700e072ac4c9dbd635ad": "4b801cf8d341116d7bf0bdebf6c3af103407b9d5061791c8ece75091f4657f45",
+    "draft-gear:abb17b9b36b89caa1a96d7c9d6e687208b63368ab388f78965152fd5242dda1b": "261a2e1f7f781d4fdc5411f9dacac5d1e3b088422a272c6a5433df1d761143cf",
+    "draft-gear:da742af46e219f1f85851b013d87a06644c67080de61772dbedc6d4fe4200522": "50ddea4da1e0370443296e39c3a41ca507d357435ea588c8e32a4335841787c3"
+   }
+  },
+  "stock-sheet:40k-app:v1008:necrons/units/catacomb-command-barge": {
+   "card": "3677dd9757820c5a4eaff4b61c6aaa1a922faa5c72250a2a25ddde565ad33f7a",
+   "gear": [
+    "draft-gear:1fe89bfd49b0296ea091cb942336d2ada16e88b396d1cb7a0378a294a974bc71",
+    "draft-gear:e307d51f2c9b1bf07bb98494160c7e1db46c3e1cf8db48c5ae9f4790dc2c8ffc"
+   ],
+   "model_hash": "387880569778b12dda8690345c7f89ec2cc022b56da5c41c092f18d31cae2584",
+   "owner": "40k-app:v1008:necrons/units/catacomb-command-barge",
+   "profile": "draft-model:5eb5536f1167489e715c6b2c8a4858d7493f4727855bc420673c2a04653c6645",
+   "record_hash": "76e2e20c8fd622559f6cfb61558f94e0ec05aa2f6ef2939086cc6870454fc9f4",
+   "weapon_hashes": {
+    "draft-gear:1fe89bfd49b0296ea091cb942336d2ada16e88b396d1cb7a0378a294a974bc71": "da618eb958c90f7390ff817547e2dd216c7a84fad2a5f09e0782275292eddbc4",
+    "draft-gear:e307d51f2c9b1bf07bb98494160c7e1db46c3e1cf8db48c5ae9f4790dc2c8ffc": "d03e2491a5065d0c6443cae430329759134e1b1b8b4485cc8c9a6bd5bd0ac789"
+   }
+  },
+  "stock-sheet:40k-app:v1008:necrons/units/convergence-of-dominion": {
+   "card": "af37d7cd7baa4ce40a8def38cc48d8b7b72fdf9b5a575071f7ecfae70be0e53f",
+   "gear": [
+    "draft-gear:a918e8d679c6100bd730a5e4c0e21a1e73f5c73b87af9e884cd9e2aff06df3c9"
+   ],
+   "model_hash": "e4f13b323909a722080b181b0db2bf7acb022100b226515f87ffcbe1fe53ad5f",
+   "owner": "40k-app:v1008:necrons/units/convergence-of-dominion",
+   "profile": "draft-model:3c02a6a9acd8b430f81f11af49f016dceea8db503b8c73ead44522fdf0b1a9be",
+   "record_hash": "9c0fbe9a20172888ffaaa8e102b8770244766943c01e760a94b5d337078547cf",
+   "weapon_hashes": {
+    "draft-gear:a918e8d679c6100bd730a5e4c0e21a1e73f5c73b87af9e884cd9e2aff06df3c9": "9c4269d61e909cbbc0b21d0719b8841eddf04c476550f0d9f57b997994089f93"
+   }
+  },
+  "stock-sheet:40k-app:v1008:necrons/units/doomsday-ark": {
+   "card": "ac30d6d922946c90a9b699a4905c36a128dfcdc8bd6d28946fd535086cf3948c",
+   "gear": [
+    "draft-gear:7f339ed8fb6d9cc9aa690f764041a8c9eb59d5129128269a5a64d0c691cee45a",
+    "draft-gear:7f339ed8fb6d9cc9aa690f764041a8c9eb59d5129128269a5a64d0c691cee45a",
+    "draft-gear:c289644926bc8e46e26f50958f4926e4a9ffeec19109ec6409cb60cf52713c24",
+    "draft-gear:dc87725fba5b470212e32ae5b14809258beb9184f837600868d9447cacdd694a"
+   ],
+   "model_hash": "5ed57c94844135ce647a2b511881750455b32932e947f09f2e12204763bb2ad3",
+   "owner": "40k-app:v1008:necrons/units/doomsday-ark",
+   "profile": "draft-model:bf3ecf262262a1c9dc8c69f61f595f49cd61b01b2f27ea4c33267fe3b09c9fc4",
+   "record_hash": "b615f7d980093e76790ce898df868fd4a4713c6b1a7367e02f24494bf678c522",
+   "weapon_hashes": {
+    "draft-gear:7f339ed8fb6d9cc9aa690f764041a8c9eb59d5129128269a5a64d0c691cee45a": "9d354081f5332817af29f58b3907951e882d8179d7bd41787d242a5a83f4777c",
+    "draft-gear:c289644926bc8e46e26f50958f4926e4a9ffeec19109ec6409cb60cf52713c24": "95fb4508e69d96a15f42f22d449bdbc6333a18034d9026255003bdb0a9da0aa1",
+    "draft-gear:dc87725fba5b470212e32ae5b14809258beb9184f837600868d9447cacdd694a": "00318018e880b1596d829a7ea973c964adf8172de2500130f7f6384988635b71"
+   }
+  },
+  "stock-sheet:40k-app:v1008:necrons/units/ghost-ark": {
+   "card": "583d9ca7ad5c164be054d37b1b0f06f159996ae24701cac492f0a2955bb5d852",
+   "gear": [
+    "draft-gear:4c798d397ac83fa204ec2b89f6e4c09a5d5b94a1982a60e3eaa67a5713844cc1",
+    "draft-gear:d9bee3d5fd126f6fd204c392d09d988c5829e677f973f5a78de114077658d52d",
+    "draft-gear:d9bee3d5fd126f6fd204c392d09d988c5829e677f973f5a78de114077658d52d"
+   ],
+   "model_hash": "6d0459c7847bb7c3725d4d0175a1e5151f88ab3f02cde7749d8be71b2088092c",
+   "owner": "40k-app:v1008:necrons/units/ghost-ark",
+   "profile": "draft-model:940282f1645dc8cecc6aeb58f6595fb64d40ca204295e47811fef019ef849a40",
+   "record_hash": "bfb9755e2a54af378ea1db0f6f4f0b7ddbca0a143d109c5febd868bad558dac7",
+   "weapon_hashes": {
+    "draft-gear:4c798d397ac83fa204ec2b89f6e4c09a5d5b94a1982a60e3eaa67a5713844cc1": "185014ff3662940592a4a7f6c6832ee24d9da2e23efa410fb8074e5eb9ae0279",
+    "draft-gear:d9bee3d5fd126f6fd204c392d09d988c5829e677f973f5a78de114077658d52d": "373409f2926bb924b03679e88ebe0addf88512ecdd872f1f67d2882d8054a8d2"
+   }
+  },
+  "stock-sheet:40k-app:v1008:necrons/units/triarch-stalker": {
+   "card": "896230df7a7604aede75c81ea850f0469b98c16b04d2d9734d49da8cd913e977",
+   "gear": [
+    "draft-gear:14bf7fe493a0525c6029e3b98fbb4a617a603870eff37f29231b295fd65cb339",
+    "draft-gear:82f1f4857cca36337e85fd98866c49f673f336e9e89bc872d39c8dabae198197"
+   ],
+   "model_hash": "0022520f486c0727b8c73093b2f05b2af2922ef9776c858904d9923f18c5ab22",
+   "owner": "40k-app:v1008:necrons/units/triarch-stalker",
+   "profile": "draft-model:2d9ad1cdaeefbd28c980edc3490ffc4b31822459f67593b2c31847eb752924bd",
+   "record_hash": "6999a23606a2fd7b86f347e66530098650b1aa5b1e89c985b4d04abd30742d2e",
+   "weapon_hashes": {
+    "draft-gear:14bf7fe493a0525c6029e3b98fbb4a617a603870eff37f29231b295fd65cb339": "970245bc0d42397781562f46845793ab496ade75772fda11b55ddfbd3094fbdb",
+    "draft-gear:82f1f4857cca36337e85fd98866c49f673f336e9e89bc872d39c8dabae198197": "73aa6b3c0792d24273712429d224f9e9229ce5d99f5e88305d88d11ec64c2949"
+   }
+  },
+  "stock-sheet:40k-app:v1008:orks/units/biged-bossbunka": {
+   "card": "1a19acfef3b2849980b9fbd73d6a233d09a98ec795b59d468f2afa8c8207dbd4",
+   "gear": [
+    "draft-gear:6e00b7c7ef3a8ec09f0b0d98f06fa518593adfa54ccb8a910e7da1f6b27d5cf6",
+    "draft-gear:b6c48c1e10a9f0c4d1dc5d01163491dbc9526ec8764fa9589223c109b67b983e"
+   ],
+   "model_hash": "c51bab7350440e606ec774ed2db3ff507f8f02ec830c00cbdbee6f1e35198ac1",
+   "ordinary_deployment_hash": "6a59bf706b9670d0f9a9bcea9c98e021cdbdba1ef8861e9dbd8b9b9e79fb2b18",
+   "owner": "40k-app:v1008:orks/units/biged-bossbunka",
+   "profile": "draft-model:c3bbd95c2f49f030fcbb5942bbd1d21a7b3185dca40f129c7e86e9b40271da8e",
+   "record_hash": "a364d41bdbc7d89e46ef1ea420b3b5bb931fe251ca225fa003c1ec462253b2b6",
+   "weapon_hashes": {
+    "draft-gear:6e00b7c7ef3a8ec09f0b0d98f06fa518593adfa54ccb8a910e7da1f6b27d5cf6": "67279800bac959f821c4cee14ac395596f31f000f613a09641c03e49c92bb406",
+    "draft-gear:b6c48c1e10a9f0c4d1dc5d01163491dbc9526ec8764fa9589223c109b67b983e": "584ef5f8eb7b19fe0abce521e98e68e53926f5ad7f0194c6f2f3e48fafab112d"
+   }
+  },
+  "stock-sheet:40k-app:v1008:orks/units/stompa": {
+   "card": "e2bdfabd799446d0d877ac7476f71259f1b6ae79a80d19367bf2a3a984a14f8c",
+   "gear": [
+    "draft-gear:0a0b7232795aec7e0a9f5fd29706b8b9c8d9213e71fafbe5a67623608dfd139d",
+    "draft-gear:0c9c30590fdcf9473ff8cb544bd3d77bca91655dd28470ded83d8f2dbac24d9a",
+    "draft-gear:186b345611780af6514c9e28c6193dadefb7ae00a7d60ffafdc1c42017be0aa4",
+    "draft-gear:31c4fa655b79ef392023067926b56b5fcd62612e7647f48b92776980bb35708f",
+    "draft-gear:e69918267705fc871922df5b65ae35b8396471a8d710b3cb785270fe9c0c576e",
+    "draft-gear:e69918267705fc871922df5b65ae35b8396471a8d710b3cb785270fe9c0c576e",
+    "draft-gear:e69918267705fc871922df5b65ae35b8396471a8d710b3cb785270fe9c0c576e",
+    "draft-gear:e69918267705fc871922df5b65ae35b8396471a8d710b3cb785270fe9c0c576e",
+    "draft-gear:e69918267705fc871922df5b65ae35b8396471a8d710b3cb785270fe9c0c576e"
+   ],
+   "model_hash": "2e3b84efe876b834e01ead54c02e751420c0701724149537ff6e9ca091964101",
+   "owner": "40k-app:v1008:orks/units/stompa",
+   "profile": "draft-model:e7145b78021bf35a3daaaf191079e8b8ec22a95eb58f73e444bfa6eb1815b983",
+   "record_hash": "fe25f63df2dee1ac8e7c44d1abc3715705396b8a63c8396521e99dd9e38c47ae",
+   "weapon_hashes": {
+    "draft-gear:0a0b7232795aec7e0a9f5fd29706b8b9c8d9213e71fafbe5a67623608dfd139d": "748e7e3fb81eeb87efc9c5a9926ca7f93ea73dadb801c4bd0b7eea8af9075878",
+    "draft-gear:0c9c30590fdcf9473ff8cb544bd3d77bca91655dd28470ded83d8f2dbac24d9a": "2ff91ed5d9640919381b10540d57f67a1cbc40ea52bf90ce4dddfe17f8fcfe35",
+    "draft-gear:186b345611780af6514c9e28c6193dadefb7ae00a7d60ffafdc1c42017be0aa4": "b21b8e8f3ce4b98d73c8af873988bc989d48414effd137b7b04cc04d36d9da8a",
+    "draft-gear:31c4fa655b79ef392023067926b56b5fcd62612e7647f48b92776980bb35708f": "8e843c76d2b7f397ae6fd014feb5d5e586f97e9298269d18588aaaff8f24610a",
+    "draft-gear:e69918267705fc871922df5b65ae35b8396471a8d710b3cb785270fe9c0c576e": "6ac367eeef90905dcdaa8b4806b25ab287639806eac99c1dafdb91314fe151f0"
+   }
+  },
+  "stock-sheet:40k-app:v1008:orks/units/trukk": {
+   "card": "705a6ee5a94f8a4079f93b4539770ad489dab3a14fd00e431c0468b1be7816bc",
+   "gear": [
+    "draft-gear:8a7ae9ab9d6c52fd6bd216906d364d8e32c605c58d8f1761ccab5026997a6b0c",
+    "draft-gear:af062dc23acb4eb0ac0011b24429e735c902940aa6e0c671cbe4054308048a2a"
+   ],
+   "model_hash": "b86021c10a037fa3a06d6024cee987114d5cfe6a5e01515d69625e9964471732",
+   "owner": "40k-app:v1008:orks/units/trukk",
+   "profile": "draft-model:695addef06a921d5c3b932d44eba431fe7d86c0cb72cf3833ee94e36efd90765",
+   "record_hash": "bb30f31e3ae6746a350bbf207cc6ec36b3105c7c05ecc2877ad9bc3235512372",
+   "weapon_hashes": {
+    "draft-gear:8a7ae9ab9d6c52fd6bd216906d364d8e32c605c58d8f1761ccab5026997a6b0c": "e293e1187fd6d1f3b45c47f884c5db61e522abf8e1d8c1538878d986c0f28f14",
+    "draft-gear:af062dc23acb4eb0ac0011b24429e735c902940aa6e0c671cbe4054308048a2a": "18588bbf1bfcd16cdfd3d3b53b0ad4e9f1e03c0c74f947713c1ee2df15a52458"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/gladiator-lancer": {
+   "card": "d4995fff1d107e8520545252d179a34de004daea0168911a511e4a4c8c75f63b",
+   "gear": [
+    "draft-gear:71bec7106ca79a21cf6915b80fd3107e1e295b92928bcca3caeaa8666160ab9d",
+    "draft-gear:f679f9ae5bfcd49982fd5ba30e9a837180fc3cc97d0f8e987fb1a9f706a66258",
+    "draft-gear:fbe204861776d92f306a2d8e0fca162ded3846855141e3a56741c80f3077335f"
+   ],
+   "model_hash": "f3e57720123b761dd7791402a6dbb0c90725bc7db3e5ec68027f8d33f9cd61e2",
+   "owner": "40k-app:v1008:space-marines/units/gladiator-lancer",
+   "profile": "draft-model:8600a259e911e3218efe32e3035d7e6c60415d0bb5457aeed74723981234ad15",
+   "record_hash": "9295fa2325d6cdffe8824d75c5d4c2bd2b70fcd8e4b5ebe795bf1ffcf013cfb0",
+   "weapon_hashes": {
+    "draft-gear:71bec7106ca79a21cf6915b80fd3107e1e295b92928bcca3caeaa8666160ab9d": "124f955e6680ffa1fa6ffeb363815553d0c18d2a2988989e2b8d16ff163cc7c4",
+    "draft-gear:f679f9ae5bfcd49982fd5ba30e9a837180fc3cc97d0f8e987fb1a9f706a66258": "527bba9f202e1cc17ed3e696d87fe9755b6541d37c5eb7874d4e0ec815f3c186",
+    "draft-gear:fbe204861776d92f306a2d8e0fca162ded3846855141e3a56741c80f3077335f": "47135f94a11b63ecf6edb6fe49211ba638de451ba6aab0d855be9e4dc496860b"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/gladiator-reaper": {
+   "card": "92568458fab94a897ac22589113e89c7219d14a85c43ae51697d811b1e076c1c",
+   "gear": [
+    "draft-gear:0877996a28ea243664eeedbf8c714754e77a251ded85913bae4e5bb87b8c95b1",
+    "draft-gear:397bcb1fd1d1be14187e9be4680232288aaacaac8c1ce067b66e0166758bac19",
+    "draft-gear:89c4f2f7c0f9e66fb5d93d9d8cf1901c1835a023796edbd2b1f20099acb08db6"
+   ],
+   "model_hash": "8ae0cc92f0bc8c1b187cbd2ea9836b4fd3818f292dc1a545d115ee39bcc5b210",
+   "owner": "40k-app:v1008:space-marines/units/gladiator-reaper",
+   "profile": "draft-model:4020e7c44d5b638936f54878835e3fb22841b1fbe8a87b48900e1097946cdbea",
+   "record_hash": "b43b2b1cb8809b34516735751576ca0b12956cb65b81de5d4fad57ddc8d9ea6a",
+   "weapon_hashes": {
+    "draft-gear:0877996a28ea243664eeedbf8c714754e77a251ded85913bae4e5bb87b8c95b1": "c014359c0d6866f804b0dfd03015ca8cbbb8aa1f02ffc6c410e9bd46720e3648",
+    "draft-gear:397bcb1fd1d1be14187e9be4680232288aaacaac8c1ce067b66e0166758bac19": "e57cc303ef6f607ed11f909c886eb13da2c91b47a0badc61eee77fe12e316bfc",
+    "draft-gear:89c4f2f7c0f9e66fb5d93d9d8cf1901c1835a023796edbd2b1f20099acb08db6": "3f058d5d1cf0e1101ebf0756d858e9638757b81ad8470be19a29a0ec8a0d16a7"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/gladiator-valiant": {
+   "card": "2c34328f7b925a039211ebee03e2b75ef2c3463d8b1d782374f027f8efdfa366",
+   "gear": [
+    "draft-gear:178a8bf8cd358d32737db73d4d0294e4f72a3cd7291f2eea4eca293ebf5e64fe",
+    "draft-gear:8a6fbc2ed5c83a3bd7583fffd17883cb2f47b84f8e008e95ee017f02d997750b",
+    "draft-gear:ebbb8756fdd5f61c725d474cde2bf6e888a2b8711d02b09b0013eb4c1e9a6a13",
+    "draft-gear:f7ce356bdca1b187e3f3c204ccea3c1ef483d83e134511ac286be46e7af16661",
+    "draft-gear:f7ce356bdca1b187e3f3c204ccea3c1ef483d83e134511ac286be46e7af16661"
+   ],
+   "model_hash": "7269b553e8a074cdc13cf8e4602bee532caab4061bf772c546410c365951f73e",
+   "owner": "40k-app:v1008:space-marines/units/gladiator-valiant",
+   "profile": "draft-model:1e862fa084d2950b199848442d7b603aa0181ce1809338546900f0986216224b",
+   "record_hash": "4e89d918a3e2241e636bfd8ba46504958be29c13b2562949a8a043be25bec129",
+   "weapon_hashes": {
+    "draft-gear:178a8bf8cd358d32737db73d4d0294e4f72a3cd7291f2eea4eca293ebf5e64fe": "ee08d23524e5e222c4d63589f752ecbf7111297560871383661ae7cdb6ae194a",
+    "draft-gear:8a6fbc2ed5c83a3bd7583fffd17883cb2f47b84f8e008e95ee017f02d997750b": "7a23737a2f85723a01d7604ab757c0ca65d76bbebac4cf99587e14759b80ddfc",
+    "draft-gear:ebbb8756fdd5f61c725d474cde2bf6e888a2b8711d02b09b0013eb4c1e9a6a13": "748d11e13dc4672dfb3439bcd1997eceea27ceb5a54a37401ee4da96e9fe8520",
+    "draft-gear:f7ce356bdca1b187e3f3c204ccea3c1ef483d83e134511ac286be46e7af16661": "ae208d2c43e378641e8a2e9d67b83fa2724517c37e07d6e194da1967631e2b97"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/impulsor": {
+   "card": "839508dc1a164b7a868510b7c01bc8cc764177eb8162d380966cbc1ba05a4bd3",
+   "gear": [
+    "draft-gear:20debff3f45b3de4d37dbe290701a05620e0eea5b8ae5ba4706088f297e4bd3a",
+    "draft-gear:698c20220e13baefe56adae06b52d3e4b32504d291b4d331b3738915ca74cf50"
+   ],
+   "model_hash": "f2536a5c7d04b4b86e16ed93b6258b354822caa4279a178990c3733a88c60975",
+   "owner": "40k-app:v1008:space-marines/units/impulsor",
+   "profile": "draft-model:c3b6fb08358d80fe6c4f9c0884f9e8f085d6803f9d1b6668621975f3cb2abc53",
+   "record_hash": "bcdafeff5dd448b80cc6c29fd42c55cf85206dcf0b01e9331e0cfddebeb32ae9",
+   "weapon_hashes": {
+    "draft-gear:20debff3f45b3de4d37dbe290701a05620e0eea5b8ae5ba4706088f297e4bd3a": "d26b4b9bf423c928b675d683a2600ef2a386c29204ec89ed0b39a4d45e01ebfc",
+    "draft-gear:698c20220e13baefe56adae06b52d3e4b32504d291b4d331b3738915ca74cf50": "903e56b2e7a2d007b95c3832420d4fe6d902c8f88787e4346b08443920be8a75"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/invader-atvs": {
+   "card": "3d702cdd1b4e43f29f60c0d5c888daf4f97bb3e615379a8e7387904d293a3c95",
+   "formation_sheet_hash": "9f7e9aa70cabbd46d12452fd5845ab8054a96da589f10254048bbdf779d78d2f",
+   "gear": [
+    "draft-gear:19fbb02233c9877ae75bb1be934b71dec8cc7215f1d25e2bab52b1975a2da352",
+    "draft-gear:6534a42d74ab4c3c73c6ef8f6a93ceb77f815ec779a40bc3129ad9340a02f4fd",
+    "draft-gear:8c2b9b4587eb5deb0cddf3b6b8e5d2da7f017aa0597088809dad03dab590ab44",
+    "draft-gear:c3d8d6910c71046070315fab14b33056028b1abb1bd85704b2a738fc78e3883b"
+   ],
+   "model_hash": "f47a20b0b9be6733e10dce93e7c8c31135d6909d55df925937b302a67797e75d",
+   "owner": "40k-app:v1008:space-marines/units/invader-atvs",
+   "profile": "draft-model:dbc4b159b20370cf498ada87b45f9194dc9f6be5966db176148d77b6a9a2e4b1",
+   "record_hash": "93fc2cb6eb9890f869496429d9fb8a575efc1b5b9587a37387ce436c1840150e",
+   "weapon_hashes": {
+    "draft-gear:19fbb02233c9877ae75bb1be934b71dec8cc7215f1d25e2bab52b1975a2da352": "59be39af5e6450fd1acacbb4de7cc86c92046eba8adcb38103eead32b3b54700",
+    "draft-gear:6534a42d74ab4c3c73c6ef8f6a93ceb77f815ec779a40bc3129ad9340a02f4fd": "f2fe53e71ae0cbbe26a9465930d32d871e535514563f1fb734d410b0f0efb123",
+    "draft-gear:8c2b9b4587eb5deb0cddf3b6b8e5d2da7f017aa0597088809dad03dab590ab44": "9ada30ad424a710b211ec5e0f82329bf73bed532a6e0fa8a15dfbf8f56d00818",
+    "draft-gear:c3d8d6910c71046070315fab14b33056028b1abb1bd85704b2a738fc78e3883b": "8060a0ff1cd176afc8b5bc179e31f03658d8e3c3cf0c7e5b64b03a1fd094635b"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/land-raider": {
+   "card": "1007f98cc3b453d6d5b47f80c900a4d0fcdeed6a637f5c11968d757b3d5ba450",
+   "gear": [
+    "draft-gear:5874ff9ff06399285e02121d0e4cb583e1165aa314d972d1c3c25e603a1ef1e5",
+    "draft-gear:8706e4c34b47cb434c1947d99fd1b21945f6a2d98a7dd5e9786717746d5be642",
+    "draft-gear:c9bb9d4654cffc361eec84265243ecdbfa7fb50bc2a7859ee077d40a974f3f50",
+    "draft-gear:c9bb9d4654cffc361eec84265243ecdbfa7fb50bc2a7859ee077d40a974f3f50"
+   ],
+   "model_hash": "a94d164dcc9942eddbea243048b0f09e0ab3a86b5038fa63c3c07c5ad10efd83",
+   "owner": "40k-app:v1008:space-marines/units/land-raider",
+   "profile": "draft-model:82008ab14cbe03c8967b29c49cce160ef531a0eff4a50b380bf7c97cd668092d",
+   "record_hash": "ca71fe2fdf830c8c375505c80db8556cb714403c64ec12d0f312e8bea4878099",
+   "weapon_hashes": {
+    "draft-gear:5874ff9ff06399285e02121d0e4cb583e1165aa314d972d1c3c25e603a1ef1e5": "320b901ff317cdb4166e12b0828b70e91fe251acbf6c1a49f7fc1d10e5d0b059",
+    "draft-gear:8706e4c34b47cb434c1947d99fd1b21945f6a2d98a7dd5e9786717746d5be642": "1237479128d07b03aa042b4d7ab333034d10514ecc964ae68f22f3b6e4e21770",
+    "draft-gear:c9bb9d4654cffc361eec84265243ecdbfa7fb50bc2a7859ee077d40a974f3f50": "0eb4f272e04a023b10817d56736bb7237d942eca80b5db02642d2f1d0344a08f"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/land-raider-crusader": {
+   "card": "6e0f2bec015a317ba5c1167371cb3c7de1b6cf60bbc93688269d133817ad004d",
+   "gear": [
+    "draft-gear:15078c4c957730d2bda443e101b5ea0c9c8c44aac2e572ca97e8950a745a4ea7",
+    "draft-gear:32c092bfa369c60cc5ab62bfa1eceed201ebbb48b3a4e77d053b47279dbca62e",
+    "draft-gear:32c092bfa369c60cc5ab62bfa1eceed201ebbb48b3a4e77d053b47279dbca62e",
+    "draft-gear:c217e5944ff7a8099f007a7e9ad43254fd9ae480a12156a64695a4cd26a59889"
+   ],
+   "model_hash": "f934861604822b05ccedc4eb895ab03552c03e49437e8c80e57d60e9ec1e48c4",
+   "owner": "40k-app:v1008:space-marines/units/land-raider-crusader",
+   "profile": "draft-model:8339a6da6b2f8050782f42d2decfcc0722134cc734dbc9826c9422b1abb86a66",
+   "record_hash": "0f8088d15737dc51f25bfb73ea1f2c231e6a9bbe71ad02f51d24a6a57680fd25",
+   "weapon_hashes": {
+    "draft-gear:15078c4c957730d2bda443e101b5ea0c9c8c44aac2e572ca97e8950a745a4ea7": "cd2469324f81f9163c68fc3baaced82cad15c48f40460ac916a8f1fadb62d5eb",
+    "draft-gear:32c092bfa369c60cc5ab62bfa1eceed201ebbb48b3a4e77d053b47279dbca62e": "e58fbb51a885ffc3f736a09b8708b4a5e9990361e4037ac7ba82b41a6ce76181",
+    "draft-gear:c217e5944ff7a8099f007a7e9ad43254fd9ae480a12156a64695a4cd26a59889": "da03b06d554c3861132b9a400d6093fd6197a88cfbd76cb304dcacdc365b7305"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/land-raider-redeemer": {
+   "card": "3cbe700a97fccabb1d8f8e9abde24473a98a861ec63d150b040eac4dcd05f8ee",
+   "gear": [
+    "draft-gear:211627520e8617d4c078d965c214fd0af63625a711f84390d6c256d765d29d39",
+    "draft-gear:9a675b01a2d33ec43a05b66b3d20e4ac9771eb7f2b6cd679e1d1ed40a73cce0a",
+    "draft-gear:e865d15e5b51eccfb80c63f7ff0ddc1c4c6813657bde75c260bb87ba7d64e7b3",
+    "draft-gear:e865d15e5b51eccfb80c63f7ff0ddc1c4c6813657bde75c260bb87ba7d64e7b3"
+   ],
+   "model_hash": "fb98613fdfd523017a5f591fc47a9524ed91d1df67a343915f50cc995c0c7318",
+   "owner": "40k-app:v1008:space-marines/units/land-raider-redeemer",
+   "profile": "draft-model:5c000028b570ce7bc0d35d8097bfe573ac62760a7a94771fb6bbd5cbc0c721fc",
+   "record_hash": "f31b47328281c0a26855b6d0f132f60ff20e66c4bda36e98f3f96cabfc3e3dfc",
+   "weapon_hashes": {
+    "draft-gear:211627520e8617d4c078d965c214fd0af63625a711f84390d6c256d765d29d39": "eb810cd3e706f512c3591898ba68cd7ec3e02c801a55f72c1a95dc717797e9de",
+    "draft-gear:9a675b01a2d33ec43a05b66b3d20e4ac9771eb7f2b6cd679e1d1ed40a73cce0a": "1e7e0b058604df336693de6af13b63124f2bbf9cad94e3d41f1e15b84630ce4d",
+    "draft-gear:e865d15e5b51eccfb80c63f7ff0ddc1c4c6813657bde75c260bb87ba7d64e7b3": "9381d85b5d061b773807655064f47d36ab3df63ebe56db9ef65bc30b5bdb6dc7"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/repulsor": {
+   "card": "0b9ad0180c992bb1281d0bac5b94eb3a2876f7a386b8d8867fd0e581f3e94863",
+   "gear": [
+    "draft-gear:422f9b08ae56f9cf8b09985d91b2eb74743edb173ec223ad75269d45aef3e652",
+    "draft-gear:46d84ddbe8c82feb6ab2b6365a7f3cfe700d655097a22702d2d0a3a66ddc133f",
+    "draft-gear:84583dafe5b1a8ceed22a0e6e2de29a3e65b612d3f59cfd2a44033e8410e6bb2",
+    "draft-gear:986a7f80e53fe36eab379d57c3d8b8eecbef091670db4a1fdddfdd0c97625b20",
+    "draft-gear:fc32e4b9a31e8030fd651a30dc1d6b0cd256743a3d730531bb2fddaf0257cbfb"
+   ],
+   "model_hash": "3c800a5d5423e6c6f874c943f4eadfa83924edf3c77013b32e9251296fa9262d",
+   "owner": "40k-app:v1008:space-marines/units/repulsor",
+   "profile": "draft-model:eb884a9f652458aa51ed96e9a144ce3bc46adb26c6200ac4b56830f94bb59a0c",
+   "record_hash": "f860f06e7f10813a35631373e6271104ccdfd42e062563d3e63c231f22b975f4",
+   "weapon_hashes": {
+    "draft-gear:422f9b08ae56f9cf8b09985d91b2eb74743edb173ec223ad75269d45aef3e652": "e1d622e9201ed4cf831394e75e78dc19150a4b9ae50a25f4dc8ac992873564f0",
+    "draft-gear:46d84ddbe8c82feb6ab2b6365a7f3cfe700d655097a22702d2d0a3a66ddc133f": "f4ddedbeda027570a774a22b3cb05a6919adf8ceb5ebcea469692716ba649ae0",
+    "draft-gear:84583dafe5b1a8ceed22a0e6e2de29a3e65b612d3f59cfd2a44033e8410e6bb2": "8d05f06258a862d7ce3dc9ab086a299f915e14289eb34a224ccc5150b3696a00",
+    "draft-gear:986a7f80e53fe36eab379d57c3d8b8eecbef091670db4a1fdddfdd0c97625b20": "b25347ad06ad0527a93fd0c16c40c3b76357b9fe5401169c466a5ef540d259a7",
+    "draft-gear:fc32e4b9a31e8030fd651a30dc1d6b0cd256743a3d730531bb2fddaf0257cbfb": "247575ddc252a1c11f3d1182de21c35ddf1ffa45dd2ccef9c655fef53098545e"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/repulsor-executioner": {
+   "card": "d6ec318588bfced6201fc00a8ca59763716ab0da0486d7c175296ab2e4e3a0a3",
+   "gear": [
+    "draft-gear:19c5f2b46d3e2889fb196f0d0fdf6aceac0563d40202907d81392c89563191b0",
+    "draft-gear:2326037923cacc523474f171ddfd9036bb37873a4577c7adbe8bc70476da982e",
+    "draft-gear:5619c83fb47074a54161654e090d6c8c2d05da668db56b1e382c22fd4dc46c6e",
+    "draft-gear:93999a46b2046ac2ae4215d653d3adefcbfbc1f2083bfb39d4d54844840e34fe",
+    "draft-gear:ea001c4fcd32052df81dcc496a9f2ada6caa91dc2b5d23d9f22bcdddf881f2c6"
+   ],
+   "model_hash": "f0a224b1b582d7311608cac2d850dc82e8a07aef93e465ea1eceae00306fa449",
+   "owner": "40k-app:v1008:space-marines/units/repulsor-executioner",
+   "profile": "draft-model:a259ffbd772dbcfaedd0d922426e24e368a7219e116cac21acb51f43fa51c0d2",
+   "record_hash": "a1c80dc7da8eb5f6b9bab5268bfc4568bfee0c50cdd8ed3ef57f3a6da956627a",
+   "weapon_hashes": {
+    "draft-gear:19c5f2b46d3e2889fb196f0d0fdf6aceac0563d40202907d81392c89563191b0": "c06ea5773280f649b8149aa262a269efaa82dc9da3d57f9c0f22e17a2094bb92",
+    "draft-gear:2326037923cacc523474f171ddfd9036bb37873a4577c7adbe8bc70476da982e": "0450126b3659cb23c547071f5bfbad4dfd6e28dea157d6c7c83146f00cfcf018",
+    "draft-gear:5619c83fb47074a54161654e090d6c8c2d05da668db56b1e382c22fd4dc46c6e": "ad1998cc78183eab876280ac1f48c7d02abf85f0e7c77eb64c88f0968cae1ef8",
+    "draft-gear:93999a46b2046ac2ae4215d653d3adefcbfbc1f2083bfb39d4d54844840e34fe": "1a1c023f443fd18514499dbaada30e8ebd2d0aa0d48dff22729e32e5e54b1bc9",
+    "draft-gear:ea001c4fcd32052df81dcc496a9f2ada6caa91dc2b5d23d9f22bcdddf881f2c6": "7cf2b736df7eb276073ae43cc82bdae4b5a5db9c264c0cc439b0c93540a2fe2e"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/storm-speeder-hailstrike": {
+   "card": "6ad8c3372af1af26f95da67198f43cfb0b290d2506e599d4c3058d1a67389e23",
+   "gear": [
+    "draft-gear:1ceb91d38a75bef99a8e77c3fca16d0b3e7d969d3a2769a075091a9d859b073b",
+    "draft-gear:4e287ad53c27587e7ec78fdab7320bb7af75e599865e2d9ac3ff3f25578e5b3d",
+    "draft-gear:6d2dfc4350ea558dc5da4a2fd1555536ef3ce89bc85f676990145d7d15c08ad7",
+    "draft-gear:f43465da92faa72a84178e48b0a39e686cd2b3b5b548d95db61e08d6392a5712"
+   ],
+   "model_hash": "68b41c3015dabcbb2bafddec06a642d4d494e3e75e255234c7cd8528aa4d7e06",
+   "owner": "40k-app:v1008:space-marines/units/storm-speeder-hailstrike",
+   "profile": "draft-model:c8a79bfce8b8df09f2971f645e6ff0123cbe1f29f18cb9d2db3756a05942d326",
+   "record_hash": "6935fd4680f690f643b426a37a985010507d6792712b8a7718c5fec9a0f81164",
+   "weapon_hashes": {
+    "draft-gear:1ceb91d38a75bef99a8e77c3fca16d0b3e7d969d3a2769a075091a9d859b073b": "e1ac7495ff4251fb92b90f717bd8cd69ad0afd061387c3b2c9768f73ab14e5a3",
+    "draft-gear:4e287ad53c27587e7ec78fdab7320bb7af75e599865e2d9ac3ff3f25578e5b3d": "2f86bc54105dbc205c34350c970ef70fb31350b91bf0eef5372e347cb46a42ed",
+    "draft-gear:6d2dfc4350ea558dc5da4a2fd1555536ef3ce89bc85f676990145d7d15c08ad7": "7df1ee5ddf94ddc2836db9c8746aed7cae62fbec8689e27b9cbf3c9c6fede93d",
+    "draft-gear:f43465da92faa72a84178e48b0a39e686cd2b3b5b548d95db61e08d6392a5712": "3b5203da9b81febda0ad03d1afd4258dee3809d55f87acd22419eb63ee922c06"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/storm-speeder-hammerstrike": {
+   "card": "a40194a8c4b7bb5279a05c574ab45d93048a9231113422825ac6d9e7c01e2190",
+   "gear": [
+    "draft-gear:237eb9b3ea99bc3743da933e27fa5d92060742e39cc1cb92d23e1adf4a92d4a9",
+    "draft-gear:b724c78a73b2d532587023ae7eeb20d9166e097110619d9ca9c2c238c4c3dfd2",
+    "draft-gear:dd0c20482371befafedebca25b3f75a915cb7a28e603921e72cd974479380d4e",
+    "draft-gear:ff38fd64f0969867abd2f68c7b0dbe5ff8a933cf54daa926500a32e20f243625"
+   ],
+   "model_hash": "53017305105b548b7cdef0b9ed8f43e73036c6b6b9c1a91b85e5e8c9a8d9a87f",
+   "owner": "40k-app:v1008:space-marines/units/storm-speeder-hammerstrike",
+   "profile": "draft-model:b042b7509853e113b573abdb662e5be550863632ca97575744dbb376f1758e7d",
+   "record_hash": "550b270c00103c1e12ad1b0b5eed82cecbef7f0c260154afd3d645499b310da7",
+   "weapon_hashes": {
+    "draft-gear:237eb9b3ea99bc3743da933e27fa5d92060742e39cc1cb92d23e1adf4a92d4a9": "a13b0c8681807e2b69019fefaba414e4726b97c30b61c91ed0a35e6dc03dc870",
+    "draft-gear:b724c78a73b2d532587023ae7eeb20d9166e097110619d9ca9c2c238c4c3dfd2": "52f88f1e7c2990de5b9174090f194533e6be7a52c4e9f2dfa830f2f502d9540c",
+    "draft-gear:dd0c20482371befafedebca25b3f75a915cb7a28e603921e72cd974479380d4e": "3cbaf4e875eb2068aaf2475270e11315496c41e0b15204bdfcfba250f9088542",
+    "draft-gear:ff38fd64f0969867abd2f68c7b0dbe5ff8a933cf54daa926500a32e20f243625": "140f223649a3586b940ffb142119a071f7611a3ea194e683994eefe368887912"
+   }
+  },
+  "stock-sheet:40k-app:v1008:space-marines/units/storm-speeder-thunderstrike": {
+   "card": "ea030f4ca6330fd20dcec08de2f2f24c9c940497aff22391d3a9b47a1197102c",
+   "gear": [
+    "draft-gear:4b183aa3ed142e4f35d9a4749be3280b9ab4afa90e78afd2e61eddf4356c180e",
+    "draft-gear:f1ccb12d4cdebea1b7a0848f5c1bb4018989f86d24e61d058a43ec9c39afa384",
+    "draft-gear:fc82a9775bbadf10c8ae45de6e0d096fb8a0bc5719ee2c1cee56c0bea43334b9",
+    "draft-gear:fd9e7ef63a3402ba9b54749a922ed4e7e3fe93aa78320e54d1910b1737fe6378"
+   ],
+   "model_hash": "e546fc2ba1baf5777ef8ce4ffd842d7acbc58543c4186f1fe89862d986cb70d9",
+   "owner": "40k-app:v1008:space-marines/units/storm-speeder-thunderstrike",
+   "profile": "draft-model:9dcbeeb4ca5c48c8b86ab2c2d4d6882833d132a3c0c0c5602528aba14a6858a6",
+   "record_hash": "46ccc537bbd4f3604b3cdf5305136005cd88c9a8309b0453540f3d35910826e9",
+   "weapon_hashes": {
+    "draft-gear:4b183aa3ed142e4f35d9a4749be3280b9ab4afa90e78afd2e61eddf4356c180e": "c874ea3985d54cf65b4ab71d69d07caf85352788fcb6b4487d33410839b0393d",
+    "draft-gear:f1ccb12d4cdebea1b7a0848f5c1bb4018989f86d24e61d058a43ec9c39afa384": "95307643e25c615afd78044d271f3eff41a76fe7cfb561d7317f7c65fb5e3929",
+    "draft-gear:fc82a9775bbadf10c8ae45de6e0d096fb8a0bc5719ee2c1cee56c0bea43334b9": "3866227de8d0c938b3aa6d537586318987b99d0e92a1bd8c957b566123946029",
+    "draft-gear:fd9e7ef63a3402ba9b54749a922ed4e7e3fe93aa78320e54d1910b1737fe6378": "dcf4e53db434119accbf9644a909092c7aabcc0de5f364864f1d8f52165b1833"
+   }
+  },
+  "stock-sheet:40k-app:v1008:tau-empire/units/devilfish": {
+   "card": "f5090087dfb66c2a320b6cac86967f5cfdf2456dc8ec1be92f66e482675added",
+   "gear": [
+    "draft-gear:a777d9403d7d57585e1ae49903346a46ab447664825ae2749d148e2ae7c279a1",
+    "draft-gear:c304c12eb2b77f8f50a25faa3ffe9ed4fe2e6b7ed8751f6c89d1aedce3b54e73",
+    "draft-gear:ee038fb946c76f0ad30f8b9c67361934f83707cb008d96479e0fa29c660c6a7d",
+    "draft-gear:ee038fb946c76f0ad30f8b9c67361934f83707cb008d96479e0fa29c660c6a7d"
+   ],
+   "model_hash": "a5dbbc208148bfc5f2cb89341839d26f0389ddb026709218776b1f592de8e281",
+   "owner": "40k-app:v1008:tau-empire/units/devilfish",
+   "profile": "draft-model:34caef1c473bcdd4ed0e2845e718819e8825b3ee5028a681dafccab34895492e",
+   "record_hash": "1902b8d08a3d5c8a9556b4db459bcc96380a2eb38d92641f40a14d8f1e6a7c0e",
+   "weapon_hashes": {
+    "draft-gear:a777d9403d7d57585e1ae49903346a46ab447664825ae2749d148e2ae7c279a1": "17404bd3ac3c73b0f8442a9e967aa2a86741458035d62eefcf692db115ddef12",
+    "draft-gear:c304c12eb2b77f8f50a25faa3ffe9ed4fe2e6b7ed8751f6c89d1aedce3b54e73": "17f327594e6d56cdffa317d575f8a4df3f39b6954d4a4b13687a2d5d2e3cf725",
+    "draft-gear:ee038fb946c76f0ad30f8b9c67361934f83707cb008d96479e0fa29c660c6a7d": "931c32a74817b9ca17b09700505ea9a58a5a2a791e013b795580bea00152f29a"
+   }
+  },
+  "stock-sheet:40k-app:v1008:tau-empire/units/hammerhead-gunship": {
+   "card": "5689c7560788ebaf26253847a16aecd3d83cd30e82ea9c5777c37fb09da0e906",
+   "gear": [
+    "draft-gear:6379868d47fca39f373b6d87c6f904403d59ad746f75c6043723c4a3ac36e0d5",
+    "draft-gear:877899373b227f954bb9fa1fbf14f0fd344f863319ddf6fb7b528a5cd8dcf75c",
+    "draft-gear:aba1103fa878a0bcf8e1b1ac5055cf4592cd0030b5d8c1124ff5e3a3d52d7aa7",
+    "draft-gear:aba1103fa878a0bcf8e1b1ac5055cf4592cd0030b5d8c1124ff5e3a3d52d7aa7"
+   ],
+   "model_hash": "9a6fc4e0a7b5b5398f22320d65ebc93890ce741b93e0b751d6f783e8bf2b85b0",
+   "owner": "40k-app:v1008:tau-empire/units/hammerhead-gunship",
+   "profile": "draft-model:56129a2554bfabeeea45abc673aae15ea417476f6982df027b91abf5f2276815",
+   "record_hash": "b9270fd2ca6886825073762727f8edf138f75f3bb352f9d6ab977c33096ff8b7",
+   "weapon_hashes": {
+    "draft-gear:6379868d47fca39f373b6d87c6f904403d59ad746f75c6043723c4a3ac36e0d5": "8d8a65e8d28cbb76bb425f3785fbe9c6af005af5deb27ef7e4eaef3d0cdb6f97",
+    "draft-gear:877899373b227f954bb9fa1fbf14f0fd344f863319ddf6fb7b528a5cd8dcf75c": "f20b2a04e4b89901f7649582ac346e838c742f266080cf2d0d78fcb128a961f0",
+    "draft-gear:aba1103fa878a0bcf8e1b1ac5055cf4592cd0030b5d8c1124ff5e3a3d52d7aa7": "d332273aab7d2cf2169bafa6e7bd7d9b345fe05f7a4467a0aa7aab5c2b303503"
+   }
+  },
+  "stock-sheet:40k-app:v1008:tau-empire/units/piranhas": {
+   "card": "ede34c4845b3779e5c0c83e011d4e09954c6756a6e60129eef25027aa8689842",
+   "formation_sheet_hash": "582d2e0c2ab99730ed1f7055761ca02f86fd9251c0cca622268ff712653861d1",
+   "gear": [
+    "draft-gear:192a3e0f33d572dfeaa38a5b0bece427064a0391826ee7b581662fb67673271f",
+    "draft-gear:192a3e0f33d572dfeaa38a5b0bece427064a0391826ee7b581662fb67673271f",
+    "draft-gear:326b4e72bc41664ebed9eeec2dc99ff297efeb9ad72eb0043737b10dc3b79d87",
+    "draft-gear:c47f849cedd245927b6a9c47695175dd996e890ea10f907cb828455ff06e99cb"
+   ],
+   "model_hash": "0e0258fef458af841739ecc763126842f4f90870148ee7bf3a4e6aa1a75d3248",
+   "owner": "40k-app:v1008:tau-empire/units/piranhas",
+   "profile": "draft-model:19e310653b34c8394d32107de0e3d05a32e8a096a34f7d36b3fb9ca50186dc81",
+   "record_hash": "94ad2adf6aa33d572bae2f1c33b8f20f54a52fdc3ae7b91cfe2597aab855b6a9",
+   "weapon_hashes": {
+    "draft-gear:192a3e0f33d572dfeaa38a5b0bece427064a0391826ee7b581662fb67673271f": "5a59b7ade4d3c41004c3a8383a760ad26e349e258a875942999866e369e6e43a",
+    "draft-gear:326b4e72bc41664ebed9eeec2dc99ff297efeb9ad72eb0043737b10dc3b79d87": "99896d8dc424f6ba883c98bb3ae3574541df78c71ae27202af866126dd9fdc9a",
+    "draft-gear:c47f849cedd245927b6a9c47695175dd996e890ea10f907cb828455ff06e99cb": "1dbbfac0702c206d1f60e0e034d8d2fc0694ebacb1cd8b52e0bccd5712bba4de"
+   }
+  },
+  "stock-sheet:40k-app:v1008:tau-empire/units/sky-ray-gunship": {
+   "card": "b0fd930e3d8f77018370fb448a16db929db88a6308e9ef467b2a5a227e862250",
+   "gear": [
+    "draft-gear:9fb4164ea4e4a455d47ef1551fd080392c607c12508af96ac94e1f6eab0ce7a9",
+    "draft-gear:9fb4164ea4e4a455d47ef1551fd080392c607c12508af96ac94e1f6eab0ce7a9",
+    "draft-gear:b7785f3d4219e18e8815b9b9f58a020c88e902928b188608eca4e85b90276049",
+    "draft-gear:d2f50127efa13e908dfa30f538dec820842287df2e3de3ad9cd2c50a9ced98af"
+   ],
+   "model_hash": "a175c70d75dd170c1ceb08f312e7039121792ee1405ba18fb4062496e9098028",
+   "owner": "40k-app:v1008:tau-empire/units/sky-ray-gunship",
+   "profile": "draft-model:a798150e5f3408e65e2cb56f77d23bf5ee1e3f16c10c47dff0c188e6c2452378",
+   "record_hash": "b7debabfae4683b03aa1f32719a86f448eac7a295a3b7d7ab31ad511f83f8295",
+   "weapon_hashes": {
+    "draft-gear:9fb4164ea4e4a455d47ef1551fd080392c607c12508af96ac94e1f6eab0ce7a9": "20d20363abac2aca478ea203e2238260b14c00a423d6e26876c2e7fb890ec996",
+    "draft-gear:b7785f3d4219e18e8815b9b9f58a020c88e902928b188608eca4e85b90276049": "a4ae0627fcfbe07fcf7cddedd94aa954bdea396d527926743b165898db959185",
+    "draft-gear:d2f50127efa13e908dfa30f538dec820842287df2e3de3ad9cd2c50a9ced98af": "b7d1ed85d6ac43467ef6d83fe4c35c27b2a38bd90df92d388de107828e3462e7"
+   }
+  },
+  "stock-sheet:40k-app:v1008:tau-empire/units/tidewall-droneport": {
+   "card": "83356f3eb6ee5f9342ff579b477a64c5d116c93573bde3cb2010ea58b05564a7",
+   "gear": [
+    "draft-gear:c904d373b967344d7d6248e59ec4582f9e5eac5e3a7b932d110f5897d3771043"
+   ],
+   "model_hash": "78ffafd09af762c149cb391ab059056ee8bfa1145ffda856b91cdd317cddf4a3",
+   "ordinary_deployment_hash": "2ec2fa24fdf37d3f974652c2eb9d023e621b3b20333a3b4eca3f21f3c91da94e",
+   "owner": "40k-app:v1008:tau-empire/units/tidewall-droneport",
+   "profile": "draft-model:73ce040eb2b6929ac17d15cd57a6c217d7ee7488ebd5e361b95de20b362a0c58",
+   "record_hash": "bbe1aceb6cc3533510c118a50316b64d15861266b8927379d319a72ea9b54f01",
+   "weapon_hashes": {
+    "draft-gear:c904d373b967344d7d6248e59ec4582f9e5eac5e3a7b932d110f5897d3771043": "16413408e0a42461b21b47867877f925cc398c2980e25622b3a4f532c222a13e"
+   }
+  },
+  "stock-sheet:40k-app:v1008:tau-empire/units/tidewall-gunrig": {
+   "card": "ec7b248b1f2f6dbdec7965a4625546c0b85ea25ac4e95ff4e2c26f2a65d4e755",
+   "gear": [
+    "draft-gear:25cb904090860f4eb31512a35aeb5747265b1989b42c26a1c130e76407b1cd32"
+   ],
+   "model_hash": "6914292172b9eb913cbeb49bdb4feec1fee94752d705097597acd468e8508abd",
+   "ordinary_deployment_hash": "bf5c2ad060f3d3e599a7cf3e15caeef492914a805c171bfeffd5b2ec6a09c4f8",
+   "owner": "40k-app:v1008:tau-empire/units/tidewall-gunrig",
+   "profile": "draft-model:c7324dd4dfe81561fff80fbd169575e71cadbb50553e9781181f928a48c167db",
+   "record_hash": "54505ecec3f74caa93efd5c75148da4d19cb3a0dabc88f17dcb84544063df8f9",
+   "weapon_hashes": {
+    "draft-gear:25cb904090860f4eb31512a35aeb5747265b1989b42c26a1c130e76407b1cd32": "bef57758d2a523d4dd783226c9215648eedf4058ad1c7d99ea623944471d1418"
+   }
+  },
+  "stock-sheet:40k-app:v1008:thousand-sons/units/chaos-vindicator": {
+   "card": "a1b3805cdb939b7ee698de35a64d4bf7a844bee26d914a2bf5e60ca6068d2652",
+   "gear": [
+    "draft-gear:b16cab34d8493761b0a837113a49afdd70b0e3ed55a34138be3e6009974017d3",
+    "draft-gear:c69599c9c40cf5ec9a73fdbfedb4e36c48e181bc95b46e71051cccdf65bccc07"
+   ],
+   "model_hash": "2a14e9c72f4aa3bf139010b239522b2db3b91e57f72ae5641c56a49f393873e9",
+   "owner": "40k-app:v1008:thousand-sons/units/chaos-vindicator",
+   "profile": "draft-model:abe8c1bfb8208ba0faf872876a05208065193a53861e80bb5de8b53a1044cc1f",
+   "record_hash": "8ba01b3dc19c13629b8e7c93dc00f5a67380ff5636d199d1da19fe189fdd6609",
+   "weapon_hashes": {
+    "draft-gear:b16cab34d8493761b0a837113a49afdd70b0e3ed55a34138be3e6009974017d3": "4aef67a9f77e6962dabcebc7bc9e93b445309707730780af738d85c2e2c43726",
+    "draft-gear:c69599c9c40cf5ec9a73fdbfedb4e36c48e181bc95b46e71051cccdf65bccc07": "5741f52674ce946cb62bcc4b07925c5ba162f32aec5ecaa90707db911dac0757"
+   }
+  },
+  "stock-sheet:40k-app:v1008:tyranids/units/toxicrene": {
+   "card": "01b21cecc8fc9c51f714c435e4da36e3d00372c30289ad687ed02fa0b72164c0",
+   "gear": [
+    "draft-gear:031b58f24b3b8d2fdb73a5323617f7ea4b3f126ba9f7a4de03f9fb2dbbcff717"
+   ],
+   "model_hash": "fd1ddf7b3b95418f0b345884797fdfe42a62b0cda50ede8661c7a0e0b503183d",
+   "owner": "40k-app:v1008:tyranids/units/toxicrene",
+   "profile": "draft-model:5fb4ee6b89b571ddc3a3e6cce2fe7779bdd5e1cb980c76c105433c9fd9142ad8",
+   "record_hash": "bd63a1e4a4e3f23af1e1e6cd5c17e0ecb8ec3a0dd9b13a2e821831801b79bd26",
+   "weapon_hashes": {
+    "draft-gear:031b58f24b3b8d2fdb73a5323617f7ea4b3f126ba9f7a4de03f9fb2dbbcff717": "d384c5b1198d0ff6d782651b179f9c3bb6c42b4d0f696bfbec7b473f81abf5d5"
+   }
+  },
+  "stock-sheet:40k-app:v1008:tyranids/units/tyrannocyte": {
+   "card": "9c4f0e6d904a0ef53ed648848a988152e97ced82e825c6985c6ba0f2c836297e",
+   "gear": [
+    "draft-gear:5cffeb91bd04ea8c9ac5df4cf7ac653397c6a76140fb8d06a138df14854cecb1",
+    "draft-gear:d670e73723d525087d7dc1111f566037abe1a99be72f641c7b57a23670762914"
+   ],
+   "model_hash": "e31859cbdf5b82c834c6f7bb71ae1420dbd66d3f34ff9841978a0f80955f5eb9",
+   "owner": "40k-app:v1008:tyranids/units/tyrannocyte",
+   "profile": "draft-model:e324348c89e5cb776871eff47c482f12f0ac2aac8e36c66affa99bf890923296",
+   "record_hash": "57ed03ee4246fdabe96a0379bba89b6e3bdc9c017fd3199d7f3ccd9a75a41053",
+   "weapon_hashes": {
+    "draft-gear:5cffeb91bd04ea8c9ac5df4cf7ac653397c6a76140fb8d06a138df14854cecb1": "0e11ec73886578c85e8d4c4c53c7b2b5e5b1391b6ccb2c6bfe18aeba05aa57c1",
+    "draft-gear:d670e73723d525087d7dc1111f566037abe1a99be72f641c7b57a23670762914": "d3493ffe2831bf92a4e0f2f491df6cf0f7a1d5a8ed8779738ba4fef5be329e26"
+   }
+  },
+  "stock-sheet:40k-app:v1008:tyranids/units/tyrannofex": {
+   "card": "77c62139f1645f6a352b1e967d3ff20808f28dd23e96efc3651ee78a489a3c5a",
+   "gear": [
+    "draft-gear:3ba7a23a06406d67114977c1c608fc5ace189c85ecc21a0a53b8a5f2431a360b",
+    "draft-gear:b57714d154773636b97ae8fbfcca7a56d974ca3831f6570bae45b842d763bca0",
+    "draft-gear:e52354c6ce61033e2d862f5823d90d84640d3040803b3e548a6a98eb415cf06b"
+   ],
+   "model_hash": "9e70586bbfd4a00c45d0857d5e0ee7ad66ac85c7c5e7bc79ef3bbe76c4cff45f",
+   "owner": "40k-app:v1008:tyranids/units/tyrannofex",
+   "profile": "draft-model:74cbf005c40a2727f5c5d8d74d68f97e0693fb973bd4dd7bd351d36811ce3b6d",
+   "record_hash": "533771828558c8cb6da61a2747cf08c73ebba32eac0c890a4cdae54a276c6606",
+   "weapon_hashes": {
+    "draft-gear:3ba7a23a06406d67114977c1c608fc5ace189c85ecc21a0a53b8a5f2431a360b": "cdb2f584152b57350e41cebd170b71e0956db0d629b58bccd7ef3eaf17109ff7",
+    "draft-gear:b57714d154773636b97ae8fbfcca7a56d974ca3831f6570bae45b842d763bca0": "81a442741ba74cc5762cad8b7563970d3b9123dc066df729f9ebc37fceb17781",
+    "draft-gear:e52354c6ce61033e2d862f5823d90d84640d3040803b3e548a6a98eb415cf06b": "fea990935835cb3bb9143d73475badc9e66d0f4dcde8c12d8df24b8cbd14d2d0"
+   }
+  },
+  "stock-sheet:40k-app:v1008:ynnari/units/ynnari-venom": {
+   "card": "9eded918cbb9ffdd6da09b4f943c093ddcfb89305512bf40065b99ad82c74bc6",
+   "gear": [
+    "draft-gear:46c4a802e6b1419418bbe2fc0b71ef10e78a863f8b1c31aac4d35f9575dc4896",
+    "draft-gear:671f2bb74ae57102abe39db5702782c69f7e01d30735138da6ed779a6a30c2b2",
+    "draft-gear:91e49f41a345ec4324948a5f8d0638e23088186f56328653b908888b94b547fe"
+   ],
+   "model_hash": "a421728c42a79ee2af6aa53d53241761ea31525d0034afe53792f452da784ade",
+   "owner": "40k-app:v1008:ynnari/units/ynnari-venom",
+   "profile": "draft-model:5810e702181a9bf8c086566137fa514f67c44e7a3415e8c0e454292dd4fd75a3",
+   "record_hash": "a31ac3ce846210b1c54eaf5116758584c4763f56bd4c532bdf5f590cc8ff0d4b",
+   "weapon_hashes": {
+    "draft-gear:46c4a802e6b1419418bbe2fc0b71ef10e78a863f8b1c31aac4d35f9575dc4896": "cb40b83379e969dbad387f5e983cd75eb3a024266246464f3f41f548d65ed914",
+    "draft-gear:671f2bb74ae57102abe39db5702782c69f7e01d30735138da6ed779a6a30c2b2": "6af56ee6d36421a2d74b40bb0a785258f454e8493d44cd4c3f95d60c357a4590",
+    "draft-gear:91e49f41a345ec4324948a5f8d0638e23088186f56328653b908888b94b547fe": "9250d82037da1fd7d755d7398b5d464c653a23544fdfeda620a9283e6a56b9cd"
    }
   }
  },

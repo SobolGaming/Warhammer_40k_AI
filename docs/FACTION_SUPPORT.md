@@ -15,6 +15,14 @@ The repository has implemented rule consumers and partial component coverage, bu
 
 The [acceptance gates](FACTION_RULES_REMEDIATION_ROADMAP.md#status-and-acceptance-gates) define the evidence needed for each claim. The guides show baseline executable classifications, recorded source rows and missing matches separately; all require current-source reconciliation.
 
+### Stock geometry and deployment
+
+The [December schedule](../data/source_audits/december_v1008/roadmap_r41/README.md) tracks equipment-dependent geometry in P02 and FRAME footprints in P03. A stock fit covers the specified model, equipment and physical projection. A shared hull estimate does not confer another unit’s keywords, equipment options or points. Where only an overall envelope is available, it cannot establish clearance under an individual gun or between parts.
+
+The reviewed single-model Noctilith Crown, Big’ed Bossbunka, Tidewall Droneport and Tidewall Gunrig use ordinary deployment in Step 8 of Event Companion versions 1.1 and 1.4. The usual zone and oversized-model rules apply. These fortifications cannot enter Strategic Reserves. Skull Altar uses its printed Infiltrators ability. Convergence of Dominion still needs its first-placement distance rule and subsequent separation into independent units.
+
+The Fire Prism’s focused lances require Linked Fire. The Deathstrike missile requires Plasma Warhead and a way to represent its printed N/A range. Neither stock configuration is available through this path.
+
 ## Faction directory
 
 The 40 rows are source views, including six additional Marine chapters and six related armies. They map to the repository’s 28 faction reporting groups; they do not establish 40 independent engine factions. “Listed / owned” counts unit links in that view and source URLs owned by it. Shared unit links open the owning audit. Detachment counts also include inherited views and must not be summed as unique rules.

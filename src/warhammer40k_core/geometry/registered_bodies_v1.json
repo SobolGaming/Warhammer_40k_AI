@@ -577,8 +577,288 @@
       "projection": "8f719e4fd29b07a78b66184857841e23e0e357e89b46cce728ba24b340f14963",
       "record": "41bac5bf54f12cac6040f927937ffebdf4289f53a6b7762a0e422b9b2bedc05e",
       "root_height_inches": 0.11811023622047245
+    },
+    "model-geometry:owner-vehicle-v1:5367bf07f588bda6f73c6a88d5a547d2834b8917edd3409b1a1dd341181e31a1": {
+      "body": [
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 0.5118110236220472,
+            "radius": null,
+            "width": 0.3937007874015748
+          },
+          "bottom_inches": 0.6299212598425197,
+          "evidence_id": "physical-estimate-v1:b3f76f8337b2e4ba2eab0d1ee7da8632a47f6a99063523911cf4ee17fb01e877",
+          "height_inches": 0.3937007874015748,
+          "offset_x_inches": 3.484251968503937,
+          "offset_y_inches": 0.0,
+          "part_id": "blade"
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 1.3385826771653544,
+            "radius": null,
+            "width": 0.2362204724409449
+          },
+          "bottom_inches": 2.047244094488189,
+          "evidence_id": "physical-estimate-v1:69b66521342d0659416d921c701e46d63fa62831376c72338e63f214796de045",
+          "height_inches": 2.4803149606299213,
+          "offset_x_inches": -0.1968503937007874,
+          "offset_y_inches": 0.0,
+          "part_id": "sail"
+        },
+        {
+          "base": {
+            "kind": "trapezoidal",
+            "length": 2.3228346456692917,
+            "radius": null,
+            "tip_width": 0.3937007874015748,
+            "width": 1.6535433070866143
+          },
+          "bottom_inches": 1.0236220472440944,
+          "evidence_id": "physical-estimate-v1:5dcb286be396d0d47f985ef742d40e03b6dc0e28cbcd41ce5e2050175acd4fd1",
+          "height_inches": 0.8661417322834646,
+          "offset_x_inches": 2.5393700787401574,
+          "offset_y_inches": 0.0,
+          "part_id": "bow"
+        },
+        {
+          "base": {
+            "kind": "trapezoidal",
+            "length": 3.1496062992125986,
+            "radius": null,
+            "tip_width": 1.6535433070866143,
+            "width": 2.677165354330709
+          },
+          "bottom_inches": 1.0236220472440944,
+          "evidence_id": "physical-estimate-v1:c7a305004c190d6544d1c35b0767da3e4da739e79e7241f2338e12c689aace77",
+          "height_inches": 1.6535433070866143,
+          "offset_x_inches": -0.1968503937007874,
+          "offset_y_inches": 0.0,
+          "part_id": "deck"
+        },
+        {
+          "base": {
+            "kind": "trapezoidal",
+            "length": 1.6141732283464567,
+            "radius": null,
+            "tip_width": 1.4173228346456694,
+            "width": 3.346456692913386
+          },
+          "bottom_inches": 1.0236220472440944,
+          "evidence_id": "physical-estimate-v1:10efa4f985a726a34b33c62cdfb96c617966dd4349f16494f345454f74e14526",
+          "height_inches": 1.4960629921259843,
+          "offset_x_inches": -2.5787401574803153,
+          "offset_y_inches": 0.0,
+          "part_id": "stern",
+          "yaw_degrees": -180.0
+        }
+      ],
+      "height_source": "owner-vehicle-v1:5367bf07f588bda6f73c6a88d5a547d2834b8917edd3409b1a1dd341181e31a1:top",
+      "owner": "413e157f0af63bb4cbf69485073994e70b26fb2fa95873cdb34833ace23c9888",
+      "profile": "draft-model:2d974b32fa23ba029d9335f687faf9decbbf324bab48750e04833b38951ef650",
+      "projection": "7433c111d3abaf7157067069db33c2ea5086e9373f4bac15b7c0332c93cece5e",
+      "record": "707ebdf38e67b75da96d85e3ca1dbd26b140f82c9047c01e7b998b2102c244c9",
+      "root_height_inches": 0.11811023622047245
+    },
+    "model-geometry:owner-vehicle-v1:b8ffdba45299ffbe5060443a293eff37029c9bc6856b78afdf356c34d3fbb999": {
+      "body": [
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 0.5118110236220472,
+            "radius": null,
+            "width": 0.3937007874015748
+          },
+          "bottom_inches": 0.6299212598425197,
+          "evidence_id": "physical-estimate-v1:34505eb1f7315385b1bfca5df44ea6807960ad648ad58eaca8c9974c9b06ece8",
+          "height_inches": 0.3937007874015748,
+          "offset_x_inches": 3.484251968503937,
+          "offset_y_inches": 0.0,
+          "part_id": "blade"
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 1.3385826771653544,
+            "radius": null,
+            "width": 0.2362204724409449
+          },
+          "bottom_inches": 2.047244094488189,
+          "evidence_id": "physical-estimate-v1:8f8d2cfa818e19817772d3c21131c23472017649bb64f86e54ae6132ffc1375e",
+          "height_inches": 2.4803149606299213,
+          "offset_x_inches": -0.1968503937007874,
+          "offset_y_inches": 0.0,
+          "part_id": "sail"
+        },
+        {
+          "base": {
+            "kind": "trapezoidal",
+            "length": 2.3228346456692917,
+            "radius": null,
+            "tip_width": 0.3937007874015748,
+            "width": 1.6535433070866143
+          },
+          "bottom_inches": 1.0236220472440944,
+          "evidence_id": "physical-estimate-v1:40ec26f186b3b95613f5bcdbb78618f6b47291f37ddabb83844b83635c42bd06",
+          "height_inches": 0.8661417322834646,
+          "offset_x_inches": 2.5393700787401574,
+          "offset_y_inches": 0.0,
+          "part_id": "bow"
+        },
+        {
+          "base": {
+            "kind": "trapezoidal",
+            "length": 3.1496062992125986,
+            "radius": null,
+            "tip_width": 1.6535433070866143,
+            "width": 2.677165354330709
+          },
+          "bottom_inches": 1.0236220472440944,
+          "evidence_id": "physical-estimate-v1:2acc7a05fa8c6d746a3fea55bdc3189b623b3a55e3b8c424b6abe7b9c433884e",
+          "height_inches": 1.6535433070866143,
+          "offset_x_inches": -0.1968503937007874,
+          "offset_y_inches": 0.0,
+          "part_id": "deck"
+        },
+        {
+          "base": {
+            "kind": "trapezoidal",
+            "length": 1.6141732283464567,
+            "radius": null,
+            "tip_width": 1.4173228346456694,
+            "width": 3.346456692913386
+          },
+          "bottom_inches": 1.0236220472440944,
+          "evidence_id": "physical-estimate-v1:128b28d021141895d205ad9f86f22c783101ce0f9b819335d801b4f4c1803aae",
+          "height_inches": 1.4960629921259843,
+          "offset_x_inches": -2.5787401574803153,
+          "offset_y_inches": 0.0,
+          "part_id": "stern",
+          "yaw_degrees": -180.0
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 1.968503937007874,
+            "radius": null,
+            "width": 0.7283464566929134
+          },
+          "bottom_inches": 1.4173228346456694,
+          "evidence_id": "physical-estimate-v1:e9952a92d5ffc4a492d97efcfe5a1e00a67094bf89ec035bb68ce0bd7f312179",
+          "height_inches": 1.1811023622047245,
+          "offset_x_inches": -0.2755905511811024,
+          "offset_y_inches": 1.702755905511811,
+          "part_id": "side-pod-left"
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 1.968503937007874,
+            "radius": null,
+            "width": 0.7283464566929134
+          },
+          "bottom_inches": 1.4173228346456694,
+          "evidence_id": "physical-estimate-v1:97836c4badd02b1f040079492890def046f0f284f370e91bfc9293046ed3efab",
+          "height_inches": 1.1811023622047245,
+          "offset_x_inches": -0.2755905511811024,
+          "offset_y_inches": -1.702755905511811,
+          "part_id": "side-pod-right"
+        }
+      ],
+      "height_source": "owner-vehicle-v1:b8ffdba45299ffbe5060443a293eff37029c9bc6856b78afdf356c34d3fbb999:top",
+      "owner": "36ad93a64c6a067ca73c146533d0b023206141850a3712572a6f43881d80feeb",
+      "profile": "draft-model:4d2a35fb03bcba331c54ec3742b97db80e18b83e43440946471bc0b8467edebc",
+      "projection": "d2b594f69e274c725529eab055a39dacdd9e7eb5bff19760ba52d4f752b21d22",
+      "record": "99d175e8edbd0616d2ec7eefb8b76c43b0133185e5463230ae1379c99867e914",
+      "root_height_inches": 0.11811023622047245
+    },
+    "model-geometry:owner-vehicle-v1:dbc8ce6febb85537c6f6dcf25313d5430af508ebf9f1dd9c615c44eb45de5e0d": {
+      "body": [
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 0.5118110236220472,
+            "radius": null,
+            "width": 0.3937007874015748
+          },
+          "bottom_inches": 0.6299212598425197,
+          "evidence_id": "physical-estimate-v1:b3f76f8337b2e4ba2eab0d1ee7da8632a47f6a99063523911cf4ee17fb01e877",
+          "height_inches": 0.3937007874015748,
+          "offset_x_inches": 3.484251968503937,
+          "offset_y_inches": 0.0,
+          "part_id": "blade"
+        },
+        {
+          "base": {
+            "kind": "rectangular",
+            "length": 1.3385826771653544,
+            "radius": null,
+            "width": 0.2362204724409449
+          },
+          "bottom_inches": 2.047244094488189,
+          "evidence_id": "physical-estimate-v1:69b66521342d0659416d921c701e46d63fa62831376c72338e63f214796de045",
+          "height_inches": 2.4803149606299213,
+          "offset_x_inches": -0.1968503937007874,
+          "offset_y_inches": 0.0,
+          "part_id": "sail"
+        },
+        {
+          "base": {
+            "kind": "trapezoidal",
+            "length": 2.3228346456692917,
+            "radius": null,
+            "tip_width": 0.3937007874015748,
+            "width": 1.6535433070866143
+          },
+          "bottom_inches": 1.0236220472440944,
+          "evidence_id": "physical-estimate-v1:5dcb286be396d0d47f985ef742d40e03b6dc0e28cbcd41ce5e2050175acd4fd1",
+          "height_inches": 0.8661417322834646,
+          "offset_x_inches": 2.5393700787401574,
+          "offset_y_inches": 0.0,
+          "part_id": "bow"
+        },
+        {
+          "base": {
+            "kind": "trapezoidal",
+            "length": 3.1496062992125986,
+            "radius": null,
+            "tip_width": 1.6535433070866143,
+            "width": 2.677165354330709
+          },
+          "bottom_inches": 1.0236220472440944,
+          "evidence_id": "physical-estimate-v1:c7a305004c190d6544d1c35b0767da3e4da739e79e7241f2338e12c689aace77",
+          "height_inches": 1.6535433070866143,
+          "offset_x_inches": -0.1968503937007874,
+          "offset_y_inches": 0.0,
+          "part_id": "deck"
+        },
+        {
+          "base": {
+            "kind": "trapezoidal",
+            "length": 1.6141732283464567,
+            "radius": null,
+            "tip_width": 1.4173228346456694,
+            "width": 3.346456692913386
+          },
+          "bottom_inches": 1.0236220472440944,
+          "evidence_id": "physical-estimate-v1:10efa4f985a726a34b33c62cdfb96c617966dd4349f16494f345454f74e14526",
+          "height_inches": 1.4960629921259843,
+          "offset_x_inches": -2.5787401574803153,
+          "offset_y_inches": 0.0,
+          "part_id": "stern",
+          "yaw_degrees": -180.0
+        }
+      ],
+      "height_source": "owner-vehicle-v1:dbc8ce6febb85537c6f6dcf25313d5430af508ebf9f1dd9c615c44eb45de5e0d:top",
+      "owner": "1d7a0e530ef161f77b74c50c2106fbd3ba148e952a7437bb78ac17430f8aa3c0",
+      "profile": "draft-model:21c4fa937d48af48ce0cf6566a2a4a9d73d84cfbb8a74ebefd9cdb8e09354743",
+      "projection": "c055a3392d347015994c05b14f4ae1189403c57bb9c4eac481f1000e80ec6060",
+      "record": "9e8a08ccca51d132af5d06f73079b329b35d8fa7032bebf2e9a255191e799ba8",
+      "root_height_inches": 0.11811023622047245
     }
   },
-  "source": "c63a8bdffefcf8d94f6464ddd7ed62c8930af26aff272654bd4a923df2315b41",
+  "source": "32d505fdb0c24a6071f8dc2fc0f6ca5028de9c59b2f0afb69f3c005cb54541e6",
   "version": 1
 }
