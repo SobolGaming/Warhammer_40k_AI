@@ -1,6 +1,146 @@
 {
   "base": "f6228ae34a7bbfdcda6772433c688a86b415f1ae",
   "changes": {
+    "docs/performance/current/daemon-history-f6228ae3-cavalcade-authority-comparison.json": {
+      "after_sha256": "ee587602a515f868d5c60e9e2dd8375e21eeb1b536100807031ff564a889b53b",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "ee587602a515f868d5c60e9e2dd8375e21eeb1b536100807031ff564a889b53b",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-dice.json": {
+      "after_sha256": "7cd91f07b216d56789dad7fe74aba531f320856d5f729f4467e56b1de7f926ad",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "7cd91f07b216d56789dad7fe74aba531f320856d5f729f4467e56b1de7f926ad",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-dice_sustained.json": {
+      "after_sha256": "f5e029ff59331f89196ea9667d7355e8abb21aec7b589418d7ac633cc1a5cb55",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "f5e029ff59331f89196ea9667d7355e8abb21aec7b589418d7ac633cc1a5cb55",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-external_contract_source_reuse.json": {
+      "after_sha256": "f1eb0801365a0301e01ed5ef8c920d81636b1f9128a732bc6409d0734fb9a811",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "f1eb0801365a0301e01ed5ef8c920d81636b1f9128a732bc6409d0734fb9a811",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-fight.json": {
+      "after_sha256": "82c0569612cfd06fd05a1dfbef1e59298c0d26c550bb73baa222bf40763ab9c5",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "82c0569612cfd06fd05a1dfbef1e59298c0d26c550bb73baa222bf40763ab9c5",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-fight_selection_reconstruction.json": {
+      "after_sha256": "2892e9509ed08974e6d021f4c0d7efc0cf3b0628ceda275ee2c5bbffc51e8966",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "2892e9509ed08974e6d021f4c0d7efc0cf3b0628ceda275ee2c5bbffc51e8966",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-movement.json": {
+      "after_sha256": "dca5c79a06cdd444e95d26ac69a48d8129110bc03c9aad1c3bf04400d64f4001",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "dca5c79a06cdd444e95d26ac69a48d8129110bc03c9aad1c3bf04400d64f4001",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-objective_control.json": {
+      "after_sha256": "5cb36f2b2ffc88c839fb71203bf67b88be36967816d59037b3b4f6efa7038a98",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "5cb36f2b2ffc88c839fb71203bf67b88be36967816d59037b3b4f6efa7038a98",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-reconstruction.json": {
+      "after_sha256": "4ab8531a62191fdf58129d7fb60dccf6abfd6d7a893fe65d3e69100794edd5d9",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "4ab8531a62191fdf58129d7fb60dccf6abfd6d7a893fe65d3e69100794edd5d9",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-revival.json": {
+      "after_sha256": "0a96e102312dd6a916df505f644fcd78c4cec8fe0702e3867fcc9be8d9965df5",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "0a96e102312dd6a916df505f644fcd78c4cec8fe0702e3867fcc9be8d9965df5",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-setup.json": {
+      "after_sha256": "238113d758a9ce539f2e5bccc35a39e94a123583c195f26230edf5a0c552081c",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "238113d758a9ce539f2e5bccc35a39e94a123583c195f26230edf5a0c552081c",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-shock_reconstruction.json": {
+      "after_sha256": "8b95349c19391adde7bcca0260d08e6cf76479ac1d99226e744e3b4e9faf16d4",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "8b95349c19391adde7bcca0260d08e6cf76479ac1d99226e744e3b4e9faf16d4",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/daemon-history-f6228ae3-visibility.json": {
+      "after_sha256": "2bc589fedf03f8339756c2fd5b7aa1d8df9a61a350c0262411da796f2eafd26c",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "2bc589fedf03f8339756c2fd5b7aa1d8df9a61a350c0262411da796f2eafd26c",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/daemon-history-f6228ae3-external-contract.sha256": {
+      "after_sha256": "1d55040d0d29ceb2507e1dc13e7a17baf53b56189255727669a07c772493a21a",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "1d55040d0d29ceb2507e1dc13e7a17baf53b56189255727669a07c772493a21a",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "65cd4b83bd8aa552081b8d96e127d8dd876d378bc1d3a9dad5e76d599706fd72",
       "before_sha256": "e535c62d6fa04f06c5be3f4cbf92b795cae5248bfbeab9b698c6b75d2450cd02",
@@ -663,25 +803,137 @@
     }
   },
   "comparisons": {
-    "cavalcade-authority-comparison": "pending/cavalcade-authority-comparison",
-    "dice": "pending/dice",
-    "dice_sustained": "pending/dice_sustained",
-    "external_contract_source_reuse": "pending/external_contract_source_reuse",
-    "fight": "pending/fight",
-    "fight_selection_reconstruction": "pending/fight_selection_reconstruction",
-    "movement": "pending/movement",
-    "objective_control": "pending/objective_control",
-    "reconstruction": "pending/reconstruction",
-    "revival": "pending/revival",
-    "setup": "pending/setup",
-    "shock_reconstruction": "pending/shock_reconstruction",
-    "visibility": "pending/visibility"
+    "cavalcade-authority-comparison": "docs/performance/current/daemon-history-f6228ae3-cavalcade-authority-comparison.json",
+    "dice": "docs/performance/current/daemon-history-f6228ae3-dice.json",
+    "dice_sustained": "docs/performance/current/daemon-history-f6228ae3-dice_sustained.json",
+    "external_contract_source_reuse": "docs/performance/current/daemon-history-f6228ae3-external_contract_source_reuse.json",
+    "fight": "docs/performance/current/daemon-history-f6228ae3-fight.json",
+    "fight_selection_reconstruction": "docs/performance/current/daemon-history-f6228ae3-fight_selection_reconstruction.json",
+    "movement": "docs/performance/current/daemon-history-f6228ae3-movement.json",
+    "objective_control": "docs/performance/current/daemon-history-f6228ae3-objective_control.json",
+    "reconstruction": "docs/performance/current/daemon-history-f6228ae3-reconstruction.json",
+    "revival": "docs/performance/current/daemon-history-f6228ae3-revival.json",
+    "setup": "docs/performance/current/daemon-history-f6228ae3-setup.json",
+    "shock_reconstruction": "docs/performance/current/daemon-history-f6228ae3-shock_reconstruction.json",
+    "visibility": "docs/performance/current/daemon-history-f6228ae3-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
   "operation_map_sha256": "59ac2d45f111e4af3a7f2bd0d070db1b503c3f77b0f4e2e48ff626198e834add",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "docs/performance/current/daemon-history-f6228ae3-cavalcade-authority-comparison.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched cavalcade-authority-comparison evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-dice.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-dice_sustained.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched dice_sustained evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-external_contract_source_reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched external_contract_source_reuse evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched fight evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-fight_selection_reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched fight_selection_reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-movement.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched movement evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-objective_control.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched objective_control evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-revival.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched revival evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched setup evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-shock_reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched shock_reconstruction evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/current/daemon-history-f6228ae3-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Enroll the reviewed matched visibility evidence against the exact merged base and frozen candidate.",
+      "selected_families": [],
+      "source_obligation": "Retain original measurement, runtime, workload and source bindings for this exact comparison.",
+      "unchanged_work": "No fixture, operation, budget, runtime, sample or driver changes in the evidence commit."
+    },
+    "docs/performance/daemon-history-f6228ae3-external-contract.sha256": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Pin the exact approved current external report without modifying its hash inputs.",
+      "selected_families": [],
+      "source_obligation": "Bind only the exact reviewed report and historical source paths.",
+      "unchanged_work": "Retain all five raw provenance anchors and the measured comparator identity."
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "measured_workload",
       "operations": [
