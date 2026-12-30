@@ -60602,6 +60602,20 @@
       "sensitive": true,
       "mandatory": true
     },
+    "independent-deployment-game-state": {
+      "paths": [
+        "src/warhammer40k_core/engine/game_state.py"
+      ],
+      "owners": [
+        "GameState.replace_armies_after_unit_split"
+      ],
+      "families": [
+        "setup",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
     "independent-deployment-placement": {
       "paths": [
         "src/warhammer40k_core/engine/placement.json"

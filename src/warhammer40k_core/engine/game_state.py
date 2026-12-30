@@ -2243,17 +2243,29 @@ class GameState:
         )
         self.army_definitions = validated_armies
 
-    def replace_armies_after_unit_split(self, army_definitions: list[ArmyDefinition]) -> None:
-        """Install validated membership and its Starting Strength together."""
+    def replace_armies_after_unit_split(
+        self,
+        army_definitions: list[ArmyDefinition],
+        *,
+        battlefield_state: BattlefieldRuntimeState | None = None,
+    ) -> None:
+        """Validate membership, Starting Strength and any simultaneous placement before commit."""
         candidate = replace(
             self,
             army_definitions=army_definitions,
+            battlefield_state=self.battlefield_state
+            if battlefield_state is None
+            else battlefield_state,
             starting_strength_records=[
                 record
                 for army in army_definitions
                 for record in starting_strength_records_for_army(army)
             ],
         )
+        if battlefield_state is not None:
+            probe = replace(candidate, battlefield_state=self.battlefield_state)
+            probe.replace_battlefield_state(battlefield_state)
+            self.battlefield_state = candidate.battlefield_state
         self.army_definitions = candidate.army_definitions
         self.starting_strength_records = candidate.starting_strength_records
 

@@ -28,7 +28,9 @@ from warhammer40k_core.engine.army_points import (
     mfm_roster_unit_point_values,
     validate_current_mfm_points,
 )
+from warhammer40k_core.engine.battlefield_state import BattlefieldScenario, PlacementError
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
+from warhammer40k_core.engine.first_placement import transition
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import AttachmentDeclaration, UnitMusterSelection
@@ -206,6 +208,30 @@ def test_atomic_deployment(n: int) -> None:
                     assert current is not None
                     field = current.battlefield_state
                     assert field is not None
+                    split = transition(
+                        BattlefieldScenario(tuple(current.army_definitions), field),
+                        unsplit,
+                        req.request_id,
+                    )
+                    wrong_field = replace(
+                        split.battlefield_state,
+                        battlefield_width_inches=field.battlefield_width_inches + 1,
+                    )
+                    with pytest.raises(
+                        GameLifecycleError, match="geometry drifted from MissionSetup"
+                    ):
+                        current.replace_armies_after_unit_split(
+                            list(split.armies), battlefield_state=wrong_field
+                        )
+                    assert session.to_persistence_payload() == original
+                    with pytest.raises(
+                        PlacementError, match="must reference an existing UnitInstance"
+                    ):
+                        current.replace_armies_after_unit_split(
+                            list(split.armies),
+                            battlefield_state=field.with_added_unit_placement(unsplit),
+                        )
+                    assert session.to_persistence_payload() == original
                     for altered in (
                         field.with_added_unit_placement(unsplit),
                         field.with_unplaced_models_marked_removed(

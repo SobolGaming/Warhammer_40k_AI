@@ -159,27 +159,13 @@ def missing_neighbors(models: tuple[Model, ...]) -> tuple[str, ...]:
 def commit(
     state: GameState, proposal: DeploymentPlacementProposal, request: DeploymentPlacementRequest
 ) -> None:
-    from warhammer40k_core.engine.unit_strength_inventory import starting_strength_records_for_army
-
     if state.battlefield_state is None:
         raise GameLifecycleError("Missing deployment battlefield.")
     before = BattlefieldScenario(tuple(state.army_definitions), state.battlefield_state)
     (placement,) = proposal.grouped_unit_placements()
     after = transition(before, placement, request.request_id)
-    candidate = replace(
-        state,
-        army_definitions=list(after.armies),
-        battlefield_state=after.battlefield_state,
-        starting_strength_records=[
-            r for army in after.armies for r in starting_strength_records_for_army(army)
-        ],
-    )
-    probe = replace(candidate, battlefield_state=state.battlefield_state)
-    probe.replace_battlefield_state(after.battlefield_state)
-    state.army_definitions, state.starting_strength_records, state.battlefield_state = (
-        candidate.army_definitions,
-        candidate.starting_strength_records,
-        candidate.battlefield_state,
+    state.replace_armies_after_unit_split(
+        list(after.armies), battlefield_state=after.battlefield_state
     )
 
 
