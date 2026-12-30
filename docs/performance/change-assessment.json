@@ -401,6 +401,16 @@
         }
       }
     },
+    "tests/factions/chaos_daemons/integration/test_changecaster_december.py": {
+      "after_sha256": "a8a66a17bda656282519332e7a2fa6d04cfcb08a4400dee99390d252f31daa48",
+      "before_sha256": "d00518c75b0373014d8a31c076f850eb2eb71bb582b8be013dc5fc1b05abaeb8",
+      "owners": {
+        "_assert_manifestation_alternatives": {
+          "after": "fb10bb3b05206f0d539e6bcbf41dc70931f6b84deb94334993c7f9567d863324",
+          "before": "df274c30f91c4c1cc0b9fd223874539010c41912a3ca6a2f4d7c6638c27ecbe1"
+        }
+      }
+    },
     "tests/factions/chaos_daemons/integration/test_daemon_infiltrators.py": {
       "after_sha256": "659ed43293f35cf9a273cf6ed9c1671799eff89ce77e484541a960b9a72f1e5e",
       "before_sha256": null,
@@ -962,6 +972,16 @@
         "daemons-blue-horror-pistol"
       ],
       "rationale": "Exercise native choices, physical participants and saved decisions for blue horror pistol.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/factions/chaos_daemons/integration/test_changecaster_december.py": {
+      "category": "measured_workload",
+      "operations": [
+        "daemons-shadow-v1008-fixture-test-changecaster-december"
+      ],
+      "rationale": "Require the shared recorded healing inventory guard to reject removal of the unselected heal option before faction validation.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
