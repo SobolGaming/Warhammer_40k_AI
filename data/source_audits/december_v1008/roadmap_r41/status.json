@@ -1,5 +1,5 @@
 {
-  "as_of_main": "9f93840cf8627d85491ab897aaf55cc45e463d24",
+  "as_of_main": "43b1ec6327fb59816a113eb024ec98ee069b004f",
   "completion_rule": "Every assigned group must have linked merged PR coverage and verified evidence. Record those PRs, the full group set and verification references in completion. Resolve all blockers first.",
   "context_only": {
     "900": "Original 74-batch evidence index",
@@ -181,11 +181,24 @@
       "status": "completed"
     },
     "P03": {
-      "blockers": [
-        "Record merged verification of G2 sight lines at the physical envelope boundaries."
-      ],
-      "completion": null,
-      "delivery": "partial-merged",
+      "blockers": [],
+      "completion": {
+        "groups": [
+          2,
+          3,
+          4,
+          10,
+          19,
+          21
+        ],
+        "prs": [
+          913,
+          916
+        ],
+        "verification": "Merged 43b1ec6327fb59816a113eb024ec98ee069b004f. See #913 group_proof for all six geometry groups and #916 test_stock_front_at_deployment_boundary and test_frame_envelope_without_weapon_admission for G2 sight checks.",
+        "verified": true
+      },
+      "delivery": "completed",
       "evidence": [
         {
           "paths": [
@@ -260,12 +273,22 @@
             19,
             21
           ]
+        },
+        {
+          "paths": [
+            "tests/rules/section03/test_stock_zone.py"
+          ],
+          "pr": 916,
+          "scope": "G2 boundary sight checks cover 104 stock fits and two restored FRAME envelopes. Fire Prism and Deathstrike firing rules remain separate.",
+          "verified_groups": [
+            2
+          ]
         }
       ],
       "name": "FRAME footprints and fitted kit variants",
       "open_prs": [],
-      "public_status": "started",
-      "status": "started"
+      "public_status": "completed",
+      "status": "completed"
     },
     "P04": {
       "blockers": [
@@ -1042,6 +1065,14 @@
       "merged_at": "2026-12-30T06:50:58Z",
       "state": "merged",
       "title": "Bind FRAME deployment and movement to stock geometry and record P02 completion"
+    },
+    "916": {
+      "base": "9f93840cf8627d85491ab897aaf55cc45e463d24",
+      "head": "99e4c11ba459d2b1a96773f701d47ecdf09d7a27",
+      "merge": "43b1ec6327fb59816a113eb024ec98ee069b004f",
+      "merged_at": "2026-12-30T16:02:39Z",
+      "state": "merged",
+      "title": "Verify FRAME sight lines at fitted kit boundaries and reconcile P03 evidence"
     }
   },
   "schedule_sha256": "2d11173fd18057f01de1a982014468d02f0469ae2d6528787d1a339a09fa3b24",

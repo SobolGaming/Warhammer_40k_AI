@@ -11,7 +11,27 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import tacoma_
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
 
+REPLACEMENT_TAG = "cult-ambush"
 _CULT_AMBUSH_ABILITY_IDS = frozenset({"cult-ambush"})
+_DECEMBER_SOURCE = "40k-app:v1008:7862648620bab0524f7bc2a689e7ec20ad61ca1395d30f628501f623769e2263"
+_DECEMBER_COSTS = {
+    "aberrants": {5: 3, 10: 6},
+    "acolyte-hybrids-with-autopistols": {5: 2, 10: 3},
+    "acolyte-hybrids-with-hand-flamers": {5: 2, 10: 3},
+    "atalan-jackals": {5: 2, 9: 5, 10: 5},
+    "hybrid-metamorphs": {5: 2, 10: 3},
+    "neophyte-hybrids": {10: 2, 20: 5},
+    "purestrain-genestealers": {5: 2, 10: 5},
+}
+
+
+def _has_december_source(unit: UnitInstance) -> bool:
+    return any(
+        a.ability_id in _CULT_AMBUSH_ABILITY_IDS and a.source_id == _DECEMBER_SOURCE
+        for a in unit.datasheet_abilities
+    )
+
+
 _RESURGENCE_COSTS_BY_DATASHEET_ID = {
     "aberrants": {5: 4, 10: 8},
     "acolyte-hybrids-with-autopistols": {5: 2, 10: 4},
@@ -57,19 +77,23 @@ def cult_ambush_return_candidate(
         ).starting_model_count
         return CultAmbushReturnCandidate(unit=unit, starting_strength=starting_strength)
 
-    tacoma_overlay_active = tacoma_open_2026.is_active(state.rules_overlay_ids)
-    if destroyed_unit_instance_id == rules_unit.unit_instance_id or not tacoma_overlay_active:
+    december = any(
+        _has_december_source(c.unit) and not _is_attached_character_component(c)
+        for c in rules_unit.components
+    )
+    exclude_attached_character = december or tacoma_open_2026.is_active(state.rules_overlay_ids)
+    if destroyed_unit_instance_id == rules_unit.unit_instance_id or not exclude_attached_character:
         included_components = tuple(
             component
             for component in rules_unit.components
-            if not (tacoma_overlay_active and _is_attached_character_component(component))
+            if not (exclude_attached_character and _is_attached_character_component(component))
         )
     else:
         included_components = tuple(
             component
             for component in rules_unit.components
             if component.unit.unit_instance_id == destroyed_unit_instance_id
-            and not (tacoma_overlay_active and _is_attached_character_component(component))
+            and not (exclude_attached_character and _is_attached_character_component(component))
         )
     if not included_components:
         return None
@@ -80,14 +104,20 @@ def cult_ambush_return_candidate(
             "Cult Ambush cannot return an attached unit with multiple non-CHARACTER components."
         )
     unit = included_components[0].unit
-    excluded_attached_character = tacoma_overlay_active and len(included_components) != len(
+    excluded_attached_character = exclude_attached_character and len(included_components) != len(
         rules_unit.components
     )
     return CultAmbushReturnCandidate(
         unit=unit,
         starting_strength=sum(len(component.unit.own_models) for component in included_components),
         source_rule_ids=(
-            (tacoma_open_2026.CULT_AMBUSH_ATTACHED_CHARACTER_EXCLUSION_SOURCE_ID,)
+            (
+                (
+                    _DECEMBER_SOURCE
+                    if december
+                    else tacoma_open_2026.CULT_AMBUSH_ATTACHED_CHARACTER_EXCLUSION_SOURCE_ID
+                ),
+            )
             if excluded_attached_character
             else ()
         ),
@@ -107,6 +137,9 @@ def cult_ambush_resurgence_cost_for_unit(state: GameState, unit: UnitInstance) -
 
 
 def resurgence_cost(*, unit: UnitInstance, starting_strength: int) -> int | None:
+    if _has_december_source(unit):
+        current = _DECEMBER_COSTS.get(unit.datasheet_id)
+        return current.get(starting_strength) if current is not None else None
     costs = _RESURGENCE_COSTS_BY_DATASHEET_ID.get(unit.datasheet_id)
     if costs is None:
         costs = _RESURGENCE_COSTS_BY_UNIT_NAME.get(unit.name.upper())
@@ -122,7 +155,24 @@ def replacement_unit_for_destroyed_unit(
         replacement_unit_for_destroyed_unit as clone,
     )
 
-    return clone(state, destroyed_unit, identity_tag="cult-ambush")
+    return clone(state, destroyed_unit, identity_tag=REPLACEMENT_TAG)
+
+
+def prepare_resurgence_replacement(
+    state: GameState, destroyed_unit_id: str, player_id: str
+) -> tuple[CultAmbushReturnCandidate, UnitInstance]:
+    """Validate the component and its valuation before committing the resource debit."""
+    from warhammer40k_core.engine.replacement_units import army_with_added_unit
+
+    candidate = cult_ambush_return_candidate(state, destroyed_unit_instance_id=destroyed_unit_id)
+    if candidate is None:
+        raise GameLifecycleError("Cult Ambush return unit was not prevalidated.")
+    army = next((a for a in state.army_definitions if a.player_id == player_id), None)
+    if army is None:
+        raise GameLifecycleError("Cult Ambush replacement lacks its army.")
+    replacement = replacement_unit_for_destroyed_unit(state, candidate.unit)
+    army_with_added_unit(army, replacement, candidate.unit.unit_instance_id)
+    return candidate, replacement
 
 
 def _unit_has_cult_ambush_ability(unit: UnitInstance) -> bool:

@@ -1,8 +1,8 @@
 # December v1008 implementation schedule
 
-**Linked pull requests**  2 completed · 22 started · 18 outstanding
+**Linked pull requests**  3 completed · 21 started · 18 outstanding
 
-**Including private work**  2 completed · 24 started · 16 outstanding
+**Including private work**  3 completed · 23 started · 16 outstanding
 
 **R4.1 governs package order.** Use [status.json](status.json) for delivery status and [packages.json](packages.json) for package membership, owners and dependencies. The [prior index](../roadmap_v1/manifest.json) retains the original 74 batch IDs for source and test traceability.
 
@@ -14,7 +14,7 @@ The schedule assigns 441 groups to 42 packages. The four groups in H1, H2 and H3
 |---|---|---|---|---|---|---|---|
 | P01 | Roster projection and legal stock controls | completed | completed | #901, #905, #907 | — | — | #901 December price and profile bindings for the tested stock subset. #905 Cultist Firebrand points and Command target fixtures. #907 G1, G9 and G13 cover 608 projections, 62 drafts and 12 conditional price reviews. Across all five groups, 807 direct price and card links plus one linked pilot cover 808 routes. G5 verifies 19 physical component cases with 136 valid and 13 invalid selections. G8 verifies 107 sheets in 56 legal rosters. This closes the roster prerequisites only. Playable kits, equipment effects and combat remain with their owning packages. Private price projection covers 808 routes across groups 1, 5, 8, 9 and 13. Of these, 807 have a direct price record and Sir Hekhtur is linked to Canis Rex. The owner-approved next printed size within each copy bracket passed 50 intermediate cases and 34 rejection controls. Full roster and equipment coverage remains unverified. |
 | P02 | Factory geometry after physical allocation | completed | completed | #909 | — | — | #909 G6 covers Kaius and his four eligible recipients, Warbuggy equipment and both Land Speeder loadouts. G11 covers six equipment-dependent bases. G17 covers Boyz kits, Talonstrike roles and Kroot Farstalkers. G18 covers Squighog roles, front, rear and dual Stormsword mounts and the Sporocyst body. These checks cover physical allocation and placement, with nominal hulls where specified. Combat rules remain separate. Private Neophyte allocation and deployment replay. All 15 routes have private source and price matches. Downstream gameplay remains separate. Both Boyz kits and the larger Squighog squad have private physical role checks. Both Land Speeder loadouts replayed with stepped body estimates. Sporocyst passed both edge refusals, placement, restore and exact replay on a private stepped geometry build. Private tests cover the tapered Land Speeder nose and the Sporocyst rib radius at different heights, including setup, movement, sight lines and exact replay. |
-| P03 | FRAME footprints and fitted kit variants | started | started | #901, #913 | — | P02 | #901 Fitted hull and raised-part geometry checks for selected profiles. #913 G2 covers 104 stock fits and two FRAME envelopes. G3, G4, G10, G19 and G21 cover 8, 8, 4, 2 and 1 stock fits respectively. Fire Prism and Deathstrike retain their printed profiles and owner estimates. Their shooting rules remain separate. |
+| P03 | FRAME footprints and fitted kit variants | completed | completed | #901, #913, #916 | — | P02 | #901 Fitted hull and raised-part geometry checks for selected profiles. #913 G2 covers 104 stock fits and two FRAME envelopes. G3, G4, G10, G19 and G21 cover 8, 8, 4, 2 and 1 stock fits respectively. Fire Prism and Deathstrike retain their printed profiles and owner estimates. Their shooting rules remain separate. #916 verifies G2 sight lines at the physical boundaries. |
 | P04 | Multi-body placement and pose authority | started | started | #901 | — | P03 | #901 One physical pair must satisfy both FRAME coherency limits. Independent Guardian crew identity and placement remain open. |
 | P05 | Loadout quotas and bearer ownership | started | started | #901 | — | P01, P02, P03, P04, H1, H2 | #901 Collective exchange, special weapon limits and bearer checks. |
 | P06 | Formation, leader and recipient legality | started | started | #901, #904 | — | P01, P02, P03, P04, P05, H1 | #901 Mandatory Support and optional Leader checks, including duplicate exclusions. #904 Formation offers bind the Leader and bodyguard. |
@@ -67,6 +67,7 @@ The schedule assigns 441 groups to 42 packages. The four groups in H1, H2 and H3
 - [#907](https://github.com/SobolGaming/Warhammer_40k_AI/pull/907) Track R4.1 package delivery and bind December roster prices to legal unit sizes (merged, [8834d83c665b](https://github.com/SobolGaming/Warhammer_40k_AI/commit/8834d83c665ba8acaa4485b904aa0359a45f4d6b))
 - [#909](https://github.com/SobolGaming/Warhammer_40k_AI/pull/909) Bind P02 geometry to physical loadouts, record P01 closure and rebalance behavioral CI (merged, [8e2299dbc53f](https://github.com/SobolGaming/Warhammer_40k_AI/commit/8e2299dbc53f673f41c9c59b799b35263b3a5cfd))
 - [#913](https://github.com/SobolGaming/Warhammer_40k_AI/pull/913) Bind FRAME deployment and movement to stock geometry and record P02 completion (merged, [60b702c305bb](https://github.com/SobolGaming/Warhammer_40k_AI/commit/60b702c305bbe81ca4386f5dc06411a855616706))
+- [#916](https://github.com/SobolGaming/Warhammer_40k_AI/pull/916) Verify FRAME sight lines at fitted kit boundaries and reconcile P03 evidence (merged, [43b1ec6327fb](https://github.com/SobolGaming/Warhammer_40k_AI/commit/43b1ec6327fb59816a113eb024ec98ee069b004f))
 
 ## Keeping status current
 

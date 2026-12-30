@@ -177,6 +177,13 @@ class PartitionPayload(TypedDict):
     source: str
 
 
+class AbilityVariant(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
+    sheet: str
+    catalog: str
+    geometries: str
+    ability: str
+
+
 class BindingPayload(TypedDict):
     plan: list[FitRow]
     requirements: list[PartitionPayload]
@@ -184,6 +191,7 @@ class BindingPayload(TypedDict):
     geometries: str
     ordinary_sheet: str | None
     source_link: NotRequired[str]
+    ability_variants: NotRequired[tuple[AbilityVariant, ...]]
 
 
 class GeometryBinding(NamedTuple):
@@ -193,13 +201,14 @@ class GeometryBinding(NamedTuple):
     plan: tuple[Fit, ...]
     requirements: tuple[RolePartition, ...]
     ordinary_sheet: str | None
+    ability_variants: tuple[AbilityVariant, ...] = ()
 
 
 def read_registry() -> dict[str, GeometryBinding]:
     data = Path(__file__).with_name("fit_witness_v1.json").read_bytes()
     if (
         hashlib.sha256(data).hexdigest()
-        != "9995e0d7d3581bfdad4d5c0aaa5cdb2004954d82c2b872af4c1441695ad32ae2"
+        != "86ddb61643372d837c55972bc2068c4f460e65f3d56d33e8c4aac31131bc02a1"
     ):
         raise FitError("Geometry bindings changed.")
     result: dict[str, GeometryBinding] = {}
@@ -231,7 +240,13 @@ def read_registry() -> dict[str, GeometryBinding]:
             for x in bundle["requirements"]
         )
         result[sheet_id] = GeometryBinding(
-            marker, bundle["catalog"], bundle["geometries"], plan, req, bundle["ordinary_sheet"]
+            marker,
+            bundle["catalog"],
+            bundle["geometries"],
+            plan,
+            req,
+            bundle["ordinary_sheet"],
+            bundle.get("ability_variants", ()),
         )
     return result
 
@@ -363,10 +378,23 @@ def apply_fit(factory: UnitFactory, unit: UnitInstance) -> UnitInstance:
         _HULLS[unit.datasheet_id].validate(factory, unit)
     if unit.datasheet_id not in _REGISTRY:
         return unit
-    marker, catalog, footprints, plan, req, ordinary_sheet = _REGISTRY[unit.datasheet_id]
+    marker, catalog, footprints, plan, req, ordinary_sheet, variants = _REGISTRY[unit.datasheet_id]
     if ordinary_sheet is not None:
         sheet = factory.catalog.datasheet_by_id(unit.datasheet_id)
-        if digest(sheet.to_payload()) == ordinary_sheet:
+        actual = digest(sheet.to_payload())
+        matching = tuple(v for v in variants if v.sheet == actual)
+        if matching:
+            if len(matching) != 1:
+                raise FitError("Ambiguous ability variant.")
+            variant = matching[0]
+            if (
+                digest(factory.catalog.to_payload()) != variant.catalog
+                or digest([r.to_payload() for r in factory.model_geometries]) != variant.geometries
+                or marker in factory.catalog.source_ids
+            ):
+                raise FitError("Ability variant catalog or geometry drift.")
+            return unit
+        if actual == ordinary_sheet:
             if marker in factory.catalog.source_ids:
                 raise FitError("Fitted catalog lost the source exchange options.")
             return unit

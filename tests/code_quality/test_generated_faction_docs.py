@@ -41,6 +41,7 @@ from tests.support.cross_worker_fixture_cache import load_or_build_json_fixture
 from warhammer40k_core.engine.ability_coverage import (
     AbilityCoverageSupportStage,
     ability_clause_coverage_rows_for_rule_ir,
+    ability_coverage_rows_from_catalog,
 )
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -411,7 +412,7 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "| [Detachment rules](#detachment-rules) | 13 | 0 | 0 |" in document
     assert "| [Enhancements](#enhancements) | 29 | 0 | 0 |" in document
     assert "| [Stratagems](#stratagems) | 46 | 0 | 0 |" in document
-    assert "| [Unit datasheets](#unit-datasheets) | 48 | 5 | 0 |" in document
+    assert "| [Unit datasheets](#unit-datasheets) | 52 | 1 | 0 |" in document
     assert "Altered Reality can change one of its own" in visible
     assert "Seed the Garden of Nurgle" in visible
     assert "Beast Handler" in visible
@@ -423,6 +424,25 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Fluxmaster — Altered Reality" not in visible
     assert "Horticulous Slimux — Seed the Garden of Nurgle" not in visible
     reviews = {r.datasheet_id: r for g in _chaos_daemons_datasheet_review_groups() for r in g.rows}
+    reviewed_abilities = {
+        "000001119": "000001119:sorcerous-barrages",
+        "000001647": "000001647:horrible-fascination",
+        "000002583": "000002583:exploding-horrors",
+        "000004100": "000004100:hysterical-frenzy",
+    }
+    catalog, _ = mfm_2026_12.roster_catalog("monster-mash")
+    abilities = ability_coverage_rows_from_catalog(
+        catalog=catalog, datasheet_ids=tuple(reviewed_abilities)
+    )
+    for sheet_id, ability_id in reviewed_abilities.items():
+        assert reviews[sheet_id].ir_coverage == "All consumed"
+        sheet_rows = [entry for entry in abilities if entry.datasheet_id == sheet_id]
+        assert sum(entry.ability_id == ability_id for entry in sheet_rows) == 1
+        assert all(
+            entry.support_stage is AbilityCoverageSupportStage.ENGINE_CONSUMED
+            and entry.runtime_consumer_ids
+            for entry in sheet_rows
+        )
     beast = reviews["000001134"]
     assert "Grotesque Regeneration restores" in beast.supported_semantics
     assert "Representative height remains unreviewed" in beast.catalog_blockers
@@ -452,11 +472,12 @@ def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
     assert "Daemonettes" in slaanesh[1]
     (tzeentch,) = (row for row in groups if row[0].strip() == "Tzeentch")
     assert "Exalted Flamer" in tzeentch[1]
-    assert set(tzeentch[2].strip().split("<br>")) == {"Blue Horrors", "The Blue Scribes"}
-    assert set(slaanesh[2].strip().split("<br>")) == {
-        "Contorted Epitome",
-        "Tormentbringer",
-    }
+    for row, pair in (
+        (tzeentch, ("Blue Horrors", "The Blue Scribes")),
+        (slaanesh, ("Contorted Epitome", "Tormentbringer")),
+    ):
+        assert row[2].strip() == "None"
+        assert set(pair) <= set(row[1].strip().split("<br>"))
     assert "closest legal position on a supported surface" in visible
     assert "strike and sweep profiles" in visible
     assert "focused Infernal Gaze" in visible

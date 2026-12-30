@@ -450,9 +450,18 @@ def historical_battle_shock_authority_context(
         raise GameLifecycleError("Historical Battle-shock authority requires battle setup.")
     from warhammer40k_core.engine.objective_control_replacement_history import (
         catalog_armies_before_event,
+        replacement_orders,
+        without_future_replacements,
     )
 
     armies, pruned = catalog_armies_before_event(state, event_records, boundary_event_index)
+    # Match the physical snapshot before creation, even if the paid unit is now on board.
+    later = {
+        uid
+        for uid, order in replacement_orders(state, event_records, decision_records).items()
+        if order >= boundary_event_index
+    }
+    armies = without_future_replacements(armies, later)
     return HistoricalBattleShockAuthorityContext(
         game_id=state.game_id,
         player_ids=tuple(state.player_ids),
@@ -484,7 +493,9 @@ def historical_battle_shock_authority_context(
         ),
         battlefield_width_inches=state.battlefield_state.battlefield_width_inches,
         battlefield_depth_inches=state.battlefield_state.battlefield_depth_inches,
-        starting_strength_records=tuple(state.starting_strength_records),
+        starting_strength_records=tuple(
+            r for r in state.starting_strength_records if r.unit_instance_id not in later
+        ),
         starting_attached_unit_records=tuple(state.starting_attached_unit_records),
         physical_models=physical,
         active_attached_unit_ids=shock_state.active_attached_unit_ids,

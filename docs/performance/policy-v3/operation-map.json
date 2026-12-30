@@ -48777,6 +48777,7 @@
       "owners": [
         "@module",
         "_next_replacement_unit_id",
+        "prepare_resurgence_replacement",
         "replacement_unit_for_destroyed_unit"
       ],
       "families": [
@@ -48885,6 +48886,7 @@
       ],
       "owners": [
         "@module",
+        "ReplacementProjection",
         "_next_replacement_unit_id",
         "army_with_added_unit",
         "projected_army_with_unit",
@@ -48996,6 +48998,8 @@
         "@module",
         "ReplacementEntry",
         "_entries",
+        "ability_creation_ids",
+        "ability_creation_orders",
         "authenticated_replacement_armies",
         "validated_primary_reserve_entry_occurrences"
       ],
@@ -49059,7 +49063,8 @@
         "_later",
         "_replacements",
         "boundary_roster",
-        "replacement_orders"
+        "replacement_orders",
+        "without_future_replacements"
       ],
       "paths": [
         "src/warhammer40k_core/engine/objective_control_replacement_history.py"
@@ -57210,6 +57215,7 @@
       ],
       "owners": [
         "@module",
+        "AbilityVariant",
         "BindingPayload",
         "Fit",
         "Fit.payload",
@@ -57219,14 +57225,14 @@
         "GeometryFactory.__post_init__",
         "GeometryFactory.finalize",
         "PartitionPayload",
+        "_HullTable",
+        "_StockHull",
+        "_StockHull.validate",
+        "_stock_hulls",
         "apply_fit",
         "digest",
         "encode",
-        "read_registry",
-        "_StockHull",
-        "_StockHull.validate",
-        "_HullTable",
-        "_stock_hulls"
+        "read_registry"
       ],
       "families": [
         "roster",
@@ -60783,6 +60789,208 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "host-of-ascension-reserve-entry": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/genestealer_cults/detachments/host_of_ascension/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "runtime_contribution"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "resurgence-attached-neophytes": {
+      "paths": [
+        "tests/rules/section15/test_neophyte_resurgence.py"
+      ],
+      "owners": [
+        "@module",
+        "_army",
+        "_check_history",
+        "_formation",
+        "_host",
+        "_marker",
+        "_pay",
+        "_place_marker",
+        "_place_replacement",
+        "_reentry",
+        "_return",
+        "test_actual_attached_return",
+        "test_cult_ambush_neophyte_binding",
+        "test_december_host_reentry",
+        "test_full_host",
+        "test_live_shock_precedes_paid_arrival",
+        "test_shadows_target_and_turn"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "resurgence-cult-ambush": {
+      "paths": [
+        "src/warhammer40k_core/engine/cult_ambush.py"
+      ],
+      "owners": [
+        "@module",
+        "apply_cult_ambush_resurgence_decision"
+      ],
+      "families": [
+        "roster",
+        "revival",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "resurgence-cult-ambush-reserve-entry-integrity": {
+      "paths": [
+        "src/warhammer40k_core/engine/cult_ambush_reserve_entry_integrity.py"
+      ],
+      "owners": [
+        "@module",
+        "_entries",
+        "_later_reserve_entry",
+        "authenticated_projections",
+        "roster_creations",
+        "validated_primary_reserve_entry_occurrences"
+      ],
+      "families": [
+        "reconstruction",
+        "objective_control",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "resurgence-source-selection": {
+      "paths": [
+        "src/warhammer40k_core/engine/cult_ambush_resurgence.py"
+      ],
+      "owners": [
+        "_has_december_source",
+        "cult_ambush_return_candidate",
+        "resurgence_cost"
+      ],
+      "families": [
+        "roster",
+        "revival",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "resurgence-test-resurgence-replacement": {
+      "paths": [
+        "tests/rules/section15/test_resurgence_replacement.py"
+      ],
+      "owners": [
+        "@module",
+        "test_resurgence_round_trip"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "healing-choice-healing-placement-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/healing_placement_history.py"
+      ],
+      "owners": [
+        "@module",
+        "validate_healing_revival_placement_result",
+        "validate_selection_links"
+      ],
+      "families": [
+        "revival",
+        "reconstruction",
+        "objective_control",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "healing-choice-unit-destroyed-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_destroyed_hooks.py"
+      ],
+      "owners": [
+        "_authenticate_healing_restoration_event",
+        "_validate_embarked_healing_selection_result",
+        "_validate_healing_revival_placement_result",
+        "_validate_healing_selection_result"
+      ],
+      "families": [
+        "revival",
+        "reconstruction",
+        "objective_control",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "healing-completion-lifecycle-history-origins": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_history_origins.py"
+      ],
+      "owners": [
+        "validate"
+      ],
+      "families": [
+        "revival",
+        "reconstruction",
+        "objective_control",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "healing-completion-healing-completion-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/healing_completion_history.py"
+      ],
+      "owners": [
+        "@module",
+        "validate_completed_healing",
+        "_validate_healing_completion"
+      ],
+      "families": [
+        "revival",
+        "reconstruction",
+        "objective_control",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "healing-completion-test-manifestation-battleline": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_manifestation_battleline.py"
+      ],
+      "owners": [
+        "check_healing_links"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": false
+    },
+    "healing-completion-test-regeneration-identity": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_regeneration_identity.py"
+      ],
+      "owners": [
+        "@module",
+        "test_regenerate_surviving_sibling",
+        "prior_damage"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

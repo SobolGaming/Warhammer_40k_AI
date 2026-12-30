@@ -230,6 +230,9 @@ IMPLEMENTED_CONTRIBUTION_IDS_BY_MODULE_PATH = {
         "warhammer_40000_11th:imperial_knights:army_rule:code_chivalric"
     ),
     TYRANIDS_ARMY_RULE_MODULE_PATH: ("warhammer_40000_11th:tyranids:army_rule:shadow_in_the_warp"),
+    f"{BASE_IMPORT_PATH}.genestealer_cults.detachments.host_of_ascension.stratagems": (
+        "40k-app-v1008:genestealer-cults:host-of-ascension:stratagems"
+    ),
     GENESTEALER_CULTS_ARMY_RULE_MODULE_PATH: (
         "warhammer_40000_11th:genestealer_cults:army_rule:cult_ambush"
     ),

@@ -39,8 +39,11 @@ def replacement_orders(
     state: GameState, events: tuple[EventRecord, ...], decisions: tuple[DecisionRecord, ...]
 ) -> dict[str, int]:
     """Authenticate handler cutoff against destruction, spend and handler receipts."""
+    from warhammer40k_core.engine.replacement_integrity import ability_creation_orders
+
+    abilities = ability_creation_orders(state, events, decisions)
     if not _replacements(state):
-        return {}
+        return abilities
     from warhammer40k_core.engine.replacement_integrity import (
         validated_primary_reserve_entry_occurrences,
     )
@@ -52,9 +55,9 @@ def replacement_orders(
         event_index_by_id={e.event_id: i for i, e in enumerate(events)},
     )
     result = {r.historical_unit_instance_id: r.event_order for r in rows if r.creates_unit}
-    if len(result) != len(rows):
+    if len(result) != len(rows) or result.keys() & abilities.keys():
         raise GameLifecycleError("Repeated objective-control replacement identity.")
-    return result
+    return result | abilities
 
 
 def _later(state: GameState, record: ObjectiveControlRecord, use: StratagemUseRecord) -> bool:
@@ -93,9 +96,13 @@ def boundary_roster(
     event_records: tuple[EventRecord, ...] | None = None,
 ) -> GameState:
     """Validate state-only lineage first, then require the exact lifecycle event cutoff."""
+    from warhammer40k_core.engine.replacement_integrity import ability_creation_ids
+
     uses = _replacements(state)
+    abilities = ability_creation_ids(state)
     if (
         not uses
+        and not abilities
         and not state.catalog_materialized_model_ids
         and not state.catalog_unit_predecessors
     ):
@@ -110,7 +117,11 @@ def boundary_roster(
         if len(matches) != 1:
             raise GameLifecycleError("Replacement positions lack an exact objective checkpoint.")
         checkpoint = matches[0]
-    paid = _paid_roster(state, record, checkpoint, uses, orders, boundary_index) if uses else state
+    paid = (
+        _paid_roster(state, record, checkpoint, uses, abilities, orders, boundary_index)
+        if uses or abilities
+        else state
+    )
     if not state.catalog_materialized_model_ids and not state.catalog_unit_predecessors:
         return paid
     return _catalog_roster(paid, checkpoint, event_records, boundary_index)
@@ -225,6 +236,7 @@ def _paid_roster(
     record: ObjectiveControlRecord,
     checkpoint: PrimaryMissionBoundaryCheckpoint,
     uses: tuple[StratagemUseRecord, ...],
+    abilities: frozenset[str],
     orders: dict[str, int] | None,
     boundary_index: int | None,
 ) -> GameState:
@@ -237,7 +249,7 @@ def _paid_roster(
         s.unit_instance_id for s in state.starting_strength_records if s.source_id in sources
     }
     if len(created) != len(uses) or (
-        orders is not None and (set(orders) != created or boundary_index is None)
+        orders is not None and (set(orders) != created | abilities or boundary_index is None)
     ):
         raise GameLifecycleError("Objective-control replacement lacks exact creation history.")
     units = {unit.unit_instance_id: unit for army in state.army_definitions for unit in army.units}
@@ -247,7 +259,18 @@ def _paid_roster(
         for unit in army.units
     }
     existing = set(units) - created
-    later: set[str] = set()
+    # Reserve states do not retain the active turn player. At state-only
+    # load require complete component and strength witnesses. At lifecycle
+    # load also require their exact position relative to the paid event.
+    present = {row.component_unit_instance_id for row in checkpoint.model_states}
+    later: set[str] = set(abilities - present)
+    for identifier in abilities:
+        if identifier not in units:
+            raise GameLifecycleError("Unknown reserve replacement component.")
+        if orders is not None and boundary_index is not None:
+            order = orders[identifier]
+            if order == boundary_index or (identifier in later) != (order > boundary_index):
+                raise GameLifecycleError("Objective-control ability replacement cutoff drifted.")
     for use in uses:
         source = use.target_binding.target_unit_instance_id
         if source is None or source not in existing or use.command_point_transaction_id is None:
@@ -295,7 +318,19 @@ def _paid_roster(
     # The live roster and checkpoint remain immutable. The OC resolver and
     # position checks require both the historical units and their points ledger.
     result = copy(state)
-    result.army_definitions = [
+    result.army_definitions = list(
+        without_future_replacements(tuple(state.army_definitions), later)
+    )
+    result.starting_strength_records = list(strengths)
+    return result
+
+
+def without_future_replacements(
+    armies: tuple[ArmyDefinition, ...], later: set[str]
+) -> tuple[ArmyDefinition, ...]:
+    if not later:
+        return armies
+    return tuple(
         replace(
             army,
             units=tuple(u for u in army.units if u.unit_instance_id not in later),
@@ -303,7 +338,5 @@ def _paid_roster(
                 p for p in army.unit_points if f"{army.army_id}:{p.unit_selection_id}" not in later
             ),
         )
-        for army in state.army_definitions
-    ]
-    result.starting_strength_records = list(strengths)
-    return result
+        for army in armies
+    )

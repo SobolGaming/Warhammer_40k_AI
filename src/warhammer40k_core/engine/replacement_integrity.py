@@ -12,6 +12,7 @@ from warhammer40k_core.engine.primary_reserve_entry_provider import (
     PrimaryReserveEntryLifecycleOccurrence,
 )
 from warhammer40k_core.engine.replacement_units import (
+    ReplacementProjection,
     projected_army_with_unit,
     replacement_component,
     replacement_reserve,
@@ -162,6 +163,26 @@ def validated_primary_reserve_entry_occurrences(
     return tuple(entry.occurrence for entry in _entries(state, event_records, decision_records))
 
 
+def ability_creation_ids(state: GameState) -> frozenset[str]:
+    from warhammer40k_core.engine.cult_ambush_reserve_entry_integrity import roster_creations
+
+    return roster_creations(state)
+
+
+def ability_creation_orders(
+    state: GameState, events: tuple[EventRecord, ...], decisions: tuple[DecisionRecord, ...]
+) -> dict[str, int]:
+    from warhammer40k_core.engine.cult_ambush_reserve_entry_integrity import (
+        authenticated_projections,
+    )
+
+    creations = authenticated_projections(state, events, decisions)
+    orders = {item.replacement_id: item.event_order for item in creations}
+    if len(orders) != len(creations) or frozenset(orders) != ability_creation_ids(state):
+        raise GameLifecycleError("Replacement ability creation history drifted.")
+    return orders
+
+
 def authenticated_replacement_armies(
     *,
     state: GameState,
@@ -171,37 +192,56 @@ def authenticated_replacement_armies(
     decision_records: tuple[DecisionRecord, ...],
 ) -> tuple[ArmyDefinition, ...]:
     entries = _entries(state, event_records, decision_records)
-    if not entries:
-        return armies
-    from warhammer40k_core.engine.faction_content.runtime import (
-        build_runtime_content_bundle_for_armies,
+    from warhammer40k_core.engine.cult_ambush_reserve_entry_integrity import (
+        authenticated_projections,
     )
 
-    indexes = build_runtime_content_bundle_for_armies(
-        config=config, armies=armies
-    ).stratagem_indexes_by_player_id
+    projections = list(authenticated_projections(state, event_records, decision_records))
+    if entries:
+        from warhammer40k_core.engine.faction_content.runtime import (
+            build_runtime_content_bundle_for_armies,
+        )
+
+        indexes = build_runtime_content_bundle_for_armies(
+            config=config, armies=armies
+        ).stratagem_indexes_by_player_id
+        for entry in entries:
+            use = entry.use
+            if (
+                use.player_id not in indexes
+                or entry.catalog_record not in indexes[use.player_id].all_records()
+            ):
+                raise GameLifecycleError("Inactive replacement source.")
+            projections.append(
+                ReplacementProjection(
+                    entry.occurrence.event_order,
+                    use.player_id,
+                    use.source_id,
+                    entry.original_id,
+                    use.stratagem_id,
+                    entry.occurrence.historical_unit_instance_id,
+                )
+            )
+    if not projections:
+        return armies
     existing = {u.unit_instance_id for a in armies for u in a.units}
     rebuilt = {a.player_id: a for a in armies}
-    for entry in entries:
-        use = entry.use
-        if (
-            use.player_id not in rebuilt
-            or entry.catalog_record not in indexes[use.player_id].all_records()
-        ):
-            raise GameLifecycleError("Inactive replacement source.")
-        army = rebuilt[use.player_id]
-        source = next((u for u in army.units if u.unit_instance_id == entry.original_id), None)
+    for creation in sorted(projections, key=lambda item: item.event_order):
+        if creation.player_id not in rebuilt:
+            raise GameLifecycleError("Inactive replacement owner.")
+        army = rebuilt[creation.player_id]
+        source = next((u for u in army.units if u.unit_instance_id == creation.original_id), None)
         if source is None:
             raise GameLifecycleError("Unknown replacement source.")
-        unit = replacement_component(source, existing, use.stratagem_id)
+        unit = replacement_component(source, existing, creation.identity_tag)
         strength = StartingStrengthRecord.from_unit(
-            player_id=use.player_id, unit=unit, source_id=use.source_id
+            player_id=creation.player_id, unit=unit, source_id=creation.source_id
         )
         if (
-            unit.unit_instance_id != entry.occurrence.historical_unit_instance_id
+            unit.unit_instance_id != creation.replacement_id
             or state.starting_strength_record_for_unit(unit.unit_instance_id) != strength
         ):
             raise GameLifecycleError("Replacement does not match its original profiles.")
         existing.add(unit.unit_instance_id)
-        rebuilt[use.player_id] = projected_army_with_unit(army, unit, entry.original_id)
+        rebuilt[creation.player_id] = projected_army_with_unit(army, unit, creation.original_id)
     return tuple(rebuilt[a.player_id] for a in armies)

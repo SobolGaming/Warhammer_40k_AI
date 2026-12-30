@@ -110,3 +110,8 @@ def validate(lifecycle: GameLifecycle) -> None:
     revival.validate_revival_history_origin(
         lifecycle=lifecycle, origin=lifecycle._off_battlefield_revival_history_origin
     )
+    from warhammer40k_core.engine.healing_completion_history import validate_completed_healing
+
+    validate_completed_healing(
+        lifecycle.decision_controller.event_log.records, lifecycle.decision_controller.records
+    )

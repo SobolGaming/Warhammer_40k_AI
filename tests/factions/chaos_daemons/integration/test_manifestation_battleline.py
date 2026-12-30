@@ -151,6 +151,8 @@ def test_manifestation_battleline_alternatives(seed: str, packets: int) -> None:
         assert [payload_object(v)["step_kind"] for v in steps] == (
             [kind] if kind == "finish" else [kind, "no_effect", "no_effect"]
         )
+        if kind == "heal_wound":
+            check_healing_links(branch.lifecycle)
         restored = resume(branch)
         after = restored.lifecycle.state
         assert after is not None
@@ -276,3 +278,26 @@ def one_packet(
     )
     assert prior.request is None
     assert prior.application is not None
+
+
+def check_healing_links(life: GameLifecycle) -> None:
+    from warhammer40k_core.engine.event_log import EventLog
+    from warhammer40k_core.engine.healing_completion_history import validate_completed_healing
+
+    records = life.decision_controller.records
+    rows = deepcopy(life.to_payload()["decisions"]["event_log"])
+    first = next(i for i, row in enumerate(rows) if row["event_type"] == "healing_step_resolved")
+    end = next(i for i, row in enumerate(rows) if row["event_type"] == "healing_resolved")
+    history = EventLog.from_payload(rows).records
+    validate_completed_healing(history[: first + 1], records)
+    with pytest.raises(GameLifecycleError, match="missing after terminal"):
+        validate_completed_healing(history[:end], records)
+    with pytest.raises(GameLifecycleError, match="lacks a current selection"):
+        validate_completed_healing(history + history[first : end + 1], records)
+    step = payload_object(payload_object(rows[first]["payload"])["step"])
+    completed = payload_object(payload_object(rows[end]["payload"])["effect"])["resolved_steps"]
+    assert isinstance(completed, list)
+    for entry in (step, payload_object(completed[0])):
+        entry.update(request_id=None, result_id=None)
+    with pytest.raises(GameLifecycleError, match="lost its selection"):
+        validate_completed_healing(EventLog.from_payload(rows).records, records)

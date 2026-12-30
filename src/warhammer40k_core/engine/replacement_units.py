@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
@@ -13,6 +13,16 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.reserves import ReserveState
     from warhammer40k_core.engine.roster_points import RosterUnitPointValue
     from warhammer40k_core.engine.stratagems_model import StratagemUseRecord
+
+
+@dataclass(frozen=True, slots=True)
+class ReplacementProjection:
+    event_order: int
+    player_id: str
+    source_id: str
+    original_id: str
+    identity_tag: str
+    replacement_id: str
 
 
 def replacement_unit_for_destroyed_unit(

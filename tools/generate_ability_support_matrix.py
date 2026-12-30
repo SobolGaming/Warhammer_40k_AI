@@ -5622,14 +5622,18 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Blue Horrors",
             datasheet_id="000002583",
-            source_basis="PDF pages 52-53; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis=(
+                "December App v1008, Blue Horrors, datasheet 000002583. "
+                "PDF pages 52-53; supersedes Wahapedia."
+            ),
+            ir_coverage="All consumed",
             supported_semantics=(
                 "Deep Strike, Infiltrators, The Shadow of Chaos, and Sullen Malevolence "
                 "Leadership modifier semantics are structured paths. "
                 f"{CHAOS_DAEMONS_SPLIT_SUPPORTED_SEMANTICS}."
+                " Exploding Horrors resolves sacrifice and mortal wounds."
             ),
-            semantics_needed=("Exploding Horrors self-destruction and mortal-wound routing."),
+            semantics_needed="None.",
             catalog_blockers="No known Split catalog blockers.",
         ),
         DatasheetGroupReviewRow(
@@ -5778,13 +5782,17 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="The Blue Scribes",
             datasheet_id="000001119",
-            source_basis="PDF pages 48-49; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis=(
+                "December App v1008, The Blue Scribes, datasheet 000001119. "
+                "PDF pages 48-49; supersedes Wahapedia."
+            ),
+            ir_coverage="All consumed",
             supported_semantics=(
                 "Deep Strike, Lone Operative, The Shadow of Chaos, and Psychic wound-roll "
                 "modifier semantics are structured paths."
+                " Sorcerous Barrages resolves variable mortal wounds."
             ),
-            semantics_needed="Sorcerous Barrages variable mortal-wound routing.",
+            semantics_needed="None.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
         DatasheetGroupReviewRow(
@@ -6004,16 +6012,17 @@ def _chaos_daemons_slaanesh_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
         DatasheetGroupReviewRow(
             datasheet="Contorted Epitome",
             datasheet_id="000001647",
-            source_basis="PDF pages 98-99; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            source_basis=(
+                "December App v1008, Contorted Epitome, datasheet 000001647. "
+                "PDF pages 98-99; supersedes Wahapedia."
+            ),
+            ir_coverage="All consumed",
             supported_semantics=(
                 "Deep Strike, Fights First, The Shadow of Chaos, and Swallow Energy Feel "
                 "No Pain semantics are structured paths."
+                " Horrible Fascination resolves disruption and backlash."
             ),
-            semantics_needed=(
-                "Horrible Fascination random shooting debuff/no-shoot outcome and possible "
-                "self mortal wounds."
-            ),
+            semantics_needed="None.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
         DatasheetGroupReviewRow(
@@ -6140,14 +6149,16 @@ def _chaos_daemons_slaanesh_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
             datasheet="Tormentbringer",
             datasheet_id="000004100",
             source_basis=(
+                "December App v1008, Tormentbringer, datasheet 000004100. "
                 "PDF pages 100-101; supersedes Wahapedia and older chariot row 000001141."
             ),
-            ir_coverage="Unsupported IR",
+            ir_coverage="All consumed",
             supported_semantics=(
                 "Deep Strike, The Shadow of Chaos, and Tormentbringer melee Sustained Hits "
                 "1 aura grant semantics are structured paths."
+                " Hysterical Frenzy allows eligible models to fight on death."
             ),
-            semantics_needed="Hysterical Frenzy fight-on-death trigger.",
+            semantics_needed="None.",
             catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
         DatasheetGroupReviewRow(
