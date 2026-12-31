@@ -219,6 +219,134 @@ GROUPS = (
 )
 
 
+def test_shadow_legion_retinues_stay_with_their_physical_formation() -> None:
+    from tests.deployment_submission_helpers import deployment_proposal_for_request
+    from tests.support.section02_consumers import payload_object
+    from tests.support.section11_fixtures import begin, choose
+    from warhammer40k_core.engine.deployment import (
+        DeploymentPlacementRequest,
+        DeploymentPlacementViolationCode,
+        resolve_deployment_placement,
+    )
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.reserves import ReserveUnitPointValue
+    from warhammer40k_core.geometry.pose import Pose
+
+    config = december_config()
+    pairs = (
+        ("dark-apostle", "legionaries"),
+        ("traitor-enforcer", "traitor-guardsmen-squad"),
+        ("dark-commune", "cultist-mob"),
+    )
+    own = _request(config, tuple(slug for pair in pairs for slug in pair), attachments=pairs)
+    quote = calculate_mfm_army_points(catalog=config.army_catalog, request=own)
+    assert quote.matches_roster_points(own)
+    assert quote.total_points == 820
+    opponent = config.army_muster_requests[0]
+    costs = tuple(
+        ReserveUnitPointValue("cav:" + p.unit_selection_id, p.points, p.source_id)
+        for p in own.unit_points
+    )
+    session = LocalGameSession()
+    session.start(replace(config, army_muster_requests=(opponent, own), reserve_unit_points=costs))
+    for i in range(2):
+        assert begin(session).decision_type == "select_secondary_missions"
+        choose(session, "fixed:assassination:bring_it_down", result_id=f"fixed-{i}")
+    choose(session, "complete_reserve_declarations", result_id="finish-a")
+    state = session.lifecycle.state
+    assert state is not None
+    army = state.army_definition_for_player(own.player_id)
+    assert army is not None
+    army.roster_legality_report.assert_legal()
+    prefix = "declare_strategic_reserves:"
+    reserved = set[str]()
+    for (leader, guard), price, count in zip(pairs[:2], (155, 135), (8, 20), strict=True):
+        request = begin(session)
+        assert request.actor_id == own.player_id
+        group = "attached-unit:cav:" + guard
+        for slug in (leader, guard):
+            uid = "cav:" + slug
+            assert prefix + uid not in {o.option_id for o in request.options}
+            reserved.update(army.source_unit_by_id(uid).own_model_ids())
+        offer = payload_object(request.option_by_id(prefix + group).payload)
+        assert offer["unit_points"] == price
+        choose(session, prefix + group, result_id="reserve-" + guard)
+        route = state.reserve_state_for_unit(group)
+        assert route is not None
+        assert route.points_contribution == price
+        assert len(reserved) == count
+        assert set(state.unarrived_reserve_model_ids()) == reserved
+    choose(session, "complete_reserve_declarations", result_id="finish-b")
+    session = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
+    deploy = begin(session)
+    assert {o.option_id for o in deploy.options} == {
+        "deploy:cav:belakor",
+        "deploy:attached-unit:cav:cultist-mob",
+    }
+    request = choose(session, "deploy:attached-unit:cav:cultist-mob", result_id="deploy-commune")
+    ctx = DeploymentPlacementRequest.from_decision_request_payload(request.payload)
+    state = session.lifecycle.state
+    assert state is not None
+    commune = army.source_unit_by_id("cav:dark-commune")
+    mob = army.source_unit_by_id("cav:cultist-mob")
+    assert len(commune.own_models) == 5
+    assert len(mob.own_models) == 10
+    models = set(commune.own_model_ids() + mob.own_model_ids())
+    assert set(ctx.model_instance_ids) == models
+    (witch,) = (m for m in commune.own_models if "PSYKER" in m.keywords)
+    assert "CHARACTER" not in witch.keywords
+    proposal = deployment_proposal_for_request(
+        session.lifecycle,
+        request=request,
+        pose_factory=lambda i, a, m: Pose.at(2 + 1.6 * (i % 5), 1.5 + 1.6 * (i // 5)),
+    )
+    partial = replace(
+        proposal,
+        model_placements=tuple(
+            p for p in proposal.model_placements if p.model_instance_id != witch.model_instance_id
+        ),
+    )
+    result = resolve_deployment_placement(
+        state=state, ruleset_descriptor=config.ruleset_descriptor, request=ctx, proposal=partial
+    )
+    assert {v.violation_code for v in result.violations} == {
+        DeploymentPlacementViolationCode.MODEL_SET_DRIFT
+    }, result.violations
+    before = session.to_persistence_payload()
+    status = session.submit_parameterized_payload(
+        request_id=request.request_id,
+        result_id="missing-witch",
+        payload=validate_json_value(partial.to_payload()),
+    )
+    assert status.status_kind == LifecycleStatusKind.INVALID
+    assert session.to_persistence_payload() == before
+    status = session.submit_parameterized_payload(
+        request_id=request.request_id,
+        result_id="complete-commune",
+        payload=validate_json_value(proposal.to_payload()),
+    )
+    assert status.status_kind not in {
+        LifecycleStatusKind.INVALID,
+        LifecycleStatusKind.UNSUPPORTED,
+    }, status
+    checkpoint = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(checkpoint)
+    after = restored.lifecycle.state
+    assert after is not None
+    board = after.battlefield_state
+    assert board is not None
+    assert set(board.placed_model_ids()) == models
+    assert set(after.unarrived_reserve_model_ids()) == reserved
+    assert after.army_definition_for_player(own.player_id) == army
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="allied-retinues")
+    ).run()
+    assert replay.reproduced_exactly, replay.diagnostics
+    assert replay.reproduced_decision_count == 8
+    assert isinstance(checkpoint, dict)
+    assert replay.final_event_log_hash == checkpoint["event_log_hash"]
+
+
 def test_shadow_legion_admits_named_and_damned_assemblies() -> None:
     config = december_config()
     assert {s for slugs, _ in GROUPS for s in slugs} == set(COSTS)
