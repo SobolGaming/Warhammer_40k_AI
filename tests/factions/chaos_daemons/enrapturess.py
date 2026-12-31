@@ -136,3 +136,8 @@ def death_hex_config() -> GameConfig:
         ),
     )
     return _muster("c3", (caster,), (sorcerer, harp))
+
+
+# Shared December roster helpers for other Daemon activation tests.
+muster_daemon_duel = _muster
+daemon_unit = _unit

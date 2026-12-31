@@ -5,9 +5,11 @@ from __future__ import annotations
 import json
 import os
 import platform
+import subprocess
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import cast
 
 import pytest
 
@@ -18,8 +20,124 @@ _reports: list[dict[str, str | float]] = []
 _progress_path: Path | None = None
 
 
+_diagnostics: Path | None = None
+_pending: dict[str, tuple[subprocess.Popen[bytes], bool]] = {}
+
+
+def _host_oom_kills() -> int | None:
+    try:
+        with Path("/proc/vmstat").open() as stream:
+            for line in stream:
+                key, _, count = line.partition(" ")
+                if key == "oom_kill":
+                    return int(count)
+    except (OSError, ValueError) as _error:
+        return None
+    return None
+
+
+def _memory_snapshot(
+    membership: Path = Path("/proc/self/cgroup"), root: Path = Path("/sys/fs/cgroup")
+) -> dict[str, str | None]:
+    """Shared cgroup v2 counters. Deltas alone cannot identify an OOM victim."""
+    fields = ("memory.current", "memory.peak", "memory.max", "memory.events")
+    snapshot: dict[str, str | None] = dict.fromkeys(fields)
+    try:
+        groups = membership.read_text().splitlines()
+    except (OSError, UnicodeError) as _error:
+        return snapshot
+    for group in groups:
+        if not group.startswith("0::/"):
+            continue
+        relative = Path(group[4:])
+        if relative.is_absolute() or ".." in relative.parts:
+            return snapshot
+        for field in fields:
+            try:
+                snapshot[field] = (root / relative / field).read_text().strip()
+            except (OSError, UnicodeError) as _error:
+                snapshot[field] = None
+    return snapshot
+
+
+def _observe(
+    event: str,
+    worker: str | None = None,
+    process: subprocess.Popen[bytes] | None = None,
+    error: bool = False,
+) -> None:
+    if _diagnostics is None:
+        return
+    try:
+        code = process.poll() if process is not None else None
+        if worker is not None and process is not None and code is None:
+            _pending[worker] = (process, error)
+        record = {
+            "event": event,
+            "worker": worker,
+            "pid": process.pid if process is not None else None,
+            "error": error,
+            "returncode": code,
+            "signal": -code if os.name == "posix" and code is not None and code < 0 else None,
+            "monotonic_seconds": time.perf_counter(),
+            "github_run_id": os.getenv("GITHUB_RUN_ID"),
+            "github_run_attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
+            "github_sha": os.getenv("GITHUB_SHA"),
+            "cgroup": _memory_snapshot(),
+            "host_oom_kills": _host_oom_kills(),
+        }
+        _diagnostics.mkdir(parents=True, exist_ok=True)
+        with (_diagnostics / "controller.jsonl").open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(record) + "\n")
+    except OSError:
+        return  # Auxiliary diagnostics must never replace the original outcome.
+
+
+@pytest.hookimpl(optionalhook=True)
+def pytest_testnodedown(node: object, error: object | None) -> None:
+    if _diagnostics is None:
+        return
+    gateway = getattr(node, "gateway", None)
+    process = getattr(getattr(gateway, "_io", None), "popen", None)
+    # Only local popen gateways expose the worker status (not an SSH wrapper).
+    local = getattr(getattr(gateway, "spec", None), "popen", False)
+    _observe(
+        "down",
+        getattr(gateway, "id", None),
+        cast(subprocess.Popen[bytes], process)
+        if local and isinstance(process, subprocess.Popen)
+        else None,
+        error is not None,
+    )
+
+
+def pytest_unconfigure(config: pytest.Config) -> None:
+    global _diagnostics
+    # Channel EOF may precede process exit. Never block or infer a status.
+    for worker, (process, error) in tuple(_pending.items()):
+        _observe("final_poll", worker, process, error)
+    _pending.clear()
+    _diagnostics = None
+
+
+def _isolate_fault_stream(config: pytest.Config, directory: Path, worker: str) -> None:
+    # Pinned pytest uses this private duplicate for fatal and timeout dumps.
+    # Leave stderr, the timeout policy and descriptor lifetime under pytest control.
+    try:
+        from _pytest.faulthandler import fault_handler_stderr_fd_key
+
+        fd = config.stash.get(fault_handler_stderr_fd_key, None)
+        if fd is None or fd <= 2:
+            return
+        directory.mkdir(parents=True, exist_ok=True)
+        with (directory / f"{worker}.fault.log").open("ab") as stream:
+            os.dup2(stream.fileno(), fd, inheritable=False)
+    except (ImportError, OSError) as _error:
+        return  # Keep pytest's original destination when unavailable.
+
+
 def pytest_sessionstart(session: pytest.Session) -> None:
-    global _started, _progress_path
+    global _started, _progress_path, _diagnostics
     _started = time.perf_counter()
     _reports.clear()
     _progress_path = None
@@ -29,9 +147,13 @@ def pytest_sessionstart(session: pytest.Session) -> None:
     if progress != "1" or not os.environ.get("TEST_TIMING_DIR"):
         raise pytest.UsageError("TEST_TIMING_PROGRESS requires value 1 and TEST_TIMING_DIR.")
     worker = os.environ.get("PYTEST_XDIST_WORKER")
-    if worker is None:
-        return  # Controller receives forwarded reports; only workers journal execution.
     directory = Path(os.environ["TEST_TIMING_DIR"])
+    if worker is None:
+        if getattr(session.config.option, "numprocesses", None):
+            _diagnostics = directory / "diagnostics"
+            _observe("start")
+        return
+    _isolate_fault_stream(session.config, directory / "diagnostics", worker)
     directory.mkdir(parents=True, exist_ok=True)
     _progress_path = directory / f"{worker}.progress.jsonl"
     _append_progress(
