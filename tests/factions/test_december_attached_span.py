@@ -11,14 +11,23 @@ from tests.factions.emperors_children.december_muster import muster_config
 from tests.factions.world_eaters.vehicle_zerkers import config_for_vehicles
 from tests.support.section11_fixtures import begin, choose
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.engine.attached_unit_reconciliation import (
+    validate_attached_rules_unit_identity_after_destruction,
+)
+from warhammer40k_core.engine.damage_allocation import (
+    AttackAllocationConstraint,
+    DamageKind,
+    allocation_context_for_unit,
+    apply_damage_to_model,
+)
 from warhammer40k_core.engine.deployment import (
     DeploymentPlacementRequest,
     DeploymentPlacementViolationCode,
     resolve_deployment_placement,
 )
 from warhammer40k_core.engine.event_log import JsonValue
-from warhammer40k_core.engine.game_state import GameConfig
-from warhammer40k_core.engine.phase import LifecycleStatusKind
+from warhammer40k_core.engine.game_state import GameConfig, GameState
+from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayArtifactPayload, ReplayRunner
 from warhammer40k_core.geometry.pose import Pose
 
@@ -141,3 +150,51 @@ def test_attached_span_rejects_only_the_overextended_endpoints(
     assert replay.reproduced_exactly
     assert replay.reproduced_decision_count == 6
     assert replay.final_event_log_hash == checkpoint["event_log_hash"]
+
+    # Exercise damage on a detached copy of the deployment checkpoint. The
+    # six-decision replay above contains only native deployment decisions.
+    _check_bodyguard_loss(restored, root, lead, tuple(ids))
+
+
+def _check_bodyguard_loss(state: GameState, root: str, lead: str, guards: tuple[str, ...]) -> None:
+    state = GameState.from_payload(state.to_payload())
+    before = state.to_payload()
+    with pytest.raises(GameLifecycleError, match="allocation selection is not legal"):
+        allocation_context_for_unit(
+            state=state,
+            target_unit_instance_id=root,
+            attacker_constraint=AttackAllocationConstraint(attacker_selected_model_id=lead),
+        ).legal_model_ids()
+    assert state.to_payload() == before
+    for index, mid in enumerate(guards):
+        context = allocation_context_for_unit(state=state, target_unit_instance_id=root)
+        assert set(context.legal_model_ids()) == set(guards[index:])
+        hit = apply_damage_to_model(
+            state=state,
+            target_unit_instance_id=root,
+            model_instance_id=mid,
+            damage=1,
+            damage_kind=DamageKind.NORMAL,
+        )
+        if not hit.destroyed:
+            assert allocation_context_for_unit(
+                state=state, target_unit_instance_id=root
+            ).legal_model_ids() == (mid,)
+            apply_damage_to_model(
+                state=state,
+                target_unit_instance_id=root,
+                model_instance_id=mid,
+                damage=hit.final_wounds_remaining,
+                damage_kind=DamageKind.NORMAL,
+            )
+    restored = GameState.from_payload(state.to_payload())
+    validate_attached_rules_unit_identity_after_destruction(
+        state=restored, rules_unit_instance_id=root
+    )
+    assert restored.starting_strength_record_for_unit(root).starting_model_count == len(guards) + 1
+    assert allocation_context_for_unit(
+        state=restored, target_unit_instance_id=root
+    ).legal_model_ids() == (lead,)
+    board = restored.battlefield_state
+    assert board is not None
+    assert set(board.placed_model_ids()) == {lead}

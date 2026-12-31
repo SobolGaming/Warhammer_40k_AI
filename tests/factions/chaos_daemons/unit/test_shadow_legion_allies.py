@@ -379,6 +379,44 @@ def test_shadow_legion_admits_named_and_damned_assemblies() -> None:
                     assert ("PSYKER" in body.keyword_assignment.keywords) == (role == "mindwitch")
 
 
+def test_shadow_legion_registered_bodyguards_follow_matched_play_allowances() -> None:
+    config = december_config()
+    ledger = mfm.roster_prices("chaos-space-marines").faction_by_id("chaos-space-marines")
+    # Exercise the intersection with purchased stock. The printed lists also
+    # cover units that the allied catalog cannot yet muster.
+    guards = (
+        "accursed-cultists",
+        "chosen",
+        "cultist-mob",
+        "legionaries",
+        "possessed",
+        "havocs",
+        "raptors",
+    )
+    for leader in ("chaos-lord", "dark-apostle", "master-of-possession", "sorcerer"):
+        allowance = ledger.unit_by_id(leader).leader_allowance
+        assert allowance is not None
+        allowed = set(mfm.matched_play_bodyguard_ids(allowance))
+        selection = _selection(config, leader).selection
+        sheet = config.army_catalog.datasheet_by_id(selection.datasheet_id)
+        (grant,) = sheet.attachment_eligibilities
+        assert all(allowance.source_id in target.source_ids for target in grant.targets)
+        for guard in guards:
+            request = _request(config, (leader, guard), attachments=((leader, guard),))
+            if guard not in allowed:
+                separate = replace(request, attachment_declarations=())
+                assert _muster(config, separate).roster_legality_report.is_legal
+                with pytest.raises(ArmyMusteringError, match="bodyguard datasheet is not allowed"):
+                    _muster(config, request)
+                continue
+            army = _muster(config, request)
+            assert army.roster_legality_report.is_legal
+            (formation,) = army.attached_units
+            assert formation.leader_unit_instance_ids == ("cav:" + leader,)
+            assert formation.bodyguard_unit_instance_id == "cav:" + guard
+            assert ArmyDefinition.from_payload(army.to_payload()) == army
+
+
 def test_shadow_legion_stock_guardrails() -> None:
     config = december_config()
     catalog = config.army_catalog
