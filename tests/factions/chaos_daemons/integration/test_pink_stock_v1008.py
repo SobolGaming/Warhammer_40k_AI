@@ -1122,3 +1122,121 @@ def test_handoff_requires_exact_prior_model_and_casualty_evidence() -> None:
         verify(tuple(changed if e == handoff else e for e in events))
     with pytest.raises(GameLifecycleError, match="replacement"):
         verify((*events, replace(handoff, event_id="event-reused")))
+
+
+@pytest.mark.parametrize("contact", [True, False], ids=["leader-engaged", "clear"])
+def test_pink_pistol_through_attached_leader(contact: bool) -> None:
+    from tests.factions.chaos_daemons.december_formation import (
+        formation_model_scene,
+        formation_session,
+    )
+    from tests.factions.chaos_daemons.enrapturess import assert_replay, resume
+    from tests.factions.chaos_daemons.horror_leaders import CASTER, horror_roster
+    from tests.support.section02_consumers import payload_object
+    from tests.support.section04_fixtures import weapon_rows
+    from tests.support.section10_fixtures import accepted_pools, submit
+    from tests.support.section11_fixtures import events
+    from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+    from warhammer40k_core.engine.rules_unit_geometry import (
+        placed_alive_geometry_models_for_rules_unit as placed,
+    )
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+    from warhammer40k_core.geometry.pose import Pose
+
+    (page,) = sources.source_audit("december-v1008-daemons-pink-horrors-2026-12-16").observations
+    assert page.capture_sha256 == "00ff646e79b2170d43c73d04b57c27ab4b84ec4b28e4bfa7e570b52ebf156ebe"
+    assert (
+        'Coruscating pink flames (Coruscating Pink Flames)\nPSYCHIC\nPISTOL\n18"\n2\n3+\n4\n-1\n1\n'
+        in page.operative_text
+    )
+    (caster,) = (
+        o
+        for o in sources.source_audit(sources.BOUNDED_ID).observations
+        if o.source_id.endswith(":changecaster")
+    )
+    assert (
+        caster.capture_sha256 == "b8f51a615f7a697844bfa44065d8caaf001d1a958fc4f5ca25222fba88f6d62c"
+    )
+    assert (
+        "While this model is leading a unit, ranged weapons equipped by models "
+        "in that unit have the [SUSTAINED HITS 1] ability." in caster.operative_text
+    )
+    cfg = horror_roster(CASTER, SHEET, attached=True)
+    assert cfg.army_catalog is not None
+    (gear,) = (g for g in cfg.army_catalog.wargear if g.wargear_id == FLAMES)
+    (printed,) = gear.weapon_profiles
+    assert {k.value for k in printed.keywords} == {"Pistol", "Psychic"}
+    life, units = formation_model_scene(
+        config=cfg,
+        poses={
+            "leader": (Pose.at(26.9, 55.7),),
+            "guard": tuple(Pose.at(29 + i * 1.4, y) for y in (55, 56.4) for i in range(5)),
+            "belakor": (Pose.at(22.9 if contact else 20.5, 55.7),),
+        },
+        battle_phase=BattlePhase.SHOOTING,
+        turn_player_id="player-a",
+    )
+    state = life.state
+    assert state is not None
+    group = rules_unit_view_by_id(state=state, unit_instance_id=units["guard"].unit_instance_id)
+    assert group.is_attached_rules_unit
+    uid = group.unit_instance_id
+    enemy = units["belakor"].unit_instance_id
+    (leader,) = units["leader"].own_model_ids()
+    guards = units["guard"].own_model_ids()
+    (target,) = placed(state=state, unit_instance_id=enemy)
+    distances = {m.model_id: m.range_to(target) for m in placed(state=state, unit_instance_id=uid)}
+    assert set(distances) == set(guards) | {leader}
+    assert {
+        mid
+        for mid, d in distances.items()
+        if d <= cfg.ruleset_descriptor.engagement_policy.horizontal_inches
+    } == ({leader} if contact else set())
+    s = formation_session(life)
+    assert begin(s).decision_type == "select_shooting_unit"
+    modes = choose(s, uid, result_id="formation")
+    kind = "close_quarters" if contact else "normal"
+    assert [o.option_id for o in modes.options] == [kind]
+    rows = weapon_rows(choose(s, kind, result_id="mode"))
+    flames = [w for w in rows if w["weapon_profile_id"] == FLAMES + ":standard"]
+    assert len(flames) == 10
+    assert {str(r["model_instance_id"]) for r in flames} == set(guards)
+    other = [r for r in rows if r not in flames]
+    assert {str(r["model_instance_id"]) for r in other} == (set() if contact else {leader})
+    assert {str(r["weapon_profile_id"]) for r in other} == (
+        set() if contact else {CASTER + ":arcane-fireball:1", CASTER + ":arcane-fireball:2"}
+    )
+    (row,) = [w for w in flames if w["model_instance_id"] == guards[0]]
+    s = resume(s)
+    before = s.to_persistence_payload()
+    invalid = submit(
+        s, [row], [enemy], "normal" if contact else "close_quarters", result_id="wrong-mode"
+    )
+    assert invalid.status_kind is LifecycleStatusKind.INVALID
+    assert before == s.to_persistence_payload()
+    result = submit(s, [row], [enemy], kind, result_id="pink")
+    assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, result.message
+    (pool,) = accepted_pools(s)
+    assert pool["attacker_model_instance_id"] == guards[0]
+    assert pool["target_unit_instance_id"] == enemy
+    assert pool["shooting_type"] == kind
+    assert pool["attacks"] == 2
+    keywords = payload_object(pool["weapon_profile"])["keywords"]
+    assert isinstance(keywords, list)
+    assert {str(k) for k in keywords} == {"Pistol", "Psychic", "Sustained Hits"}
+    for i in range(6):
+        if events(s, "attack_sequence_completed"):
+            break
+        q = begin(s)
+        assert q.decision_type == "select_psychic_attack_modifier_ignores", q.decision_type
+        choose(s, "keep-all-modifiers", result_id=f"retain-{i}")
+    assert len(events(s, "attack_sequence_completed")) == 1
+    hits = [
+        payload_object(e["payload"])
+        for e in events(s, "attack_sequence_step")
+        if e["step"] == "hit"
+    ]
+    assert len(hits) == 2
+    assert all(h["is_psychic_attack"] for h in hits)
+    assert all(h["weapon_profile_id"] == FLAMES + ":standard" for h in hits)
+    assert_replay(resume(s))
