@@ -12,8 +12,13 @@ from tests.factions.world_eaters.cult_of_blood_battle_smoke import (
     assert_exact_replay,
     config_for_cult,
 )
-from tests.movement_submission_helpers import straight_line_witness_for_unit
+from tests.movement_submission_helpers import (
+    straight_line_witness_for_unit,
+    submit_default_movement_proposal_if_pending,
+)
 from tests.psychic_modifier_helpers import pending_request, submit_fixture_request
+from tests.support.section02_consumers import payload_object, payload_text
+from tests.support.section04_fixtures import declare_shooting, weapon_rows
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.detachment import StratagemDefinition as Card
@@ -32,6 +37,7 @@ from warhammer40k_core.engine.command_battle_shock_runtime_authority import (
     validate_historical_command_candidate_inventory,
 )
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
+from warhammer40k_core.engine.effects import EffectExpiration
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.cult_of_blood import (  # noqa: E501
     rule,
@@ -77,6 +83,7 @@ from warhammer40k_core.engine.primary_mission_boundary_physical_authority import
 from warhammer40k_core.engine.primary_reserve_entry_lifecycle_integrity import (
     validate_primary_reserve_entry_lifecycle_integrity,
 )
+from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.reserves import ReserveKind, ReserveStatus
 from warhammer40k_core.geometry.pathing import PathWitness
 from warhammer40k_core.geometry.pose import Pose
@@ -145,10 +152,10 @@ def _config(target: str) -> GameConfig:
     )
 
 
-def _melee_payload(request: DecisionRequest, target: str) -> JsonValue:
+def _melee_payload(request: DecisionRequest, target: str, *, strike: bool = False) -> JsonValue:
     m = MeleeDeclarationProposalRequest.from_decision_request(request)
     assert m.unit_instance_id == KILLER
-    profile = "strike" if target == IDOL else "sweep"
+    profile = "strike" if target == IDOL or strike else "sweep"
     (weapon,) = (
         w
         for w in m.available_weapons
@@ -177,19 +184,35 @@ def _melee_payload(request: DecisionRequest, target: str) -> JsonValue:
     )
 
 
-def _destruction_window(session: LocalGameSession, target: str) -> DecisionRequest:
+def _combat_window(
+    session: LocalGameSession, target: str, *, follow: bool = False
+) -> DecisionRequest:
     def deployment(i: int, player: str, model: str) -> Pose:
         if player == "player-b":
             return Pose.at(38.05, 58)
         if target == IDOL:
             if ":jakhals:" in model:
+                if follow:
+                    return Pose.at(8.7 - 1.45 * (i % 5), 58 - 1.4 * (i // 5))
                 return Pose.at(1.25 + 1.5 * (i % 2), 1.4 + 1.5 * (i // 2))
             return Pose.at(12, 58)
         if ":jakhals:" in model:
             return Pose.at(13.1 - 1.45 * (i % 5), 58 - 1.4 * (i // 5))
         return Pose.at(2, 2)
 
-    session.start(_config(target))
+    counter = follow and target == JAKHALS
+    cfg = _config(target)
+    if follow:
+        from warhammer40k_core.engine.army_points import calculate_mfm_army_points
+
+        for req, points in zip(
+            cfg.army_muster_requests, (180 if counter else 415, 350), strict=True
+        ):
+            assert req.roster_legality_required
+            bill = calculate_mfm_army_points(catalog=cfg.army_catalog, request=req)
+            assert bill.total_points == points
+            assert bill.matches_roster_points(req)
+    session.start(cfg)
     state = session.lifecycle.state
     assert state is not None
     choices = ContinuationChoices()
@@ -200,7 +223,8 @@ def _destruction_window(session: LocalGameSession, target: str) -> DecisionReque
         family = request.decision_type
         ids = [o.option_id for o in request.options]
         assert state.battle_round <= 1
-        assert not state.stratagem_use_records
+        if not counter:
+            assert not state.stratagem_use_records
         payload: JsonValue = None
         option = ""
         if family == "submit_deployment_placement":
@@ -216,10 +240,14 @@ def _destruction_window(session: LocalGameSession, target: str) -> DecisionReque
         elif isinstance(request.payload, dict) and request.payload.get("hook_id") == rule.HOOK:
             option = f"{rule.HOOK}:decline"
         elif family == "select_movement_unit":
-            option = ids[0]
+            option = IDOL if follow and IDOL in ids else ids[0]
             mover = option
         elif family == "select_movement_action":
-            option = "normal_move" if mover in (KILLER, target) else "remain_stationary"
+            option = (
+                "normal_move"
+                if mover in (KILLER, target) or (follow and mover == JAKHALS)
+                else "remain_stationary"
+            )
         elif (
             family == "submit_movement_proposal"
             and state.current_battle_phase == BattlePhase.MOVEMENT
@@ -227,7 +255,9 @@ def _destruction_window(session: LocalGameSession, target: str) -> DecisionReque
             move = MovementProposalRequest.from_decision_request_payload(request.payload)
             assert move.unit_instance_id == mover
             path = straight_line_witness_for_unit(
-                session.lifecycle, unit_instance_id=mover, dx=7.0 if mover == target else -12.9
+                session.lifecycle,
+                unit_instance_id=mover,
+                dx=7.0 if mover == target else 5.75 if mover == JAKHALS else -12.9,
             )
             payload = validate_json_value(
                 MovementProposalPayload(
@@ -266,8 +296,19 @@ def _destruction_window(session: LocalGameSession, target: str) -> DecisionReque
                 assert declared
                 return request
             option = "decline_stratagem_window"
+            if counter and any(cult.FAIL.stratagem_id in key for key in ids):
+                _reject_cult_choice(
+                    session, request, f"use-stratagem:{cult.FAIL.stratagem_id}:target:{KILLER}"
+                )
+                option = f"use-stratagem:{cult.FAIL.stratagem_id}:target:{JAKHALS}"
+        elif counter and family == "select_damage_allocation_model":
+            # Keep the front rank engaged so survivors can fight back.
+            option = ids[-1]
+        elif counter and family == "select_dice_reroll" and request.actor_id == "player-a":
+            assert declared
+            return request
         elif family == "submit_melee_declaration" and request.actor_id == "player-b":
-            payload = _melee_payload(request, target)
+            payload = _melee_payload(request, target, strike=counter)
             declared = True
         elif family == "select_dice_reroll" and request.actor_id == "player-b" and target == IDOL:
             option = ids[-1]
@@ -293,7 +334,7 @@ def _destruction_window(session: LocalGameSession, target: str) -> DecisionReque
 )
 def test_paid_destruction_window(target: str, card: Card) -> None:
     session = LocalGameSession()
-    request = _destruction_window(session, target)
+    request = _combat_window(session, target)
     state = session.lifecycle.state
     assert state is not None
     assert state.current_battle_phase is BattlePhase.FIGHT
@@ -656,3 +697,206 @@ def _assert_arrival_history(session: LocalGameSession, unit_id: str) -> None:
     missing = replace(arrival, payload={**arrival.payload, "transition_batch": None})
     with pytest.raises(GameLifecycleError, match="drifted from restored state"):
         physical(first, (*events[:arrived], missing, *events[arrived + 1 :]))
+
+
+def _check_cult_hit(request: DecisionRequest, card: Card, mandatory: bool) -> str:
+    data = payload_object(request.payload)
+    permission = payload_object(data["permission"])
+    context = payload_object(data["attack_context"])
+    assert request.actor_id == "player-a"
+    assert permission["source_id"] == card.source_id
+    assert permission["owning_player_id"] == request.actor_id
+    assert permission["timing_window"] == data["roll_type"] == "attack_sequence.hit"
+    assert context["unit_instance_id"] == JAKHALS
+    if card == cult.VENGEANCE:
+        assert payload_object(context["source_payload"])["killer_unit_instance_id"] == KILLER
+        assert context["weapon_profile_id"] == "000002628:autopistol:standard"
+        assert context["phase"] == "shooting"
+    else:
+        assert context["phase"] == "fight"
+    assert permission.get("mandatory", False) is mandatory
+    assert [o.option_id for o in request.options] == (
+        ["reroll:0"] if mandatory else ["decline", "reroll:0"]
+    )
+    if mandatory:
+        assert data["current_values"] == [1]
+    return payload_text(data["roll_id"])
+
+
+def _reject_cult_choice(game: LocalGameSession, request: DecisionRequest, option: str) -> None:
+    before = game.lifecycle.to_payload()
+    with pytest.raises(DecisionError, match="finite action space"):
+        game.submit_option(
+            request_id=request.request_id, result_id="wrong-cult-choice", option_id=option
+        )
+    assert game.lifecycle.to_payload() == before
+
+
+def _replay_cult_route(game: LocalGameSession, label: str) -> None:
+    saved = payload_object(game.to_persistence_payload())
+    assert LocalGameSession.from_persistence_payload(saved).to_persistence_payload() == saved
+    replay = ReplayRunner.from_payload(game.replay_artifact(artifact_id=label)).run()
+    assert replay.reproduced_exactly, replay.diagnostics
+    assert replay.final_event_log_hash == saved["event_log_hash"]
+    print(label, replay.reproduced_decision_count, replay.final_event_log_hash, flush=True)
+
+
+def test_jakhals_shoot_the_killer_in_the_next_round() -> None:
+    (page,) = prices.cult_audit().observations
+    assert page.capture_sha256 == "00f628d03eb7581ab045cbfff94123bc6b1522ef833ec54e5933fb0201c522e3"
+    rule_text = page.operative_text.split("BLOODY VENGEANCE")[1].split("DRAWN TO THE SLAUGHTER")[0]
+    assert "Until the end of the battle" in rule_text
+    assert "the enemy unit that just destroyed your unit, you can re-roll the Hit roll" in rule_text
+    game = LocalGameSession()
+    request = _combat_window(game, IDOL, follow=True)
+    assert request.actor_id == "player-a"
+    assert request.decision_type == "use_stratagem"
+    _reject_cult_choice(
+        game, request, f"use-stratagem:{cult.VENGEANCE.stratagem_id}:target:{JAKHALS}"
+    )
+    status = game.submit_option(
+        request_id=request.request_id,
+        result_id="avenge-0",
+        option_id=f"use-stratagem:{cult.VENGEANCE.stratagem_id}:target:{IDOL}",
+    )
+    assert status.status_kind != LifecycleStatusKind.INVALID
+    choices = ContinuationChoices()
+    for i in range(1, 35):
+        status = game.advance_until_decision_or_terminal()
+        r = status.decision_request
+        assert r is not None
+        f = r.decision_type
+        state = game.lifecycle.state
+        assert state is not None
+        (use,) = state.stratagem_use_records
+        assert use.command_point_cost == 1
+        assert use.command_point_transaction_id
+        assert use.targeted_unit_instance_ids == (IDOL,)
+        (effect,) = (
+            e for e in state.persisting_effects if e.source_rule_id == cult.VENGEANCE.source_id
+        )
+        assert effect.expiration == EffectExpiration.end_of_battle()
+        rid = f"avenge-{i}"
+        if f == "select_dice_reroll":
+            assert state.battle_round == 2
+            _avenge_choices(game, r)
+            return
+        if f == "submit_movement_proposal" and state.current_battle_phase == BattlePhase.MOVEMENT:
+            result = submit_default_movement_proposal_if_pending(
+                game.lifecycle, status, result_id=rid, dx=3.5, dy=0.0
+            )
+            assert result.status_kind != LifecycleStatusKind.INVALID
+            continue
+        if f == "submit_shooting_declaration":
+            rows = weapon_rows(r)
+            assert rows
+            assert all(row["weapon_profile_id"] == "000002628:autopistol:standard" for row in rows)
+            declare_shooting(game, r, rows, [KILLER] * len(rows))
+            continue
+        if f == "use_stratagem":
+            option = "decline_stratagem_window"
+        elif f == "resolve_sequencing_order":
+            option = r.options[0].option_id
+        elif isinstance(r.payload, dict) and r.payload.get("hook_id") == rule.HOOK:
+            option = f"{rule.HOOK}:decline"
+        elif f == "select_movement_action":
+            option = "normal_move"
+        elif f == "select_shooting_unit":
+            option = JAKHALS
+        elif f == "select_shooting_type":
+            option = "normal"
+        elif f.startswith("submit_") or state.current_battle_phase == BattlePhase.FIGHT:
+            submit_fixture_request(game, r)
+            continue
+        else:
+            option = choices.choose_option(request=r)
+        result = game.submit_option(request_id=r.request_id, result_id=rid, option_id=option)
+        assert result.status_kind != LifecycleStatusKind.INVALID
+    pytest.fail("No Bloody Vengeance Hit choice after destruction.")
+
+
+def _avenge_choices(game: LocalGameSession, request: DecisionRequest) -> None:
+    first = _check_cult_hit(request, cult.VENGEANCE, False)
+    assert payload_object(request.payload)["current_values"] == [6]
+    _reject_cult_choice(game, request, "reroll:1")
+    from copy import deepcopy
+
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.replay import ReplayArtifact
+
+    start = game.lifecycle.to_payload()
+    fork = LocalGameSession(GameLifecycle.from_payload(deepcopy(start)))
+    assert pending_request(fork) == request
+    fork.submit_option(request_id=request.request_id, result_id="keep-hit", option_id="decline")
+    assert any(
+        e.event_type == "dice_reroll_declined" and payload_object(e.payload)["roll_id"] == first
+        for e in fork.lifecycle.decision_controller.event_log.records
+    )
+    artifact = ReplayArtifact.capture(
+        artifact_id="keep-hit", initial_lifecycle_payload=start, final_lifecycle=fork.lifecycle
+    )
+    replay = ReplayRunner.from_payload(artifact.to_payload()).run()
+    assert replay.reproduced_exactly, replay.diagnostics
+    assert replay.reproduced_decision_count == 1
+    print("keep-hit", replay.reproduced_decision_count, replay.final_event_log_hash, flush=True)
+    game.submit_option(request_id=request.request_id, result_id="replace-hit", option_id="reroll:0")
+    records = game.lifecycle.decision_controller.event_log.records
+    resolved = payload_object(
+        next(e.payload for e in reversed(records) if e.event_type == "dice_reroll_resolved")
+    )
+    assert payload_object(resolved["original_result"])["roll_id"] == first
+    rerolls = resolved["rerolls"]
+    assert isinstance(rerolls, list)
+    (replacement,) = rerolls
+    assert payload_object(replacement)["decision_id"] == "replace-hit"
+    _replay_cult_route(game, "vengeance")
+
+
+def test_survivors_without_a_friendly_idol_must_reroll_ones() -> None:
+    (page,) = prices.cult_audit().observations
+    assert page.capture_sha256 == "00f628d03eb7581ab045cbfff94123bc6b1522ef833ec54e5933fb0201c522e3"
+    text = page.operative_text.split("FAIL NOT THE BLOOD GOD")[1].split("BRAZEN IDOL")[0]
+    assert "Until the end of the phase" in text
+    assert "re-roll a Hit roll of 1" in text
+    game = LocalGameSession()
+    request = _combat_window(game, JAKHALS, follow=True)
+    assert request.decision_type == "select_dice_reroll"
+    state = game.lifecycle.state
+    assert state is not None
+    (use,) = state.stratagem_use_records
+    assert use.command_point_cost == 1
+    assert use.command_point_transaction_id
+    assert use.targeted_unit_instance_ids == (JAKHALS,)
+    (effect,) = (e for e in state.persisting_effects if e.source_rule_id == cult.FAIL.source_id)
+    assert effect.expiration == EffectExpiration.end_phase(
+        battle_round=1, phase=BattlePhase.FIGHT, player_id="player-b"
+    )
+    _check_cult_hit(request, cult.FAIL, True)
+    _reject_cult_choice(game, request, "decline")
+    decision = game.submit_option(
+        request_id=request.request_id, result_id="required-hit", option_id="reroll:0"
+    )
+    assert decision.status_kind != LifecycleStatusKind.INVALID
+    for index in range(30):
+        r = pending_request(game)
+        if state.battle_round == 2:
+            break
+        if r.decision_type == "use_stratagem":
+            assert any(o.option_id == "decline_stratagem_window" for o in r.options)
+            game.submit_option(
+                request_id=r.request_id,
+                result_id=f"pass-{index}",
+                option_id="decline_stratagem_window",
+            )
+            continue
+        if r.decision_type == "select_dice_reroll":
+            _check_cult_hit(r, cult.FAIL, True)
+            game.submit_option(
+                request_id=r.request_id, result_id=f"repeat-{index}", option_id="reroll:0"
+            )
+            continue
+        assert r.decision_type == "submit_movement_proposal"
+        submit_fixture_request(game, r)
+    assert state.battle_round == 2
+    assert not any(e.source_rule_id == cult.FAIL.source_id for e in state.persisting_effects)
+    _replay_cult_route(game, "fail")

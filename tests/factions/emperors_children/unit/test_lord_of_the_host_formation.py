@@ -3,10 +3,13 @@
 import json
 from dataclasses import replace
 from hashlib import sha256
+from math import isclose
 
 import pytest
 
+from tests.deployment_submission_helpers import deployment_proposal_for_request
 from tests.factions.emperors_children.court_spectacle_v995 import submit_standard_smoke_decision
+from tests.support.section11_fixtures import begin, choose
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.weapon_ability_sources import weapon_ability_sources
@@ -27,11 +30,16 @@ from warhammer40k_core.engine.catalog_conditional_leader_queries import (
     conditional_granted_ability_distance_inches,
     conditional_granted_ability_effects_for_unit,
 )
+from warhammer40k_core.engine.deployment import (
+    DeploymentPlacementRequest,
+    DeploymentPlacementViolationCode,
+    resolve_deployment_placement,
+)
 from warhammer40k_core.engine.deployment_ability_queries import (
     rules_unit_has_infiltrators,
     rules_unit_has_mixed_infiltrators,
 )
-from warhammer40k_core.engine.event_log import canonical_json
+from warhammer40k_core.engine.event_log import canonical_json, validate_json_value
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
 from warhammer40k_core.engine.game_state import GameConfig, GameState
 from warhammer40k_core.engine.list_validation import DetachmentSelection
@@ -248,6 +256,99 @@ def test_lord_of_the_host_uses_every_model_at_deployment() -> None:
     assert canonical_json(restored.to_persistence_payload()) == saved
     replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="ec-host-setup")).run()
     assert replay.reproduced_exactly, replay.diagnostics
+
+    _deploy_host_pair(restored)
+
+
+def _deploy_host_pair(session: LocalGameSession) -> None:
+    code = DeploymentPlacementViolationCode
+    expected: dict[str, Pose] = {}
+    for tag, guard in (("b", "tormentors"), ("a", "infractors")):
+        root = f"attached-unit:ec-{tag}:{guard}"
+        assert begin(session).actor_id == f"player-{tag}"
+        request = choose(session, "deploy:" + root, result_id=f"select-{tag}")
+        ctx = DeploymentPlacementRequest.from_decision_request_payload(request.payload)
+        state = session.lifecycle.state
+        assert state is not None
+        army = state.army_definition_for_player(f"player-{tag}")
+        assert army is not None
+        (lord,) = army.source_unit_by_id(f"ec-{tag}:{LORD}").own_models
+        assert lord.base_size.diameter_mm == 40
+        lead = lord.model_instance_id
+        guards = army.source_unit_by_id(f"ec-{tag}:{guard}").own_models
+        ids = [lead, *(m.model_instance_id for m in guards)]
+        assert set(ids) == set(ctx.model_instance_ids)
+        assert all(isclose(m.base_size.diameter_mm or 0, 32) for m in guards)
+        saved = session.to_persistence_payload()
+        for illegal in (True, False):
+            # The attacker zone ends at x=8 on the lower half. Only the
+            # Lord's 40 mm rim touches the eight-inch exclusion boundary.
+            x, y = (16.8, 2.0) if tag == "b" else ((22.8, 56.0) if illegal else (2.0, 2.0))
+            poses = {
+                mid: Pose.at(x + 1.6 * (i % 3), y + 1.6 * (i // 3)) for i, mid in enumerate(ids)
+            }
+            if tag == "b" and illegal:
+                poses[lead] = Pose.at(16 + 20 / 25.4, y)
+
+            def pose_for(
+                _index: int, _actor: str, mid: str, positions: dict[str, Pose] = poses
+            ) -> Pose:
+                return positions[mid]
+
+            proposal = deployment_proposal_for_request(
+                session.lifecycle,
+                request=request,
+                pose_factory=pose_for,
+            )
+            result = resolve_deployment_placement(
+                state=state,
+                ruleset_descriptor=session.lifecycle.config.ruleset_descriptor,
+                request=ctx,
+                proposal=proposal,
+            )
+            if illegal and tag == "b":
+                (problem,) = result.violations
+                assert problem.violation_code == code.INFILTRATORS_ENEMY_ZONE_DISTANCE
+                assert problem.model_instance_id == lead
+            elif illegal:
+                assert {v.violation_code for v in result.violations} == {
+                    code.DEPLOYMENT_ZONE_VIOLATION,
+                    code.INFILTRATORS_KEYWORD_REQUIRED,
+                }, result.violations
+            else:
+                assert result.is_valid, result.violations
+            status = session.submit_parameterized_payload(
+                request_id=request.request_id,
+                result_id=f"place-{tag}-{illegal}",
+                payload=validate_json_value(proposal.to_payload()),
+            )
+            if illegal:
+                assert status.status_kind == LifecycleStatusKind.INVALID
+                assert session.to_persistence_payload() == saved
+                assert begin(session) == request
+            else:
+                assert status.status_kind not in {
+                    LifecycleStatusKind.INVALID,
+                    LifecycleStatusKind.UNSUPPORTED,
+                }
+                expected.update(poses)
+    checkpoint = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(checkpoint)
+    state = restored.lifecycle.state
+    assert state is not None
+    board = state.battlefield_state
+    assert board is not None
+    assert len(expected) == 12
+    assert set(board.placed_model_ids()) == set(expected)
+    for mid, pose in expected.items():
+        assert board.model_placement_by_id(mid).pose == pose
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="ec-host-placement")
+    ).run()
+    assert replay.reproduced_exactly, replay.diagnostics
+    assert replay.reproduced_decision_count == 6
+    assert isinstance(checkpoint, dict)
+    assert replay.final_event_log_hash == checkpoint["event_log_hash"]
 
 
 def _placed(army: ArmyDefinition, poses: dict[str, tuple[Pose, ...]]) -> PlacedArmy:
