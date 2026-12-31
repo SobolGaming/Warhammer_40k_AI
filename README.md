@@ -1195,6 +1195,15 @@ authenticated completion evidence. `session_finish` records hook entry, not
 completion of subsequent reporting or process shutdown. The existing final worker
 `.json` payload and calibration admission remain unchanged; `.jsonl` progress is
 never a substitute for a complete timing receipt or a passing test/CI outcome.
+With progress enabled, inspect `diagnostics/controller.jsonl` for local xdist
+worker PIDs, disconnects and nonblocking process polls. A negative POSIX return
+code identifies a signal. A null status is unresolved, even on the final poll.
+Compare cumulative cgroup v2 memory counters and host OOM kills with the start
+record. Shared counters alone cannot identify a victim. Missing counters are
+unknown. Each worker sends pytest fault and timeout dumps to its own
+`diagnostics/<worker>.fault.log` when the pinned pytest duplicate descriptor
+is available. Otherwise pytest keeps its usual stream. Both files travel in
+the behavioral report archive.
 The journal changes neither scheduling nor case selection, worker counts,
 coverage requirements or the supervisor's approval/execution policy.
 

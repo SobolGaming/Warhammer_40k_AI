@@ -366,12 +366,16 @@ def _progress_child(
     *,
     progress: str | None,
     crash: bool = False,
+    terminate: bool = False,
+    trace: bool = False,
     fail: bool = False,
     timing_directory: bool = True,
 ) -> tuple[subprocess.CompletedProcess[str], Path]:
     directory.mkdir()
     timing = directory / "timing"
-    (directory / "pytest.ini").write_text("[pytest]\n", encoding="utf-8")
+    (directory / "pytest.ini").write_text(
+        "[pytest]\n" + ("faulthandler_timeout = 0.01\n" if trace else ""), encoding="utf-8"
+    )
     (directory / "test_progress.py").write_text(
         "import json, os\nfrom pathlib import Path\nimport pytest\n"
         "@pytest.mark.parametrize('number', range(4))\n"
@@ -386,6 +390,12 @@ def _progress_child(
         "        assert events[-1]['event'] == 'phase'\n"
         "        assert events[-1]['phase'] == 'setup'\n"
         "        assert not (root / (worker + '.json')).exists()\n"
+        + (
+            "    if number == 0: import signal; signal.raise_signal(signal.SIGTERM)\n"
+            if terminate
+            else ""
+        )
+        + ("    import time; time.sleep(0.1)\n" if trace else "")
         + ("    if number == 0: os._exit(23)\n" if crash else "")
         + ("    assert number != 0, 'deliberate diagnostic failure'\n" if fail else ""),
         encoding="utf-8",
@@ -527,6 +537,81 @@ def test_progress_journal_survives_worker_exit_without_qualifying_partial_data(
         assert not any(event.get("phase") == "call" for event in events)
         assert path not in tuple(timing.glob("*.json"))
     assert len(incomplete) == 1
+    loss = _worker_loss(timing, 23)
+    header = json.loads(incomplete[0].read_text().splitlines()[0])
+    assert loss["pid"] == header["pid"]
+    assert loss["worker"] == header["worker"]
+    assert loss["signal"] is None
+
+
+def _worker_loss(timing: Path, expected: int) -> dict[str, object]:
+    rows = [
+        json.loads(line)
+        for line in (timing / "diagnostics/controller.jsonl").read_text().splitlines()
+    ]
+    assert rows[0]["event"] == "start"
+    assert all("host_oom_kills" in row for row in rows)
+    assert all("memory.events" in row["cgroup"] for row in rows)
+    assert all(row["github_run_attempt"] == "2" for row in rows)
+    return next(row for row in rows if row["error"] and row["returncode"] == expected)
+
+
+@pytest.mark.skipif(os.name != "posix", reason="POSIX process signal status")
+def test_progress_worker_signal(tmp_path: Path) -> None:
+    import signal
+
+    result, timing = _progress_child(tmp_path / "signal", progress="1", terminate=True)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert _worker_loss(timing, -signal.SIGTERM)["signal"] == signal.SIGTERM
+
+
+def test_progress_isolates_nonfatal_fault_dumps(tmp_path: Path) -> None:
+    result, timing = _progress_child(tmp_path / "trace", progress="1", trace=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "4 passed" in result.stdout
+    for worker in ("gw0", "gw1"):
+        trace = (timing / f"diagnostics/{worker}.fault.log").read_text()
+        assert "Timeout" in trace
+        assert "test_progress.py" in trace
+    assert "Timeout" not in result.stderr
+
+
+def test_progress_unavailable_process_and_unwritable_diagnostics(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from tests import timing_plugin
+
+    monkeypatch.setattr(timing_plugin, "_diagnostics", tmp_path)
+    timing_plugin.pytest_testnodedown(object(), "channel closed")
+    path = tmp_path / "controller.jsonl"
+    row = json.loads(path.read_text())
+    assert row["error"] is True
+    assert row["returncode"] is None
+    assert row["signal"] is None
+    assert row["pid"] is None
+    monkeypatch.setattr(timing_plugin, "_diagnostics", path)
+    timing_plugin.pytest_testnodedown(object(), "channel closed")
+    assert row == json.loads(path.read_text())
+
+
+def test_progress_cgroup_missing_and_nested(tmp_path: Path) -> None:
+    from tests.timing_plugin import _memory_snapshot
+
+    membership = tmp_path / "membership"
+    assert all(value is None for value in _memory_snapshot(membership, tmp_path).values())
+    group = tmp_path / "job"
+    group.mkdir()
+    membership.write_text("0::/job\n")
+    (group / "memory.events").write_text("oom 5\noom_kill 2\n")
+    (group / "memory.max").write_text("max\n")
+    assert _memory_snapshot(membership, tmp_path) == {
+        "memory.events": "oom 5\noom_kill 2",
+        "memory.max": "max",
+        "memory.current": None,
+        "memory.peak": None,
+    }
+    membership.write_text("0::/../job\n")
+    assert all(value is None for value in _memory_snapshot(membership, group).values())
 
 
 def test_progress_journal_requires_explicit_valid_opt_in(tmp_path: Path) -> None:
@@ -534,6 +619,7 @@ def test_progress_journal_requires_explicit_valid_opt_in(tmp_path: Path) -> None
     assert result.returncode == 0, result.stdout + result.stderr
     assert len(tuple(timing.glob("gw*.json"))) == 2
     assert not tuple(timing.glob("*.jsonl"))
+    assert not (timing / "diagnostics").exists()
     for flag, has_directory in (("0", True), ("true", True), ("1", False)):
         result, timing = _progress_child(
             tmp_path / f"invalid-{flag}", progress=flag, timing_directory=has_directory
