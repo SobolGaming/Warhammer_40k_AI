@@ -6,20 +6,11 @@ import pytest
 
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.factions.emperors_children.court_spectacle_v995 import (
-    LAYOUT,
     PLAYERS,
     submit_standard_smoke_decision,
 )
-from warhammer40k_core.adapters.local_session import LocalGameSession
-from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
-from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
 from warhammer40k_core.engine.event_log import validate_json_value
-from warhammer40k_core.engine.game_state import GameConfig
-from warhammer40k_core.engine.mission_setup import MissionSetup
-from warhammer40k_core.engine.mission_state_validation import (
-    runtime_ruleset_descriptor_for_mission_setup,
-)
 from warhammer40k_core.engine.missions import current_tournament_mission_pack
 from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
 from warhammer40k_core.engine.phase import (
@@ -27,10 +18,6 @@ from warhammer40k_core.engine.phase import (
     GameLifecycleError,
     GameLifecycleStage,
     LifecycleStatusKind,
-)
-from warhammer40k_core.engine.player_army_list import (
-    army_muster_request_from_player_army_list,
-    player_army_list_from_json_bytes,
 )
 from warhammer40k_core.engine.primary_mission_choice_payloads import PrimaryMissionChoiceData
 from warhammer40k_core.engine.primary_mission_choices import (
@@ -41,14 +28,13 @@ from warhammer40k_core.engine.primary_mission_choices import (
 from warhammer40k_core.engine.primary_mission_state_validation import (
     validate_primary_mission_progress_state,
 )
-from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.sequencing import is_select_next_sequencing_participant_request
-from warhammer40k_core.engine.tournament import current_tournament_muster
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.mission_pack_import import (
     warhammer_event_companion_2026_07_mission_pack,
 )
-from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_12
+
+from .december_permissions import court_session, verify_views_and_replay
 
 
 def _tormentors(index: int, player: str, _model_id: str) -> Pose:
@@ -56,90 +42,8 @@ def _tormentors(index: int, player: str, _model_id: str) -> Pose:
     return Pose.at(x, y) if player == PLAYERS[0] else Pose.at(44 - x, 60 - y, facing_degrees=180)
 
 
-def _court_session(*, warlords_only: bool = False) -> LocalGameSession:
-    attacker, defender = (
-        current_tournament_muster("court-of-slaughter", army_id=f"court-{p[-1]}", player_id=p)
-        for p in PLAYERS
-    )
-    mission = MissionSetup.from_mission_pack(
-        mission_pack=attacker.mission_pack,
-        mission_pool_entry_id=f"mission-{LAYOUT}",
-        terrain_layout_id=LAYOUT,
-        attacker_player_id=PLAYERS[0],
-        defender_player_id=PLAYERS[1],
-        attacker_force_disposition_id="purge-the-foe",
-        defender_force_disposition_id="disruption",
-    )
-    requests: tuple[ArmyMusterRequest, ...] = (
-        attacker.request,
-        replace(defender.request, force_disposition_id="disruption"),
-    )
-    for request in requests:
-        assert request.roster_legality_required
-        assert request.points_source_package_id == "gw-11e-mfm-2026-12"
-        prices = calculate_mfm_army_points(catalog=attacker.catalog, request=request)
-        assert prices.total_points == 2000
-        assert len(prices.unit_lines) == 14
-        assert len(request.attachment_declarations) == 4
-        assert request.warlord_selection is not None
-        assert request.warlord_selection.unit_selection_id == "fulgrim"
-    if warlords_only:
-        base = player_army_list_from_json_bytes(mfm_2026_12.roster_bytes("court-of-slaughter"))
-        (warlord,) = (u for u in base.units if u.selection.unit_selection_id == "fulgrim")
-        roster = replace(
-            base,
-            army_list_id="court-punishment",
-            units=(warlord,),
-            declared_total_points=315,
-            attachment_declarations=(),
-            enhancement_assignments=(),
-            provenance=replace(base.provenance, source_format="reviewed-december-test-subset"),
-        )
-        requests = tuple(
-            army_muster_request_from_player_army_list(
-                catalog=attacker.catalog,
-                army_list=replace(roster, force_disposition_id=r.force_disposition_id),
-                army_id=r.army_id,
-                player_id=r.player_id,
-                points_source_package=mfm_2026_12.source_package(),
-            )
-            for r in requests
-        )
-    config = GameConfig(
-        game_id="december-court-of-slaughter",
-        private_rng_seed="c7" * 32,
-        ruleset_descriptor=runtime_ruleset_descriptor_for_mission_setup(
-            mission, rules_overlay_ids=()
-        ),
-        army_catalog=attacker.catalog,
-        army_muster_requests=requests,
-        player_ids=PLAYERS,
-        turn_order=PLAYERS,
-        fixed_secondary_mission_ids=("assassination", "bring_it_down", "cleanse"),
-        model_geometries=attacker.model_geometries,
-        mission_setup=mission,
-    )
-    session = LocalGameSession()
-    session.start(config)
-    return session
-
-
-def _verify_views_and_replay(session: LocalGameSession, artifact_id: str) -> None:
-    saved = session.to_persistence_payload()
-    assert isinstance(saved, dict)
-    restored = LocalGameSession.from_persistence_payload(saved)
-    assert restored.to_persistence_payload() == saved
-    for player in PLAYERS:
-        view = session.view(viewer_player_id=player)
-        assert view["viewer_player_id"] == player
-        assert restored.view(viewer_player_id=player) == view
-    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id=artifact_id)).run()
-    assert replay.reproduced_exactly, replay.diagnostics
-    assert replay.final_event_log_hash == saved["event_log_hash"]
-
-
 def test_december_court_setup_views_and_replay() -> None:
-    session = _court_session()
+    session = court_session()
     pending = session.advance_until_decision_or_terminal()
     assert pending.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
     state = session.lifecycle.state
@@ -150,11 +54,11 @@ def test_december_court_setup_views_and_replay() -> None:
         assert len(army.units) == 14
         assert len(army.attached_units) == 4
         assert len(army.enhancement_assignments) == 4
-    _verify_views_and_replay(session, "december-court-setup")
+    verify_views_and_replay(session, "december-court-setup")
 
 
 def test_december_court_of_slaughter_two_rounds_and_replay() -> None:
-    session = _court_session()
+    session = court_session()
     for _ in range(800):
         status = session.advance_until_decision_or_terminal()
         state = session.lifecycle.state
@@ -211,11 +115,11 @@ def test_december_court_of_slaughter_two_rounds_and_replay() -> None:
         )
     ]
     assert phases == [(r, p, phase.value) for r in (1, 2) for p in PLAYERS for phase in BattlePhase]
-    _verify_views_and_replay(session, "december-court-two-rounds")
+    verify_views_and_replay(session, "december-court-two-rounds")
 
 
 def test_december_punishment_through_first_turn_and_exact_replay() -> None:
-    session = _court_session(warlords_only=True)
+    session = court_session(warlords_only=True)
     source = current_tournament_mission_pack().source_id
     expected = f"{source}:primary-choice-rule:{PUNISHMENT_CHOICE_RULE_ID}"
     request_ids: list[str] = []
@@ -289,4 +193,4 @@ def test_december_punishment_through_first_turn_and_exact_replay() -> None:
             event_records=tuple(forged if e is resolved else e for e in events),
             decision_records=controller.records,
         )
-    _verify_views_and_replay(session, "december-punishment")
+    verify_views_and_replay(session, "december-punishment")

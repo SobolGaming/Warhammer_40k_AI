@@ -9,16 +9,21 @@ from tests.factions.world_eaters.december_master import MASTER, PROFILE, WAR, ro
 
 from warhammer40k_core.core.weapon_profiles import AbilityDescriptor, WeaponKeyword
 from warhammer40k_core.engine.army_mustering import (
+    ArmyDefinition,
     ArmyMusteringError,
     ArmyMusterRequest,
     muster_army,
 )
+from warhammer40k_core.engine.list_validation import AttachmentDeclaration, UnitMusterSelection
 from warhammer40k_core.engine.player_army_list import (
     PlayerArmyList,
     PlayerArmyListError,
+    PlayerArmyListUnit,
     army_muster_request_from_player_army_list,
+    player_army_list_from_json_bytes,
 )
 from warhammer40k_core.engine.unit_abilities import unit_has_leader
+from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.rules.faction_source_governance import (
     FactionSourceError,
     authorize_faction_observation,
@@ -60,6 +65,48 @@ def check(candidate: source.Catalog, name: str) -> None:
             request=request(roster(name, target="jakhals")),
             model_geometries=geometry,
         )
+
+    # Only this registered roster also offers the mounted Lord.
+    if name != "berzerkers":
+        return
+    lord = PlayerArmyListUnit(
+        UnitMusterSelection(
+            "lord", "000002625", (ModelProfileSelection("000002625:lord-on-juggernaut", 1),)
+        ),
+        105,
+    )
+    original = player_army_list_from_json_bytes(prices.roster_bytes(name))
+    stock = {u.selection.unit_selection_id: u for u in original.units}
+    (master_link,) = value.attachment_declarations
+    for target in ("khorne-berzerkers-2", "eightbound-1", "exalted-eightbound-1"):
+        body = stock[target]
+        mixed = replace(
+            value,
+            units=(*value.units, lord, body),
+            declared_total_points=240 + 105 + body.declared_points,
+            attachment_declarations=(master_link, AttachmentDeclaration("lord", target)),
+        )
+        army = muster_army(catalog=catalog, request=request(mixed), model_geometries=geometry)
+        assert army.roster_legality_report.is_legal
+        restored = ArmyDefinition.from_payload(army.to_payload())
+        assert restored == army
+        assert {
+            group.bodyguard_unit_instance_id: group.leader_unit_instance_ids
+            for group in restored.attached_units
+        } == {"side:khorne-berzerkers-1": ("side:master",), "side:" + target: ("side:lord",)}
+
+    # Two copies of the same sheet permit separate Leaders, never two on one copy.
+    collision = AttachmentDeclaration("lord", master_link.bodyguard_unit_selection_id)
+    second = stock["khorne-berzerkers-2"]
+    for links in ((master_link, collision), (collision, master_link)):
+        invalid = replace(
+            value,
+            units=(*value.units, lord, second),
+            declared_total_points=525,
+            attachment_declarations=links,
+        )
+        with pytest.raises(ArmyMusteringError, match="exceeds one Leader"):
+            muster_army(catalog=catalog, request=request(invalid), model_geometries=geometry)
 
 
 def test_exact_master_source() -> None:
