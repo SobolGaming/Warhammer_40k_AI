@@ -31,7 +31,7 @@ def _host_oom_kills() -> int | None:
                 key, _, count = line.partition(" ")
                 if key == "oom_kill":
                     return int(count)
-    except OSError, ValueError:
+    except (OSError, ValueError) as _error:
         return None
     return None
 
@@ -44,7 +44,7 @@ def _memory_snapshot(
     snapshot: dict[str, str | None] = dict.fromkeys(fields)
     try:
         groups = membership.read_text().splitlines()
-    except OSError, UnicodeError:
+    except (OSError, UnicodeError) as _error:
         return snapshot
     for group in groups:
         if not group.startswith("0::/"):
@@ -55,7 +55,7 @@ def _memory_snapshot(
         for field in fields:
             try:
                 snapshot[field] = (root / relative / field).read_text().strip()
-            except OSError, UnicodeError:
+            except (OSError, UnicodeError) as _error:
                 snapshot[field] = None
     return snapshot
 
@@ -132,7 +132,7 @@ def _isolate_fault_stream(config: pytest.Config, directory: Path, worker: str) -
         directory.mkdir(parents=True, exist_ok=True)
         with (directory / f"{worker}.fault.log").open("ab") as stream:
             os.dup2(stream.fileno(), fd, inheritable=False)
-    except ImportError, OSError:
+    except (ImportError, OSError) as _error:
         return  # Keep pytest's original destination when unavailable.
 
 
